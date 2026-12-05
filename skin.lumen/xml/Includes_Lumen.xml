@@ -829,6 +829,14 @@
 			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
 		</control>
 		<include content="L_DlBadge"><param name="left" value="24" /><param name="top" value="20" /><param name="es_left" value="58" /></include>
+		<control type="image">  <!-- watched (POV's records) -->
+			<left>158</left>
+			<top>20</top>
+			<width>30</width>
+			<height>30</height>
+			<texture>lumen/badge_check.png</texture>
+			<visible>String.IsEqual(ListItem.Property(watched),1)</visible>
+		</control>
 		<control type="label">
 			<left>222</left>
 			<top>16</top>

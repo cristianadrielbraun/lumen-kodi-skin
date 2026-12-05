@@ -589,6 +589,12 @@ def _season_summary(jobs):
 	return text
 
 
+def watched():
+	"""{job id: watched epoch} for every title POV's records say was watched."""
+	from lumen import show
+	return {('movie:%s' % k[1]) if k[0] == 'movie' else ('episode:%s:%d:%d' % k[1:]): ts for k, ts in show.watched_all().items()}
+
+
 def _cached_meta(media, tmdb_id):
 	"""Title details from Lumen's metadata cache (no network: the plugin's list calls must stay fast)."""
 	from lumen import refresh
@@ -632,9 +638,11 @@ def page_groups():
 	"""action=dl_groups: the Downloads tab's left column."""
 	from urllib.parse import urlencode
 	items = []
+	seen = watched()
 	for g in groups(status().get('jobs', [])):
 		jobs = g['jobs']
 		size = sum(int(j.get('size') or 0) for j in jobs if j['status'] == 'done')
+		n_watched = sum(1 for j in jobs if j['status'] == 'done' and j['id'] in seen)
 		if g['media'] == 'tv':
 			m = _cached_meta('tv', g['tmdb_id'])
 			title = m.get('title') or jobs[0]['title']
@@ -646,6 +654,8 @@ def page_groups():
 			label2 = '%d of %d downloaded' % (done, len(jobs))
 		if size:
 			label2 += '  ·  %s' % gb(size)
+		if n_watched:
+			label2 += '  ·  %d watched' % n_watched
 		li = xbmcgui.ListItem(title, label2, offscreen=True)
 		li.setArt({'poster': m.get('poster') or '', 'fanart': m.get('fanart') or ''})
 		li.setProperties({'group': g['key'], 'download': group_state(jobs)})
@@ -660,6 +670,7 @@ def page_items(key):
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
 	es = subs.with_spanish()
 	hold = paused()
+	seen = watched()
 	episodes = {}
 	if key.startswith('tv:'):
 		_, tmdb_id, season = key.split(':')
@@ -677,11 +688,15 @@ def page_items(key):
 			m = _cached_meta('movie', j['tmdb_id'])
 			label = j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
 			art = {'thumb': m.get('fanart') or m.get('poster') or ''}
-		li = xbmcgui.ListItem(label, item_label(j, hold), offscreen=True)
+		label2 = item_label(j, hold)
+		if j['status'] == 'done' and j['id'] in seen:
+			label2 = 'Watched' + label2[len('Downloaded'):]  # 'Watched  ·  3.4 GB  ·  Spanish subtitles: …'
+		li = xbmcgui.ListItem(label, label2, offscreen=True)
 		li.setArt(art)
 		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
 		li.setProperties({'id': j['id'], 'download': 'downloading' if j['status'] == 'relink' else j['status'],
 		                  'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
+		                  'watched': '1' if j['status'] == 'done' and j['id'] in seen else '',
 		                  'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'})
 		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_menu', 'id': j['id']}), li, False))
 	return items
@@ -758,6 +773,17 @@ def group_menu(params):
 				send('cancel', id=j['id'])
 			_after()
 		options.append(('Remove the %d failed' % len(failed), clear))
+	seen = watched()
+	old = [j for j in done if j['id'] in seen]
+	if old:
+		old_size = sum(int(j.get('size') or 0) for j in old)
+		def delete_watched():
+			if dialog.yesno('Delete watched', 'Delete the %d watched %s (%s) from the disk?[CR]Their subtitles go too.' % (
+					len(old), 'episodes' if key.startswith('tv:') else 'movies', gb(old_size)), nolabel='Keep', yeslabel='Delete'):
+				for j in old:
+					send('delete', id=j['id'])
+				_after('Deleted')
+		options.append(('Delete the %d watched (%s)' % (len(old), gb(old_size)), delete_watched))
 	if done:
 		size = sum(int(j.get('size') or 0) for j in done)
 		def delete():
@@ -814,7 +840,7 @@ def publish_page(force=False):
 	home.setProperty('lumen.dl.active_id', running['id'] if running else '')
 	home.setProperty('lumen.dl.active_label', progress_label(running) if running else '')
 	home.setProperty('lumen.dl.active_step', 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0')
-	sig = refresh.downloads_signature()
+	sig = (refresh.downloads_signature(), len(watched()))  # watched marks change after a play too
 	if force or sig != _page['sig']:
 		_page['sig'] = sig
 		home.setProperty('lumen.dl.page_rev', '%d' % (time.time() * 10))

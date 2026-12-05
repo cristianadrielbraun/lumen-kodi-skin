@@ -59,6 +59,33 @@ def _pov(**params):
 POV_DBS = ('watched.db', 'traktcache.db', 'mdblcache.db')
 
 
+def watched_all():
+	"""{('movie', tmdb) | ('episode', tmdb, season, episode): watched epoch} from POV's watched records
+	(the same source as the show page's watched marks)."""
+	import calendar
+	try:
+		provider = int(xbmcaddon.Addon('plugin.video.pov').getSetting('watched_indicators') or 0)
+		path = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.pov/' + POV_DBS[provider])
+		con = sqlite3.connect('file:%s?mode=ro' % path, uri=True)
+	except (RuntimeError, ValueError, IndexError, sqlite3.Error):
+		return {}
+	out = {}
+	try:
+		for kind, tmdb, season, episode, when in con.execute(
+				"SELECT db_type, media_id, season, episode, last_played FROM watched_status"):
+			try:
+				ts = calendar.timegm(time.strptime((when or '')[:19], '%Y-%m-%dT%H:%M:%S'))
+			except ValueError:
+				ts = 0
+			key = ('movie', str(tmdb)) if kind == 'movie' else ('episode', str(tmdb), int(season or 0), int(episode or 0))
+			out[key] = ts
+	except sqlite3.Error:
+		return {}
+	finally:
+		con.close()
+	return out
+
+
 def _history(tmdb_id):
 	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show."""
 	try:
