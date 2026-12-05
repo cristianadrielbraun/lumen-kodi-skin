@@ -20,7 +20,12 @@ def notify(msg):
 
 
 def main_menu():
-	choice = dialog.select('Lumen', ['Refresh lists now', 'Manage rows', 'Sync watch history to MDBList', 'Kodi settings'])
+	choice = dialog.select('Lumen', ['Refresh lists now', 'Manage rows', 'Downloads', 'Sync watch history to MDBList', 'Kodi settings'])
+	if choice == 2:
+		xbmc.executebuiltin('SetFocus(9004)')  # the Home Downloads tab (the menu opens from Home)
+		return
+	if choice > 2:
+		choice -= 1
 	if choice == 0:
 		refresh_now()
 	elif choice == 1:

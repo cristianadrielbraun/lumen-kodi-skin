@@ -15,11 +15,11 @@ except ImportError:  # pragma: no cover - depends on the platform
 	Image = None
 
 SCREEN = (1920, 1080)
-PILL = (686, 30, 482, 84)  # x, y, w, h on screen; keep in sync with tools/build_home.py GLASS
+PILL = (686, 30, 558, 84)  # x, y, w, h on screen; keep in sync with tools/build_home.py GLASS
 SOURCE = 'w300'  # backdrop size to cut from; plenty for a blurred strip
 BLUR = 6  # px on the 300px-wide source (~38px on screen)
 DARKEN = 0.6
-VERSION = 2  # bump to regenerate all files after changing the look
+VERSION = 4  # bump to regenerate all files after changing the look
 
 
 def available():

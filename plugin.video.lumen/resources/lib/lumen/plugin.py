@@ -161,6 +161,10 @@ def run(argv):
 		from lumen import downloads
 		time.sleep(1)
 		return downloads.bump()
+	if action in ('dl_menu', 'dl_group_menu', 'dl_pause'):
+		from lumen import downloads
+		return {'dl_menu': downloads.item_menu, 'dl_group_menu': downloads.group_menu,
+		        'dl_pause': downloads.pause_toggle}[action](params)
 	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play', 'dl_season'):
 		from lumen import downloads
 		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,
@@ -188,6 +192,12 @@ def run(argv):
 			items.append(more_item(data.get('title') or 'More', data['list_id'], data.get('media')))
 		first = data.get('items', [{}])[0] if data.get('items') else {}
 		content = CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos')
+	elif action == 'dl_groups':
+		from lumen import downloads
+		items = downloads.page_groups()
+	elif action == 'dl_items':
+		from lumen import downloads
+		items = downloads.page_items(params.get('group') or '')
 	elif action == 'list':
 		media = params.get('media', 'movie')
 		items = [listitem(i) for i in full_list(PROFILE, params['list_id'], media)]

@@ -216,7 +216,8 @@ def season_label(tmdb_id, season, total):
 		batch = [j for j in jobs if j['status'] == 'done' or j['status'] in ACTIVE]
 		size = sum(int(j.get('size') or 0) for j in batch)
 		have = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in batch)
-		label = 'Downloading season %d  ·  %d%%  ·  %d of %d' % (season, 100 * have // size if size else 0, done, done + len(active))
+		label = '%s season %d  ·  %d%%  ·  %d of %d' % ('Paused' if paused() else 'Downloading', season,
+		                                              100 * have // size if size else 0, done, done + len(active))
 		running = next((j for j in active if j['status'] == 'downloading' and int(j.get('speed') or 0) > 0), None)
 		if running:
 			label += '  ·  %.0f MB/s' % (int(running['speed']) / 1048576.0)
@@ -325,6 +326,9 @@ def _duration(seconds):
 def progress_label(job):
 	"""'Downloading 63% · 24 MB/s · 1 min left' / 'Paused while playing' / 'Queued'."""
 	if job.get('status') == 'queued':
+		if paused():
+			size, done = int(job.get('size') or 0), int(job.get('done') or 0)
+			return 'Paused at %d%%' % (100 * done // size) if size and done else 'Paused'
 		return 'Queued'
 	if job.get('status') == 'relink':
 		return ('Downloading %d%%' % (100 * int(job.get('done') or 0) // int(job['size']))
@@ -418,6 +422,10 @@ def refresh_open_pages():
 	more, so the updater can go back to sleep."""
 	home = xbmcgui.Window(10000)
 	active = False
+	if xbmc.getCondVisibility('Window.IsActive(Home) + String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
+		# the Downloads tab: live while it is shown
+		publish_page()
+		active = True
 	if home.getProperty('lumen.show.dl_state') == 'active' and xbmc.getCondVisibility('Window.IsActive(1150)'):
 		publish_season(home.getProperty('lumen.show.id'), home.getProperty('lumen.show.season') or 1, notify=False)
 		active = home.getProperty('lumen.show.dl_state') == 'active'
@@ -434,3 +442,297 @@ def refresh_open_pages():
 		active = active or home.getProperty(prefix + '.dl_state') in ('downloading', 'queued') or \
 			home.getProperty(prefix + '.subs_state') in ('waiting', 'searching')
 	return active
+
+
+# --- The Home Downloads tab (skin include L_DownloadsBody) ----------------------------------------------
+
+PROFILE = '/storage/.kodi/userdata/addon_data/plugin.video.lumen/'
+RUNNING = ('downloading', 'relink')
+
+
+def paused():
+	"""The user paused all downloads (the service holds them until resumed)."""
+	return bool(status().get('paused'))
+
+
+def group_key(job):
+	return 'tv:%s:%s' % (job['tmdb_id'], int(job['season'])) if job['media'] == 'episode' else 'movies'
+
+
+def _order(jobs):
+	"""Running first, then the queue in its order, failed, then finished (newest first)."""
+	pos = {j['id']: i for i, j in enumerate(jobs)}
+	rank = {'downloading': 0, 'relink': 0, 'queued': 1, 'failed': 2, 'done': 3}
+	return sorted(jobs, key=lambda j: (rank.get(j['status'], 4), -(j.get('finished') or 0) if j['status'] == 'done' else pos[j['id']]))
+
+
+def groups(jobs):
+	"""[{key, media, tmdb_id, season, jobs}]: one per show season and one for all movies; groups with something
+	running or queued first, then the most recently finished."""
+	out = {}
+	for j in jobs:
+		key = group_key(j)
+		g = out.setdefault(key, {'key': key, 'media': 'tv' if j['media'] == 'episode' else 'movie',
+		                         'tmdb_id': j['tmdb_id'], 'season': j.get('season'), 'jobs': []})
+		g['jobs'].append(j)
+	for g in out.values():
+		g['jobs'] = sorted(g['jobs'], key=lambda j: int(j['episode'])) if g['media'] == 'tv' else _order(g['jobs'])
+	def rank(g):
+		busy = any(j['status'] in ACTIVE for j in g['jobs'])
+		return (not busy, -max(j.get('finished') or j.get('added') or 0 for j in g['jobs']))
+	return sorted(out.values(), key=rank)
+
+
+def group_state(jobs):
+	"""The badge of a group: downloading > queued > failed > done."""
+	states = {j['status'] for j in jobs}
+	if states & set(RUNNING):
+		return 'downloading'
+	for state in ('queued', 'failed'):
+		if state in states:
+			return state
+	return 'done'
+
+
+def short_name(job):
+	return '%s S%d E%d' % (job['title'], int(job['season']), int(job['episode'])) if job['media'] == 'episode' else job['title']
+
+
+def _season_summary(jobs):
+	done = [j for j in jobs if j['status'] == 'done']
+	failed = sum(1 for j in jobs if j['status'] == 'failed')
+	text = '%d of %d downloaded' % (len(done), len(jobs))
+	if failed:
+		text += '  ·  %d failed' % failed
+	return text
+
+
+def _cached_meta(media, tmdb_id):
+	"""Title details from Lumen's metadata cache (no network: the plugin's list calls must stay fast)."""
+	from lumen import refresh
+	hit = refresh.store().read_meta().get('%s:%s' % (media, tmdb_id))
+	return hit['d'] if hit else {}
+
+
+def _episodes(tmdb_id, season):
+	"""{episode number: (name, still url)} from the show page's season cache (fetched if missing)."""
+	from lumen import show, sources
+	try:
+		data = show.cached(PROFILE, 'season_%s_%s' % (tmdb_id, season), show.SEASON_TTL,
+		                   lambda: show._fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US'))
+	except Exception:
+		return {}
+	return {e['episode_number']: (e.get('name') or '', sources._img(sources.STILL, e.get('still_path')) if e.get('still_path') else '')
+	        for e in data.get('episodes', [])}
+
+
+def item_label(job, hold=None):
+	"""The Downloads page's status line for one download (the running one is replaced live by the skin)."""
+	status_ = job['status']
+	size = int(job.get('size') or 0)
+	if status_ == 'done':
+		from lumen import subs
+		e = subs.entry(job['id'])
+		text = 'Downloaded  ·  %s' % gb(size)
+		return text + ('  ·  ' + subs.label(e) if e else '')
+	if status_ == 'failed':
+		return '[COLOR FFF87171]Failed[/COLOR]  ·  %s' % (job.get('error') or 'unknown error')
+	if status_ == 'queued':
+		label = progress_label(job) if (paused() if hold is None else hold) else 'Queued'
+		done = int(job.get('done') or 0)
+		if label == 'Queued' and done and size:
+			label += '  ·  %d%% done' % (100 * done // size)
+		return label + ('  ·  %s' % gb(size) if size else '')
+	return progress_label(job)
+
+
+def page_groups():
+	"""action=dl_groups: the Downloads tab's left column."""
+	from urllib.parse import urlencode
+	items = []
+	for g in groups(status().get('jobs', [])):
+		jobs = g['jobs']
+		size = sum(int(j.get('size') or 0) for j in jobs if j['status'] == 'done')
+		if g['media'] == 'tv':
+			m = _cached_meta('tv', g['tmdb_id'])
+			title = m.get('title') or jobs[0]['title']
+			label2 = 'Season %d  ·  %s' % (int(g['season']), _season_summary(jobs))
+		else:
+			m = _cached_meta('movie', _order(jobs)[0]['tmdb_id'])
+			title = 'Movies'
+			done = sum(1 for j in jobs if j['status'] == 'done')
+			label2 = '%d of %d downloaded' % (done, len(jobs))
+		if size:
+			label2 += '  ·  %s' % gb(size)
+		li = xbmcgui.ListItem(title, label2, offscreen=True)
+		li.setArt({'poster': m.get('poster') or '', 'fanart': m.get('fanart') or ''})
+		li.setProperties({'group': g['key'], 'download': group_state(jobs)})
+		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_group_menu', 'group': g['key']}), li, False))
+	return items
+
+
+def page_items(key):
+	"""action=dl_items&group=: the Downloads tab's right column (one group's downloads)."""
+	from urllib.parse import urlencode
+	from lumen import subs
+	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
+	es = subs.with_spanish()
+	hold = paused()
+	episodes = {}
+	if key.startswith('tv:'):
+		_, tmdb_id, season = key.split(':')
+		episodes = _episodes(tmdb_id, season)
+		jobs.sort(key=lambda j: int(j['episode']))
+	else:
+		jobs = _order(jobs)
+	items = []
+	for j in jobs:
+		if j['media'] == 'episode':
+			name, still = episodes.get(int(j['episode']), ('', ''))
+			label = 'E%d  ·  %s' % (int(j['episode']), name) if name else 'Episode %d' % int(j['episode'])
+			art = {'thumb': still or _cached_meta('tv', j['tmdb_id']).get('fanart') or ''}
+		else:
+			m = _cached_meta('movie', j['tmdb_id'])
+			label = j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
+			art = {'thumb': m.get('fanart') or m.get('poster') or ''}
+		li = xbmcgui.ListItem(label, item_label(j, hold), offscreen=True)
+		li.setArt(art)
+		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
+		li.setProperties({'id': j['id'], 'download': 'downloading' if j['status'] == 'relink' else j['status'],
+		                  'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
+		                  'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'})
+		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_menu', 'id': j['id']}), li, False))
+	return items
+
+
+def _after(message=None):
+	if message:
+		xbmcgui.Dialog().notification('Lumen', message, xbmcgui.NOTIFICATION_INFO, 2000, False)
+	time.sleep(TICK_WAIT)
+	bump()
+	publish_page(force=True)
+
+
+def item_menu(params):
+	"""action=dl_menu&id=: what can be done with one download."""
+	job = index().get(params.get('id'))
+	if not job:
+		return
+	from lumen import subs
+	options = []
+	if job['status'] == 'done':
+		options.append(('Play', lambda: play({'id': job['id']})))
+		e = subs.entry(job['id'])
+		if e and e['state'] in ('partial', 'none'):
+			options.append(('Find more subtitles', lambda: (subs.retry({'id': job['id']}), _after())))
+		options.append(('Delete download', lambda: cancel({'id': job['id']})))
+	elif job['status'] in RUNNING:
+		options.append(('Stop and discard', lambda: cancel({'id': job['id']})))
+	elif job['status'] == 'queued':
+		options.append(('Download next', lambda: (send('front', id=job['id']), _after('Downloading it next'))))
+		options.append(('Remove from the queue', lambda: cancel({'id': job['id']})))
+	elif job['status'] == 'failed':
+		options.append(('Try again', lambda: (send('retry', id=job['id']), _after('Retrying'))))
+		options.append(('Try again next', lambda: (send('front', id=job['id']), _after('Retrying it next'))))
+		options.append(('Remove', lambda: cancel({'id': job['id']})))
+	choice = xbmcgui.Dialog().select(short_name(job), [o[0] for o in options])
+	if choice >= 0:
+		options[choice][1]()
+		if options[choice][0] in ('Delete download', 'Stop and discard', 'Remove from the queue', 'Remove'):
+			publish_page(force=True)
+
+
+def group_menu(params):
+	"""action=dl_group_menu&group=: actions on a whole season (or on all movies)."""
+	key = params.get('group') or ''
+	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
+	if not jobs:
+		return
+	name = 'Season %d' % int(jobs[0]['season']) if key.startswith('tv:') else 'Movies'
+	title = '%s  ·  %s' % (jobs[0]['title'], name) if key.startswith('tv:') else 'Movies'
+	waiting = [j for j in jobs if j['status'] in ('queued', 'failed')]
+	active = [j for j in jobs if j['status'] in ACTIVE]
+	done = [j for j in jobs if j['status'] == 'done']
+	dialog = xbmcgui.Dialog()
+	options = []
+	if waiting:
+		def first():
+			for j in sorted(waiting, key=lambda j: int(j.get('episode') or 0), reverse=True):  # last first: ends in order
+				send('front', id=j['id'])
+			_after('Downloading these next')
+		options.append(('Download these next', first))
+	if active:
+		def stop():
+			if dialog.yesno('Stop downloads', 'Stop and discard the %d downloads still running or queued?[CR]Finished ones stay.' % len(active),
+			                nolabel='Keep', yeslabel='Stop'):
+				for j in active:
+					send('cancel', id=j['id'])
+				_after()
+		options.append(('Stop the remaining %d' % len(active), stop))
+	failed = [j for j in jobs if j['status'] == 'failed']
+	if failed:
+		def clear():
+			for j in failed:
+				send('cancel', id=j['id'])
+			_after()
+		options.append(('Remove the %d failed' % len(failed), clear))
+	if done:
+		size = sum(int(j.get('size') or 0) for j in done)
+		def delete():
+			if dialog.yesno('Delete downloads', 'Delete all %d downloaded %s (%s) from the disk?' % (
+					len(done), 'episodes' if key.startswith('tv:') else 'movies', gb(size)), nolabel='Keep', yeslabel='Delete'):
+				for j in done:
+					send('delete', id=j['id'])
+				_after('Deleted')
+		options.append(('Delete the %d downloaded (%s)' % (len(done), gb(size)), delete))
+	choice = dialog.select(title, [o[0] for o in options])
+	if choice >= 0:
+		options[choice][1]()
+
+
+def pause_toggle(params=None):
+	"""action=dl_pause: pause or resume every download."""
+	was = paused()
+	send('resume_all' if was else 'pause_all')
+	_after('Downloads resumed' if was else 'Downloads paused')
+
+
+_page = {'sig': None}
+
+
+def publish_page(force=False):
+	"""The Downloads tab's live lines and the running download's progress (Home properties); reloads its lists
+	when a download changes state (Kodi keeps the cursor on the same item: item paths never change)."""
+	from lumen import refresh
+	home = xbmcgui.Window(10000)
+	st = status()
+	jobs = st.get('jobs', [])
+	running = next((j for j in jobs if j['status'] in RUNNING), None)
+	waiting = sum(1 for j in jobs if j['status'] == 'queued')
+	failed = sum(1 for j in jobs if j['status'] == 'failed')
+	more = '  ·  %d more queued' % waiting if waiting else ''
+	if st.get('paused'):
+		now = 'Downloads paused' + ('  ·  %d waiting' % (waiting + (1 if running else 0)) if waiting or running else '')
+	elif running:
+		now = '%s  ·  %s%s' % (short_name(running), progress_label(running), more)
+	elif waiting:
+		now = 'Starting the next download…'
+	else:
+		now = 'Nothing downloading' + ('  ·  %d failed' % failed if failed else '')
+	on_disk = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in jobs)
+	free = int(st.get('free') or free_space())
+	disk = 'Downloads use %s  ·  %s free' % (gb(on_disk), gb(free))
+	if free < KEEP_FREE + (5 << 30):
+		disk += '  ·  [COLOR FFF59E0B]low on space: new downloads need %s free[/COLOR]' % gb(KEEP_FREE)
+	home.setProperty('lumen.dl.page.now', now)
+	home.setProperty('lumen.dl.page.disk', disk)
+	home.setProperty('lumen.dl.page.paused', 'true' if st.get('paused') else '')
+	home.setProperty('lumen.dl.page.queue', 'true' if st.get('paused') or waiting or running else '')
+	size, done = int((running or {}).get('size') or 0), int((running or {}).get('done') or 0)
+	home.setProperty('lumen.dl.active_id', running['id'] if running else '')
+	home.setProperty('lumen.dl.active_label', progress_label(running) if running else '')
+	home.setProperty('lumen.dl.active_step', 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0')
+	sig = refresh.downloads_signature()
+	if force or sig != _page['sig']:
+		_page['sig'] = sig
+		home.setProperty('lumen.dl.page_rev', '%d' % (time.time() * 10))

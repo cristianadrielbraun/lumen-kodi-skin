@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
 SS = 4  # supersampling for smooth edges
-GLASS = (686, 30, 482, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
-GLASS_WIDE = (110, 30, 1058, 84)  # same bar, grown left to hold the open search field
+GLASS = (686, 30, 558, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
+GLASS_WIDE = (110, 30, 1134, 84)  # same bar, grown left to hold the open search field
 
 
 def save(img, name):
@@ -68,6 +68,20 @@ def more_card(w, h):
 	return img
 
 
+def progress_steps(w, h, folder):
+	"""Live progress bar for the Downloads tab: one image per 2 % (p0.png .. p100.png); the skin picks the file
+	by a Home property, since Kodi's progress control can't read a window property as a number."""
+	os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+	for pct in range(0, 101, 2):
+		big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+		d = ImageDraw.Draw(big)
+		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), h * SS // 2, fill=(255, 255, 255, 64))
+		fill = round(w * SS * pct / 100.0)
+		if fill >= h * SS:
+			d.rounded_rectangle((0, 0, fill - 1, h * SS - 1), h * SS // 2, fill=(59, 130, 246, 255))
+		big.resize((w, h), Image.LANCZOS).save(os.path.join(OUT, folder, 'p%d.png' % pct))
+
+
 def badge_check(size):
 	"""Watched badge: white disc with a dark check mark."""
 	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
@@ -85,6 +99,18 @@ def icon_search(size, color):
 	w = round(s * 0.09)
 	d.ellipse((s * 0.2, s * 0.2, s * 0.62, s * 0.62), outline=color, width=w)
 	d.line((s * 0.57, s * 0.57, s * 0.8, s * 0.8), fill=color, width=w)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def icon_download(size, color):
+	"""The Home Downloads tab: arrow down into a tray, same stroke as the search icon."""
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	w = round(s * 0.09)
+	d.line((s * 0.5, s * 0.16, s * 0.5, s * 0.62), fill=color, width=w)
+	d.line([(s * 0.3, s * 0.43), (s * 0.5, s * 0.63), (s * 0.7, s * 0.43)], fill=color, width=w, joint='curve')
+	d.line([(s * 0.2, s * 0.62), (s * 0.2, s * 0.8), (s * 0.8, s * 0.8), (s * 0.8, s * 0.62)], fill=color, width=w, joint='curve')
 	return big.resize((size, size), Image.LANCZOS)
 
 
@@ -118,6 +144,7 @@ if __name__ == '__main__':
 	save(shadow(400, 225, 16, 40, 18, 170), 'shadow_landscape.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
+	progress_steps(640, 10, 'prog')
 	save(badge_check(36), 'badge_check.png')
 	save(ring(240, 350, 26, 4), 'ring_poster.png')
 	save(ring(420, 245, 26, 4), 'ring_landscape.png')
@@ -141,6 +168,7 @@ if __name__ == '__main__':
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')
 	save(pill.crop((32, 0, 64, 64)), 'pill_r.png')
 	save(icon_search(64, (255, 255, 255, 255)), 'icon_search.png')
+	save(icon_download(64, (255, 255, 255, 255)), 'icon_download.png')
 	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
 	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
 	print('textures written to', os.path.abspath(OUT))

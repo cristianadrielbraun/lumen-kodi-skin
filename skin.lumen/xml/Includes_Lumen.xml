@@ -567,6 +567,315 @@
 	</include>
 	<!-- Download state badge, drawn above the card's dim layer: green done (arrow into tray), blue pulsing downloading,
 	     dark with a clock queued, red "!" failed. Images: tools/make_badges.py -->
+	<!-- Body of the Home "Downloads" tab. Left: one entry per show season plus "Movies" (1160); right: that entry's
+	     downloads (1162); clicking either opens a menu of actions (plugin: dl_group_menu / dl_menu). Pause / resume
+	     all (1163 / 1164). Live while the tab is open: the Lumen service sets lumen.dl.page.* and, for the running
+	     download, lumen.dl.active_id / active_label / active_step (a progress image: Kodi's progress control can't
+	     read a window property) every second (downloads.publish_page). The lists reload when a download changes
+	     state (lumen.dl.page_rev); Kodi keeps the cursor on the same item since item paths never change. -->
+	<include name="L_DownloadsBody">
+		<!-- Header: what is happening now (+ live bar), disk space -->
+		<control type="label">
+			<left>80</left>
+			<top>150</top>
+			<width>1300</width>
+			<height>36</height>
+			<font>L_Meta</font>
+			<textcolor>E6FFFFFF</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.dl.page.now)]</label>
+		</control>
+		<control type="image">
+			<left>80</left>
+			<top>196</top>
+			<width>640</width>
+			<height>10</height>
+			<texture>lumen/prog/$INFO[Window(Home).Property(lumen.dl.active_step)].png</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.active_id))</visible>
+		</control>
+		<control type="label">
+			<left>80</left>
+			<top>218</top>
+			<width>1300</width>
+			<height>32</height>
+			<font>L_Small</font>
+			<textcolor>99FFFFFF</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.dl.page.disk)]</label>
+		</control>
+
+		<!-- Pause / resume every download -->
+		<control type="grouplist" id="1165">
+			<left>1140</left>
+			<top>150</top>
+			<width>700</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<align>right</align>
+			<onup>9004</onup>
+			<ondown>1160</ondown>
+			<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)</visible>
+			<control type="button" id="1163">
+				<width>auto</width>
+				<height>64</height>
+				<label>Pause downloads</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.dl.page.paused))</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
+			</control>
+			<control type="button" id="1164">
+				<width>auto</width>
+				<height>64</height>
+				<label>Resume downloads</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.paused),true)</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
+			</control>
+		</control>
+
+		<!-- Nothing yet -->
+		<control type="label">
+			<left>80</left>
+			<top>310</top>
+			<width>1760</width>
+			<height>40</height>
+			<font>L_Meta</font>
+			<textcolor>99FFFFFF</textcolor>
+			<label>No downloads yet. Use Download on a movie or episode page, or the season button on a show page.</label>
+			<visible>!Integer.IsGreater(Container(1160).NumItems,0) + !Container(1160).IsUpdating</visible>
+		</control>
+
+		<!-- Left: show seasons and Movies -->
+		<control type="list" id="1160">
+			<left>60</left>
+			<top>280</top>
+			<width>660</width>
+			<height>780</height>
+			<orientation>vertical</orientation>
+			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
+			<onright>1162</onright>
+			<onback>SetFocus(9004)</onback>
+			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
+			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<content>plugin://plugin.video.lumen/?action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
+			<itemlayout width="660" height="140">
+				<control type="image">
+					<left>4</left>
+					<top>6</top>
+					<width>652</width>
+					<height>128</height>
+					<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
+					<visible>!Control.HasFocus(1160) + String.IsEqual(ListItem.Property(group),Container(1160).ListItem.Property(group))</visible>
+				</control>
+				<control type="image">
+					<left>24</left>
+					<top>16</top>
+					<width>72</width>
+					<height>108</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
+				<control type="label">
+					<left>152</left>
+					<top>22</top>
+					<width>480</width>
+					<height>40</height>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>112</left>
+					<top>70</top>
+					<width>520</width>
+					<height>34</height>
+					<font>L_Small</font>
+					<textcolor>99FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="660" height="140">
+				<control type="image">
+					<left>4</left>
+					<top>6</top>
+					<width>652</width>
+					<height>128</height>
+					<texture border="32" colordiffuse="FFD4D4D8">lumen/pill.png</texture>  <!-- light grey, not full white -->
+					<visible>Control.HasFocus(1160)</visible>
+				</control>
+				<control type="image">
+					<left>4</left>
+					<top>6</top>
+					<width>652</width>
+					<height>128</height>
+					<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
+					<visible>!Control.HasFocus(1160)</visible>
+				</control>
+				<control type="image">
+					<left>24</left>
+					<top>16</top>
+					<width>72</width>
+					<height>108</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
+				<control type="label">
+					<left>152</left>
+					<top>22</top>
+					<width>480</width>
+					<height>40</height>
+					<font>L_MenuFocus</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(1160)</visible>
+				</control>
+				<control type="label">
+					<left>152</left>
+					<top>22</top>
+					<width>480</width>
+					<height>40</height>
+					<font>L_MenuFocus</font>
+					<textcolor>FF141418</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(1160)</visible>
+				</control>
+				<control type="label">
+					<left>112</left>
+					<top>70</top>
+					<width>520</width>
+					<height>34</height>
+					<font>L_Small</font>
+					<textcolor>99FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>!Control.HasFocus(1160)</visible>
+				</control>
+				<control type="label">
+					<left>112</left>
+					<top>70</top>
+					<width>520</width>
+					<height>34</height>
+					<font>L_Small</font>
+					<textcolor>B3141418</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>Control.HasFocus(1160)</visible>
+				</control>
+			</focusedlayout>
+		</control>
+
+		<!-- Right: the selected entry's downloads -->
+		<control type="list" id="1162">
+			<left>740</left>
+			<top>280</top>
+			<width>1140</width>
+			<height>780</height>
+			<orientation>vertical</orientation>
+			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
+			<onleft>1160</onleft>
+			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
+			<onback>1160</onback>
+			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<content>plugin://plugin.video.lumen/?action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
+			<itemlayout width="1140" height="128">
+				<include>L_DlPageItem</include>
+			</itemlayout>
+			<focusedlayout width="1140" height="128">
+				<control type="image">
+					<left>4</left>
+					<top>4</top>
+					<width>1132</width>
+					<height>120</height>
+					<texture border="32" colordiffuse="26FFFFFF">lumen/pill.png</texture>
+					<visible>Control.HasFocus(1162)</visible>
+				</control>
+				<include>L_DlPageItem</include>
+			</focusedlayout>
+		</control>
+	</include>
+
+	<!-- One download on the Downloads tab: still, badges, title, status; the running download's
+	     status and bar come live from Home properties, a paused one shows a still bar of what it has. -->
+	<include name="L_DlPageItem">
+		<control type="image">
+			<left>18</left>
+			<top>14</top>
+			<width>178</width>
+			<height>100</height>
+			<texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+		</control>
+		<control type="image">
+			<left>18</left>
+			<top>14</top>
+			<width>178</width>
+			<height>100</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+		</control>
+		<include content="L_DlBadge"><param name="left" value="24" /><param name="top" value="20" /><param name="es_left" value="58" /></include>
+		<control type="label">
+			<left>222</left>
+			<top>16</top>
+			<width>890</width>
+			<height>40</height>
+			<font>L_Menu</font>
+			<textcolor>E6FFFFFF</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>222</left>
+			<top>58</top>
+			<width>890</width>
+			<height>32</height>
+			<font>L_Small</font>
+			<textcolor>99FFFFFF</textcolor>
+			<label>$INFO[ListItem.Label2]</label>
+			<visible>!String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))</visible>
+		</control>
+		<control type="label">
+			<left>222</left>
+			<top>58</top>
+			<width>890</width>
+			<height>32</height>
+			<font>L_Small</font>
+			<textcolor>FF93C5FD</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.dl.active_label)]</label>
+			<visible>String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))</visible>
+		</control>
+		<control type="image">
+			<left>222</left>
+			<top>98</top>
+			<width>640</width>
+			<height>10</height>
+			<texture>lumen/prog/$INFO[Window(Home).Property(lumen.dl.active_step)].png</texture>
+			<visible>String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))</visible>
+		</control>
+		<control type="image">
+			<left>222</left>
+			<top>98</top>
+			<width>640</width>
+			<height>10</height>
+			<texture>lumen/prog/$INFO[ListItem.Property(step)].png</texture>
+			<visible>!String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id)) + String.IsEqual(ListItem.Property(download),queued) + !String.IsEqual(ListItem.Property(step),p0)</visible>
+		</control>
+	</include>
+
 	<include name="L_DlBadge">
 		<param name="size">30</param>
 		<param name="es_left">0</param>

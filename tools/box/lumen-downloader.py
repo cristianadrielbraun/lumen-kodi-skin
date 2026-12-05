@@ -11,11 +11,13 @@ Protocol (single writer per file):
     {"cmd": "add_many", "jobs": [...]}               several adds at once (a season)
     {"cmd": "relink", "id", "url", "headers"}        a fresh link for a job in status relink
     {"cmd": "relink_failed", "id"}                   no link could be had: the job fails
+    {"cmd": "pause_all"} / {"cmd": "resume_all"}     hold every download (kept across restarts) / carry on
+    {"cmd": "front", "id": ...}                      download this one next (moves it ahead of the queue)
   A job without url (season episodes) or whose link expired goes to status "relink" and keeps its queue slot;
   the Lumen service in Kodi asks POV for a new link (job["relink"] = {debrid, link}) and sends it back.
 - This service owns JOBS (its state) and publishes STATUS for Kodi to read (atomic replace):
     {"updated": epoch, "free": bytes, "jobs": [{id, title, media, tmdb_id, season, episode, dest, size, done,
-     status: queued|downloading|done|failed, error, speed}]}
+     status: queued|downloading|done|failed, error, speed}], "paused": bool}
 
 Downloads go to ROOT/<dest>.part with HTTP Range resume, then are renamed. While Kodi plays (Lumen heartbeat),
 downloads pause and resume afterwards. Network errors retry with backoff;
@@ -39,6 +41,7 @@ JOBS = os.path.join(STATE, 'jobs.json')
 STATUS = os.path.join(STATE, 'status.json')
 LOG = '/storage/.lumen/logs/downloads.log'
 HEARTBEAT = '/storage/.lumen/heartbeat.json'  # written by the Lumen service: is Kodi playing?
+PAUSED = os.path.join(STATE, 'paused')  # exists while the user paused all downloads
 
 TICK = 1  # also how often STATUS is rewritten (live progress on the info pages)
 CHUNK = 1 << 20
@@ -74,7 +77,8 @@ def save():
 		free = shutil.disk_usage(ROOT).free
 		public = [{k: j.get(k) for k in ('id', 'title', 'media', 'tmdb_id', 'season', 'episode', 'dest', 'size',
 		                                 'done', 'status', 'error', 'speed', 'added', 'finished', 'relink')} for j in snapshot]
-		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': ROOT, 'jobs': public})
+		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': ROOT, 'jobs': public,
+		                    'paused': user_paused()})
 
 
 def find(job_id):
@@ -155,6 +159,21 @@ def handle_inbox():
 				if cmd == 'delete' or job['status'] != 'done':
 					remove_files(job)
 				log('%s %s' % (cmd, job['id']))
+			elif cmd == 'pause_all':
+				open(PAUSED, 'w').close()
+				log('paused all')
+			elif cmd == 'resume_all':
+				if os.path.exists(PAUSED):
+					os.remove(PAUSED)
+				log('resumed all')
+			elif cmd == 'front':
+				job = find(req.get('id'))
+				if job and job['status'] in ('queued', 'failed'):
+					jobs.remove(job)
+					jobs.insert(0, job)
+					if job['status'] == 'failed':
+						job.update(status='queued', error='', _attempt=0)
+					log('next: %s' % job['id'])
 			elif cmd == 'retry':
 				job = find(req.get('id'))
 				if job and job['status'] == 'failed':
@@ -196,6 +215,10 @@ class Paused(Exception):
 	pass
 
 
+def user_paused():
+	return os.path.exists(PAUSED)
+
+
 def playing():
 	"""Kodi is playing something (fresh heartbeat says so): never compete with a stream for the Wi-Fi."""
 	try:
@@ -227,6 +250,10 @@ def download(job):
 			with open(part, mode) as f:
 				last = 0
 				while job['id'] not in cancelled:
+					if user_paused():  # back in the queue; its partial file resumes later
+						job.update(status='queued', speed=0, error='')
+						log('held %s at %d MB' % (job['id'], have >> 20))
+						return
 					if playing():
 						raise Paused()
 					chunk = resp.read(CHUNK)
@@ -300,6 +327,11 @@ def run_job(job):
 
 def start_workers():
 	with lock:
+		if user_paused():
+			for j in jobs:  # a link that arrived while paused: wait in the queue (it keeps its url)
+				if j['status'] == 'downloading' and j['id'] not in workers:
+					j['status'] = 'queued'
+			return
 		running = [j for j in jobs if j['status'] in ('downloading', 'relink')]  # relink keeps its slot
 		for j in jobs:
 			if len(running) >= CONCURRENT:

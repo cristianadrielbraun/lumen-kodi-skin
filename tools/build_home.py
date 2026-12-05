@@ -14,11 +14,12 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 
 ROWS_TOP = 530
-GLASS = (686, 30, 482, 84)  # x, y, w, h; keep in sync with make_textures.py
-GLASS_WIDE = (110, 30, 1058, 84)  # grown left while search is focused
+GLASS = (686, 30, 558, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
+GLASS_WIDE = (110, 30, 1134, 84)  # grown left while search is focused
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
-TABS = ((9002, 770, 168, 'Movies', 'movies', 1100), (9003, 950, 208, 'TV Shows', 'tv', 1200))
+TABS = ((9002, 770, 168, 'Movies', 'movies', 1100), (9003, 950, 208, 'TV Shows', 'tv', 1200),
+        (9004, 1170, 64, 'icon_download.png', 'downloads', 1160))  # an icon (a .png label); body: L_DownloadsBody
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
@@ -87,6 +88,8 @@ def build():
 	w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.page))">SetProperty(lumen.page,movies,home)</onload>')
 	for p in ps:
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + PAGE % p['page']), p['tab']))
+	w('\t<onload condition="%s">SetFocus(9004)</onload>' % escape(first + ' + ' + PAGE % 'downloads'))
+	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'downloads'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
 	w('\t<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>')
 	w('\t<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>')
@@ -134,6 +137,13 @@ def build():
 		w('\t\t\t\t</control>')
 		w('\t\t\t</control>')
 		w('\t\t</control>')
+
+	w('\t\t<!-- Page: downloads -->')
+	w('\t\t<control type="group">')
+	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'downloads'))
+	w('\t\t\t<include>L_PageAnimation</include>')
+	w('\t\t\t<include>L_DownloadsBody</include>')
+	w('\t\t</control>')
 
 	x.extend(top_bar())
 	w('\t</controls>')
@@ -195,30 +205,38 @@ def top_bar_background(ps):
 def tab_highlight():
 	"""One highlight sliding between the tabs, made of three pieces that never overlap (overlapping
 	translucent pieces look darker/brighter than the rest while fading): left cap and right cap slide with
-	the tabs' edges; the middle bar does a single horizontal zoom about a point chosen so its edges stay
-	glued to the caps for the whole move (same tween progress for all three)."""
-	(_, x1, w1, _, _, _), (tv_id, x2, w2, _, _, _) = TABS
+	the tabs' edges; the middle bar zooms horizontally about a point chosen so its edges stay glued to the caps.
+	Drawn at the first tab, then chained: step i moves it from tab i-1 to tab i and stays applied for every tab
+	from i on, so going to a neighbouring tab runs exactly one step (two zooms running at once, one reversing,
+	multiply and throw the middle bar off). Kodi applies the last listed animation first, so the steps are
+	listed last-to-first."""
 	r = 32
-	dl, dr = x2 - x1, (x2 + w2) - (x1 + w1)
-	m1, m2 = x1 + r, x1 + w1 - r  # middle bar edges at the first tab
-	k = (m2 - m1 + dr - dl) / float(m2 - m1)  # width ratio second/first
-	c = (m1 + dl - m1 * k) / (1 - k)  # zoom centre that maps m1 -> m1+dl and m2 -> m2+dr
+	anim = '<animation effect="%s" %s time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>'
+	steps = []
+	for i in range(1, len(TABS)):
+		(_, xa, wa, _, _, _), (_, xb, wb, _, _, _) = TABS[i - 1], TABS[i]
+		cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
+		dl, dr = xb - xa, (xb + wb) - (xa + wa)
+		m1, m2 = xa + r, xa + wa - r  # middle bar edges at tab i-1
+		k = (m2 - m1 + dr - dl) / float(m2 - m1)  # its width ratio tab i / tab i-1
+		middle = anim % ('slide', 'end="%d,0"' % dl, cond) if abs(k - 1) < 1e-6 else \
+			anim % ('zoom', 'start="100,100" end="%.3f,100" center="%.2f,72"' % (k * 100, (m1 + dl - m1 * k) / (1 - k)), cond)
+		steps.append((anim % ('slide', 'end="%d,0"' % dl, cond), middle, anim % ('slide', 'end="%d,0"' % dr, cond)))
+	left, middle, right = (''.join(st[j] for st in reversed(steps)) for j in range(3))
+	(_, x1, w1, _, _, _) = TABS[0]
+	m1, m2 = x1 + r, x1 + w1 - r
 	out = []
-	for name, hidden, color, at_tv in (
+	for name, hidden, color in (
 		# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
 		# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
-		('focused', '!ControlGroup(9000).HasFocus()', 'FFFFFFFF', 'String.IsEqual(Window(Home).Property(lumen.page),tv)'),
-		('current page', 'ControlGroup(9000).HasFocus() | %s | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH,
-			'FF4A4A52', 'String.IsEqual(Window(Home).Property(lumen.page),tv)'),
+		('focused', '!ControlGroup(9000).HasFocus()', 'FFFFFFFF'),
+		('current page', 'ControlGroup(9000).HasFocus() | %s | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
 	):
-		cond = escape(at_tv)
-		anim = '<animation effect="%s" %s time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>'
 		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)
 		out.append('\t\t\t<control type="group">%s' % fade_out(hidden))
-		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, anim % ('slide', 'end="%d,0"' % dl, cond)))
-		out.append('\t\t\t\t' + image(m1, 40, m2 - m1, 64, 'white.png', color,
-		           anim % ('zoom', 'start="100,100" end="%.3f,100" center="%.2f,72"' % (k * 100, c), cond)))
-		out.append('\t\t\t\t' + image(m2, 40, r, 64, 'pill_r.png', color, anim % ('slide', 'end="%d,0"' % dr, cond)))
+		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left))
+		out.append('\t\t\t\t' + image(m1, 40, m2 - m1, 64, 'white.png', color, middle))
+		out.append('\t\t\t\t' + image(m2, 40, r, 64, 'pill_r.png', color, right))
 		out.append('\t\t\t</control>')
 	return out
 
@@ -251,16 +269,21 @@ def top_bar():
 	w('</control>')
 	out.extend(tab_highlight())
 	# tabs: invisible buttons for focus; labels drawn separately so white/dark text can crossfade
-	(_, x1, w1, _, _, _), (_, x2, _, _, _, _) = TABS
+	(_, x1, w1, _, _, _), (_, x2, _, _, _, _) = TABS[:2]
 	w('<control type="grouplist" id="9000"><left>%d</left><top>40</top><width>800</width><height>64</height>'
 	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
 	for tid, _, width, label, page, rows in TABS:
-		w('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
-		  '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>'
-		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus><onclick>SetFocus(%d)</onclick><ondown>%d</ondown></control>' % (tid, width, page, rows, rows))
+		live = '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>' if page == 'downloads' else ''
+		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
+		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
+		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus><onclick>SetFocus(%d)</onclick><ondown>%d</ondown></control>' % (rows, rows))
 	w('</control>')
 	for tid, left, width, label, _, _ in TABS:
 		for color, hidden in (('E6FFFFFF', 'Control.HasFocus(%d)' % tid), (DARK, '!Control.HasFocus(%d)' % tid)):
+			if label.endswith('.png'):  # icon tab, drawn like the search icon
+				w(image(left + (width - 36) // 2, 54, 36, 36, label, color,
+				        fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"')))
+				continue
 			w('<control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><align>center</align><aligny>center</aligny>'
 			  '<font>L_Menu</font><textcolor>%s</textcolor><label>%s</label>%s</control>' % (left, width, color, label,
 			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"')))
@@ -269,7 +292,7 @@ def top_bar():
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
 	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>%d</onleft>' % TABS[-1][0])
-	for page, rows in (('movies', 1100), ('tv', 1200), ('search', 1300)):
+	for page, rows in (('movies', 1100), ('tv', 1200), ('downloads', 1160), ('search', 1300)):
 		w('\t<ondown condition="String.IsEqual(Window(Home).Property(lumen.page),%s)">%d</ondown>' % (page, rows))
 	w('</control>')
 	out.append('\t\t</control>')
