@@ -315,6 +315,12 @@ def retry(params):
 	xbmcgui.Dialog().notification('Lumen', 'Retrying', xbmcgui.NOTIFICATION_INFO, 2000, False)
 
 
+def _clock(seconds):
+	seconds = int(seconds)
+	return '%d:%02d:%02d' % (seconds // 3600, seconds % 3600 // 60, seconds % 60) if seconds >= 3600 else \
+		'%d:%02d' % (seconds // 60, seconds % 60)
+
+
 def _duration(seconds):
 	if seconds < 60:
 		return 'under a min left'
@@ -389,16 +395,82 @@ def start(params):
 	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
 
 
+RESUME_FILE = os.path.join(STATE, 'resume.json')
+
+
+def remember(play):
+	"""Called by the service's player monitor when playback stops (any source): keep where a title with a
+	download stopped, so playing it from disk can resume straight away. Watched (80 %+) or barely started (under
+	1 %) clears it."""
+	key = job_id(play['media'], play['tmdb'], play.get('season'), play.get('episode'))
+	if key not in index():
+		return
+	try:
+		with open(RESUME_FILE) as f:
+			data = json.load(f)
+	except (OSError, ValueError):
+		data = {}
+	if 1 <= play.get('percent', 0) < 80:
+		data[key] = {'percent': round(play['percent'], 2), 'total': int(play.get('total') or 0), 'time': int(time.time())}
+	else:
+		data.pop(key, None)
+	with open(RESUME_FILE + '.tmp', 'w') as f:
+		json.dump(data, f)
+	os.replace(RESUME_FILE + '.tmp', RESUME_FILE)
+
+
+def resume_point(job):
+	"""(percent, seconds or 0) where the last play of this title stopped; (0, 0) if not started or watched.
+	Lumen's own record from the last stop first, then POV's progress records, then Continue Watching."""
+	try:
+		with open(RESUME_FILE) as f:
+			mine = json.load(f).get(job['id'])
+	except (OSError, ValueError):
+		mine = None
+	if mine:
+		return mine['percent'], mine['percent'] * mine['total'] / 100.0
+	return resume_percent(job), 0
+
+
+def resume_percent(job):
+	"""How far into this title the last play got (0 if not started or already watched): POV's progress records,
+	then Lumen's Continue Watching entry (updated first after a stop, see tracking.confirm)."""
+	from lumen import show
+	if job['media'] == 'episode':
+		watched, progress = show._history(job['tmdb_id'])
+		key = (int(job['season']), int(job['episode']))
+		if key in watched:
+			return 0
+		if progress.get(key):
+			return progress[key]
+		entry = show._continue_entry(PROFILE, job['tmdb_id']) or {}
+		if entry.get('resume') and entry.get('season') == key[0] and entry.get('episode') == key[1] and entry['resume'][1]:
+			return 100.0 * entry['resume'][0] / entry['resume'][1]
+		return 0
+	try:
+		with open(os.path.join(PROFILE, 'widgets', 'movies_continue.json'), encoding='utf-8') as f:
+			items = json.load(f)['items']
+	except (OSError, ValueError, KeyError):
+		return 0
+	item = next((i for i in items if str(i['meta']['tmdb_id']) == str(job['tmdb_id'])), {})
+	resume = item.get('resume') or [0, 0]
+	return 100.0 * resume[0] / resume[1] if resume[1] else 0
+
+
 def play(params):
 	"""action=dl_play: play a downloaded file, tagged with its TMDb id so watched / resume sync like a POV play."""
 	job = index().get(params.get('id'))
 	if not job or job.get('status') != 'done':
 		xbmcgui.Dialog().notification('Lumen', 'Download not found', xbmcgui.NOTIFICATION_WARNING, 2500)
 		return
-	li = xbmcgui.ListItem(job['title'], offscreen=True)
+	title = job['title']
+	if job['media'] == 'episode':  # the player shows the episode's name, the show's under it
+		title = _episodes(job['tmdb_id'], job['season']).get(int(job['episode']), ('', ''))[0] or \
+			'Episode %d' % int(job['episode'])
+	li = xbmcgui.ListItem(title, offscreen=True)
 	tag = li.getVideoInfoTag()
 	tag.setMediaType(job['media'])
-	tag.setTitle(job['title'])
+	tag.setTitle(title)
 	tag.setUniqueIDs({'tmdb': str(job['tmdb_id'])}, 'tmdb')
 	if job['media'] == 'episode':
 		tag.setTvShowTitle(job['title'])
@@ -408,6 +480,16 @@ def play(params):
 		percent = float(params.get('percent') or 0)
 	except ValueError:
 		percent = 0
+	seconds = 0
+	if not percent:
+		percent, seconds = resume_point(job)
+	if 0 < percent < 95:  # ask, like Kodi does
+		where = _clock(seconds) if seconds else '%d%%' % percent
+		choice = xbmcgui.Dialog().contextmenu(['Resume from %s' % where, 'Play from the beginning'])
+		if choice < 0:
+			return
+		if choice == 1:
+			percent = 0
 	if 0 < percent < 95:
 		li.setProperty('StartPercent', str(percent))
 	xbmc.Player().play(local_path(job), li)

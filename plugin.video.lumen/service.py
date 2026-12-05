@@ -57,6 +57,7 @@ class Player(xbmc.Player):
 		try:
 			if self.play and self.isPlayingVideo() and self.getTotalTime() > 0:
 				self.play['percent'] = self.getTime() / self.getTotalTime() * 100
+				self.play['total'] = self.getTotalTime()
 		except RuntimeError:
 			pass
 
@@ -67,6 +68,11 @@ class Player(xbmc.Player):
 		if play:
 			if ended:
 				play['percent'] = 100.0
+			try:  # where to resume a downloaded copy, right away (MDBList's copy comes back a minute later)
+				from lumen import downloads
+				downloads.remember(play)
+			except Exception as e:
+				refresh.log('resume point not saved: %s' % e, xbmc.LOGWARNING)
 			play['due'] = now + CONFIRM_AFTER
 			self.service.confirm_queue.append(play)
 
