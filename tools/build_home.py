@@ -256,7 +256,8 @@ def top_bar():
 	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
 	for tid, _, width, label, page, rows in TABS:
 		w('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
-		  '<onfocus>SetProperty(lumen.page,%s,home)</onfocus><onclick>SetFocus(%d)</onclick><ondown>%d</ondown></control>' % (tid, width, page, rows, rows))
+		  '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>'
+		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus><onclick>SetFocus(%d)</onclick><ondown>%d</ondown></control>' % (tid, width, page, rows, rows))
 	w('</control>')
 	for tid, left, width, label, _, _ in TABS:
 		for color, hidden in (('E6FFFFFF', 'Control.HasFocus(%d)' % tid), (DARK, '!Control.HasFocus(%d)' % tid)):

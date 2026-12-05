@@ -1,196 +1,300 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+	<!-- Lumen select dialog: dark rounded panel over a dimmed screen, pill rows, panel height fits the item count
+	     (up to 8 rows, then it scrolls) and stays centered. Ids as Kodi expects: 1 header, 3 list, 6 detailed
+	     list (with thumbs), 5 OK and 8 extra button (multi-select / add-on dialogs; Back cancels). -->
 	<include name="DefaultDialogSelectLayout">
+		<control type="image">
+			<left>-200</left>
+			<top>-200</top>
+			<width>2320</width>
+			<height>1480</height>
+			<texture colordiffuse="B3000000">lumen/white.png</texture>
+		</control>
 		<control type="group">
-			<centertop>50%</centertop>
-			<centerleft>50%</centerleft>
-			<height>750</height>
-			<width>1220</width>
-			<include content="DialogBackgroundCommons">
-				<param name="width" value="1220" />
-				<param name="height" value="750" />
-				<param name="header_label" value="" />
-				<param name="header_id" value="1" />
-			</include>
-			<control type="image">
+			<left>480</left>
+			<top>176</top>
+			<animation effect="slide" end="0,266" time="0" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,228" time="0" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,190" time="0" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,152" time="0" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,114" time="0" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,76" time="0" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,38" time="0" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
+			<control type="group">
+				<control type="image">
+					<width>960</width>
+					<height>728</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>![Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)]</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>196</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>272</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>348</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>424</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>500</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>576</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)</visible>
+				</control>
+				<control type="image">
+					<width>960</width>
+					<height>652</height>
+					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<visible>Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)</visible>
+				</control>
+			</control>
+			<control type="label" id="1">
+				<left>28</left>
+				<top>24</top>
+				<width>904</width>
+				<height>56</height>
+				<font>L_Header</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<aligny>center</aligny>
+			</control>
+				<control type="list" id="3">
+					<left>28</left>
+					<top>104</top>
+					<width>904</width>
+					<height>608</height>
+					<onup>3</onup>
+					<ondown>3</ondown>
+					<onright>9001</onright>
+					<onleft>9001</onleft>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout width="904" height="76">
+						
+						<control type="label">
+							<left>24</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>DDFFFFFF</textcolor>
+							
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>574</left>
+							<width>300</width>
+							<height>64</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!ListItem.IsSelected</visible>
+						</control>
+						<!-- multi-select: ticked items get the check badge -->
+						<control type="group">
+							<left>852</left>
+							<top>12</top>
+							<visible>ListItem.IsSelected</visible>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="D9FFFFFF">lumen/disc.png</texture></control>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FF141418">lumen/tick.png</texture></control>
+						</control>
+					</itemlayout>
+					<focusedlayout width="904" height="76">
+						<control type="image">
+							<width>904</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
+							<visible>Control.HasFocus(3)</visible>
+						</control>
+						<control type="image">
+							<width>904</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="FF3A3A40">lumen/pill.png</texture>
+							<visible>!Control.HasFocus(3)</visible>
+						</control>
+						
+						<control type="label">
+							<left>24</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>FF141418</textcolor>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>574</left>
+							<width>300</width>
+							<height>64</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>99141418</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!ListItem.IsSelected</visible>
+						</control>
+						<!-- multi-select: ticked items get the check badge -->
+						<control type="group">
+							<left>852</left>
+							<top>12</top>
+							<visible>ListItem.IsSelected</visible>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FF141418">lumen/disc.png</texture></control>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FFFFFFFF">lumen/tick.png</texture></control>
+						</control>
+					</focusedlayout>
+				</control>
+				<control type="list" id="6">
+					<left>28</left>
+					<top>104</top>
+					<width>904</width>
+					<height>608</height>
+					<onup>6</onup>
+					<ondown>6</ondown>
+					<onright>9001</onright>
+					<onleft>9001</onleft>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout width="904" height="76">
+						<control type="image"><left>12</left><top>6</top><width>52</width><height>52</height><aspectratio>keep</aspectratio><texture>$INFO[ListItem.Art(thumb)]</texture></control>
+						<control type="label">
+							<left>80</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>DDFFFFFF</textcolor>
+							
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>574</left>
+							<width>300</width>
+							<height>64</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!ListItem.IsSelected</visible>
+						</control>
+						<!-- multi-select: ticked items get the check badge -->
+						<control type="group">
+							<left>852</left>
+							<top>12</top>
+							<visible>ListItem.IsSelected</visible>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="D9FFFFFF">lumen/disc.png</texture></control>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FF141418">lumen/tick.png</texture></control>
+						</control>
+					</itemlayout>
+					<focusedlayout width="904" height="76">
+						<control type="image">
+							<width>904</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
+							<visible>Control.HasFocus(6)</visible>
+						</control>
+						<control type="image">
+							<width>904</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="FF3A3A40">lumen/pill.png</texture>
+							<visible>!Control.HasFocus(6)</visible>
+						</control>
+						<control type="image"><left>12</left><top>6</top><width>52</width><height>52</height><aspectratio>keep</aspectratio><texture>$INFO[ListItem.Art(thumb)]</texture></control>
+						<control type="label">
+							<left>80</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>FF141418</textcolor>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>574</left>
+							<width>300</width>
+							<height>64</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>99141418</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+							<visible>!ListItem.IsSelected</visible>
+						</control>
+						<!-- multi-select: ticked items get the check badge -->
+						<control type="group">
+							<left>852</left>
+							<top>12</top>
+							<visible>ListItem.IsSelected</visible>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FF141418">lumen/disc.png</texture></control>
+							<control type="image"><width>40</width><height>40</height><texture colordiffuse="FFFFFFFF">lumen/tick.png</texture></control>
+						</control>
+					</focusedlayout>
+				</control>
+			<control type="grouplist" id="9001">
 				<left>0</left>
-				<top>80</top>
-				<width>920</width>
-				<bottom>2</bottom>
-				<texture border="40">buttons/dialogbutton-nofo.png</texture>
-			</control>
-			<control type="list" id="3">
-				<left>20</left>
-				<top>100</top>
-				<width>880</width>
-				<bottom>20</bottom>
-				<onup>3</onup>
-				<ondown>3</ondown>
-				<onleft>9001</onleft>
-				<onright>61</onright>
-				<pagecontrol>61</pagecontrol>
-				<scrolltime>200</scrolltime>
-				<include content="DefaultSimpleListLayout">
-					<param name="width" value="880" />
-					<param name="list_id" value="3" />
-				</include>
-			</control>
-			<control type="list" id="6">
-				<left>20</left>
-				<top>100</top>
-				<width>880</width>
-				<bottom>20</bottom>
-				<onup>6</onup>
-				<ondown>6</ondown>
-				<onleft>9001</onleft>
-				<onright>61</onright>
-				<pagecontrol>61</pagecontrol>
-				<scrolltime>200</scrolltime>
-				<itemlayout height="125" width="880">
-					<control type="image">
-						<left>12</left>
-						<top>7</top>
-						<width>110</width>
-						<height>110</height>
-						<texture>$VAR[InfoWallThumbVar]</texture>
-						<aspectratio>keep</aspectratio>
-						<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
-					</control>
-					<control type="image">
-						<left>27</left>
-						<top>22</top>
-						<width>80</width>
-						<height>80</height>
-						<aspectratio align="top">keep</aspectratio>
-						<aligny>center</aligny>
-						<texture>icons/pvr/timers/recording.png</texture>
-						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
-					</control>
-					<control type="image">
-						<left>27</left>
-						<top>22</top>
-						<width>80</width>
-						<height>80</height>
-						<aspectratio align="top">keep</aspectratio>
-						<aligny>center</aligny>
-						<texture>icons/pvr/timers/bell.png</texture>
-						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
-					</control>
-					<control type="label">
-						<left>135</left>
-						<top>0</top>
-						<right>20</right>
-						<height>60</height>
-						<font>font14</font>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-					</control>
-					<control type="textbox">
-						<left>135</left>
-						<top>50</top>
-						<right>20</right>
-						<height>67</height>
-						<font>font12</font>
-						<textcolor>grey</textcolor>
-						<label>$INFO[ListItem.Label2]</label>
-					</control>
-				</itemlayout>
-				<focusedlayout height="125" width="880">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<right>0</right>
-						<bottom>0</bottom>
-						<texture colordiffuse="button_focus">lists/focus.png</texture>
-						<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
-					</control>
-					<control type="image">
-						<left>12</left>
-						<top>7</top>
-						<width>110</width>
-						<height>110</height>
-						<texture>$VAR[InfoWallThumbVar]</texture>
-						<aspectratio>keep</aspectratio>
-						<visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
-					</control>
-					<control type="image">
-						<left>27</left>
-						<top>22</top>
-						<width>80</width>
-						<height>80</height>
-						<aspectratio align="top">keep</aspectratio>
-						<aligny>center</aligny>
-						<texture>icons/pvr/timers/recording.png</texture>
-						<visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
-					</control>
-					<control type="image">
-						<left>27</left>
-						<top>22</top>
-						<width>80</width>
-						<height>80</height>
-						<aspectratio align="top">keep</aspectratio>
-						<aligny>center</aligny>
-						<texture>icons/pvr/timers/bell.png</texture>
-						<visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
-					</control>
-					<control type="label">
-						<left>135</left>
-						<top>0</top>
-						<right>20</right>
-						<height>60</height>
-						<aligny>center</aligny>
-						<scroll>true</scroll>
-						<font>font14</font>
-						<label>$INFO[ListItem.Label]</label>
-					</control>
-					<control type="textbox">
-						<left>135</left>
-						<top>50</top>
-						<right>20</right>
-						<height>67</height>
-						<font>font12</font>
-						<label>$INFO[ListItem.Label2]</label>
-					</control>
-				</focusedlayout>
-			</control>
-			<control type="scrollbar" id="61">
-				<left>910</left>
-				<top>100</top>
-				<width>12</width>
-				<bottom>20</bottom>
+				<top>748</top>
+				<width>960</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>16</itemgap>
+				<animation effect="slide" end="0,-532" time="0" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-456" time="0" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-380" time="0" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-304" time="0" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-228" time="0" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-152" time="0" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-76" time="0" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
+				<onup condition="Control.IsVisible(3)">3</onup>
+				<onup condition="Control.IsVisible(6)">6</onup>
 				<onleft condition="Control.IsVisible(3)">3</onleft>
 				<onleft condition="Control.IsVisible(6)">6</onleft>
-				<onright>9001</onright>
-				<orientation>vertical</orientation>
-			</control>
-			<control type="label">
-				<left>925</left>
-				<bottom>10</bottom>
-				<width>275</width>
-				<height>35</height>
-				<font>font12</font>
-				<align>right</align>
-				<textcolor>grey</textcolor>
-				<label>$VAR[SelectLabel]</label>
-			</control>
-			<control type="grouplist" id="9001">
-				<left>920</left>
-				<top>80</top>
-				<onleft>61</onleft>
-				<itemgap>dialogbuttons_itemgap</itemgap>
-				<onright>3</onright>
-				<include content="DefaultDialogButton">
-					<param name="id" value="5" />
-					<param name="label" value="" />
-				</include>
-				<include content="DefaultDialogButton">
-					<param name="id" value="8" />
-					<param name="label" value="" />
-				</include>
-				<include content="DefaultDialogButton">
-					<param name="id" value="7" />
-					<param name="label" value="$LOCALIZE[222]" />
-				</include>
+					<control type="button" id="5">
+						<width>auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<focusedcolor>FF141418</focusedcolor>
+						<textoffsetx>40</textoffsetx>
+						<aligny>center</aligny>
+						<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="F21C1C21">lumen/pill.png</texturenofocus>
+					</control>
+					<control type="button" id="8">
+						<width>auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<focusedcolor>FF141418</focusedcolor>
+						<textoffsetx>40</textoffsetx>
+						<aligny>center</aligny>
+						<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="F21C1C21">lumen/pill.png</texturenofocus>
+					</control>
 			</control>
 		</control>
 	</include>

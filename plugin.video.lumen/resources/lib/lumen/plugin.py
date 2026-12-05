@@ -76,14 +76,51 @@ def full_list(profile, list_id, media):
 	return show.cached(profile, 'list_%s_%s' % (list_id, media), 1800, fetch)
 
 
+HISTORY_FILE = os.path.join(PROFILE, 'search_history.json')
+HISTORY_MAX = 15
+
+
+def _history():
+	try:
+		with open(HISTORY_FILE, encoding='utf-8') as f:
+			return [q for q in json.load(f) if isinstance(q, str) and q.strip()]
+	except (OSError, ValueError):
+		return []
+
+
+def _save_history(queries):
+	os.makedirs(PROFILE, exist_ok=True)
+	with open(HISTORY_FILE, 'w', encoding='utf-8') as f:
+		json.dump(queries[:HISTORY_MAX], f, ensure_ascii=False)
+
+
 def prompt():
-	"""RunPlugin target for the skin's search field: ask for text, publish it as Home properties."""
+	"""RunPlugin target for the skin's search field: pick a recent search or type a new one, publish it as Home
+	properties. Recent searches are kept newest first, without duplicates (case-insensitive)."""
 	home = xbmcgui.Window(10000)
-	query = xbmcgui.Dialog().input('Search movies and TV shows', home.getProperty('lumen.query_raw'))
-	if query:
-		home.setProperty('lumen.query_raw', query)
-		home.setProperty('lumen.query', quote_plus(query))
-		home.setProperty('lumen.page', 'search')
+	dialog = xbmcgui.Dialog()
+	history = _history()
+	query = None
+	if history:
+		options = ['New search…'] + history + ['Clear search history']
+		choice = dialog.select('Search', options)
+		if choice < 0:
+			return
+		if choice == len(options) - 1:
+			if dialog.yesno('Search', 'Clear all %d recent searches?' % len(history)):
+				_save_history([])
+			return
+		if choice > 0:
+			query = history[choice - 1]
+	if query is None:
+		query = dialog.input('Search movies and TV shows', home.getProperty('lumen.query_raw'))
+	query = (query or '').strip()
+	if not query:
+		return
+	_save_history([query] + [q for q in history if q.lower() != query.lower()])
+	home.setProperty('lumen.query_raw', query)
+	home.setProperty('lumen.query', quote_plus(query))
+	home.setProperty('lumen.page', 'search')
 
 
 def run(argv):
