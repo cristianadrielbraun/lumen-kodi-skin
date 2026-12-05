@@ -150,7 +150,9 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>Dialog.Close(1155,true)</onclick>
-				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+				<onclick condition="String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)]&amp;percent=)</onclick>
+				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
 			</control>
 			<control type="button" id="1193">
 					<width>auto</width>
@@ -165,6 +167,48 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				</control>
+			<control type="button" id="1194">
+				<width>auto</width>
+				<height>64</height>
+				<label>Download</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+			</control>
+			<control type="button" id="1195">
+				<width>auto</width>
+				<height>64</height>
+				<label>$INFO[Window(Home).Property(lumen.ep.dl_label)]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),queued)</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
+			</control>
+			<control type="button" id="1196">
+				<width>auto</width>
+				<height>64</height>
+				<label>Delete download</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
+			</control>
 			<control type="button" id="1191">
 				<width>auto</width>
 				<height>64</height>
@@ -295,7 +339,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					</control>
 				</control>
 			</focusedlayout>
-			<content target="videos">plugin://plugin.video.lumen/?action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]</content>
+			<content target="videos">plugin://plugin.video.lumen/?action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 		</control>
 	</controls>
 </window>

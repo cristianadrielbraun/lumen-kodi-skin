@@ -2,6 +2,7 @@ import importlib
 import json
 import os
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'resources', 'lib'))
@@ -26,6 +27,7 @@ def code_version():
 LISTS_EVERY = 6 * 3600
 CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box refresh it right away
 RENEW_EVERY = 24 * 3600
+POV_PATCH_EVERY = 3600  # re-apply the download patches after a POV update
 RETRY_AFTER = 30 * 60  # after a network error
 AFTER_PLAYBACK = 20  # give POV time to scrobble progress to MDBList
 CONFIRM_AFTER = 45  # then check MDBList got it (tracking.confirm), sending it ourselves if not
@@ -83,6 +85,8 @@ class Service(xbmc.Monitor):
 		self.player = Player(self)
 		self.beat = 0
 		self.gui_alive = time.time()
+		self.dl_signature = None
+		self.dl_watcher = None
 
 
 	def heartbeat(self, now):
@@ -105,7 +109,7 @@ class Service(xbmc.Monitor):
 	def run(self):
 		refresh.log('service started')
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
-		lists_due = renew_due = 0
+		lists_due = renew_due = patch_due = 0
 		version = code_version()
 		while not self.abortRequested():
 			now = time.time()
@@ -113,7 +117,8 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				for module in (sources, store, bar, config, refresh, tracking):
+				from lumen import downloads, povpatch
+				for module in (sources, store, bar, config, refresh, tracking, downloads, povpatch):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
@@ -127,11 +132,43 @@ class Service(xbmc.Monitor):
 						lists, sources.RESERVE_LISTS, max_age=LISTS_EVERY - 600), now, LISTS_EVERY)
 				elif now >= renew_due:
 					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
+			if now >= patch_due:
+				patch_due = now + POV_PATCH_EVERY
+				try:
+					from lumen import povpatch
+					povpatch.apply(refresh.log)
+				except Exception as e:
+					refresh.log('POV patch failed: %s' % e, xbmc.LOGWARNING)
+			signature = refresh.downloads_signature()
+			if signature != self.dl_signature:  # a download finished / started / was deleted: badges
+				if self.dl_signature is not None:
+					refresh.publish()
+				self.dl_signature = signature
 			self.heartbeat(now)
 			self.player.sample()
 			self.confirm_due(now)
 			if self.waitForAbort(10):
 				break
+
+	def onNotification(self, sender, method, data):
+		if sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
+			self.watch_downloads()
+
+	def watch_downloads(self):
+		"""Live download progress on an open info page: a thread that wakes only when such a page opens (the page
+		sends dl_watch), updates once a second, and ends as soon as the page closes or the download is done."""
+		if self.dl_watcher and self.dl_watcher.is_alive():
+			return
+		def loop():
+			from lumen import downloads
+			try:
+				while not self.abortRequested() and downloads.refresh_open_pages():
+					if self.waitForAbort(1):
+						break
+			except Exception as e:
+				refresh.log('live download progress failed: %s' % e, xbmc.LOGWARNING)
+		self.dl_watcher = threading.Thread(target=loop, daemon=True)
+		self.dl_watcher.start()
 
 	def renew(self):
 		token = refresh.tokens()[0]

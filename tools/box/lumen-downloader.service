@@ -1,0 +1,15 @@
+[Unit]
+Description=Lumen download service (queue from plugin.video.lumen, resumable downloads to /storage/downloads)
+After=network.target connman.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /storage/.lumen/lumen-downloader.py
+Restart=always
+RestartSec=10
+# stay out of Kodi's way: lowest CPU and disk priority
+Nice=15
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

@@ -1,54 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen yes/no / ok / progress dialog: dark rounded panel over a dimmed screen, header, text, pill buttons.
+Ids as Kodi expects: 1 header, 9 text, 20 progress, 10 no, 11 yes, 12 custom (Kodi shows / hides them).
+-->
 <window>
 	<include>Animation_DialogPopupOpenClose</include>
 	<depth>DepthDialog+</depth>
 	<controls>
+		<control type="image">
+			<left>-200</left>
+			<top>-200</top>
+			<width>2320</width>
+			<height>1480</height>
+			<texture colordiffuse="B3000000">lumen/white.png</texture>
+		</control>
 		<control type="group">
-			<height>400</height>
-			<centertop>50%</centertop>
 			<centerleft>50%</centerleft>
-			<width>915</width>
-			<include content="DialogBackgroundCommons">
-				<param name="width" value="915" />
-				<param name="height" value="380" />
-				<param name="header_label" value="" />
-				<param name="header_id" value="1" />
-			</include>
+			<centertop>50%</centertop>
+			<width>960</width>
+			<height>440</height>
+			<control type="image">
+				<width>960</width>
+				<height>440</height>
+				<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+			</control>
+			<control type="label" id="1">
+				<left>48</left>
+				<top>36</top>
+				<width>864</width>
+				<height>56</height>
+				<font>L_Header</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<aligny>center</aligny>
+			</control>
 			<control type="textbox" id="9">
-				<left>30</left>
-				<top>82</top>
-				<width>855</width>
-				<height>165</height>
-				<label></label>
-				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+				<left>48</left>
+				<top>108</top>
+				<width>864</width>
+				<height>190</height>
+				<font>L_Plot</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<autoscroll time="3000" delay="5000" repeat="6000">true</autoscroll>
 			</control>
 			<control type="progress" id="20">
-				<left>30</left>
-				<top>262</top>
-				<width>855</width>
-				<height>24</height>
+				<left>48</left>
+				<top>292</top>
+				<width>864</width>
+				<height>10</height>
+				<texturebg border="5" colordiffuse="40FFFFFF">lumen/bar.png</texturebg>
+				<midtexture border="5" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
 				<info>System.Progressbar</info>
 			</control>
 			<control type="grouplist" id="9000">
+				<left>48</left>
+				<top>336</top>
+				<width>864</width>
+				<height>64</height>
 				<orientation>horizontal</orientation>
-				<left>0</left>
-				<top>290</top>
-				<width>915</width>
-				<align>center</align>
-				<include content="DefaultDialogButton">
-					<param name="id" value="11" />
-					<param name="label" value="" />
-				</include>
-				<include content="DefaultDialogButton">
-					<param name="id" value="10" />
-					<param name="label" value="" />
-				</include>
-				<include content="DefaultDialogButton">
-					<param name="id" value="12" />
-					<param name="label" value="" />
-				</include>
+				<align>right</align>
+				<itemgap>16</itemgap>
+				<include content="L_DialogButton"><param name="id" value="10" /></include>
+				<include content="L_DialogButton"><param name="id" value="12" /></include>
+				<include content="L_DialogButton"><param name="id" value="11" /></include>
 			</control>
 		</control>
 	</controls>
 </window>
-

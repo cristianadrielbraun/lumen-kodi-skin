@@ -1,5 +1,6 @@
 """Builds widget files and publishes row slots for the skin. Runs in the service; the plugin calls it
 when a file is missing or after the user edits rows."""
+import json
 import os
 import time
 import threading
@@ -39,12 +40,24 @@ def widgets():
 ITEM_VERSION = 2  # bump when listitem() output changes, so Kodi reloads rows it already holds
 
 
+def downloads_signature():
+	"""Short fingerprint of every download's id and state."""
+	import zlib
+	try:
+		with open('/storage/.lumen/dl/status.json') as f:
+			jobs = json.load(f).get('jobs', [])
+	except (OSError, ValueError):
+		return 0
+	return zlib.crc32(','.join(sorted('%s=%s' % (j.get('id'), j.get('status')) for j in jobs)).encode()) % 100000
+
+
 def publish():
 	"""Set the skin's row-slot properties from the config and the widget files on disk. Cheap; a row's
 	path only changes when its content changes ('updated' stamp), so Kodi reloads just those rows."""
 	home = xbmcgui.Window(10000)
 	s = store()
 	all_rows = rows()
+	dl = downloads_signature()  # rows reload (badges) when downloads change state
 	for page in config.PAGES:
 		page_rows = all_rows[page][:config.SLOTS]
 		for n in range(1, config.SLOTS + 1):
@@ -53,7 +66,7 @@ def publish():
 				row = page_rows[n - 1]
 				stamp = (s.read_widget(row['key']) or {}).get('updated', 0)
 				home.setProperty(prefix + 'title', row['title'])
-				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s' % (row['key'], stamp, ITEM_VERSION))
+				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s&dl=%s' % (row['key'], stamp, ITEM_VERSION, dl))
 			else:
 				home.clearProperty(prefix + 'title')
 				home.clearProperty(prefix + 'path')

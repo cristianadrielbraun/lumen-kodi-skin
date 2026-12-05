@@ -78,6 +78,8 @@ def cast(profile, tmdb_id):
 	home.setProperty('lumen.movie.writer', _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')))
 	home.setProperty('lumen.movie.cert', _certification(data))
 	home.setProperty('lumen.movie.watched', '1' if is_watched(tmdb_id) else '')
+	from lumen import downloads
+	downloads.publish_state('lumen.movie', 'movie', tmdb_id)
 	owner = {'tmdb_id': str(tmdb_id)}
 	items = _crew_items(crew, (('Director', ('Director',)), ('Writer', ('Screenplay', 'Writer', 'Story', 'Novel'))), owner)
 	return items + [_person(p.get('name'), p.get('character'), p.get('profile_path'), owner) for p in (credits.get('cast') or [])[:CAST]]
@@ -96,6 +98,8 @@ def episode(profile, tmdb_id, season, number):
 		home.setProperty('lumen.ep.title', data['name'])
 	home.setProperty('lumen.ep.plot', data.get('overview') or '')
 	home.setProperty('lumen.ep.watched', '1' if is_watched(tmdb_id, season, number) else '')
+	from lumen import downloads
+	downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
 	if data.get('still_path'):
 		home.setProperty('lumen.ep.still', IMG + 'w1280' + data['still_path'])
 	aired = data.get('air_date') or ''

@@ -25,6 +25,17 @@ def read_widget(key):
 			return None
 
 
+def _downloads():
+	try:
+		with open('/storage/.lumen/dl/status.json') as f:
+			return {j['id']: j for j in json.load(f).get('jobs', [])}
+	except (OSError, ValueError):
+		return {}
+
+
+DOWNLOADS = {}
+
+
 def listitem(it):
 	m = it['meta']
 	li = xbmcgui.ListItem(it['label'], it.get('label2', ''), offscreen=True)
@@ -49,6 +60,10 @@ def listitem(it):
 		tag.setResumePoint(*it['resume'])
 	li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
+	dl = DOWNLOADS.get(('movie:%s' % m['tmdb_id']) if it['mediatype'] == 'movie' else
+	                   ('episode:%s:%s:%s' % (m['tmdb_id'], it.get('season'), it.get('episode'))) if it['mediatype'] == 'episode' else '')
+	if dl:
+		li.setProperty('download', dl['status'])  # done | downloading | queued | failed: the skin's badge
 	if it['mediatype'] == 'episode' and it.get('episode'):
 		li.setProperty('ep_index', str(int(it['episode']) - 1))  # the show page puts the cursor on this episode
 	return it['path'], li, it['folder']
@@ -132,6 +147,13 @@ def run(argv):
 	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
 		from lumen import refresh
 		return refresh.publish()
+	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play'):
+		from lumen import downloads
+		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,
+		        'dl_start': downloads.start, 'dl_play': downloads.play}[action](params)
+	if action == 'povpatch':
+		from lumen import povpatch
+		return povpatch.apply()
 	if action == 'mark':
 		from lumen import movie
 		return movie.mark(params)
@@ -141,6 +163,8 @@ def run(argv):
 	content = 'videos'
 	items = []
 
+	global DOWNLOADS
+	DOWNLOADS = _downloads()
 	if action == 'widget':
 		data = read_widget(params['key']) or {}
 		items = [listitem(i) for i in data.get('items', [])]
