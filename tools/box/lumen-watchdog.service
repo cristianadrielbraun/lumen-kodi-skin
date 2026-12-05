@@ -1,0 +1,12 @@
+[Unit]
+Description=Lumen box watchdog (Wi-Fi recovery, Kodi hang recovery, nightly Kodi refresh, log archive)
+After=network.target connman.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /storage/.lumen/lumen-watchdog.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

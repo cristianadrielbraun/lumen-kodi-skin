@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lumen: Apple TV-style home building blocks. Everything Lumen-specific lives here and in Home.xml. -->
+<includes>
+	<!-- Shared left edge for text and cards: 40 (TV is set to Screen Fit, no overscan, no GUI calibration).
+	     Lists start 20 earlier because cards carry 20px focus padding. -->
+
+	<variable name="L_SearchLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.query_raw))">$INFO[Window(Home).Property(lumen.query_raw)]</value>
+		<value>Movies and TV shows</value>
+	</variable>
+	<variable name="L_SearchIconColor">
+		<value condition="Control.HasFocus(1300)">FF141418</value>
+		<value>B3FFFFFF</value>
+	</variable>
+	<variable name="L_CardCaption">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.Year,  [COLOR 99FFFFFF],[/COLOR]]</value>
+	</variable>
+
+	<!-- Episode hero on the show page: watched / how far you got. -->
+	<variable name="L_EpisodeState">
+		<value condition="Integer.IsGreater(Container(1152).ListItem.PlayCount,0)">✓ Watched  •  </value>
+		<value condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">$INFO[Container(1152).ListItem.PercentPlayed]% watched  •  </value>
+	</variable>
+
+	<variable name="L_ShowPlayLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_label))">$INFO[Window(Home).Property(lumen.show.next_label)]</value>
+		<value>Play</value>
+	</variable>
+
+	<!-- Card click: TV shows open the Lumen show page (details copied into Home properties so it renders
+	     instantly); Continue Watching episodes open the Lumen episode menu (play it, or go to the show); the 'See all' card opens the full-list page;
+	     everything else plays. A container's onclick replaces Kodi's default action, hence the explicit PlayMedia. -->
+	<include name="L_RowClick">
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">ClearProperty(lumen.show.next_label,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">ClearProperty(lumen.show.next_path,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">ClearProperty(lumen.show.seasons,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.year,$ESCINFO[Container($PARAM[id]).ListItem.Year],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.genre,$ESCINFO[Container($PARAM[id]).ListItem.Genre],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.rating,$ESCINFO[Container($PARAM[id]).ListItem.Rating],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.code,S$INFO[Container($PARAM[id]).ListItem.Season] · E$INFO[Container($PARAM[id]).ListItem.Episode],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.title,$ESCINFO[Container($PARAM[id]).ListItem.Title],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Play,home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">ActivateWindow(1151)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow)">ActivateWindow(1150)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">SetProperty(lumen.list.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">SetProperty(lumen.list.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">ActivateWindow(1153)</onclick>
+		<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
+	</include>
+
+	<!-- Full-screen backdrop of the focused item in list $PARAM[id]. -->
+	<include name="L_Backdrop">
+		<definition>
+			<control type="group">
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" time="400">VisibleChange</animation>
+				<control type="image">
+					<width>1920</width>
+					<height>1080</height>
+					<aspectratio>scale</aspectratio>
+					<fadetime>400</fadetime>
+					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+
+	<!-- Title logo, meta line and plot for the focused item in list $PARAM[id]. -->
+	<include name="L_HeroText">
+		<definition>
+			<control type="group">
+				<left>40</left>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" time="300">VisibleChange</animation>
+				<control type="image">
+					<top>120</top>
+					<width>560</width>
+					<height>190</height>
+					<align>left</align>
+					<aligny>bottom</aligny>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>250</fadetime>
+					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+				</control>
+				<control type="textbox">
+					<top>160</top>
+					<width>1000</width>
+					<height>150</height>
+					<aligny>bottom</aligny>
+					<font>L_Title</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
+					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
+				</control>
+				<control type="label">
+					<top>330</top>
+					<width>1200</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItem.Label2,,  •  ]$INFO[Container($PARAM[id]).ListItem.Genre,,  •  ]$INFO[Container($PARAM[id]).ListItem.Rating,TMDb ,]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , min]</label>
+				</control>
+				<control type="textbox">
+					<top>374</top>
+					<width>900</width>
+					<height>98</height>
+					<font>L_Plot</font>
+					<textcolor>B3FFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Zoom + lift on the focused card, only while its row has focus. -->
+	<!-- Focused card: smooth grow. -->
+	<include name="L_CardFocus">
+		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+	</include>
+
+	<!-- Spotlight: dims the other cards of the focused row. -->
+	<include name="L_CardDim">
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>$PARAM[w]</width>
+			<height>$PARAM[h]</height>
+			<texture diffuse="lumen/$PARAM[mask]" colordiffuse="47000000">lumen/white.png</texture>
+			<animation effect="fade" start="0" end="100" time="250" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+		</control>
+	</include>
+
+	<!-- Focus ring: white outline with a small gap around the focused card (inside the zoom group, so it grows with it). -->
+	<include name="L_FocusRing">
+		<control type="image">
+			<left>10</left>
+			<top>10</top>
+			<width>$PARAM[w]</width>
+			<height>$PARAM[h]</height>
+			<texture>lumen/$PARAM[texture]</texture>
+			<visible>Control.HasFocus($PARAM[id])</visible>
+		</control>
+	</include>
+
+	<include name="L_PosterRow">
+		<param name="up">noop</param>
+		<param name="down">noop</param>
+		<param name="passed">false</param>
+		<param name="always">false</param>
+		<definition>
+			<control type="group">
+				<height>550</height>
+				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
+				<visible>$PARAM[active] + [$PARAM[always] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<control type="label">
+					<left>40</left>
+					<width>1200</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$PARAM[title]</label>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<left>20</left>
+					<top>40</top>
+					<width>1900</width>
+					<height>370</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[up]</onup>
+					<ondown>$PARAM[down]</ondown>
+					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /></include>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<preloaditems>2</preloaditems>
+					<itemlayout width="248" height="370">
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>220</width>
+							<height>330</height>
+							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>220</width>
+							<height>330</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
+					</itemlayout>
+					<focusedlayout width="248" height="370">
+						<control type="group">
+							<include content="L_CardFocus">
+								<param name="id" value="$PARAM[id]" />
+								<param name="zoom" value="110" />
+								<param name="center" value="130,185" />
+							</include>
+							<control type="image">
+								<left>-20</left>
+								<top>6</top>
+								<width>300</width>
+								<height>410</height>
+								<texture>lumen/shadow_poster.png</texture>
+								<visible>Control.HasFocus($PARAM[id])</visible>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>20</top>
+								<width>220</width>
+								<height>330</height>
+								<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>20</top>
+								<width>220</width>
+								<height>330</height>
+								<aspectratio>scale</aspectratio>
+								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+							</control>
+							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
+							</control>
+					</focusedlayout>
+					<content target="videos">$PARAM[path]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="L_LandscapeRow">
+		<param name="up">noop</param>
+		<param name="down">noop</param>
+		<param name="passed">false</param>
+		<param name="always">false</param>
+		<definition>
+			<control type="group">
+				<height>550</height>
+				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
+				<visible>$PARAM[active] + [$PARAM[always] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<control type="label">
+					<left>40</left>
+					<width>1200</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$PARAM[title]</label>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>70</top>
+					<width>1400</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>99FFFFFF</textcolor>
+					<label>No results for "$INFO[Window(Home).Property(lumen.query_raw)]"</label>
+					<visible>$PARAM[always] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<left>20</left>
+					<top>40</top>
+					<width>1900</width>
+					<height>310</height>
+					<orientation>horizontal</orientation>
+					<onup>$PARAM[up]</onup>
+					<ondown>$PARAM[down]</ondown>
+					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /></include>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<preloaditems>2</preloaditems>
+					<itemlayout width="428" height="310">
+						<include content="L_LandscapeCard" />
+						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+					</itemlayout>
+					<focusedlayout width="428" height="310">
+						<control type="group">
+							<include content="L_CardFocus">
+								<param name="id" value="$PARAM[id]" />
+								<param name="zoom" value="107" />
+								<param name="center" value="220,132" />
+							</include>
+							<control type="image">
+								<left>-20</left>
+								<top>6</top>
+								<width>480</width>
+								<height>305</height>
+								<texture>lumen/shadow_landscape.png</texture>
+								<visible>Control.HasFocus($PARAM[id])</visible>
+							</control>
+							<include content="L_LandscapeCard" />
+							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
+							</control>
+					</focusedlayout>
+					<content target="videos">$PARAM[path]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<include name="L_LandscapeCard">
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>400</width>
+			<height>225</height>
+			<texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+		</control>
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>400</width>
+			<height>225</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(fanart)]</texture>
+		</control>
+		<control type="image">
+			<left>40</left>
+			<top>135</top>
+			<width>200</width>
+			<height>70</height>
+			<aspectratio align="left" aligny="bottom">keep</aspectratio>
+			<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+		</control>
+		<control type="image">
+			<left>372</left>
+			<top>32</top>
+			<width>36</width>
+			<height>36</height>
+			<texture>lumen/badge_check.png</texture>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+		</control>
+		<control type="progress">
+			<left>40</left>
+			<top>220</top>
+			<width>360</width>
+			<height>8</height>
+			<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg>
+			<midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
+			<info>ListItem.PercentPlayed</info>
+			<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+		</control>
+		<control type="label">
+			<left>22</left>
+			<top>258</top>
+			<width>396</width>
+			<height>34</height>
+			<font>L_Card</font>
+			<textcolor>FFFFFFFF</textcolor>
+			<label>$VAR[L_CardCaption]</label>
+		</control>
+	</include>
+
+
+	<include name="L_PageAnimation">
+		<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+		<animation effect="slide" start="0,24" end="0,0" time="320" tween="cubic" easing="out">Visible</animation>
+		<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+	</include>
+</includes>

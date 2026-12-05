@@ -1,0 +1,168 @@
+import importlib
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'resources', 'lib'))
+
+import xbmc  # noqa: E402
+import xbmcgui  # noqa: E402
+
+from lumen import bar, config, refresh, sources, store, tracking  # noqa: E402
+
+ADDON_XML = os.path.join(os.path.dirname(__file__), 'addon.xml')
+HEARTBEAT = '/storage/.lumen/heartbeat.json'  # read by the box watchdog (tools/box/lumen-watchdog.py)
+
+
+def code_version():
+	try:
+		return os.path.getmtime(ADDON_XML)
+	except OSError:  # mid-deploy: files are being replaced
+		return None
+
+# MDBList's quota (1000 calls/day on the free plan) is shared with POV, so Lumen polls sparingly; see
+# sources.mdblist_call for the reserves. A full lists pass is ~13 calls, Continue Watching 3.
+LISTS_EVERY = 6 * 3600
+CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box refresh it right away
+RENEW_EVERY = 24 * 3600
+RETRY_AFTER = 30 * 60  # after a network error
+AFTER_PLAYBACK = 20  # give POV time to scrobble progress to MDBList
+CONFIRM_AFTER = 45  # then check MDBList got it (tracking.confirm), sending it ourselves if not
+
+
+class Player(xbmc.Player):
+	"""Remembers what is playing (POV tags its items with TMDb ids) and how far it got."""
+
+	def __init__(self, service):
+		super().__init__()
+		self.service = service
+		self.play = None
+
+	def onAVStarted(self):
+		self.play = None
+		try:
+			tag = self.getVideoInfoTag()
+			media, tmdb = tag.getMediaType(), tag.getUniqueID('tmdb')
+			if media in ('movie', 'episode') and tmdb:
+				self.play = {'media': media, 'tmdb': tmdb, 'season': tag.getSeason(), 'episode': tag.getEpisode(),
+				             'started': time.time(), 'percent': 0.0}
+		except RuntimeError:
+			pass
+
+	def sample(self):
+		"""Called every loop while playing; the position is no longer readable once playback has stopped."""
+		try:
+			if self.play and self.isPlayingVideo() and self.getTotalTime() > 0:
+				self.play['percent'] = self.getTime() / self.getTotalTime() * 100
+		except RuntimeError:
+			pass
+
+	def finish(self, ended):
+		play, self.play = self.play, None
+		now = time.time()
+		self.service.continue_due = now + AFTER_PLAYBACK
+		if play:
+			if ended:
+				play['percent'] = 100.0
+			play['due'] = now + CONFIRM_AFTER
+			self.service.confirm_queue.append(play)
+
+	def onPlayBackStopped(self):
+		self.finish(False)
+
+	def onPlayBackEnded(self):
+		self.finish(True)
+
+
+class Service(xbmc.Monitor):
+	def __init__(self):
+		super().__init__()
+		self.continue_due = 0
+		self.confirm_queue = []
+		self.player = Player(self)
+		self.beat = 0
+		self.gui_alive = time.time()
+
+
+	def heartbeat(self, now):
+		"""Tell the box watchdog whether Kodi's main thread still works. JSON-RPC Ping is answered by the
+		webserver thread even when the UI is frozen, so: post a no-op to the main thread (executebuiltin is
+		queued for it) and check on the next round that it ran."""
+		home = xbmcgui.Window(10000)
+		if home.getProperty('lumen.heartbeat') == str(self.beat):
+			self.gui_alive = now
+		self.beat += 1
+		xbmc.executebuiltin('SetProperty(lumen.heartbeat,%d,home)' % self.beat)
+		try:
+			tmp = HEARTBEAT + '.tmp'
+			with open(tmp, 'w') as f:
+				json.dump({'service': int(now), 'gui': int(self.gui_alive), 'playing': self.player.isPlaying()}, f)
+			os.replace(tmp, HEARTBEAT)
+		except OSError:
+			pass
+
+	def run(self):
+		refresh.log('service started')
+		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		lists_due = renew_due = 0
+		version = code_version()
+		while not self.abortRequested():
+			now = time.time()
+			current = code_version()
+			if current and current != version:
+				# Hot deploy: pick up new code without restarting Kodi.
+				version = current
+				for module in (sources, store, bar, config, refresh, tracking):
+					importlib.reload(module)
+				refresh.log('code reloaded')
+				lists_due = 0
+			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
+				if now >= self.continue_due:
+					self.continue_due = self.attempt(lambda: refresh.refresh(
+						refresh.keys_for('continue'), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
+				elif now >= lists_due:
+					lists = [k for k, v in refresh.widgets().items() if v['source'] != 'continue']
+					lists_due = self.attempt(lambda: refresh.refresh(
+						lists, sources.RESERVE_LISTS, max_age=LISTS_EVERY - 600), now, LISTS_EVERY)
+				elif now >= renew_due:
+					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
+			self.heartbeat(now)
+			self.player.sample()
+			self.confirm_due(now)
+			if self.waitForAbort(10):
+				break
+
+	def renew(self):
+		token = refresh.tokens()[0]
+		return tracking.renew(token, refresh.log) if token else None
+
+	def attempt(self, job, now, every):
+		"""Run a scheduled MDBList job; returns when it is next due."""
+		try:
+			if job() is None:
+				return now + RETRY_AFTER  # no MDBList token (yet)
+			refresh.prune()
+			return now + every
+		except sources.RateLimited as e:
+			refresh.log('%s; waiting' % e, xbmc.LOGWARNING)
+			return max(sources.rate_state().get('reset') or 0, now + RETRY_AFTER) + 60
+		except Exception as e:
+			refresh.log('refresh error: %s' % e, xbmc.LOGERROR)
+			return now + RETRY_AFTER
+
+	def confirm_due(self, now):
+		while self.confirm_queue and self.confirm_queue[0]['due'] <= now:
+			play = self.confirm_queue.pop(0)
+			try:
+				token = refresh.tokens()[0]
+				if token:
+					tracking.confirm(token, play, refresh.log)
+					self.continue_due = min(self.continue_due, now)  # show it in Continue Watching now
+			except sources.RateLimited as e:
+				refresh.log('tracking confirm skipped: %s' % e, xbmc.LOGWARNING)
+			except Exception as e:
+				refresh.log('tracking confirm failed: %s' % e, xbmc.LOGWARNING)
+
+
+Service().run()

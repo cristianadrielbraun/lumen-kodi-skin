@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.lumen" name="Lumen" version="0.5.2" provider-name="cristian">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1" />
+		<import addon="plugin.video.pov" />
+	</requires>
+	<extension point="xbmc.python.pluginsource" library="default.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.service" library="service.py" />
+	<extension point="xbmc.addon.metadata">
+		<reuselanguageinvoker>false</reuselanguageinvoker>
+		<summary lang="en_GB">Instant widgets for the Lumen skin</summary>
+		<description lang="en_GB">Prefetches MDBList lists and TMDb artwork in the background so widgets load from disk. Playback is handled by POV.</description>
+		<platform>all</platform>
+		<license>MIT</license>
+	</extension>
+</addon>

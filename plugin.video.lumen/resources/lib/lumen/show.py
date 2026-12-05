@@ -1,0 +1,179 @@
+"""Data for the skin's show page (Custom_1150_LumenShow.xml): seasons, episodes and the Play button.
+
+TMDb responses are cached on disk (show 1 day, season 6 hours) so revisiting a show is instant.
+"""
+import json
+import os
+import sqlite3
+import time
+import urllib.error
+from urllib.parse import urlencode
+
+import xbmcaddon
+import xbmcgui
+import xbmcvfs
+
+from lumen.sources import IMG, STILL, POSTER
+
+SHOW_TTL = 86400
+SEASON_TTL = 6 * 3600
+
+
+def cached(profile, name, ttl, fetch):
+	"""fetch() through a disk cache; when fetching fails, a stale copy is better than an error page."""
+	path = os.path.join(profile, 'tmdb', name + '.json')
+	stale = None
+	try:
+		with open(path, encoding='utf-8') as f:
+			stale = json.load(f)
+		if time.time() - os.path.getmtime(path) < ttl:
+			return stale
+	except (OSError, ValueError):
+		pass
+	try:
+		data = fetch()
+	except Exception:
+		if stale is not None:
+			return stale
+		raise
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	with open(path + '.tmp', 'w', encoding='utf-8') as f:
+		json.dump(data, f)
+	os.replace(path + '.tmp', path)
+	return data
+
+
+def _fetcher():
+	from lumen import refresh
+	return refresh.fetcher({})
+
+
+def _pov(**params):
+	return 'plugin://plugin.video.pov/?' + urlencode(params)
+
+
+# POV's local copy of the watched history, per its "Watched Status Provider" (0 POV, 1 Trakt, 2 MDBList). POV keeps it
+# in sync with MDBList and writes to it as soon as playback stops, so it is both current and instant to read.
+POV_DBS = ('watched.db', 'traktcache.db', 'mdblcache.db')
+
+
+def _history(tmdb_id):
+	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show."""
+	try:
+		provider = int(xbmcaddon.Addon('plugin.video.pov').getSetting('watched_indicators') or 0)
+		path = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.pov/' + POV_DBS[provider])
+		con = sqlite3.connect('file:%s?mode=ro' % path, uri=True)
+	except (RuntimeError, ValueError, IndexError, sqlite3.Error):
+		return set(), {}
+	try:
+		watched = {(int(s), int(e)) for s, e in con.execute(
+			"SELECT season, episode FROM watched_status WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}
+		progress = {(int(s), int(e)): float(p) for s, e, p in con.execute(
+			"SELECT season, episode, resume_point FROM progress WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}
+	except (sqlite3.Error, ValueError):
+		return set(), {}
+	finally:
+		con.close()
+	return watched, progress
+
+
+def _continue_entry(profile, tmdb_id):
+	"""This show's entry in TV Continue Watching (paused episode or up-next), if any."""
+	try:
+		with open(os.path.join(profile, 'widgets', 'tv_continue.json'), encoding='utf-8') as f:
+			items = json.load(f)['items']
+	except (OSError, ValueError, KeyError):
+		return None
+	return next((i for i in items if str(i['meta']['tmdb_id']) == str(tmdb_id)), None)
+
+
+def _after(numbered, last):
+	"""The episode following (season, episode) per TMDb's episode counts; None once the show is caught up."""
+	counts = {s['season_number']: s.get('episode_count') or 0 for s in numbered}
+	season, episode = last
+	if episode < counts.get(season, 0):
+		return season, episode + 1
+	later = sorted(n for n in counts if n > season and counts[n])
+	return (later[0], 1) if later else None
+
+
+def seasons(profile, tmdb_id):
+	data = cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'))
+	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
+	specials = [s for s in data.get('seasons') or [] if s.get('season_number') == 0]
+
+	# Play button: resume / next episode from Continue Watching, else the episode after the last one watched,
+	# else the very first episode.
+	home = xbmcgui.Window(10000)
+	entry = _continue_entry(profile, tmdb_id)
+	watched, _ = _history(tmdb_id)
+	following = _after(numbered, max(watched)) if watched else None
+	if entry:
+		verb = 'Resume' if entry.get('resume') else 'Play'
+		home.setProperty('lumen.show.next_label', '%s S%d · E%d' % (verb, entry['season'], entry['episode']))
+		home.setProperty('lumen.show.next_path', entry['path'])
+	elif following:
+		home.setProperty('lumen.show.next_label', 'Play S%d · E%d' % following)
+		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=following[0], episode=following[1]))
+	elif numbered:
+		first = numbered[0]['season_number']
+		home.setProperty('lumen.show.next_label', 'Play S%d · E1' % first)
+		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
+	home.setProperty('lumen.show.seasons', '%d Season%s' % (len(numbered), '' if len(numbered) == 1 else 's'))
+
+	items = []
+	for s in numbered + specials:
+		label = 'Specials' if not s['season_number'] else 'Season %d' % s['season_number']
+		count = s.get('episode_count') or 0
+		if count and sum(1 for w in watched if w[0] == s['season_number']) >= count:
+			label += '  ✓'  # every episode watched
+		li = xbmcgui.ListItem(label, '%d episodes' % (s.get('episode_count') or 0), offscreen=True)
+		li.setProperty('season', str(s['season_number']))
+		if s.get('poster_path'):
+			li.setArt({'poster': IMG + POSTER + s['poster_path']})
+		items.append(('', li, False))
+	return items
+
+
+def episodes(profile, tmdb_id, season):
+	if season == '':
+		return []
+	try:
+		data = cached(profile, 'season_%s_%s' % (tmdb_id, season), SEASON_TTL,
+		              lambda: _fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US'))
+	except urllib.error.HTTPError as e:
+		if e.code != 404:
+			raise
+		return []  # a season number this show does not have (e.g. left over from the previous show)
+	entry = _continue_entry(profile, tmdb_id) or {}
+	watched, progress = _history(tmdb_id)
+	today = time.strftime('%Y-%m-%d')
+	items = []
+	for e in data.get('episodes') or []:
+		num, air = e.get('episode_number'), e.get('air_date') or ''
+		runtime = e.get('runtime') or 0
+		label2 = ('%d min' % runtime) if runtime else ''
+		if air and air > today:
+			label2 = 'Airs %s' % air
+		li = xbmcgui.ListItem('%d. %s' % (num, e.get('name') or 'Episode %d' % num), label2, offscreen=True)
+		tag = li.getVideoInfoTag()
+		tag.setMediaType('episode')
+		tag.setTitle(e.get('name') or '')
+		tag.setSeason(int(season))
+		tag.setEpisode(num)
+		tag.setPlot(e.get('overview') or '')
+		tag.setPremiered(air)
+		tag.setRating(round(float(e.get('vote_average') or 0), 1), int(e.get('vote_count') or 0), 'tmdb', True)
+		if runtime:
+			tag.setDuration(runtime * 60)
+		if (int(season), num) in watched:
+			tag.setPlaycount(1)
+		elif (int(season), num) in progress and runtime:
+			tag.setResumePoint(runtime * 60 * progress[(int(season), num)] / 100, runtime * 60)
+		elif entry.get('resume') and entry.get('season') == int(season) and entry.get('episode') == num:
+			tag.setResumePoint(*entry['resume'])
+		still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
+		li.setArt({'thumb': still, 'fanart': still, 'landscape': still})
+		li.setProperty('tmdb_id', str(tmdb_id))
+		items.append((_pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), li, False))
+	return items

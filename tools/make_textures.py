@@ -1,0 +1,146 @@
+"""Generates skin.lumen/media/lumen/*.png. Run: python3 tools/make_textures.py"""
+import os
+
+from PIL import Image, ImageDraw, ImageFilter
+
+OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
+SS = 4  # supersampling for smooth edges
+GLASS = (686, 30, 482, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
+GLASS_WIDE = (110, 30, 1058, 84)  # same bar, grown left to hold the open search field
+
+
+def save(img, name):
+	img.save(os.path.join(OUT, name), optimize=True)
+
+
+def rounded(w, h, r, fill=(255, 255, 255, 255)):
+	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r * SS, fill=fill)
+	return big.resize((w, h), Image.LANCZOS)
+
+
+def shadow(w, h, r, pad, blur, alpha):
+	img = Image.new('RGBA', (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+	img.paste(rounded(w, h, r, (0, 0, 0, alpha)), (pad, pad))
+	return img.filter(ImageFilter.GaussianBlur(blur))
+
+
+def gradient(w, h, horizontal, stops):
+	"""stops: list of (position 0..1, alpha 0..255) on black."""
+	img = Image.new('RGBA', (w, h))
+	px = img.load()
+	n = w if horizontal else h
+	for i in range(n):
+		t = i / (n - 1)
+		for (p0, a0), (p1, a1) in zip(stops, stops[1:]):
+			if p0 <= t <= p1:
+				f = (t - p0) / (p1 - p0) if p1 > p0 else 0
+				f = f * f * (3 - 2 * f)  # smoothstep: no visible banding edge
+				a = round(a0 + (a1 - a0) * f)
+				break
+		for j in range(h if horizontal else w):
+			px[(i, j) if horizontal else (j, i)] = (0, 0, 0, a)
+	return img
+
+
+def ring(w, h, r, width):
+	"""Focus ring: white outline of the given width, drawn at the very edge of a w x h image."""
+	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=width * SS)
+	return big.resize((w, h), Image.LANCZOS)
+
+
+def more_card(w, h):
+	"""'See all' poster: dark card, circled arrow, label. Drawn by the plugin as a normal poster."""
+	from PIL import ImageFont
+	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-SemiBold.ttf'), 26)
+	img = Image.new('RGBA', (w, h), (0x2B, 0x2B, 0x32, 255))
+	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	cx, cy, r = w // 2 * SS, (h // 2 - 22) * SS, 36 * SS
+	d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 255, 255, 255), width=4 * SS)
+	d.line((cx - 16 * SS, cy, cx + 14 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
+	d.line((cx + 2 * SS, cy - 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
+	d.line((cx + 2 * SS, cy + 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
+	img.alpha_composite(big.resize((w, h), Image.LANCZOS))
+	d = ImageDraw.Draw(img)
+	d.text((w // 2, h // 2 + 52), 'See all', font=font, fill=(255, 255, 255, 230), anchor='mm')
+	return img
+
+
+def badge_check(size):
+	"""Watched badge: white disc with a dark check mark."""
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	d.ellipse((0, 0, s - 1, s - 1), fill=(255, 255, 255, 240))
+	d.line([(s * 0.28, s * 0.52), (s * 0.44, s * 0.67), (s * 0.73, s * 0.36)], fill=(0x14, 0x14, 0x18, 255), width=round(s * 0.1), joint='curve')
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def icon_search(size, color):
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	w = round(s * 0.09)
+	d.ellipse((s * 0.2, s * 0.2, s * 0.62, s * 0.62), outline=color, width=w)
+	d.line((s * 0.57, s * 0.57, s * 0.8, s * 0.8), fill=color, width=w)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def icon_gear(size, color, bg=None):
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	c = s / 2
+	if bg:
+		d.ellipse((0, 0, s - 1, s - 1), fill=bg)
+	import math
+	r_out, r_in, teeth = s * 0.30, s * 0.22, 8
+	pts = []
+	for i in range(teeth * 4):
+		a = 2 * math.pi * i / (teeth * 4)
+		r = r_out if (i % 4) in (0, 1) else r_in
+		pts.append((c + r * math.cos(a), c + r * math.sin(a)))
+	d.polygon(pts, fill=color)
+	hole = s * 0.10
+	d.ellipse((c - hole, c - hole, c + hole, c + hole), fill=bg or (0, 0, 0, 0))
+	return big.resize((size, size), Image.LANCZOS)
+
+
+if __name__ == '__main__':
+	os.makedirs(OUT, exist_ok=True)
+	save(Image.new('RGBA', (8, 8), (255, 255, 255, 255)), 'white.png')
+	# Card masks match card sizes exactly so the corner radius is not stretched.
+	save(rounded(220, 330, 16), 'mask_poster.png')
+	save(rounded(400, 225, 16), 'mask_landscape.png')
+	save(shadow(220, 330, 16, 40, 18, 170), 'shadow_poster.png')
+	save(shadow(400, 225, 16, 40, 18, 170), 'shadow_landscape.png')
+	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
+	save(more_card(220, 330), 'more_poster.png')
+	save(badge_check(36), 'badge_check.png')
+	save(ring(240, 350, 26, 4), 'ring_poster.png')
+	save(ring(420, 245, 26, 4), 'ring_landscape.png')
+	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
+	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
+	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
+	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
+	save(gradient(8, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
+	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
+	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
+	gx, gy, gw, gh = GLASS
+	save(rounded(gw, gh, gh // 2), 'bar_mask.png')
+	save(rounded(gh, gh, gh // 2), 'bar_pill.png')  # 9-slice, border = gh/2
+	save(rounded(gh, gh, gh // 2).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
+	save(rounded(gh, gh, gh // 2).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
+	ring = Image.new('RGBA', (gh * SS, gh * SS), (0, 0, 0, 0))
+	ImageDraw.Draw(ring).rounded_rectangle((0, 0, gh * SS - 1, gh * SS - 1), gh // 2 * SS, outline=(255, 255, 255, 255), width=2 * SS)
+	save(ring.resize((gh, gh), Image.LANCZOS), 'bar_edge.png')  # 9-slice, border = gh/2
+	# Search bar caps, so the expand animation never squashes the round ends.
+	pill = rounded(64, 64, 32)
+	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')
+	save(pill.crop((32, 0, 64, 64)), 'pill_r.png')
+	save(icon_search(64, (255, 255, 255, 255)), 'icon_search.png')
+	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
+	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
+	print('textures written to', os.path.abspath(OUT))

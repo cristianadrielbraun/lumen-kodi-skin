@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen show page. Opened from a TV show card: the card's onclick copies the show's details into
+Window(Home).Property(lumen.show.*) and activates this window, so the top renders instantly.
+Seasons / episodes / Play button data come from plugin.video.lumen (action=seasons / episodes).
+Ids: 1160 Play, 1151 seasons, 1152 episodes.
+-->
+<window type="window" id="1150">
+	<defaultcontrol always="true">1160</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+		</control>
+		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
+		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
+		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
+
+		<!-- Show details (while not browsing episodes) -->
+		<control type="group">
+			<left>40</left>
+			<visible>!Control.HasFocus(1152)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<top>90</top>
+				<width>640</width>
+				<height>220</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+			</control>
+			<control type="textbox">
+				<top>140</top>
+				<width>1000</width>
+				<height>170</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo))</visible>
+			</control>
+			<control type="label">
+				<top>332</top>
+				<width>1300</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.show.year),,  •  ]$INFO[Window(Home).Property(lumen.show.seasons),,  •  ]$INFO[Window(Home).Property(lumen.show.genre),,  •  ]$INFO[Window(Home).Property(lumen.show.rating),TMDb ,]</label>
+			</control>
+			<control type="textbox">
+				<top>380</top>
+				<width>900</width>
+				<height>98</height>
+				<font>L_Plot</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
+			</control>
+		</control>
+
+		<!-- Episode details (while browsing episodes) -->
+		<control type="group">
+			<left>40</left>
+			<visible>Control.HasFocus(1152)</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<top>90</top>
+				<width>420</width>
+				<height>130</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+			</control>
+			<control type="label">
+				<top>170</top>
+				<width>1000</width>
+				<height>50</height>
+				<font>L_Header</font>
+				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo))</visible>
+			</control>
+			<control type="label">
+				<top>250</top>
+				<width>1300</width>
+				<height>60</height>
+				<font>L_Search</font>
+				<label>S$INFO[Container(1152).ListItem.Season] · E$INFO[Container(1152).ListItem.Episode]   $INFO[Container(1152).ListItem.Title]</label>
+			</control>
+			<control type="label">
+				<top>332</top>
+				<width>1300</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Premiered,,  •  ]$INFO[Container(1152).ListItem.Duration(mins),, min  •  ]$INFO[Container(1152).ListItem.Rating,TMDb ,]</label>
+			</control>
+			<control type="textbox">
+				<top>380</top>
+				<width>900</width>
+				<height>98</height>
+				<font>L_Plot</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[Container(1152).ListItem.Plot]</label>
+			</control>
+		</control>
+
+		<!-- Play / resume the right episode -->
+		<control type="button" id="1160">
+			<left>40</left>
+			<top>510</top>
+			<width>auto</width>
+			<height>64</height>
+			<label>$VAR[L_ShowPlayLabel]</label>
+			<font>L_MenuFocus</font>
+			<textcolor>FFFFFFFF</textcolor>
+			<focusedcolor>FF141418</focusedcolor>
+			<textoffsetx>40</textoffsetx>
+			<aligny>center</aligny>
+			<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+			<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+			<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
+			<ondown>1151</ondown>
+		</control>
+
+		<!-- Seasons -->
+		<control type="list" id="1151">
+			<left>20</left>
+			<top>604</top>
+			<width>1900</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>1160</onup>
+			<ondown>1152</ondown>
+			<onclick>SetFocus(1152)</onclick>
+			<itemlayout width="196" height="64">
+				<control type="image">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="FF2B2B30">lumen/pill.png</texture>
+					<visible>!Control.HasFocus(1151)</visible>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>99FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="196" height="64">
+				<control type="image">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
+					<visible>Control.HasFocus(1151)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+					<visible>!Control.HasFocus(1151)</visible>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>FF141418</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>Control.HasFocus(1151)</visible>
+				</control>
+				<control type="label">
+					<left>20</left>
+					<width>180</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!Control.HasFocus(1151)</visible>
+				</control>
+			</focusedlayout>
+			<content target="videos">plugin://plugin.video.lumen/?action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]</content>
+		</control>
+
+		<!-- Episodes of the selected season -->
+		<control type="list" id="1152">
+			<left>20</left>
+			<top>690</top>
+			<width>1900</width>
+			<height>310</height>
+			<orientation>horizontal</orientation>
+			<scrolltime tween="cubic" easing="out">300</scrolltime>
+			<preloaditems>2</preloaditems>
+			<onup>1151</onup>
+			<itemlayout width="428" height="310">
+				<include content="L_LandscapeCard" />
+				<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+			</itemlayout>
+			<focusedlayout width="428" height="310">
+				<control type="group">
+					<include content="L_CardFocus">
+						<param name="id" value="1152" />
+						<param name="zoom" value="107" />
+						<param name="center" value="220,132" />
+					</include>
+					<control type="image">
+						<left>-20</left>
+						<top>6</top>
+						<width>480</width>
+						<height>305</height>
+						<texture>lumen/shadow_landscape.png</texture>
+						<visible>Control.HasFocus(1152)</visible>
+					</control>
+					<include content="L_LandscapeCard" />
+					<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
+				</control>
+			</focusedlayout>
+			<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Container(1151).ListItem.Property(season)]</content>
+		</control>
+	</controls>
+</window>

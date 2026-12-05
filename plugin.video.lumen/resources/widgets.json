@@ -1,0 +1,10 @@
+{
+	"movies_continue": {"source": "continue", "media": "movie", "title": "Continue Watching"},
+	"movies_top_watched": {"source": "mdblist", "list_id": 14, "media": "movie", "title": "Top Watched This Week"},
+	"movies_streaming": {"source": "mdblist", "list_id": 86934, "media": "movie", "title": "Latest on Streaming"},
+	"movies_top_week": {"source": "mdblist", "list_id": 2236, "media": "movie", "title": "Top Movies of the Week"},
+	"tv_continue": {"source": "continue", "media": "tv", "title": "Continue Watching"},
+	"tv_latest": {"source": "mdblist", "list_id": 2194, "media": "tv", "title": "Latest TV Shows"},
+	"tv_netflix": {"source": "mdblist", "list_id": 3082, "media": "tv", "title": "Netflix Shows"},
+	"tv_trending": {"source": "mdblist", "list_id": 88434, "media": "tv", "title": "Trending Shows"}
+}
