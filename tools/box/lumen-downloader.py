@@ -8,6 +8,11 @@ Protocol (single writer per file):
     {"cmd": "cancel", "id": ...}   stop and forget a queued / running / failed job (removes its partial file)
     {"cmd": "delete", "id": ...}   remove a finished download from disk
     {"cmd": "retry", "id": ...}    re-queue a failed job
+    {"cmd": "add_many", "jobs": [...]}               several adds at once (a season)
+    {"cmd": "relink", "id", "url", "headers"}        a fresh link for a job in status relink
+    {"cmd": "relink_failed", "id"}                   no link could be had: the job fails
+  A job without url (season episodes) or whose link expired goes to status "relink" and keeps its queue slot;
+  the Lumen service in Kodi asks POV for a new link (job["relink"] = {debrid, link}) and sends it back.
 - This service owns JOBS (its state) and publishes STATUS for Kodi to read (atomic replace):
     {"updated": epoch, "free": bytes, "jobs": [{id, title, media, tmdb_id, season, episode, dest, size, done,
      status: queued|downloading|done|failed, error, speed}]}
@@ -40,6 +45,7 @@ CHUNK = 1 << 20
 TIMEOUT = 30
 CONCURRENT = 1
 RETRY_DELAYS = (10, 30, 60, 120, 300)
+MAX_RELINKS = 5
 UA = 'Mozilla/5.0 (Linux) Kodi Lumen downloader'
 
 lock = threading.Lock()
@@ -67,7 +73,7 @@ def save():
 		write_json(JOBS, [{k: v for k, v in j.items() if not k.startswith('_')} for j in snapshot])
 		free = shutil.disk_usage(ROOT).free
 		public = [{k: j.get(k) for k in ('id', 'title', 'media', 'tmdb_id', 'season', 'episode', 'dest', 'size',
-		                                 'done', 'status', 'error', 'speed', 'added', 'finished')} for j in snapshot]
+		                                 'done', 'status', 'error', 'speed', 'added', 'finished', 'relink')} for j in snapshot]
 		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': ROOT, 'jobs': public})
 
 
@@ -95,6 +101,18 @@ def remove_files(job):
 		folder = os.path.dirname(folder)
 
 
+def add_job(new):
+	"""Under the lock."""
+	job = dict(new, status='queued', done=0, error='', speed=0, added=int(time.time()), relinks=0)
+	old = find(job['id'])
+	if old and old['status'] in ('queued', 'downloading', 'relink'):
+		return
+	if old:
+		jobs.remove(old)
+	jobs.append(job)
+	log('added %s -> %s (%d MB)' % (job['id'], job['dest'], (job.get('size') or 0) >> 20))
+
+
 def handle_inbox():
 	for path in sorted(glob.glob(os.path.join(INBOX, '*.json'))):
 		try:
@@ -110,15 +128,19 @@ def handle_inbox():
 			continue
 		cmd = req.get('cmd')
 		with lock:
-			if cmd == 'add':
-				job = dict(req['job'], status='queued', done=0, error='', speed=0, added=int(time.time()))
-				old = find(job['id'])
-				if old and old['status'] in ('queued', 'downloading'):
-					continue
-				if old:
-					jobs.remove(old)
-				jobs.append(job)
-				log('added %s -> %s (%d MB)' % (job['id'], job['dest'], (job.get('size') or 0) >> 20))
+			if cmd in ('add', 'add_many'):
+				for new in req.get('jobs') or [req.get('job')]:
+					add_job(new)
+			elif cmd == 'relink':
+				job = find(req.get('id'))
+				if job and job['status'] == 'relink' and req.get('url'):
+					job.update(url=req['url'], headers=req.get('headers') or {}, status='downloading', error='')
+					log('new link for %s' % job['id'])
+			elif cmd == 'relink_failed':
+				job = find(req.get('id'))
+				if job and job['status'] == 'relink':
+					job.update(status='failed', error='No new link from the debrid service: download it again', speed=0)
+					log('failed %s: no new link' % job['id'])
 			elif cmd in ('cancel', 'delete'):
 				job = find(req.get('id'))
 				if not job:
@@ -230,6 +252,10 @@ def download(job):
 			continue
 		except urllib.error.HTTPError as e:
 			if e.code in (403, 404, 410):
+				if job.get('relink') and job.get('relinks', 0) < MAX_RELINKS:
+					job.update(status='relink', error='Link expired: getting a new one', speed=0, relinks=job.get('relinks', 0) + 1)
+					log('expired %s: HTTP %d, asking for a new link' % (job['id'], e.code))
+					return
 				job.update(status='failed', error='Link expired (HTTP %d): download it again from POV' % e.code, speed=0)
 				log('failed %s: HTTP %d' % (job['id'], e.code))
 				return
@@ -269,15 +295,21 @@ def run_job(job):
 
 def start_workers():
 	with lock:
-		running = [j for j in jobs if j['status'] == 'downloading']
+		running = [j for j in jobs if j['status'] in ('downloading', 'relink')]  # relink keeps its slot
 		for j in jobs:
 			if len(running) >= CONCURRENT:
 				break
 			if j['status'] == 'queued':
-				j['status'] = 'downloading'
+				if j.get('url'):
+					j['status'] = 'downloading'
+				elif j.get('relink'):
+					j.update(status='relink', error='Getting a link')
+				else:
+					j.update(status='failed', error='No link')
+					continue
 				running.append(j)
 		for j in running:
-			if j['id'] not in workers:
+			if j['status'] == 'downloading' and j['id'] not in workers:
 				t = threading.Thread(target=run_job, args=(j,), daemon=True)
 				workers[j['id']] = t
 				t.start()

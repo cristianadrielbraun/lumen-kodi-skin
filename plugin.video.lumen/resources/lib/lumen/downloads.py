@@ -58,7 +58,9 @@ def index():
 def state_of(jobs, media, tmdb_id, season=None, episode=None):
 	"""('done' | 'downloading' | 'queued' | 'failed' | '', job)"""
 	job = jobs.get(job_id(media, tmdb_id, season, episode))
-	return (job['status'], job) if job else ('', None)
+	if not job:
+		return '', None
+	return ('downloading' if job['status'] == 'relink' else job['status']), job
 
 
 def local_path(job):
@@ -103,6 +105,8 @@ def add(params):
 			os.remove(path)
 		except OSError:
 			pass
+	if job.get('batch'):
+		return add_batch(job)
 	job['id'] = job_id(job['media'], job['tmdb_id'], job.get('season'), job.get('episode'))
 	job['dest'] = destination(job, job.get('ext') or '.mkv')
 	dialog = xbmcgui.Dialog()
@@ -138,7 +142,148 @@ def add(params):
 		send('delete', id=job['id'])
 	send('add', job={k: v for k, v in job.items() if k not in ('source_name', 'probe_error')})
 	dialog.notification('Lumen', 'Downloading %s' % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
-	xbmc.executebuiltin('SetProperty(lumen.dl.rev,%d,home)' % time.time())
+	bump()
+
+
+ACTIVE = ('queued', 'downloading', 'relink')
+
+
+def _queued_remainder(jobs):
+	return sum(int(j.get('size') or 0) - int(j.get('done') or 0) for j in jobs.values() if j.get('status') in ACTIVE)
+
+
+def add_batch(data):
+	"""A season from a pack (see povpatch.py lumen_season): one confirmation for all of it."""
+	dialog = xbmcgui.Dialog()
+	label = '%s  ·  Season %d' % (data['title'], int(data['season']))
+	if data.get('probe_error'):
+		xbmc.log('[lumen] dl_add: season link check failed: %s' % data['probe_error'], xbmc.LOGWARNING)
+		dialog.ok('Can\'t download this source', '%s[CR]The link did not answer (%s).[CR]Try another source.' % (label, data['probe_error']))
+		return
+	jobs = index()
+	new, here = [], 0
+	for job in data['jobs']:
+		job['id'] = job_id('episode', job['tmdb_id'], job['season'], job['episode'])
+		job['dest'] = destination(job, job.get('ext') or '.mkv')
+		old = jobs.get(job['id'])
+		if old and (old['status'] in ACTIVE or old['status'] == 'done'):
+			here += 1
+			continue
+		new.append(job)
+	if not new:
+		dialog.ok('Download season', '%s[CR]All %d episodes are already downloaded or queued.' % (label, here))
+		return
+	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space(), _queued_remainder(jobs)
+	after = free - queued - size
+	count = '%d episode%s' % (len(new), '' if len(new) == 1 else 's') + ('  (%d already here)' % here if here else '')
+	if after < KEEP_FREE:
+		dialog.ok('Not enough space', '%s[CR]%s need %s.[CR]Free: %s%s. At least %s must stay free.' % (
+			label, count, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(KEEP_FREE)))
+		return
+	text = '%s[CR]%s  ·  %s[CR]Free: %s  →  %s after' % (label, count, gb(size), gb(free), gb(after))
+	if data.get('source_name'):
+		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % data['source_name']
+	xbmc.log('[lumen] season confirm shown: %s, %s' % (label, count), xbmc.LOGINFO)
+	if not dialog.yesno('Download season', text, nolabel='Cancel', yeslabel='Download'):
+		return
+	send('add_many', jobs=new)
+	dialog.notification('Lumen', 'Downloading %s' % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
+	time.sleep(TICK_WAIT)
+	bump()
+
+
+def bump():
+	"""Download state changed: info pages and the show's episode badges reload."""
+	now = '%d' % (time.time() * 10)
+	xbmc.executebuiltin('SetProperty(lumen.dl.rev,%s,home)' % now)
+	xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%s,home)' % now)
+
+
+def season_jobs(tmdb_id, season):
+	prefix = 'episode:%s:%d:' % (tmdb_id, int(season))
+	return [j for i, j in index().items() if i.startswith(prefix)]
+
+
+def season_label(tmdb_id, season, total):
+	"""('active' | 'done' | 'partial' | '', label) for the show page's season download button."""
+	jobs = season_jobs(tmdb_id, season)
+	done = sum(1 for j in jobs if j['status'] == 'done')
+	active = [j for j in jobs if j['status'] in ACTIVE]
+	failed = sum(1 for j in jobs if j['status'] == 'failed')
+	season = int(season)
+	if active:
+		# share of the whole selection by size: finished episodes count in full, running ones by what they have
+		batch = [j for j in jobs if j['status'] == 'done' or j['status'] in ACTIVE]
+		size = sum(int(j.get('size') or 0) for j in batch)
+		have = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in batch)
+		label = 'Downloading season %d  ·  %d%%  ·  %d of %d' % (season, 100 * have // size if size else 0, done, done + len(active))
+		running = next((j for j in active if j['status'] == 'downloading' and int(j.get('speed') or 0) > 0), None)
+		if running:
+			label += '  ·  %.0f MB/s' % (int(running['speed']) / 1048576.0)
+		return 'active', label
+	if total and done >= total:
+		return 'done', 'Season %d downloaded' % season
+	if done:
+		return 'partial', 'Download season %d  ·  %d of %d here%s' % (season, done, total, '  ·  %d failed' % failed if failed else '')
+	return '', 'Download season %d%s' % (season, '  ·  %d failed' % failed if failed else '')
+
+
+def publish_season(tmdb_id, season, total=None, notify=True):
+	home = xbmcgui.Window(10000)
+	if total is None:
+		total = int(home.getProperty('lumen.show.dl_total') or 0)
+	home.setProperty('lumen.show.dl_total', str(total))
+	state, label = season_label(tmdb_id, season, total)
+	home.setProperty('lumen.show.dl_state', state)
+	home.setProperty('lumen.show.dl_label', label)
+	if state == 'active' and notify:
+		xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
+
+
+def season(params):
+	"""action=dl_season: the show page's season button: download / stop / delete the selected season."""
+	tmdb_id, number = params.get('tmdb_id'), int(params.get('season') or 1)
+	total = int(xbmcgui.Window(10000).getProperty('lumen.show.dl_total') or 0)
+	state, _ = season_label(tmdb_id, number, total)
+	jobs = season_jobs(tmdb_id, number)
+	dialog = xbmcgui.Dialog()
+	if state == 'active':
+		active = [j for j in jobs if j['status'] in ACTIVE]
+		if not dialog.yesno('Stop season %d' % number, 'Stop and discard the %d episodes still downloading or queued?[CR]Finished episodes stay.' % len(active),
+		                    nolabel='Keep', yeslabel='Stop'):
+			return
+		for j in active:
+			send('cancel', id=j['id'])
+	elif state == 'done':
+		done = [j for j in jobs if j['status'] == 'done']
+		size = sum(int(j.get('size') or 0) for j in done)
+		if not dialog.yesno('Delete season %d' % number, 'Delete all %d episodes (%s) from the disk?' % (len(done), gb(size)),
+		                    nolabel='Keep', yeslabel='Delete'):
+			return
+		for j in done:
+			send('delete', id=j['id'])
+	else:
+		return start({'media': 'season', 'tmdb_id': tmdb_id, 'season': number})
+	time.sleep(TICK_WAIT)
+	publish_season(tmdb_id, number, total)
+	bump()
+
+
+_relink_asked = {}
+
+
+def request_relinks():
+	"""Called by the service every loop: jobs waiting for a link get one from POV (just before they start, or after
+	theirs expired). Asks again after 2 minutes if POV did not answer."""
+	from urllib.parse import urlencode
+	now = time.time()
+	for job in status().get('jobs', []):
+		if job.get('status') != 'relink' or not job.get('relink') or now - _relink_asked.get(job['id'], 0) < 120:
+			continue
+		_relink_asked[job['id']] = now
+		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?%s)' % urlencode({
+			'mode': 'downloader', 'action': 'lumen.relink', 'id': job['id'],
+			'debrid': job['relink'].get('debrid') or '', 'link': job['relink'].get('link') or ''}))
 
 
 def cancel(params):
@@ -158,7 +303,7 @@ def cancel(params):
 			return
 		send('cancel', id=job['id'])
 	time.sleep(TICK_WAIT)
-	xbmc.executebuiltin('SetProperty(lumen.dl.rev,%d,home)' % time.time())
+	bump()
 
 
 TICK_WAIT = 1.5  # the service reads its inbox every second
@@ -181,6 +326,9 @@ def progress_label(job):
 	"""'Downloading 63% · 24 MB/s · 1 min left' / 'Paused while playing' / 'Queued'."""
 	if job.get('status') == 'queued':
 		return 'Queued'
+	if job.get('status') == 'relink':
+		return ('Downloading %d%%' % (100 * int(job.get('done') or 0) // int(job['size']))
+		        if job.get('size') else 'Downloading') + '  ·  getting a link'
 	size, done, speed = int(job.get('size') or 0), int(job.get('done') or 0), int(job.get('speed') or 0)
 	label = 'Downloading %d%%' % (100 * done // size) if size else 'Downloading'
 	error = job.get('error') or ''
@@ -216,10 +364,14 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 def start(params):
 	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povpatch.py)."""
 	from urllib.parse import urlencode
-	pov = {'mode': 'play_media', 'mediatype': params.get('media'), 'tmdb_id': params.get('tmdb_id'), 'autoplay': 'false'}
-	if params.get('media') == 'episode':
+	media = params.get('media')
+	pov = {'mode': 'play_media', 'mediatype': 'episode' if media == 'season' else media, 'tmdb_id': params.get('tmdb_id'),
+	       'autoplay': 'false'}
+	if media == 'episode':
 		pov.update(season=params.get('season'), episode=params.get('episode'))
-	xbmcgui.Window(10000).setProperty('lumen.dl.mode', '1')
+	elif media == 'season':  # the source list of its first episode: packs (season / complete series) show up there
+		pov.update(season=params.get('season'), episode=1)
+	xbmcgui.Window(10000).setProperty('lumen.dl.mode', 'season' if media == 'season' else '1')
 	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
 
 
@@ -256,6 +408,9 @@ def refresh_open_pages():
 	more, so the updater can go back to sleep."""
 	home = xbmcgui.Window(10000)
 	active = False
+	if home.getProperty('lumen.show.dl_state') == 'active' and xbmc.getCondVisibility('Window.IsActive(1150)'):
+		publish_season(home.getProperty('lumen.show.id'), home.getProperty('lumen.show.season') or 1, notify=False)
+		active = home.getProperty('lumen.show.dl_state') == 'active'
 	for prefix, visible in PAGES:
 		if home.getProperty(prefix + '.dl_state') not in ('downloading', 'queued') or not xbmc.getCondVisibility(visible):
 			continue

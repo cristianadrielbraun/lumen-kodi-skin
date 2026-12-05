@@ -162,6 +162,10 @@ def episodes(profile, tmdb_id, season):
 	entry = _continue_entry(profile, tmdb_id) or {}
 	watched, progress = _history(tmdb_id)
 	today = time.strftime('%Y-%m-%d')
+	from lumen import downloads
+	dls = downloads.index()
+	aired = sum(1 for e in data.get('episodes') or [] if e.get('air_date') and e['air_date'] <= today)
+	downloads.publish_season(tmdb_id, season, aired)
 	items = []
 	for e in data.get('episodes') or []:
 		num, air = e.get('episode_number'), e.get('air_date') or ''
@@ -190,5 +194,8 @@ def episodes(profile, tmdb_id, season):
 		li.setArt({'thumb': still, 'fanart': still, 'landscape': still})
 		li.setProperty('tmdb_id', str(tmdb_id))
 		li.setProperty('season', str(season))  # lets the skin hide another season's episodes
+		dl = dls.get(downloads.job_id('episode', tmdb_id, season, num))
+		if dl:
+			li.setProperty('download', 'downloading' if dl['status'] == 'relink' else dl['status'])
 		items.append((_pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), li, False))
 	return items

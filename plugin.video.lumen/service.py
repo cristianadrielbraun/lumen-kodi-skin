@@ -143,7 +143,16 @@ class Service(xbmc.Monitor):
 			if signature != self.dl_signature:  # a download finished / started / was deleted: badges
 				if self.dl_signature is not None:
 					refresh.publish()
+					# the show page's episode badges, unless the user is browsing that list (a reload moves the cursor)
+					if not xbmc.getCondVisibility('Window.IsActive(1150) + Control.HasFocus(1152)'):
+						xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (now * 10))
 				self.dl_signature = signature
+			if not self.player.isPlaying():
+				try:
+					from lumen import downloads
+					downloads.request_relinks()
+				except Exception as e:
+					refresh.log('download link request failed: %s' % e, xbmc.LOGWARNING)
 			self.heartbeat(now)
 			self.player.sample()
 			self.confirm_due(now)

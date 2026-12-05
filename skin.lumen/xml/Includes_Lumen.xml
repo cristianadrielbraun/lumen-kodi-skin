@@ -13,6 +13,12 @@
 		<value>B3FFFFFF</value>
 	</variable>
 	<variable name="L_CardCaption">
+		<!-- episodes in the home rows: the download state goes in the caption (a corner badge on the show's artwork would
+		     read as "the whole show is downloaded"); the show page's episode cards keep the badge -->
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· Downloaded[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF3B82F6]· Downloading[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR 99FFFFFF]· Queued[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FFEF4444]· Download failed[/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]</value>
 		<value>$INFO[ListItem.Label]$INFO[ListItem.Year,  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -253,10 +259,8 @@
 							<aspectratio>scale</aspectratio>
 							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 						</control>
-						<!-- downloaded (dimmed while downloading / queued) -->
-						<control type="image"><left>32</left><top>32</top><width>34</width><height>34</height><texture>lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),done)</visible></control>
-						<control type="image"><left>32</left><top>32</top><width>34</width><height>34</height><texture colordiffuse="80FFFFFF">lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),downloading) | String.IsEqual(ListItem.Property(download),queued)</visible></control>
 						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
+						<include content="L_DlBadge"><param name="left" value="32" /><param name="top" value="32" /></include>
 					</itemlayout>
 					<focusedlayout width="248" height="370">
 						<control type="group">
@@ -288,9 +292,7 @@
 								<aspectratio>scale</aspectratio>
 								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
-							<!-- downloaded (dimmed while downloading / queued) -->
-							<control type="image"><left>32</left><top>32</top><width>34</width><height>34</height><texture>lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),done)</visible></control>
-							<control type="image"><left>32</left><top>32</top><width>34</width><height>34</height><texture colordiffuse="80FFFFFF">lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),downloading) | String.IsEqual(ListItem.Property(download),queued)</visible></control>
+							<include content="L_DlBadge"><param name="left" value="32" /><param name="top" value="32" /></include>
 							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
 							</control>
 					</focusedlayout>
@@ -344,6 +346,7 @@
 					<itemlayout width="428" height="310">
 						<include content="L_LandscapeCard" />
 						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+						<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /><param name="show">!String.IsEqual(ListItem.DBType,episode)</param></include>
 					</itemlayout>
 					<focusedlayout width="428" height="310">
 						<control type="group">
@@ -361,6 +364,7 @@
 								<visible>Control.HasFocus($PARAM[id])</visible>
 							</control>
 							<include content="L_LandscapeCard" />
+							<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /><param name="show">!String.IsEqual(ListItem.DBType,episode)</param></include>
 							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 							</control>
 					</focusedlayout>
@@ -402,9 +406,6 @@
 			<texture>lumen/badge_check.png</texture>
 			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
 		</control>
-		<!-- downloaded (dimmed while downloading / queued) -->
-		<control type="image"><left>36</left><top>32</top><width>36</width><height>36</height><texture>lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),done)</visible></control>
-		<control type="image"><left>36</left><top>32</top><width>36</width><height>36</height><texture colordiffuse="80FFFFFF">lumen/badge_download.png</texture><visible>String.IsEqual(ListItem.Property(download),downloading) | String.IsEqual(ListItem.Property(download),queued)</visible></control>
 		<control type="progress">
 			<left>40</left>
 			<top>220</top>
@@ -559,6 +560,21 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Download state badge, drawn above the card's dim layer: green done (arrow into tray), blue pulsing downloading,
+	     dark with a clock queued, red "!" failed. Images: tools/make_badges.py -->
+	<include name="L_DlBadge">
+		<param name="size">38</param>
+		<param name="show">true</param>
+		<definition>
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_done.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),done)</visible></control>
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_active.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),downloading)</visible>
+				<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+			</control>
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_queued.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),queued)</visible></control>
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_failed.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),failed)</visible></control>
+		</definition>
+	</include>
+
 	<!-- Pill button for Lumen-styled Kodi dialogs (label is set by Kodi) -->
 	<include name="L_DialogButton">
 		<definition>

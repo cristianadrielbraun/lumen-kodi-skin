@@ -3,7 +3,7 @@
 Lumen show page. Opened from a TV show card: the card's onclick copies the show's details into
 Window(Home).Property(lumen.show.*) and activates this window, so the top renders instantly.
 Seasons / episodes / Play button data come from plugin.video.lumen (action=seasons / episodes).
-Ids: 1160 Play, 1151 season data (hidden), 1170 season buttons (1400+), 1152 episodes (select opens the episode page, Custom_1155).
+Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden), 1170 season buttons (1400+), 1152 episodes (select opens the episode page, Custom_1155).
 -->
 <window type="window" id="1150">
 	<defaultcontrol always="true">1160</defaultcontrol>
@@ -112,23 +112,45 @@ Ids: 1160 Play, 1151 season data (hidden), 1170 season buttons (1400+), 1152 epi
 			</control>
 		</control>
 
-		<!-- Play / resume the right episode -->
-		<control type="button" id="1160">
+		<!-- Play / resume the right episode; download / stop / delete the selected season -->
+		<control type="grouplist" id="1159">
 			<left>40</left>
 			<top>510</top>
-			<width>auto</width>
+			<width>1840</width>
 			<height>64</height>
-			<label>$VAR[L_ShowPlayLabel]</label>
-			<font>L_MenuFocus</font>
-			<textcolor>FFFFFFFF</textcolor>
-			<focusedcolor>FF141418</focusedcolor>
-			<textoffsetx>40</textoffsetx>
-			<aligny>center</aligny>
-			<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
-			<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-			<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">ClearProperty(lumen.dl.mode,home)</onclick>
-			<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
-			<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+			<orientation>horizontal</orientation>
+			<itemgap>16</itemgap>
+			<onup>noop</onup>
+			<control type="button" id="1160">
+				<width>auto</width>
+				<height>64</height>
+				<label>$VAR[L_ShowPlayLabel]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">ClearProperty(lumen.dl.mode,home)</onclick>
+				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
+				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+			</control>
+			<control type="button" id="1161">
+				<width>auto</width>
+				<height>64</height>
+				<label>$INFO[Window(Home).Property(lumen.show.dl_label)]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
+				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+			</control>
 		</control>
 
 		<include content="L_SkelSeasons"><param name="left" value="20" /><param name="top" value="604" /><param name="visible" value="!$EXP[L_ShowLoaded]" /></include>
@@ -1801,6 +1823,7 @@ Ids: 1160 Play, 1151 season data (hidden), 1170 season buttons (1400+), 1152 epi
 					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
 					<include content="L_LandscapeCard" />
 					<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+					<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /></include>
 				</control>
 			</itemlayout>
 			<focusedlayout width="428" height="310">
@@ -1821,11 +1844,12 @@ Ids: 1160 Play, 1151 season data (hidden), 1170 season buttons (1400+), 1152 epi
 							<visible>Control.HasFocus(1152)</visible>
 						</control>
 						<include content="L_LandscapeCard" />
+						<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /></include>
 						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 					</control>
 				</control>
 			</focusedlayout>
-			<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
+			<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.eps_rev),&amp;dl=,]</content>
 		</control>
 	</controls>
 </window>

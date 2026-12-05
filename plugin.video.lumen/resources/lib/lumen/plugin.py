@@ -63,7 +63,8 @@ def listitem(it):
 	dl = DOWNLOADS.get(('movie:%s' % m['tmdb_id']) if it['mediatype'] == 'movie' else
 	                   ('episode:%s:%s:%s' % (m['tmdb_id'], it.get('season'), it.get('episode'))) if it['mediatype'] == 'episode' else '')
 	if dl:
-		li.setProperty('download', dl['status'])  # done | downloading | queued | failed: the skin's badge
+		# done | downloading | queued | failed: the skin's badge (relink: waiting for a fresh link, still downloading)
+		li.setProperty('download', 'downloading' if dl['status'] == 'relink' else dl['status'])
 	if it['mediatype'] == 'episode' and it.get('episode'):
 		li.setProperty('ep_index', str(int(it['episode']) - 1))  # the show page puts the cursor on this episode
 	return it['path'], li, it['folder']
@@ -147,10 +148,10 @@ def run(argv):
 	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
 		from lumen import refresh
 		return refresh.publish()
-	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play'):
+	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play', 'dl_season'):
 		from lumen import downloads
 		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,
-		        'dl_start': downloads.start, 'dl_play': downloads.play}[action](params)
+		        'dl_start': downloads.start, 'dl_play': downloads.play, 'dl_season': downloads.season}[action](params)
 	if action == 'povpatch':
 		from lumen import povpatch
 		return povpatch.apply()
