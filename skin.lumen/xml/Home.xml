@@ -99,6 +99,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.1.path))" />
 						<param name="up" value="9002" />
 						<param name="down" value="1102" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1102) | Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -109,6 +110,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.2.path))" />
 						<param name="up" value="1101" />
 						<param name="down" value="1103" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -119,6 +121,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.3.path))" />
 						<param name="up" value="1102" />
 						<param name="down" value="1104" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -129,6 +132,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.4.path))" />
 						<param name="up" value="1103" />
 						<param name="down" value="1105" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -139,6 +143,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.5.path))" />
 						<param name="up" value="1104" />
 						<param name="down" value="1106" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -149,6 +154,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.6.path))" />
 						<param name="up" value="1105" />
 						<param name="down" value="1107" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1107) | Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -159,6 +165,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.7.path))" />
 						<param name="up" value="1106" />
 						<param name="down" value="1108" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="Control.HasFocus(1108)" />
 						<param name="always" value="false" />
 					</include>
@@ -169,6 +176,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.movie.8.path))" />
 						<param name="up" value="1107" />
 						<param name="down" value="noop" />
+						<param name="back" value="SetFocus(9002)" />
 						<param name="passed" value="false" />
 						<param name="always" value="false" />
 					</include>
@@ -194,6 +202,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.1.path))" />
 						<param name="up" value="9003" />
 						<param name="down" value="1202" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1202) | Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -204,6 +213,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.2.path))" />
 						<param name="up" value="1201" />
 						<param name="down" value="1203" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -214,6 +224,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.3.path))" />
 						<param name="up" value="1202" />
 						<param name="down" value="1204" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -224,6 +235,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.4.path))" />
 						<param name="up" value="1203" />
 						<param name="down" value="1205" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -234,6 +246,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.5.path))" />
 						<param name="up" value="1204" />
 						<param name="down" value="1206" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -244,6 +257,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.6.path))" />
 						<param name="up" value="1205" />
 						<param name="down" value="1207" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1207) | Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -254,6 +268,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.7.path))" />
 						<param name="up" value="1206" />
 						<param name="down" value="1208" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="Control.HasFocus(1208)" />
 						<param name="always" value="false" />
 					</include>
@@ -264,6 +279,7 @@
 						<param name="active" value="!String.IsEmpty(Window(Home).Property(lumen.tv.8.path))" />
 						<param name="up" value="1207" />
 						<param name="down" value="noop" />
+						<param name="back" value="SetFocus(9003)" />
 						<param name="passed" value="false" />
 						<param name="always" value="false" />
 					</include>
@@ -289,6 +305,7 @@
 						<param name="active" value="true" />
 						<param name="up" value="9001" />
 						<param name="down" value="1302" />
+						<param name="back" value="SetFocus(9001)" />
 						<param name="passed" value="Control.HasFocus(1302)" />
 						<param name="always" value="true" />
 					</include>
@@ -299,6 +316,7 @@
 						<param name="active" value="true" />
 						<param name="up" value="1301" />
 						<param name="down" value="noop" />
+						<param name="back" value="SetFocus(9001)" />
 						<param name="passed" value="false" />
 						<param name="always" value="true" />
 					</include>

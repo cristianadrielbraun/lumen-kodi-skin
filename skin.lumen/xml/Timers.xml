@@ -15,4 +15,12 @@
         <reset>Player.Seeking | Player.Forwarding | Player.Rewinding | Player.HasPerformedSeek(1)</reset>
         <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(1109_topbaroverlay),5) | Player.Playing</stop>
     </timer>
+    <timer>
+        <name>lumen_focus_episode</name>
+        <description>Lumen show page opened from Continue Watching: once the selected season's episodes are in, put the cursor on the episode (lumen.show.focus_index, set by the card click).</description>
+        <start reset="true">Window.IsActive(1150) + !String.IsEmpty(Window(Home).Property(lumen.show.focus_index)) + String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season)) + Integer.IsGreater(Container(1152).NumItems,0)</start>
+        <stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_focus_episode),0)</stop>
+        <onstop>SetFocus(1152,$INFO[Window(Home).Property(lumen.show.focus_index)],absolute)</onstop>
+        <onstop>ClearProperty(lumen.show.focus_index,home)</onstop>
+    </timer>
 </timers>

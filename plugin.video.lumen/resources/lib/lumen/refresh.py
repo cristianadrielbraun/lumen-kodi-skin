@@ -36,6 +36,9 @@ def widgets():
 	return config.flat(rows())
 
 
+ITEM_VERSION = 2  # bump when listitem() output changes, so Kodi reloads rows it already holds
+
+
 def publish():
 	"""Set the skin's row-slot properties from the config and the widget files on disk. Cheap; a row's
 	path only changes when its content changes ('updated' stamp), so Kodi reloads just those rows."""
@@ -50,7 +53,7 @@ def publish():
 				row = page_rows[n - 1]
 				stamp = (s.read_widget(row['key']) or {}).get('updated', 0)
 				home.setProperty(prefix + 'title', row['title'])
-				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s' % (row['key'], stamp))
+				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s' % (row['key'], stamp, ITEM_VERSION))
 			else:
 				home.clearProperty(prefix + 'title')
 				home.clearProperty(prefix + 'path')

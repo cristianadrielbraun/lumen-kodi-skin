@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen episode page, shown before POV's source list. Opened from an episode on the show page or in Continue
+Watching: the onclick copies show details (lumen.show.*) and the episode's path / season / number / code
+(lumen.ep.*) into Home properties. The cast row comes from plugin.video.lumen (action=episode_cast), which
+also sets the episode's plot, air date, runtime, score, director and writers from TMDb.
+A dialog, so the show page underneath keeps its focus and scroll position for Back.
+Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from the show page), 1192 cast.
+-->
+<window type="dialog" id="1155">
+	<defaultcontrol always="true">1190</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+			<visible>String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
+		</control>
+		<!-- The episode's own still when there is one -->
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+			<texture background="true">$INFO[Window(Home).Property(lumen.ep.still)]</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
+		</control>
+		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
+		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
+		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
+
+		<control type="group">
+			<left>40</left>
+			<!-- Show logo, or the show title as text -->
+			<control type="image">
+				<top>70</top>
+				<width>560</width>
+				<height>170</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+			</control>
+			<control type="textbox">
+				<top>100</top>
+				<width>1000</width>
+				<height>140</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo))</visible>
+			</control>
+			<!-- S3 · E16  Episode title -->
+			<control type="label">
+				<top>262</top>
+				<width>1400</width>
+				<height>50</height>
+				<font>L_Header</font>
+				<label>$INFO[Window(Home).Property(lumen.ep.code),[COLOR 99FFFFFF],[/COLOR]   ]$INFO[Window(Home).Property(lumen.ep.title)]</label>
+			</control>
+			<!-- Aired • runtime • score -->
+			<!-- Details line, then a "Watched" tag when POV has it as watched -->
+			<control type="grouplist">
+				<top>322</top>
+				<width>1700</width>
+				<height>36</height>
+				<orientation>horizontal</orientation>
+				<itemgap>20</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<visible>$EXP[L_EpLoaded]</visible>
+				<include>L_FadeVisible</include>
+				<control type="label">
+					<width>auto</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(lumen.ep.aired),,  •  ]$INFO[Window(Home).Property(lumen.ep.runtime),, min  •  ]$INFO[Window(Home).Property(lumen.ep.rating),TMDb ,]</label>
+				</control>
+				<control type="group">
+					<width>30</width>
+					<height>36</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.watched))</visible>
+					<control type="image"><top>3</top><width>30</width><height>30</height><texture colordiffuse="D9FFFFFF">lumen/disc.png</texture></control>
+					<control type="image"><top>3</top><width>30</width><height>30</height><texture colordiffuse="FF141418">lumen/tick.png</texture></control>
+				</control>
+				<control type="label">
+					<left>-10</left>
+					<width>auto</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>Watched</label>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.watched))</visible>
+				</control>
+			</control>
+			<control type="textbox">
+				<top>372</top>
+				<width>900</width>
+				<height>131</height>
+				<font>L_Plot</font>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.ep.plot)]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.plot))</visible>
+				<include>L_FadeVisible</include>
+			</control>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="464" /><param name="width" value="560" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+			<!-- Credits -->
+			<control type="label">
+				<top>522</top>
+				<width>1300</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.ep.director),[COLOR 80FFFFFF]Directed by[/COLOR]  ,]$INFO[Window(Home).Property(lumen.ep.writer),     [COLOR 80FFFFFF]Written by[/COLOR]  ,]</label>
+				<visible>$EXP[L_EpLoaded]</visible>
+				<include>L_FadeVisible</include>
+			</control>
+		</control>
+
+		<!-- Play / resume (hands over to POV); Go to show when not opened from the show page -->
+		<control type="grouplist" id="1189">
+			<left>40</left>
+			<top>588</top>
+			<width>1400</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<itemgap>20</itemgap>
+			<ondown>1192</ondown>
+			<control type="button" id="1190">
+				<width>auto</width>
+				<height>64</height>
+				<label>$INFO[Window(Home).Property(lumen.ep.verb)]$INFO[Window(Home).Property(lumen.ep.code), ,]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onclick>Dialog.Close(1155,true)</onclick>
+				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+			</control>
+			<control type="button" id="1193">
+					<width>auto</width>
+					<height>64</height>
+					<label>$VAR[L_EpisodeWatchedLabel]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+				</control>
+			<control type="button" id="1191">
+				<width>auto</width>
+				<height>64</height>
+				<label>Go to show</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onclick>Dialog.Close(1155,true)</onclick>
+				<onclick>ActivateWindow(1150)</onclick>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
+			</control>
+		</control>
+
+		<!-- Cast -->
+		<control type="label">
+			<left>40</left>
+			<top>690</top>
+			<width>600</width>
+			<height>40</height>
+			<font>L_Menu</font>
+			<textcolor>CCFFFFFF</textcolor>
+			<label>Cast &amp; Crew</label>
+			<visible>!$EXP[L_EpLoaded] | Integer.IsGreater(Container(1192).NumItems,0) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
+		</control>
+		<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+		<control type="list" id="1192">
+			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpLoaded]" /></include>
+			<left>20</left>
+			<top>716</top>
+			<width>1900</width>
+			<height>344</height>
+			<orientation>horizontal</orientation>
+			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<onup>1189</onup>
+			<onclick>SetFocus(1190)</onclick>
+			<itemlayout width="176" height="344">
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
+					<control type="group">
+					<top>24</top>
+					<control type="image">
+						<left>20</left>
+						<width>150</width>
+						<height>225</height>
+						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<width>150</width>
+						<height>225</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>236</top>
+						<width>150</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>CCFFFFFF</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>266</top>
+						<width>150</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>80FFFFFF</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+					</control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="176" height="344">
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
+					<control type="group">
+					<top>24</top>
+					<control type="group">
+						<animation effect="zoom" start="100" end="106" center="95,112" time="180" tween="cubic" easing="out" condition="Control.HasFocus(1192)">Conditional</animation>
+						<control type="image">
+							<left>20</left>
+							<width>150</width>
+							<height>225</height>
+							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<width>150</width>
+							<height>225</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="image">
+							<left>14</left>
+							<top>-6</top>
+							<width>162</width>
+							<height>237</height>
+							<texture>lumen/ring_poster.png</texture>
+							<visible>Control.HasFocus(1192)</visible>
+						</control>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>242</top>
+						<width>150</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>272</top>
+						<width>150</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+					</control>
+				</control>
+			</focusedlayout>
+			<content target="videos">plugin://plugin.video.lumen/?action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]</content>
+		</control>
+	</controls>
+</window>

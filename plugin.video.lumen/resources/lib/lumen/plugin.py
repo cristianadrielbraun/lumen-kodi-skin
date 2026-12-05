@@ -49,6 +49,8 @@ def listitem(it):
 		tag.setResumePoint(*it['resume'])
 	li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
+	if it['mediatype'] == 'episode' and it.get('episode'):
+		li.setProperty('ep_index', str(int(it['episode']) - 1))  # the show page puts the cursor on this episode
 	return it['path'], li, it['folder']
 
 
@@ -90,6 +92,12 @@ def run(argv):
 	action = params.get('action', 'root')
 	if action == 'prompt':
 		return prompt()
+	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
+		from lumen import refresh
+		return refresh.publish()
+	if action == 'mark':
+		from lumen import movie
+		return movie.mark(params)
 	if action in ('menu', 'manage', 'send_history'):
 		from lumen import manager
 		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history}[action]()
@@ -114,6 +122,12 @@ def run(argv):
 		from lumen import show
 		items = show.episodes(PROFILE, params['tmdb_id'], params.get('season', ''))
 		content = 'episodes'
+	elif action == 'cast':
+		from lumen import movie
+		items = movie.cast(PROFILE, params['tmdb_id'])
+	elif action == 'episode_cast':
+		from lumen import movie
+		items = movie.episode(PROFILE, params['tmdb_id'], params.get('season') or 0, params.get('episode') or 0)
 	elif action == 'search':
 		query = params.get('query') or ''
 		if query:
@@ -127,6 +141,16 @@ def run(argv):
 			li = xbmcgui.ListItem('%s: %s' % ('Movies' if spec['media'] == 'movie' else 'TV', spec['title']), offscreen=True)
 			items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'widget', 'key': key}), li, True))
 
+	# Tell the skin this page's data is in (it shows skeletons until the marker matches what is open).
+	done = {'seasons': ('lumen.show.loaded', params.get('tmdb_id')),
+	        'cast': ('lumen.movie.loaded', params.get('tmdb_id')),
+	        'episode_cast': ('lumen.ep.loaded', '%s_%s_%s' % (params.get('tmdb_id'), params.get('season'), params.get('episode')))}
+	home = xbmcgui.Window(10000)
+	if action in done:
+		home.setProperty(*done[action])
+	elif action == 'episodes':
+		home.setProperty('lumen.show.eps_id', params.get('tmdb_id', ''))
+		home.setProperty('lumen.show.eps_season', params.get('season', ''))
 	xbmcplugin.setContent(handle, content)
 	xbmcplugin.addDirectoryItems(handle, items, len(items))
 	xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)

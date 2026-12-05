@@ -3,7 +3,7 @@
 Lumen show page. Opened from a TV show card: the card's onclick copies the show's details into
 Window(Home).Property(lumen.show.*) and activates this window, so the top renders instantly.
 Seasons / episodes / Play button data come from plugin.video.lumen (action=seasons / episodes).
-Ids: 1160 Play, 1151 seasons, 1152 episodes.
+Ids: 1160 Play, 1151 season data (hidden), 1170 season buttons (1400+), 1152 episodes (select opens the episode page, Custom_1155).
 -->
 <window type="window" id="1150">
 	<defaultcontrol always="true">1160</defaultcontrol>
@@ -60,6 +60,7 @@ Ids: 1160 Play, 1151 seasons, 1152 episodes.
 				<width>900</width>
 				<height>98</height>
 				<font>L_Plot</font>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
 				<textcolor>B3FFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
 			</control>
@@ -105,6 +106,7 @@ Ids: 1160 Play, 1151 seasons, 1152 episodes.
 				<width>900</width>
 				<height>98</height>
 				<font>L_Plot</font>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
 				<textcolor>B3FFFFFF</textcolor>
 				<label>$INFO[Container(1152).ListItem.Plot]</label>
 			</control>
@@ -125,82 +127,1643 @@ Ids: 1160 Play, 1151 seasons, 1152 episodes.
 			<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
 			<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 			<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
-			<ondown>1151</ondown>
+			<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 		</control>
 
+		<include content="L_SkelSeasons"><param name="left" value="20" /><param name="top" value="604" /><param name="visible" value="!$EXP[L_ShowLoaded]" /></include>
 		<!-- Seasons -->
+		<!-- Season data from the plugin. Draws nothing: the buttons below read it (Kodi list items are fixed-width,
+		     buttons can size themselves to their label). -->
 		<control type="list" id="1151">
-			<left>20</left>
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<orientation>horizontal</orientation>
+			<itemlayout width="1" height="1" />
+			<focusedlayout width="1" height="1" />
+			<content target="videos">plugin://plugin.video.lumen/?action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
+		</control>
+		<!-- Season buttons: auto width; fully watched seasons use a pill whose fixed right end holds the check badge
+		     (concentric with the end), and get invisible padding so the label clears it. Ids 1400 + 2*index (+1 when
+		     fully watched); the plugin sets lumen.show.season (selected) and lumen.show.season_btn (button to focus). -->
+		<control type="grouplist" id="1170">
+			<left>40</left>
 			<top>604</top>
-			<width>1900</width>
+			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
+			<itemgap>16</itemgap>
 			<scrolltime tween="cubic" easing="out">250</scrolltime>
 			<onup>1160</onup>
 			<ondown>1152</ondown>
-			<onclick>SetFocus(1152)</onclick>
-			<itemlayout width="196" height="64">
-				<control type="image">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<texture border="32" colordiffuse="FF2B2B30">lumen/pill.png</texture>
-					<visible>!Control.HasFocus(1151)</visible>
-				</control>
-				<control type="label">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>L_Menu</font>
-					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-				</control>
-			</itemlayout>
-			<focusedlayout width="196" height="64">
-				<control type="image">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
-					<visible>Control.HasFocus(1151)</visible>
-				</control>
-				<control type="image">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
-					<visible>!Control.HasFocus(1151)</visible>
-				</control>
-				<control type="label">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>L_Menu</font>
-					<textcolor>FF141418</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-					<visible>Control.HasFocus(1151)</visible>
-				</control>
-				<control type="label">
-					<left>20</left>
-					<width>180</width>
-					<height>64</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>L_Menu</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[ListItem.Label]</label>
-					<visible>!Control.HasFocus(1151)</visible>
-				</control>
-			</focusedlayout>
-			<content target="videos">plugin://plugin.video.lumen/?action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]</content>
+			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_ShowLoaded]" /></include>
+			<control type="togglebutton" id="1400">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(0).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(0).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(0).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(0).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(0).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(0).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1400,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1401">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(0).Label) + String.IsEqual(Container(1151).ListItemAbsolute(0).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(0).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(0).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(0).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(0).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1401,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1402">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(1).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(1).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(1).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(1).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(1).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(1).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1402,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1403">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(1).Label) + String.IsEqual(Container(1151).ListItemAbsolute(1).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(1).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(1).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(1).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(1).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1403,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1404">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(2).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(2).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(2).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(2).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(2).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(2).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1404,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1405">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(2).Label) + String.IsEqual(Container(1151).ListItemAbsolute(2).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(2).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(2).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(2).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(2).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1405,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1406">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(3).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(3).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(3).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(3).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(3).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(3).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1406,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1407">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(3).Label) + String.IsEqual(Container(1151).ListItemAbsolute(3).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(3).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(3).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(3).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(3).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1407,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1408">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(4).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(4).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(4).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(4).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(4).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(4).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1408,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1409">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(4).Label) + String.IsEqual(Container(1151).ListItemAbsolute(4).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(4).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(4).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(4).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(4).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1409,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1410">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(5).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(5).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(5).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(5).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(5).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(5).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1410,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1411">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(5).Label) + String.IsEqual(Container(1151).ListItemAbsolute(5).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(5).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(5).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(5).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(5).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1411,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1412">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(6).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(6).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(6).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(6).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(6).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(6).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1412,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1413">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(6).Label) + String.IsEqual(Container(1151).ListItemAbsolute(6).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(6).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(6).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(6).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(6).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1413,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1414">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(7).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(7).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(7).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(7).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(7).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(7).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1414,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1415">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(7).Label) + String.IsEqual(Container(1151).ListItemAbsolute(7).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(7).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(7).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(7).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(7).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1415,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1416">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(8).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(8).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(8).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(8).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(8).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(8).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1416,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1417">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(8).Label) + String.IsEqual(Container(1151).ListItemAbsolute(8).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(8).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(8).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(8).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(8).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1417,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1418">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(9).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(9).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(9).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(9).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(9).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(9).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1418,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1419">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(9).Label) + String.IsEqual(Container(1151).ListItemAbsolute(9).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(9).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(9).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(9).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(9).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1419,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1420">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(10).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(10).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(10).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(10).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(10).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(10).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1420,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1421">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(10).Label) + String.IsEqual(Container(1151).ListItemAbsolute(10).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(10).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(10).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(10).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(10).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1421,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1422">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(11).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(11).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(11).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(11).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(11).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(11).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1422,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1423">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(11).Label) + String.IsEqual(Container(1151).ListItemAbsolute(11).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(11).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(11).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(11).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(11).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1423,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1424">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(12).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(12).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(12).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(12).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(12).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(12).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1424,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1425">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(12).Label) + String.IsEqual(Container(1151).ListItemAbsolute(12).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(12).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(12).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(12).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(12).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1425,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1426">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(13).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(13).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(13).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(13).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(13).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(13).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1426,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1427">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(13).Label) + String.IsEqual(Container(1151).ListItemAbsolute(13).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(13).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(13).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(13).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(13).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1427,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1428">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(14).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(14).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(14).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(14).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(14).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(14).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1428,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1429">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(14).Label) + String.IsEqual(Container(1151).ListItemAbsolute(14).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(14).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(14).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(14).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(14).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1429,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1430">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(15).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(15).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(15).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(15).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(15).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(15).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1430,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1431">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(15).Label) + String.IsEqual(Container(1151).ListItemAbsolute(15).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(15).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(15).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(15).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(15).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1431,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1432">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(16).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(16).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(16).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(16).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(16).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(16).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1432,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1433">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(16).Label) + String.IsEqual(Container(1151).ListItemAbsolute(16).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(16).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(16).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(16).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(16).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1433,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1434">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(17).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(17).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(17).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(17).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(17).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(17).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1434,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1435">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(17).Label) + String.IsEqual(Container(1151).ListItemAbsolute(17).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(17).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(17).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(17).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(17).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1435,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1436">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(18).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(18).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(18).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(18).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(18).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(18).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1436,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1437">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(18).Label) + String.IsEqual(Container(1151).ListItemAbsolute(18).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(18).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(18).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(18).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(18).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1437,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1438">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(19).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(19).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(19).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(19).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(19).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(19).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1438,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1439">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(19).Label) + String.IsEqual(Container(1151).ListItemAbsolute(19).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(19).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(19).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(19).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(19).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1439,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1440">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(20).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(20).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(20).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(20).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(20).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(20).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1440,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1441">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(20).Label) + String.IsEqual(Container(1151).ListItemAbsolute(20).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(20).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(20).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(20).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(20).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1441,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1442">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(21).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(21).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(21).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(21).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(21).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(21).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1442,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1443">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(21).Label) + String.IsEqual(Container(1151).ListItemAbsolute(21).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(21).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(21).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(21).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(21).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1443,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1444">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(22).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(22).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(22).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(22).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(22).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(22).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1444,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1445">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(22).Label) + String.IsEqual(Container(1151).ListItemAbsolute(22).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(22).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(22).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(22).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(22).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1445,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1446">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(23).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(23).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(23).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(23).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(23).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(23).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1446,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1447">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(23).Label) + String.IsEqual(Container(1151).ListItemAbsolute(23).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(23).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(23).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(23).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(23).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1447,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1448">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(24).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(24).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(24).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(24).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(24).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(24).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1448,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1449">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(24).Label) + String.IsEqual(Container(1151).ListItemAbsolute(24).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(24).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(24).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(24).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(24).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1449,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1450">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(25).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(25).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(25).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(25).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(25).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(25).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1450,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1451">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(25).Label) + String.IsEqual(Container(1151).ListItemAbsolute(25).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(25).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(25).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(25).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(25).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1451,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1452">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(26).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(26).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(26).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(26).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(26).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(26).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1452,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1453">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(26).Label) + String.IsEqual(Container(1151).ListItemAbsolute(26).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(26).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(26).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(26).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(26).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1453,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1454">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(27).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(27).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(27).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(27).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(27).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(27).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1454,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1455">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(27).Label) + String.IsEqual(Container(1151).ListItemAbsolute(27).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(27).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(27).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(27).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(27).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1455,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1456">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(28).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(28).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(28).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(28).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(28).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(28).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1456,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1457">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(28).Label) + String.IsEqual(Container(1151).ListItemAbsolute(28).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(28).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(28).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(28).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(28).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1457,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1458">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(29).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(29).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(29).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(29).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(29).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(29).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1458,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1459">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(29).Label) + String.IsEqual(Container(1151).ListItemAbsolute(29).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(29).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(29).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(29).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(29).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1459,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1460">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(30).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(30).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(30).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(30).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(30).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(30).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1460,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1461">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(30).Label) + String.IsEqual(Container(1151).ListItemAbsolute(30).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(30).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(30).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(30).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(30).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1461,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1462">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(31).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(31).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(31).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(31).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(31).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(31).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1462,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1463">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(31).Label) + String.IsEqual(Container(1151).ListItemAbsolute(31).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(31).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(31).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(31).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(31).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1463,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1464">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(32).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(32).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(32).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(32).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(32).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(32).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1464,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1465">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(32).Label) + String.IsEqual(Container(1151).ListItemAbsolute(32).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(32).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(32).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(32).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(32).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1465,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1466">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(33).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(33).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(33).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(33).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(33).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(33).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1466,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1467">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(33).Label) + String.IsEqual(Container(1151).ListItemAbsolute(33).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(33).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(33).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(33).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(33).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1467,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1468">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(34).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(34).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(34).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(34).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(34).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(34).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1468,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1469">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(34).Label) + String.IsEqual(Container(1151).ListItemAbsolute(34).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(34).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(34).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(34).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(34).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1469,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1470">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(35).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(35).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(35).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(35).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(35).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(35).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1470,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1471">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(35).Label) + String.IsEqual(Container(1151).ListItemAbsolute(35).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(35).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(35).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(35).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(35).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1471,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1472">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(36).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(36).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(36).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(36).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(36).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(36).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1472,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1473">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(36).Label) + String.IsEqual(Container(1151).ListItemAbsolute(36).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(36).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(36).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(36).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(36).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1473,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1474">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(37).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(37).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(37).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(37).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(37).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(37).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1474,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1475">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(37).Label) + String.IsEqual(Container(1151).ListItemAbsolute(37).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(37).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(37).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(37).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(37).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1475,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1476">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(38).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(38).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(38).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(38).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(38).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(38).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1476,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1477">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(38).Label) + String.IsEqual(Container(1151).ListItemAbsolute(38).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(38).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(38).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(38).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(38).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1477,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1478">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(39).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(39).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(39).Label]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(39).Label]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF4A4A52">lumen/pill.png</alttexturenofocus>
+				<alttexturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(39).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(39).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1478,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
+			<control type="togglebutton" id="1479">
+				<width>auto</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(39).Label) + String.IsEqual(Container(1151).ListItemAbsolute(39).Property(complete),true)</visible>
+				<label>$INFO[Container(1151).ListItemAbsolute(39).Label][COLOR 00FFFFFF]__[/COLOR]</label>
+				<altlabel>$INFO[Container(1151).ListItemAbsolute(39).Label][COLOR 00FFFFFF]__[/COLOR]</altlabel>
+				<font>L_Menu</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
+				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+				<alttexturefocus border="32,0,64,0">lumen/pill_check_fo.png</alttexturefocus>
+				<usealttexture>String.IsEqual(Window(Home).Property(lumen.show.season),Container(1151).ListItemAbsolute(39).Property(season))</usealttexture>
+				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(39).Property(season)],home)</onfocus>
+				<onfocus>SetProperty(lumen.show.season_btn,1479,home)</onfocus>
+				<onclick>SetFocus(1152)</onclick>
+			</control>
 		</control>
 
+		<include content="L_SkelEpisodes"><param name="left" value="20" /><param name="top" value="690" /><param name="visible" value="!$EXP[L_EpisodesLoaded] + ![$EXP[L_ShowLoaded] + !Integer.IsGreater(Container(1151).NumItems,0)]" /></include>
 		<!-- Episodes of the selected season -->
 		<control type="list" id="1152">
+			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpisodesLoaded]" /></include>
 			<left>20</left>
 			<top>690</top>
 			<width>1900</width>
@@ -208,31 +1771,56 @@ Ids: 1160 Play, 1151 seasons, 1152 episodes.
 			<orientation>horizontal</orientation>
 			<scrolltime tween="cubic" easing="out">300</scrolltime>
 			<preloaditems>2</preloaditems>
-			<onup>1151</onup>
+			<onup>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</onup>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.rating,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
+			<onclick>SetProperty(lumen.ep.path,$ESCINFO[Container(1152).ListItem.FileNameAndPath],home)</onclick>
+			<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Season],home)</onclick>
+			<onclick>SetProperty(lumen.ep.number,$INFO[Container(1152).ListItem.Episode],home)</onclick>
+			<onclick>SetProperty(lumen.ep.code,S$INFO[Container(1152).ListItem.Season] · E$INFO[Container(1152).ListItem.Episode],home)</onclick>
+			<onclick>SetProperty(lumen.ep.title,$ESCINFO[Container(1152).ListItem.Title],home)</onclick>
+			<onclick>SetProperty(lumen.ep.plot,$ESCINFO[Container(1152).ListItem.Plot],home)</onclick>
+			<onclick>SetProperty(lumen.ep.from_show,1,home)</onclick>
+			<onclick>SetProperty(lumen.ep.still,$ESCINFO[Container(1152).ListItem.Art(thumb)],home)</onclick>
+			<onclick condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
+			<onclick condition="!Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Play,home)</onclick>
+			<onclick>SetProperty(lumen.ep.key,$INFO[Container(1152).ListItem.Property(tmdb_id)]_$INFO[Container(1152).ListItem.Season]_$INFO[Container(1152).ListItem.Episode],home)</onclick>
+			<onclick>ActivateWindow(1155)</onclick>
 			<itemlayout width="428" height="310">
-				<include content="L_LandscapeCard" />
-				<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
+					<include content="L_LandscapeCard" />
+					<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
+				</control>
 			</itemlayout>
 			<focusedlayout width="428" height="310">
 				<control type="group">
-					<include content="L_CardFocus">
-						<param name="id" value="1152" />
-						<param name="zoom" value="107" />
-						<param name="center" value="220,132" />
-					</include>
-					<control type="image">
-						<left>-20</left>
-						<top>6</top>
-						<width>480</width>
-						<height>305</height>
-						<texture>lumen/shadow_landscape.png</texture>
-						<visible>Control.HasFocus(1152)</visible>
+					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
+					<control type="group">
+						<include content="L_CardFocus">
+							<param name="id" value="1152" />
+							<param name="zoom" value="107" />
+							<param name="center" value="220,132" />
+						</include>
+						<control type="image">
+							<left>-20</left>
+							<top>6</top>
+							<width>480</width>
+							<height>305</height>
+							<texture>lumen/shadow_landscape.png</texture>
+							<visible>Control.HasFocus(1152)</visible>
+						</control>
+						<include content="L_LandscapeCard" />
+						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 					</control>
-					<include content="L_LandscapeCard" />
-					<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 				</control>
 			</focusedlayout>
-			<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Container(1151).ListItem.Property(season)]</content>
+			<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
 		</control>
 	</controls>
 </window>

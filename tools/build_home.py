@@ -128,7 +128,7 @@ def build():
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			passed = ' | '.join('Control.HasFocus(%d)' % later['id'] for later in rows[i + 1:]) or 'false'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('active', r['active']), ('up', up), ('down', down), ('passed', passed), ('always', r.get('always', 'false'))):
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('active', r['active']), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', passed), ('always', r.get('always', 'false'))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
 		w('\t\t\t\t</control>')

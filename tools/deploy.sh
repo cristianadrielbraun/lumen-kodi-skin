@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Usage: KODI_PASS=... tools/deploy.sh [--hot] plugin.video.lumen [skin.lumen ...]
 #   default: copy, then disable/enable (first install)
-#   --hot:   copy, UpdateLocalAddons, ReloadSkin (safe while skin.lumen is the active skin;
+#   --hot:   copy, UpdateLocalAddons, back to Home (ReloadSkin under an open custom window/dialog segfaulted
+#            Kodi on 2026-12-05), ReloadSkin (safe while skin.lumen is the active skin;
 #            bump the addon version for Kodi to restart Python code)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,6 +25,6 @@ for ADDON in "$@"; do
 		\$RPC Addons.SetAddonEnabled '{\"addonid\":\"$ADDON\",\"enabled\":true}' | grep -q '\"OK\"' && echo \"$ADDON: deployed + enabled\" || \$RPC Addons.GetAddonDetails '{\"addonid\":\"$ADDON\",\"properties\":[\"enabled\",\"version\"]}'"
 done
 if [ $HOT = 1 ]; then
-	ssh_ "L=\$(wc -l < ~/.kodi/temp/kodi.log); kodi-send -a UpdateLocalAddons >/dev/null; sleep 2; kodi-send -a ReloadSkin >/dev/null; sleep 3
+	ssh_ "L=\$(wc -l < ~/.kodi/temp/kodi.log); kodi-send -a UpdateLocalAddons >/dev/null; kodi-send -a \"Dialog.Close(all,true)\" >/dev/null; kodi-send -a \"ActivateWindow(Home)\" >/dev/null; sleep 2; kodi-send -a ReloadSkin >/dev/null; sleep 3
 		tail -n +\$L ~/.kodi/temp/kodi.log | grep -E ' error |lumen' | grep -v FindAddons || true"
 fi

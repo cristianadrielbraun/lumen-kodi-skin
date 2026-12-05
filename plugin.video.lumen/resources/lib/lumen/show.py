@@ -17,6 +17,8 @@ from lumen.sources import IMG, STILL, POSTER
 
 SHOW_TTL = 86400
 SEASON_TTL = 6 * 3600
+SEASON_BUTTONS = 1400  # first season button id in Custom_1150_LumenShow.xml
+MAX_SEASON_BUTTONS = 40
 
 
 def cached(profile, name, ttl, fetch):
@@ -121,17 +123,29 @@ def seasons(profile, tmdb_id):
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
 	home.setProperty('lumen.show.seasons', '%d Season%s' % (len(numbered), '' if len(numbered) == 1 else 's'))
 
+	# Season row (skin: one auto-width button per season, ids SEASON_BUTTONS + 2*index (+1 when fully watched)).
+	# Start on the season of the episode the Play button offers; keep the user's choice on reloads of the same show.
+	ordered = numbered + specials
+	start = entry['season'] if entry else following[0] if following else (numbered[0]['season_number'] if numbered else None)
+	current = home.getProperty('lumen.show.season')
+	if not any(str(s['season_number']) == current for s in ordered):
+		current = str(start) if start is not None else (str(ordered[0]['season_number']) if ordered else '')
+		home.setProperty('lumen.show.season', current)
+
 	items = []
-	for s in numbered + specials:
+	for index, s in enumerate(ordered):
 		label = 'Specials' if not s['season_number'] else 'Season %d' % s['season_number']
 		count = s.get('episode_count') or 0
-		if count and sum(1 for w in watched if w[0] == s['season_number']) >= count:
-			label += '  ✓'  # every episode watched
+		complete = bool(count and sum(1 for w in watched if w[0] == s['season_number']) >= count)  # every episode watched
 		li = xbmcgui.ListItem(label, '%d episodes' % (s.get('episode_count') or 0), offscreen=True)
 		li.setProperty('season', str(s['season_number']))
+		li.setProperty('complete', 'true' if complete else '')  # the skin draws a check badge
+		li.setProperty('tmdb_id', str(tmdb_id))  # lets the skin hide another show's seasons
 		if s.get('poster_path'):
 			li.setArt({'poster': IMG + POSTER + s['poster_path']})
 		items.append(('', li, False))
+		if str(s['season_number']) == current:
+			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 2 * index + (1 if complete else 0)))
 	return items
 
 
@@ -175,5 +189,6 @@ def episodes(profile, tmdb_id, season):
 		still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
 		li.setArt({'thumb': still, 'fanart': still, 'landscape': still})
 		li.setProperty('tmdb_id', str(tmdb_id))
+		li.setProperty('season', str(season))  # lets the skin hide another season's episodes
 		items.append((_pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), li, False))
 	return items
