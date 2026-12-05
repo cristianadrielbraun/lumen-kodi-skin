@@ -86,7 +86,12 @@ def path_of(job):
 
 
 def remove_files(job):
-	for p in (path_of(job), path_of(job) + '.part'):
+	base = os.path.splitext(path_of(job))[0]
+	folder, name = os.path.split(base)
+	# the video, its partial download, the subtitles Lumen fetched for it and their marker
+	extras = glob.glob(glob.escape(base) + '.*.srt') + glob.glob(glob.escape(base) + '.*.ass') + \
+		[os.path.join(folder, '.%s.lumen-subs.json' % name)]
+	for p in [path_of(job), path_of(job) + '.part'] + extras:
 		try:
 			os.remove(p)
 		except OSError:

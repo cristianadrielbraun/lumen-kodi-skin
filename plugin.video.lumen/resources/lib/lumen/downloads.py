@@ -359,6 +359,16 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 		label = 'Download failed'
 	home.setProperty(prefix + '.dl_label', label)
 	home.setProperty(prefix + '.dl_error', (job or {}).get('error') or '')
+	# subtitles of a finished download (registry kept by the service, see subs.py)
+	sub_state, sub_label = '', ''
+	if state == 'done':
+		from lumen import subs
+		e = subs.entry(job['id'])
+		sub_state, sub_label = (e['state'], subs.label(e)) if e else ('waiting', 'Spanish subtitles: queued')
+		if sub_state in ('waiting', 'searching') and notify:
+			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
+	home.setProperty(prefix + '.subs_state', sub_state)
+	home.setProperty(prefix + '.subs_label', sub_label)
 
 
 def start(params):
@@ -412,12 +422,15 @@ def refresh_open_pages():
 		publish_season(home.getProperty('lumen.show.id'), home.getProperty('lumen.show.season') or 1, notify=False)
 		active = home.getProperty('lumen.show.dl_state') == 'active'
 	for prefix, visible in PAGES:
-		if home.getProperty(prefix + '.dl_state') not in ('downloading', 'queued') or not xbmc.getCondVisibility(visible):
+		pending = home.getProperty(prefix + '.dl_state') in ('downloading', 'queued') or \
+			home.getProperty(prefix + '.subs_state') in ('waiting', 'searching')
+		if not pending or not xbmc.getCondVisibility(visible):
 			continue
 		parts = home.getProperty(prefix + '.dl_id').split(':')
 		if parts[0] == 'movie' and len(parts) == 2:
 			publish_state(prefix, 'movie', parts[1], notify=False)
 		elif parts[0] == 'episode' and len(parts) == 4:
 			publish_state(prefix, 'episode', parts[1], parts[2], parts[3], notify=False)
-		active = active or home.getProperty(prefix + '.dl_state') in ('downloading', 'queued')
+		active = active or home.getProperty(prefix + '.dl_state') in ('downloading', 'queued') or \
+			home.getProperty(prefix + '.subs_state') in ('waiting', 'searching')
 	return active

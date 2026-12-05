@@ -1799,6 +1799,8 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_label,home)</onclick>
+			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_state,home)</onclick>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_path,home)</onclick>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_id,home)</onclick>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
@@ -1823,7 +1825,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
 					<include content="L_LandscapeCard" />
 					<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
-					<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /></include>
+					<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
 				</control>
 			</itemlayout>
 			<focusedlayout width="428" height="310">
@@ -1844,7 +1846,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 							<visible>Control.HasFocus(1152)</visible>
 						</control>
 						<include content="L_LandscapeCard" />
-						<include content="L_DlBadge"><param name="left" value="36" /><param name="top" value="32" /></include>
+						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
 						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 					</control>
 				</control>

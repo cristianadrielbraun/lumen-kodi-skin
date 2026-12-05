@@ -117,8 +117,8 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				from lumen import downloads, povpatch
-				for module in (sources, store, bar, config, refresh, tracking, downloads, povpatch):
+				from lumen import downloads, povpatch, subs
+				for module in (sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
@@ -153,6 +153,11 @@ class Service(xbmc.Monitor):
 					downloads.request_relinks()
 				except Exception as e:
 					refresh.log('download link request failed: %s' % e, xbmc.LOGWARNING)
+			try:
+				from lumen import subs
+				subs.service_tick(self.player.isPlaying())
+			except Exception as e:
+				refresh.log('subtitles check failed: %s' % e, xbmc.LOGWARNING)
 			self.heartbeat(now)
 			self.player.sample()
 			self.confirm_due(now)
