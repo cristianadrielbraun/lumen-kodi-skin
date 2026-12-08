@@ -183,5 +183,45 @@
 			<filename>Inter-Medium.ttf</filename>
 			<size>34</size>
 		</font>
+		<font>
+			<name>L_SrcQ</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>25</size>
+		</font>
+		<font>
+			<name>L_SrcTag</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>16</size>
+		</font>
+		<font>
+			<name>L_SrcL1</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>L_SrcL2</name>
+			<filename>Inter-Medium.ttf</filename>
+			<size>20</size>
+		</font>
+		<font>
+			<name>L_SrcChip</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>18</size>
+		</font>
+		<font>
+			<name>L_SrcHead</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>L_SrcTitle</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>64</size>
+		</font>
+		<font>
+			<name>L_SrcNum</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>52</size>
+		</font>
 	</fontset>
 </fonts>

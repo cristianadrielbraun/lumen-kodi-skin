@@ -1,0 +1,609 @@
+"""Lumen's source list: replaces POV's results window (see povpatch.py, modules/sources.py display_results).
+
+POV still scrapes, sorts and filters; it hands its results to run() and gets back what its own window would
+return: ('play', source) | ('perform_full_search', '') | (None, ''). Then POV resolves and plays, or Lumen's
+download patches take over (Window(Home).Property(lumen.dl.mode)). Runs inside POV's Python, so POV's modules
+(modules.debrid ...) are importable here. If anything here fails, POV opens its own window instead.
+
+The window (skin.lumen/xml/script-lumen-sources.xml):
+  - the same file from several providers (same info hash) is one row, "Torrentio +2";
+  - each row is described from POV's tags and the release name: quality tile with where it comes from,
+    "WEB-DL · H.264 · Dolby Digital+ 5.1", release group and short name, size;
+  - chips filter by quality, a toggle hides uncached torrents;
+  - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its MKV track list
+    (probe.py): the panel and the row's ES badge show the Spanish subtitles inside. The resolved link is kept,
+    so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
+    honoured when the source is actually played). Results are kept in CACHE, so badges stay next time.
+"""
+import json
+import os
+import re
+import threading
+import time
+
+import xbmc
+import xbmcgui
+
+CHECK_AFTER = 1.0
+CACHE = '/storage/.lumen/srccheck.json'
+CACHE_MAX = 3000
+XML = 'script-lumen-sources.xml'
+LIST, PRIMARY, DOWNLOAD, MORE, TOGGLE = 3100, 3201, 3202, 3203, 3006
+CHIPS = {3001: None, 3002: '4K', 3003: '1080p', 3004: '720p', 3005: 'SD'}
+QUALITY_RANK = {'4K': 0, '1080p': 1, '720p': 2, 'SD': 3}
+CHECK_THREAD = 'lumen-check'
+DEBRIDS = {'realdebrid': 'Real-Debrid', 'alldebrid': 'AllDebrid', 'premiumize': 'Premiumize', 'torbox': 'TorBox',
+           'offcloud': 'Offcloud'}
+CHECKABLE = ('cached', 'cloud', 'unchecked')
+
+PROVIDERS = {'torrentio': 'Torrentio', 'comet': 'Comet', 'bitmagnet': 'Bitmagnet', 'dmm': 'DMM', 'piratebay': 'Pirate Bay',
+             'bitsearch': 'BitSearch', 'torz': 'Torz', 'mediafusion': 'MediaFusion', 'zilean': 'Zilean', 'knaben': 'Knaben',
+             'rd_cloud': 'Your cloud', 'easynews': 'Easynews', 'aiostreams': 'AIOStreams', 'meteor': 'Meteor',
+             'torrentsdb': 'TorrentsDB', 'nyaa': 'Nyaa', 'animetosho': 'AnimeTosho', 'therarbg': 'TheRARBG'}
+SERVICES = [(r'amzn|amazon', 'Amazon'), (r'nf|netflix', 'Netflix'), (r'dsnp|dsny|disney', 'Disney+'),
+            (r'hmax|max', 'Max'), (r'atvp|aptv', 'Apple TV+'), (r'hulu', 'Hulu'), (r'pcok|peacock', 'Peacock'),
+            (r'pmtp|paramount', 'Paramount+'), (r'stan', 'Stan'), (r'crav', 'Crave'), (r'sky(?:show)?', 'Sky'),
+            (r'cr|crunchyroll', 'Crunchyroll'), (r'itunes', 'iTunes'), (r'mubi', 'MUBI')]
+NOT_GROUPS = {'dl', 'rip', 'hd', 'web', 'x264', 'x265', 'h264', 'h265', 'hevc', 'avc', 'aac', 'ddp', 'mkv', 'mp4',
+              'remux', 'bluray', 'hdr', 'dv', 'atmos', 'eng', 'ita', 'spa', 'multi', '1080p', '720p', '2160p'}
+
+
+def log(msg, level=xbmc.LOGINFO):
+	xbmc.log('[lumen] sources: %s' % msg, level)
+
+
+# --- describing a source -------------------------------------------------------------------------------------------
+
+def _has(pattern, text):
+	return re.search(r'(?<![a-z0-9])(?:%s)(?![a-z0-9])' % pattern, text) is not None
+
+
+def describe(item, meta):
+	"""Row and panel texts for one POV result."""
+	name = item.get('name') or item.get('display_name') or ''
+	low = re.sub(r'[._\s]+', '.', name.lower())
+	tags = {t.strip() for t in re.sub(r'\[/?[a-z]+\]', '', (item.get('extraInfo') or '').upper()).split('|')}
+	both = low + '.' + '.'.join(t.lower().replace(' ', '.') for t in tags)
+
+	service = next((label for pat, label in SERVICES if _has(pat, low)), '')
+	if 'REMUX' in tags or _has('remux', low):
+		kind = 'Remux'
+	elif 'BLURAY' in tags or _has(r'blu-?ray|bdrip|brrip|bd25|bd50|bdmux', low):
+		kind = 'Blu-ray'
+	elif _has(r'web-?dl|webdl', low):
+		kind = 'WEB-DL'
+	elif _has('webrip|web-rip', low):
+		kind = 'WEBRip'
+	elif 'WEB' in tags or _has('web', low):
+		kind = 'WEB'
+	elif 'HDTV' in tags or _has('hdtv|pdtv|tvrip', low):
+		kind = 'HDTV'
+	elif 'DVD' in tags or _has(r'dvd(?:rip|scr)?', low):
+		kind = 'DVD'
+	elif _has(r'cam|hdcam|ts|telesync|hdts|tc|telecine', low):
+		kind = 'CAM'
+	else:
+		kind = ''
+
+	hdr = ''
+	if '[B]D/VISION[/B]' in (item.get('extraInfo') or '').upper() or 'D/VISION' in tags or _has(r'dv|dovi|dolby\.?vision', low):
+		hdr = 'Dolby Vision'
+	if _has(r'hdr10\+|hdr10plus|hdr10p', low):
+		hdr = (hdr + ' · HDR10+') if hdr else 'HDR10+'
+	elif 'HDR' in tags or _has(r'hdr|hdr10', low):
+		hdr = (hdr + ' · HDR') if hdr else 'HDR'
+
+	if 'AV1' in tags or _has('av1', low):
+		codec = 'AV1'
+	elif 'HEVC' in tags or _has(r'x265|h\.?265|hevc', low):
+		codec = 'HEVC'
+	elif 'AVC' in tags or _has(r'x264|h\.?264|avc', low):
+		codec = 'H.264'
+	elif 'XVID' in tags or _has('xvid|divx', low):
+		codec = 'XviD'
+	else:
+		codec = ''
+
+	if 'ATMOS' in tags or _has('atmos', low):
+		audio = 'TrueHD Atmos' if ('TRUEHD' in tags or _has('truehd', low)) else 'Dolby Atmos'
+	elif 'TRUEHD' in tags or _has('truehd', low):
+		audio = 'Dolby TrueHD'
+	elif 'DTS-HD MA' in tags or _has(r'dts-?hd\.?ma|dts-?ma', low):
+		audio = 'DTS-HD MA'
+	elif 'DTS-X' in tags or _has(r'dts-?x', low):
+		audio = 'DTS:X'
+	elif 'DTS-HD' in tags or _has(r'dts-?hd', low):
+		audio = 'DTS-HD'
+	elif 'DTS' in tags or _has('dts', low):
+		audio = 'DTS'
+	elif 'DD+' in tags or _has(r'ddp\d?|dd\+|eac3|e-ac-3', low) or 'ddp5' in low or 'ddp2' in low:
+		audio = 'Dolby Digital+'
+	elif 'DD' in tags or _has(r'dd\d?|ac3|dd5|dolby\.?digital', low) or 'dd5' in low:
+		audio = 'Dolby Digital'
+	elif 'AAC' in tags or _has(r'aac\d?', low) or 'aac2' in low or 'aac5' in low:
+		audio = 'AAC'
+	elif 'OPUS' in tags or _has('opus', low):
+		audio = 'Opus'
+	elif 'FLAC' in tags or _has('flac', low):
+		audio = 'FLAC'
+	else:
+		audio = ''
+	ch = re.search(r'(?:ddp|dd\+|dd|aac|dts|truehd|atmos|opus|flac|ac3|eac3|ma|hd)\.?([1-9])[.\s]?([01])(?![0-9])', low)
+	channels = '%s.%s' % ch.groups() if ch else ''
+	if not channels:
+		for tag, value in (('8CH', '7.1'), ('7CH', '6.1'), ('6CH', '5.1'), ('2CH', '2.0')):
+			if tag in tags:
+				channels = value
+				break
+	audio_full = ('%s %s' % (audio, channels)).strip() if audio else (channels and 'Audio %s' % channels)
+	multi = 'MULTI-LANG' in tags or _has(r'multi|dual', low)
+
+	group = ''
+	g = re.search(r'-([A-Za-z0-9]{2,15})(?:\.?\[[^\]]*\])?(?:\.(?:mkv|mp4|avi|m4v|ts))?(?:\.?\[[^\]]*\])?\s*\.?$', name)
+	if g and g.group(1).lower() not in NOT_GROUPS:
+		group = g.group(1)
+
+	# the release name without the title and episode code
+	short = re.sub(r'\.(mkv|mp4|avi|m4v|ts)$', '', name, flags=re.I)
+	cut = re.search(r'(?i)s\d{1,2}[ ._-]?e\d{1,3}(?:-e?\d{1,3})?|s\d{1,2}(?=[ ._-])|season[ ._]?\d+|(?<![0-9])(?:19|20)\d{2}(?![0-9])', short)
+	if cut and cut.end() < len(short) - 3:
+		short = short[cut.end():].lstrip(' ._-')
+	short = re.sub(r'\s*\[(?:eztv[^\]]*|tgx|rarbg|ettv|vtv|tvrx)\]\s*', '', short, flags=re.I).strip(' .')
+
+	quality = item.get('quality') or 'SD'
+	bucket = quality if quality in ('4K', '1080p', '720p') else 'SD'
+	pack = item.get('package') in ('true', 'show', 'season')
+	tile_sub = (service or {'Remux': 'REMUX', 'Blu-ray': 'BLU-RAY', 'WEB-DL': 'WEB', 'WEBRip': 'WEB', 'WEB': 'WEB',
+	                        'HDTV': 'TV', 'DVD': 'DVD', 'CAM': 'CAM'}.get(kind, '')).upper()
+	l1 = [p for p in ('Season pack' if pack and item.get('package') == 'season' else 'Pack' if pack else '', kind, hdr,
+	                  codec, audio_full, 'Multi-language' if multi else '') if p]
+	size = item.get('size') or 0
+	try:
+		size = float(size)
+	except (TypeError, ValueError):
+		size = 0
+	size_label = ('%.1f GB' % size if size >= 1 else '%d MB' % round(size * 1024)) if size else (item.get('size_label') or '')
+	where = ' '.join(p for p in (service, kind) if p) or 'Unknown source'
+	return {
+		'quality': quality, 'bucket': bucket, 'tile_q': {'4K': '4K'}.get(quality, quality if quality in ('1080p', '720p') else quality.upper()),
+		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or 'Video'), 'l2': ' · '.join(p for p in (group, short) if p),
+		'size': size_label, 'size_gb': size, 'from': where + (', by %s' % group if group else ''),
+		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': (audio_full or '—') + (', multi-language' if multi else ''),
+		'pack': pack}
+
+
+def cache_state(item):
+	"""'cached' | 'uncached' | 'unchecked' | 'cloud' | 'direct', and the status line."""
+	sp = item.get('scrape_provider')
+	debrid = DEBRIDS.get(item.get('debrid'), item.get('debrid') or 'debrid')
+	cp = item.get('cache_provider') or ''
+	if sp == 'external':
+		if 'Uncached' in cp:
+			seeds = item.get('seeders')
+			return 'uncached', 'Not cached on %s%s' % (debrid, ' (%s seeders)' % seeds if isinstance(seeds, int) else '')
+		if 'Unchecked' in cp:
+			return 'unchecked', 'Not checked on %s yet' % debrid
+		if cp:
+			return 'cached', 'Cached on %s' % debrid
+		return 'direct', 'Direct link'
+	if sp == 'aiostreams':
+		return ('cached', 'Cached on %s' % debrid) if item.get('cached') else ('direct', (item.get('source') or 'Stream').title())
+	if sp in ('rd_cloud', 'ad_cloud', 'pm_cloud', 'tb_cloud', 'oc_cloud'):
+		return 'cloud', 'In your cloud'
+	return 'direct', 'Local' if sp == 'folders' else (item.get('source') or 'Direct').title()
+
+
+def provider_name(item):
+	p = item.get('provider') or item.get('scrape_provider') or ''
+	return PROVIDERS.get(p.lower(), p.replace('_', ' ').title())
+
+
+def _file_key(item):
+	"""The same release file found in different torrents (e.g. single episode and inside a pack): its name without
+	extension and site tags, and its size to the 10 MB."""
+	name = re.sub(r'\.(mkv|mp4|avi|m4v|ts)$', '', (item.get('name') or '').lower())
+	name = re.sub(r'[\s._-]*\[[^\]]*\][\s._-]*', '', name).strip(' .')
+	try:
+		return 'f:%s|%d' % (name, round(float(item.get('size') or 0) * 100))
+	except (TypeError, ValueError):
+		return 'f:%s' % name
+
+
+def merge(results):
+	"""One row per file and debrid service: results with the same hash, or the same release name and size, fold
+	together, keeping POV's first (its preferred) as the row's source. The same file on Real-Debrid and on TorBox
+	stays two rows: each service has its own cache and link."""
+	rows, index = [], {}
+	for item in results:
+		h = (item.get('hash') or '').lower()
+		service = item.get('debrid') or ''
+		keys = ['%s|%s' % (service, k) for k in (h if h and h != 'n/a' else '', _file_key(item)) if k]
+		key = next((k for k in keys if k in index), None)
+		if key is None:
+			key = keys[0]
+		else:
+			for k in keys:
+				index.setdefault(k, index[key])
+		if key in index:
+			row = rows[index[key]]
+			name = provider_name(item)
+			if name not in row['providers']:
+				row['providers'].append(name)
+			if row['state'] != 'cached' and cache_state(item)[0] == 'cached':
+				row['item'], (row['state'], row['status']) = item, cache_state(item)
+			continue
+		state, status = cache_state(item)
+		for k in keys:
+			index[k] = len(rows)
+		rows.append({'key': key, 'item': item, 'providers': [provider_name(item)], 'state': state, 'status': status})
+	return rows
+
+
+# --- remembered checks ---------------------------------------------------------------------------------------------
+
+def _load_cache():
+	try:
+		with open(CACHE) as f:
+			return json.load(f)
+	except (OSError, ValueError):
+		return {}
+
+
+def _save_cache(cache):
+	if len(cache) > CACHE_MAX:
+		for k in sorted(cache, key=lambda k: cache[k].get('t', 0))[:len(cache) - CACHE_MAX]:
+			del cache[k]
+	try:
+		tmp = CACHE + '.tmp'
+		with open(tmp, 'w') as f:
+			json.dump(cache, f)
+		os.replace(tmp, CACHE)
+	except OSError as e:
+		log('could not save checks: %s' % e, xbmc.LOGWARNING)
+
+
+def check_key(row, meta):
+	h = (row['item'].get('hash') or row['key'] or '').lower()
+	if meta.get('mediatype') == 'episode':
+		return '%s:%s:%s' % (h, meta.get('season'), meta.get('episode'))
+	return h
+
+
+# --- the window ----------------------------------------------------------------------------------------------------
+
+class SourceList(xbmcgui.WindowXMLDialog):
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args)
+		self.meta = kwargs['meta']
+		self.prescrape = kwargs.get('prescrape')
+		self.dl_mode = xbmcgui.Window(10000).getProperty('lumen.dl.mode')
+		self.rows = merge(kwargs['results'])
+		for row in self.rows:
+			row.update(describe(row['item'], self.meta))
+		order = {'cached': 0, 'cloud': 0, 'unchecked': 1, 'direct': 1, 'uncached': 2}
+		self.rows.sort(key=lambda r: (QUALITY_RANK.get(r['bucket'], 3), order.get(r['state'], 1)))
+		self.cache = _load_cache()
+		for row in self.rows:  # checked on an earlier visit: it resolved then, so it was cached
+			if row['state'] == 'unchecked' and self.cache.get(check_key(row, self.meta)):
+				row['state'], row['status'] = 'cached', 'Cached on %s' % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		self.selected = (None, '')
+		self.filter = None
+		self.cached_only = any(r['state'] == 'uncached' for r in self.rows)  # hides only what is known uncached
+		self.view = []
+		self.closing = False
+		self.busy_key = None
+		self.lock = threading.Lock()
+
+	# building
+	def onInit(self):
+		self.list = self.getControl(LIST)
+		self._header()
+		self._fill(focus_list=True)
+		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
+
+	def _header(self):
+		m = self.meta
+		episode = m.get('mediatype') == 'episode'
+		self.setProperty('src.fanart', m.get('fanart') or '')
+		self.setProperty('src.show', (m.get('title') or '') if episode else str(m.get('year') or ''))
+		self.setProperty('src.title', (m.get('ep_name') or m.get('title') or '') if episode else (m.get('title') or ''))
+		parts = ['%d source%s' % (len(self.rows), '' if len(self.rows) == 1 else 's')]
+		per = {}  # cached rows per debrid service, in POV's priority order (its first rows come first)
+		for r in self.rows:
+			if r['state'] in ('cached', 'cloud'):
+				name = DEBRIDS.get(r['item'].get('debrid'), '') if r['state'] == 'cached' else 'your cloud'
+				per[name] = per.get(name, 0) + 1
+		for i, (name, n) in enumerate(per.items()):
+			parts.append('%d %s%s' % (n, 'cached' if i == 0 else '', ' on %s' % name if name else '') if i == 0 else '%d on %s' % (n, name or 'debrid'))
+		try:
+			parts.append('found in %.1f s' % float(m.get('scrape_time')))
+		except (TypeError, ValueError):
+			pass
+		lead = 'Season %s · Episode %s' % (m.get('season'), m.get('episode')) if episode else ''
+		self.setProperty('src.lead', lead)
+		self.setProperty('src.meta', '   ·   '.join(parts))
+		self.setProperty('src.mode', 'Choose a source to download' if self.dl_mode else '')
+		label = {'season': 'Download season', '': '▶  Play'}.get(self.dl_mode, 'Download')
+		self.getControl(PRIMARY).setLabel(label)
+		self.setProperty('src.dl_mode', '1' if self.dl_mode else '')
+
+	def _visible(self, row):
+		if self.cached_only and row['state'] == 'uncached' and not row.get('found_uncached'):
+			return False
+		return self.filter is None or row['bucket'] == self.filter
+
+	def _fill(self, focus_list=False):
+		base = [r for r in self.rows if not (self.cached_only and r['state'] == 'uncached' and not r.get('found_uncached'))]
+		for cid, bucket in CHIPS.items():
+			n = len(base) if bucket is None else sum(1 for r in base if r['bucket'] == bucket)
+			name = 'All' if bucket is None else bucket
+			self.setProperty('src.chip.%d' % cid, ('%s  [COLOR 80A0A0A8]%d[/COLOR]' % (name, n)) if n or bucket is None else '')
+		if self.filter and not any(r['bucket'] == self.filter for r in base):
+			self.filter = None
+		self.setProperty('src.filter', str(next(c for c, b in CHIPS.items() if b == self.filter)))
+		self.setProperty('src.cached_only', '1' if self.cached_only else '')
+		self.setProperty('src.has_uncached', '1' if any(r['state'] == 'uncached' and not r.get('found_uncached') for r in self.rows) else '')
+		self.view = [r for r in self.rows if self._visible(r)]
+		if self.prescrape:
+			self.view.append({'key': 'full', 'full': True})
+		items = [self._listitem(r) for r in self.view]
+		self.list.reset()
+		self.list.addItems(items)
+		self.setProperty('src.empty', '' if self.view else '1')
+		if focus_list and self.view:
+			self.setFocusId(LIST)
+
+	def _listitem(self, row):
+		li = xbmcgui.ListItem(row.get('l1') or 'Search all providers')
+		row['li'] = li
+		if row.get('full'):
+			li.setProperties({'full': '1', 'l1': 'Search all providers', 'l2': 'These are only your cloud and quick results',
+			                  'tile_q': '…', 'section': 'More'})
+			return li
+		li.setProperties(self._row_props(row))
+		self._show_check(row)
+		return li
+
+	def _row_props(self, row):
+		n = len(row['providers'])
+		cached = row['state'] in ('cached', 'cloud')
+		section = {'cached': 'cached', 'cloud': 'in your cloud', 'unchecked': 'not checked yet', 'uncached': 'not cached'}
+		return {
+			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'l2': row['l2'], 'size': row['size'],
+			'prov': DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else ''),
+			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], 'direct')),
+			'fname': row['item'].get('name') or '', 'f_size': row['size'] or '—', 'f_from': row['from'],
+			'f_video': row['video'], 'f_audio': row['audio'],
+			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''), 'f_status': row['status']}
+
+	def _show_check(self, row):
+		li = row.get('li')
+		if li is None or row.get('full'):
+			return
+		res = row.get('check') or self.cache.get(check_key(row, self.meta))
+		if row['state'] not in CHECKABLE:
+			props = {'es': '', 'chk': 'uncached', 'chk_head': 'Not cached' if row['state'] == 'uncached' else 'Nothing to check',
+			         'chk_l1': 'There is no file to look inside until it is.' if row['state'] == 'uncached' else '', 'chk_l2': ''}
+		elif row.get('checking'):
+			props = {'es': 'checking', 'chk': 'checking', 'chk_head': 'Checking subtitles…', 'chk_l1': '', 'chk_l2': ''}
+		elif res:
+			state = res['state']
+			if state in ('yes', 'no', 'forced'):
+				props = {'es': 'yes' if state == 'yes' else 'no', 'chk': state, 'chk_head': res['heading'],
+				         'chk_l1': ('Also: ' + res['other']) if res.get('other') and res['other'] != 'No subtitles inside' else res.get('other', ''),
+				         'chk_l2': ('Audio: ' + res['audio']) if res.get('audio') else ''}
+			else:
+				props = {'es': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
+		else:
+			props = {'es': '', 'chk': 'waiting', 'chk_head': 'Checking subtitles…', 'chk_l1': '', 'chk_l2': ''}
+		li.setProperties(props)
+
+	# the 1-second check
+	def _watch(self):
+		last, since = None, 0
+		while not self.closing and not xbmc.Monitor().abortRequested():
+			time.sleep(0.15)
+			try:
+				pos = self.list.getSelectedPosition() if self.getFocusId() in (LIST, PRIMARY, DOWNLOAD, MORE) else -1
+			except Exception:
+				continue
+			if pos != last:
+				last, since = pos, time.time()
+				continue
+			if pos < 0 or pos >= len(self.view) or time.time() - since < CHECK_AFTER:
+				continue
+			row = self.view[pos]
+			if row.get('full') or row['state'] not in CHECKABLE or row.get('check') or row.get('checking') \
+					or row.get('failed'):
+				continue
+			if self.cache.get(check_key(row, self.meta)):
+				continue
+			self._check(row)
+
+	def _check(self, row, again=False):
+		row['checking'] = True
+		self._show_check(row)
+		t = time.time()
+		try:
+			link = self._resolve(row)
+			if not link and row['state'] == 'unchecked':
+				res = {'state': 'uncached', 'heading': 'Not cached', 'detail': '%s doesn\'t have this file ready.' % DEBRIDS.get(row['item'].get('debrid'), 'The debrid service')}
+			elif not link:
+				disc = re.search(r'(?i)blu-?ray[ ._-]?disc|\bbdmv\b|\bm2ts\b|\bbd(?:25|50|66|100)\b|\biso\b|complete[ ._-]bluray', row['item'].get('name') or '')
+				res = {'state': 'error', 'heading': 'Can\'t be played',
+				       'detail': 'It is a Blu-ray disc copy, which POV can\'t play.' if disc else 'POV couldn\'t get a playable file from it.'}
+			else:
+				from lumen import probe
+				res = probe.check(link)
+		except Exception as e:
+			log('check failed: %r' % e, xbmc.LOGWARNING)
+			res = {'state': 'error', 'heading': 'Couldn\'t check this source', 'detail': str(e)[:120]}
+		row['checking'] = False
+		row['check'] = res
+		if res['state'] == 'uncached':  # the check was also the cache check
+			row['state'], row['status'], row['found_uncached'] = 'uncached', res['detail'], True
+		elif row['state'] == 'unchecked':
+			row['state'], row['status'] = 'cached', 'Cached on %s' % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		if row.get('li') is not None:
+			row['li'].setProperties(self._row_props(row))
+		if res['state'] in ('error', 'uncached'):
+			row['failed'] = True
+		else:
+			res['t'] = int(time.time())
+			with self.lock:
+				self.cache[check_key(row, self.meta)] = res
+				_save_cache(self.cache)
+		log('%s: %s (%.1f s)' % (row['item'].get('name'), res['heading'], time.time() - t))
+		self._show_check(row)
+
+	def _resolve(self, row):
+		"""Resolve as POV's Play does, but never store the torrent in the debrid cloud (this is only a look)."""
+		if row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
+			return row['link']
+		item = row['item']
+		if item.get('scrape_provider') == 'aiostreams':
+			link = item.get('unrestricted_link') or item.get('url_dl')
+		else:
+			from modules.debrid import Source
+			link = item.get('unrestricted_link') or Source(item, self.meta).resolve_sources()
+		if link:
+			row['link'], row['link_t'] = link, time.time()
+		return link
+
+	# actions
+	def _row(self):
+		pos = self.list.getSelectedPosition()
+		return self.view[pos] if 0 <= pos < len(self.view) else None
+
+	def _choose(self, row, mode=None):
+		if row is None:
+			return
+		if row.get('full'):
+			self.selected = ('perform_full_search', '')
+			return self.close()
+		item = dict(row['item'])
+		if row['state'] == 'uncached' and str(item.get('url', '')).startswith('magnet'):
+			if xbmcgui.Dialog().yesno('Not cached', 'This torrent isn\'t ready on %s yet. Add it to your cloud so it starts '
+			                          'downloading there?' % DEBRIDS.get(item.get('debrid'), 'your debrid service'),
+			                          nolabel='Back', yeslabel='Add to cloud'):
+				from modules.debrid import Source
+				Source(item, self.meta).manual_add_magnet_to_cloud()
+			return
+		if mode:
+			xbmcgui.Window(10000).setProperty('lumen.dl.mode', mode)
+		elif not self.dl_mode and row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
+			item['unrestricted_link'] = row['link']  # already resolved by the check: POV plays it at once
+			self._store_to_cloud(item)
+		self.selected = ('play', item)
+		self.close()
+
+	def _store_to_cloud(self, item):
+		"""The check skipped POV's "store torrent in the cloud"; do it now that the source is played."""
+		try:
+			from modules import settings
+			from modules.debrid import import_debrid
+			key = item.get('debrid') or ''
+			if key and str(item.get('url', '')).startswith('magnet') and settings.store_resolved_torrent_to_cloud(key):
+				threading.Thread(target=import_debrid(key).create_transfer, args=(item['url'],)).start()
+		except Exception as e:
+			log('store to cloud skipped: %r' % e, xbmc.LOGWARNING)
+
+	def _more(self):
+		row = self._row()
+		if row is None or row.get('full'):
+			return
+		episode = self.meta.get('mediatype') == 'episode'
+		options = []
+		if row['state'] in CHECKABLE:
+			options.append(('Check subtitles again', 'check'))
+		if row['state'] in ('cached', 'cloud', 'unchecked', 'direct') and not self.dl_mode:
+			options.append(('Download', 'download'))
+			if row['pack'] and episode and row['item'].get('package') == 'season':
+				options.append(('Download the whole season', 'season'))
+		if row['item'].get('package') in ('season', 'show', 'true') and row['state'] == 'cached':
+			options.append(('Choose a file from the pack', 'browse'))
+		if str(row['item'].get('url', '')).startswith('magnet'):
+			options.append(('Add to your debrid cloud', 'cloud'))
+		if not options:
+			return
+		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])
+		if choice < 0:
+			return
+		action = options[choice][1]
+		if action == 'check':
+			row.pop('check', None)
+			row.pop('failed', None)
+			self.cache.pop(check_key(row, self.meta), None)
+			threading.Thread(target=self._check, args=(row, True), name=CHECK_THREAD, daemon=True).start()
+		elif action == 'download':
+			self._choose(row, '1')
+		elif action == 'season':
+			self._choose(row, 'season')
+		elif action == 'browse':
+			from modules.debrid import Source
+			link = Source(row['item'], self.meta).browse_packs(row['item'].get('highlight', ''))
+			if link and link != 'cancel':
+				self.selected = ('play', dict(row['item'], unrestricted_link=link))
+				self.close()
+		elif action == 'cloud':
+			from modules.debrid import Source
+			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
+
+	def onClick(self, cid):
+		if cid in (LIST, PRIMARY):
+			self._choose(self._row())
+		elif cid == DOWNLOAD:
+			self._choose(self._row(), '1')
+		elif cid == MORE:
+			self._more()
+		elif cid in CHIPS:
+			self.filter = CHIPS[cid]
+			self._fill()
+		elif cid == TOGGLE:
+			self.cached_only = not self.cached_only
+			self._fill()
+
+	def onAction(self, action):
+		aid = action.getId()
+		if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
+			self.selected = (None, '')
+			self.close()
+		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() == LIST:
+			self._more()
+
+	def close(self):
+		self.closing = True
+		super().close()
+
+
+def _no_store_during_checks():
+	"""POV's resolver asks settings whether to keep the torrent in the cloud; checks answer no."""
+	from modules import settings
+	if getattr(settings, '_lumen_wrapped', False):
+		return
+	torrent, usenet = settings.store_resolved_torrent_to_cloud, getattr(settings, 'store_resolved_usenet_to_cloud', None)
+
+	def store_torrent(debrid):
+		return False if threading.current_thread().name == CHECK_THREAD else torrent(debrid)
+	settings.store_resolved_torrent_to_cloud = store_torrent
+	if usenet:
+		def store_usenet(debrid):
+			return False if threading.current_thread().name == CHECK_THREAD else usenet(debrid)
+		settings.store_resolved_usenet_to_cloud = store_usenet
+	settings._lumen_wrapped = True
+
+
+def run(results, meta, prescrape=False):
+	"""What POV's SourceResults.run() returns. Raises if the window can't be shown (POV then shows its own)."""
+	_no_store_during_checks()
+	import xbmcvfs
+	path = xbmcvfs.translatePath('special://home/addons/plugin.video.lumen')
+	if not xbmc.getSkinDir() == 'skin.lumen':
+		raise RuntimeError('Lumen\'s source list needs the Lumen skin')
+	window = SourceList(XML, path, 'Default', '1080i', results=results, meta=meta, prescrape=prescrape)
+	try:
+		window.doModal()
+		return window.selected
+	finally:
+		window.closing = True
+		del window

@@ -916,4 +916,251 @@
 			</control>
 		</definition>
 	</include>
+	<!-- Source list (script-lumen-sources.xml) ============================================================ -->
+	<include name="L_SrcChip">
+		<definition>
+			<control type="togglebutton" id="$PARAM[id]">
+				<width>auto</width>
+				<height>52</height>
+				<font>L_Card</font>
+				<textcolor>D9FFFFFF</textcolor>
+				<focusedcolor>FF141416</focusedcolor>
+				<textoffsetx>24</textoffsetx>
+				<aligny>center</aligny>
+				<label>$INFO[Window.Property(src.chip.$PARAM[id])]</label>
+				<altlabel>$INFO[Window.Property(src.chip.$PARAM[id])]</altlabel>
+				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill.png</alttexturenofocus>
+				<usealttexture>String.IsEqual(Window.Property(src.filter),$PARAM[id])</usealttexture>
+				<visible>!String.IsEmpty(Window.Property(src.chip.$PARAM[id]))</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SrcRow">
+		<definition>
+			<control type="image">
+				<left>14</left>
+				<top>14</top>
+				<width>112</width>
+				<height>72</height>
+				<texture border="14" colordiffuse="$PARAM[tile]">lumen/card14.png</texture>
+			</control>
+			<control type="label">
+				<left>14</left>
+				<top>18</top>
+				<width>112</width>
+				<height>36</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>L_SrcQ</font>
+				<textcolor>$PARAM[text]</textcolor>
+				<label>$INFO[ListItem.Property(tile_q)]</label>
+				<visible>!String.IsEmpty(ListItem.Property(tile_sub))</visible>
+			</control>
+			<control type="label">
+				<left>14</left>
+				<top>14</top>
+				<width>112</width>
+				<height>72</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>L_SrcQ</font>
+				<textcolor>$PARAM[text]</textcolor>
+				<label>$INFO[ListItem.Property(tile_q)]</label>
+				<visible>String.IsEmpty(ListItem.Property(tile_sub))</visible>
+			</control>
+			<control type="label">
+				<left>16</left>
+				<top>54</top>
+				<width>108</width>
+				<height>22</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>L_SrcTag</font>
+				<textcolor>$PARAM[dim]</textcolor>
+				<label>$INFO[ListItem.Property(tile_sub)]</label>
+			</control>
+			<control type="label">
+				<left>150</left>
+				<top>16</top>
+				<width>600</width>
+				<height>38</height>
+				<font>L_SrcL1</font>
+				<textcolor>$PARAM[text]</textcolor>
+				<label>$INFO[ListItem.Property(l1)]</label>
+			</control>
+			<control type="label">
+				<left>150</left>
+				<top>56</top>
+				<width>600</width>
+				<height>28</height>
+				<font>L_SrcL2</font>
+				<textcolor>$PARAM[dim]</textcolor>
+				<label>$INFO[ListItem.Property(l2)]</label>
+			</control>
+			<control type="label">
+				<left>760</left>
+				<top>16</top>
+				<width>150</width>
+				<height>38</height>
+				<align>right</align>
+				<font>L_SrcL1</font>
+				<textcolor>$PARAM[text]</textcolor>
+				<label>$INFO[ListItem.Property(size)]</label>
+			</control>
+			<control type="label">
+				<left>740</left>
+				<top>56</top>
+				<width>170</width>
+				<height>28</height>
+				<align>right</align>
+				<font>L_SrcL2</font>
+				<textcolor>$PARAM[dim]</textcolor>
+				<label>$INFO[ListItem.Property(prov)]</label>
+			</control>
+			<!-- ES: solid = Spanish subtitles inside, struck = none, pulsing outline = checking -->
+			<control type="group">
+				<left>934</left>
+				<top>33</top>
+				<control type="image">
+					<width>50</width>
+					<height>34</height>
+					<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
+					<visible>String.IsEqual(ListItem.Property(es),yes)</visible>
+				</control>
+				<control type="label">
+					<width>50</width>
+					<height>34</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcChip</font>
+					<textcolor>$PARAM[chiptext]</textcolor>
+					<label>ES</label>
+					<visible>String.IsEqual(ListItem.Property(es),yes)</visible>
+				</control>
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(es),no) | String.IsEqual(ListItem.Property(es),checking)</visible>
+					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual(ListItem.Property(es),checking)">Conditional</animation>
+					<control type="image">
+						<width>50</width>
+						<height>34</height>
+						<texture border="9" colordiffuse="$PARAM[ring]">lumen/chip9_ring.png</texture>
+					</control>
+					<control type="label">
+						<width>50</width>
+						<height>34</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>L_SrcChip</font>
+						<textcolor>$PARAM[ring]</textcolor>
+						<label>ES</label>
+					</control>
+					<control type="image">
+						<left>9</left>
+						<top>16</top>
+						<width>32</width>
+						<height>2</height>
+						<texture colordiffuse="$PARAM[ring]">lumen/white.png</texture>
+						<visible>String.IsEqual(ListItem.Property(es),no)</visible>
+					</control>
+				</control>
+			</control>
+			<!-- cached on the debrid service -->
+			<control type="group">
+				<left>1000</left>
+				<top>33</top>
+				<visible>String.IsEqual(ListItem.Property(cached),1)</visible>
+				<control type="image">
+					<width>34</width>
+					<height>34</height>
+					<texture colordiffuse="$PARAM[tile]">lumen/disc34.png</texture>
+				</control>
+				<control type="label">
+					<width>34</width>
+					<height>34</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcChip</font>
+					<textcolor>$PARAM[text]</textcolor>
+					<label>✓</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SrcFact">
+		<definition>
+			<control type="label">
+				<left>40</left>
+				<top>$PARAM[top]</top>
+				<width>140</width>
+				<height>36</height>
+				<font>L_Card</font>
+				<textcolor>73FFFFFF</textcolor>
+				<label>$PARAM[name]</label>
+			</control>
+			<control type="label">
+				<left>180</left>
+				<top>$PARAM[top]</top>
+				<width>370</width>
+				<height>36</height>
+				<font>L_Card</font>
+				<textcolor>F2FFFFFF</textcolor>
+				<label>$INFO[Container(3100).ListItem.Property($PARAM[prop])]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SrcButtonLook">
+		<width>auto</width>
+		<height>64</height>
+		<font>L_MenuFocus</font>
+		<textcolor>FFFFFFFF</textcolor>
+		<focusedcolor>FF141416</focusedcolor>
+		<textoffsetx>30</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+		<texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texturenofocus>
+	</include>
+	<include name="L_SrcButton">
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<include>L_SrcButtonLook</include>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="L_ProgTile">
+		<definition>
+			<control type="group">
+				<width>200</width>
+				<height>130</height>
+				<control type="image">
+					<width>200</width>
+					<height>130</height>
+					<texture border="22" colordiffuse="$PARAM[bg]">lumen/card22.png</texture>
+				</control>
+				<control type="label">
+					<top>14</top>
+					<width>200</width>
+					<height>66</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcNum</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Window.Property(lumen.p.$PARAM[prop])]</label>
+				</control>
+				<control type="label">
+					<top>82</top>
+					<width>200</width>
+					<height>30</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Small</font>
+					<textcolor>8CFFFFFF</textcolor>
+					<label>$PARAM[name]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
 </includes>

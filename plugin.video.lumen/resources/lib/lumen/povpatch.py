@@ -26,6 +26,43 @@ MARK = 'LUMEN-PATCH'
 
 PATCHES = [
 	('modules/sources.py', [(
+		"""		window_style = results_xml_style()
+		chosen_item = open_window(
+			('windows.sources', 'SourceResults'),
+			'sources_results.xml',
+			window_style=window_style,
+			window_id=results_xml_window_number(window_style),
+			results=results,
+			meta=self.meta,
+			scraper_settings=self.scraper_settings,
+			prescrape=self.prescrape,
+			filters_ignored=self.filters_ignored
+		)
+""",
+		"""		window_style = results_xml_style()
+		chosen_item = False
+		try:  # LUMEN-PATCH: Lumen's own source list (lumen/sourcelist.py); POV's window if it can't open
+			import sys
+			lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+			if lib not in sys.path: sys.path.append(lib)
+			from lumen import sourcelist
+			hide_busy_dialog()
+			chosen_item = sourcelist.run(results, self.meta, self.prescrape)
+		except Exception:
+			from traceback import format_exc
+			kodi_utils.logger('lumen', 'Lumen source list failed, falling back to the POV window: %s' % format_exc())
+		if chosen_item is False: chosen_item = open_window(
+			('windows.sources', 'SourceResults'),
+			'sources_results.xml',
+			window_style=window_style,
+			window_id=results_xml_window_number(window_style),
+			results=results,
+			meta=self.meta,
+			scraper_settings=self.scraper_settings,
+			prescrape=self.prescrape,
+			filters_ignored=self.filters_ignored
+		)
+"""), (
 		"""		if not chosen_item: return self.progress_dialog.kill()
 		action, chosen_item = chosen_item
 		if action == 'play':
@@ -59,6 +96,87 @@ PATCHES = [
 		if action == 'play':
 			return self.play_file(results, chosen_item)
 """)]),
+	('windows/sources.py', [
+		("""class SourceResults(BaseDialog):
+""",
+		 """def lumen_subs_check(source, meta):  # LUMEN-PATCH: resolve the link as Play would, read the MKV's track list
+	import sys
+	from modules.kodi_utils import show_busy_dialog, logger, translate_path
+	lib = translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+	if lib not in sys.path: sys.path.append(lib)
+	show_busy_dialog()
+	link = None
+	try:
+		if source.get('scrape_provider') == 'aiostreams': link = source.get('unrestricted_link') or source.get('url_dl')
+		else: link = source.get('unrestricted_link') or Source(source, meta).resolve_sources()
+		if link:
+			from lumen import probe
+			heading, text, good = probe.report(link)
+		else: heading, text, good = "Can't check this source", 'No link for it: it may no longer be available.', False
+	except Exception:
+		from traceback import format_exc
+		logger('lumen', 'subtitle check failed: %s' % format_exc())
+		heading, text, good = "Can't check this source", 'The check failed (details in the log).', False
+	finally: hide_busy_dialog()
+	logger('lumen', 'subtitle check: %s | %s' % (source.get('name'), heading))
+	if not link:
+		ok_dialog(heading=heading, text=text, top_space=False)
+		return None
+	import xbmcgui
+	button = getattr(xbmcgui, 'DLG_YESNO_YES_BTN' if good else 'DLG_YESNO_NO_BTN', 11 if good else 10)
+	if xbmcgui.Dialog().yesno(heading, text, nolabel='Back', yeslabel='Play', defaultbutton=button): return link
+
+class SourceResults(BaseDialog):
+"""),
+		("""			elif 'manual_add_magnet_to_cloud' in choice: Source(source, self.meta).manual_add_magnet_to_cloud()
+""",
+		 """			elif 'lumen_subs_check' in choice:  # LUMEN-PATCH
+				link = lumen_subs_check(source, self.meta)
+				if link:
+					self.selected = ('play', {**source, 'unrestricted_link': link})
+					return self.close()
+			elif 'manual_add_magnet_to_cloud' in choice: Source(source, self.meta).manual_add_magnet_to_cloud()
+"""),
+		("""		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
+""",
+		 """		if 'Uncached' not in cache_provider: append(self.make_contextmenu_item('[B]CHECK SPANISH SUBTITLES[/B]', run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
+		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
+"""),
+	]),
+	('windows/progress.py', [
+		("""class ProgressMedia(BaseDialog):
+""",
+		 """def lumen_progress(win, content, percent):  # LUMEN-PATCH: the numbers for Lumen's scraping screen (progress_media.xml)
+	import re
+	plain = re.sub(r'\\[/?(?:B|I|COLOR[^\\]]*|UPPERCASE|LOWERCASE|CAPITALIZE)\\]', '', content or '')
+	lines = [l.strip() for l in re.split(r'\\[CR\\]|\\n', plain) if l.strip()]
+	counts = {}
+	for q, n in re.findall(r'(4K|1080p|720p|SD|Total): *(\\d+)', plain):
+		counts[q] = counts.get(q, 0) + int(n)  # internal and external lines add up
+	win.setProperty('lumen.p.scraping', '1' if counts else '')
+	for q in ('4K', '1080p', '720p', 'SD', 'Total'):
+		win.setProperty('lumen.p.%s' % q.lower(), str(counts.get(q, 0)))
+	status = lines[-1] if counts and lines and not re.search(r'(4K|1080p|720p|SD|Total): *\\d', lines[-1]) else ''
+	if ':' in status:
+		head, _, names = status.partition(':')
+		names = ', '.join(n.strip().title().replace('_', ' ') for n in names.split(',') if n.strip())
+		status = '%s: %s' % (head.strip().capitalize(), names) if names else head.strip().capitalize()
+	win.setProperty('lumen.p.status', status)
+	win.setProperty('lumen.p.percent', str(int(percent or 0)))
+
+class ProgressMedia(BaseDialog):
+"""),
+		("""			self.getControl(2000).setText(content)
+			self.getControl(5000).setPercent(percent)
+		except: pass
+""",
+		 """			self.getControl(2000).setText(content)
+			self.getControl(5000).setPercent(percent)
+		except: pass
+		try: lumen_progress(self, content, percent)  # LUMEN-PATCH
+		except: pass
+"""),
+	]),
 	('modules/downloader.py', [
 		("""		self.download_check()
 		if not self.confirm_download(): return self.return_notification(notification=32736)
@@ -220,10 +338,10 @@ def factory(params):
 	action = params.get('action')
 	if action == 'lumen.relink': return lumen_relink(params)  # LUMEN-PATCH
 '''
-PATCHES[1][1].append((FACTORY_ANCHOR, SEASON_CODE))
+dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
-VERSION = 5  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 10  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 def apply(log=None):

@@ -82,6 +82,23 @@ def progress_steps(w, h, folder):
 		big.resize((w, h), Image.LANCZOS).save(os.path.join(OUT, folder, 'p%d.png' % pct))
 
 
+def spinner(size, spokes=12):
+	"""Activity indicator: rounded spokes, the leading one opaque and the rest fading behind it (clockwise)."""
+	import math
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	c, r_in, r_out, w = size * SS / 2, size * SS * 0.24, size * SS * 0.46, size * SS * 0.085
+	for i in range(spokes):
+		a = math.radians(-90 - i * 360 / spokes)  # i = 0 at the top, then counter-clockwise: trailing behind
+		alpha = int(255 * max(0.16, 1 - i / spokes))
+		x1, y1 = c + r_in * math.cos(a), c + r_in * math.sin(a)
+		x2, y2 = c + r_out * math.cos(a), c + r_out * math.sin(a)
+		d.line((x1, y1, x2, y2), fill=(255, 255, 255, alpha), width=int(w))
+		for x, y in ((x1, y1), (x2, y2)):
+			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=(255, 255, 255, alpha))
+	return big.resize((size, size), Image.LANCZOS)
+
+
 def badge_check(size):
 	"""Watched badge: white disc with a dark check mark."""
 	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
@@ -149,6 +166,14 @@ if __name__ == '__main__':
 	save(ring(240, 350, 26, 4), 'ring_poster.png')
 	save(ring(420, 245, 26, 4), 'ring_landscape.png')
 	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
+	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
+	save(rounded(40, 40, 14), 'card14.png')  # quality tiles, border="14"
+	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"
+	save(rounded(24, 24, 9), 'chip9.png')  # ES chip, border="9"
+	save(ring(24, 24, 9, 2), 'chip9_ring.png')  # ES chip outline, border="9"
+	save(rounded(34, 34, 17), 'disc34.png')  # cached mark
+	save(spinner(160), 'spinner.png')  # DialogBusy
+	save(rounded(132, 132, 66), 'disc132.png')  # DialogBusy backing
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
 	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
 	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
