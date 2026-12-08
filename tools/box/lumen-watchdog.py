@@ -9,6 +9,10 @@
   after UI_HUNG_AFTER, restart Kodi. Fallback when there is no fresh heartbeat (Lumen not running): if
   JSON-RPC stops answering for KODI_HUNG_AFTER, restart. (JSON-RPC alone misses UI freezes: it is
   answered by the webserver thread.)
+- Stuck in the kernel: when Kodi does not go away after a restart (a thread wedged in the Mali GPU driver
+  leaves it a zombie, and then even `reboot` hangs behind it), or a normal reboot has not happened after
+  REBOOT_GRACE, force an immediate kernel reboot through /proc/sysrq-trigger. Never in the first
+  MIN_UPTIME_FOR_FORCE seconds after boot, so a fault at startup cannot become a reboot loop.
 - Nightly: restart Kodi at 05:00 when idle and up for 20 h+ (32-bit Kodi; frees whatever accumulated).
 - Evidence: archives kodi.old.log / crash logs at every Kodi start (they are overwritten otherwise), and writes
   a health line every 5 minutes to /storage/.lumen/logs/health.log.
@@ -38,6 +42,8 @@ HEARTBEAT = '/storage/.lumen/heartbeat.json'
 UI_SNAPSHOT_AFTER = 45
 UI_HUNG_AFTER = 120
 WIFI_STEPS = ((60, 'reconnect'), (180, 'restart_connman'), (360, 'restart_radio'), (900, 'reboot'))
+REBOOT_GRACE = 90
+MIN_UPTIME_FOR_FORCE = 600
 NIGHTLY_HOUR, NIGHTLY_MIN_UPTIME = 5, 20 * 3600
 KEEP_ARCHIVES = 12
 HEALTH_MAX = 2 * 1024 * 1024
@@ -254,10 +260,49 @@ def snapshot(pid, reason):
 	log('Kodi main thread stuck: %s; evidence in %s' % (reason, os.path.basename(name)))
 
 
+def uptime():
+	try:
+		with open('/proc/uptime') as f:
+			return float(f.read().split()[0])
+	except OSError:
+		return 0
+
+
+def process_state(pid):
+	"""'R', 'S', 'D' (uninterruptible, in the kernel), 'Z' (zombie)... or None when the process is gone."""
+	try:
+		with open('/proc/%d/stat' % pid) as f:
+			return f.read().rsplit(')', 1)[1].split()[0]
+	except (OSError, IndexError):
+		return None
+
+
+def force_reboot(reason):
+	"""Reboot without asking anyone: systemd and Kodi may be blocked in the kernel, which a normal reboot waits on."""
+	if uptime() < MIN_UPTIME_FOR_FORCE:
+		log('NOT forcing a reboot (%s): booted only %d s ago' % (reason, uptime()))
+		return
+	log('FORCING a reboot: %s' % reason)
+	try:
+		with open('/proc/sysrq-trigger', 'w') as f:
+			for key, pause in (('s', 3), ('u', 2), ('b', 0)):  # sync disks, remount read-only, reboot
+				f.write(key)
+				f.flush()
+				time.sleep(pause)
+	except OSError as e:
+		log('  sysrq failed: %s' % e)
+
+
 def restart_kodi(reason):
 	log('restarting Kodi: %s' % reason)
+	old = kodi_pid()
 	save_current_log(re.sub(r'[^a-z]', '', reason.split()[0]))
 	run('systemctl', 'restart', 'kodi', timeout=90)
+	state = process_state(old) if old else None
+	if state:
+		# The old Kodi survived a restart: it is stuck in the kernel (state D/Z), nothing short of a reboot frees it
+		snapshot(old, 'Kodi did not exit after a restart (state %s)' % state)
+		force_reboot('Kodi stuck in the kernel after a restart (state %s)' % state)
 
 
 def wifi_action(step):
@@ -286,8 +331,10 @@ def wifi_action(step):
 			return False
 		save_current_log('wifi-reboot')
 		log('  rebooting: network unreachable for 15 minutes')
-		run('sync')
+		run('sync', timeout=20)
 		run('reboot')
+		time.sleep(REBOOT_GRACE)  # a normal reboot stops this service long before this returns
+		force_reboot('the normal reboot did not happen within %d s' % REBOOT_GRACE)
 	return True
 
 
