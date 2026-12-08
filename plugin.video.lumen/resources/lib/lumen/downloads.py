@@ -395,6 +395,16 @@ def start(params):
 	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
 
 
+def search_online(job):
+	"""POV's search and source list for a downloaded title, as if it were not downloaded."""
+	from urllib.parse import urlencode
+	pov = {'mode': 'play_media', 'mediatype': job['media'], 'tmdb_id': job['tmdb_id']}
+	if job['media'] == 'episode':
+		pov.update(season=job['season'], episode=job['episode'])
+	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
+	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
+
+
 RESUME_FILE = os.path.join(STATE, 'resume.json')
 
 
@@ -719,6 +729,7 @@ def item_menu(params):
 	options = []
 	if job['status'] == 'done':
 		options.append(('Play', lambda: play({'id': job['id']})))
+		options.append(('Search online', lambda: search_online(job)))
 		e = subs.entry(job['id'])
 		if e and e['state'] in ('partial', 'none'):
 			options.append(('Find more subtitles', lambda: (subs.retry({'id': job['id']}), _after())))

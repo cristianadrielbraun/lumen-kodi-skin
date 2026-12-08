@@ -137,6 +137,22 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
 				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
 			</control>
+			<!-- a downloaded title: POV's search and source list anyway, as if it were not downloaded -->
+			<control type="button" id="1187">
+				<width>auto</width>
+				<height>64</height>
+				<label>Search online</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+			</control>
 			<control type="button" id="1182">
 				<width>auto</width>
 				<height>64</height>
