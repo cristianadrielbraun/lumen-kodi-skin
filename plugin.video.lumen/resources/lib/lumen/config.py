@@ -11,7 +11,9 @@ import os
 import re
 
 PAGES = ('movie', 'tv')
-SLOTS = 8
+SLOTS = 24  # keep in sync with tools/build_home.py
+# Row sources refreshed hourly and after playback (they follow what you watch); the rest refresh every 6 hours.
+PERSONAL = ('continue', 'watchlist', 'because', 'saga', 'airing')
 CONTINUE = {'movie': 'movies_continue', 'tv': 'tv_continue'}
 
 
@@ -48,6 +50,54 @@ def save(profile, rows):
 def flat(rows):
 	"""{key: spec} for every configured row (what the service builds)."""
 	return {r['key']: r for page in PAGES for r in rows[page][:SLOTS]}
+
+
+LITE_SETTING = 'lumen_lite'  # skin bool; set from the gear menu
+LITE_ROW = 20  # titles per home row in lite mode (Regular: sources.LIST_LIMIT)
+# TMDb sizes in lite mode: posters 500 -> 342 px wide, backdrops 1280 -> 780. Logos (.png) keep theirs.
+LITE_SIZES = (('/w500/', '/w342/'), ('/w1280/', '/w780/'))
+
+
+def lite():
+	"""Lite mode: smaller artwork, no blurred glass, shorter rows, fewer fades. For weak devices."""
+	import xbmc
+	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % LITE_SETTING)
+
+
+def shrink(url, on=None):
+	"""The lite-mode size of a TMDb image URL (unchanged in regular mode)."""
+	if not url or not (lite() if on is None else on) or 'image.tmdb.org' not in url or url.endswith('.png'):
+		return url
+	for big, small in LITE_SIZES:
+		url = url.replace(big, small)
+	return url
+
+
+# Rows Lumen builds itself (Manage rows > Add a list > Lumen rows). The rest come from MDBList lists.
+BUILTIN = {
+	'movie': (
+		{'key': 'movie_top10', 'source': 'top10', 'title': 'Top 10 Movies Today'},
+		{'key': 'movie_watchlist', 'source': 'watchlist', 'title': 'My List'},
+		{'key': 'movie_because_1', 'source': 'because', 'n': 1, 'title': 'Because you watched...'},
+		{'key': 'movie_because_2', 'source': 'because', 'n': 2, 'title': 'Because you watched...'},
+		{'key': 'movie_saga', 'source': 'saga', 'title': 'Continue the Saga'},
+		{'key': 'movie_short', 'source': 'discover', 'params': {'with_runtime.lte': 100, 'with_runtime.gte': 60}, 'title': 'Under 100 Minutes'},
+		{'key': 'movie_genres', 'source': 'genres', 'title': 'Browse by Genre'},
+	),
+	'tv': (
+		{'key': 'tv_top10', 'source': 'top10', 'title': 'Top 10 Shows Today'},
+		{'key': 'tv_new', 'source': 'airing', 'mode': 'new', 'title': 'New Episodes'},
+		{'key': 'tv_soon', 'source': 'airing', 'mode': 'soon', 'title': 'Coming Soon'},
+		{'key': 'tv_watchlist', 'source': 'watchlist', 'title': 'My List'},
+		{'key': 'tv_because_1', 'source': 'because', 'n': 1, 'title': 'Because you watched...'},
+		{'key': 'tv_because_2', 'source': 'because', 'n': 2, 'title': 'Because you watched...'},
+		{'key': 'tv_genres', 'source': 'genres', 'title': 'Browse by Genre'},
+	),
+}
+
+
+def builtin_row(page, key):
+	return dict(next(r for r in BUILTIN[page] if r['key'] == key), media=page)
 
 
 def list_row(page, mdb_list):

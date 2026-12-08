@@ -128,12 +128,13 @@ class Service(xbmc.Monitor):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
+				self.continue_due = 0  # new row types get built right away
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
 				if now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(
-						refresh.keys_for('continue'), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
+						refresh.personal_keys(), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
 				elif now >= lists_due:
-					lists = [k for k, v in refresh.widgets().items() if v['source'] != 'continue']
+					lists = [k for k, v in refresh.widgets().items() if v['source'] not in config.PERSONAL]
 					lists_due = self.attempt(lambda: refresh.refresh(
 						lists, sources.RESERVE_LISTS, max_age=LISTS_EVERY - 600), now, LISTS_EVERY)
 				elif now >= renew_due:

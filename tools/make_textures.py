@@ -1,7 +1,7 @@
 """Generates skin.lumen/media/lumen/*.png. Run: python3 tools/make_textures.py"""
 import os
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
 SS = 4  # supersampling for smooth edges
@@ -172,6 +172,10 @@ if __name__ == '__main__':
 	save(rounded(24, 24, 9), 'chip9.png')  # ES chip, border="9"
 	save(ring(24, 24, 9, 2), 'chip9_ring.png')  # ES chip outline, border="9"
 	save(rounded(34, 34, 17), 'disc34.png')  # cached mark
+	# Top 10 number backing: the poster's bottom 140 px, darkening downwards, with the poster's rounded corners
+	rank = gradient(220, 140, False, [(0, 0), (1, 215)])
+	rank.putalpha(ImageChops.multiply(rank.getchannel('A'), rounded(220, 330, 16).getchannel('A').crop((0, 190, 220, 330))))
+	save(rank, 'grad_rank.png')
 	save(spinner(160), 'spinner.png')  # DialogBusy
 	save(rounded(132, 132, 66), 'disc132.png')  # DialogBusy backing
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"

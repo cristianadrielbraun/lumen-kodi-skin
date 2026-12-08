@@ -37,7 +37,7 @@ def widgets():
 	return config.flat(rows())
 
 
-ITEM_VERSION = 2  # bump when listitem() output changes, so Kodi reloads rows it already holds
+ITEM_VERSION = 3  # bump when listitem() output changes, so Kodi reloads rows it already holds
 
 
 def downloads_signature():
@@ -61,18 +61,40 @@ def publish():
 	s = store()
 	all_rows = rows()
 	dl = downloads_signature()  # rows reload (badges) when downloads change state
+	mode = '&lite=1' if config.lite() else ''  # switching modes reloads every row
 	for page in config.PAGES:
 		page_rows = all_rows[page][:config.SLOTS]
+		featured = next((n for n, r in enumerate(page_rows, 1) if r['source'] == 'top10'), None)
+		if featured:  # the hero rotates through this row while the top bar has focus
+			home.setProperty('lumen.%s.featured' % page, str(featured))
+		else:
+			home.clearProperty('lumen.%s.featured' % page)
 		for n in range(1, config.SLOTS + 1):
 			prefix = 'lumen.%s.%d.' % (page, n)
 			if n <= len(page_rows):
 				row = page_rows[n - 1]
-				stamp = (s.read_widget(row['key']) or {}).get('updated', 0)
-				home.setProperty(prefix + 'title', row['title'])
-				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s&dl=%s' % (row['key'], stamp, ITEM_VERSION, dl))
+				data = s.read_widget(row['key']) or {}
+				stamp = data.get('updated', 0)
+				home.setProperty(prefix + 'title', data.get('title') if row['source'] == 'because' and data.get('title') else row['title'])
+				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s&dl=%s%s' % (row['key'], stamp, ITEM_VERSION, dl, mode))
 			else:
 				home.clearProperty(prefix + 'title')
 				home.clearProperty(prefix + 'path')
+
+
+def add_glass():
+	"""Back to regular mode: make the blurred glass for rows that were refreshed in lite mode (no network
+	for rows that already have it)."""
+	s = store()
+	for key in widgets():
+		data = s.read_widget(key)
+		if not data or not data.get('items'):
+			continue
+		before = [dict(i['art']) for i in data['items']]
+		bar.attach(data['items'], os.path.join(PROFILE, 'bar'), log)
+		if [i['art'] for i in data['items']] != before:
+			data['updated'] = int(time.time())
+			s.write_widget(key, data)
 
 
 def prune():
@@ -101,11 +123,36 @@ def fetcher(meta=None, reserve=sources.RESERVE_USER):
 
 
 def build(f, spec):
-	if spec['source'] == 'mdblist':
-		return f.mdblist_widget(spec['list_id'], spec['media'])
-	if spec['source'] == 'continue':
-		return f.continue_widget(spec['media'])
-	raise ValueError('unknown source %s' % spec['source'])
+	source, media = spec['source'], spec['media']
+	if source == 'mdblist':
+		return f.mdblist_widget(spec['list_id'], media)
+	if source == 'continue':
+		return f.continue_widget(media)
+	if source == 'watchlist':
+		return f.watchlist_widget(media)
+	if source == 'because':
+		return f.because_widget(media, int(spec.get('n') or 1))
+	if source == 'saga':
+		return f.saga_widget()
+	if source == 'airing':
+		return f.airing_widget(spec.get('mode') or 'new')
+	if source == 'top10':
+		return f.top10_widget(media)
+	if source == 'discover':
+		return f.discover_widget(media, spec.get('params') or {})
+	if source == 'genres':
+		return f.genres_widget(media)
+	raise ValueError('unknown source %s' % source)
+
+
+def more_path(spec, more):
+	"""Where the row's 'See all' card goes, if it has one."""
+	from urllib.parse import urlencode
+	if spec['source'] == 'mdblist' and spec.get('list_id'):
+		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'list', 'list_id': spec['list_id'], 'media': spec['media']})
+	if spec['source'] == 'discover':
+		return 'plugin://plugin.video.lumen/?' + urlencode(dict({'action': 'discover', 'media': spec['media'], 'title': spec['title']}, **(spec.get('params') or {})))
+	return ''
 
 
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
@@ -121,6 +168,7 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 		checked = s.read_checked()
 		changed, limited = [], None
 		monitor = xbmc.Monitor()
+		lite = config.lite()
 		for key in keys or list(defs):
 			if monitor.abortRequested():
 				break  # Kodi is shutting down: stop now instead of being killed mid-request (crash-prone)
@@ -128,9 +176,11 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 			if not spec or time.time() - checked.get(key, 0) < max_age:
 				continue
 			started = time.time()
+			f.row_title = None
 			try:
 				items = build(f, spec)
-				bar.attach(items, os.path.join(PROFILE, 'bar'), log)
+				if not lite:  # the blur is the costliest part of a refresh; lite mode shows plain glass
+					bar.attach([i for i in items if i.get('kind') != 'tile'], os.path.join(PROFILE, 'bar'), log)
 			except RateLimited as e:
 				limited = e
 				break  # every further call would be refused too
@@ -139,10 +189,11 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 				continue
 			checked[key] = int(time.time())
 			old = s.read_widget(key) or {}
-			more = bool(f.more.get(spec.get('list_id')))
-			if old.get('items') != items or old.get('more') != more:
-				s.write_widget(key, {'title': spec['title'], 'media': spec['media'], 'list_id': spec.get('list_id'), 'more': more,
-				                     'updated': int(time.time()), 'items': items})
+			more = bool(f.more.get(spec.get('list_id'))) or spec['source'] == 'discover'
+			title = f.row_title or spec['title']
+			if old.get('items') != items or old.get('more') != more or old.get('title') != title:
+				s.write_widget(key, {'title': title, 'media': spec['media'], 'list_id': spec.get('list_id'), 'more': more,
+				                     'more_path': more_path(spec, more), 'updated': int(time.time()), 'items': items})
 				changed.append(key)
 			log('%s: %d items in %.1fs' % (key, len(items), time.time() - started))
 		s.write_meta(f.meta)
@@ -156,3 +207,8 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 
 def keys_for(source):
 	return [k for k, v in widgets().items() if v['source'] == source]
+
+
+def personal_keys():
+	"""Rows that follow what you watch: refreshed hourly and right after playback, not with the lists."""
+	return [k for k, v in widgets().items() if v['source'] in config.PERSONAL]

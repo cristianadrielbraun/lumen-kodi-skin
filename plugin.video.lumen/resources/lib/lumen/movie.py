@@ -8,6 +8,7 @@ age rating. One TMDb call per movie, cached on disk for a week.
 import xbmcgui
 
 from lumen.show import cached, _fetcher
+from lumen import config
 from lumen.sources import IMG
 
 MOVIE_TTL = 7 * 86400
@@ -78,6 +79,8 @@ def cast(profile, tmdb_id):
 	home.setProperty('lumen.movie.writer', _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')))
 	home.setProperty('lumen.movie.cert', _certification(data))
 	home.setProperty('lumen.movie.watched', '1' if is_watched(tmdb_id) else '')
+	from lumen import mylist
+	mylist.publish('movie', tmdb_id)
 	from lumen import downloads
 	downloads.publish_state('lumen.movie', 'movie', tmdb_id)
 	owner = {'tmdb_id': str(tmdb_id)}
@@ -101,7 +104,7 @@ def episode(profile, tmdb_id, season, number):
 	from lumen import downloads
 	downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
 	if data.get('still_path'):
-		home.setProperty('lumen.ep.still', IMG + 'w1280' + data['still_path'])
+		home.setProperty('lumen.ep.still', config.shrink(IMG + 'w1280' + data['still_path']))
 	aired = data.get('air_date') or ''
 	if aired:
 		import time
@@ -187,7 +190,7 @@ def mark(params):
 		home.setProperty('lumen.show.rev', str(int(time.time())))
 	from lumen import refresh, sources
 	try:
-		refresh.refresh(refresh.keys_for('continue'), reserve=sources.RESERVE_CONTINUE)
+		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
 	except sources.RateLimited:
 		pass  # the service catches up within the hour
 	except Exception as e:

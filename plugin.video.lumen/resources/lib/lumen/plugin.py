@@ -38,7 +38,22 @@ DOWNLOADS = {}
 SUBS_ES = set()  # downloads with Spanish subtitles (subs.py registry)
 
 
+LITE = False
+
+
+def tile(it):
+	"""A genre tile: the genre's name over a dimmed poster; opens the full-list page."""
+	li = xbmcgui.ListItem(it['label'], offscreen=True)
+	from lumen.config import shrink
+	li.setArt({'poster': shrink(it['poster'], LITE), 'fanart': shrink(it['fanart'], LITE)})
+	li.getVideoInfoTag().setPlot('Browse %s' % it['label'])
+	li.setProperties({'more': 'true', 'tile': '1'})
+	return it['path'], li, True
+
+
 def listitem(it):
+	if it.get('kind') == 'tile':
+		return tile(it)
 	m = it['meta']
 	li = xbmcgui.ListItem(it['label'], it.get('label2', ''), offscreen=True)
 	tag = li.getVideoInfoTag()
@@ -60,8 +75,16 @@ def listitem(it):
 		tag.setEpisode(it['episode'])
 	if it.get('resume'):
 		tag.setResumePoint(*it['resume'])
-	li.setArt(it['art'])
+	if LITE:  # smaller images, and no blurred glass behind the top bar
+		from lumen.config import shrink
+		li.setArt({k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'})
+	else:
+		li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
+	if it.get('rank'):
+		li.setProperty('rank', str(it['rank']))  # Top 10: the skin draws the number
+	if it.get('badge'):
+		li.setProperty('badge', it['badge'])  # New · S2 E4 / Fri 12 Dec · S2 E5
 	dl = DOWNLOADS.get(('movie:%s' % m['tmdb_id']) if it['mediatype'] == 'movie' else
 	                   ('episode:%s:%s:%s' % (m['tmdb_id'], it.get('season'), it.get('episode'))) if it['mediatype'] == 'episode' else '')
 	if dl:
@@ -74,14 +97,29 @@ def listitem(it):
 	return it['path'], li, it['folder']
 
 
-def more_item(title, list_id, media):
+def more_item(title, path):
 	"""The 'See all' card at the end of a long row; the skin opens the full-list page for it."""
 	li = xbmcgui.ListItem(title, offscreen=True)
 	li.getVideoInfoTag().setPlot('See the full list')
 	li.setArt({'poster': 'special://skin/media/lumen/more_poster.png'})
 	li.setProperty('more', 'true')
-	path = 'plugin://plugin.video.lumen/?' + urlencode({'action': 'list', 'list_id': list_id, 'media': media})
 	return path, li, True
+
+
+def discover_list(profile, params):
+	"""A genre / filter page (TMDb discover): 100 titles, cached on disk for a day."""
+	from lumen import refresh, show
+	media = params.get('media', 'movie')
+	query = {k: v for k, v in params.items() if k not in ('action', 'media', 'title')}
+	if 'genre' in query:
+		query['with_genres'] = query.pop('genre')
+	def fetch():
+		f = refresh.fetcher()
+		items = f.discover_widget(media, query, limit=100)
+		refresh.store().write_meta(f.meta)
+		return items
+	name = 'discover_%s_%s' % (media, '_'.join('%s-%s' % kv for kv in sorted(query.items())))
+	return show.cached(profile, name.replace('.', '').replace('|', '-'), 86400, fetch)
 
 
 def full_list(profile, list_id, media):
@@ -172,6 +210,9 @@ def run(argv):
 	if action == 'povpatch':
 		from lumen import povpatch
 		return povpatch.apply()
+	if action == 'mylist':
+		from lumen import mylist
+		return mylist.toggle(params)
 	if action == 'mark':
 		from lumen import movie
 		return movie.mark(params)
@@ -181,15 +222,21 @@ def run(argv):
 	content = 'videos'
 	items = []
 
-	global DOWNLOADS, SUBS_ES
+	global DOWNLOADS, SUBS_ES, LITE
+	from lumen import config
+	LITE = config.lite()
 	DOWNLOADS = _downloads()
 	from lumen import subs
 	SUBS_ES = subs.with_spanish()
 	if action == 'widget':
 		data = read_widget(params['key']) or {}
-		items = [listitem(i) for i in data.get('items', [])]
-		if data.get('more') and data.get('list_id'):
-			items.append(more_item(data.get('title') or 'More', data['list_id'], data.get('media')))
+		rows = data.get('items', [])
+		cut = LITE and len(rows) > config.LITE_ROW
+		items = [listitem(i) for i in rows[:config.LITE_ROW if LITE else None]]
+		more = data.get('more_path') or (data.get('list_id') and 'plugin://plugin.video.lumen/?' + urlencode(
+			{'action': 'list', 'list_id': data['list_id'], 'media': data.get('media')}))
+		if (data.get('more') or cut) and more:
+			items.append(more_item(data.get('title') or 'More', more))
 		first = data.get('items', [{}])[0] if data.get('items') else {}
 		content = CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos')
 	elif action == 'dl_groups':
@@ -201,6 +248,10 @@ def run(argv):
 	elif action == 'list':
 		media = params.get('media', 'movie')
 		items = [listitem(i) for i in full_list(PROFILE, params['list_id'], media)]
+		content = CONTENT.get(media, 'videos')
+	elif action == 'discover':
+		media = params.get('media', 'movie')
+		items = [listitem(i) for i in discover_list(PROFILE, params)]
 		content = CONTENT.get(media, 'videos')
 	elif action == 'seasons':
 		from lumen import show

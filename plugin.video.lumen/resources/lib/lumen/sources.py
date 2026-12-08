@@ -98,6 +98,9 @@ class Fetcher:
 		self.meta = meta_cache  # dict: 'movie:123' -> {'t': fetched_at, 'd': {...}}
 		self.log = log
 		self.more = {}  # list id -> True when MDBList had more titles than we fetched
+		self.row_title = None  # set by builders whose row title depends on the data ("Because you watched X")
+		self._watched = None  # MDBList history pages, fetched once per Fetcher
+		self._watchlist = None
 
 	# ---- http ----------------------------------------------------------
 
@@ -214,22 +217,169 @@ class Fetcher:
 			items.append(item)
 		return items
 
+	def watched_pages(self):
+		"""MDBList's watch history (movies, shows, episodes), fetched once per Fetcher. One call per 1000 plays."""
+		if self._watched is None:
+			pages, offset = [], 0
+			for _ in range(20):
+				result = self.mdblist('/sync/watched?limit=1000&offset=%d' % offset)
+				pages.append(result)
+				page = result.get('pagination') or {}
+				if not page.get('has_more'):
+					break
+				offset += page.get('limit') or 1000
+			self._watched = pages
+		return self._watched
+
 	def furthest_watched(self):
-		"""{show tmdb id: furthest (season, episode) watched}, specials ignored. One call per 1000 plays."""
-		furthest, offset = {}, 0
-		for _ in range(20):
-			result = self.mdblist('/sync/watched?limit=1000&offset=%d' % offset)
+		"""{show tmdb id: furthest (season, episode) watched}, specials ignored."""
+		furthest = {}
+		for result in self.watched_pages():
 			for e in result.get('episodes') or []:
 				ep = e.get('episode') or {}
 				tmdb = ((ep.get('show') or {}).get('ids') or {}).get('tmdb')
 				if tmdb and ep.get('season'):
 					key = str(tmdb)
 					furthest[key] = max(furthest.get(key, (0, 0)), (int(ep['season']), int(ep.get('number') or 0)))
-			page = result.get('pagination') or {}
-			if not page.get('has_more'):
-				break
-			offset += page.get('limit') or 1000
 		return furthest
+
+	def history(self, media):
+		"""[(tmdb_id, title)] of watched movies (media 'movie') or shows ('tv'), most recent first."""
+		key, inner = ('movies', 'movie') if media == 'movie' else ('shows', 'show')
+		rows = []
+		for result in self.watched_pages():
+			for row in result.get(key) or []:
+				owner = row.get(inner) or row
+				tmdb = (owner.get('ids') or {}).get('tmdb')
+				if tmdb:
+					rows.append((row.get('last_watched_at') or '', int(tmdb), owner.get('title') or ''))
+		rows.sort(reverse=True)
+		seen, out = set(), []
+		for _, tmdb, title in rows:
+			if tmdb not in seen:
+				seen.add(tmdb)
+				out.append((tmdb, title))
+		return out
+
+	def _cached(self, key, ttl, fetch):
+		"""Small TMDb answers kept in the meta cache (saved with it), so a refresh only asks what changed."""
+		hit = self.meta.get(key)
+		if hit and time.time() - hit['t'] < ttl:
+			return hit['d']
+		try:
+			data = fetch()
+		except Exception as e:
+			self.log('%s failed: %s' % (key, e))
+			return hit['d'] if hit else None
+		self.meta[key] = {'t': time.time(), 'd': data}
+		return data
+
+	def _items(self, media, ids, limit=LIST_LIMIT, min_votes=0):
+		metas = self.details_many([(media, i) for i in ids[:limit * 2 if min_votes else limit]])
+		return [_item(m) for m in metas if m and m['votes'] >= min_votes][:limit]
+
+	# ---- personal rows (refreshed with Continue Watching) -----------------------
+
+	def watchlist_widget(self, media):
+		"""My List: the MDBList watchlist (the one POV uses), most recently added first."""
+		if self._watchlist is None:
+			self._watchlist = self.mdblist('/watchlist/items?limit=500')
+		rows = self._watchlist.get('movies' if media == 'movie' else 'shows') or []
+		rows = sorted(rows, key=lambda r: r.get('watchlisted_at') or '', reverse=True)
+		ids = [r.get('id') or (r.get('ids') or {}).get('tmdb') for r in rows]
+		return self._items(media, [i for i in ids if i], limit=200)
+
+	def because_widget(self, media, n=1):
+		"""Because you watched <the n-th most recent title>: TMDb's recommendations, minus what you watched."""
+		history = self.history(media)
+		self.row_title = None
+		if len(history) < n:
+			return []
+		tmdb_id, title = history[n - 1]
+		seen = {i for i, _ in history}
+		recs = self._cached('rec:%s:%s' % (media, tmdb_id), 7 * 86400, lambda: [
+			r['id'] for page in (1, 2) for r in self.tmdb('/%s/%s/recommendations' % (media, tmdb_id), language='en-US', page=page).get('results') or []])
+		owner = self.details(media, tmdb_id)
+		self.row_title = 'Because you watched %s' % ((owner or {}).get('title') or title)
+		return self._items(media, [i for i in recs or [] if i not in seen], limit=30, min_votes=50)
+
+	def saga_widget(self):
+		"""Continue the saga: for each collection you watched a movie of, the released part right after the
+		furthest one you watched (nothing when you are caught up)."""
+		history = self.history('movie')
+		seen = {i for i, _ in history}
+		today = time.strftime('%Y-%m-%d')
+		picks = []
+		for tmdb_id, _ in history[:60]:
+			m = self.details('movie', tmdb_id)
+			if m is not None and 'collection' not in m:  # cached before collections were recorded
+				self.meta.pop('movie:%s' % tmdb_id, None)
+				m = self.details('movie', tmdb_id)
+			coll = (m or {}).get('collection')
+			if not coll:
+				continue
+			parts = self._cached('coll:%s' % coll, 7 * 86400, lambda: sorted(
+				[(p.get('release_date') or '', p['id']) for p in self.tmdb('/collection/%s' % coll, language='en-US').get('parts') or []]))
+			order = [part for _, part in parts or []]
+			furthest = max(order.index(p) for p in order if p in seen) if any(p in seen for p in order) else -1
+			for date, part in (parts or [])[furthest + 1:]:
+				if date and date <= today and part not in seen and part not in picks:
+					picks.append(part)
+				break
+		return self._items('movie', picks)
+
+	def airing_widget(self, mode):
+		"""Shows you watch: 'new' = an episode aired in the last 3 weeks; 'soon' = the next one has a date (within a year).
+		Each card gets a badge (New · S2 E4 / Fri 12 Dec · S2 E5)."""
+		today = time.strftime('%Y-%m-%d')
+		found = []
+		for tmdb_id, _ in self.history('tv')[:50]:
+			air = self._cached('air:%s' % tmdb_id, 12 * 3600, lambda: _airing(self.tmdb('/tv/%s' % tmdb_id, language='en-US')))
+			if not air:
+				continue
+			if mode == 'new' and air.get('last') and _days(air['last']['date'], today) <= 21:
+				found.append((air['last']['date'], tmdb_id, 'New · S%d E%d' % (air['last']['season'], air['last']['episode'])))
+			elif mode == 'soon' and air.get('next') and 0 <= -_days(air['next']['date'], today) <= 365:
+				found.append((air['next']['date'], tmdb_id, '%s · S%d E%d' % (_short_date(air['next']['date']), air['next']['season'], air['next']['episode'])))
+		found.sort(reverse=mode == 'new')
+		items = []
+		for (_, tmdb_id, badge), m in zip(found, self.details_many([('tv', f[1]) for f in found])):
+			if m:
+				item = _item(m)
+				item['badge'] = badge
+				items.append(item)
+		return items
+
+	# ---- TMDb rows (refreshed with the lists) ------------------------------------
+
+	def top10_widget(self, media):
+		res = self.tmdb('/trending/%s/day' % ('movie' if media == 'movie' else 'tv'), language='en-US').get('results') or []
+		items = self._items(media, [r['id'] for r in res], limit=10)
+		for rank, item in enumerate(items, 1):
+			item['rank'] = rank
+		return items
+
+	def discover_ids(self, media, params, pages=2):
+		kind = 'movie' if media == 'movie' else 'tv'
+		query = dict({'language': 'en-US', 'sort_by': 'popularity.desc', 'include_adult': 'false',
+		              'vote_count.gte': 300 if media == 'movie' else 100}, **params)
+		ids = []
+		for page in range(1, pages + 1):
+			ids += [r['id'] for r in self.tmdb('/discover/%s' % kind, page=page, **query).get('results') or []]
+		return ids
+
+	def discover_widget(self, media, params, limit=LIST_LIMIT):
+		return self._items(media, self.discover_ids(media, params, pages=(limit + 19) // 20), limit=limit)
+
+	def genres_widget(self, media):
+		"""One tile per genre, pictured with that genre's most popular title; opens the genre's full list."""
+		tiles = []
+		for genre_id, name in GENRES[media]:
+			top = self._cached('genre:%s:%s' % (media, genre_id), 86400, lambda: self.discover_ids(media, {'with_genres': genre_id}, pages=1)[:3])
+			m = next((x for x in self.details_many([(media, i) for i in top or []]) if x and x['poster']), None)
+			tiles.append({'kind': 'tile', 'label': name, 'poster': m['poster'] if m else '', 'fanart': m['fanart'] if m else '',
+			              'path': _lumen(action='discover', media=media, genre=genre_id, title=name)})
+		return tiles
 
 	def episode_after(self, tmdb_id, season, episode):
 		"""The aired episode after S{season}E{episode} as an up-next dict, or None. TMDb, cached a day."""
@@ -257,6 +407,44 @@ class Fetcher:
 
 
 # ---- shaping -----------------------------------------------------------
+
+GENRES = {
+	'movie': ((28, 'Action'), (12, 'Adventure'), (16, 'Animation'), (35, 'Comedy'), (80, 'Crime'), (99, 'Documentary'),
+	          (18, 'Drama'), (10751, 'Family'), (14, 'Fantasy'), (36, 'History'), (27, 'Horror'), (10402, 'Music'),
+	          (9648, 'Mystery'), (10749, 'Romance'), (878, 'Science Fiction'), (53, 'Thriller'), (10752, 'War'), (37, 'Western')),
+	'tv': ((10759, 'Action & Adventure'), (16, 'Animation'), (35, 'Comedy'), (80, 'Crime'), (99, 'Documentary'), (18, 'Drama'),
+	       (10751, 'Family'), (10762, 'Kids'), (9648, 'Mystery'), (10764, 'Reality'), (10765, 'Sci-Fi & Fantasy'),
+	       (10768, 'War & Politics'), (37, 'Western')),
+}
+
+
+def _airing(d):
+	def ep(e):
+		if not e or not e.get('air_date'):
+			return None
+		return {'date': e['air_date'], 'season': e.get('season_number') or 0, 'episode': e.get('episode_number') or 0}
+	return {'last': ep(d.get('last_episode_to_air')), 'next': ep(d.get('next_episode_to_air'))}
+
+
+def _days(date, today):
+	"""Days from date to today (positive: date is in the past)."""
+	try:
+		return (time.mktime(time.strptime(today, '%Y-%m-%d')) - time.mktime(time.strptime(date, '%Y-%m-%d'))) // 86400
+	except ValueError:
+		return 9999
+
+
+def _short_date(date):
+	try:
+		t = time.strptime(date, '%Y-%m-%d')
+	except ValueError:
+		return date
+	return '%s %d %s' % (time.strftime('%a', t), t.tm_mday, time.strftime('%b', t))
+
+
+def _lumen(**params):
+	return 'plugin://plugin.video.lumen/?' + urllib.parse.urlencode(params)
+
 
 def _img(size, path):
 	return IMG + size + path if path else ''
@@ -291,6 +479,7 @@ def _meta(media, d):
 		'poster': _img(POSTER, d.get('poster_path')),
 		'fanart': _img(FANART, d.get('backdrop_path')),
 		'clearlogo': _pick_logo(d.get('images')),
+		'collection': (d.get('belongs_to_collection') or {}).get('id') if movie else None,
 	}
 
 

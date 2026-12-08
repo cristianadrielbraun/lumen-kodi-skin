@@ -13,6 +13,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from lumen import config
 from lumen.sources import IMG, STILL, POSTER
 
 SHOW_TTL = 86400
@@ -129,6 +130,7 @@ def _after(numbered, last):
 def seasons(profile, tmdb_id):
 	data = cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'))
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
+	lite = config.lite()
 	specials = [s for s in data.get('seasons') or [] if s.get('season_number') == 0]
 
 	# Play button: resume / next episode from Continue Watching, else the episode after the last one watched,
@@ -149,6 +151,8 @@ def seasons(profile, tmdb_id):
 		home.setProperty('lumen.show.next_label', 'Play S%d · E1' % first)
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
 	home.setProperty('lumen.show.seasons', '%d Season%s' % (len(numbered), '' if len(numbered) == 1 else 's'))
+	from lumen import mylist
+	mylist.publish('tv', tmdb_id)
 
 	# Season row (skin: one auto-width button per season, ids SEASON_BUTTONS + 2*index (+1 when fully watched)).
 	# Start on the season of the episode the Play button offers; keep the user's choice on reloads of the same show.
@@ -169,7 +173,7 @@ def seasons(profile, tmdb_id):
 		li.setProperty('complete', 'true' if complete else '')  # the skin draws a check badge
 		li.setProperty('tmdb_id', str(tmdb_id))  # lets the skin hide another show's seasons
 		if s.get('poster_path'):
-			li.setArt({'poster': IMG + POSTER + s['poster_path']})
+			li.setArt({'poster': config.shrink(IMG + POSTER + s['poster_path'], lite)})
 		items.append(('', li, False))
 		if str(s['season_number']) == current:
 			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 2 * index + (1 if complete else 0)))

@@ -27,7 +27,13 @@ PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
 SEARCH = 'Control.HasFocus(9001)'
 # Row slots: the Lumen service fills lumen.<page>.<n>.title/.path from the user's row config (Manage rows).
 # Slot 1 is Continue Watching (wide cards); an empty path means the slot is hidden and loads nothing.
-SLOTS = 8
+SLOTS = 24  # keep in sync with lumen/config.py
+# Lazy rows: a row only becomes visible (and so loads: Kodi fetches a container's content when it is first shown)
+# once the focus is within PRELOAD rows above it; the first ALWAYS rows load with the page. A row costs ~0.6 s of
+# CPU to load (a Python plugin call), so a 24-row page opens as cheaply as a 3-row one.
+ALWAYS = 3
+PRELOAD, PRELOAD_LITE = 2, 1
+LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_PROP = '$INFO[Window(Home).Property(lumen.{page}.{n}.{field})]'
 # Kodi never loads a row whose path was empty when the window opened, even once the path gets a value,
 # so an unfilled slot points at an empty folder (cheap: no Python) until the service publishes its path.
@@ -43,7 +49,7 @@ def has_items(i):
 def pages():
 	out = []
 	for page, conf_page, base, tab in (('movies', 'movie', 1100, 9002), ('tv', 'tv', 1200, 9003)):
-		rows = [{'id': base + n, 'include': 'L_LandscapeRow' if n == 1 else 'L_PosterRow',
+		rows = [{'id': base + n, 'n': n, 'conf_page': conf_page, 'include': 'L_LandscapeRow' if n == 1 else 'L_PosterRow',
 		         'title': SLOT_PROP.format(page=conf_page, n=n, field='title'),
 		         'path': '$VAR[L_Slot_%s_%d]' % (conf_page, n),
 		         # empty slots point at the placeholder folder (its ".." entry counts as an item), so hide by property
@@ -57,17 +63,47 @@ def pages():
 	return out
 
 
+def featured(row):
+	"""The page's featured row (its Top 10, published by the service as lumen.<page>.featured = slot number)."""
+	return 'String.IsEqual(Window(Home).Property(lumen.%s.featured),%d)' % (row['conf_page'], row['n'])
+
+
+def no_featured(row):
+	return 'String.IsEmpty(Window(Home).Property(lumen.%s.featured))' % row['conf_page']
+
+
 def hero_condition(p, i):
-	"""Focused row, or (focus in the top bar) the page's first non-empty row. Only row 1 may be empty."""
+	"""Focused row; with the focus in the top bar: the featured row (it auto-scrolls, so the hero rotates through
+	the Top 10), else the page's first non-empty row. Only row 1 may be empty."""
 	rows = p['rows']
 	row = rows[i]
 	cond = 'Control.HasFocus(%d)' % row['id']
 	top = '%s + %s' % (MENU, PAGE % p['page'])
-	if i == 0:
+	if 'n' in row:
+		cond += ' | [%s + %s + %s]' % (top, featured(row), has_items(row['id']))
+		if i == 0:
+			cond += ' | [%s + %s + %s]' % (top, no_featured(row), has_items(row['id']))
+		elif i == 1:
+			cond += ' | [%s + %s + !%s]' % (top, no_featured(row), has_items(rows[0]['id']))
+	elif i == 0:
 		cond += ' | [%s + %s]' % (top, has_items(row['id']))
 	elif i == 1:
 		cond += ' | [%s + !%s]' % (top, has_items(rows[0]['id']))
 	return cond
+
+
+def lazy_condition(rows, i):
+	"""Row i is shown (and loads) once the focus is on a row at most PRELOAD above it, or anywhere below."""
+	if i < ALWAYS:
+		return 'true'
+	near = lambda k: ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows[max(0, i - k):])
+	return '[[!%s + [%s]] | [%s + [%s]]]' % (LITE, near(PRELOAD), LITE, near(PRELOAD_LITE))
+
+
+def autoscroll_condition(p, row):
+	if 'n' not in row:
+		return 'false'
+	return '%s + %s + %s' % (MENU, PAGE % p['page'], featured(row))
 
 
 def param(name, value):
@@ -131,7 +167,8 @@ def build():
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			passed = ' | '.join('Control.HasFocus(%d)' % later['id'] for later in rows[i + 1:]) or 'false'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('active', r['active']), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', passed), ('always', r.get('always', 'false'))):
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('active', r['active']), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', passed), ('always', r.get('always', 'false')),
+			             ('lazy', lazy_condition(rows, i)), ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
 		w('\t\t\t\t</control>')

@@ -166,6 +166,20 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
 			</control>
+			<!-- My List (the MDBList watchlist) -->
+			<control type="button" id="1188">
+				<width>auto</width>
+				<height>64</height>
+				<label>$VAR[L_MovieListLabel]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+			</control>
 			<control type="button" id="1183">
 				<width>auto</width>
 				<height>64</height>

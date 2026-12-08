@@ -151,6 +151,21 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
 				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 			</control>
+			<!-- My List (the MDBList watchlist) -->
+			<control type="button" id="1158">
+				<width>auto</width>
+				<height>64</height>
+				<label>$VAR[L_ShowListLabel]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+			</control>
 		</control>
 
 		<include content="L_SkelSeasons"><param name="left" value="20" /><param name="top" value="604" /><param name="visible" value="!$EXP[L_ShowLoaded]" /></include>

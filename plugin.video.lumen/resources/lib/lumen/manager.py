@@ -20,20 +20,48 @@ def notify(msg):
 
 
 def main_menu():
-	choice = dialog.select('Lumen', ['Refresh lists now', 'Manage rows', 'Downloads', 'Sync watch history to MDBList', 'Kodi settings'])
-	if choice == 2:
-		xbmc.executebuiltin('SetFocus(9004)')  # the Home Downloads tab (the menu opens from Home)
-		return
-	if choice > 2:
-		choice -= 1
+	mode = 'Lite' if config.lite() else 'Regular'
+	items = ['Refresh lists now', 'Manage rows', 'Downloads', 'Sync watch history to MDBList',
+	         'Display mode: %s' % mode, 'Kodi settings']
+	choice = dialog.select('Lumen', items)
 	if choice == 0:
 		refresh_now()
 	elif choice == 1:
 		manage()
 	elif choice == 2:
-		send_history()
+		xbmc.executebuiltin('SetFocus(9004)')  # the Home Downloads tab (the menu opens from Home)
 	elif choice == 3:
+		send_history()
+	elif choice == 4:
+		display_mode()
+	elif choice == 5:
 		xbmc.executebuiltin('ActivateWindow(Settings)')
+
+
+def display_mode():
+	"""Regular or Lite: lite trades artwork sharpness and some polish for speed on weak devices."""
+	lite = config.lite()
+	options = [
+		xbmcgui.ListItem('Regular', 'Sharp artwork, frosted glass top bar, 40 titles per row'),
+		xbmcgui.ListItem('Lite', 'Smaller artwork, plain glass, 20 titles per row, fewer fades. For weak devices'),
+	]
+	choice = dialog.select('Display mode', options, preselect=1 if lite else 0, useDetails=True)
+	if choice < 0 or choice == int(lite):
+		return
+	if choice == 1:
+		xbmc.executebuiltin('Skin.SetBool(%s)' % config.LITE_SETTING)
+	else:
+		xbmc.executebuiltin('Skin.Reset(%s)' % config.LITE_SETTING)
+		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+		try:
+			refresh.add_glass()  # rows refreshed while in lite mode have no blurred glass yet
+		except Exception as e:
+			refresh.log('add_glass failed: %s' % e, xbmc.LOGWARNING)
+		finally:
+			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	xbmc.sleep(200)  # let the skin setting land before the rows read it
+	refresh.publish()
+	notify('Display mode: %s' % ('Lite' if choice == 1 else 'Regular'))
 
 
 def refresh_now():
@@ -69,7 +97,7 @@ def send_history():
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
 		watched, progress = tracking.backfill(token, refresh.log)
-		refresh.refresh(refresh.keys_for('continue'))
+		refresh.refresh(refresh.personal_keys())
 	except Exception as e:
 		import traceback
 		refresh.log('backfill failed: %s\n%s' % (e, traceback.format_exc()), xbmc.LOGWARNING)
@@ -145,11 +173,36 @@ def row_menu(page, rows, index):
 	return index
 
 
+def add_builtin(page, rows):
+	have = {r['key'] for r in rows[page]}
+	free = [r for r in config.BUILTIN[page] if r['key'] not in have]
+	if not free:
+		notify('Every Lumen row is already on %s' % PAGE_NAMES[page])
+		return
+	pick = dialog.select('Lumen rows', [r['title'] for r in free])
+	if pick < 0:
+		return
+	row = config.builtin_row(page, free[pick]['key'])
+	rows[page].append(row)
+	config.save(refresh.PROFILE, rows)
+	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+	try:
+		refresh.refresh([row['key']])
+	except Exception as e:
+		refresh.log('building %s failed: %s' % (row['key'], e), xbmc.LOGWARNING)
+	finally:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	refresh.publish()
+	notify('Added "%s"' % row['title'])
+
+
 def add_list(page, rows):
-	choice = dialog.select('Add a list to %s' % PAGE_NAMES[page], [s[0] for s in SOURCES])
+	choice = dialog.select('Add a list to %s' % PAGE_NAMES[page], ['Lumen rows (Top 10, My List, Because you watched...)'] + [s[0] for s in SOURCES])
 	if choice < 0:
 		return
-	label, path, query_param = SOURCES[choice]
+	if choice == 0:
+		return add_builtin(page, rows)
+	label, path, query_param = SOURCES[choice - 1]
 	if query_param:
 		query = dialog.input('Search MDBList lists')
 		if not query:
