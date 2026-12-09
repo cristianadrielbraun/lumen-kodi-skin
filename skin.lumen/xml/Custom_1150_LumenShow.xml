@@ -147,7 +147,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
 				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 			</control>

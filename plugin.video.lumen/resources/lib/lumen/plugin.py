@@ -8,6 +8,8 @@ import xbmcgui
 import xbmcplugin
 import xbmcvfs
 
+from lumen import paths
+
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.lumen/')
 CONTENT = {'movie': 'movies', 'tv': 'tvshows', 'episode': 'episodes'}
 
@@ -28,7 +30,7 @@ def read_widget(key):
 
 def _downloads():
 	try:
-		with open('/storage/.lumen/dl/status.json') as f:
+		with open(os.path.join(paths.DL, 'status.json')) as f:
 			return {j['id']: j for j in json.load(f).get('jobs', [])}
 	except (OSError, ValueError):
 		return {}
@@ -76,8 +78,12 @@ def listitem(it):
 	if it.get('resume'):
 		tag.setResumePoint(*it['resume'])
 	if LITE:  # smaller images, and no blurred glass behind the top bar
-		from lumen.config import shrink
-		li.setArt({k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'})
+		from lumen.config import shrink, backdrop_lo
+		art = {k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'}
+		lo = backdrop_lo(it['art'].get('fanart'))
+		if lo:  # the full-screen backdrop: tiny and stretched (soft under the gradients, ~7x less to decode)
+			art['backdrop_lo'] = lo
+		li.setArt(art)
 	else:
 		li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
@@ -210,6 +216,10 @@ def run(argv):
 	if action == 'povpatch':
 		from lumen import povpatch
 		return povpatch.apply()
+	if action == 'glass':  # rebuild the top bar's blurred glass for every row (after its size changed)
+		from lumen import refresh
+		refresh.add_glass()
+		return refresh.publish()
 	if action == 'mylist':
 		from lumen import mylist
 		return mylist.toggle(params)
@@ -253,6 +263,15 @@ def run(argv):
 		media = params.get('media', 'movie')
 		items = [listitem(i) for i in discover_list(PROFILE, params)]
 		content = CONTENT.get(media, 'videos')
+	elif action == 'surprise':
+		media = params.get('media')
+		if media in ('movie', 'tv'):
+			from lumen import surprise
+			for entry, why in surprise.pick(media, params.get('roll') or ''):
+				url, li, folder = listitem(entry['item'])
+				li.setProperty('why', why)
+				items.append((url, li, folder))
+			content = CONTENT[media]
 	elif action == 'seasons':
 		from lumen import show
 		items = show.seasons(PROFILE, params['tmdb_id'])

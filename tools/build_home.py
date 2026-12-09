@@ -14,16 +14,22 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 
 ROWS_TOP = 530
-GLASS = (686, 30, 558, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
-GLASS_WIDE = (110, 30, 1134, 84)  # grown left while search is focused
+GLASS = (686, 30, 634, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
+GLASS_WIDE = (110, 30, 1210, 84)  # grown left while search is focused
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
 TABS = ((9002, 770, 168, 'Movies', 'movies', 1100), (9003, 950, 208, 'TV Shows', 'tv', 1200),
-        (9004, 1170, 64, 'icon_download.png', 'downloads', 1160))  # an icon (a .png label); body: L_DownloadsBody
+        (9005, 1170, 64, 'icon_dice.png', 'surprise', 1721),  # icon tabs (a .png label); body: L_SurpriseBody
+        (9004, 1246, 64, 'icon_download.png', 'downloads', 1160))  # last: hidden without the download service
+# Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
+SURPRISE = 1710
+PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
 PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
+# Set by the Lumen service when the download service exists (the CoreELEC box); elsewhere no Downloads tab.
+DL_ON = '!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
 SEARCH = 'Control.HasFocus(9001)'
 # Row slots: the Lumen service fills lumen.<page>.<n>.title/.path from the user's row config (Manage rows).
 # Slot 1 is Continue Watching (wide cards); an empty path means the slot is hidden and loads nothing.
@@ -93,11 +99,31 @@ def hero_condition(p, i):
 
 
 def lazy_condition(rows, i):
-	"""Row i is shown (and loads) once the focus is on a row at most PRELOAD above it, or anywhere below."""
+	"""Row i is shown (and loads) once the focus is on a row at most PRELOAD above it, or anywhere below,
+	or once the row above it is reached, loaded and empty: hidden empty rows can't take focus, so without
+	that two empty rows in a row would stop every row under them from ever loading."""
 	if i < ALWAYS:
 		return 'true'
-	near = lambda k: ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows[max(0, i - k):])
-	return '[[!%s + [%s]] | [%s + [%s]]]' % (LITE, near(PRELOAD), LITE, near(PRELOAD_LITE))
+	return '$EXP[%s]' % reach_name(rows, i)
+
+
+def reach_name(rows, i):
+	return 'L_Reach_%d' % rows[i]['id']
+
+
+def reach_expressions(ps):
+	"""<expression>s for lazy_condition (in Includes_LumenSlots.xml: a window can't define them)."""
+	out = []
+	for p in ps:
+		rows = p['rows']
+		for i in range(ALWAYS, len(rows)):
+			near = lambda k: ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows[max(0, i - k):])
+			prev = rows[i - 1]['id']
+			above = 'true' if i - 1 < ALWAYS else '$EXP[%s]' % reach_name(rows, i - 1)
+			cond = '[!%s + [%s]] | [%s + [%s]] | [%s + Integer.IsEqual(Container(%d).NumItems,0) + !Container(%d).IsUpdating]' % (
+				LITE, near(PRELOAD), LITE, near(PRELOAD_LITE), above, prev, prev)
+			out.append('\t<expression name="%s">%s</expression>' % (reach_name(rows, i), escape(cond)))
+	return out
 
 
 def autoscroll_condition(p, row):
@@ -127,6 +153,8 @@ def build():
 	w('\t<onload condition="%s">SetFocus(9004)</onload>' % escape(first + ' + ' + PAGE % 'downloads'))
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'downloads'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
+	for media in ('movie', 'tv'):  # Surprise: a fresh roll per Kodi session, kept until Roll again
+		w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s))">SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onload>' % (media, media))
 	w('\t<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>')
 	w('\t<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>')
 	w('\t<controls>')
@@ -136,6 +164,7 @@ def build():
 	for p in ps:
 		for i, r in enumerate(p['rows']):
 			w('\t\t<include content="L_Backdrop">%s%s</include>' % (param('id', str(r['id'])), param('visible', hero_condition(p, i))))
+	w('\t\t<include content="L_Backdrop">%s%s</include>' % (param('id', str(SURPRISE)), param('visible', PICKED)))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
 	w('\t\t<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>')
 	w('\t\t<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>')
@@ -147,6 +176,9 @@ def build():
 	for p in ps:
 		for i, r in enumerate(p['rows']):
 			w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(r['id'])), param('visible', hero_condition(p, i))))
+	w('\t\t<control type="group"><top>90</top>')  # Surprise: below its Movies / TV Shows tabs
+	w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(SURPRISE)), param('visible', PICKED)))
+	w('\t\t</control>')
 
 	for p in ps:
 		rows = p['rows']
@@ -174,6 +206,13 @@ def build():
 		w('\t\t\t\t</control>')
 		w('\t\t\t</control>')
 		w('\t\t</control>')
+
+	w('\t\t<!-- Page: surprise -->')
+	w('\t\t<control type="group">')
+	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'surprise'))
+	w('\t\t\t<include>L_PageAnimation</include>')
+	w('\t\t\t<include>L_SurpriseBody</include>')
+	w('\t\t</control>')
 
 	w('\t\t<!-- Page: downloads -->')
 	w('\t\t<control type="group">')
@@ -210,6 +249,15 @@ def image(left, top, width, height, texture, color='FFFFFFFF', extra='', border=
 	        '<texture%s colordiffuse="%s">lumen/%s</texture>%s</control>' % (left, top, width, height, b, color, texture, extra))
 
 
+def into(page, rows):
+	"""Click / Down on a top tab: into its page (Surprise: the selected Movies / TV Shows tab)."""
+	if page != 'surprise':
+		return '<onclick>SetFocus(%d)</onclick><ondown>%d</ondown>' % (rows, rows)
+	tv = escape('String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)')
+	return ('<onclick condition="%s">SetFocus(1722)</onclick><onclick condition="!%s">SetFocus(1721)</onclick>'
+	        '<ondown condition="%s">1722</ondown><ondown condition="!%s">1721</ondown>' % (tv, tv, tv, tv))
+
+
 def top_bar_background(ps):
 	"""Pill behind search + tabs: pre-blurred backdrop slice normally; solid grey that grows left with the
 	search field while search is focused (no blur is drawn during the animation)."""
@@ -226,6 +274,9 @@ def top_bar_background(ps):
 			out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
 			           '<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
 			           '<visible>%s</visible></control>' % (gw, gh, row['id'], escape(hero_condition(p, i))))
+	out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
+	           '<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
+	           '<visible>%s</visible></control>' % (gw, gh, SURPRISE, escape(PICKED)))
 	out.append('\t\t\t' + image(0, 0, gw, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 	out.append('\t\t</control>')
 	grey = 'FF2B2B30'
@@ -255,7 +306,7 @@ def tab_highlight():
 		cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
 		dl, dr = xb - xa, (xb + wb) - (xa + wa)
 		m1, m2 = xa + r, xa + wa - r  # middle bar edges at tab i-1
-		k = (m2 - m1 + dr - dl) / float(m2 - m1)  # its width ratio tab i / tab i-1
+		k = (m2 - m1 + dr - dl) / float(m2 - m1) if m2 > m1 else 1  # its width ratio tab i / tab i-1 (two icon tabs: same)
 		middle = anim % ('slide', 'end="%d,0"' % dl, cond) if abs(k - 1) < 1e-6 else \
 			anim % ('zoom', 'start="100,100" end="%.3f,100" center="%.2f,72"' % (k * 100, (m1 + dl - m1 * k) / (1 - k)), cond)
 		steps.append((anim % ('slide', 'end="%d,0"' % dl, cond), middle, anim % ('slide', 'end="%d,0"' % dr, cond)))
@@ -310,16 +361,17 @@ def top_bar():
 	w('<control type="grouplist" id="9000"><left>%d</left><top>40</top><width>800</width><height>64</height>'
 	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
 	for tid, _, width, label, page, rows in TABS:
-		live = '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>' if page == 'downloads' else ''
+		live = ('<visible>%s</visible><onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>' % DL_ON) if page == 'downloads' else ''
 		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
 		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
-		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus><onclick>SetFocus(%d)</onclick><ondown>%d</ondown></control>' % (rows, rows))
+		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus>' + into(page, rows) + '</control>')
 	w('</control>')
-	for tid, left, width, label, _, _ in TABS:
+	for tid, left, width, label, page, _ in TABS:
 		for color, hidden in (('E6FFFFFF', 'Control.HasFocus(%d)' % tid), (DARK, '!Control.HasFocus(%d)' % tid)):
 			if label.endswith('.png'):  # icon tab, drawn like the search icon
+				only = '<visible>%s</visible>' % DL_ON if page == 'downloads' else ''
 				w(image(left + (width - 36) // 2, 54, 36, 36, label, color,
-				        fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"')))
+				        fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"') + only))
 				continue
 			w('<control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><align>center</align><aligny>center</aligny>'
 			  '<font>L_Menu</font><textcolor>%s</textcolor><label>%s</label>%s</control>' % (left, width, color, label,
@@ -328,9 +380,15 @@ def top_bar():
 	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label></control>')
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
-	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>%d</onleft>' % TABS[-1][0])
-	for page, rows in (('movies', 1100), ('tv', 1200), ('downloads', 1160), ('search', 1300)):
-		w('\t<ondown condition="String.IsEqual(Window(Home).Property(lumen.page),%s)">%d</ondown>' % (page, rows))
+	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft condition="%s">%d</onleft><onleft condition="%s">%d</onleft>'
+	  % (escape(DL_ON), TABS[-1][0], escape(DL_ON[1:]), TABS[-2][0]))
+	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('downloads', 1160), ('search', 1300)):
+		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
+		if page == 'surprise':  # land on the selected Movies / TV Shows tab
+			tv = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)'
+			w('\t<ondown condition="%s + %s">1722</ondown>' % (on, tv))
+			on += ' + !' + tv
+		w('\t<ondown condition="%s">%d</ondown>' % (on, rows))
 	w('</control>')
 	out.append('\t\t</control>')
 	return out
@@ -342,6 +400,7 @@ def slot_vars():
 		for n in range(1, SLOTS + 1):
 			prop = 'Window(Home).Property(lumen.%s.%d.path)' % (page, n)
 			out.append('\t<variable name="L_Slot_%s_%d"><value condition="!String.IsEmpty(%s)">$INFO[%s]</value><value>%s</value></variable>' % (page, n, prop, prop, EMPTY_DIR))
+	out.extend(reach_expressions([p for p in pages() if p['page'] in ('movies', 'tv')]))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
 

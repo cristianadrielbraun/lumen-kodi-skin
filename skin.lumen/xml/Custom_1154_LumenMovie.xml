@@ -191,7 +191,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 			</control>
 			<control type="button" id="1184">

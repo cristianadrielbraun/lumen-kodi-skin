@@ -14,12 +14,12 @@ try:
 except ImportError:  # pragma: no cover - depends on the platform
 	Image = None
 
-SCREEN = (1920, 1080)
-PILL = (686, 30, 558, 84)  # x, y, w, h on screen; keep in sync with tools/build_home.py GLASS
+BACKDROP = (480, 0, 1440, 810)  # x, y, w, h of the Home backdrop on screen; keep in sync with L_Backdrop
+PILL = (686, 30, 634, 84)  # x, y, w, h on screen; keep in sync with tools/build_home.py GLASS
 SOURCE = 'w300'  # backdrop size to cut from; plenty for a blurred strip
 BLUR = 6  # px on the 300px-wide source (~38px on screen)
 DARKEN = 0.6
-VERSION = 4  # bump to regenerate all files after changing the look
+VERSION = 6  # bump to regenerate all files after changing the look
 
 
 def available():
@@ -33,8 +33,10 @@ def _path(folder, meta):
 def _make(url, dest):
 	with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Lumen'}), timeout=15) as r:
 		img = Image.open(io.BytesIO(r.read())).convert('RGB')
-	sx, sy = img.width / SCREEN[0], img.height / SCREEN[1]
+	bx, by, bw, bh = BACKDROP
+	sx, sy = img.width / bw, img.height / bh
 	x, y, w, h = PILL
+	x, y = x - bx, y - by  # pill position on the backdrop image
 	pad = BLUR * 3  # blur with surrounding pixels, then crop, so the slice edges stay soft and correct
 	box = (max(0, x * sx - pad), max(0, y * sy - pad), min(img.width, (x + w) * sx + pad), min(img.height, (y + h) * sy + pad))
 	area = img.crop(tuple(round(v) for v in box)).filter(ImageFilter.GaussianBlur(BLUR))
@@ -54,8 +56,11 @@ def attach(items, folder, log=print):
 	os.makedirs(folder, exist_ok=True)
 	suffix = '_v%d.jpg' % VERSION
 	for name in os.listdir(folder):
-		if not name.endswith(suffix):  # files from an older look
-			os.remove(os.path.join(folder, name))
+		if not name.endswith(suffix) and not name.endswith('.tmp'):  # files from an older look (.tmp: another
+			try:                                                      # process may be writing it right now)
+				os.remove(os.path.join(folder, name))
+			except FileNotFoundError:
+				pass
 	todo = []
 	for item in items:
 		meta, fanart = item['meta'], item['art'].get('fanart')

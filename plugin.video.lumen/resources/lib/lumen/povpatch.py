@@ -8,7 +8,7 @@ alone, and a missing anchor (POV changed that code) is logged and skipped, never
    (Window(Home).Property(lumen.dl.mode)), picking a source resolves it exactly like playback would and downloads
    that file instead of playing it. The property is cleared whatever happens, so normal plays are never affected.
 2. modules/downloader.py, Downloader.run: once POV has the final link and its size, hand the job to Lumen
-   (writes it to /storage/.lumen/dl/pending, runs plugin.video.lumen action=dl_add) instead of downloading
+   (writes it to <DL>/pending, runs plugin.video.lumen action=dl_add) instead of downloading
    inside Kodi. Also applies to POV's own "Download" context option.
 3. modules/downloader.py, meta_downloader / _execute_downloads: no POV size confirmation or folder-name prompt
    (Lumen asks once, with free space). For a single-file download from a torrent: take the main video file.
@@ -23,6 +23,7 @@ import xbmcvfs
 
 POV = 'special://home/addons/plugin.video.pov/resources/lib/'
 MARK = 'LUMEN-PATCH'
+DL_IN_PATCHES = '/storage/.lumen/dl'  # written as on the CoreELEC box; apply() puts in this device's paths.DL
 
 PATCHES = [
 	('modules/sources.py', [(
@@ -375,8 +376,10 @@ def apply(log=None):
 			result[rel] = 'missing anchor'
 			log('POV patch skipped for %s: its code changed (POV update?); downloads from POV need a new patch' % rel)
 			continue
+		from lumen import paths
+		dl = paths.DL.replace('\\', '/')  # a Python string literal in POV's code; Windows accepts forward slashes
 		for old, new in edits:
-			text = text.replace(old, new, 1)
+			text = text.replace(old, new.replace(DL_IN_PATCHES, dl), 1)
 		text += '\n%s\n' % stamp
 		with open(path + '.lumen-tmp', 'w', encoding='utf-8') as f:
 			f.write(text)

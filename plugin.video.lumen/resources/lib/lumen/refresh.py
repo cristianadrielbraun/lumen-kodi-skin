@@ -10,7 +10,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lumen import bar, config, sources
+from lumen import bar, config, paths, sources
 from lumen.sources import Fetcher, RateLimited
 from lumen.store import Store
 
@@ -44,7 +44,7 @@ def downloads_signature():
 	"""Short fingerprint of every download's id and state, and of which have Spanish subtitles (the cards' badges)."""
 	import zlib
 	try:
-		with open('/storage/.lumen/dl/status.json') as f:
+		with open(os.path.join(paths.DL, 'status.json')) as f:
 			jobs = json.load(f).get('jobs', [])
 	except (OSError, ValueError):
 		return 0
@@ -88,11 +88,12 @@ def add_glass():
 	s = store()
 	for key in widgets():
 		data = s.read_widget(key)
-		if not data or not data.get('items'):
+		items = [i for i in (data or {}).get('items') or [] if i.get('art') and i.get('kind') != 'tile']
+		if not items:
 			continue
-		before = [dict(i['art']) for i in data['items']]
-		bar.attach(data['items'], os.path.join(PROFILE, 'bar'), log)
-		if [i['art'] for i in data['items']] != before:
+		before = [dict(i['art']) for i in items]
+		bar.attach(items, os.path.join(PROFILE, 'bar'), log)
+		if [i['art'] for i in items] != before:
 			data['updated'] = int(time.time())
 			s.write_widget(key, data)
 

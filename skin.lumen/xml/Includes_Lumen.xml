@@ -123,27 +123,52 @@
 		<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
 	</include>
 
-	<!-- Full-screen backdrop of the focused item in list $PARAM[id]. -->
+	<!-- Backdrop of the focused item in list $PARAM[id]: 1440x810 in the top right (the only part the gradients leave
+	     visible), its left and bottom edges fading into the page. Keep in sync with lumen/bar.py BACKDROP. -->
 	<include name="L_Backdrop">
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<control type="image">
-					<width>1920</width>
-					<height>1080</height>
+					<left>480</left>
+					<width>1440</width>
+					<height>810</height>
 					<aspectratio>scale</aspectratio>
 					<fadetime>400</fadetime>
 					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
 					<visible>!Skin.HasSetting(lumen_lite)</visible>
 				</control>
-				<!-- Lite mode: no cross-fade, so only one full-screen backdrop is held and drawn at a time -->
+				<!-- Lite mode: no cross-fade, so only one full-screen backdrop is held and drawn at a time; the tiny
+				     300 px copy (backdrop_lo) stretched, falling back to the normal one for non-TMDb art -->
 				<control type="image">
-					<width>1920</width>
-					<height>1080</height>
+					<left>480</left>
+					<width>1440</width>
+					<height>810</height>
+					<aspectratio>scale</aspectratio>
+					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(backdrop_lo)]</texture>
+					<visible>Skin.HasSetting(lumen_lite) + !String.IsEmpty(Container($PARAM[id]).ListItem.Art(backdrop_lo))</visible>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<width>1440</width>
+					<height>810</height>
 					<aspectratio>scale</aspectratio>
 					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
-					<visible>Skin.HasSetting(lumen_lite)</visible>
+					<visible>Skin.HasSetting(lumen_lite) + String.IsEmpty(Container($PARAM[id]).ListItem.Art(backdrop_lo))</visible>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<width>420</width>
+					<height>810</height>
+					<texture colordiffuse="FF0B0B0F">lumen/fade_edge_l.png</texture>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<top>510</top>
+					<width>1440</width>
+					<height>300</height>
+					<texture colordiffuse="FF0B0B0F">lumen/fade_edge_b.png</texture>
 				</control>
 			</control>
 		</definition>
@@ -201,7 +226,7 @@
 	<!-- Zoom + lift on the focused card, only while its row has focus. -->
 	<!-- Focused card: smooth grow. -->
 	<include name="L_CardFocus">
-		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_lite)">Conditional</animation>  <!-- lite: no zoom -->
 	</include>
 
 	<!-- Spotlight: dims the other cards of the focused row. -->
@@ -213,6 +238,7 @@
 			<height>$PARAM[h]</height>
 			<texture diffuse="lumen/$PARAM[mask]" colordiffuse="47000000">lumen/white.png</texture>
 			<animation effect="fade" start="0" end="100" time="250" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+			<visible>!Skin.HasSetting(lumen_lite)</visible>  <!-- lite: no spotlight layer -->
 		</control>
 	</include>
 
@@ -336,6 +362,15 @@
 							<width>220</width>
 							<height>330</height>
 							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							<visible>!Skin.HasSetting(lumen_lite)</visible>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>220</width>
+							<height>330</height>
+							<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 						</control>
 						<control type="image">
 							<left>20</left>
@@ -344,6 +379,16 @@
 							<height>330</height>
 							<aspectratio>scale</aspectratio>
 							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+							<visible>!Skin.HasSetting(lumen_lite)</visible>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>220</width>
+							<height>330</height>
+							<aspectratio>scale</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+							<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 						</control>
 						<include>L_PosterExtras</include>
 						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
@@ -362,7 +407,7 @@
 								<width>300</width>
 								<height>410</height>
 								<texture>lumen/shadow_poster.png</texture>
-								<visible>Control.HasFocus($PARAM[id])</visible>
+								<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_lite)</visible>
 							</control>
 							<control type="image">
 								<left>20</left>
@@ -370,6 +415,15 @@
 								<width>220</width>
 								<height>330</height>
 								<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+								<visible>!Skin.HasSetting(lumen_lite)</visible>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>20</top>
+								<width>220</width>
+								<height>330</height>
+								<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+								<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 							</control>
 							<control type="image">
 								<left>20</left>
@@ -378,6 +432,16 @@
 								<height>330</height>
 								<aspectratio>scale</aspectratio>
 								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+								<visible>!Skin.HasSetting(lumen_lite)</visible>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>20</top>
+								<width>220</width>
+								<height>330</height>
+								<aspectratio>scale</aspectratio>
+								<texture background="true">$INFO[ListItem.Art(poster)]</texture>
+								<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 							</control>
 							<include>L_PosterExtras</include>
 							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
@@ -452,7 +516,7 @@
 								<width>480</width>
 								<height>305</height>
 								<texture>lumen/shadow_landscape.png</texture>
-								<visible>Control.HasFocus($PARAM[id])</visible>
+								<visible>Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_lite)</visible>
 							</control>
 							<include content="L_LandscapeCard" />
 							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.DBType,episode)</param></include>
@@ -472,6 +536,15 @@
 			<width>400</width>
 			<height>225</height>
 			<texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			<visible>!Skin.HasSetting(lumen_lite)</visible>
+		</control>
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>400</width>
+			<height>225</height>
+			<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 		</control>
 		<control type="image">
 			<left>20</left>
@@ -480,6 +553,16 @@
 			<height>225</height>
 			<aspectratio>scale</aspectratio>
 			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(fanart)]</texture>
+			<visible>!Skin.HasSetting(lumen_lite)</visible>
+		</control>
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>400</width>
+			<height>225</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+			<visible>Skin.HasSetting(lumen_lite)</visible>  <!-- lite: square corners, no mask pass -->
 		</control>
 		<control type="image">
 			<left>40</left>
@@ -518,6 +601,169 @@
 		</control>
 	</include>
 
+
+	<!-- Surprise page (the dice tab): Movies / TV Shows tabs, then the pick (Home.xml's hero, moved down 90 px)
+	     with Open / Roll again, then a row of alternatives (lumen/surprise.py). Row 1710 holds the pick first;
+	     the hero and the "why" line follow whichever card is selected. Each media keeps its own roll
+	     (lumen.rnd.movie / lumen.rnd.tv, set at Home load and by Roll again). -->
+	<variable name="L_SurprisePath">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">plugin://plugin.video.lumen/?action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
+		<value>plugin://plugin.video.lumen/?action=surprise&amp;media=movie&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
+	</variable>
+	<expression name="L_SurprisePicked">Integer.IsGreater(Container(1710).NumItems,0)</expression>
+	<include name="L_SurpriseBody">
+		<control type="group">
+			<left>40</left>
+			<top>140</top>
+			<control type="group">
+				<left>0</left>
+				<control type="image">
+					<width>190</width>
+					<height>60</height>
+					<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1721)</visible>
+				</control>
+				<control type="button" id="1721">
+					<width>190</width>
+					<height>60</height>
+					<label>Movies</label>
+					<font>L_MenuFocus</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>80FFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<texturefocus border="30" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturenofocus />
+					<onfocus>SetProperty(lumen.rnd.media,movie,home)</onfocus>
+					<onleft>noop</onleft>
+					<onright>1722</onright>
+					<onup>9005</onup>
+					<ondown>1700</ondown>
+					<onback>SetFocus(9005)</onback>
+				</control>
+				<control type="label">
+					<width>190</width>
+					<height>60</height>
+					<label>Movies</label>
+					<font>L_MenuFocus</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1721)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<left>206</left>
+				<control type="image">
+					<width>230</width>
+					<height>60</height>
+					<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
+					<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1722)</visible>
+				</control>
+				<control type="button" id="1722">
+					<width>230</width>
+					<height>60</height>
+					<label>TV Shows</label>
+					<font>L_MenuFocus</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>80FFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<texturefocus border="30" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturenofocus />
+					<onfocus>SetProperty(lumen.rnd.media,tv,home)</onfocus>
+					<onleft>1721</onleft>
+					<onright>noop</onright>
+					<onup>9005</onup>
+					<ondown>1700</ondown>
+					<onback>SetFocus(9005)</onback>
+				</control>
+				<control type="label">
+					<width>230</width>
+					<height>60</height>
+					<label>TV Shows</label>
+					<font>L_MenuFocus</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1722)</visible>
+				</control>
+			</control>
+		</control>
+		<!-- why this one -->
+		<control type="label">
+			<left>40</left>
+			<top>572</top>
+			<width>1600</width>
+			<height>40</height>
+			<font>L_Meta</font>
+			<textcolor>E6FFFFFF</textcolor>
+			<label>$INFO[Container(1710).ListItem.Property(why)]</label>
+			<visible>$EXP[L_SurprisePicked]</visible>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>300</top>
+			<width>1400</width>
+			<height>40</height>
+			<font>L_Meta</font>
+			<textcolor>99FFFFFF</textcolor>
+			<label>Nothing to pick yet: the rows on the Home tabs are still loading.</label>
+			<visible>!$EXP[L_SurprisePicked] + !Container(1710).IsUpdating</visible>
+		</control>
+		<control type="grouplist" id="1700">
+			<left>40</left>
+			<top>626</top>
+			<width>1700</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<itemgap>20</itemgap>
+			<onup condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">1722</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">1721</onup>
+			<ondown>1710</ondown>
+			<visible>$EXP[L_SurprisePicked]</visible>
+			<control type="button" id="1702">
+				<label>Open</label>
+				<width>auto</width>
+				<height>64</height>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onback>SetFocus(9005)</onback>
+				<include content="L_RowClick"><param name="id" value="1710" /></include>
+			</control>
+			<control type="button" id="1703">
+				<label>Roll again</label>
+				<width>auto</width>
+				<height>64</height>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onback>SetFocus(9005)</onback>
+				<onclick condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.movie,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+			</control>
+		</control>
+		<control type="group">
+			<top>724</top>
+			<include content="L_LandscapeRow">
+				<param name="id" value="1710" />
+				<param name="title" value="Picks for you" />
+				<param name="path" value="$VAR[L_SurprisePath]" />
+				<param name="active" value="true" />
+				<param name="up" value="1700" />
+				<param name="back" value="SetFocus(9005)" />
+			</include>
+		</control>
+	</include>
 
 	<include name="L_PageAnimation">
 		<animation effect="fade" start="0" end="100" time="250">Visible</animation>

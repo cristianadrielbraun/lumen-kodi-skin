@@ -43,7 +43,7 @@ def display_mode():
 	lite = config.lite()
 	options = [
 		xbmcgui.ListItem('Regular', 'Sharp artwork, frosted glass top bar, 40 titles per row'),
-		xbmcgui.ListItem('Lite', 'Smaller artwork, plain glass, 20 titles per row, fewer fades. For weak devices'),
+		xbmcgui.ListItem('Lite', 'Smaller artwork, plain cards and glass, 20 titles per row, fewer fades. For weak devices'),
 	]
 	choice = dialog.select('Display mode', options, preselect=1 if lite else 0, useDetails=True)
 	if choice < 0 or choice == int(lite):

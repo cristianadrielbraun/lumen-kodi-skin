@@ -26,6 +26,8 @@ import time
 import xbmc
 import xbmcvfs
 
+from lumen import paths
+
 A4K = 'service.subtitles.a4ksubtitles'
 WANT = 4
 TRIES = 8  # candidates downloaded at most per file
@@ -391,7 +393,7 @@ def due(video):
 
 # --- registry: one list of every downloaded file's subtitle state, derived from the markers by the service --------
 
-REGISTRY = '/storage/.lumen/dl/subs.json'
+REGISTRY = os.path.join(paths.DL, 'subs.json')
 
 
 def _entry(job, video, running):
@@ -422,7 +424,7 @@ def build_registry(jobs):
 	for job in jobs:
 		if job.get('status') != 'done':
 			continue
-		video = os.path.join('/storage/downloads', job['dest'])
+		video = os.path.join(paths.DOWNLOADS, job['dest'])
 		if os.path.exists(video):
 			entries.append(_entry(job, video, _running['id'] == job['id']))
 	data = json.dumps({'entries': entries}, sort_keys=True)
@@ -521,7 +523,7 @@ def _tick(jobs, playing):
 	for job in jobs:
 		if job.get('status') != 'done' or _hard_failures.get(job['id'], 0) >= 2:
 			continue
-		video = os.path.join('/storage/downloads', job['dest'])
+		video = os.path.join(paths.DOWNLOADS, job['dest'])
 		if not os.path.exists(video):
 			continue
 		marker = read_marker(video)

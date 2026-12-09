@@ -24,8 +24,10 @@ import time
 import xbmc
 import xbmcgui
 
+from lumen import paths
+
 CHECK_AFTER = 1.0
-CACHE = '/storage/.lumen/srccheck.json'
+CACHE = os.path.join(paths.STATE, 'srccheck.json')
 CACHE_MAX = 3000
 XML = 'script-lumen-sources.xml'
 LIST, PRIMARY, DOWNLOAD, MORE, TOGGLE = 3100, 3201, 3202, 3203, 3006
@@ -254,6 +256,7 @@ def _save_cache(cache):
 		for k in sorted(cache, key=lambda k: cache[k].get('t', 0))[:len(cache) - CACHE_MAX]:
 			del cache[k]
 	try:
+		os.makedirs(paths.STATE, exist_ok=True)
 		tmp = CACHE + '.tmp'
 		with open(tmp, 'w') as f:
 			json.dump(cache, f)

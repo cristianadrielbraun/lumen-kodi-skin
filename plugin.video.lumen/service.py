@@ -10,10 +10,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'resources', 'lib'))
 import xbmc  # noqa: E402
 import xbmcgui  # noqa: E402
 
-from lumen import bar, config, refresh, sources, store, tracking  # noqa: E402
+from lumen import bar, config, paths, refresh, sources, store, tracking  # noqa: E402
 
 ADDON_XML = os.path.join(os.path.dirname(__file__), 'addon.xml')
-HEARTBEAT = '/storage/.lumen/heartbeat.json'  # read by the box watchdog (tools/box/lumen-watchdog.py)
+# Read by the box watchdog (tools/box/lumen-watchdog.py); only the CoreELEC box has one.
+HEARTBEAT = os.path.join(paths.STATE, 'heartbeat.json') if paths.COREELEC else None
 
 
 def code_version():
@@ -99,6 +100,8 @@ class Service(xbmc.Monitor):
 		"""Tell the box watchdog whether Kodi's main thread still works. JSON-RPC Ping is answered by the
 		webserver thread even when the UI is frozen, so: post a no-op to the main thread (executebuiltin is
 		queued for it) and check on the next round that it ran."""
+		if not HEARTBEAT:
+			return
 		home = xbmcgui.Window(10000)
 		if home.getProperty('lumen.heartbeat') == str(self.beat):
 			self.gui_alive = now
@@ -124,7 +127,7 @@ class Service(xbmc.Monitor):
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
 				from lumen import downloads, povpatch, subs
-				for module in (sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
+				for module in (paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
@@ -154,17 +157,21 @@ class Service(xbmc.Monitor):
 					if not xbmc.getCondVisibility('Window.IsActive(1150) + Control.HasFocus(1152)'):
 						xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (now * 10))
 				self.dl_signature = signature
-			if not self.player.isPlaying():
+			from lumen import downloads
+			dl_on = downloads.enabled()
+			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
+				xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if dl_on else ''))  # the skin shows the Downloads tab and buttons
+			if dl_on and not self.player.isPlaying():
 				try:
-					from lumen import downloads
 					downloads.request_relinks()
 				except Exception as e:
 					refresh.log('download link request failed: %s' % e, xbmc.LOGWARNING)
-			try:
-				from lumen import subs
-				subs.service_tick(self.player.isPlaying())
-			except Exception as e:
-				refresh.log('subtitles check failed: %s' % e, xbmc.LOGWARNING)
+			if dl_on:
+				try:
+					from lumen import subs
+					subs.service_tick(self.player.isPlaying())
+				except Exception as e:
+					refresh.log('subtitles check failed: %s' % e, xbmc.LOGWARNING)
 			self.heartbeat(now)
 			self.player.sample()
 			self.confirm_due(now)

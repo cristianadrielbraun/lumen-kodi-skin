@@ -16,13 +16,21 @@ import time
 import xbmc
 import xbmcgui
 
-STATE = '/storage/.lumen/dl'
+from lumen import paths
+
+STATE = paths.DL
 INBOX = os.path.join(STATE, 'inbox')
 STATUS = os.path.join(STATE, 'status.json')
 PENDING = os.path.join(STATE, 'pending')
-ROOT = '/storage/downloads'
+ROOT = paths.DOWNLOADS
 KEEP_FREE = 10 << 30  # refuse downloads that would leave less than this
 GB = float(1 << 30)
+
+
+def enabled():
+	"""Downloads need the download service (on the CoreELEC box: tools/box/lumen-downloader.py), which writes
+	STATUS. On any other Kodi there is none, so the Downloads tab and buttons are hidden."""
+	return os.path.isfile(STATUS)
 
 
 def gb(n):
@@ -33,7 +41,7 @@ def free_space():
 	try:
 		return shutil.disk_usage(ROOT).free
 	except OSError:
-		return shutil.disk_usage('/storage').free
+		return shutil.disk_usage(os.path.dirname(ROOT.rstrip('/\\'))).free
 
 
 def status():
@@ -384,6 +392,9 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 def start(params):
 	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povpatch.py)."""
 	from urllib.parse import urlencode
+	if not enabled():
+		xbmcgui.Dialog().notification('Lumen', 'Downloads need the Lumen download service (CoreELEC box only)', xbmcgui.NOTIFICATION_WARNING, 4000)
+		return
 	media = params.get('media')
 	pov = {'mode': 'play_media', 'mediatype': 'episode' if media == 'season' else media, 'tmdb_id': params.get('tmdb_id'),
 	       'autoplay': 'false'}
@@ -538,7 +549,7 @@ def refresh_open_pages():
 
 # --- The Home Downloads tab (skin include L_DownloadsBody) ----------------------------------------------
 
-PROFILE = '/storage/.kodi/userdata/addon_data/plugin.video.lumen/'
+PROFILE = paths.PROFILE
 RUNNING = ('downloading', 'relink')
 
 

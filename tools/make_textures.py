@@ -5,8 +5,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
 SS = 4  # supersampling for smooth edges
-GLASS = (686, 30, 558, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
-GLASS_WIDE = (110, 30, 1134, 84)  # same bar, grown left to hold the open search field
+GLASS = (686, 30, 634, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
+GLASS_WIDE = (110, 30, 1210, 84)  # same bar, grown left to hold the open search field
 
 
 def save(img, name):
@@ -131,6 +131,19 @@ def icon_download(size, color):
 	return big.resize((size, size), Image.LANCZOS)
 
 
+def icon_dice(size, color):
+	"""The Home Surprise tab: a die showing five, same stroke as the search and download icons."""
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	w = round(s * 0.09)
+	d.rounded_rectangle((s * 0.17, s * 0.17, s * 0.83, s * 0.83), radius=s * 0.16, outline=color, width=w)
+	r = s * 0.056
+	for cx, cy in ((0.36, 0.36), (0.64, 0.36), (0.5, 0.5), (0.36, 0.64), (0.64, 0.64)):
+		d.ellipse((s * cx - r, s * cy - r, s * cx + r, s * cy + r), fill=color)
+	return big.resize((size, size), Image.LANCZOS)
+
+
 def icon_gear(size, color, bg=None):
 	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
 	d = ImageDraw.Draw(big)
@@ -182,6 +195,10 @@ if __name__ == '__main__':
 	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
 	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(8, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
+	# Home backdrop (top right, 1440x810): its left and bottom edges fade into the page colour (tinted in the skin)
+	white = lambda img: Image.merge('RGBA', (*(Image.new('L', img.size, 255),) * 3, img.getchannel('A')))
+	save(white(gradient(420, 8, True, [(0, 255), (1, 0)])), 'fade_edge_l.png')
+	save(white(gradient(8, 300, False, [(0, 0), (1, 255)])), 'fade_edge_b.png')
 	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
 	gx, gy, gw, gh = GLASS
@@ -198,6 +215,7 @@ if __name__ == '__main__':
 	save(pill.crop((32, 0, 64, 64)), 'pill_r.png')
 	save(icon_search(64, (255, 255, 255, 255)), 'icon_search.png')
 	save(icon_download(64, (255, 255, 255, 255)), 'icon_download.png')
+	save(icon_dice(64, (255, 255, 255, 255)), 'icon_dice.png')
 	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
 	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
 	print('textures written to', os.path.abspath(OUT))
