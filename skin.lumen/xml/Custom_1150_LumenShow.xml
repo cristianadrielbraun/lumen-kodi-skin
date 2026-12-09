@@ -1849,7 +1849,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<control type="group">
 						<include content="L_CardFocus">
 							<param name="id" value="1152" />
-							<param name="zoom" value="107" />
+							<param name="zoom" value="104" />
 							<param name="center" value="220,132" />
 						</include>
 						<control type="image">
@@ -1862,7 +1862,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 						</control>
 						<include content="L_LandscapeCard" />
 						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
-						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
+						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /><param name="lite_texture" value="ring_landscape.png" /></include>
 					</control>
 				</control>
 			</focusedlayout>

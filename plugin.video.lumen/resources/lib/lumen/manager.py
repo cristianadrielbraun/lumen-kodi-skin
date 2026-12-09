@@ -21,21 +21,27 @@ def notify(msg):
 
 def main_menu():
 	mode = 'Lite' if config.lite() else 'Regular'
-	items = ['Refresh lists now', 'Manage rows', 'Downloads', 'Sync watch history to MDBList',
-	         'Display mode: %s' % mode, 'Kodi settings']
-	choice = dialog.select('Lumen', items)
-	if choice == 0:
-		refresh_now()
-	elif choice == 1:
-		manage()
-	elif choice == 2:
-		xbmc.executebuiltin('SetFocus(9004)')  # the Home Downloads tab (the menu opens from Home)
-	elif choice == 3:
-		send_history()
-	elif choice == 4:
-		display_mode()
-	elif choice == 5:
-		xbmc.executebuiltin('ActivateWindow(Settings)')
+	from lumen import downloads
+	actions = [('Refresh lists now', refresh_now), ('Manage rows', manage)]
+	if downloads.available():  # only where the download service runs (the CoreELEC box)
+		actions.append(('Downloads: %s' % ('On' if downloads.enabled() else 'Off'), toggle_downloads))
+	actions += [('Sync watch history to MDBList', send_history), ('Display mode: %s' % mode, display_mode),
+	            ('Kodi settings', lambda: xbmc.executebuiltin('ActivateWindow(Settings)'))]
+	choice = dialog.select('Lumen', [label for label, _ in actions])
+	if choice >= 0:
+		actions[choice][1]()
+
+
+def toggle_downloads():
+	"""Off hides the Downloads tab, the Download buttons and the source list's download options. What is
+	already downloaded stays."""
+	from lumen import downloads
+	on = not downloads.enabled()
+	xbmc.executebuiltin(('Skin.Reset(%s)' if on else 'Skin.SetBool(%s)') % downloads.OFF_SETTING)
+	xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if on else ''))  # now, not at the service's next tick
+	if not on and xbmc.getCondVisibility('String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
+		xbmc.executebuiltin('SetFocus(9002)')
+	xbmcgui.Dialog().notification('Lumen', 'Downloads %s' % ('on' if on else 'off'), sound=False)
 
 
 def display_mode():

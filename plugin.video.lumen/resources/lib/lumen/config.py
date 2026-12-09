@@ -73,14 +73,6 @@ def shrink(url, on=None):
 	return url
 
 
-def backdrop_lo(url):
-	"""Lite mode's full-screen backdrop: the 300 px TMDb backdrop (None for other images)."""
-	if not url or 'image.tmdb.org' not in url or '/t/p/' not in url:
-		return None
-	head, _, tail = url.partition('/t/p/')
-	return head + '/t/p/w300/' + tail.split('/', 1)[1]
-
-
 # Rows Lumen builds itself (Manage rows > Add a list > Lumen rows). The rest come from MDBList lists.
 BUILTIN = {
 	'movie': (

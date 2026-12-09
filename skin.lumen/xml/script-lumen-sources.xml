@@ -322,7 +322,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<control type="button" id="3202">
 					<include>L_SrcButtonLook</include>
 					<label>Download</label>
-					<visible>!String.IsEqual(Window.Property(src.dl_mode),1)</visible>
+					<visible>!String.IsEqual(Window.Property(src.dl_mode),1) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
 				</control>
 				<include content="L_SrcButton"><param name="id" value="3203" /><param name="label" value="More" /></include>
 			</control>

@@ -519,7 +519,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		options = []
 		if row['state'] in CHECKABLE:
 			options.append(('Check subtitles again', 'check'))
-		if row['state'] in ('cached', 'cloud', 'unchecked', 'direct') and not self.dl_mode:
+		downloads_on = bool(xbmcgui.Window(10000).getProperty('lumen.dl.enabled'))  # gear menu: Downloads on/off
+		if row['state'] in ('cached', 'cloud', 'unchecked', 'direct') and not self.dl_mode and downloads_on:
 			options.append(('Download', 'download'))
 			if row['pack'] and episode and row['item'].get('package') == 'season':
 				options.append(('Download the whole season', 'season'))
@@ -555,7 +556,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def onClick(self, cid):
 		if cid in (LIST, PRIMARY):
 			self._choose(self._row())
-		elif cid == DOWNLOAD:
+		elif cid == DOWNLOAD and xbmcgui.Window(10000).getProperty('lumen.dl.enabled'):
 			self._choose(self._row(), '1')
 		elif cid == MORE:
 			self._more()

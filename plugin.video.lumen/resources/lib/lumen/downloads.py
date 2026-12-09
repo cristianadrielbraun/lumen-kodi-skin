@@ -27,10 +27,20 @@ KEEP_FREE = 10 << 30  # refuse downloads that would leave less than this
 GB = float(1 << 30)
 
 
-def enabled():
+OFF_SETTING = 'lumen_dl_off'  # skin bool: the user switched downloads off (gear menu)
+
+
+def available():
 	"""Downloads need the download service (on the CoreELEC box: tools/box/lumen-downloader.py), which writes
-	STATUS. On any other Kodi there is none, so the Downloads tab and buttons are hidden."""
+	STATUS. On any other Kodi there is none."""
 	return os.path.isfile(STATUS)
+
+
+def enabled():
+	"""Available and not switched off: the Downloads tab, buttons and source options show (Home property
+	lumen.dl.enabled, kept by the service). Files already downloaded stay either way."""
+	import xbmc
+	return available() and not xbmc.getCondVisibility('Skin.HasSetting(%s)' % OFF_SETTING)
 
 
 def gb(n):

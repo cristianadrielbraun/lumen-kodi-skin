@@ -78,12 +78,8 @@ def listitem(it):
 	if it.get('resume'):
 		tag.setResumePoint(*it['resume'])
 	if LITE:  # smaller images, and no blurred glass behind the top bar
-		from lumen.config import shrink, backdrop_lo
-		art = {k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'}
-		lo = backdrop_lo(it['art'].get('fanart'))
-		if lo:  # the full-screen backdrop: tiny and stretched (soft under the gradients, ~7x less to decode)
-			art['backdrop_lo'] = lo
-		li.setArt(art)
+		from lumen.config import shrink
+		li.setArt({k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'})
 	else:
 		li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
