@@ -9,6 +9,7 @@ import xbmcplugin
 import xbmcvfs
 
 from lumen import paths
+from lumen.lang import t
 
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.lumen/')
 CONTENT = {'movie': 'movies', 'tv': 'tvshows', 'episode': 'episodes'}
@@ -48,7 +49,7 @@ def tile(it):
 	li = xbmcgui.ListItem(it['label'], offscreen=True)
 	from lumen.config import shrink
 	li.setArt({'poster': shrink(it['poster'], LITE), 'fanart': shrink(it['fanart'], LITE)})
-	li.getVideoInfoTag().setPlot('Browse %s' % it['label'])
+	li.getVideoInfoTag().setPlot(t('Browse %s') % it['label'])
 	li.setProperties({'more': 'true', 'tile': '1'})
 	return it['path'], li, True
 
@@ -101,8 +102,8 @@ def listitem(it):
 
 def more_item(title, path):
 	"""The 'See all' card at the end of a long row; the skin opens the full-list page for it."""
-	li = xbmcgui.ListItem(title, offscreen=True)
-	li.getVideoInfoTag().setPlot('See the full list')
+	li = xbmcgui.ListItem(t(title), offscreen=True)  # row titles are stored in English; user-written ones pass through
+	li.getVideoInfoTag().setPlot(t('See the full list'))
 	li.setArt({'poster': 'special://skin/media/lumen/more_poster.png'})
 	li.setProperty('more', 'true')
 	return path, li, True
@@ -162,18 +163,18 @@ def prompt():
 	history = _history()
 	query = None
 	if history:
-		options = ['New search…'] + history + ['Clear search history']
-		choice = dialog.select('Search', options)
+		options = [t('New search…')] + history + [t('Clear search history')]
+		choice = dialog.select(t('Search'), options)
 		if choice < 0:
 			return
 		if choice == len(options) - 1:
-			if dialog.yesno('Search', 'Clear all %d recent searches?' % len(history)):
+			if dialog.yesno(t('Search'), t('Clear all %d recent searches?') % len(history)):
 				_save_history([])
 			return
 		if choice > 0:
 			query = history[choice - 1]
 	if query is None:
-		query = dialog.input('Search movies and TV shows', home.getProperty('lumen.query_raw'))
+		query = dialog.input(t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
 	query = (query or '').strip()
 	if not query:
 		return
@@ -245,7 +246,7 @@ def run(argv):
 		more = data.get('more_path') or (data.get('list_id') and 'plugin://plugin.video.lumen/?' + urlencode(
 			{'action': 'list', 'list_id': data['list_id'], 'media': data.get('media')}))
 		if (data.get('more') or cut) and more:
-			items.append(more_item(data.get('title') or 'More', more))
+			items.append(more_item(data.get('title') or t('More'), more))
 		first = data.get('items', [{}])[0] if data.get('items') else {}
 		content = CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos')
 	elif action == 'dl_groups':
@@ -294,7 +295,7 @@ def run(argv):
 	else:
 		from lumen import refresh
 		for key, spec in refresh.widgets().items():
-			li = xbmcgui.ListItem('%s: %s' % ('Movies' if spec['media'] == 'movie' else 'TV', spec['title']), offscreen=True)
+			li = xbmcgui.ListItem('%s: %s' % (t('Movies') if spec['media'] == 'movie' else t('TV'), t(spec['title'])), offscreen=True)
 			items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'widget', 'key': key}), li, True))
 
 	# Tell the skin this page's data is in (it shows skeletons until the marker matches what is open).

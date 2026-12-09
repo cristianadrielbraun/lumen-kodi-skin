@@ -7,6 +7,8 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from lumen import lang
+
 MDBLIST = 'https://api.mdblist.com'
 TMDB = 'https://api.themoviedb.org/3'
 IMG = 'https://image.tmdb.org/t/p/'
@@ -71,7 +73,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 	when fewer than `reserve` calls would be left."""
 	state = rate_state()
 	if state['remaining'] is not None and state['remaining'] <= reserve:
-		raise RateLimited('MDBList quota: %s left, keeping %d for POV (resets %s)' % (
+		raise RateLimited(lang.t('MDBList quota: %s left, keeping %d for POV (resets %s)') % (
 			state['remaining'], reserve, time.strftime('%H:%M', time.localtime(state['reset']))))
 	data = json.dumps(body).encode() if body is not None else None
 	req = urllib.request.Request(MDBLIST + path, data=data, method='POST' if body is not None else 'GET', headers={
@@ -86,7 +88,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 		if e.code == 429:
 			reset = _int(e.headers.get('x-ratelimit-reset')) or _next_utc_midnight()
 			_save_rate(0, _int(e.headers.get('x-ratelimit-limit')), reset)
-			raise RateLimited('MDBList quota used up until %s' % time.strftime('%H:%M', time.localtime(reset)))
+			raise RateLimited(lang.t('MDBList quota used up until %s') % time.strftime('%H:%M', time.localtime(reset)))
 		raise
 
 
@@ -119,12 +121,16 @@ class Fetcher:
 	# ---- metadata ------------------------------------------------------
 
 	def details(self, media, tmdb_id):
-		key = '%s:%s' % (media, tmdb_id)
+		key = lang.key('%s:%s' % (media, tmdb_id))  # Spanish records are kept apart (switching back is instant)
 		hit = self.meta.get(key)
 		if hit and time.time() - hit['t'] < META_TTL:
 			return hit['d']
 		try:
-			d = self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images', include_image_language='en,null')
+			if lang.spanish():  # English record + translations laid over it (lang.py)
+				d = lang.overlay(self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images,translations',
+				                           include_image_language='es,en,null'))
+			else:
+				d = self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images', include_image_language='en,null')
 		except Exception as e:
 			self.log('tmdb %s failed: %s' % (key, e))
 			return hit['d'] if hit else None
@@ -209,7 +215,7 @@ class Fetcher:
 			if wanted == 'episode':
 				item['mediatype'] = 'episode'
 				item['label'] = meta['title']
-				item['label2'] = 'S%d · E%d  %s' % (season, episode, ep_title)
+				item['label2'] = lang.t('S%d · E%d  %s') % (season, episode, ep_title)
 				item['season'], item['episode'] = season, episode
 				item['episode_title'] = ep_title
 				item['path'] = _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=episode)
@@ -300,7 +306,7 @@ class Fetcher:
 		recs = self._cached('rec:%s:%s' % (media, tmdb_id), 7 * 86400, lambda: [
 			r['id'] for page in (1, 2) for r in self.tmdb('/%s/%s/recommendations' % (media, tmdb_id), language='en-US', page=page).get('results') or []])
 		owner = self.details(media, tmdb_id)
-		self.row_title = 'Because you watched %s' % ((owner or {}).get('title') or title)
+		self.row_title = lang.t('Because you watched %s') % ((owner or {}).get('title') or title)  # translated here: publish() can't
 		return self._items(media, [i for i in recs or [] if i not in seen], limit=30, min_votes=50)
 
 	def saga_widget(self):
@@ -338,9 +344,9 @@ class Fetcher:
 			if not air:
 				continue
 			if mode == 'new' and air.get('last') and _days(air['last']['date'], today) <= 21:
-				found.append((air['last']['date'], tmdb_id, 'New · S%d E%d' % (air['last']['season'], air['last']['episode'])))
+				found.append((air['last']['date'], tmdb_id, lang.t('New · S%d E%d') % (air['last']['season'], air['last']['episode'])))
 			elif mode == 'soon' and air.get('next') and 0 <= -_days(air['next']['date'], today) <= 365:
-				found.append((air['next']['date'], tmdb_id, '%s · S%d E%d' % (_short_date(air['next']['date']), air['next']['season'], air['next']['episode'])))
+				found.append((air['next']['date'], tmdb_id, lang.t('%s · S%d E%d') % (_short_date(air['next']['date']), air['next']['season'], air['next']['episode'])))
 		found.sort(reverse=mode == 'new')
 		items = []
 		for (_, tmdb_id, badge), m in zip(found, self.details_many([('tv', f[1]) for f in found])):
@@ -375,6 +381,7 @@ class Fetcher:
 		"""One tile per genre, pictured with that genre's most popular title; opens the genre's full list."""
 		tiles = []
 		for genre_id, name in GENRES[media]:
+			name = lang.genre(genre_id, name)
 			top = self._cached('genre:%s:%s' % (media, genre_id), 86400, lambda: self.discover_ids(media, {'with_genres': genre_id}, pages=1)[:3])
 			m = next((x for x in self.details_many([(media, i) for i in top or []]) if x and x['poster']), None)
 			tiles.append({'kind': 'tile', 'label': name, 'poster': m['poster'] if m else '', 'fanart': m['fanart'] if m else '',
@@ -383,14 +390,15 @@ class Fetcher:
 
 	def episode_after(self, tmdb_id, season, episode):
 		"""The aired episode after S{season}E{episode} as an up-next dict, or None. TMDb, cached a day."""
-		key = 'next:%s:%s:%s' % (tmdb_id, season, episode)
+		key = lang.key('next:%s:%s:%s' % (tmdb_id, season, episode))
 		hit = self.meta.get(key)
 		if hit and time.time() - hit['t'] < 86400:
 			return hit['d']
 		found = None
 		for s, e in ((season, episode + 1), (season + 1, 1)):
 			try:
-				d = self.tmdb('/tv/%s/season/%s/episode/%s' % (tmdb_id, s, e), language='en-US')
+				d = lang.overlay(self.tmdb('/tv/%s/season/%s/episode/%s' % (tmdb_id, s, e), language='en-US',
+				                           **({'append_to_response': 'translations'} if lang.spanish() else {})))
 			except urllib.error.HTTPError as err:
 				if err.code == 404:
 					continue
@@ -402,7 +410,9 @@ class Fetcher:
 		return found
 
 	def search(self, media, query):
-		res = self.tmdb('/search/%s' % media, query=query, language='en-US', include_adult='false')['results']
+		res = self.tmdb('/search/%s' % media, query=query, language=lang.code(), include_adult='false')['results']
+		if lang.spanish():  # search results carry no fallbacks: full records (cached, and reused by the pages)
+			return [_item(m) for m in self.details_many([(media, d['id']) for d in res[:40]]) if m]
 		return [_item(_meta(media, d)) for d in res[:40]]
 
 
@@ -434,11 +444,17 @@ def _days(date, today):
 		return 9999
 
 
+WEEKDAYS_ES = ('lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom')
+
+
 def _short_date(date):
+	"""'2026-12-12' -> 'Sat 12 Dec' / 'sáb 12 dic'."""
 	try:
 		t = time.strptime(date, '%Y-%m-%d')
 	except ValueError:
 		return date
+	if lang.spanish():
+		return '%s %d %s' % (WEEKDAYS_ES[t.tm_wday], t.tm_mday, lang.MONTHS_ES[t.tm_mon - 1])
 	return '%s %d %s' % (time.strftime('%a', t), t.tm_mday, time.strftime('%b', t))
 
 
@@ -452,7 +468,10 @@ def _img(size, path):
 
 def _pick_logo(images):
 	logos = (images or {}).get('logos') or []
-	en = [l for l in logos if l.get('iso_639_1') == 'en'] or logos
+	en = []
+	if lang.spanish():  # a Spanish title wants a Spanish logo when there is one
+		en = [l for l in logos if l.get('iso_639_1') == 'es']
+	en = en or [l for l in logos if l.get('iso_639_1') == 'en'] or logos
 	return _img(LOGO, en[0]['file_path']) if en else ''
 
 

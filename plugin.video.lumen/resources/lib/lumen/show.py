@@ -13,7 +13,8 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lumen import config
+from lumen import config, lang
+from lumen.lang import t
 from lumen.sources import IMG, STILL, POSTER
 
 SHOW_TTL = 86400
@@ -140,17 +141,17 @@ def seasons(profile, tmdb_id):
 	watched, _ = _history(tmdb_id)
 	following = _after(numbered, max(watched)) if watched else None
 	if entry:
-		verb = 'Resume' if entry.get('resume') else 'Play'
-		home.setProperty('lumen.show.next_label', '%s S%d · E%d' % (verb, entry['season'], entry['episode']))
+		label = t('Resume S%d · E%d') if entry.get('resume') else t('Play S%d · E%d')
+		home.setProperty('lumen.show.next_label', label % (entry['season'], entry['episode']))
 		home.setProperty('lumen.show.next_path', entry['path'])
 	elif following:
-		home.setProperty('lumen.show.next_label', 'Play S%d · E%d' % following)
+		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % following)
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=following[0], episode=following[1]))
 	elif numbered:
 		first = numbered[0]['season_number']
-		home.setProperty('lumen.show.next_label', 'Play S%d · E1' % first)
+		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % (first, 1))
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
-	home.setProperty('lumen.show.seasons', '%d Season%s' % (len(numbered), '' if len(numbered) == 1 else 's'))
+	home.setProperty('lumen.show.seasons', t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered))
 	from lumen import mylist
 	mylist.publish('tv', tmdb_id)
 
@@ -165,10 +166,10 @@ def seasons(profile, tmdb_id):
 
 	items = []
 	for index, s in enumerate(ordered):
-		label = 'Specials' if not s['season_number'] else 'Season %d' % s['season_number']
+		label = t('Specials') if not s['season_number'] else t('Season %d') % s['season_number']
 		count = s.get('episode_count') or 0
 		complete = bool(count and sum(1 for w in watched if w[0] == s['season_number']) >= count)  # every episode watched
-		li = xbmcgui.ListItem(label, '%d episodes' % (s.get('episode_count') or 0), offscreen=True)
+		li = xbmcgui.ListItem(label, t('1 episode') if count == 1 else t('%d episodes') % count, offscreen=True)
 		li.setProperty('season', str(s['season_number']))
 		li.setProperty('complete', 'true' if complete else '')  # the skin draws a check badge
 		li.setProperty('tmdb_id', str(tmdb_id))  # lets the skin hide another show's seasons
@@ -180,12 +181,22 @@ def seasons(profile, tmdb_id):
 	return items
 
 
+def season_data(profile, tmdb_id, season):
+	"""TMDb's season record (episodes with names, plots, stills), cached; in Kodi's language (lang.py), with the
+	English names / plots where TMDb has no translation."""
+	def fetch():
+		english = _fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US')
+		if not lang.spanish():
+			return english
+		return lang.merge_episodes(_fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language=lang.code()), english)
+	return cached(profile, lang.key('season_%s_%s' % (tmdb_id, season)), SEASON_TTL, fetch)
+
+
 def episodes(profile, tmdb_id, season):
 	if season == '':
 		return []
 	try:
-		data = cached(profile, 'season_%s_%s' % (tmdb_id, season), SEASON_TTL,
-		              lambda: _fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US'))
+		data = season_data(profile, tmdb_id, season)
 	except urllib.error.HTTPError as e:
 		if e.code != 404:
 			raise
@@ -203,10 +214,10 @@ def episodes(profile, tmdb_id, season):
 	for e in data.get('episodes') or []:
 		num, air = e.get('episode_number'), e.get('air_date') or ''
 		runtime = e.get('runtime') or 0
-		label2 = ('%d min' % runtime) if runtime else ''
+		label2 = (t('%d min') % runtime) if runtime else ''
 		if air and air > today:
-			label2 = 'Airs %s' % air
-		li = xbmcgui.ListItem('%d. %s' % (num, e.get('name') or 'Episode %d' % num), label2, offscreen=True)
+			label2 = t('Airs %s') % lang.date(air)
+		li = xbmcgui.ListItem('%d. %s' % (num, e.get('name') or t('Episode %d') % num), label2, offscreen=True)
 		tag = li.getVideoInfoTag()
 		tag.setMediaType('episode')
 		tag.setTitle(e.get('name') or '')

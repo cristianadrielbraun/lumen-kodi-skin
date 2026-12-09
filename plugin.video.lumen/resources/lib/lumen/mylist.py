@@ -7,6 +7,7 @@ import xbmc
 import xbmcgui
 
 from lumen import refresh, sources
+from lumen.lang import t
 
 PROPERTY = {'movie': 'lumen.movie.inlist', 'tv': 'lumen.show.inlist'}
 
@@ -35,7 +36,7 @@ def toggle(params):
 		return
 	token = refresh.tokens()[0]
 	if not token:
-		xbmcgui.Dialog().notification('Lumen', 'MDBList is not available (log in to MDBList in POV)', xbmcgui.NOTIFICATION_WARNING, 3000)
+		xbmcgui.Dialog().notification('Lumen', t('MDBList is not available (log in to MDBList in POV)'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	home = xbmcgui.Window(10000)
 	kind = 'movies' if media == 'movie' else 'shows'
@@ -48,17 +49,17 @@ def toggle(params):
 		result = sources.mdblist_call(token, '/watchlist/items/%s' % ('remove' if inside else 'add'), body)
 		changed = sum(((result or {}).get('removed' if inside else 'added') or {}).values())
 	except sources.RateLimited as e:
-		xbmcgui.Dialog().notification('Lumen', 'Not now: %s' % e, xbmcgui.NOTIFICATION_WARNING, 4000)
+		xbmcgui.Dialog().notification('Lumen', t('Not now: %s') % e, xbmcgui.NOTIFICATION_WARNING, 4000)
 		return
 	except Exception as e:
 		refresh.log('My List change failed: %s' % e, xbmc.LOGWARNING)
-		xbmcgui.Dialog().notification('Lumen', 'Could not reach MDBList', xbmcgui.NOTIFICATION_WARNING, 3000)
+		xbmcgui.Dialog().notification('Lumen', t('Could not reach MDBList'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	now = not inside
 	home.setProperty(PROPERTY[media], '1' if now else '')
 	if not changed and not inside:
 		refresh.log('MDBList did not add %s %s: %s' % (media, tmdb_id, result), xbmc.LOGWARNING)
-	xbmcgui.Dialog().notification('Lumen', 'Added to My List' if now else 'Removed from My List', xbmcgui.NOTIFICATION_INFO, 2000, False)
+	xbmcgui.Dialog().notification('Lumen', t('Added to My List') if now else t('Removed from My List'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	try:
 		refresh.refresh(_keys(media))
 	except Exception as e:

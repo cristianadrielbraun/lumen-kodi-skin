@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'resources', 'lib'))
 import xbmc  # noqa: E402
 import xbmcgui  # noqa: E402
 
-from lumen import bar, config, paths, refresh, sources, store, tracking  # noqa: E402
+from lumen import bar, config, lang, paths, refresh, sources, store, tracking  # noqa: E402
 
 ADDON_XML = os.path.join(os.path.dirname(__file__), 'addon.xml')
 # Read by the box watchdog (tools/box/lumen-watchdog.py); only the CoreELEC box has one.
@@ -92,6 +92,7 @@ class Service(xbmc.Monitor):
 		self.beat = 0
 		self.gui_alive = time.time()
 		self.dl_signature = None
+		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.dl_watcher = None
 
 
@@ -126,11 +127,32 @@ class Service(xbmc.Monitor):
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
 				from lumen import downloads, povpatch, subs
-				for module in (paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
+				from lumen import es
+				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
 				self.continue_due = 0  # new row types get built right away
+			language = lang.code()
+			if self.language is None:  # what the rows on disk were built in (en-US before languages existed)
+				try:
+					with open(os.path.join(refresh.PROFILE, 'rows_language')) as f:
+						self.language = f.read().strip() or 'en-US'
+				except OSError:
+					self.language = 'en-US'
+			if language != self.language and not self.player.isPlaying():
+				# Kodi's language changed (Settings > Interface > Regional): titles now, then every row in it
+				self.language = language
+				refresh.log('language now %s: rebuilding every row' % language)
+				refresh.publish()
+				self.attempt(lambda: refresh.refresh(None, sources.RESERVE_LISTS), now, 0)
+				refresh.publish()
+				lists_due, self.continue_due = now + config.lists_every(), now + CONTINUE_EVERY
+				try:
+					with open(os.path.join(refresh.PROFILE, 'rows_language'), 'w') as f:
+						f.write(language)
+				except OSError:
+					pass
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
 				if now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(

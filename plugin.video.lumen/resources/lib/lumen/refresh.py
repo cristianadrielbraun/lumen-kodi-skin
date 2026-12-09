@@ -61,7 +61,9 @@ def publish():
 	s = store()
 	all_rows = rows()
 	dl = downloads_signature()  # rows reload (badges) when downloads change state
-	mode = ('&lite=1' if config.lite() else '') + '&n=%s' % (config.row_limit() or '')  # a new mode / row size reloads every row
+	from lumen import lang
+	# a new mode / row size / language reloads every row
+	mode = ('&lite=1' if config.lite() else '') + '&n=%s' % (config.row_limit() or '') + ('&lang=%s' % lang.code() if lang.spanish() else '')
 	for page in config.PAGES:
 		page_rows = all_rows[page][:config.SLOTS]
 		featured = next((n for n, r in enumerate(page_rows, 1) if r['source'] == 'top10'), None)
@@ -75,7 +77,8 @@ def publish():
 				row = page_rows[n - 1]
 				data = s.read_widget(row['key']) or {}
 				stamp = data.get('updated', 0)
-				home.setProperty(prefix + 'title', data.get('title') if row['source'] == 'because' and data.get('title') else row['title'])
+				# built-in and default row titles are translated here (lang.t); the user's own names have no entry and stay
+				home.setProperty(prefix + 'title', data.get('title') if row['source'] == 'because' and data.get('title') else lang.t(row['title']))
 				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s&dl=%s%s' % (row['key'], stamp, ITEM_VERSION, dl, mode))
 			else:
 				home.clearProperty(prefix + 'title')

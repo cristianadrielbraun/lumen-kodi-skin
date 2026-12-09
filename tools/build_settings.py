@@ -7,6 +7,65 @@ from xml.sax.saxutils import escape
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
 
+# Every text on the page is a skin string (skin.lumen/language/*/strings.po), looked up by its English text here so
+# the table below stays readable. A new text needs an id in en_gb, es_mx and es_es.
+STRINGS = {
+    'Movies': 32200, 'TV Shows': 32201,
+    'General': 32300, 'Rows': 32301, 'Surprise': 32302, 'Playback': 32303, 'Downloads': 32304,
+    'Lumen settings': 32305,
+    "Lumen's settings. Kodi's own are under Settings in the gear menu.": 32306,
+    'Language': 32310,
+    "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish.": 32311,
+    'Start on': 32312,
+    'The page Lumen opens on when Kodi starts.': 32313,
+    'Display mode': 32314,
+    'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.': 32315,
+    'Lite': 32316, 'Regular': 32317,
+    'Show clock': 32318,
+    'The time in the top bar, next to the settings gear.': 32319,
+    'Show the Surprise tab': 32320,
+    'The dice tab in the top bar, which picks a movie or show for you.': 32321,
+    'Zoom on focus': 32322,
+    'The focused card grows a little. Lite mode never zooms.': 32323,
+    'Top 10 rank numbers': 32324,
+    'The big 1 to 10 numbers on the Top 10 rows.': 32325,
+    'Slide animations': 32326,
+    'Windows slide in and out instead of fading.': 32327,
+    'Manage rows': 32328,
+    'Choose which lists appear on the Movies and TV Shows pages, and their order.': 32329,
+    'Refresh lists now': 32330,
+    'Fetch every row from MDBList right away.': 32331,
+    'Titles per row': 32332,
+    'How many titles a row shows before its "See all" card. Automatic: 20 in Lite mode, 40 in Regular.': 32333,
+    'Automatic': 32334,
+    'Refresh lists every': 32335,
+    'How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh.': 32336,
+    'hours': 32337,
+    'Sync watch history to MDBList': 32338,
+    'Send MDBList the plays POV recorded only on this device.': 32339,
+    'Skip titles I have watched': 32340,
+    'Leave out movies you have seen and shows you have started.': 32341,
+    'Minimum rating': 32342,
+    'The TMDb rating a pick needs. If too few titles qualify, it goes half a point lower.': 32343,
+    'Hide player controls automatically': 32344,
+    'Close the on-screen controls during playback after a few seconds without a key press.': 32345,
+    'Hide after': 32346,
+    'Seconds without a key press before the player controls close.': 32347,
+    'seconds': 32348,
+    'Off hides the Downloads tab and every download option. Files already downloaded stay.': 32349,
+    'Spanish subtitles': 32350,
+    'Look for Spanish subtitles once a download finishes (through a4kSubtitles).': 32351,
+    'Preferred Spanish': 32352,
+    'Which Spanish comes first and plays by default. The other is kept too when found.': 32353,
+    'Spain': 32354, 'Latin American': 32355,
+    'Keep free space': 32356,
+    'New downloads are refused if they would leave less than this free on the disk.': 32357,
+}
+
+
+def loc(text):
+    return '$LOCALIZE[%d]' % STRINGS[text]
+
 def cycle_next(name, values, default):
     """[(condition, next value)] for the variable a cycling button sets (one onclick: conditional onclicks run one
     after another, so a cycle written as several would step more than once)."""
@@ -28,13 +87,16 @@ def label2(name, values, default, fmt):
         parts.append((cond, fmt(v)))
     return parts
 
-# (id, kind, label, help, spec)
+# (id, kind, label, help, spec); labels, help texts and value names are English keys of STRINGS.
+# An action's label2 is a list of (condition, text key) or a plain label string.
 CATS = [
  (1, 'General', None, [
+  (800, 'action', 'Language', "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish.",
+     dict(onclick='ActivateWindow(InterfaceSettings)', label2='$VAR[LumenLanguageName]')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
-     dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: {'movies': 'Movies', 'tv': 'TV Shows'}[v])),
+     dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
   (802, 'action', 'Display mode', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.',
-     dict(onclick=PLUGIN % 'display_mode', label2=[('Skin.HasSetting(lumen_lite)', 'Lite'), ('!Skin.HasSetting(lumen_lite)', 'Regular')])),
+     dict(onclick=PLUGIN % 'display_mode', label2=[('Skin.HasSetting(lumen_lite)', loc('Lite')), ('!Skin.HasSetting(lumen_lite)', loc('Regular'))])),
   (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
   (805, 'toggle', 'Show the Surprise tab', 'The dice tab in the top bar, which picks a movie or show for you.', dict(name='lumen_no_surprise', invert=True)),
   (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Lite mode never zooms.',
@@ -46,10 +108,10 @@ CATS = [
   (811, 'action', 'Manage rows', 'Choose which lists appear on the Movies and TV Shows pages, and their order.', dict(onclick=PLUGIN % 'manage')),
   (812, 'action', 'Refresh lists now', 'Fetch every row from MDBList right away.', dict(onclick=PLUGIN % 'refresh_now')),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 20 in Lite mode, 40 in Regular.',
-     dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': 'Automatic', '20': '20', '40': '40'}[v],
+     dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
           also=PLUGIN % 'publish')),
   (813, 'cycle', 'Refresh lists every', 'How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh.',
-     dict(name='lumen_refresh_hours', values=['3', '6', '12', '24'], default='6', fmt=lambda v: '%s hours' % v)),
+     dict(name='lumen_refresh_hours', values=['3', '6', '12', '24'], default='6', fmt=lambda v: '%s %s' % (v, loc('hours')))),
   (814, 'action', 'Sync watch history to MDBList', 'Send MDBList the plays POV recorded only on this device.', dict(onclick=PLUGIN % 'send_history')),
  ]),
  (3, 'Surprise', None, [
@@ -60,7 +122,7 @@ CATS = [
  (4, 'Playback', None, [
   (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),
   (832, 'cycle', 'Hide after', 'Seconds without a key press before the player controls close.',
-     dict(name='OSDAutoCloseTime', values=['4', '6', '10', '15'], default='4', fmt=lambda v: '%s seconds' % v, enable='Skin.HasSetting(OSDAutoClose)')),
+     dict(name='OSDAutoCloseTime', values=['4', '6', '10', '15'], default='4', fmt=lambda v: '%s %s' % (v, loc('seconds')), enable='Skin.HasSetting(OSDAutoClose)')),
  ]),
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
@@ -108,7 +170,7 @@ w('''		<control type="group">
 				</focusedlayout>
 				<content>''')
 for cid, name, vis, _ in CATS:
-    w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, name, '<visible>%s</visible>' % escape(vis) if vis else ''))
+    w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, loc(name), '<visible>%s</visible>' % escape(vis) if vis else ''))
 w('''				</content>
 			</control>
 		</control>''')
@@ -123,10 +185,10 @@ for cid, name, vis, items in CATS:
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     for iid, kind, label, help_, spec in items:
-        helps.append((iid, help_))
+        helps.append((iid, loc(help_)))
         ctype = 'radiobutton' if kind in ('toggle', 'action_toggle') else 'button'
         w('\t\t\t\t<control type="%s" id="%d">' % (ctype, iid))
-        w('\t\t\t\t\t<label>%s</label>' % escape(label))
+        w('\t\t\t\t\t<label>%s</label>' % loc(label))
         w('\t\t\t\t\t<include>DefaultSettingButton</include>')
         if kind == 'toggle':
             sel = ('!' if spec.get('invert') else '') + 'Skin.HasSetting(%s)' % spec['name']
@@ -137,12 +199,14 @@ for cid, name, vis, items in CATS:
             w('\t\t\t\t\t<onclick>%s</onclick>' % spec['onclick'])
         elif kind == 'action':
             w('\t\t\t\t\t<onclick>%s</onclick>' % spec['onclick'])
-            if spec.get('label2'):
+            if isinstance(spec.get('label2'), str):
+                w('\t\t\t\t\t<label2>%s</label2>' % escape(spec['label2']))
+            elif spec.get('label2'):
                 w('\t\t\t\t\t<label2>$VAR[LumenSetting%d]</label2>' % iid)
         elif kind == 'cycle':
             if spec.get('bool'):
                 w('\t\t\t\t\t<onclick>Skin.ToggleSetting(%s)</onclick>' % spec['name'])
-                spec['label2'] = [('Skin.HasSetting(%s)' % spec['name'], 'Spain'), ('!Skin.HasSetting(%s)' % spec['name'], 'Latin American')]
+                spec['label2'] = [('Skin.HasSetting(%s)' % spec['name'], loc('Spain')), ('!Skin.HasSetting(%s)' % spec['name'], loc('Latin American'))]
             else:
                 w('\t\t\t\t\t<onclick>Skin.SetString(%s,$VAR[LumenNext%d])</onclick>' % (spec['name'], iid))
                 if spec.get('also'):
@@ -156,7 +220,7 @@ for cid, name, vis, items in CATS:
     w('\t\t\t</control>')
 w('\t\t</control>')
 w('''		<include content="TopBar">
-			<param name="breadcrumbs_label" value="Lumen settings" />
+			<param name="breadcrumbs_label" value="%s" />
 		</include>
 		<control type="textbox" id="6">
 			<include>OpenClose_Right</include>
@@ -168,14 +232,14 @@ w('''		<include content="TopBar">
 			<textcolor>B3FFFFFF</textcolor>
 			<label>$VAR[LumenSettingHelp]</label>
 		</control>
-	</controls>''')
+	</controls>''' % loc('Lumen settings'))
 L.append('</window>')
 xml = '\n'.join(L)
 # label2 values and the help line are <variable>s, which live in an includes file
 var = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by tools/build_settings.py -->', '<includes>']
 for cid, name, vis, items in CATS:
     for iid, kind, label, help_, spec in items:
-        if spec.get('label2'):
+        if spec.get('label2') and not isinstance(spec['label2'], str):
             var.append('\t<variable name="LumenSetting%d">' % iid)
             for cond, text in spec['label2']:
                 var.append('\t\t<value condition="%s">%s</value>' % (escape(cond), escape(text)))
@@ -185,10 +249,18 @@ for cid, name, vis, items in CATS:
             for cond, nxt in spec['next']:
                 var.append('\t\t<value condition="%s">%s</value>' % (escape(cond), nxt))
             var.append('\t</variable>')
+# Kodi's System.Language is the English name ('Spanish (Mexico)'); show languages by their own names
+var.append('\t<variable name="LumenLanguageName">')
+for cond, native in (('String.Contains(System.Language,Mexico)', 'Español (México)'),
+                     ('String.Contains(System.Language,Argentina)', 'Español (Argentina)'),
+                     ('String.IsEqual(System.Language,Spanish)', 'Español (España)'), ('String.StartsWith(System.Language,English)', 'English')):
+    var.append('\t\t<value condition="%s">%s</value>' % (cond, escape(native)))  # no parentheses inside conditions
+var.append('\t\t<value>$INFO[System.Language]</value>')
+var.append('\t</variable>')
 var.append('\t<variable name="LumenSettingHelp">')
 for iid, h in helps:
-    var.append('\t\t<value condition="Control.HasFocus(%d)">%s</value>' % (iid, escape(h)))
-var.append('\t\t<value condition="Control.HasFocus(9000)">Lumen\'s settings. Kodi\'s own are under Settings in the gear menu.</value>')
+    var.append('\t\t<value condition="Control.HasFocus(%d)">%s</value>' % (iid, h))
+var.append('\t\t<value condition="Control.HasFocus(9000)">%s</value>' % loc("Lumen's settings. Kodi's own are under Settings in the gear menu."))
 var.append('\t</variable>')
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')

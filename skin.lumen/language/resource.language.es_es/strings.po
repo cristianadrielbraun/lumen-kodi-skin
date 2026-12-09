@@ -1,0 +1,1355 @@
+# Kodi Media Center language file
+# Addon Name: Estuary
+# Addon id: skin.estuary
+# Addon Provider: Team Kodi
+msgid ""
+msgstr ""
+"Project-Id-Version: KODI Main\n"
+"Report-Msgid-Bugs-To: https://github.com/xbmc/xbmc/issues/\n"
+"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2023-11-23 17:23+0000\n"
+"Last-Translator: José Antonio Alvarado <jalvarado0.eses@gmail.com>\n"
+"Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-skins/skin-estuary/es_es/>\n"
+"Language: es_es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.1\n"
+
+msgctxt "Addon Summary"
+msgid "Estuary skin by phil65. (Kodi's default skin)"
+msgstr "Skin Estuary por phil65. (skin por defecto de Kodi)"
+
+msgctxt "Addon Description"
+msgid "Estuary is the default skin for Kodi 17.0 and above. It attempts to be easy for first time Kodi users to understand and use."
+msgstr "Estuary es el skin por defecto para Kodi 17.0 o superior. Su objetivo es la facilidad de comprensión y uso para usuarios primerizos de Kodi."
+
+msgctxt "Addon Disclaimer"
+msgid "Estuary is the default skin for Kodi, removing it may cause issues"
+msgstr "Estuary es el skin por defecto de Kodi, quitarlo puede causar problemas"
+
+msgctxt "#31000"
+msgid "Now playing"
+msgstr "Reproduciendo"
+
+msgctxt "#31001"
+msgid "Search..."
+msgstr "Buscar..."
+
+msgctxt "#31002"
+msgid "Show media fanart as background"
+msgstr "Mostrar fanart de contenido como fondo"
+
+msgctxt "#31003"
+msgid "Cinema mode"
+msgstr "Modo cine"
+
+msgctxt "#31004"
+msgid "Change mode"
+msgstr "Cambiar modo"
+
+msgctxt "#31005"
+msgid "Watch as 2D"
+msgstr "Ver en 2D"
+
+msgctxt "#31006"
+msgid "Random movies"
+msgstr "Películas aleatorias"
+
+msgctxt "#31007"
+msgid "Unwatched movies"
+msgstr "Películas no vistas"
+
+msgctxt "#31008"
+msgid "Enable category widgets"
+msgstr "Activar widgets de categorías"
+
+msgctxt "#31009"
+msgid "Download icons"
+msgstr "Descargar iconos"
+
+msgctxt "#31010"
+msgid "In progress movies"
+msgstr "Películas en progreso"
+
+msgctxt "#31011"
+msgid "Most played albums"
+msgstr "Álbumes más reproducidos"
+
+msgctxt "#31012"
+msgid "Random albums"
+msgstr "Álbumes aleatorios"
+
+msgctxt "#31013"
+msgid "Random artists"
+msgstr "Intérpretes aleatorios"
+
+msgctxt "#31014"
+msgid "Unplayed albums"
+msgstr "Álbumes sin reproducir"
+
+#. home screen recordings widget: recent tv / radio recordings
+msgctxt "#31015"
+msgid "Recent recordings"
+msgstr "Grabaciones recientes"
+
+#. home screen channel widget: recently played tv channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
+msgctxt "#31016"
+msgid "Recently played channels"
+msgstr "Canales reproducidos recientemente"
+
+msgctxt "#31017"
+msgid "Rated"
+msgstr "Puntuados"
+
+#. home screen channel widget: recently played radio channels. (please note that in some non-english languages #31018 and #31016 might not be equal)
+msgctxt "#31018"
+msgid "Recently played channels"
+msgstr "Canales reproducidos recientemente"
+
+msgctxt "#31019"
+msgid "Forecast"
+msgstr "Pronóstico"
+
+msgctxt "#31020"
+msgid "Actions"
+msgstr "Acciones"
+
+msgctxt "#31021"
+msgid "Misc options"
+msgstr "Opciones varias"
+
+msgctxt "#31022"
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgctxt "#31023"
+msgid "Viewtype"
+msgstr "Tipo de vista"
+
+msgctxt "#31024"
+msgid "Choose rating to display for media items"
+msgstr "Escoger qué valoración mostrar para el contenido"
+
+msgctxt "#31025"
+msgid "No favourites found. You can add any item from media views to this list by using the context menu."
+msgstr "No se han encontrado favoritos. Puede añadir cualquier elemento desde las vistas de contenido a esta lista usando el menú contextual."
+
+msgctxt "#31026"
+msgid "Timeshift"
+msgstr "Timeshift"
+
+msgctxt "#31027"
+msgid "Next aired"
+msgstr "Próxima emisión"
+
+msgctxt "#31028"
+msgid "Show fanart"
+msgstr "Mostrar fanart"
+
+msgctxt "#31029"
+msgid "Last logged in"
+msgstr "Última sesión el"
+
+#. Label to show the system memory usage
+msgctxt "#31030"
+msgid "System memory usage"
+msgstr "Uso de memoria del sistema"
+
+msgctxt "#31031"
+msgid "Version info"
+msgstr "Información de la versión"
+
+msgctxt "#31032"
+msgid "Order"
+msgstr "Ordenar"
+
+msgctxt "#31033"
+msgid "Your rating"
+msgstr "Su puntuación"
+
+msgctxt "#31034"
+msgid "Extended info"
+msgstr "Información extendida"
+
+msgctxt "#31035"
+msgid "Pages"
+msgstr "Páginas"
+
+msgctxt "#31036"
+msgid "items"
+msgstr "elementos"
+
+msgctxt "#31037"
+msgid "Selected track"
+msgstr "Pista seleccionada"
+
+msgctxt "#31038"
+msgid "Rewind"
+msgstr "Rebobinar"
+
+msgctxt "#31039"
+msgid "Fast forward"
+msgstr "Avance rápido"
+
+msgctxt "#31041"
+msgid "Camera manufacturer"
+msgstr "Fabricante de la cámara"
+
+msgctxt "#31042"
+msgid "Playlist options"
+msgstr "Opciones de lista de reproducción"
+
+msgctxt "#31043"
+msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
+msgstr "Escoja el tipo y añada reglas para crear listas de reproducción inteligentes. Estas listas son dinámicas e incluyen aquellos elementos de su base de datos en los que aplican las reglas escogidas."
+
+msgctxt "#31044"
+msgid "Add group"
+msgstr "Añadir grupo"
+
+msgctxt "#31045"
+msgid "Rename group"
+msgstr "Renombrar grupo"
+
+msgctxt "#31046"
+msgid "Delete group"
+msgstr "Borrar grupo"
+
+msgctxt "#31048"
+msgid "Available"
+msgstr "Disponible"
+
+msgctxt "#31052"
+msgid "filtered"
+msgstr "filtrado"
+
+msgctxt "#31053"
+msgid "Arial based"
+msgstr "Basada en Arial"
+
+msgctxt "#31054"
+msgid "Press [B]Left[/B] to step back, or [B]Right[/B] to step forward"
+msgstr "Presione [B]Izquierda[/B] para retroceder, o [B]Derecha[/B] para avanzar"
+
+msgctxt "#31055"
+msgid "Press [B]Right[/B] to frame advance"
+msgstr "Presione [B]Derecha[/B] para avanzar"
+
+msgctxt "#31056"
+msgid "Go to playlist"
+msgstr "Ir a lista de reproducción"
+
+msgctxt "#31057"
+msgid "Show login screen on startup"
+msgstr "Mostrar pantalla de inicio de sesión al arrancar"
+
+msgctxt "#31058"
+msgid "Automatic Login on startup"
+msgstr "Iniciar sesión automáticamente"
+
+msgctxt "#31061"
+msgid "Main menu items"
+msgstr "Elementos del menú principal"
+
+msgctxt "#31062"
+msgid "Choose weather fanart pack"
+msgstr "Elegir pack de fanart para la meteorología"
+
+msgctxt "#31063"
+msgid "Sections"
+msgstr "Secciones"
+
+msgctxt "#31065"
+msgid "Video playlist"
+msgstr "Lista de reproducción de vídeo"
+
+msgctxt "#31066"
+msgid "Music playlist"
+msgstr "Lista de reproducción de música"
+
+msgctxt "#31067"
+msgid "Event log"
+msgstr "Registro de eventos"
+
+msgctxt "#31068"
+msgid "Choose presets"
+msgstr "Escoja ajustes por defecto"
+
+msgctxt "#31069"
+msgid "Last Updated"
+msgstr "Última actualización"
+
+msgctxt "#31071"
+msgid "by"
+msgstr "por"
+
+msgctxt "#31072"
+msgid "Power Options"
+msgstr "Opciones de energía"
+
+msgctxt "#31073"
+msgid "Total length"
+msgstr "Duración total"
+
+msgctxt "#31074"
+msgid "Total duration"
+msgstr "Duración total"
+
+msgctxt "#31075"
+msgid "Movie sets"
+msgstr "Sagas de películas"
+
+msgctxt "#31079"
+msgid "Cast not available"
+msgstr "Reparto no disponible"
+
+msgctxt "#31080"
+msgid "Ends at"
+msgstr "Finaliza a las"
+
+msgctxt "#31082"
+msgid "Lyrics add-on"
+msgstr "Add-on para letras"
+
+msgctxt "#31083"
+msgid "Lyrics add-on settings"
+msgstr "Ajustes del add-on de letras"
+
+msgctxt "#31084"
+msgid "Visualisation settings"
+msgstr "Ajustes de visualización"
+
+msgctxt "#31089"
+msgid "Available groups"
+msgstr "Grupos disponibles"
+
+msgctxt "#31092"
+msgid "Video menu"
+msgstr "Menú de vídeo"
+
+msgctxt "#31093"
+msgid "Show weather info in top bar"
+msgstr "Mostrar información meteorológica en la barra superior"
+
+msgctxt "#31095"
+msgid "Use slide animations"
+msgstr "Usar animaciones de desplazamiento"
+
+msgctxt "#31096"
+msgid "Local subtitle available"
+msgstr "Subtítulos locales disponibles"
+
+msgctxt "#31097"
+msgid "Channel options"
+msgstr "Opciones de canal"
+
+msgctxt "#31098"
+msgid "Select your Kodi user profile[CR]to login and continue"
+msgstr "Seleccione su perfil de usuario de Kodi[CR]para iniciar sesión y continuar"
+
+#. viewtype name
+msgctxt "#31099"
+msgid "IconWall"
+msgstr "Muro de Iconos"
+
+#. viewtype name
+msgctxt "#31100"
+msgid "Shift"
+msgstr "Shift"
+
+#. viewtype name
+msgctxt "#31101"
+msgid "InfoWall"
+msgstr "Muro de información"
+
+#. viewtype name
+msgctxt "#31102"
+msgid "Wall"
+msgstr "Muro"
+
+msgctxt "#31103"
+msgid "Enter text here..."
+msgstr "Introduzca el texto aquí..."
+
+msgctxt "#31104"
+msgid "Your library is currently empty. In order to populate it with your personal media, enter \"Files\" section, add a media source and configure it. After the source has been added and indexed you will be able to browse your library."
+msgstr "Su biblioteca está actualmente vacía. Para llenarlo con sus medios personales, ingrese a la sección \"Archivos\", agregue una fuente de medios y configúrelo. Una vez agregada e indexada la fuente, podrá navegar por su biblioteca."
+
+msgctxt "#31105"
+msgid "Add video sources and set the appropriate content type in order to populate your video libraries."
+msgstr "Agregue fuentes de video y establezca el tipo de contenido apropiado para llenar sus bibliotecas de vídeo."
+
+msgctxt "#31106"
+msgid "Teletext"
+msgstr "Teletexto"
+
+#. viewtype name
+msgctxt "#31107"
+msgid "WideList"
+msgstr "Lista amplia"
+
+msgctxt "#31110"
+msgid "Enter files section"
+msgstr "Entrar en la sección Archivos"
+
+msgctxt "#31111"
+msgid "View your personal pictures or download one of the many image add-ons from the official repository."
+msgstr "Vea sus imágenes personales o descargue uno de los múltiples add-ons de imágenes del repositorio oficial."
+
+msgctxt "#31112"
+msgid "Toggle audio stream"
+msgstr "Activar canal de audio"
+
+msgctxt "#31113"
+msgid "Search local library"
+msgstr "Buscar en la colección local"
+
+msgctxt "#31114"
+msgid "Search YouTube"
+msgstr "Buscar en YouTube"
+
+msgctxt "#31115"
+msgid "Toggle subtitle"
+msgstr "Cambiar subtítulos"
+
+msgctxt "#31116"
+msgid "Remove this main menu item"
+msgstr "Eliminar este elemento del menú principal"
+
+msgctxt "#31117"
+msgid "Edit nodes"
+msgstr "Editar nodos"
+
+msgctxt "#31118"
+msgid "Enter add-on browser"
+msgstr "Entrar en el navegador de add-on"
+
+msgctxt "#31119"
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
+msgstr "Aún no tienes add-ons instalados. Visite nuestro navegador de add-on para navegar a través de nuestra colección y mejorar la experiencia de Kodi."
+
+msgctxt "#31120"
+msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
+msgstr "No ha configurado aún un proveedor de meteorología. Para poder consultar la meteorología, elija un proveedor y establezca su ubicación."
+
+msgctxt "#31121"
+msgid "Set weather provider"
+msgstr "Establecer proveedor de meteorología"
+
+msgctxt "#31122"
+msgid "Unwatched TV Shows"
+msgstr "Series no vistas"
+
+msgctxt "#31123"
+msgid "Same director"
+msgstr "Mismo director"
+
+msgctxt "#31125"
+msgid "Press up for actor info"
+msgstr "Pulse Arriba para ver información del actor"
+
+msgctxt "#31126"
+msgid "Press OK to read plot"
+msgstr "Pulse OK para leer el argumento"
+
+msgctxt "#31127"
+msgid "Show icons"
+msgstr "Mostrar iconos"
+
+msgctxt "#31128"
+msgid "Contributors"
+msgstr "Colaboradores"
+
+msgctxt "#31129"
+msgid "General settings applying to all areas of the skin."
+msgstr "Los ajustes generales aplican a todas las áreas del skin."
+
+msgctxt "#31130"
+msgid "Main menu-related settings: Configure the home screen to your likings."
+msgstr "Ajustes relativos al menú principal: configure la pantalla principal a su gusto."
+
+msgctxt "#31131"
+msgid "Choose skin fanart pack"
+msgstr "Elegir pack de fanart de skin"
+
+msgctxt "#31132"
+msgid "Select Program"
+msgstr "Elija Programa"
+
+msgctxt "#31133"
+msgid "Select Resolution"
+msgstr "Seleccionar Resolución"
+
+msgctxt "#31134"
+msgid "Remaining"
+msgstr "Restante"
+
+msgctxt "#31135"
+msgid "Binary"
+msgstr "Binario"
+
+msgctxt "#31136"
+msgid "Click here to see latest changes..."
+msgstr "Pulse aquí para ver los cambios más recientes..."
+
+#. Label to show PVR info page
+msgctxt "#31137"
+msgid "PVR"
+msgstr "PVR"
+
+#. Label to show player info page
+msgctxt "#31138"
+msgid "Player"
+msgstr "Reproductor"
+
+#. Label to show video decoder name
+msgctxt "#31139"
+msgid "Video decoder"
+msgstr "Decodificador de vídeo"
+
+#. Label to show the video pixel format
+msgctxt "#31140"
+msgid "Pixel format"
+msgstr "Formato de Píxel"
+
+msgctxt "#31141"
+msgid "Changes for version"
+msgstr "Cambios para versión"
+
+msgctxt "#31142"
+msgid "Play speed"
+msgstr "Velocidad de reproducción"
+
+msgctxt "#31143"
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
+msgstr "Aún no se ha ajustado el PVR. Para usar PVR, elige un add-on de cliente PVR y configúralo. Por favor, visita http://kodi.wiki/view/PVR para obtener más información."
+
+msgctxt "#31144"
+msgid "Enter add-on browser"
+msgstr "Entrar en el navegador de add-ons"
+
+msgctxt "#31145"
+msgid "Search add-ons"
+msgstr "Buscar add-ons"
+
+msgctxt "#31146"
+msgid "In cinemas"
+msgstr "En cines"
+
+msgctxt "#31147"
+msgid "In cinemas soon"
+msgstr "En cines próximamente"
+
+msgctxt "#31148"
+msgid "Categories"
+msgstr "Categorías"
+
+msgctxt "#31149"
+msgid "Select genre fanart pack"
+msgstr "Elegir pack de fanart para los géneros"
+
+msgctxt "#31150"
+msgid "Origin"
+msgstr "Origen"
+
+msgctxt "#31151"
+msgid "Unwatched music videos"
+msgstr "Vídeos musicales no vistos"
+
+msgctxt "#31152"
+msgid "Random music videos"
+msgstr "Vídeos musicales aleatorios"
+
+msgctxt "#31153"
+msgid "You do not have any add-ons of this type installed. Enter the add-on browser to download add-ons created by our community."
+msgstr "No tiene ningun Add-on de este tipo instalado. Visite nuestro navegador de Add-ons para descargar alguno creado por nuestra comunidad."
+
+msgctxt "#31154"
+msgid "Press OK to switch between locations"
+msgstr "Pulse OK para cambiar entre ubicaciones"
+
+msgctxt "#31155"
+msgid "No bookmarks created yet."
+msgstr "No se han creado marcadores aún."
+
+msgctxt "#31156"
+msgid "Choose background pattern"
+msgstr "Elegir patrón del fondo"
+
+msgctxt "#31157"
+msgid "Edit categories"
+msgstr "Editar categorías"
+
+msgctxt "#31158"
+msgid "Touch mode"
+msgstr "Modo táctil"
+
+msgctxt "#31159"
+msgid "Artwork"
+msgstr "Ilustraciones"
+
+msgctxt "#31160"
+msgid "Show media flags"
+msgstr "Mostrar indicadores de contenido"
+
+msgctxt "#31161"
+msgid "Numeric pad"
+msgstr "Teclado numérico"
+
+msgctxt "#31162"
+msgid "Play your personal games or download one of the many game add-ons from the official repository."
+msgstr "Juegue a sus juegos o descargue alguno de los múltiples add-ons del repositorio oficial."
+
+msgctxt "#31163"
+msgid "Show Fanart background"
+msgstr "Mostrar fondo fanart"
+
+#. Choose profile identifier
+msgctxt "#31164"
+msgid "Choose kind of profile identification"
+msgstr "Elegir el tipo de identificación de perfil"
+
+#. Label for the kind of profile identification
+msgctxt "#31165"
+msgid "Profile name"
+msgstr "Nombre de perfil"
+
+#. Label for the kind of profile identification
+msgctxt "#31166"
+msgid "Profile avatar"
+msgstr "Avatar de perfil"
+
+#. Label of a setting
+msgctxt "#31167"
+msgid "Animate background"
+msgstr "Animar fondo"
+
+#. Label of a setting
+msgctxt "#31168"
+msgid "Show posters instead of thumbs for musicvideos"
+msgstr "Mostrar carteles en lugar de miniaturas para vídeos musicales"
+
+#. Description label for skin settings area
+msgctxt "#31169"
+msgid "Artwork related settings."
+msgstr "Ajustes relacionados con el arte."
+
+#. Label for OSD settings category
+msgctxt "#31170"
+msgid "On screen display"
+msgstr "Información en pantalla"
+
+#. Helper text for the label of OSD settings category
+msgctxt "#31171"
+msgid "On screen display (OSD) related settings"
+msgstr "Ajustes relacionados con la Información en pantalla (OSD)"
+
+#. Setting Automatically close video OSD
+msgctxt "#31172"
+msgid "Automatically close video OSD"
+msgstr "Cerrar automáticamente OSD de vídeo"
+
+#. Setting auto close time for video osd
+msgctxt "#31173"
+msgid "Video OSD autoclose time (seconds)"
+msgstr "Tiempo para cerrar OSD de Vídeo (segundos)"
+
+#. Setting to control what happens when clicking a music album on the home screen
+msgctxt "#31174"
+msgid "Default select action for albums on the home screen"
+msgstr "Acción por defecto al elegir álbumes en la pantalla inicial"
+
+#. Setting to control what happens when clicking a TV show on the home screen
+msgctxt "#31175"
+msgid "Default select action for TV shows on the home screen"
+msgstr "Acción por defecto al seleccionar series de TV en la pantalla inicial"
+
+#. Setting to control what happens when clicking a movie set on the home screen
+msgctxt "#31176"
+msgid "Default select action for movie sets on the home screen"
+msgstr "Acción por defecto al seleccionar películas en la pantalla inicial"
+
+# empty strings from id 31170 to 31599
+#. Label to show the video codec name
+msgctxt "#31600"
+msgid "Video codec"
+msgstr "Códec de vídeo"
+
+#. Label to show the video resolution
+msgctxt "#31601"
+msgid "Video resolution"
+msgstr "Resolución de Vídeo"
+
+#. Label to show the video aspect
+msgctxt "#31602"
+msgid "Video aspect"
+msgstr "Aspecto de vídeo"
+
+#. Label to show the video bitrate
+msgctxt "#31603"
+msgid "Video bitrate"
+msgstr "Tasa de bits de vídeo"
+
+#. Label to show the audio codec name
+msgctxt "#31604"
+msgid "Audio codec"
+msgstr "Códec de audio"
+
+#. Label to show the number of audio channels
+msgctxt "#31605"
+msgid "Audio channels"
+msgstr "Canales de audio"
+
+#. Label to show the audio bitrate
+msgctxt "#31606"
+msgid "Audio bitrate"
+msgstr "Tasa de bits de audio"
+
+#. Label to show the screen resolution
+msgctxt "#31607"
+msgid "Screen resolution"
+msgstr "Resolución de pantalla"
+
+#. Label to show the system rendering speed
+msgctxt "#31608"
+msgid "System rendering speed"
+msgstr "Velocidad de renderizado del sistema"
+
+#. Label to show the system CPU usage
+msgctxt "#31609"
+msgid "System CPU usage"
+msgstr "Uso de CPU del sistema"
+
+#. Label to show the media (metadata) info page
+msgctxt "#31610"
+msgid "Media"
+msgstr "Contenido"
+
+#. Label to show the system info page
+msgctxt "#31611"
+msgid "System"
+msgstr "Sistema"
+
+#~ msgctxt "#31612"
+#~ msgid "Add version"
+#~ msgstr "Añadir versión"
+
+#~ msgctxt "#31613"
+#~ msgid "Add extras"
+#~ msgstr "Añadir extras"
+
+#~ msgctxt "#31614"
+#~ msgid "Set default"
+#~ msgstr "Configurar por defecto"
+
+#~ msgctxt "#31615"
+#~ msgid "Extras"
+#~ msgstr "Extras"
+
+#~ msgctxt "#31059"
+#~ msgid "Select + X"
+#~ msgstr "Select + X"
+
+#~ msgctxt "#31060"
+#~ msgid "Select + Start"
+#~ msgstr "Select + Start"
+
+#~ msgctxt "#31137"
+#~ msgid "PVR info"
+#~ msgstr "Información de PVR"
+
+#~ msgctxt "#31138"
+#~ msgid "Player process info"
+#~ msgstr "Información de procesos del Reproductor"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#32100"
+msgid "Display mode"
+msgstr "Modo de pantalla"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#32101"
+msgid "EOTF & Gamut"
+msgstr "EOTF y gama"
+
+#: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
+msgctxt "#32200"
+msgid "Movies"
+msgstr "Películas"
+
+#: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
+msgctxt "#32201"
+msgid "TV Shows"
+msgstr "Series"
+
+#: /xml/Includes_Lumen.xml
+#. search field placeholder
+msgctxt "#32202"
+msgid "Movies and TV shows"
+msgstr "Películas y series"
+
+#: /xml/Includes_Lumen.xml
+#. episode download state
+msgctxt "#32203"
+msgid "Downloaded"
+msgstr "Descargado"
+
+#: /xml/Includes_Lumen.xml
+#. episode download state
+msgctxt "#32204"
+msgid "Downloading"
+msgstr "Descargando"
+
+#: /xml/Includes_Lumen.xml
+#. episode download state
+msgctxt "#32205"
+msgid "Queued"
+msgstr "En cola"
+
+#: /xml/Includes_Lumen.xml
+#. episode download state
+msgctxt "#32206"
+msgid "Download failed"
+msgstr "Error al descargar"
+
+#: /xml/Includes_Lumen.xml, /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32207"
+msgid "Watched"
+msgstr "Visto"
+
+#: /xml/Includes_Lumen.xml, /xml/Custom_1154_LumenMovie.xml
+#. after a percentage, as in "40% watched"
+msgctxt "#32208"
+msgid "watched"
+msgstr "visto"
+
+#: /xml/Includes_Lumen.xml, /xml/script-lumen-sources.xml
+msgctxt "#32209"
+msgid "Play"
+msgstr "Reproducir"
+
+#. Minutes, after a number
+msgctxt "#32210"
+msgid "min"
+msgstr "min"
+
+#: /xml/Includes_Lumen.xml
+#. followed by the search text in quotes
+msgctxt "#32211"
+msgid "No results for"
+msgstr "Sin resultados para"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page
+msgctxt "#32212"
+msgid "Nothing to pick yet: the rows on the Home tabs are still loading."
+msgstr "Aún no hay nada que elegir: las filas de Inicio siguen cargando."
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page
+msgctxt "#32213"
+msgid "Open"
+msgstr "Abrir"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page, roll the dice again
+msgctxt "#32214"
+msgid "Roll again"
+msgstr "Volver a tirar"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page row
+msgctxt "#32215"
+msgid "Picks for you"
+msgstr "Elegidos para ti"
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#32216"
+msgid "In My List"
+msgstr "En Mi lista"
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#32217"
+msgid "My List"
+msgstr "Mi lista"
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#32218"
+msgid "Mark as unwatched"
+msgstr "Marcar como no visto"
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#32219"
+msgid "Mark as watched"
+msgstr "Marcar como visto"
+
+#: /xml/Includes_Lumen.xml
+#. Downloads page
+msgctxt "#32220"
+msgid "Pause downloads"
+msgstr "Pausar descargas"
+
+#: /xml/Includes_Lumen.xml
+#. Downloads page
+msgctxt "#32221"
+msgid "Resume downloads"
+msgstr "Reanudar descargas"
+
+#: /xml/Includes_Lumen.xml
+#. Downloads page
+msgctxt "#32222"
+msgid "No downloads yet. Use Download on a movie or episode page, or the season button on a show page."
+msgstr "Aún no hay descargas. Usa Descargar en la página de una película o episodio, o el botón de temporada en la de una serie."
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+#. before the director
+msgctxt "#32223"
+msgid "Directed by"
+msgstr "Dirección"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+#. before the writer
+msgctxt "#32224"
+msgid "Written by"
+msgstr "Guion"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32225"
+msgid "Search online"
+msgstr "Buscar en línea"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml, /xml/script-lumen-sources.xml
+msgctxt "#32226"
+msgid "Download"
+msgstr "Descargar"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32227"
+msgid "Delete download"
+msgstr "Borrar descarga"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32228"
+msgid "Find more subtitles"
+msgstr "Buscar más subtítulos"
+
+#: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32229"
+msgid "Cast & Crew"
+msgstr "Reparto y equipo"
+
+#: /xml/Custom_1151_LumenEpisodeMenu.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#32230"
+msgid "Go to show"
+msgstr "Ir a la serie"
+
+#: /xml/Custom_1150_LumenShow.xml
+#. season letter, as in S1 · E2
+msgctxt "#32231"
+msgid "S"
+msgstr "T"
+
+#: /xml/Custom_1150_LumenShow.xml
+#. episode letter, as in S1 · E2
+msgctxt "#32232"
+msgid "E"
+msgstr "E"
+
+#: /xml/Custom_1153_LumenList.xml
+#. after a count, as in "40 titles"
+msgctxt "#32233"
+msgid "titles"
+msgstr "títulos"
+
+#: /xml/progress_media.xml
+msgctxt "#32234"
+msgid "Finding sources"
+msgstr "Buscando fuentes"
+
+#: /xml/progress_media.xml
+#. number of sources found
+msgctxt "#32235"
+msgid "Found"
+msgstr "Encontradas"
+
+#: /xml/progress_media.xml
+msgctxt "#32236"
+msgid "Back to cancel"
+msgstr "Atrás para cancelar"
+
+#: /xml/script-lumen-sources.xml
+#. filter
+msgctxt "#32237"
+msgid "Cached only"
+msgstr "Solo en caché"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#32238"
+msgid "No sources in this filter."
+msgstr "No hay fuentes con este filtro."
+
+#: /xml/script-lumen-sources.xml
+#. heading
+msgctxt "#32239"
+msgid "SOURCE"
+msgstr "FUENTE"
+
+#: /xml/script-lumen-sources.xml
+#. heading
+msgctxt "#32240"
+msgid "INSIDE THE FILE"
+msgstr "DENTRO DEL ARCHIVO"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#32241"
+msgid "Size"
+msgstr "Tamaño"
+
+#: /xml/script-lumen-sources.xml
+#. where the source comes from
+msgctxt "#32242"
+msgid "From"
+msgstr "Origen"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#32243"
+msgid "Video"
+msgstr "Video"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#32244"
+msgid "Audio"
+msgstr "Audio"
+
+#: /xml/script-lumen-sources.xml
+#. the scraper that found the source
+msgctxt "#32245"
+msgid "Found by"
+msgstr "Hallada por"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#32246"
+msgid "Status"
+msgstr "Estado"
+
+#: /xml/script-lumen-sources.xml
+#. button
+msgctxt "#32247"
+msgid "More"
+msgstr "Más"
+
+#: /xml/SkinSettings.xml
+#. category
+msgctxt "#32300"
+msgid "General"
+msgstr "General"
+
+#: /xml/SkinSettings.xml
+#. category
+msgctxt "#32301"
+msgid "Rows"
+msgstr "Filas"
+
+#: /xml/SkinSettings.xml
+#. category
+msgctxt "#32302"
+msgid "Surprise"
+msgstr "Sorpresa"
+
+#: /xml/SkinSettings.xml
+#. category
+msgctxt "#32303"
+msgid "Playback"
+msgstr "Reproducción"
+
+#: /xml/SkinSettings.xml
+#. category and setting
+msgctxt "#32304"
+msgid "Downloads"
+msgstr "Descargas"
+
+#: /xml/SkinSettings.xml
+#. window title
+msgctxt "#32305"
+msgid "Lumen settings"
+msgstr "Ajustes de Lumen"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32306"
+msgid "Lumen's settings. Kodi's own are under Settings in the gear menu."
+msgstr "Ajustes de Lumen. Los de Kodi están en Ajustes, en el menú del engranaje."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32310"
+msgid "Language"
+msgstr "Idioma"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32311"
+msgid "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish."
+msgstr "Lumen usa el idioma de Kodi. Español (México) pone en español Lumen, sus títulos y sinopsis, y los menús de Kodi."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32312"
+msgid "Start on"
+msgstr "Iniciar en"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32313"
+msgid "The page Lumen opens on when Kodi starts."
+msgstr "La página en la que abre Lumen al iniciar Kodi."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32314"
+msgid "Display mode"
+msgstr "Modo de pantalla"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32315"
+msgid "Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices."
+msgstr "Normal: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero: imágenes y efectos más livianos para equipos poco potentes."
+
+#: /xml/Includes_LumenSettings.xml
+#. display mode
+msgctxt "#32316"
+msgid "Lite"
+msgstr "Ligero"
+
+#: /xml/Includes_LumenSettings.xml
+#. display mode
+msgctxt "#32317"
+msgid "Regular"
+msgstr "Normal"
+
+#: /xml/SkinSettings.xml
+msgctxt "#32318"
+msgid "Show clock"
+msgstr "Mostrar reloj"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32319"
+msgid "The time in the top bar, next to the settings gear."
+msgstr "La hora en la barra superior, junto al engranaje de ajustes."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32320"
+msgid "Show the Surprise tab"
+msgstr "Mostrar la pestaña Sorpresa"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32321"
+msgid "The dice tab in the top bar, which picks a movie or show for you."
+msgstr "La pestaña del dado en la barra superior, que elige una película o serie por ti."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32322"
+msgid "Zoom on focus"
+msgstr "Zoom al enfocar"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32323"
+msgid "The focused card grows a little. Lite mode never zooms."
+msgstr "La tarjeta enfocada crece un poco. El modo Ligero nunca hace zoom."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32324"
+msgid "Top 10 rank numbers"
+msgstr "Números del Top 10"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32325"
+msgid "The big 1 to 10 numbers on the Top 10 rows."
+msgstr "Los números grandes del 1 al 10 en las filas Top 10."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32326"
+msgid "Slide animations"
+msgstr "Animaciones deslizantes"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32327"
+msgid "Windows slide in and out instead of fading."
+msgstr "Las ventanas entran y salen deslizándose en vez de desvanecerse."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32328"
+msgid "Manage rows"
+msgstr "Administrar filas"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32329"
+msgid "Choose which lists appear on the Movies and TV Shows pages, and their order."
+msgstr "Elige qué listas aparecen en las páginas Películas y Series, y su orden."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32330"
+msgid "Refresh lists now"
+msgstr "Actualizar listas ahora"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32331"
+msgid "Fetch every row from MDBList right away."
+msgstr "Trae todas las filas de MDBList de inmediato."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32332"
+msgid "Titles per row"
+msgstr "Títulos por fila"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32333"
+msgid "How many titles a row shows before its \"See all\" card. Automatic: 20 in Lite mode, 40 in Regular."
+msgstr "Cuántos títulos muestra una fila antes de su tarjeta \"Ver todo\". Automático: 20 en modo Ligero, 40 en Normal."
+
+#: /xml/Includes_LumenSettings.xml
+#. titles per row
+msgctxt "#32334"
+msgid "Automatic"
+msgstr "Automático"
+
+#: /xml/SkinSettings.xml
+msgctxt "#32335"
+msgid "Refresh lists every"
+msgstr "Actualizar listas cada"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32336"
+msgid "How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh."
+msgstr "Cada cuánto se vuelven a traer las filas de listas. Seguir viendo, Mi lista y las filas basadas en lo que ves se actualizan de todos modos tras cada reproducción. Un valor nuevo aplica desde la próxima actualización."
+
+#: /xml/Includes_LumenSettings.xml
+#. after a number, as in "6 hours"
+msgctxt "#32337"
+msgid "hours"
+msgstr "horas"
+
+#: /xml/SkinSettings.xml
+msgctxt "#32338"
+msgid "Sync watch history to MDBList"
+msgstr "Sincronizar historial con MDBList"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32339"
+msgid "Send MDBList the plays POV recorded only on this device."
+msgstr "Envía a MDBList lo que POV registró como visto solo en este equipo."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32340"
+msgid "Skip titles I have watched"
+msgstr "Omitir títulos que ya vi"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32341"
+msgid "Leave out movies you have seen and shows you have started."
+msgstr "Deja fuera las películas que ya viste y las series que ya empezaste."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32342"
+msgid "Minimum rating"
+msgstr "Calificación mínima"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32343"
+msgid "The TMDb rating a pick needs. If too few titles qualify, it goes half a point lower."
+msgstr "La calificación de TMDb que necesita una elección. Si muy pocos títulos califican, baja medio punto."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32344"
+msgid "Hide player controls automatically"
+msgstr "Ocultar controles automáticamente"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32345"
+msgid "Close the on-screen controls during playback after a few seconds without a key press."
+msgstr "Cierra los controles en pantalla durante la reproducción tras unos segundos sin presionar teclas."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32346"
+msgid "Hide after"
+msgstr "Ocultar después de"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32347"
+msgid "Seconds without a key press before the player controls close."
+msgstr "Segundos sin presionar teclas antes de que se cierren los controles."
+
+#: /xml/Includes_LumenSettings.xml
+#. after a number, as in "4 seconds"
+msgctxt "#32348"
+msgid "seconds"
+msgstr "segundos"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32349"
+msgid "Off hides the Downloads tab and every download option. Files already downloaded stay."
+msgstr "Apagado oculta la pestaña Descargas y todas las opciones de descarga. Los archivos ya descargados se conservan."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32350"
+msgid "Spanish subtitles"
+msgstr "Subtítulos en español"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32351"
+msgid "Look for Spanish subtitles once a download finishes (through a4kSubtitles)."
+msgstr "Busca subtítulos en español al terminar una descarga (con a4kSubtitles)."
+
+#: /xml/SkinSettings.xml
+msgctxt "#32352"
+msgid "Preferred Spanish"
+msgstr "Español preferido"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32353"
+msgid "Which Spanish comes first and plays by default. The other is kept too when found."
+msgstr "Qué español va primero y se usa por defecto. El otro también se guarda si se encuentra."
+
+#: /xml/Includes_LumenSettings.xml
+#. Spanish variant
+msgctxt "#32354"
+msgid "Spain"
+msgstr "España"
+
+#: /xml/Includes_LumenSettings.xml
+#. Spanish variant
+msgctxt "#32355"
+msgid "Latin American"
+msgstr "Latinoamericano"
+
+#: /xml/SkinSettings.xml
+msgctxt "#32356"
+msgid "Keep free space"
+msgstr "Reservar espacio libre"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#32357"
+msgid "New downloads are refused if they would leave less than this free on the disk."
+msgstr "Se rechazan descargas nuevas que dejarían en el disco menos espacio libre que esto."
+
+msgctxt "#32248"
+msgid "Resume"
+msgstr "Continuar"

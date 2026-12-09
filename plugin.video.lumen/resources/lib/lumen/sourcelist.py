@@ -25,6 +25,7 @@ import xbmc
 import xbmcgui
 
 from lumen import paths
+from lumen.lang import t
 
 CHECK_AFTER = 1.0
 CACHE = os.path.join(paths.STATE, 'srccheck.json')
@@ -64,8 +65,8 @@ def describe(item, meta):
 	"""Row and panel texts for one POV result."""
 	name = item.get('name') or item.get('display_name') or ''
 	low = re.sub(r'[._\s]+', '.', name.lower())
-	tags = {t.strip() for t in re.sub(r'\[/?[a-z]+\]', '', (item.get('extraInfo') or '').upper()).split('|')}
-	both = low + '.' + '.'.join(t.lower().replace(' ', '.') for t in tags)
+	tags = {tag.strip() for tag in re.sub(r'\[/?[a-z]+\]', '', (item.get('extraInfo') or '').upper()).split('|')}
+	both = low + '.' + '.'.join(tag.lower().replace(' ', '.') for tag in tags)
 
 	service = next((label for pat, label in SERVICES if _has(pat, low)), '')
 	if 'REMUX' in tags or _has('remux', low):
@@ -137,7 +138,7 @@ def describe(item, meta):
 			if tag in tags:
 				channels = value
 				break
-	audio_full = ('%s %s' % (audio, channels)).strip() if audio else (channels and 'Audio %s' % channels)
+	audio_full = ('%s %s' % (audio, channels)).strip() if audio else (channels and t('Audio %s') % channels)
 	multi = 'MULTI-LANG' in tags or _has(r'multi|dual', low)
 
 	group = ''
@@ -157,20 +158,20 @@ def describe(item, meta):
 	pack = item.get('package') in ('true', 'show', 'season')
 	tile_sub = (service or {'Remux': 'REMUX', 'Blu-ray': 'BLU-RAY', 'WEB-DL': 'WEB', 'WEBRip': 'WEB', 'WEB': 'WEB',
 	                        'HDTV': 'TV', 'DVD': 'DVD', 'CAM': 'CAM'}.get(kind, '')).upper()
-	l1 = [p for p in ('Season pack' if pack and item.get('package') == 'season' else 'Pack' if pack else '', kind, hdr,
-	                  codec, audio_full, 'Multi-language' if multi else '') if p]
+	l1 = [p for p in (t('Season pack') if pack and item.get('package') == 'season' else t('Pack') if pack else '', kind, hdr,
+	                  codec, audio_full, t('Multi-language') if multi else '') if p]
 	size = item.get('size') or 0
 	try:
 		size = float(size)
 	except (TypeError, ValueError):
 		size = 0
 	size_label = ('%.1f GB' % size if size >= 1 else '%d MB' % round(size * 1024)) if size else (item.get('size_label') or '')
-	where = ' '.join(p for p in (service, kind) if p) or 'Unknown source'
+	where = ' '.join(p for p in (service, kind) if p) or t('Unknown source')
 	return {
 		'quality': quality, 'bucket': bucket, 'tile_q': {'4K': '4K'}.get(quality, quality if quality in ('1080p', '720p') else quality.upper()),
-		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or 'Video'), 'l2': ' · '.join(p for p in (group, short) if p),
-		'size': size_label, 'size_gb': size, 'from': where + (', by %s' % group if group else ''),
-		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': (audio_full or '—') + (', multi-language' if multi else ''),
+		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or t('Video')), 'l2': ' · '.join(p for p in (group, short) if p),
+		'size': size_label, 'size_gb': size, 'from': t('%s, by %s') % (where, group) if group else where,
+		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': t('%s, multi-language') % (audio_full or '—') if multi else (audio_full or '—'),
 		'pack': pack}
 
 
@@ -182,22 +183,27 @@ def cache_state(item):
 	if sp == 'external':
 		if 'Uncached' in cp:
 			seeds = item.get('seeders')
-			return 'uncached', 'Not cached on %s%s' % (debrid, ' (%s seeders)' % seeds if isinstance(seeds, int) else '')
+			if isinstance(seeds, int):
+				return 'uncached', t('Not cached on %s (%d seeders)') % (debrid, seeds)
+			return 'uncached', t('Not cached on %s') % debrid
 		if 'Unchecked' in cp:
-			return 'unchecked', 'Not checked on %s yet' % debrid
+			return 'unchecked', t('Not checked on %s yet') % debrid
 		if cp:
-			return 'cached', 'Cached on %s' % debrid
-		return 'direct', 'Direct link'
+			return 'cached', t('Cached on %s') % debrid
+		return 'direct', t('Direct link')
 	if sp == 'aiostreams':
-		return ('cached', 'Cached on %s' % debrid) if item.get('cached') else ('direct', (item.get('source') or 'Stream').title())
+		return ('cached', t('Cached on %s') % debrid) if item.get('cached') else ('direct', (item.get('source') or 'Stream').title())
 	if sp in ('rd_cloud', 'ad_cloud', 'pm_cloud', 'tb_cloud', 'oc_cloud'):
-		return 'cloud', 'In your cloud'
-	return 'direct', 'Local' if sp == 'folders' else (item.get('source') or 'Direct').title()
+		return 'cloud', t('In your cloud')
+	return 'direct', t('Local') if sp == 'folders' else ((item.get('source') or '').title() or t('Direct'))
 
 
 def provider_name(item):
 	p = item.get('provider') or item.get('scrape_provider') or ''
-	return PROVIDERS.get(p.lower(), p.replace('_', ' ').title())
+	name = PROVIDERS.get(p.lower())
+	if name == 'Your cloud':
+		return t('Your cloud')
+	return name or p.replace('_', ' ').title()
 
 
 def _file_key(item):
@@ -288,7 +294,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.cache = _load_cache()
 		for row in self.rows:  # checked on an earlier visit: it resolved then, so it was cached
 			if row['state'] == 'unchecked' and self.cache.get(check_key(row, self.meta)):
-				row['state'], row['status'] = 'cached', 'Cached on %s' % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+				row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
 		self.selected = (None, '')
 		self.filter = None
 		self.cached_only = any(r['state'] == 'uncached' for r in self.rows)  # hides only what is known uncached
@@ -310,23 +316,26 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.setProperty('src.fanart', m.get('fanart') or '')
 		self.setProperty('src.show', (m.get('title') or '') if episode else str(m.get('year') or ''))
 		self.setProperty('src.title', (m.get('ep_name') or m.get('title') or '') if episode else (m.get('title') or ''))
-		parts = ['%d source%s' % (len(self.rows), '' if len(self.rows) == 1 else 's')]
+		parts = [t('1 source') if len(self.rows) == 1 else t('%d sources') % len(self.rows)]
 		per = {}  # cached rows per debrid service, in POV's priority order (its first rows come first)
 		for r in self.rows:
 			if r['state'] in ('cached', 'cloud'):
-				name = DEBRIDS.get(r['item'].get('debrid'), '') if r['state'] == 'cached' else 'your cloud'
+				name = DEBRIDS.get(r['item'].get('debrid'), '') if r['state'] == 'cached' else t('your cloud')
 				per[name] = per.get(name, 0) + 1
 		for i, (name, n) in enumerate(per.items()):
-			parts.append('%d %s%s' % (n, 'cached' if i == 0 else '', ' on %s' % name if name else '') if i == 0 else '%d on %s' % (n, name or 'debrid'))
+			if i == 0:
+				parts.append(t('%d cached on %s') % (n, name) if name else t('%d cached') % n)
+			else:
+				parts.append(t('%d on %s') % (n, name or 'debrid'))
 		try:
-			parts.append('found in %.1f s' % float(m.get('scrape_time')))
+			parts.append(t('found in %.1f s') % float(m.get('scrape_time')))
 		except (TypeError, ValueError):
 			pass
-		lead = 'Season %s · Episode %s' % (m.get('season'), m.get('episode')) if episode else ''
+		lead = t('Season %s · Episode %s') % (m.get('season'), m.get('episode')) if episode else ''
 		self.setProperty('src.lead', lead)
 		self.setProperty('src.meta', '   ·   '.join(parts))
-		self.setProperty('src.mode', 'Choose a source to download' if self.dl_mode else '')
-		label = {'season': 'Download season', '': '▶  Play'}.get(self.dl_mode, 'Download')
+		self.setProperty('src.mode', t('Choose a source to download') if self.dl_mode else '')
+		label = {'season': t('Download season'), '': '▶  ' + t('Play')}.get(self.dl_mode, t('Download'))
 		self.getControl(PRIMARY).setLabel(label)
 		self.setProperty('src.dl_mode', '1' if self.dl_mode else '')
 
@@ -339,7 +348,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		base = [r for r in self.rows if not (self.cached_only and r['state'] == 'uncached' and not r.get('found_uncached'))]
 		for cid, bucket in CHIPS.items():
 			n = len(base) if bucket is None else sum(1 for r in base if r['bucket'] == bucket)
-			name = 'All' if bucket is None else bucket
+			name = t('All') if bucket is None else bucket
 			self.setProperty('src.chip.%d' % cid, ('%s  [COLOR 80A0A0A8]%d[/COLOR]' % (name, n)) if n or bucket is None else '')
 		if self.filter and not any(r['bucket'] == self.filter for r in base):
 			self.filter = None
@@ -357,11 +366,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self.setFocusId(LIST)
 
 	def _listitem(self, row):
-		li = xbmcgui.ListItem(row.get('l1') or 'Search all providers')
+		li = xbmcgui.ListItem(row.get('l1') or t('Search all providers'))
 		row['li'] = li
 		if row.get('full'):
-			li.setProperties({'full': '1', 'l1': 'Search all providers', 'l2': 'These are only your cloud and quick results',
-			                  'tile_q': '…', 'section': 'More'})
+			li.setProperties({'full': '1', 'l1': t('Search all providers'), 'l2': t('These are only your cloud and quick results'),
+			                  'tile_q': '…', 'section': t('More')})
 			return li
 		li.setProperties(self._row_props(row))
 		self._show_check(row)
@@ -370,11 +379,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def _row_props(self, row):
 		n = len(row['providers'])
 		cached = row['state'] in ('cached', 'cloud')
-		section = {'cached': 'cached', 'cloud': 'in your cloud', 'unchecked': 'not checked yet', 'uncached': 'not cached'}
+		section = {'cached': t('cached'), 'cloud': t('in your cloud'), 'unchecked': t('not checked yet'), 'uncached': t('not cached')}
 		return {
 			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'l2': row['l2'], 'size': row['size'],
 			'prov': DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else ''),
-			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], 'direct')),
+			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], t('direct'))),
 			'fname': row['item'].get('name') or '', 'f_size': row['size'] or '—', 'f_from': row['from'],
 			'f_video': row['video'], 'f_audio': row['audio'],
 			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''), 'f_status': row['status']}
@@ -385,20 +394,20 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			return
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
 		if row['state'] not in CHECKABLE:
-			props = {'es': '', 'chk': 'uncached', 'chk_head': 'Not cached' if row['state'] == 'uncached' else 'Nothing to check',
-			         'chk_l1': 'There is no file to look inside until it is.' if row['state'] == 'uncached' else '', 'chk_l2': ''}
+			props = {'es': '', 'chk': 'uncached', 'chk_head': t('Not cached') if row['state'] == 'uncached' else t('Nothing to check'),
+			         'chk_l1': t('There is no file to look inside until it is.') if row['state'] == 'uncached' else '', 'chk_l2': ''}
 		elif row.get('checking'):
-			props = {'es': 'checking', 'chk': 'checking', 'chk_head': 'Checking subtitles…', 'chk_l1': '', 'chk_l2': ''}
+			props = {'es': 'checking', 'chk': 'checking', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
 		elif res:
 			state = res['state']
 			if state in ('yes', 'no', 'forced'):
 				props = {'es': 'yes' if state == 'yes' else 'no', 'chk': state, 'chk_head': res['heading'],
-				         'chk_l1': ('Also: ' + res['other']) if res.get('other') and res['other'] != 'No subtitles inside' else res.get('other', ''),
-				         'chk_l2': ('Audio: ' + res['audio']) if res.get('audio') else ''}
+				         'chk_l1': (t('Also: %s') % res['other']) if res.get('other') and res['other'] not in ('No subtitles inside', t('No subtitles inside')) else res.get('other', ''),
+				         'chk_l2': (t('Audio: %s') % res['audio']) if res.get('audio') else ''}
 			else:
 				props = {'es': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
 		else:
-			props = {'es': '', 'chk': 'waiting', 'chk_head': 'Checking subtitles…', 'chk_l1': '', 'chk_l2': ''}
+			props = {'es': '', 'chk': 'waiting', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
 		li.setProperties(props)
 
 	# the 1-second check
@@ -426,27 +435,27 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def _check(self, row, again=False):
 		row['checking'] = True
 		self._show_check(row)
-		t = time.time()
+		started = time.time()
 		try:
 			link = self._resolve(row)
 			if not link and row['state'] == 'unchecked':
-				res = {'state': 'uncached', 'heading': 'Not cached', 'detail': '%s doesn\'t have this file ready.' % DEBRIDS.get(row['item'].get('debrid'), 'The debrid service')}
+				res = {'state': 'uncached', 'heading': t('Not cached'), 'detail': t('%s doesn\'t have this file ready.') % DEBRIDS.get(row['item'].get('debrid'), t('The debrid service'))}
 			elif not link:
 				disc = re.search(r'(?i)blu-?ray[ ._-]?disc|\bbdmv\b|\bm2ts\b|\bbd(?:25|50|66|100)\b|\biso\b|complete[ ._-]bluray', row['item'].get('name') or '')
-				res = {'state': 'error', 'heading': 'Can\'t be played',
-				       'detail': 'It is a Blu-ray disc copy, which POV can\'t play.' if disc else 'POV couldn\'t get a playable file from it.'}
+				res = {'state': 'error', 'heading': t('Can\'t be played'),
+				       'detail': t('It is a Blu-ray disc copy, which POV can\'t play.') if disc else t('POV couldn\'t get a playable file from it.')}
 			else:
 				from lumen import probe
 				res = probe.check(link)
 		except Exception as e:
 			log('check failed: %r' % e, xbmc.LOGWARNING)
-			res = {'state': 'error', 'heading': 'Couldn\'t check this source', 'detail': str(e)[:120]}
+			res = {'state': 'error', 'heading': t('Couldn\'t check this source'), 'detail': str(e)[:120]}
 		row['checking'] = False
 		row['check'] = res
 		if res['state'] == 'uncached':  # the check was also the cache check
 			row['state'], row['status'], row['found_uncached'] = 'uncached', res['detail'], True
 		elif row['state'] == 'unchecked':
-			row['state'], row['status'] = 'cached', 'Cached on %s' % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+			row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
 		if row.get('li') is not None:
 			row['li'].setProperties(self._row_props(row))
 		if res['state'] in ('error', 'uncached'):
@@ -456,7 +465,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			with self.lock:
 				self.cache[check_key(row, self.meta)] = res
 				_save_cache(self.cache)
-		log('%s: %s (%.1f s)' % (row['item'].get('name'), res['heading'], time.time() - t))
+		log('%s: %s (%.1f s)' % (row['item'].get('name'), res['heading'], time.time() - started))
 		self._show_check(row)
 
 	def _resolve(self, row):
@@ -486,9 +495,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			return self.close()
 		item = dict(row['item'])
 		if row['state'] == 'uncached' and str(item.get('url', '')).startswith('magnet'):
-			if xbmcgui.Dialog().yesno('Not cached', 'This torrent isn\'t ready on %s yet. Add it to your cloud so it starts '
-			                          'downloading there?' % DEBRIDS.get(item.get('debrid'), 'your debrid service'),
-			                          nolabel='Back', yeslabel='Add to cloud'):
+			if xbmcgui.Dialog().yesno(t('Not cached'), t('This torrent isn\'t ready on %s yet. Add it to your cloud so it starts '
+			                          'downloading there?') % DEBRIDS.get(item.get('debrid'), t('your debrid service')),
+			                          nolabel=t('Back'), yeslabel=t('Add to cloud')):
 				from modules.debrid import Source
 				Source(item, self.meta).manual_add_magnet_to_cloud()
 			return
@@ -518,16 +527,16 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		episode = self.meta.get('mediatype') == 'episode'
 		options = []
 		if row['state'] in CHECKABLE:
-			options.append(('Check subtitles again', 'check'))
+			options.append((t('Check subtitles again'), 'check'))
 		downloads_on = bool(xbmcgui.Window(10000).getProperty('lumen.dl.enabled'))  # gear menu: Downloads on/off
 		if row['state'] in ('cached', 'cloud', 'unchecked', 'direct') and not self.dl_mode and downloads_on:
-			options.append(('Download', 'download'))
+			options.append((t('Download'), 'download'))
 			if row['pack'] and episode and row['item'].get('package') == 'season':
-				options.append(('Download the whole season', 'season'))
+				options.append((t('Download the whole season'), 'season'))
 		if row['item'].get('package') in ('season', 'show', 'true') and row['state'] == 'cached':
-			options.append(('Choose a file from the pack', 'browse'))
+			options.append((t('Choose a file from the pack'), 'browse'))
 		if str(row['item'].get('url', '')).startswith('magnet'):
-			options.append(('Add to your debrid cloud', 'cloud'))
+			options.append((t('Add to your debrid cloud'), 'cloud'))
 		if not options:
 			return
 		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])

@@ -54,7 +54,7 @@ Ids: 1161 play, 1162 go to show.
 				<control type="button" id="1161">
 					<width>600</width>
 					<height>72</height>
-					<label>$INFO[Window(Home).Property(lumen.ep.verb)] $INFO[Window(Home).Property(lumen.ep.code)]</label>
+					<label>$VAR[L_EpVerb] $INFO[Window(Home).Property(lumen.ep.code)]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -68,7 +68,7 @@ Ids: 1161 play, 1162 go to show.
 				<control type="button" id="1162">
 					<width>600</width>
 					<height>72</height>
-					<label>Go to show</label>
+					<label>$LOCALIZE[32230]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>

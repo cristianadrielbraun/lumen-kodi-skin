@@ -81,7 +81,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.ep.aired),,  •  ]$INFO[Window(Home).Property(lumen.ep.runtime),, min  •  ]$INFO[Window(Home).Property(lumen.ep.rating),TMDb ,]</label>
+					<label>$INFO[Window(Home).Property(lumen.ep.aired),,  •  ]$INFO[Window(Home).Property(lumen.ep.runtime),, $LOCALIZE[32210]  •  ]$INFO[Window(Home).Property(lumen.ep.rating),TMDb ,]</label>
 				</control>
 				<control type="group">
 					<width>30</width>
@@ -96,7 +96,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>Watched</label>
+					<label>$LOCALIZE[32207]</label>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.watched))</visible>
 				</control>
 			</control>
@@ -123,7 +123,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.ep.director),[COLOR 80FFFFFF]Directed by[/COLOR]  ,]$INFO[Window(Home).Property(lumen.ep.writer),     [COLOR 80FFFFFF]Written by[/COLOR]  ,]</label>
+				<label>$INFO[Window(Home).Property(lumen.ep.director),[COLOR 80FFFFFF]$LOCALIZE[32223][/COLOR]  ,]$INFO[Window(Home).Property(lumen.ep.writer),     [COLOR 80FFFFFF]$LOCALIZE[32224][/COLOR]  ,]</label>
 				<visible>$EXP[L_EpLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
@@ -141,7 +141,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1190">
 				<width>auto</width>
 				<height>64</height>
-				<label>$INFO[Window(Home).Property(lumen.ep.verb)]$INFO[Window(Home).Property(lumen.ep.code), ,]</label>
+				<label>$VAR[L_EpVerb]$INFO[Window(Home).Property(lumen.ep.code), ,]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -158,7 +158,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1198">
 				<width>auto</width>
 				<height>64</height>
-				<label>Search online</label>
+				<label>$LOCALIZE[32225]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -187,7 +187,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1194">
 				<width>auto</width>
 				<height>64</height>
-				<label>Download</label>
+				<label>$LOCALIZE[32226]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -215,7 +215,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1196">
 				<width>auto</width>
 				<height>64</height>
-				<label>Delete download</label>
+				<label>$LOCALIZE[32227]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -229,7 +229,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1197">
 				<width>auto</width>
 				<height>64</height>
-				<label>Find more subtitles</label>
+				<label>$LOCALIZE[32228]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -244,7 +244,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1191">
 				<width>auto</width>
 				<height>64</height>
-				<label>Go to show</label>
+				<label>$LOCALIZE[32230]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -278,7 +278,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<height>40</height>
 			<font>L_Menu</font>
 			<textcolor>CCFFFFFF</textcolor>
-			<label>Cast &amp; Crew</label>
+			<label>$LOCALIZE[32229]</label>
 			<visible>!$EXP[L_EpLoaded] | Integer.IsGreater(Container(1192).NumItems,0) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
 		</control>
 		<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>

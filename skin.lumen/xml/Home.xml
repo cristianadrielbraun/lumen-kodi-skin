@@ -971,7 +971,7 @@
 					<orientation>vertical</orientation>
 					<include content="L_LandscapeRow">
 						<param name="id" value="1301" />
-						<param name="title" value="Movies" />
+						<param name="title" value="$LOCALIZE[32200]" />
 						<param name="path" value="plugin://plugin.video.lumen/?action=search&amp;media=movie&amp;query=$INFO[Window(Home).Property(lumen.query)]" />
 						<param name="active" value="true" />
 						<param name="up" value="9001" />
@@ -984,7 +984,7 @@
 					</include>
 					<include content="L_LandscapeRow">
 						<param name="id" value="1302" />
-						<param name="title" value="TV Shows" />
+						<param name="title" value="$LOCALIZE[32201]" />
 						<param name="path" value="plugin://plugin.video.lumen/?action=search&amp;media=tv&amp;query=$INFO[Window(Home).Property(lumen.query)]" />
 						<param name="active" value="true" />
 						<param name="up" value="1301" />
@@ -1055,10 +1055,10 @@
 			<control type="image"><left>784</left><top>54</top><width>36</width><height>36</height><texture colordiffuse="FF141418">lumen/icon_download.png</texture><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9004)">Conditional</animation><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible><animation effect="slide" end="76,0" time="0" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation></control>
 			<control type="image"><left>860</left><top>54</top><width>36</width><height>36</height><texture colordiffuse="E6FFFFFF">lumen/icon_dice.png</texture><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="Control.HasFocus(9005)">Conditional</animation><visible>!Skin.HasSetting(lumen_no_surprise)</visible></control>
 			<control type="image"><left>860</left><top>54</top><width>36</width><height>36</height><texture colordiffuse="FF141418">lumen/icon_dice.png</texture><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9005)">Conditional</animation><visible>!Skin.HasSetting(lumen_no_surprise)</visible></control>
-			<control type="label"><left>922</left><top>40</top><width>168</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>E6FFFFFF</textcolor><label>Movies</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="Control.HasFocus(9002)">Conditional</animation></control>
-			<control type="label"><left>922</left><top>40</top><width>168</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>FF141418</textcolor><label>Movies</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9002)">Conditional</animation></control>
-			<control type="label"><left>1102</left><top>40</top><width>208</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>E6FFFFFF</textcolor><label>TV Shows</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="Control.HasFocus(9003)">Conditional</animation></control>
-			<control type="label"><left>1102</left><top>40</top><width>208</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>FF141418</textcolor><label>TV Shows</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9003)">Conditional</animation></control>
+			<control type="label"><left>922</left><top>40</top><width>168</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>E6FFFFFF</textcolor><label>$LOCALIZE[32200]</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="Control.HasFocus(9002)">Conditional</animation></control>
+			<control type="label"><left>922</left><top>40</top><width>168</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>FF141418</textcolor><label>$LOCALIZE[32200]</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9002)">Conditional</animation></control>
+			<control type="label"><left>1102</left><top>40</top><width>208</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>E6FFFFFF</textcolor><label>$LOCALIZE[32201]</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="Control.HasFocus(9003)">Conditional</animation></control>
+			<control type="label"><left>1102</left><top>40</top><width>208</width><height>64</height><align>center</align><aligny>center</aligny><font>L_Menu</font><textcolor>FF141418</textcolor><label>$LOCALIZE[32201]</label><animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="!Control.HasFocus(9003)">Conditional</animation></control>
 			<control type="label"><left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny><font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label><visible>!Skin.HasSetting(lumen_no_clock)</visible></control>
 			<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label /><texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus><onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>9003</onleft>
 				<ondown condition="String.IsEqual(Window(Home).Property(lumen.page),movies)">1100</ondown>

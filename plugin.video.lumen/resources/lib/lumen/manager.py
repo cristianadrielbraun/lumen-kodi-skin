@@ -3,8 +3,14 @@ import xbmc
 import xbmcgui
 
 from lumen import config, refresh
+from lumen.lang import t
 
-PAGE_NAMES = {'movie': 'Movies', 'tv': 'TV Shows'}
+# Whole sentences per page (Spanish word order and gender differ between "películas" and "series").
+TITLES = {'movie': 'Movies rows  (Continue Watching is always first)', 'tv': 'TV Shows rows  (Continue Watching is always first)'}
+REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
+ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
+ADD_TO = {'movie': 'Add a list to Movies', 'tv': 'Add a list to TV Shows'}
+NONE_FOUND = {'movie': 'No movies lists found there', 'tv': 'No tv shows lists found there'}
 SOURCES = (
 	('Top lists on MDBList', '/lists/top', None),
 	('Search MDBList', '/lists/search', 'query'),
@@ -20,14 +26,14 @@ def notify(msg):
 
 
 def main_menu():
-	mode = 'Lite' if config.lite() else 'Regular'
+	mode = t('Lite') if config.lite() else t('Regular')
 	from lumen import downloads
-	actions = [('Refresh lists now', refresh_now), ('Manage rows', manage)]
+	actions = [(t('Refresh lists now'), refresh_now), (t('Manage rows'), manage)]
 	if downloads.available():  # only where the download service runs (the CoreELEC box)
-		actions.append(('Downloads: %s' % ('On' if downloads.enabled() else 'Off'), toggle_downloads))
-	actions += [('Sync watch history to MDBList', send_history), ('Display mode: %s' % mode, display_mode),
-	            ('Lumen settings', lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
-	            ('Kodi settings', lambda: xbmc.executebuiltin('ActivateWindow(Settings)'))]
+		actions.append(((t('Downloads: On') if downloads.enabled() else t('Downloads: Off')), toggle_downloads))
+	actions += [(t('Sync watch history to MDBList'), send_history), (t('Display mode: %s') % mode, display_mode),
+	            (t('Lumen settings'), lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
+	            (t('Kodi settings'), lambda: xbmc.executebuiltin('ActivateWindow(Settings)'))]
 	choice = dialog.select('Lumen', [label for label, _ in actions])
 	if choice >= 0:
 		actions[choice][1]()
@@ -42,17 +48,17 @@ def toggle_downloads():
 	xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if on else ''))  # now, not at the service's next tick
 	if not on and xbmc.getCondVisibility('String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
 		xbmc.executebuiltin('SetFocus(9002)')
-	xbmcgui.Dialog().notification('Lumen', 'Downloads %s' % ('on' if on else 'off'), sound=False)
+	xbmcgui.Dialog().notification('Lumen', t('Downloads on') if on else t('Downloads off'), sound=False)
 
 
 def display_mode():
 	"""Regular or Lite: lite trades artwork sharpness and some polish for speed on weak devices."""
 	lite = config.lite()
 	options = [
-		xbmcgui.ListItem('Regular', 'Sharp artwork, frosted glass top bar, 40 titles per row'),
-		xbmcgui.ListItem('Lite', 'Smaller artwork, plain cards and glass, 20 titles per row, fewer fades. For weak devices'),
+		xbmcgui.ListItem(t('Regular'), t('Sharp artwork, frosted glass top bar, 40 titles per row')),
+		xbmcgui.ListItem(t('Lite'), t('Smaller artwork, plain cards and glass, 20 titles per row, fewer fades. For weak devices')),
 	]
-	choice = dialog.select('Display mode', options, preselect=1 if lite else 0, useDetails=True)
+	choice = dialog.select(t('Display mode'), options, preselect=1 if lite else 0, useDetails=True)
 	if choice < 0 or choice == int(lite):
 		return
 	if choice == 1:
@@ -68,7 +74,7 @@ def display_mode():
 			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	xbmc.sleep(200)  # let the skin setting land before the rows read it
 	refresh.publish()
-	notify('Display mode: %s' % ('Lite' if choice == 1 else 'Regular'))
+	notify(t('Display mode: %s') % (t('Lite') if choice == 1 else t('Regular')))
 
 
 def refresh_now():
@@ -79,7 +85,7 @@ def refresh_now():
 		changed = refresh.refresh()
 	except RateLimited as e:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-		notify('Not now: %s' % e)
+		notify(t('Not now: %s') % e)
 		return
 	except Exception as e:
 		changed = None
@@ -87,11 +93,11 @@ def refresh_now():
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	if changed is None:
-		notify('Could not reach MDBList')
+		notify(t('Could not reach MDBList'))
 	elif changed:
-		notify('Lists updated (%d changed)' % len(changed))
+		notify(t('Lists updated (%d changed)') % len(changed))
 	else:
-		notify('Lists are already up to date')
+		notify(t('Lists are already up to date'))
 
 
 def send_history():
@@ -99,7 +105,7 @@ def send_history():
 	from lumen import tracking
 	token = refresh.tokens()[0]
 	if not token:
-		notify('MDBList is not available (log in to MDBList in POV)')
+		notify(t('MDBList is not available (log in to MDBList in POV)'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
@@ -112,16 +118,16 @@ def send_history():
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	if watched is None:
-		notify('Could not reach MDBList')
+		notify(t('Could not reach MDBList'))
 	elif watched or progress:
-		notify('Sent %d watched and %d in progress' % (watched, progress))
+		notify(t('Sent %d watched and %d in progress') % (watched, progress))
 	else:
-		notify('Nothing missing on MDBList')
+		notify(t('Nothing missing on MDBList'))
 
 
 def manage():
 	while True:
-		choice = dialog.select('Manage rows', ['Movies', 'TV Shows'])
+		choice = dialog.select(t('Manage rows'), [t('Movies'), t('TV Shows')])
 		if choice < 0:
 			return
 		page_menu(config.PAGES[choice])
@@ -138,13 +144,13 @@ def page_menu(page):
 	while True:
 		rows = refresh.rows()
 		lists = rows[page][1:]  # first row is Continue Watching, always there
-		labels = ['%d.  %s' % (i + 1, r['title']) for i, r in enumerate(lists)] + ['[B]+  Add a list[/B]']
-		choice = dialog.select('%s rows  (Continue Watching is always first)' % PAGE_NAMES[page], labels, preselect=pos)
+		labels = ['%d.  %s' % (i + 1, t(r['title'])) for i, r in enumerate(lists)] + ['[B]+  %s[/B]' % t('Add a list')]
+		choice = dialog.select(t(TITLES[page]), labels, preselect=pos)
 		if choice < 0:
 			return
 		if choice == len(lists):
 			if len(lists) >= config.SLOTS - 1:
-				notify('A page holds up to %d lists; remove one first' % (config.SLOTS - 1))
+				notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
 			else:
 				add_list(page, rows)
 			pos = len(rows[page]) - 1
@@ -156,7 +162,7 @@ def row_menu(page, rows, index):
 	"""Edit one row; returns the position to preselect afterwards."""
 	lists = rows[page][1:]
 	row = lists[index]
-	choice = dialog.select(row['title'], ['Move up', 'Move down', 'Rename', 'Remove'])
+	choice = dialog.select(t(row['title']), [t('Move up'), t('Move down'), t('Rename'), t('Remove')])
 	if choice == 0 and index > 0:
 		lists[index - 1], lists[index] = lists[index], lists[index - 1]
 		index -= 1
@@ -164,12 +170,12 @@ def row_menu(page, rows, index):
 		lists[index + 1], lists[index] = lists[index], lists[index + 1]
 		index += 1
 	elif choice == 2:
-		title = dialog.input('Row title', row['title'])
-		if not title:
+		title = dialog.input(t('Row title'), t(row['title']))
+		if not title or title == t(row['title']):  # unchanged: keep the stored (English) title
 			return index
 		row['title'] = title
 	elif choice == 3:
-		if not dialog.yesno('Remove row', 'Remove "%s" from %s?' % (row['title'], PAGE_NAMES[page])):
+		if not dialog.yesno(t('Remove row'), t(REMOVE[page]) % t(row['title'])):
 			return index
 		lists.pop(index)
 		index = max(0, index - 1)
@@ -184,9 +190,9 @@ def add_builtin(page, rows):
 	have = {r['key'] for r in rows[page]}
 	free = [r for r in config.BUILTIN[page] if r['key'] not in have]
 	if not free:
-		notify('Every Lumen row is already on %s' % PAGE_NAMES[page])
+		notify(t(ALL_ADDED[page]))
 		return
-	pick = dialog.select('Lumen rows', [r['title'] for r in free])
+	pick = dialog.select(t('Lumen rows'), [t(r['title']) for r in free])
 	if pick < 0:
 		return
 	row = config.builtin_row(page, free[pick]['key'])
@@ -200,25 +206,25 @@ def add_builtin(page, rows):
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	refresh.publish()
-	notify('Added "%s"' % row['title'])
+	notify(t('Added "%s"') % t(row['title']))
 
 
 def add_list(page, rows):
-	choice = dialog.select('Add a list to %s' % PAGE_NAMES[page], ['Lumen rows (Top 10, My List, Because you watched...)'] + [s[0] for s in SOURCES])
+	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)')] + [t(s[0]) for s in SOURCES])
 	if choice < 0:
 		return
 	if choice == 0:
 		return add_builtin(page, rows)
 	label, path, query_param = SOURCES[choice - 1]
 	if query_param:
-		query = dialog.input('Search MDBList lists')
+		query = dialog.input(t('Search MDBList lists'))
 		if not query:
 			return
 		from urllib.parse import quote_plus
 		path += '?%s=%s' % (query_param, quote_plus(query))
 	f = refresh.fetcher()
 	if not f.mdblist_token:
-		notify('MDBList is not available (log in to MDBList in POV)')
+		notify(t('MDBList is not available (log in to MDBList in POV)'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
@@ -234,14 +240,14 @@ def add_list(page, rows):
 	have = {r.get('list_id') for r in rows[page]}
 	found = [l for l in result if l.get('mediatype') in (wanted, None) and l.get('id') not in have]
 	if not found:
-		notify('No %s lists found there' % PAGE_NAMES[page].lower())
+		notify(t(NONE_FOUND[page]))
 		return
-	labels = ['%s   [COLOR 99FFFFFF]%s items · %s[/COLOR]' % (l['name'], l.get('items', '?'), l.get('user_name') or '') for l in found]
-	pick = dialog.select(label, labels)
+	labels = ['%s   [COLOR 99FFFFFF]%s[/COLOR]' % (l['name'], t('%s items · %s') % (l.get('items', '?'), l.get('user_name') or '')) for l in found]
+	pick = dialog.select(t(label), labels)
 	if pick < 0:
 		return
 	row = config.list_row(page, found[pick])
-	title = dialog.input('Row title', row['title'])
+	title = dialog.input(t('Row title'), row['title'])
 	if title:
 		row['title'] = title
 	rows[page].append(row)
@@ -252,4 +258,4 @@ def add_list(page, rows):
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	refresh.publish()
-	notify('Added "%s"' % row['title'])
+	notify(t('Added "%s"') % t(row['title']))

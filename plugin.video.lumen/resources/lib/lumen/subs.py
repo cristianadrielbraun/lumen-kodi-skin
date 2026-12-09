@@ -345,7 +345,8 @@ def retry(params):
 	marker = read_marker(video) or {}
 	marker['force'] = True
 	save_marker(video, marker)
-	xbmcgui.Dialog().notification('Lumen', 'Looking for more subtitles', xbmcgui.NOTIFICATION_INFO, 2500, False)
+	from lumen.lang import t
+	xbmcgui.Dialog().notification('Lumen', t('Looking for more subtitles'), xbmcgui.NOTIFICATION_INFO, 2500, False)
 
 
 def _kind_of(name):
@@ -457,38 +458,40 @@ def entry(job_id):
 
 
 def _when(ts):
+	from lumen.lang import t
 	left = ts - time.time()
 	if left < 3600:
-		return 'within the hour'
+		return t('within the hour')
 	if left < 20 * 3600:
-		return 'in %d h' % round(left / 3600.0)
+		return t('in %d h') % round(left / 3600.0)
 	if left < 36 * 3600:
-		return 'tomorrow'
-	return 'in %d days' % round(left / 86400.0)
+		return t('tomorrow')
+	return t('in %d days') % round(left / 86400.0)
 
 
 def label(e):
 	"""One line for the info pages, e.g. 'Spanish subtitles: 2 Latino · 1 Spain · 1 built-in'."""
+	from lumen.lang import t
 	if not e:
 		return ''
 	if e['state'] == 'waiting':
-		return 'Spanish subtitles: queued'
+		return t('Spanish subtitles: queued')
 	if e['state'] == 'searching':
-		return 'Spanish subtitles: searching…'
-	names = {'latam': 'Latino', 'spain': 'Spain', 'unknown': 'Spanish'}
+		return t('Spanish subtitles: searching…')
+	names = {'latam': t('%d Latino'), 'spain': t('%d Spain'), 'unknown': t('%d Spanish')}
 	parts = []
 	for kind in ('latam', 'unknown', 'spain'):
 		n = sum(1 for d in e['subs'] if d['kind'] == kind)
 		if n:
-			parts.append('%d %s' % (n, names[kind]))
+			parts.append(names[kind] % n)
 	if e['inside']:
-		parts.append('%d built-in' % len(e['inside']))
+		parts.append(t('1 built-in') if len(e['inside']) == 1 else t('%d built-in') % len(e['inside']))
 	if not parts:
-		text = 'No Spanish subtitles found'
-		return text + ('  ·  trying again %s' % _when(e['next_try']) if e['next_try'] else '')
-	text = 'Spanish subtitles: ' + '  ·  '.join(parts)
+		text = t('No Spanish subtitles found')
+		return text + ('  ·  ' + t('trying again %s') % _when(e['next_try']) if e['next_try'] else '')
+	text = t('Spanish subtitles: %s') % '  ·  '.join(parts)
 	if e['state'] == 'partial' and e['next_try']:
-		text += '  ·  more %s' % _when(e['next_try']).replace('in ', 'in ', 1)
+		text += '  ·  ' + t('more %s') % _when(e['next_try'])
 	return text
 
 

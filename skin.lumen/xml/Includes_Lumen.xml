@@ -6,7 +6,7 @@
 
 	<variable name="L_SearchLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.query_raw))">$INFO[Window(Home).Property(lumen.query_raw)]</value>
-		<value>Movies and TV shows</value>
+		<value>$LOCALIZE[32202]</value>
 	</variable>
 	<variable name="L_SearchIconColor">
 		<value condition="Control.HasFocus(1300)">FF141418</value>
@@ -15,24 +15,33 @@
 	<variable name="L_CardCaption">
 		<!-- episodes in the home rows: the download state goes in the caption (a corner badge on the show's artwork would
 		     read as "the whole show is downloaded"); the show page's episode cards keep the badge -->
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + String.IsEqual(ListItem.Property(subs_es),1)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· Downloaded[/COLOR]  [COLOR FFFFFFFF]· ES[/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· Downloaded[/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF3B82F6]· Downloading[/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR 99FFFFFF]· Queued[/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FFEF4444]· Download failed[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + String.IsEqual(ListItem.Property(subs_es),1)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[32203][/COLOR]  [COLOR FFFFFFFF]· ES[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[32203][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[32204][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[32205][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[32206][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]</value>
 		<value>$INFO[ListItem.Label]$INFO[ListItem.Year,  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
 
 	<!-- Episode hero on the show page: watched / how far you got. -->
 	<variable name="L_EpisodeState">
-		<value condition="Integer.IsGreater(Container(1152).ListItem.PlayCount,0)">✓ Watched  •  </value>
-		<value condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">$INFO[Container(1152).ListItem.PercentPlayed]% watched  •  </value>
+		<value condition="Integer.IsGreater(Container(1152).ListItem.PlayCount,0)">✓ $LOCALIZE[32207]  •  </value>
+		<value condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">$INFO[Container(1152).ListItem.PercentPlayed]% $LOCALIZE[32208]  •  </value>
 	</variable>
 
+	<!-- lumen.movie.verb / lumen.ep.verb hold a keyword (Play / Resume); the label is translated here -->
+	<variable name="L_MovieVerb">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.movie.verb),Resume)">$LOCALIZE[32248]</value>
+		<value>$LOCALIZE[32209]</value>
+	</variable>
+	<variable name="L_EpVerb">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.ep.verb),Resume)">$LOCALIZE[32248]</value>
+		<value>$LOCALIZE[32209]</value>
+	</variable>
 	<variable name="L_ShowPlayLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_label))">$INFO[Window(Home).Property(lumen.show.next_label)]</value>
-		<value>Play</value>
+		<value>$LOCALIZE[32209]</value>
 	</variable>
 
 	<!-- Card click: TV shows open the Lumen show page and movies the Lumen movie page (details copied into Home
@@ -199,7 +208,7 @@
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Label2,,  •  ]$INFO[Container($PARAM[id]).ListItem.Genre,,  •  ]$INFO[Container($PARAM[id]).ListItem.Rating,TMDb ,]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , min]</label>
+					<label>$INFO[Container($PARAM[id]).ListItem.Label2,,  •  ]$INFO[Container($PARAM[id]).ListItem.Genre,,  •  ]$INFO[Container($PARAM[id]).ListItem.Rating,TMDb ,]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[32210]]</label>
 				</control>
 				<control type="textbox">
 					<top>374</top>
@@ -486,7 +495,7 @@
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>99FFFFFF</textcolor>
-					<label>No results for "$INFO[Window(Home).Property(lumen.query_raw)]"</label>
+					<label>$LOCALIZE[32211] "$INFO[Window(Home).Property(lumen.query_raw)]"</label>
 					<visible>$PARAM[always] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
 				</control>
 				<control type="list" id="$PARAM[id]">
@@ -630,7 +639,7 @@
 				<control type="button" id="1721">
 					<width>190</width>
 					<height>60</height>
-					<label>Movies</label>
+					<label>$LOCALIZE[32200]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -648,7 +657,7 @@
 				<control type="label">
 					<width>190</width>
 					<height>60</height>
-					<label>Movies</label>
+					<label>$LOCALIZE[32200]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -667,7 +676,7 @@
 				<control type="button" id="1722">
 					<width>230</width>
 					<height>60</height>
-					<label>TV Shows</label>
+					<label>$LOCALIZE[32201]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -685,7 +694,7 @@
 				<control type="label">
 					<width>230</width>
 					<height>60</height>
-					<label>TV Shows</label>
+					<label>$LOCALIZE[32201]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>
@@ -712,7 +721,7 @@
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>Nothing to pick yet: the rows on the Home tabs are still loading.</label>
+			<label>$LOCALIZE[32212]</label>
 			<visible>!$EXP[L_SurprisePicked] + !Container(1710).IsUpdating</visible>
 		</control>
 		<control type="grouplist" id="1700">
@@ -727,7 +736,7 @@
 			<ondown>1710</ondown>
 			<visible>$EXP[L_SurprisePicked]</visible>
 			<control type="button" id="1702">
-				<label>Open</label>
+				<label>$LOCALIZE[32213]</label>
 				<width>auto</width>
 				<height>64</height>
 				<font>L_MenuFocus</font>
@@ -741,7 +750,7 @@
 				<include content="L_RowClick"><param name="id" value="1710" /></include>
 			</control>
 			<control type="button" id="1703">
-				<label>Roll again</label>
+				<label>$LOCALIZE[32214]</label>
 				<width>auto</width>
 				<height>64</height>
 				<font>L_MenuFocus</font>
@@ -760,7 +769,7 @@
 			<top>724</top>
 			<include content="L_LandscapeRow">
 				<param name="id" value="1710" />
-				<param name="title" value="Picks for you" />
+				<param name="title" value="$LOCALIZE[32215]" />
 				<param name="path" value="$VAR[L_SurprisePath]" />
 				<param name="active" value="true" />
 				<param name="up" value="1700" />
@@ -776,20 +785,20 @@
 	</include>
 	<!-- Watched toggle labels for the movie / episode pages (state comes from POV via the plugin) -->
 	<variable name="L_MovieListLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.inlist))">✓  In My List</value>
-		<value>+  My List</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.inlist))">✓  $LOCALIZE[32216]</value>
+		<value>+  $LOCALIZE[32217]</value>
 	</variable>
 	<variable name="L_ShowListLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.inlist))">✓  In My List</value>
-		<value>+  My List</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.inlist))">✓  $LOCALIZE[32216]</value>
+		<value>+  $LOCALIZE[32217]</value>
 	</variable>
 	<variable name="L_MovieWatchedLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.watched))">Mark as unwatched</value>
-		<value>Mark as watched</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.watched))">$LOCALIZE[32218]</value>
+		<value>$LOCALIZE[32219]</value>
 	</variable>
 	<variable name="L_EpisodeWatchedLabel">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.watched))">Mark as unwatched</value>
-		<value>Mark as watched</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.watched))">$LOCALIZE[32218]</value>
+		<value>$LOCALIZE[32219]</value>
 	</variable>
 
 	<!-- Loading states: the plugin sets a "loaded" marker (tagged with the title) once a page's data is in. -->
@@ -960,7 +969,7 @@
 			<control type="button" id="1163">
 				<width>auto</width>
 				<height>64</height>
-				<label>Pause downloads</label>
+				<label>$LOCALIZE[32220]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -974,7 +983,7 @@
 			<control type="button" id="1164">
 				<width>auto</width>
 				<height>64</height>
-				<label>Resume downloads</label>
+				<label>$LOCALIZE[32221]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -995,7 +1004,7 @@
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>No downloads yet. Use Download on a movie or episode page, or the season button on a show page.</label>
+			<label>$LOCALIZE[32222]</label>
 			<visible>!Integer.IsGreater(Container(1160).NumItems,0) + !Container(1160).IsUpdating</visible>
 		</control>
 

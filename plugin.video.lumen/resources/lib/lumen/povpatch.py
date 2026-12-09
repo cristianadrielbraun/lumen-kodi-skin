@@ -100,7 +100,18 @@ PATCHES = [
 	('windows/sources.py', [
 		("""class SourceResults(BaseDialog):
 """,
-		 """def lumen_subs_check(source, meta):  # LUMEN-PATCH: resolve the link as Play would, read the MKV's track list
+		 """def lumen_t(text):  # LUMEN-PATCH: Lumen's translation of its own text (lumen/lang.py), English if anything fails
+	try:
+		import sys
+		from modules.kodi_utils import translate_path
+		lib = translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+		if lib not in sys.path: sys.path.append(lib)
+		from lumen.lang import t
+		return t(text)
+	except Exception:
+		return text
+
+def lumen_subs_check(source, meta):  # LUMEN-PATCH: resolve the link as Play would, read the MKV's track list
 	import sys
 	from modules.kodi_utils import show_busy_dialog, logger, translate_path
 	lib = translate_path('special://home/addons/plugin.video.lumen/resources/lib')
@@ -113,11 +124,11 @@ PATCHES = [
 		if link:
 			from lumen import probe
 			heading, text, good = probe.report(link)
-		else: heading, text, good = "Can't check this source", 'No link for it: it may no longer be available.', False
+		else: heading, text, good = lumen_t("Can't check this source"), lumen_t('No link for it: it may no longer be available.'), False
 	except Exception:
 		from traceback import format_exc
 		logger('lumen', 'subtitle check failed: %s' % format_exc())
-		heading, text, good = "Can't check this source", 'The check failed (details in the log).', False
+		heading, text, good = lumen_t("Can't check this source"), lumen_t('The check failed (details in the log).'), False
 	finally: hide_busy_dialog()
 	logger('lumen', 'subtitle check: %s | %s' % (source.get('name'), heading))
 	if not link:
@@ -125,7 +136,7 @@ PATCHES = [
 		return None
 	import xbmcgui
 	button = getattr(xbmcgui, 'DLG_YESNO_YES_BTN' if good else 'DLG_YESNO_NO_BTN', 11 if good else 10)
-	if xbmcgui.Dialog().yesno(heading, text, nolabel='Back', yeslabel='Play', defaultbutton=button): return link
+	if xbmcgui.Dialog().yesno(heading, text, nolabel=lumen_t('Back'), yeslabel=lumen_t('Play'), defaultbutton=button): return link
 
 class SourceResults(BaseDialog):
 """),
@@ -140,7 +151,7 @@ class SourceResults(BaseDialog):
 """),
 		("""		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """,
-		 """		if 'Uncached' not in cache_provider: append(self.make_contextmenu_item('[B]CHECK SPANISH SUBTITLES[/B]', run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
+		 """		if 'Uncached' not in cache_provider: append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SPANISH SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
 		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """),
 	]),
@@ -283,13 +294,24 @@ def lumen_write(folder, name, data):  # LUMEN-PATCH
 	with open(path + '.tmp', 'w') as f: json.dump(data, f)
 	os.replace(path + '.tmp', path)
 
+def lumen_t(text):  # LUMEN-PATCH: Lumen's translation of its own text (lumen/lang.py), English if anything fails
+	try:
+		import sys
+		from modules.kodi_utils import translate_path
+		lib = translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+		if lib not in sys.path: sys.path.append(lib)
+		from lumen.lang import t
+		return t(text)
+	except Exception:
+		return text
+
 def lumen_season(source, meta):  # LUMEN-PATCH: queue every episode of this season from a pack in Lumen's downloads
 	import time as _time
 	from traceback import format_exc
 	season = int(meta.get('season') or 1)
 	package = source.get('package')
 	if not package:
-		return kodi_utils.dialog().ok('Download season', 'This source is a single episode.[CR]Pick a season or complete-series pack.')
+		return kodi_utils.dialog().ok(lumen_t('Download season'), lumen_t('This source is a single episode.[CR]Pick a season or complete-series pack.'))
 	try:
 		src = debrid.Source(source, meta)
 		pack, debrid_name = src.browse_packs(download=True) or [], src.debrid
@@ -304,7 +326,7 @@ def lumen_season(source, meta):  # LUMEN-PATCH: queue every episode of this seas
 		if found[1] not in best or item['size'] > best[found[1]]['size']: best[found[1]] = item
 	kodi_utils.logger('lumen', 'season pack %s (%s): %d files, %d episodes of season %d' % (source.get('name'), debrid_name, len(pack), len(best), season))
 	if not best:
-		return kodi_utils.dialog().ok('Download season', 'No episodes of season %d found in this source.[CR]Pick another pack.' % season)
+		return kodi_utils.dialog().ok(lumen_t('Download season'), lumen_t('No episodes of season %d found in this source.[CR]Pick another pack.') % season)
 	kodi_utils.show_busy_dialog()
 	first = min(best)
 	try: url, headers = lumen_unrestrict(debrid_name, best[first]['link'])
@@ -342,7 +364,7 @@ def factory(params):
 dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
-VERSION = 10  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 11  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 def apply(log=None):

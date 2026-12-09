@@ -16,11 +16,12 @@ OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 ROWS_TOP = 530
 GLASS = (686, 30, 634, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
 GLASS_WIDE = (110, 30, 1210, 84)  # grown left while search is focused
+MOVIES, TV_SHOWS = '$LOCALIZE[32200]', '$LOCALIZE[32201]'  # skin strings (language/*/strings.po)
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
 TABS = ((9004, 770, 64, 'icon_download.png', 'downloads', 1160),  # icon tabs (a .png label). Downloads: hidden when
         (9005, 846, 64, 'icon_dice.png', 'surprise', 1721),  # off or unavailable, the tabs after it shift left
-        (9002, 922, 168, 'Movies', 'movies', 1100), (9003, 1102, 208, 'TV Shows', 'tv', 1200))
+        (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
 # Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
 SURPRISE = 1710
 PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
@@ -63,8 +64,8 @@ def pages():
 		out.append({'page': page, 'group': base, 'tab': tab, 'rows': rows})
 	# Search rows must stay visible: a hidden container never loads a path that changed after the window opened.
 	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [
-		{'id': 1301, 'include': 'L_LandscapeRow', 'title': 'Movies', 'path': SEARCH_PATH.format(media='movie'), 'active': 'true', 'always': 'true'},
-		{'id': 1302, 'include': 'L_LandscapeRow', 'title': 'TV Shows', 'path': SEARCH_PATH.format(media='tv'), 'active': 'true', 'always': 'true'},
+		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': SEARCH_PATH.format(media='movie'), 'active': 'true', 'always': 'true'},
+		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': SEARCH_PATH.format(media='tv'), 'active': 'true', 'always': 'true'},
 	]})
 	return out
 

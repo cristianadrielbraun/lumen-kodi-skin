@@ -17,6 +17,7 @@ import xbmc
 import xbmcgui
 
 from lumen import paths
+from lumen.lang import t
 
 STATE = paths.DL
 INBOX = os.path.join(STATE, 'inbox')
@@ -139,34 +140,38 @@ def add(params):
 	label = job['title'] if job['media'] == 'movie' else '%s S%02dE%02d' % (job['title'], int(job['season']), int(job['episode']))
 	if job.get('probe_error'):
 		xbmc.log('[lumen] dl_add: link check failed: %s' % job['probe_error'], xbmc.LOGWARNING)
-		dialog.ok('Can\'t download this source', '%s[CR]The link did not answer (%s).[CR]Try another source.' % (label, job['probe_error']))
+		dialog.ok(t('Can\'t download this source'), t('%s[CR]The link did not answer (%s).[CR]Try another source.') % (label, job['probe_error']))
 		return
 	jobs = index()
 	queued = sum(int(j.get('size') or 0) - int(j.get('done') or 0) for j in jobs.values() if j.get('status') in ('queued', 'downloading'))
 	after = free - queued - size
 	if after < keep_free():
-		dialog.ok('Not enough space', '%s needs %s.[CR]Free: %s%s. At least %s must stay free.' % (
-			label, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(keep_free())))
+		if queued:
+			text = t('%s needs %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (
+				label, gb(size), gb(free), gb(queued), gb(keep_free()))
+		else:
+			text = t('%s needs %s.[CR]Free: %s. At least %s must stay free.') % (label, gb(size), gb(free), gb(keep_free()))
+		dialog.ok(t('Not enough space'), text)
 		return
 	existing = jobs.get(job['id'])
 	note = ''
 	if existing and existing.get('status') == 'done':
-		note = '[CR]Already downloaded: this replaces it.'
+		note = '[CR]' + t('Already downloaded: this replaces it.')
 	elif existing and existing.get('status') in ('queued', 'downloading'):
-		dialog.notification('Lumen', 'Already downloading', xbmcgui.NOTIFICATION_INFO, 2500, False)
+		dialog.notification('Lumen', t('Already downloading'), xbmcgui.NOTIFICATION_INFO, 2500, False)
 		return
-	text = '%s[CR]Size: %s[CR]Free: %s  →  %s after%s' % (label, gb(size), gb(free), gb(after), note)
+	text = t('%s[CR]Size: %s[CR]Free: %s  →  %s after') % (label, gb(size), gb(free), gb(after)) + note
 	if job.get('source_name'):
 		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % job['source_name']
 	xbmc.log('[lumen] download confirm shown: %s (%s)' % (label, gb(size)), xbmc.LOGINFO)
-	answer = dialog.yesno('Download', text, nolabel='Cancel', yeslabel='Download')
+	answer = dialog.yesno(t('Download'), text, nolabel=t('Cancel'), yeslabel=t('Download'))
 	xbmc.log('[lumen] download confirm answer: %s' % answer, xbmc.LOGINFO)
 	if not answer:
 		return
 	if existing and existing.get('status') == 'done':
 		send('delete', id=job['id'])
 	send('add', job={k: v for k, v in job.items() if k not in ('source_name', 'probe_error')})
-	dialog.notification('Lumen', 'Downloading %s' % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
+	dialog.notification('Lumen', t('Downloading %s') % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
 	bump()
 
 
@@ -180,10 +185,10 @@ def _queued_remainder(jobs):
 def add_batch(data):
 	"""A season from a pack (see povpatch.py lumen_season): one confirmation for all of it."""
 	dialog = xbmcgui.Dialog()
-	label = '%s  ·  Season %d' % (data['title'], int(data['season']))
+	label = t('%s  ·  Season %d') % (data['title'], int(data['season']))
 	if data.get('probe_error'):
 		xbmc.log('[lumen] dl_add: season link check failed: %s' % data['probe_error'], xbmc.LOGWARNING)
-		dialog.ok('Can\'t download this source', '%s[CR]The link did not answer (%s).[CR]Try another source.' % (label, data['probe_error']))
+		dialog.ok(t('Can\'t download this source'), t('%s[CR]The link did not answer (%s).[CR]Try another source.') % (label, data['probe_error']))
 		return
 	jobs = index()
 	new, here = [], 0
@@ -196,23 +201,29 @@ def add_batch(data):
 			continue
 		new.append(job)
 	if not new:
-		dialog.ok('Download season', '%s[CR]All %d episodes are already downloaded or queued.' % (label, here))
+		dialog.ok(t('Download season'), t('%s[CR]All %d episodes are already downloaded or queued.') % (label, here))
 		return
 	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space(), _queued_remainder(jobs)
 	after = free - queued - size
-	count = '%d episode%s' % (len(new), '' if len(new) == 1 else 's') + ('  (%d already here)' % here if here else '')
+	count = t('1 episode') if len(new) == 1 else t('%d episodes') % len(new)
+	if here:
+		count = t('%s  (%d already here)') % (count, here)
 	if after < keep_free():
-		dialog.ok('Not enough space', '%s[CR]%s need %s.[CR]Free: %s%s. At least %s must stay free.' % (
-			label, count, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(keep_free())))
+		if queued:
+			text = t('%s[CR]%s need %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (
+				label, count, gb(size), gb(free), gb(queued), gb(keep_free()))
+		else:
+			text = t('%s[CR]%s need %s.[CR]Free: %s. At least %s must stay free.') % (label, count, gb(size), gb(free), gb(keep_free()))
+		dialog.ok(t('Not enough space'), text)
 		return
-	text = '%s[CR]%s  ·  %s[CR]Free: %s  →  %s after' % (label, count, gb(size), gb(free), gb(after))
+	text = t('%s[CR]%s  ·  %s[CR]Free: %s  →  %s after') % (label, count, gb(size), gb(free), gb(after))
 	if data.get('source_name'):
 		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % data['source_name']
 	xbmc.log('[lumen] season confirm shown: %s, %s' % (label, count), xbmc.LOGINFO)
-	if not dialog.yesno('Download season', text, nolabel='Cancel', yeslabel='Download'):
+	if not dialog.yesno(t('Download season'), text, nolabel=t('Cancel'), yeslabel=t('Download')):
 		return
 	send('add_many', jobs=new)
-	dialog.notification('Lumen', 'Downloading %s' % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
+	dialog.notification('Lumen', t('Downloading %s') % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
 	time.sleep(TICK_WAIT)
 	bump()
 
@@ -241,17 +252,18 @@ def season_label(tmdb_id, season, total):
 		batch = [j for j in jobs if j['status'] == 'done' or j['status'] in ACTIVE]
 		size = sum(int(j.get('size') or 0) for j in batch)
 		have = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in batch)
-		label = '%s season %d  ·  %d%%  ·  %d of %d' % ('Paused' if paused() else 'Downloading', season,
-		                                              100 * have // size if size else 0, done, done + len(active))
+		label = (t('Paused season %d  ·  %d%%  ·  %d of %d') if paused() else t('Downloading season %d  ·  %d%%  ·  %d of %d')) % (
+			season, 100 * have // size if size else 0, done, done + len(active))
 		running = next((j for j in active if j['status'] == 'downloading' and int(j.get('speed') or 0) > 0), None)
 		if running:
 			label += '  ·  %.0f MB/s' % (int(running['speed']) / 1048576.0)
 		return 'active', label
 	if total and done >= total:
-		return 'done', 'Season %d downloaded' % season
+		return 'done', t('Season %d downloaded') % season
+	failed = ('  ·  ' + t('%d failed') % failed) if failed else ''
 	if done:
-		return 'partial', 'Download season %d  ·  %d of %d here%s' % (season, done, total, '  ·  %d failed' % failed if failed else '')
-	return '', 'Download season %d%s' % (season, '  ·  %d failed' % failed if failed else '')
+		return 'partial', t('Download season %d  ·  %d of %d here') % (season, done, total) + failed
+	return '', t('Download season %d') % season + failed
 
 
 def publish_season(tmdb_id, season, total=None, notify=True):
@@ -275,16 +287,16 @@ def season(params):
 	dialog = xbmcgui.Dialog()
 	if state == 'active':
 		active = [j for j in jobs if j['status'] in ACTIVE]
-		if not dialog.yesno('Stop season %d' % number, 'Stop and discard the %d episodes still downloading or queued?[CR]Finished episodes stay.' % len(active),
-		                    nolabel='Keep', yeslabel='Stop'):
+		if not dialog.yesno(t('Stop season %d') % number, t('Stop and discard the %d episodes still downloading or queued?[CR]Finished episodes stay.') % len(active),
+		                    nolabel=t('Keep'), yeslabel=t('Stop')):
 			return
 		for j in active:
 			send('cancel', id=j['id'])
 	elif state == 'done':
 		done = [j for j in jobs if j['status'] == 'done']
 		size = sum(int(j.get('size') or 0) for j in done)
-		if not dialog.yesno('Delete season %d' % number, 'Delete all %d episodes (%s) from the disk?' % (len(done), gb(size)),
-		                    nolabel='Keep', yeslabel='Delete'):
+		if not dialog.yesno(t('Delete season %d') % number, t('Delete all %d episodes (%s) from the disk?') % (len(done), gb(size)),
+		                    nolabel=t('Keep'), yeslabel=t('Delete')):
 			return
 		for j in done:
 			send('delete', id=j['id'])
@@ -319,13 +331,13 @@ def cancel(params):
 		return
 	dialog = xbmcgui.Dialog()
 	if job['status'] == 'done':
-		if not dialog.yesno('Delete download', '%s[CR]Delete it from the disk (%s)?' % (job['title'], gb(int(job.get('size') or 0))),
-		                    nolabel='Keep', yeslabel='Delete'):
+		if not dialog.yesno(t('Delete download'), t('%s[CR]Delete it from the disk (%s)?') % (job['title'], gb(int(job.get('size') or 0))),
+		                    nolabel=t('Keep'), yeslabel=t('Delete')):
 			return
 		send('delete', id=job['id'])
-		dialog.notification('Lumen', 'Deleted', xbmcgui.NOTIFICATION_INFO, 2000, False)
+		dialog.notification('Lumen', t('Deleted'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	else:
-		if not dialog.yesno('Cancel download', '%s[CR]Stop and discard this download?' % job['title'], nolabel='Keep', yeslabel='Discard'):
+		if not dialog.yesno(t('Cancel download'), t('%s[CR]Stop and discard this download?') % job['title'], nolabel=t('Keep'), yeslabel=t('Discard')):
 			return
 		send('cancel', id=job['id'])
 	time.sleep(TICK_WAIT)
@@ -337,7 +349,7 @@ TICK_WAIT = 1.5  # the service reads its inbox every second
 
 def retry(params):
 	send('retry', id=params.get('id'))
-	xbmcgui.Dialog().notification('Lumen', 'Retrying', xbmcgui.NOTIFICATION_INFO, 2000, False)
+	xbmcgui.Dialog().notification('Lumen', t('Retrying'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 
 
 def _clock(seconds):
@@ -348,10 +360,10 @@ def _clock(seconds):
 
 def _duration(seconds):
 	if seconds < 60:
-		return 'under a min left'
+		return t('under a min left')
 	if seconds < 3600:
-		return '%d min left' % round(seconds / 60.0)
-	return '%d h %d min left' % (seconds // 3600, seconds % 3600 // 60)
+		return t('%d min left') % round(seconds / 60.0)
+	return t('%d h %d min left') % (seconds // 3600, seconds % 3600 // 60)
 
 
 def progress_label(job):
@@ -359,18 +371,18 @@ def progress_label(job):
 	if job.get('status') == 'queued':
 		if paused():
 			size, done = int(job.get('size') or 0), int(job.get('done') or 0)
-			return 'Paused at %d%%' % (100 * done // size) if size and done else 'Paused'
-		return 'Queued'
+			return t('Paused at %d%%') % (100 * done // size) if size and done else t('Paused')
+		return t('Queued')
 	if job.get('status') == 'relink':
-		return ('Downloading %d%%' % (100 * int(job.get('done') or 0) // int(job['size']))
-		        if job.get('size') else 'Downloading') + '  ·  getting a link'
+		return (t('Downloading %d%%') % (100 * int(job.get('done') or 0) // int(job['size']))
+		        if job.get('size') else t('Downloading')) + '  ·  ' + t('getting a link')
 	size, done, speed = int(job.get('size') or 0), int(job.get('done') or 0), int(job.get('speed') or 0)
-	label = 'Downloading %d%%' % (100 * done // size) if size else 'Downloading'
+	label = t('Downloading %d%%') % (100 * done // size) if size else t('Downloading')
 	error = job.get('error') or ''
-	if error.startswith('Paused'):
-		return label + '  ·  paused while playing'
+	if error.startswith('Paused'):  # the service's own (English) error text
+		return label + '  ·  ' + t('paused while playing')
 	if error:
-		return label + '  ·  reconnecting'
+		return label + '  ·  ' + t('reconnecting')
 	if speed > 0:
 		label += '  ·  %.0f MB/s' % (speed / 1048576.0)
 		if size:
@@ -391,7 +403,7 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 		if notify:  # wake the service's live updater (it sleeps unless a page shows a download in progress)
 			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 	elif state == 'failed':
-		label = 'Download failed'
+		label = t('Download failed')
 	home.setProperty(prefix + '.dl_label', label)
 	home.setProperty(prefix + '.dl_error', (job or {}).get('error') or '')
 	# subtitles of a finished download (registry kept by the service, see subs.py)
@@ -402,7 +414,7 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 		if e:
 			sub_state, sub_label = e['state'], subs.label(e)
 		elif subs.enabled():
-			sub_state, sub_label = 'waiting', 'Spanish subtitles: queued'
+			sub_state, sub_label = 'waiting', t('Spanish subtitles: queued')
 		if sub_state in ('waiting', 'searching') and notify:
 			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 	home.setProperty(prefix + '.subs_state', sub_state)
@@ -413,7 +425,7 @@ def start(params):
 	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povpatch.py)."""
 	from urllib.parse import urlencode
 	if not enabled():
-		xbmcgui.Dialog().notification('Lumen', 'Downloads need the Lumen download service (CoreELEC box only)', xbmcgui.NOTIFICATION_WARNING, 4000)
+		xbmcgui.Dialog().notification('Lumen', t('Downloads need the Lumen download service (CoreELEC box only)'), xbmcgui.NOTIFICATION_WARNING, 4000)
 		return
 	media = params.get('media')
 	pov = {'mode': 'play_media', 'mediatype': 'episode' if media == 'season' else media, 'tmdb_id': params.get('tmdb_id'),
@@ -502,12 +514,12 @@ def play(params):
 	"""action=dl_play: play a downloaded file, tagged with its TMDb id so watched / resume sync like a POV play."""
 	job = index().get(params.get('id'))
 	if not job or job.get('status') != 'done':
-		xbmcgui.Dialog().notification('Lumen', 'Download not found', xbmcgui.NOTIFICATION_WARNING, 2500)
+		xbmcgui.Dialog().notification('Lumen', t('Download not found'), xbmcgui.NOTIFICATION_WARNING, 2500)
 		return
 	title = job['title']
 	if job['media'] == 'episode':  # the player shows the episode's name, the show's under it
 		title = _episodes(job['tmdb_id'], job['season']).get(int(job['episode']), ('', ''))[0] or \
-			'Episode %d' % int(job['episode'])
+			t('Episode %d') % int(job['episode'])
 	li = xbmcgui.ListItem(title, offscreen=True)
 	tag = li.getVideoInfoTag()
 	tag.setMediaType(job['media'])
@@ -526,7 +538,7 @@ def play(params):
 		percent, seconds = resume_point(job)
 	if 0 < percent < 95:  # ask, like Kodi does
 		where = _clock(seconds) if seconds else '%d%%' % percent
-		choice = xbmcgui.Dialog().contextmenu(['Resume from %s' % where, 'Play from the beginning'])
+		choice = xbmcgui.Dialog().contextmenu([t('Resume from %s') % where, t('Play from the beginning')])
 		if choice < 0:
 			return
 		if choice == 1:
@@ -618,15 +630,15 @@ def group_state(jobs):
 
 
 def short_name(job):
-	return '%s S%d E%d' % (job['title'], int(job['season']), int(job['episode'])) if job['media'] == 'episode' else job['title']
+	return t('%s S%d E%d') % (job['title'], int(job['season']), int(job['episode'])) if job['media'] == 'episode' else job['title']
 
 
 def _season_summary(jobs):
 	done = [j for j in jobs if j['status'] == 'done']
 	failed = sum(1 for j in jobs if j['status'] == 'failed')
-	text = '%d of %d downloaded' % (len(done), len(jobs))
+	text = t('%d of %d downloaded') % (len(done), len(jobs))
 	if failed:
-		text += '  ·  %d failed' % failed
+		text += '  ·  ' + t('%d failed') % failed
 	return text
 
 
@@ -639,7 +651,9 @@ def watched():
 def _cached_meta(media, tmdb_id):
 	"""Title details from Lumen's metadata cache (no network: the plugin's list calls must stay fast)."""
 	from lumen import refresh
-	hit = refresh.store().read_meta().get('%s:%s' % (media, tmdb_id))
+	from lumen import lang
+	meta = refresh.store().read_meta()
+	hit = meta.get(lang.key('%s:%s' % (media, tmdb_id))) or meta.get('%s:%s' % (media, tmdb_id))
 	return hit['d'] if hit else {}
 
 
@@ -647,30 +661,31 @@ def _episodes(tmdb_id, season):
 	"""{episode number: (name, still url)} from the show page's season cache (fetched if missing)."""
 	from lumen import show, sources
 	try:
-		data = show.cached(PROFILE, 'season_%s_%s' % (tmdb_id, season), show.SEASON_TTL,
-		                   lambda: show._fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US'))
+		data = show.season_data(PROFILE, tmdb_id, season)
 	except Exception:
 		return {}
 	return {e['episode_number']: (e.get('name') or '', sources._img(sources.STILL, e.get('still_path')) if e.get('still_path') else '')
 	        for e in data.get('episodes', [])}
 
 
-def item_label(job, hold=None):
-	"""The Downloads page's status line for one download (the running one is replaced live by the skin)."""
+def item_label(job, hold=None, seen=False):
+	"""The Downloads page's status line for one download (the running one is replaced live by the skin); seen: a
+	finished download POV's records say was watched ('Watched  ·  3.4 GB  ·  Spanish subtitles: …')."""
 	status_ = job['status']
 	size = int(job.get('size') or 0)
 	if status_ == 'done':
 		from lumen import subs
 		e = subs.entry(job['id'])
-		text = 'Downloaded  ·  %s' % gb(size)
+		text = (t('Watched  ·  %s') if seen else t('Downloaded  ·  %s')) % gb(size)
 		return text + ('  ·  ' + subs.label(e) if e else '')
 	if status_ == 'failed':
-		return '[COLOR FFF87171]Failed[/COLOR]  ·  %s' % (job.get('error') or 'unknown error')
+		return '[COLOR FFF87171]%s[/COLOR]  ·  %s' % (t('Failed'), job.get('error') or t('unknown error'))
 	if status_ == 'queued':
-		label = progress_label(job) if (paused() if hold is None else hold) else 'Queued'
+		held = paused() if hold is None else hold
+		label = progress_label(job) if held else t('Queued')
 		done = int(job.get('done') or 0)
-		if label == 'Queued' and done and size:
-			label += '  ·  %d%% done' % (100 * done // size)
+		if not held and done and size:
+			label += '  ·  ' + t('%d%% done') % (100 * done // size)
 		return label + ('  ·  %s' % gb(size) if size else '')
 	return progress_label(job)
 
@@ -687,16 +702,16 @@ def page_groups():
 		if g['media'] == 'tv':
 			m = _cached_meta('tv', g['tmdb_id'])
 			title = m.get('title') or jobs[0]['title']
-			label2 = 'Season %d  ·  %s' % (int(g['season']), _season_summary(jobs))
+			label2 = t('Season %d  ·  %s') % (int(g['season']), _season_summary(jobs))
 		else:
 			m = _cached_meta('movie', _order(jobs)[0]['tmdb_id'])
-			title = 'Movies'
+			title = t('Movies')
 			done = sum(1 for j in jobs if j['status'] == 'done')
-			label2 = '%d of %d downloaded' % (done, len(jobs))
+			label2 = t('%d of %d downloaded') % (done, len(jobs))
 		if size:
 			label2 += '  ·  %s' % gb(size)
 		if n_watched:
-			label2 += '  ·  %d watched' % n_watched
+			label2 += '  ·  ' + t('%d watched') % n_watched
 		li = xbmcgui.ListItem(title, label2, offscreen=True)
 		li.setArt({'poster': m.get('poster') or '', 'fanart': m.get('fanart') or ''})
 		li.setProperties({'group': g['key'], 'download': group_state(jobs)})
@@ -723,15 +738,13 @@ def page_items(key):
 	for j in jobs:
 		if j['media'] == 'episode':
 			name, still = episodes.get(int(j['episode']), ('', ''))
-			label = 'E%d  ·  %s' % (int(j['episode']), name) if name else 'Episode %d' % int(j['episode'])
+			label = 'E%d  ·  %s' % (int(j['episode']), name) if name else t('Episode %d') % int(j['episode'])
 			art = {'thumb': still or _cached_meta('tv', j['tmdb_id']).get('fanart') or ''}
 		else:
 			m = _cached_meta('movie', j['tmdb_id'])
 			label = j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
 			art = {'thumb': m.get('fanart') or m.get('poster') or ''}
-		label2 = item_label(j, hold)
-		if j['status'] == 'done' and j['id'] in seen:
-			label2 = 'Watched' + label2[len('Downloaded'):]  # 'Watched  ·  3.4 GB  ·  Spanish subtitles: …'
+		label2 = item_label(j, hold, j['id'] in seen)
 		li = xbmcgui.ListItem(label, label2, offscreen=True)
 		li.setArt(art)
 		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
@@ -757,27 +770,27 @@ def item_menu(params):
 	if not job:
 		return
 	from lumen import subs
-	options = []
+	options = []  # (label, action, reload the page afterwards)
 	if job['status'] == 'done':
-		options.append(('Play', lambda: play({'id': job['id']})))
-		options.append(('Search online', lambda: search_online(job)))
+		options.append((t('Play'), lambda: play({'id': job['id']}), False))
+		options.append((t('Search online'), lambda: search_online(job), False))
 		e = subs.entry(job['id'])
 		if e and e['state'] in ('partial', 'none'):
-			options.append(('Find more subtitles', lambda: (subs.retry({'id': job['id']}), _after())))
-		options.append(('Delete download', lambda: cancel({'id': job['id']})))
+			options.append((t('Find more subtitles'), lambda: (subs.retry({'id': job['id']}), _after()), False))
+		options.append((t('Delete download'), lambda: cancel({'id': job['id']}), True))
 	elif job['status'] in RUNNING:
-		options.append(('Stop and discard', lambda: cancel({'id': job['id']})))
+		options.append((t('Stop and discard'), lambda: cancel({'id': job['id']}), True))
 	elif job['status'] == 'queued':
-		options.append(('Download next', lambda: (send('front', id=job['id']), _after('Downloading it next'))))
-		options.append(('Remove from the queue', lambda: cancel({'id': job['id']})))
+		options.append((t('Download next'), lambda: (send('front', id=job['id']), _after(t('Downloading it next'))), False))
+		options.append((t('Remove from the queue'), lambda: cancel({'id': job['id']}), True))
 	elif job['status'] == 'failed':
-		options.append(('Try again', lambda: (send('retry', id=job['id']), _after('Retrying'))))
-		options.append(('Try again next', lambda: (send('front', id=job['id']), _after('Retrying it next'))))
-		options.append(('Remove', lambda: cancel({'id': job['id']})))
+		options.append((t('Try again'), lambda: (send('retry', id=job['id']), _after(t('Retrying'))), False))
+		options.append((t('Try again next'), lambda: (send('front', id=job['id']), _after(t('Retrying it next'))), False))
+		options.append((t('Remove'), lambda: cancel({'id': job['id']}), True))
 	choice = xbmcgui.Dialog().select(short_name(job), [o[0] for o in options])
 	if choice >= 0:
 		options[choice][1]()
-		if options[choice][0] in ('Delete download', 'Stop and discard', 'Remove from the queue', 'Remove'):
+		if options[choice][2]:
 			publish_page(force=True)
 
 
@@ -787,8 +800,8 @@ def group_menu(params):
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
 	if not jobs:
 		return
-	name = 'Season %d' % int(jobs[0]['season']) if key.startswith('tv:') else 'Movies'
-	title = '%s  ·  %s' % (jobs[0]['title'], name) if key.startswith('tv:') else 'Movies'
+	tv = key.startswith('tv:')
+	title = t('%s  ·  Season %d') % (jobs[0]['title'], int(jobs[0]['season'])) if tv else t('Movies')
 	waiting = [j for j in jobs if j['status'] in ('queued', 'failed')]
 	active = [j for j in jobs if j['status'] in ACTIVE]
 	done = [j for j in jobs if j['status'] == 'done']
@@ -798,43 +811,45 @@ def group_menu(params):
 		def first():
 			for j in sorted(waiting, key=lambda j: int(j.get('episode') or 0), reverse=True):  # last first: ends in order
 				send('front', id=j['id'])
-			_after('Downloading these next')
-		options.append(('Download these next', first))
+			_after(t('Downloading these next'))
+		options.append((t('Download these next'), first))
 	if active:
 		def stop():
-			if dialog.yesno('Stop downloads', 'Stop and discard the %d downloads still running or queued?[CR]Finished ones stay.' % len(active),
-			                nolabel='Keep', yeslabel='Stop'):
+			if dialog.yesno(t('Stop downloads'), t('Stop and discard the %d downloads still running or queued?[CR]Finished ones stay.') % len(active),
+			                nolabel=t('Keep'), yeslabel=t('Stop')):
 				for j in active:
 					send('cancel', id=j['id'])
 				_after()
-		options.append(('Stop the remaining %d' % len(active), stop))
+		options.append((t('Stop the remaining %d') % len(active), stop))
 	failed = [j for j in jobs if j['status'] == 'failed']
 	if failed:
 		def clear():
 			for j in failed:
 				send('cancel', id=j['id'])
 			_after()
-		options.append(('Remove the %d failed' % len(failed), clear))
+		options.append((t('Remove the %d failed') % len(failed), clear))
 	seen = watched()
 	old = [j for j in done if j['id'] in seen]
 	if old:
 		old_size = sum(int(j.get('size') or 0) for j in old)
 		def delete_watched():
-			if dialog.yesno('Delete watched', 'Delete the %d watched %s (%s) from the disk?[CR]Their subtitles go too.' % (
-					len(old), 'episodes' if key.startswith('tv:') else 'movies', gb(old_size)), nolabel='Keep', yeslabel='Delete'):
+			text = t('Delete the %d watched episodes (%s) from the disk?[CR]Their subtitles go too.') if tv else \
+				t('Delete the %d watched movies (%s) from the disk?[CR]Their subtitles go too.')
+			if dialog.yesno(t('Delete watched'), text % (len(old), gb(old_size)), nolabel=t('Keep'), yeslabel=t('Delete')):
 				for j in old:
 					send('delete', id=j['id'])
-				_after('Deleted')
-		options.append(('Delete the %d watched (%s)' % (len(old), gb(old_size)), delete_watched))
+				_after(t('Deleted'))
+		options.append((t('Delete the %d watched (%s)') % (len(old), gb(old_size)), delete_watched))
 	if done:
 		size = sum(int(j.get('size') or 0) for j in done)
 		def delete():
-			if dialog.yesno('Delete downloads', 'Delete all %d downloaded %s (%s) from the disk?' % (
-					len(done), 'episodes' if key.startswith('tv:') else 'movies', gb(size)), nolabel='Keep', yeslabel='Delete'):
+			text = t('Delete all %d downloaded episodes (%s) from the disk?') if tv else \
+				t('Delete all %d downloaded movies (%s) from the disk?')
+			if dialog.yesno(t('Delete downloads'), text % (len(done), gb(size)), nolabel=t('Keep'), yeslabel=t('Delete')):
 				for j in done:
 					send('delete', id=j['id'])
-				_after('Deleted')
-		options.append(('Delete the %d downloaded (%s)' % (len(done), gb(size)), delete))
+				_after(t('Deleted'))
+		options.append((t('Delete the %d downloaded (%s)') % (len(done), gb(size)), delete))
 	choice = dialog.select(title, [o[0] for o in options])
 	if choice >= 0:
 		options[choice][1]()
@@ -844,7 +859,7 @@ def pause_toggle(params=None):
 	"""action=dl_pause: pause or resume every download."""
 	was = paused()
 	send('resume_all' if was else 'pause_all')
-	_after('Downloads resumed' if was else 'Downloads paused')
+	_after(t('Downloads resumed') if was else t('Downloads paused'))
 
 
 _page = {'sig': None}
@@ -860,20 +875,20 @@ def publish_page(force=False):
 	running = next((j for j in jobs if j['status'] in RUNNING), None)
 	waiting = sum(1 for j in jobs if j['status'] == 'queued')
 	failed = sum(1 for j in jobs if j['status'] == 'failed')
-	more = '  ·  %d more queued' % waiting if waiting else ''
+	more = ('  ·  ' + t('%d more queued') % waiting) if waiting else ''
 	if st.get('paused'):
-		now = 'Downloads paused' + ('  ·  %d waiting' % (waiting + (1 if running else 0)) if waiting or running else '')
+		now = t('Downloads paused') + ('  ·  ' + t('%d waiting') % (waiting + (1 if running else 0)) if waiting or running else '')
 	elif running:
 		now = '%s  ·  %s%s' % (short_name(running), progress_label(running), more)
 	elif waiting:
-		now = 'Starting the next download…'
+		now = t('Starting the next download…')
 	else:
-		now = 'Nothing downloading' + ('  ·  %d failed' % failed if failed else '')
+		now = t('Nothing downloading') + ('  ·  ' + t('%d failed') % failed if failed else '')
 	on_disk = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in jobs)
 	free = int(st.get('free') or free_space())
-	disk = 'Downloads use %s  ·  %s free' % (gb(on_disk), gb(free))
+	disk = t('Downloads use %s  ·  %s free') % (gb(on_disk), gb(free))
 	if free < keep_free() + (5 << 30):
-		disk += '  ·  [COLOR FFF59E0B]low on space: new downloads need %s free[/COLOR]' % gb(keep_free())
+		disk += '  ·  [COLOR FFF59E0B]%s[/COLOR]' % (t('low on space: new downloads need %s free') % gb(keep_free()))
 	home.setProperty('lumen.dl.page.now', now)
 	home.setProperty('lumen.dl.page.disk', disk)
 	home.setProperty('lumen.dl.page.paused', 'true' if st.get('paused') else '')

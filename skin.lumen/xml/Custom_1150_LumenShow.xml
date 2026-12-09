@@ -91,7 +91,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<width>1300</width>
 				<height>60</height>
 				<font>L_Search</font>
-				<label>S$INFO[Container(1152).ListItem.Season] · E$INFO[Container(1152).ListItem.Episode]   $INFO[Container(1152).ListItem.Title]</label>
+				<label>$LOCALIZE[32231]$INFO[Container(1152).ListItem.Season] · $LOCALIZE[32232]$INFO[Container(1152).ListItem.Episode]   $INFO[Container(1152).ListItem.Title]</label>
 			</control>
 			<control type="label">
 				<top>332</top>
@@ -99,7 +99,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Premiered,,  •  ]$INFO[Container(1152).ListItem.Duration(mins),, min  •  ]$INFO[Container(1152).ListItem.Rating,TMDb ,]</label>
+				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Premiered,,  •  ]$INFO[Container(1152).ListItem.Duration(mins),, $LOCALIZE[32210]  •  ]$INFO[Container(1152).ListItem.Rating,TMDb ,]</label>
 			</control>
 			<control type="textbox">
 				<top>380</top>

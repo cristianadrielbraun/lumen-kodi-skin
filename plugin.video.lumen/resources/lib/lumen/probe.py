@@ -7,6 +7,7 @@ usually the first megabyte, and describes the subtitle and audio tracks with the
 import re
 from urllib.request import Request, urlopen
 
+from lumen import lang
 from lumen.subs import LATAM_HINT, SPAIN_HINT
 
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
@@ -191,12 +192,13 @@ def is_forced(t):
 	return bool(t['forced']) or bool(re.search(r'forced|forzad', t['name'], re.I))
 
 
-def _label(t, lang=None):
-	lang = lang or lang_name(t)
+def _label(t, english=None):
+	english = english or lang_name(t)
+	shown = lang.t(english)  # the language's name in Kodi's language (LANGS is English)
 	name = t['name']
-	if name and name.lower() != lang.lower() and lang.lower() not in name.lower():
-		return '%s (%s)' % (lang, name)
-	return name or lang
+	if name and all(n.lower() != name.lower() and n.lower() not in name.lower() for n in (english, shown)):
+		return '%s (%s)' % (shown, name)
+	return name or shown
 
 
 def _short_list(items, most=6):
@@ -205,7 +207,7 @@ def _short_list(items, most=6):
 		if i not in seen:
 			seen.append(i)
 	more = len(seen) - most
-	return ', '.join(seen[:most]) + (', +%d more' % more if more > 0 else '')
+	return lang.t('%s, +%d more') % (', '.join(seen[:most]), more) if more > 0 else ', '.join(seen[:most])
 
 
 CHANNELS = {1: 'mono', 2: '2.0', 3: '2.1', 6: '5.1', 7: '6.1', 8: '7.1'}
@@ -213,7 +215,7 @@ CHANNELS = {1: 'mono', 2: '2.0', 3: '2.1', 6: '5.1', 7: '6.1', 8: '7.1'}
 
 def _audio_label(t):
 	if is_spanish(t) and spanish_kind(t) != 'Spanish':
-		label = 'Spanish (%s)' % spanish_kind(t)
+		label = lang.t('Spanish (%s)') % lang.t(spanish_kind(t))
 	else:
 		label = _label(t)
 	ch = CHANNELS.get(t.get('channels') or 0)
@@ -232,14 +234,14 @@ def facts(all_tracks):
 			kinds.append(spanish_kind(t))
 	if full:
 		state = 'yes'
-		heading = 'Spanish subtitles: %s' % ', '.join(kinds) if kinds != ['Spanish'] else 'Spanish subtitles'
+		heading = lang.t('Spanish subtitles: %s') % ', '.join(lang.t(k) for k in kinds) if kinds != ['Spanish'] else lang.t('Spanish subtitles')
 	elif spanish:
-		state, heading = 'forced', 'Only forced Spanish subtitles'
+		state, heading = 'forced', lang.t('Only forced Spanish subtitles')
 	else:
-		state, heading = 'no', 'No Spanish subtitles'
+		state, heading = 'no', lang.t('No Spanish subtitles')
 	others = [_label(t) for t in subs if t not in spanish]
 	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds,
-	        'other': _short_list(others) if others else ('' if subs else 'No subtitles inside'),
+	        'other': _short_list(others) if others else ('' if subs else lang.t('No subtitles inside')),
 	        'audio': _short_list([_audio_label(t) for t in audio], 5)}
 
 
@@ -250,19 +252,20 @@ def describe(all_tracks):
 	spanish = [t for t in subs if is_spanish(t)]
 	lines = []
 	if f['count']:
-		heading = 'Spanish subtitles inside: %d' % f['count']
+		heading = lang.t('Spanish subtitles inside: %d') % f['count']
 	elif spanish:
-		heading = 'Only forced Spanish subtitles inside'
+		heading = lang.t('Only forced Spanish subtitles inside')
 	else:
-		heading = 'No Spanish subtitles inside'
+		heading = lang.t('No Spanish subtitles inside')
 	if spanish:
-		lines.append('[B]Spanish:[/B] ' + ' · '.join('%s%s' % (spanish_kind(t), ', forced' if is_forced(t) else '') for t in spanish))
-	if f['other'] == 'No subtitles inside':
-		lines.append('This file has no subtitles inside.')
+		kinds = ' · '.join((lang.t('%s, forced') if is_forced(t) else '%s') % lang.t(spanish_kind(t)) for t in spanish)
+		lines.append('[B]%s[/B] %s' % (lang.t('Spanish:'), kinds))
+	if f['other'] in ('No subtitles inside', lang.t('No subtitles inside')):
+		lines.append(lang.t('This file has no subtitles inside.'))
 	elif f['other']:
-		lines.append('Other subtitles: ' + f['other'])
+		lines.append(lang.t('Other subtitles: %s') % f['other'])
 	if f['audio']:
-		lines.append('Audio: ' + f['audio'])
+		lines.append(lang.t('Audio: %s') % f['audio'])
 	return heading, '[CR]'.join(lines), bool(f['count'])
 
 
@@ -272,10 +275,10 @@ def check(url, headers=None):
 		return facts(tracks(url, headers))
 	except NotMkv as e:
 		kind = str(e)
-		return {'state': 'na', 'heading': 'Can\'t look inside this file',
-		        'detail': ('It is an %s file: only MKV track lists can be read.' % kind) if kind != 'unknown' else 'Its format can\'t be read.'}
+		return {'state': 'na', 'heading': lang.t('Can\'t look inside this file'),
+		        'detail': (lang.t('It is an %s file: only MKV track lists can be read.') % kind) if kind != 'unknown' else lang.t('Its format can\'t be read.')}
 	except Exception as e:
-		return {'state': 'error', 'heading': 'Couldn\'t read this file', 'detail': str(getattr(e, 'reason', None) or e)[:120]}
+		return {'state': 'error', 'heading': lang.t('Couldn\'t read this file'), 'detail': str(getattr(e, 'reason', None) or e)[:120]}
 
 
 def report(url, headers=None):
@@ -284,7 +287,7 @@ def report(url, headers=None):
 		return describe(tracks(url, headers))
 	except NotMkv as e:
 		kind = str(e)
-		return ('Can\'t check this file', ('It is an %s file; Lumen can only read the track list of MKV files.' % kind)
-		        if kind != 'unknown' else 'Its format is not one Lumen can read the track list of.', False)
+		return (lang.t('Can\'t check this file'), (lang.t('It is an %s file; Lumen can only read the track list of MKV files.') % kind)
+		        if kind != 'unknown' else lang.t('Its format is not one Lumen can read the track list of.'), False)
 	except Exception as e:
-		return 'Can\'t check this file', 'Reading its header failed: %s' % (getattr(e, 'reason', None) or e), False
+		return lang.t('Can\'t check this file'), lang.t('Reading its header failed: %s') % (getattr(e, 'reason', None) or e), False

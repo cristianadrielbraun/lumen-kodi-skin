@@ -9,6 +9,7 @@ import xbmcgui
 
 from lumen.show import cached, _fetcher
 from lumen import config
+from lumen.lang import t
 from lumen.sources import IMG
 
 MOVIE_TTL = 7 * 86400
@@ -18,8 +19,10 @@ CERT_COUNTRIES = ('US', 'GB', 'CZ')  # first one TMDb has a rating for
 
 
 def _details(profile, tmdb_id):
-	return cached(profile, 'movie_%s' % tmdb_id, MOVIE_TTL, lambda: _fetcher().tmdb(
-		'/movie/%s' % tmdb_id, language='en-US', append_to_response='credits,release_dates'))
+	from lumen import lang
+	extra = ',translations' if lang.spanish() else ''
+	return cached(profile, lang.key('movie_%s' % tmdb_id), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
+		'/movie/%s' % tmdb_id, language='en-US', append_to_response='credits,release_dates' + extra)))
 
 
 def _certification(data):
@@ -63,7 +66,7 @@ def _crew_items(crew, groups, owner, limit=3):
 				photos[key] = (p.get('name'), p.get('profile_path'))
 			if role not in roles[key]:
 				roles[key].append(role)
-	return [_person(photos[k][0], ', '.join(roles[k]), photos[k][1], owner) for k in order]
+	return [_person(photos[k][0], ', '.join(t(r) for r in roles[k]), photos[k][1], owner) for k in order]
 
 
 def cast(profile, tmdb_id):
@@ -94,8 +97,10 @@ def episode(profile, tmdb_id, season, number):
 	home = xbmcgui.Window(10000)
 	for key in ('plot', 'aired', 'runtime', 'rating', 'director', 'writer'):
 		home.clearProperty('lumen.ep.' + key)
-	data = cached(profile, 'episode_%s_%s_%s' % (tmdb_id, season, number), MOVIE_TTL, lambda: _fetcher().tmdb(
-		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits'))
+	from lumen import lang
+	extra = ',translations' if lang.spanish() else ''
+	data = cached(profile, lang.key('episode_%s_%s_%s' % (tmdb_id, season, number)), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
+		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits' + extra)))
 	crew = data.get('crew') or []
 	if data.get('name'):
 		home.setProperty('lumen.ep.title', data['name'])
@@ -109,7 +114,7 @@ def episode(profile, tmdb_id, season, number):
 	if aired:
 		import time
 		try:
-			aired = time.strftime('%-d %b %Y', time.strptime(aired, '%Y-%m-%d'))
+			aired = lang.date(aired)
 		except ValueError:
 			pass
 	home.setProperty('lumen.ep.aired', aired)
@@ -183,9 +188,9 @@ def mark(params):
 	prop = 'lumen.movie.watched' if media == 'movie' else 'lumen.ep.watched'
 	home.setProperty(prop, '1' if now else '')
 	if now == was:
-		xbmcgui.Dialog().notification('Lumen', 'POV did not confirm the change', xbmcgui.NOTIFICATION_WARNING, 3000)
+		xbmcgui.Dialog().notification('Lumen', t('POV did not confirm the change'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
-	xbmcgui.Dialog().notification('Lumen', 'Marked as watched' if now else 'Marked as unwatched', xbmcgui.NOTIFICATION_INFO, 2000, False)
+	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	if media == 'episode':  # show page reloads its seasons / episodes / Play button
 		home.setProperty('lumen.show.rev', str(int(time.time())))
 	from lumen import refresh, sources

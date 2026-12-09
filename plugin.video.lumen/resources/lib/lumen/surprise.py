@@ -87,16 +87,18 @@ def weight(entry, strict=True, floor=None):
 def why(entry):
 	m = entry['item']['meta']
 	rows, sources = entry['rows'], entry['sources']
+	from lumen.lang import t
+	rows = [t(r) for r in rows]  # row titles as the skin shows them
 	if 'watchlist' in sources:
-		reason = 'On My List'
+		reason = t('On My List')
 	elif 'because' in sources:
-		reason = next((r for r in rows if r.startswith('Because')), rows[0])
+		reason = next((r for r in rows if r.startswith(('Because', 'Porque'))), rows[0])
 	elif len(rows) > 2:
-		reason = 'In %s, %s and %d more of your lists' % (rows[0], rows[1], len(rows) - 2)
+		reason = t('In %s, %s and %d more of your lists') % (rows[0], rows[1], len(rows) - 2)
 	elif len(rows) == 2:
-		reason = 'In %s and %s' % (rows[0], rows[1])
+		reason = t('In %s and %s') % (rows[0], rows[1])
 	else:
-		reason = 'From %s' % rows[0]
+		reason = t('From %s') % rows[0]
 	return '★ %.1f  ·  %s' % (m.get('rating') or 0, reason)
 
 
