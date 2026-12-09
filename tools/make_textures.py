@@ -164,6 +164,26 @@ def icon_gear(size, color, bg=None):
 	return big.resize((size, size), Image.LANCZOS)
 
 
+
+def icon_lumen(size, color):
+	"""Lumen's tile on Kodi's settings page: a small filled sun (light, as in the name), like Kodi's other tile icons."""
+	import math
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	c = s / 2
+	w = s * 0.07  # ray width
+	r = s * 0.20
+	d.ellipse((c - r, c - r, c + r, c + r), fill=color)
+	for i in range(8):
+		a = 2 * math.pi * i / 8
+		r1, r2 = s * 0.29, s * 0.42
+		x1, y1, x2, y2 = c + r1 * math.cos(a), c + r1 * math.sin(a), c + r2 * math.cos(a), c + r2 * math.sin(a)
+		d.line((x1, y1, x2, y2), fill=color, width=int(w))
+		for x, y in ((x1, y1), (x2, y2)):  # round caps
+			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=color)
+	return big.resize((size, size), Image.LANCZOS)
+
 if __name__ == '__main__':
 	os.makedirs(OUT, exist_ok=True)
 	save(Image.new('RGBA', (8, 8), (255, 255, 255, 255)), 'white.png')
@@ -235,4 +255,5 @@ if __name__ == '__main__':
 	save(icon_dice(64, (255, 255, 255, 255)), 'icon_dice.png')
 	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
 	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
+	save(icon_lumen(256, (255, 255, 255, 255)), 'settings_lumen.png')
 	print('textures written to', os.path.abspath(OUT))
