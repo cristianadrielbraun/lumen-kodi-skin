@@ -23,7 +23,14 @@ INBOX = os.path.join(STATE, 'inbox')
 STATUS = os.path.join(STATE, 'status.json')
 PENDING = os.path.join(STATE, 'pending')
 ROOT = paths.DOWNLOADS
-KEEP_FREE = 10 << 30  # refuse downloads that would leave less than this
+
+
+def keep_free():
+	"""Bytes that must stay free: downloads that would leave less are refused. Settings > Downloads (GB)."""
+	from lumen import config
+	return int(config.skin_num('lumen_keep_free', 10) * (1 << 30))
+
+
 GB = float(1 << 30)
 
 
@@ -137,9 +144,9 @@ def add(params):
 	jobs = index()
 	queued = sum(int(j.get('size') or 0) - int(j.get('done') or 0) for j in jobs.values() if j.get('status') in ('queued', 'downloading'))
 	after = free - queued - size
-	if after < KEEP_FREE:
+	if after < keep_free():
 		dialog.ok('Not enough space', '%s needs %s.[CR]Free: %s%s. At least %s must stay free.' % (
-			label, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(KEEP_FREE)))
+			label, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(keep_free())))
 		return
 	existing = jobs.get(job['id'])
 	note = ''
@@ -194,9 +201,9 @@ def add_batch(data):
 	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space(), _queued_remainder(jobs)
 	after = free - queued - size
 	count = '%d episode%s' % (len(new), '' if len(new) == 1 else 's') + ('  (%d already here)' % here if here else '')
-	if after < KEEP_FREE:
+	if after < keep_free():
 		dialog.ok('Not enough space', '%s[CR]%s need %s.[CR]Free: %s%s. At least %s must stay free.' % (
-			label, count, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(KEEP_FREE)))
+			label, count, gb(size), gb(free), (' (%s already queued)' % gb(queued)) if queued else '', gb(keep_free())))
 		return
 	text = '%s[CR]%s  ·  %s[CR]Free: %s  →  %s after' % (label, count, gb(size), gb(free), gb(after))
 	if data.get('source_name'):
@@ -392,7 +399,10 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 	if state == 'done':
 		from lumen import subs
 		e = subs.entry(job['id'])
-		sub_state, sub_label = (e['state'], subs.label(e)) if e else ('waiting', 'Spanish subtitles: queued')
+		if e:
+			sub_state, sub_label = e['state'], subs.label(e)
+		elif subs.enabled():
+			sub_state, sub_label = 'waiting', 'Spanish subtitles: queued'
 		if sub_state in ('waiting', 'searching') and notify:
 			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 	home.setProperty(prefix + '.subs_state', sub_state)
@@ -862,8 +872,8 @@ def publish_page(force=False):
 	on_disk = sum(int(j.get('size') or 0) if j['status'] == 'done' else int(j.get('done') or 0) for j in jobs)
 	free = int(st.get('free') or free_space())
 	disk = 'Downloads use %s  ·  %s free' % (gb(on_disk), gb(free))
-	if free < KEEP_FREE + (5 << 30):
-		disk += '  ·  [COLOR FFF59E0B]low on space: new downloads need %s free[/COLOR]' % gb(KEEP_FREE)
+	if free < keep_free() + (5 << 30):
+		disk += '  ·  [COLOR FFF59E0B]low on space: new downloads need %s free[/COLOR]' % gb(keep_free())
 	home.setProperty('lumen.dl.page.now', now)
 	home.setProperty('lumen.dl.page.disk', disk)
 	home.setProperty('lumen.dl.page.paused', 'true' if st.get('paused') else '')

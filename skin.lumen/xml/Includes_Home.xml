@@ -114,8 +114,8 @@
 							<textoffsetx>40</textoffsetx>
 							<onclick>$PARAM[button_onclick]</onclick>
 							<align>center</align>
-							<texturefocus border="23" colordiffuse="button_focus">buttons/dialogbutton-fo.png</texturefocus>
-							<texturenofocus border="40">buttons/dialogbutton-nofo.png</texturenofocus>
+							<texturefocus border="44" colordiffuse="lumen_focus">lumen/pill_pad.png</texturefocus><focusedcolor>lumen_focus_text</focusedcolor>
+							<texturenofocus border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texturenofocus>
 							<visible>$PARAM[visible_1]</visible>
 						</control>
 						<control type="button" id="$PARAM[button_id]568">
@@ -126,8 +126,8 @@
 							<onclick>$PARAM[button2_onclick]</onclick>
 							<onclick>SetFocus(9000)</onclick>
 							<align>center</align>
-							<texturefocus border="23" colordiffuse="button_focus">buttons/dialogbutton-fo.png</texturefocus>
-							<texturenofocus border="40">buttons/dialogbutton-nofo.png</texturenofocus>
+							<texturefocus border="44" colordiffuse="lumen_focus">lumen/pill_pad.png</texturefocus><focusedcolor>lumen_focus_text</focusedcolor>
+							<texturenofocus border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texturenofocus>
 							<visible>$PARAM[visible_2]</visible>
 						</control>
 						<control type="button" id="$PARAM[button_id]569">
@@ -138,8 +138,8 @@
 							<onclick>$PARAM[button3_onclick]</onclick>
 							<onclick>SetFocus(9000)</onclick>
 							<align>center</align>
-							<texturefocus border="23" colordiffuse="button_focus">buttons/dialogbutton-fo.png</texturefocus>
-							<texturenofocus border="40">buttons/dialogbutton-nofo.png</texturenofocus>
+							<texturefocus border="44" colordiffuse="lumen_focus">lumen/pill_pad.png</texturefocus><focusedcolor>lumen_focus_text</focusedcolor>
+							<texturenofocus border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texturenofocus>
 							<visible>$PARAM[visible_3]</visible>
 						</control>
 					</control>
@@ -992,7 +992,7 @@
 				<top>858</top>
 				<width>340</width>
 				<height>100</height>
-				<texture border="21">buttons/button-nofo.png</texture>
+				<texture border="20" colordiffuse="0DFFFFFF">lumen/row_focus.png</texture>
 			</control>
 			<control type="image" id="700$PARAM[item_id]5">
 				<left>1340</left>

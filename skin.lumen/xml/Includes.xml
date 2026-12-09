@@ -4,6 +4,7 @@
 	<include file="Includes_Home.xml" />
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenSlots.xml" />
+	<include file="Includes_LumenSettings.xml" />
 	<include file="Includes_Animations.xml" />
 	<include file="Includes_Games.xml" />
 	<include file="Includes_MediaMenu.xml" />
@@ -266,7 +267,7 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture colordiffuse="button_focus">lists/focus.png</texture>
+					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="group">
@@ -596,7 +597,7 @@
 						<top>0</top>
 						<right>0</right>
 						<bottom>0</bottom>
-						<texture colordiffuse="button_focus">lists/focus.png</texture>
+						<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 						<animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[list_id])">Conditional</animation>
 					</control>
 					<control type="image">
@@ -918,14 +919,7 @@
 				<top>0</top>
 				<right>0</right>
 				<bottom>0</bottom>
-				<texture colordiffuse="dialog_tint">colors/white.png</texture>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<right>0</right>
-				<height>70</height>
-				<texture colordiffuse="button_focus" border="2">colors/white70.png</texture>
+				<texture border="32" colordiffuse="lumen_panel">lumen/pill.png</texture>  <!-- Lumen: rounded panel, no header bar -->
 			</control>
 			<control type="label" id="$PARAM[header_id]">
 				<left>40</left>
@@ -1619,78 +1613,101 @@
 			<visible>!Window.IsVisible(PictureInfo)</visible>
 		</control>
 	</include>
-	<include name="SettingsPanel">
+	<include name="SettingsPanel">  <!-- Lumen: rounded tiles; focused = white tile, dark icon and label. $PARAM[id]: the panel -->
+		<definition>
 		<itemlayout height="260" width="400">
 			<control type="image">
-				<left>-5</left>
-				<width>410</width>
-				<height>270</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<left>14</left>
+				<top>14</top>
+				<width>372</width>
+				<height>232</height>
+				<texture border="32" colordiffuse="lumen_panel">lumen/pill.png</texture>
 			</control>
 			<control type="image">
-				<centerleft>50%</centerleft>
-				<top>30</top>
-				<width>240</width>
-				<height>160</height>
-				<texture>$INFO[ListItem.Icon]</texture>
-				<align>center</align>
-				<aspectratio>scale</aspectratio>
+				<left>120</left>
+				<top>34</top>
+				<width>160</width>
+				<height>136</height>
+				<aspectratio>keep</aspectratio>
+				<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Icon]</texture>
 			</control>
 			<control type="label">
-				<left>25</left>
-				<top>190</top>
-				<width>350</width>
-				<height>400</height>
+				<left>24</left>
+				<top>178</top>
+				<width>352</width>
+				<height>44</height>
+				<font>font13</font>
+				<textcolor>E6FFFFFF</textcolor>
 				<label>$INFO[ListItem.Label]</label>
 				<align>center</align>
+				<aligny>center</aligny>
 			</control>
 		</itemlayout>
-		<focusedlayout height="230" width="400">
+		<focusedlayout height="260" width="400">
 			<control type="group">
 				<depth>DepthContentPopout</depth>
-				<animation type="Focus" reversible="false">
-					<effect type="zoom" center="200,140" start="100" end="110" time="250" tween="sine" />
-				</animation>
-				<animation type="UnFocus" reversible="false">
-					<effect type="zoom" center="200,140" start="110" end="100" time="250" tween="sine" />
-				</animation>
+				<animation effect="zoom" center="200,130" start="100" end="104" time="200" tween="cubic" easing="out">Focus</animation>
+				<animation effect="zoom" center="200,130" start="104" end="100" time="200" tween="cubic" easing="out">UnFocus</animation>
 				<control type="image">
-					<left>-5</left>
-					<width>410</width>
-					<height>270</height>
-					<texture>dialogs/dialog-bg-nobo.png</texture>
-					<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-					<bordersize>20</bordersize>
+					<left>14</left>
+					<top>14</top>
+					<width>372</width>
+					<height>232</height>
+					<texture border="32" colordiffuse="lumen_panel">lumen/pill.png</texture>
 				</control>
 				<control type="image">
-					<left>-5</left>
-					<width>410</width>
-					<height>270</height>
-					<texture colordiffuse="button_focus">colors/grey.png</texture>
-					<bordersize>20</bordersize>
-					<include>Animation_FocusTextureFade</include>
+					<left>14</left>
+					<top>14</top>
+					<width>372</width>
+					<height>232</height>
+					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="image">
-					<centerleft>50%</centerleft>
-					<top>30</top>
-					<width>240</width>
-					<height>160</height>
-					<texture>$INFO[ListItem.Icon]</texture>
-					<align>center</align>
-					<aspectratio>scale</aspectratio>
+					<left>120</left>
+					<top>34</top>
+					<width>160</width>
+					<height>136</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Icon]</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<left>120</left>
+					<top>34</top>
+					<width>160</width>
+					<height>136</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Icon]</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="label">
-					<left>25</left>
-					<top>190</top>
-					<width>350</width>
-					<height>400</height>
+					<left>24</left>
+					<top>178</top>
+					<width>352</width>
+					<height>44</height>
+					<font>font13</font>
+					<textcolor>lumen_focus_text</textcolor>
 					<label>$INFO[ListItem.Label]</label>
 					<align>center</align>
+					<aligny>center</aligny>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>178</top>
+					<width>352</width>
+					<height>44</height>
+					<font>font13</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<align>center</align>
+					<aligny>center</aligny>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
 				</control>
 			</control>
 		</focusedlayout>
+		</definition>
 	</include>
 	<include name="MediaInfoListLayout">
 		<param name="height">125</param>
@@ -1733,7 +1750,7 @@
 					<top>0</top>
 					<right>0</right>
 					<bottom>0</bottom>
-					<texture colordiffuse="button_focus">lists/focus.png</texture>
+					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="image">

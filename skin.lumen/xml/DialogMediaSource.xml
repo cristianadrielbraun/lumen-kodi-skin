@@ -30,7 +30,7 @@
 			<top>145</top>
 			<width>860</width>
 			<height>285</height>
-			<texture border="40">buttons/dialogbutton-nofo.png</texture>
+			<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 		</control>
 		<control type="list" id="10">
 			<left>45</left>
@@ -60,7 +60,7 @@
 					<top>0</top>
 					<bottom>0</bottom>
 					<right>0</right>
-					<texture colordiffuse="button_focus">lists/focus.png</texture>
+					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
 				</control>
 				<control type="label">

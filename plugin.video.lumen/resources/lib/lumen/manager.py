@@ -26,6 +26,7 @@ def main_menu():
 	if downloads.available():  # only where the download service runs (the CoreELEC box)
 		actions.append(('Downloads: %s' % ('On' if downloads.enabled() else 'Off'), toggle_downloads))
 	actions += [('Sync watch history to MDBList', send_history), ('Display mode: %s' % mode, display_mode),
+	            ('Lumen settings', lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
 	            ('Kodi settings', lambda: xbmc.executebuiltin('ActivateWindow(Settings)'))]
 	choice = dialog.select('Lumen', [label for label, _ in actions])
 	if choice >= 0:

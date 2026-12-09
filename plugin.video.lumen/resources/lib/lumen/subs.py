@@ -274,10 +274,10 @@ def fetch(profile, job, video):
 		kept.append({'kind': classify(text, row.get('name')), 'sync': row.get('sync') == 'true', 'text': text,
 		             'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
 		             'service': row['service_name'], 'name': row.get('name') or ''})
-	order = {'latam': 0, 'unknown': 1, 'spain': 2}
+	order = rank()
 	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
 	kept = kept[:want]
-	details = write(video, kept, first_default=not any(k == 'latam' for k in inside))
+	details = write(video, kept, first_default=not any(k == preferred() for k in inside))
 	log('%s: kept %s' % (job['id'], ', '.join('%s%s/%s' % (k['kind'], '*' if k['sync'] else '', k['service']) for k in kept) or 'none'))
 	return inside, details
 
@@ -368,10 +368,10 @@ def reclassify(video):
 			continue
 		kept.append({'kind': classify(text, ''), 'sync': ' synced.' in name, 'text': text,
 		             'ext': os.path.splitext(name)[1] or '.srt', 'service': services.get(name, '')})
-	order = {'latam': 0, 'unknown': 1, 'spain': 2}
+	order = rank()
 	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
 	inside = embedded_spanish(video)
-	details = write(video, kept, first_default=not any(k == 'latam' for k in inside))
+	details = write(video, kept, first_default=not any(k == preferred() for k in inside))
 	marker.update(files=[d['file'] for d in details], subs=details, inside=inside, count=len(inside) + len(details),
 	              classifier=CLASSIFIER)
 	save_marker(video, marker)
@@ -496,13 +496,30 @@ _running = {'id': None, 'video': None, 'since': 0}
 _hard_failures = {}
 
 
+def preferred():
+	"""Settings > Downloads: the Spanish the user wants first, 'latam' (default) or 'spain'."""
+	from lumen import config
+	return 'spain' if config.skin_bool('lumen_subs_spain') else 'latam'
+
+
+def rank():
+	return {'spain': 0, 'unknown': 1, 'latam': 2} if preferred() == 'spain' else {'latam': 0, 'unknown': 1, 'spain': 2}
+
+
+def enabled():
+	"""Settings > Downloads: fetch Spanish subtitles for finished downloads (on unless switched off)."""
+	from lumen import config
+	return not config.skin_bool('lumen_subs_off')
+
+
 def service_tick(playing):
 	"""Called by the service every loop: subtitles for one finished download at a time, never while playing (the
 	next starts as soon as the running one wrote its marker, or after 5 minutes without one); then the registry."""
 	from lumen import downloads
 	jobs = downloads.status().get('jobs', [])
 	try:
-		_tick(jobs, playing)
+		if enabled():
+			_tick(jobs, playing)
 	finally:
 		build_registry(jobs)
 

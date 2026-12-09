@@ -25,7 +25,6 @@ def code_version():
 
 # MDBList's quota (1000 calls/day on the free plan) is shared with POV, so Lumen polls sparingly; see
 # sources.mdblist_call for the reserves. A full lists pass is ~13 calls, Continue Watching 3.
-LISTS_EVERY = 6 * 3600
 CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box refresh it right away
 RENEW_EVERY = 24 * 3600
 POV_PATCH_EVERY = 3600  # re-apply the download patches after a POV update
@@ -138,8 +137,9 @@ class Service(xbmc.Monitor):
 						refresh.personal_keys(), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
 				elif now >= lists_due:
 					lists = [k for k, v in refresh.widgets().items() if v['source'] not in config.PERSONAL]
+					every = config.lists_every()  # Settings > Rows
 					lists_due = self.attempt(lambda: refresh.refresh(
-						lists, sources.RESERVE_LISTS, max_age=LISTS_EVERY - 600), now, LISTS_EVERY)
+						lists, sources.RESERVE_LISTS, max_age=every - 600), now, every)
 				elif now >= renew_due:
 					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
 			if now >= patch_due:
@@ -159,6 +159,9 @@ class Service(xbmc.Monitor):
 				self.dl_signature = signature
 			from lumen import downloads
 			dl_on = downloads.enabled()
+			dl_here = '1' if downloads.available() else ''
+			if xbmcgui.Window(10000).getProperty('lumen.dl.available') != dl_here:
+				xbmc.executebuiltin('SetProperty(lumen.dl.available,%s,home)' % dl_here)  # Lumen settings: Downloads section
 			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
 				xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if dl_on else ''))  # the skin shows the Downloads tab and buttons
 			if dl_on and not self.player.isPlaying():

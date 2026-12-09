@@ -20,9 +20,9 @@
 			<control type="grouplist" id="5">
 				<description>control area</description>
 				<top>133</top>
-				<left>470</left>
+				<left>490</left>
 				<pagecontrol>60</pagecontrol>
-				<right>0</right>
+				<right>70</right>
 				<bottom>137</bottom>
 				<onleft>3</onleft>
 				<onright>60</onright>
@@ -34,14 +34,14 @@
 				<top>130</top>
 				<right>0</right>
 				<height>2</height>
-				<texture colordiffuse="button_focus" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="lumen_soft" border="2">dialogs/separator-grey.png</texture>
 			</control>
 			<control type="image">
 				<left>470</left>
 				<bottom>135</bottom>
 				<right>0</right>
 				<height>2</height>
-				<texture colordiffuse="button_focus" border="2">dialogs/separator-grey.png</texture>
+				<texture colordiffuse="lumen_soft" border="2">dialogs/separator-grey.png</texture>
 			</control>
 		</control>
 		<control type="button" id="7">
@@ -104,13 +104,14 @@
 			</control>
 			<control type="button" id="10">
 				<description>Default Category Button</description>
-				<left>0</left>
-				<height>85</height>
-				<width>470</width>
-				<textoffsetx>40</textoffsetx>
+				<left>20</left>
+				<height>76</height>
+				<width>430</width>
+				<textoffsetx>32</textoffsetx>
 				<aligny>center</aligny>
 				<font>font37</font>
-				<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<focusedcolor>lumen_focus_text</focusedcolor>
 				<texturenofocus />
 			</control>
 		</control>
@@ -144,17 +145,18 @@
 			<depth>DepthContentPanel</depth>
 			<include>OpenClose_Left</include>
 			<control type="radiobutton" id="20">
-				<width>470</width>
-				<left>0</left>
-				<bottom>70</bottom>
-				<height>90</height>
+				<width>430</width>
+				<left>20</left>
+				<bottom>77</bottom>
+				<height>76</height>
 				<aligny>center</aligny>
 				<onclick>SettingsLevelChange</onclick>
-				<textoffsetx>100</textoffsetx>
+				<textoffsetx>84</textoffsetx>
 				<textoffsety>0</textoffsety>
-				<texturefocus colordiffuse="button_focus">colors/white.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<focusedcolor>lumen_focus_text</focusedcolor>
 				<texturenofocus />
-				<radioposx>40</radioposx>
+				<radioposx>28</radioposx>
 				<radioposy>0</radioposy>
 				<radiowidth>40</radiowidth>
 				<radioheight>40</radioheight>
@@ -162,9 +164,9 @@
 				<onright>5</onright>
 				<onup>3</onup>
 				<ondown>3</ondown>
-				<textureradioonfocus>icons/settings.png</textureradioonfocus>
+				<textureradioonfocus colordiffuse="lumen_focus_text">icons/settings.png</textureradioonfocus>
 				<textureradioonnofocus>icons/settings.png</textureradioonnofocus>
-				<textureradioofffocus>icons/settings.png</textureradioofffocus>
+				<textureradioofffocus colordiffuse="lumen_focus_text">icons/settings.png</textureradioofffocus>
 				<textureradiooffnofocus>icons/settings.png</textureradiooffnofocus>
 			</control>
 		</control>
@@ -178,7 +180,7 @@
 				<height>104</height>
 				<font>font12</font>
 				<align>justify</align>
-				<textcolor>button_focus</textcolor>
+				<textcolor>B3FFFFFF</textcolor>
 				<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
 			</control>
 		</control>

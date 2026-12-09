@@ -59,7 +59,7 @@
 				<top>80</top>
 				<width>980</width>
 				<height>740</height>
-				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+				<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 			</control>
 			<control type="panel" id="450">
 				<left>20</left>
@@ -97,7 +97,7 @@
 						<right>0</right>
 						<height>71</height>
 						<visible>Control.HasFocus(450)</visible>
-						<texture colordiffuse="button_focus">lists/focus.png</texture>
+						<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					</control>
 					<control type="image">
 						<left>10</left>
@@ -153,7 +153,7 @@
 						<right>0</right>
 						<height>71</height>
 						<visible>Control.HasFocus(451)</visible>
-						<texture colordiffuse="button_focus">lists/focus.png</texture>
+						<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					</control>
 					<control type="image">
 						<left>10</left>

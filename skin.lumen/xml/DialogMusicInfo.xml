@@ -193,7 +193,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture border="20" colordiffuse="0DFFFFFF">lumen/row_focus.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -210,7 +210,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21" colordiffuse="button_focus">buttons/button-fo.png</texture>
+							<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -227,7 +227,7 @@
 							<top>-10</top>
 							<width>595</width>
 							<height>100</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture border="20" colordiffuse="0DFFFFFF">lumen/row_focus.png</texture>
 						</control>
 						<control type="label">
 							<left>40</left>
@@ -250,7 +250,7 @@
 								<top>-10</top>
 								<width>595</width>
 								<height>100</height>
-								<texture border="21" colordiffuse="button_focus">buttons/button-fo.png</texture>
+								<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 							</control>
 							<control type="label">
 								<left>40</left>
@@ -273,7 +273,7 @@
 							<top>-10</top>
 							<width>250</width>
 							<height>312</height>
-							<texture border="21">buttons/button-nofo.png</texture>
+							<texture border="20" colordiffuse="0DFFFFFF">lumen/row_focus.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -309,7 +309,7 @@
 								<top>-10</top>
 								<width>250</width>
 								<height>312</height>
-								<texture border="21">buttons/button-nofo.png</texture>
+								<texture border="20" colordiffuse="0DFFFFFF">lumen/row_focus.png</texture>
 							</control>
 							<control type="image">
 								<left>30</left>
@@ -469,7 +469,7 @@
 									<top>1</top>
 									<width>446</width>
 									<height>33</height>
-									<texture colordiffuse="button_focus">lists/focus.png</texture>
+									<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 									<visible>Control.HasFocus(41)</visible>
 								</control>
 								<control type="label">

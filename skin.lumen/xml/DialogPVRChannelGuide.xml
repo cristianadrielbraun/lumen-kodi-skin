@@ -53,7 +53,7 @@
 							<left>0</left>
 							<width>780</width>
 							<bottom>0</bottom>
-							<texture colordiffuse="button_focus">lists/focus.png</texture>
+							<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 							<visible>Control.HasFocus(11)</visible>
 							<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
 						</control>
@@ -81,7 +81,7 @@
 								<top>-100</top>
 								<width>1210</width>
 								<height>350</height>
-								<texture border="40">buttons/dialogbutton-nofo.png</texture>
+								<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 							</control>
 							<control type="image">
 								<left>805</left>

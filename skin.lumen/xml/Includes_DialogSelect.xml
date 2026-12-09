@@ -325,7 +325,7 @@
 						<right>-20</right>
 						<top>-20</top>
 						<bottom>-20</bottom>
-						<texture border="40">buttons/dialogbutton-nofo.png</texture>
+						<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 					</control>
 					<control type="panel" id="3">
 						<onright>9001</onright>
@@ -440,7 +440,7 @@
 							<right>-20</right>
 							<top>-20</top>
 							<bottom>-20</bottom>
-							<texture border="40">buttons/dialogbutton-nofo.png</texture>
+							<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 						</control>
 						<control type="label">
 							<description>Label for Saved with: text</description>
@@ -839,7 +839,7 @@
 				<top>80</top>
 				<width>920</width>
 				<height>665</height>
-				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+				<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 			</control>
 			<control type="list" id="3">
 			</control>

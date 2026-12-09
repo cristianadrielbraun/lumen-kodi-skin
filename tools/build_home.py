@@ -147,7 +147,12 @@ def build():
 	# so coming back from the show page (or any other window) lands on the card you left.
 	first = 'String.IsEmpty(Window(Home).Property(lumen.started))'
 	w('\t<defaultcontrol always="false">9002</defaultcontrol>')
-	w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.page))">SetProperty(lumen.page,movies,home)</onload>')
+	start = 'String.IsEqual(Skin.String(lumen_start),tv)'  # Lumen settings > General > Start on
+	w('\t<onload condition="%s">SetProperty(lumen.page,movies,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + !' + start))
+	w('\t<onload condition="%s">SetProperty(lumen.page,tv,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + ' + start))
+	# the Surprise tab was hidden (Lumen settings) while it was the current page
+	gone = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + ' + SP_ON[1:]
+	w('\t<onload condition="%s">SetFocus(9002)</onload>' % escape(gone))  # Movies' onfocus sets the page
 	for p in ps:
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + PAGE % p['page']), p['tab']))
 	w('\t<onload condition="%s">SetFocus(9004)</onload>' % escape(first + ' + ' + PAGE % 'downloads'))
@@ -266,42 +271,67 @@ def top_bar_background(ps):
 	wx = GLASS_WIDE[0]
 	travel = gx - wx
 	split = gx + r
-	out = ['\t\t<!-- Top bar pill -->',
-	       '\t\t<control type="group"><left>%d</left><top>%d</top>%s' % (gx, gy, fade_out(SEARCH))]
-	out.append('\t\t\t' + image(0, 0, gw, gh, 'bar_pill.png', 'FF2B2B30', border=r))
-	for p in ps:
-		for i, row in enumerate(p['rows']):
-			out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
-			           '<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
-			           '<visible>%s</visible></control>' % (gw, gh, row['id'], escape(hero_condition(p, i))))
-	out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
-	           '<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
-	           '<visible>%s</visible></control>' % (gw, gh, SURPRISE, escape(PICKED)))
-	out.append('\t\t\t' + image(0, 0, gw, gh, 'bar_edge.png', '2EFFFFFF', border=r))
-	out.append('\t\t</control>')
+	out = []
+	for k, shown in hidden_count():
+		# k hidden tabs: the bar starts k tab widths further right (mask cut from the left, so the blurred slice
+		# keeps its place over the backdrop); only one of the three groups is ever visible
+		cut, mask = DL_GAP * k, 'bar_mask%s.png' % (k or '')
+		out.append('\t\t<!-- Top bar pill (%d hidden tabs) -->' % k)
+		out.append('\t\t<control type="group"><left>%d</left><top>%d</top><visible>%s</visible>%s' % (gx, gy, escape(shown), fade_out(SEARCH)))
+		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
+		for p in ps:
+			for i, row in enumerate(p['rows']):
+				out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
+				           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
+				           '<visible>%s</visible></control>' % (gw, gh, mask, row['id'], escape(hero_condition(p, i))))
+		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
+		           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
+		           '<visible>%s</visible></control>' % (gw, gh, mask, SURPRISE, escape(PICKED)))
+		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
+		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
 	shrink = '<animation effect="zoom" start="100,100" end="1,100" center="%d,72" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (split, NOT_SEARCH)
 	slide = '<animation effect="slide" end="%d,0" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (travel, NOT_SEARCH)
 	# body split into rect + right cap so no grey piece overlaps another (overlaps show while fading)
-	out.append('\t\t' + image(split, gy, gw - 2 * r, gh, 'white.png', grey, fade_out(NOT_SEARCH, 280)))
+	for k, shown in hidden_count():
+		cut = DL_GAP * k
+		out.append('\t\t' + image(split + cut, gy, gw - 2 * r - cut, gh, 'white.png', grey,
+		                            fade_out(NOT_SEARCH, 280) + '<visible>%s</visible>' % escape(shown)))
 	out.append('\t\t' + image(gx + gw - r, gy, r, gh, 'bar_cap_r.png', grey, fade_out(NOT_SEARCH, 280)))
-	out.append('\t\t' + image(wx + r, gy, travel, gh, 'white.png', grey, shrink + fade_out(NOT_SEARCH, 280)))
-	out.append('\t\t' + image(wx, gy, r, gh, 'bar_cap_l.png', grey, slide + fade_out(NOT_SEARCH, 280)))
+	# the part that grows left moves right with the search field while tabs are hidden
+	out.append('\t\t<control type="group">%s' % shift_right('search'))
+	out.append('\t\t\t' + image(wx + r, gy, travel, gh, 'white.png', grey, shrink + fade_out(NOT_SEARCH, 280)))
+	out.append('\t\t\t' + image(wx, gy, r, gh, 'bar_cap_l.png', grey, slide + fade_out(NOT_SEARCH, 280)))
+	out.append('\t\t</control>')
 	return out
 
 
-DL_GAP = 76  # Downloads tab width + gap
+DL_GAP = 76  # an icon tab's width + gap
+SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > General > Show the Surprise tab
+HIDEABLE = (('downloads', DL_ON), ('surprise', SP_ON))  # icon tabs that can be hidden; the tabs after them slide over
 
 
-def after_downloads(page):
-	names = [t[4] for t in TABS]
-	return names.index(page) > names.index('downloads')
+def tab_on(page):
+	return dict(HIDEABLE).get(page)
 
 
-def dl_shift(time=0):
-	"""Slide the tabs after Downloads into its place while it is hidden (no download service)."""
-	return '<animation effect="slide" end="-%d,0" time="%d" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (
-		DL_GAP, time, escape(DL_ON[1:]))
+def hidden_count():
+	"""[(k, condition)]: exactly k of the hideable tabs are hidden."""
+	(_, a), (_, b) = HIDEABLE
+	return [(0, '%s + %s' % (a, b)), (1, '[%s + %s] | [%s + %s]' % (a, b[1:], a[1:], b)), (2, '%s + %s' % (a[1:], b[1:]))]
+
+
+def hidden_after(page):
+	"""Conditions (shown) of the hideable tabs right of `page` ('search' is left of every tab)."""
+	names = ['search'] + [t[4] for t in TABS]
+	return [on for name, on in HIDEABLE if names.index(page) < names.index(name)]
+
+
+def shift_right(page, time=0):
+	"""The bar shrinks from the left when tabs are hidden: whatever is left of a hidden tab moves right one tab
+	width (one animation per hidden tab; Kodi adds them up). Tabs right of it keep their place."""
+	return ''.join('<animation effect="slide" end="%d,0" time="%d" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (
+		DL_GAP, time, escape(on[1:])) for on in hidden_after(page))
 
 
 def tab_highlight():
@@ -346,9 +376,14 @@ def tab_highlight():
 	):
 		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)
 		out.append('\t\t\t<control type="group">%s' % fade_out(hidden))
-		later = ' | '.join(PAGE % t[4] for t in TABS if after_downloads(t[4]))
-		out.append('\t\t\t<control type="group"><animation effect="slide" end="-%d,0" time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (
-			DL_GAP, escape('%s + [%s]' % (DL_ON[1:], later))))
+		names = [t[4] for t in TABS]
+		shifts = ''
+		for name, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
+			earlier = ' | '.join(PAGE % n for n in names[:names.index(name)])
+			if earlier:
+				shifts += '<animation effect="slide" end="%d,0" time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (
+					DL_GAP, escape('%s + [%s]' % (on[1:], earlier)))
+		out.append('\t\t\t<control type="group">' + shifts)
 		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left))
 		out.append('\t\t\t\t' + image(m1, 40, m2 - m1, 64, 'white.png', color, middle))
 		out.append('\t\t\t\t' + image(x1 + w1 - r, 40, r, 64, 'pill_r.png', color, right))
@@ -361,6 +396,7 @@ def top_bar():
 	out = ['\t\t<!-- Top bar: search field that expands left, tabs, clock + settings -->',
 	       '\t\t<control type="group" id="8999">']
 	w = lambda line: out.append('\t\t\t' + line)
+	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
 	w(image(696, 40, 64, 64, 'pill.png', '2EFFFFFF', '<visible>%s + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
 	w(image(710, 54, 36, 36, 'icon_search.png', 'D9FFFFFF', fade_out(SEARCH, 120)))
@@ -381,16 +417,20 @@ def top_bar():
 	w('<control type="button" id="9001"><left>696</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />')
 	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
 	w('\t<onclick>RunPlugin(plugin://plugin.video.lumen/?action=prompt)</onclick>')
-	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onback>9002</onback><ondown>1300</ondown>' % (
-		escape(DL_ON), escape(DL_ON[1:])))  # right: first visible tab; back: to Movies
+	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
+	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(DL_ON), escape('%s + %s' % (DL_ON[1:], SP_ON)),
+	  escape('%s + %s' % (DL_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
 	w('</control>')
+	w('</control>')  # search group
 	out.extend(tab_highlight())
 	# tabs: invisible buttons for focus; labels drawn separately so white/dark text can crossfade
 	(_, x1, w1, _, _, _), (_, x2, _, _, _, _) = TABS[:2]
 	w('<control type="grouplist" id="9000"><left>%d</left><top>40</top><width>800</width><height>64</height>'
 	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
 	for tid, _, width, label, page, rows in TABS:
-		live = ('<visible>%s</visible><onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>' % DL_ON) if page == 'downloads' else ''
+		live = ('<visible>%s</visible>' % tab_on(page)) if tab_on(page) else ''
+		if page == 'downloads':
+			live += '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>'
 		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
 		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
 		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus>' + into(page, rows) + '</control>')
@@ -398,15 +438,16 @@ def top_bar():
 	for tid, left, width, label, page, _ in TABS:
 		for color, hidden in (('E6FFFFFF', 'Control.HasFocus(%d)' % tid), (DARK, '!Control.HasFocus(%d)' % tid)):
 			if label.endswith('.png'):  # icon tab, drawn like the search icon
-				only = '<visible>%s</visible>' % DL_ON if page == 'downloads' else (dl_shift() if after_downloads(page) else '')
+				only = ('<visible>%s</visible>' % tab_on(page) if tab_on(page) else '') + shift_right(page)
 				w(image(left + (width - 36) // 2, 54, 36, 36, label, color,
 				        fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"') + only))
 				continue
 			w('<control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><align>center</align><aligny>center</aligny>'
 			  '<font>L_Menu</font><textcolor>%s</textcolor><label>%s</label>%s%s</control>' % (left, width, color, label,
-			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"'), dl_shift() if after_downloads(page) else ''))
+			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"'), shift_right(page)))
 	w('<control type="label"><left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
-	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label></control>')
+	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label>'
+	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > General
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
 	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>%d</onleft>' % TABS[-1][0])

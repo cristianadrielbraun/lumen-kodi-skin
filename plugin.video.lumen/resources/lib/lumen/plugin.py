@@ -222,9 +222,11 @@ def run(argv):
 	if action == 'mark':
 		from lumen import movie
 		return movie.mark(params)
-	if action in ('menu', 'manage', 'send_history'):
-		from lumen import manager
-		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history}[action]()
+	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads'):
+		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
+		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,
+		        'refresh_now': manager.refresh_now, 'display_mode': manager.display_mode,
+		        'toggle_downloads': manager.toggle_downloads}[action]()
 	content = 'videos'
 	items = []
 
@@ -237,8 +239,9 @@ def run(argv):
 	if action == 'widget':
 		data = read_widget(params['key']) or {}
 		rows = data.get('items', [])
-		cut = LITE and len(rows) > config.LITE_ROW
-		items = [listitem(i) for i in rows[:config.LITE_ROW if LITE else None]]
+		limit = config.row_limit()
+		cut = bool(limit) and len(rows) > limit
+		items = [listitem(i) for i in rows[:limit]]
 		more = data.get('more_path') or (data.get('list_id') and 'plugin://plugin.video.lumen/?' + urlencode(
 			{'action': 'list', 'list_id': data['list_id'], 'media': data.get('media')}))
 		if (data.get('more') or cut) and more:

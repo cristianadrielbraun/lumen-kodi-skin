@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-	<color name="primary_background">FF00665C</color>
-	<color name="secondary_background">33F07942</color>
-	<color name="dialog_tint">FF222A2A</color>
-	<color name="background">FF000000</color>
+	<!-- Lumen palette: Estuary's teal / green tints replaced by Lumen's neutral greys (page FF0B0B0F, panel FF1C1C21,
+	     passive highlight FF4A4A52). Screens restyled for Lumen use lumen_focus + lumen_focus_text (white pill). -->
+	<color name="lumen_focus">FFFFFFFF</color>
+	<color name="lumen_focus_text">FF141418</color>
+	<color name="lumen_panel">FF1C1C21</color>
+	<color name="lumen_soft">1FFFFFFF</color>
+	<color name="primary_background">FF1C1C21</color>
+	<color name="secondary_background">1FFFFFFF</color>
+	<color name="dialog_tint">FF1C1C21</color>
+	<color name="background">FF0B0B0F</color>
 	<color name="bg_image">FF909090</color>
 	<color name="bg_overlay">30FFFFFF</color>
 	<color name="black">FF000000</color>
@@ -11,8 +17,8 @@
 	<color name="grey">FFA0A0A0</color>
 	<color name="blue">FF7ACAFE</color>
 	<color name="red">FFCE4421</color>
-	<color name="button_focus">FF009688</color>
-	<color name="button_alt_focus">80009688</color>
+	<color name="button_focus">FF4A4A52</color>
+	<color name="button_alt_focus">804A4A52</color>
 	<color name="text_shadow">22000000</color>
 	<color name="border_alpha">60FFFFFF</color>
 	<color name="disabled">40FFFFFF</color>

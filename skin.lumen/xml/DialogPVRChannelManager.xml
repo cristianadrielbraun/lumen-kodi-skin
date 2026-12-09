@@ -32,7 +32,7 @@
 					<top>10</top>
 					<width>672</width>
 					<height>910</height>
-					<texture border="40">buttons/dialogbutton-nofo.png</texture>
+					<texture border="44" colordiffuse="lumen_soft">lumen/pill_pad.png</texture>
 				</control>
 				<control type="list" id="20">
 					<left>20</left>
@@ -95,7 +95,7 @@
 							<left>0</left>
 							<right>0</right>
 							<bottom>0</bottom>
-							<texture colordiffuse="button_focus">lists/focus.png</texture>
+							<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 							<animation effect="fade" start="100" end="30" time="0" condition="!Control.HasFocus(20)">conditional</animation>
 						</control>
 						<control type="image">

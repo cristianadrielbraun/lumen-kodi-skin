@@ -61,12 +61,19 @@ def _watched(media):
 	return {k[1] for k in marks if k[0] == 'episode'}  # any episode watched: a show already started
 
 
-def weight(entry, strict=True):
+def min_rating():
+	"""Settings > Surprise: the rating a pick needs (only when too few qualify does it drop 0.5)."""
+	from lumen import config
+	return config.skin_num('lumen_surprise_min', 6.3)
+
+
+def weight(entry, strict=True, floor=None):
 	m = entry['item']['meta']
 	rating, votes = m.get('rating') or 0, m.get('votes') or 0
-	if strict and (rating < 6.3 or votes < 150):
+	floor = min_rating() if floor is None else floor
+	if strict and (rating < floor or votes < 150):
 		return 0
-	if not strict and (rating < 5.8 or votes < 30):
+	if not strict and (rating < floor - 0.5 or votes < 30):
 		return 0
 	w = (rating - 5.5) ** 2 * math.log10(votes + 10)
 	w *= 1 + 0.35 * (len(entry['rows']) - 1)  # in several of your lists
@@ -102,14 +109,16 @@ def pick(media, roll, more=8):
 	if last.get('roll') == roll and last.get('ids') and last['ids'][0] in candidates:
 		return [(candidates[t], why(candidates[t])) for t in last['ids'] if t in candidates]
 	recent = set(state.get('recent_' + media) or [])
-	seen = _watched(media)
+	from lumen import config
+	seen = set() if config.skin_bool('lumen_surprise_seen') else _watched(media)  # Settings > Surprise
+	floor = min_rating()
 	for strict in (True, False):
-		choices = {tid: weight(e, strict) for tid, e in candidates.items() if tid not in seen and tid not in recent}
+		choices = {tid: weight(e, strict, floor) for tid, e in candidates.items() if tid not in seen and tid not in recent}
 		choices = {t: w for t, w in choices.items() if w > 0}
 		if len(choices) >= 10 or not strict:
 			break
 	if not choices:  # everything was picked lately: start over
-		choices = {tid: weight(e, False) or 1 for tid, e in candidates.items() if tid not in seen}
+		choices = {tid: weight(e, False, floor) or 1 for tid, e in candidates.items() if tid not in seen}
 		state['recent_' + media] = []
 	ids = []
 	while choices and len(ids) <= more:

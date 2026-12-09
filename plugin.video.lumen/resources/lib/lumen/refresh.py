@@ -61,7 +61,7 @@ def publish():
 	s = store()
 	all_rows = rows()
 	dl = downloads_signature()  # rows reload (badges) when downloads change state
-	mode = '&lite=1' if config.lite() else ''  # switching modes reloads every row
+	mode = ('&lite=1' if config.lite() else '') + '&n=%s' % (config.row_limit() or '')  # a new mode / row size reloads every row
 	for page in config.PAGES:
 		page_rows = all_rows[page][:config.SLOTS]
 		featured = next((n for n, r in enumerate(page_rows, 1) if r['source'] == 'top10'), None)

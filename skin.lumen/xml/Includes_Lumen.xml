@@ -217,7 +217,7 @@
 	<!-- Zoom + lift on the focused card, only while its row has focus. -->
 	<!-- Focused card: smooth grow. -->
 	<include name="L_CardFocus">
-		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_lite)">Conditional</animation>  <!-- lite: no zoom -->
+		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>  <!-- lite, or Lumen settings: no zoom -->
 	</include>
 
 	<!-- Spotlight: dims the other cards of the focused row. -->
@@ -264,7 +264,7 @@
 			<width>220</width>
 			<height>140</height>
 			<texture>lumen/grad_rank.png</texture>
-			<visible>!String.IsEmpty(ListItem.Property(rank))</visible>
+			<visible>!String.IsEmpty(ListItem.Property(rank)) + !Skin.HasSetting(lumen_no_rank)</visible>
 		</control>
 		<control type="label">
 			<left>32</left>
@@ -276,7 +276,7 @@
 			<textcolor>FFFFFFFF</textcolor>
 			<shadowcolor>B3000000</shadowcolor>
 			<label>$INFO[ListItem.Property(rank)]</label>
-			<visible>!String.IsEmpty(ListItem.Property(rank))</visible>
+			<visible>!String.IsEmpty(ListItem.Property(rank)) + !Skin.HasSetting(lumen_no_rank)</visible>
 		</control>
 		<control type="group">
 			<visible>!String.IsEmpty(ListItem.Property(badge))</visible>

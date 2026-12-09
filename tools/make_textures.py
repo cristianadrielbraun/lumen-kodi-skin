@@ -178,6 +178,15 @@ if __name__ == '__main__':
 	save(badge_check(36), 'badge_check.png')
 	save(ring(240, 350, 26, 4), 'ring_poster.png')
 	save(ring(420, 245, 26, 4), 'ring_landscape.png')
+	# Kodi dialog buttons (9-slice, border="44"): a pill with 12 px of transparent padding all round, the room
+	# Estuary's dialogbutton textures had (dialog button lists stack them with negative gaps)
+	pad = Image.new('RGBA', (88, 88), (0, 0, 0, 0))
+	pad.alpha_composite(rounded(64, 64, 32), (12, 12))
+	save(pad, 'pill_pad.png')
+	# list-row focus (9-slice, border="20"): small radius so short rows stay rounded rectangles, 4 px inset
+	row = Image.new('RGBA', (48, 48), (0, 0, 0, 0))
+	row.alpha_composite(rounded(40, 40, 14), (4, 4))
+	save(row, 'row_focus.png')
 	save(ring(240, 350, 0, 4), 'ring_poster_sq.png')  # lite mode: square cards, square ring
 	save(ring(420, 245, 0, 4), 'ring_landscape_sq.png')
 	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
@@ -205,6 +214,12 @@ if __name__ == '__main__':
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
 	gx, gy, gw, gh = GLASS
 	save(rounded(gw, gh, gh // 2), 'bar_mask.png')
+	# the same bar with 1 or 2 hidden tabs (Downloads / Surprise): cut from the left by one tab (76 px) each, on the
+	# full-size canvas so the blurred slice drawn through it stays aligned with the backdrop behind
+	for k in (1, 2):
+		cut = Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
+		cut.alpha_composite(rounded(gw - 76 * k, gh, gh // 2), (76 * k, 0))
+		save(cut, 'bar_mask%d.png' % k)
 	save(rounded(gh, gh, gh // 2), 'bar_pill.png')  # 9-slice, border = gh/2
 	save(rounded(gh, gh, gh // 2).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
 	save(rounded(gh, gh, gh // 2).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')

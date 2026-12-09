@@ -58,6 +58,34 @@ LITE_ROW = 20  # titles per home row in lite mode (Regular: sources.LIST_LIMIT)
 LITE_SIZES = (('/w500/', '/w342/'), ('/w1280/', '/w780/'))
 
 
+# Lumen's own settings page (Kodi: Settings > Interface > Skin > Configure skin) keeps them as skin settings, so
+# the skin, the plugin and the service all read the same values.
+def skin_bool(name):
+	import xbmc
+	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % name)
+
+
+def skin_num(name, default):
+	"""A numeric skin string (the settings page cycles through fixed values); `default` while unset."""
+	import xbmc
+	try:
+		return float(xbmc.getInfoLabel('Skin.String(%s)' % name))
+	except ValueError:
+		return default
+
+
+def lists_every():
+	"""Seconds between refreshes of the (non-personal) list rows. Settings > Rows."""
+	return int(skin_num('lumen_refresh_hours', 6) * 3600)
+
+
+def row_limit():
+	"""Titles per home row (Settings > Rows): 20 or 40 when chosen, otherwise 20 in lite mode and all (up to
+	sources.LIST_LIMIT, 40) in regular mode. None = no cut."""
+	n = int(skin_num('lumen_row_size', 0))
+	return n if n else (LITE_ROW if lite() else None)
+
+
 def lite():
 	"""Lite mode: smaller artwork, no blurred glass, shorter rows, fewer fades. For weak devices."""
 	import xbmc
