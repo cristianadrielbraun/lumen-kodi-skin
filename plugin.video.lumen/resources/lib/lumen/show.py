@@ -19,7 +19,7 @@ from lumen.sources import IMG, STILL, POSTER
 
 SHOW_TTL = 86400
 SEASON_TTL = 6 * 3600
-SEASON_BUTTONS = 1400  # first season button id in Custom_1150_LumenShow.xml
+SEASON_BUTTONS = 1400  # first season button id in Custom_1150_LumenShow.xml (tools/build_season_row.py)
 MAX_SEASON_BUTTONS = 40
 
 
@@ -155,7 +155,8 @@ def seasons(profile, tmdb_id):
 	from lumen import mylist
 	mylist.publish('tv', tmdb_id)
 
-	# Season row (skin: one auto-width button per season, ids SEASON_BUTTONS + 2*index (+1 when fully watched)).
+	# Season row (skin: auto-width buttons, ids SEASON_BUTTONS + 3*index, +2 for a fully watched season's selected
+	# look; tools/build_season_row.py).
 	# Start on the season of the episode the Play button offers; keep the user's choice on reloads of the same show.
 	ordered = numbered + specials
 	start = entry['season'] if entry else following[0] if following else (numbered[0]['season_number'] if numbered else None)
@@ -177,7 +178,7 @@ def seasons(profile, tmdb_id):
 			li.setArt({'poster': config.shrink(IMG + POSTER + s['poster_path'], lite)})
 		items.append(('', li, False))
 		if str(s['season_number']) == current:
-			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 2 * index + (1 if complete else 0)))
+			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 3 * index + (2 if complete else 0)))
 	return items
 
 
