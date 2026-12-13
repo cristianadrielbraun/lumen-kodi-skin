@@ -9,7 +9,7 @@
 				<width>1770</width>
 				<height>100</height>
 				<label></label>
-				<font>font12</font>
+				<font>L_Small</font>
 				<shadowcolor>black</shadowcolor>
 			</control>
 			<control type="label" id="11">
@@ -18,7 +18,7 @@
 				<width>1770</width>
 				<height>100</height>
 				<label></label>
-				<font>font12</font>
+				<font>L_Small</font>
 				<shadowcolor>black</shadowcolor>
 			</control>
 			<control type="label" id="12">
@@ -27,50 +27,44 @@
 				<width>1770</width>
 				<height>100</height>
 				<label></label>
-				<font>font12</font>
+				<font>L_Small</font>
 				<shadowcolor>black</shadowcolor>
 			</control>
 		</control>
+		<!-- buffering: Lumen's busy disc (DialogBusy) with how much is buffered under it -->
 		<control type="group" id="1">
 			<depth>DepthOSD+</depth>
 			<visible>Player.Caching + Integer.IsGreater(Player.CacheLevel,0)</visible>
 			<animation effect="fade" delay="300" time="200">Visible</animation>
 			<animation effect="fade" delay="200" time="150">Hidden</animation>
 			<centerleft>50%</centerleft>
-			<width>110</width>
+			<width>132</width>
 			<centertop>50%</centertop>
-			<height>110</height>
-			<control type="image" id="1">
-				<centerleft>50%</centerleft>
-				<centertop>50%</centertop>
-				<width>110</width>
-				<height>110</height>
-				<texture colordiffuse="BFFFFFFF">osd/buffer-bg.png</texture>
+			<height>132</height>
+			<control type="image">
+				<width>132</width>
+				<height>132</height>
+				<texture colordiffuse="B31C1C21">lumen/disc132.png</texture>
 			</control>
-			<control type="image" id="1">
-				<centerleft>50%</centerleft>
-				<centertop>50%</centertop>
-				<width>92</width>
-				<height>92</height>
-				<texture>dialogs/extendedprogress/loading-back.png</texture>
+			<control type="image">
+				<left>30</left>
+				<top>30</top>
+				<width>72</width>
+				<height>72</height>
+				<texture>lumen/spinner.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
 			</control>
-			<control type="image" id="1">
-				<centerleft>50%</centerleft>
-				<centertop>50%</centertop>
-				<width>92</width>
-				<height>92</height>
-				<texture colordiffuse="button_focus">$INFO[Player.CacheLevel,dialogs/volume/progress/p,.png]</texture>
-			</control>
-			<control type="label" id="1">
-				<description>buffering value</description>
-				<label>$INFO[Player.CacheLevel]</label>
-				<centerleft>50%</centerleft>
-				<centertop>50%</centertop>
-				<width>200</width>
-				<height>200</height>
-				<aligny>center</aligny>
+			<control type="label">
+				<left>-84</left>
+				<top>150</top>
+				<width>300</width>
+				<height>36</height>
 				<align>center</align>
-				<font>font13</font>
+				<aligny>center</aligny>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<shadowcolor>80000000</shadowcolor>
+				<label>$INFO[Player.CacheLevel,,%]</label>
 			</control>
 		</control>
 	</controls>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen player: what DialogSeekBar (title, bar, times), VideoOSD (controls), Custom_1109_TopBarOverlay (clock),
+VideoFullScreen (buffering) and DialogVolumeBar share. Layout, on a 1920 x 1080 screen with the controls open:
+title 660-800, details line 812, bar 872 (8 px), times 892, controls 960-1024. Without the controls the seek
+bar's content drops 96 px so the bar sits near the bottom edge.
+Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (VideoOSD 87) has focus.
+-->
+<includes>
+	<!-- Title: the show for an episode, else the title -->
+	<variable name="L_OSDTitle">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.ChannelName]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<!-- Under the title: S2 · E5  •  Episode name / year  •  genres / the programme on Live TV -->
+	<variable name="L_OSDSub">
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Season)">$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,  •  ]$INFO[VideoPlayer.Title]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Title]</value>
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.Year) + !String.IsEmpty(VideoPlayer.Genre)">$INFO[VideoPlayer.Year]  •  $INFO[VideoPlayer.Genre]</value>
+		<value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre]</value>
+	</variable>
+	<expression name="L_OSDHasLogo">!String.IsEmpty(Player.Art(tvshow.clearlogo)) | !String.IsEmpty(Player.Art(clearlogo))</expression>
+	<!-- The plot panel: the Info button, or Info on the remote during playback -->
+	<expression name="L_OSDInfo">Window.IsActive(fullscreeninfo) | Player.ShowInfo</expression>
+	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
+	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
+
+	<!-- Picture and sound, right of the details line: 4K  •  Dolby Vision  •  Dolby Atmos -->
+	<variable name="L_OSDRes">
+		<value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
+		<value condition="String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(VideoPlayer.VideoResolution,720)">$INFO[VideoPlayer.VideoResolution,,p]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">SD</value>
+	</variable>
+	<variable name="L_OSDHdr">
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">  •  Dolby Vision</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">  •  HDR10</value>
+		<value condition="String.StartsWith(VideoPlayer.HdrType,hdr10)">  •  HDR10+</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">  •  HLG</value>
+	</variable>
+	<variable name="L_OSDAudio">
+		<value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">  •  Dolby Atmos</value>
+		<value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x)">  •  DTS:X</value>
+		<value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd)">  •  Dolby TrueHD$VAR[L_OSDChannels]</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3)">  •  Dolby Digital+$VAR[L_OSDChannels]</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">  •  Dolby Digital$VAR[L_OSDChannels]</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">  •  DTS-HD MA$VAR[L_OSDChannels]</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">  •  DTS-HD$VAR[L_OSDChannels]</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioCodec,dca) | String.IsEqual(VideoPlayer.AudioCodec,dts)">  •  DTS$VAR[L_OSDChannels]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">  •  [UPPERCASE]$INFO[VideoPlayer.AudioCodec][/UPPERCASE]$VAR[L_OSDChannels]</value>
+	</variable>
+	<variable name="L_OSDChannels">
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,8)"> 7.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,7)"> 6.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,6)"> 5.1</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,2)"> 2.0</value>
+		<value condition="String.IsEqual(VideoPlayer.AudioChannels,1)"> 1.0</value>
+	</variable>
+
+	<!-- Under the bar: position (left), state or end time (centre), time left (right) -->
+	<variable name="L_OSDTimeLeft">
+		<value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric(hh:mm:ss)]</value>
+		<value condition="Player.Seeking + VideoPlayer.HasEPG">$INFO[PVR.EpgEventSeekTime]</value>
+		<value condition="Player.Seeking">$INFO[Player.SeekTime]</value>
+		<value condition="VideoPlayer.HasEPG">$INFO[PVR.EpgEventElapsedTime]</value>
+		<value>$INFO[Player.Time]</value>
+	</variable>
+	<variable name="L_OSDTimeRight">
+		<value condition="VideoPlayer.HasEPG">$INFO[PVR.EpgEventDuration]</value>
+		<value condition="Player.Seeking | !String.IsEmpty(Player.SeekNumeric)">$INFO[Player.Duration]</value>
+		<value>$INFO[Player.TimeRemaining,-]</value>
+	</variable>
+	<variable name="L_OSDCenter">
+		<value condition="!String.IsEmpty(Player.SeekStepSize)">$INFO[Player.SeekStepSize]</value>
+		<value condition="!String.IsEmpty(Player.SeekOffset) + Player.HasPerformedSeek(3)">$INFO[Player.SeekOffset]</value>
+		<value condition="Player.Forwarding">$LOCALIZE[31039] $VAR[VideoPlayerForwardRewindVar]</value>
+		<value condition="Player.Rewinding">$LOCALIZE[31038] $VAR[VideoPlayerForwardRewindVar]</value>
+		<value condition="Player.IsTempo">$LOCALIZE[31142]: $INFO[Player.PlaySpeed]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.osd.scrub))">[COLOR 99FFFFFF]$LOCALIZE[32363][/COLOR]</value>
+		<value condition="Player.Paused">$LOCALIZE[112]</value>
+		<value condition="VideoPlayer.HasEPG">[COLOR 99FFFFFF]$INFO[PVR.EpgEventFinishTime,$LOCALIZE[32362] ][/COLOR]</value>
+		<value>[COLOR 99FFFFFF]$INFO[Player.FinishTime,$LOCALIZE[32362] ][/COLOR]</value>
+	</variable>
+
+	<!-- Round icon button (VideoOSD transport): soft disc, white icon; focused: white disc, dark icon.
+	     radioposx must not be 0: Kodi reads 0 as unset and puts the icon at width - 8 - radiowidth (8 px left) -->
+	<include name="L_OSDDisc">
+		<definition>
+			<width>64</width>
+			<height>64</height>
+			<label></label>
+			<font></font>
+			<texturefocus colordiffuse="FFFFFFFF">lumen/disc.png</texturefocus>
+			<texturenofocus colordiffuse="40FFFFFF">lumen/disc.png</texturenofocus>
+			<textureradioonfocus colordiffuse="FF141418">$PARAM[icon]</textureradioonfocus>
+			<textureradioofffocus colordiffuse="FF141418">$PARAM[icon]</textureradioofffocus>
+			<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
+			<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
+			<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
+			<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+			<radioposx>1</radioposx>
+			<radioposy>1</radioposy>
+			<radiowidth>62</radiowidth>
+			<radioheight>62</radioheight>
+		</definition>
+	</include>
+	<!-- Text button (VideoOSD): the pill of the movie and episode pages -->
+	<include name="L_OSDPill">
+		<width>auto</width>
+		<height>64</height>
+		<font>L_MenuFocus</font>
+		<textcolor>FFFFFFFF</textcolor>
+		<focusedcolor>FF141418</focusedcolor>
+		<textoffsetx>36</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+		<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+	</include>
+
+	<variable name="L_VolumeIcon">
+		<value condition="Player.Muted">lumen/vol_mute.png</value>
+		<value condition="Integer.IsGreater(Control.GetLabel(29999),50) | Player.Passthrough">lumen/vol_2.png</value>
+		<value condition="Integer.IsGreater(Control.GetLabel(29999),0)">lumen/vol_1.png</value>
+		<value>lumen/vol_0.png</value>
+	</variable>
+</includes>

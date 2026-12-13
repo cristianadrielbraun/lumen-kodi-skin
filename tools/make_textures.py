@@ -184,6 +184,89 @@ def icon_lumen(size, color):
 			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=color)
 	return big.resize((size, size), Image.LANCZOS)
 
+def osd_icon(kind, size=128):
+	"""Player controls (VideoOSD): white glyph centred on a transparent square, drawn to sit inside a 64 px disc
+	(the skin shows it at 64 x 64 over lumen/disc.png and tints it dark when focused)."""
+	import math
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	u = s / 128.0  # drawn on a 128 grid
+	white = (255, 255, 255, 255)
+
+	def tri(pts):
+		# rounded triangle: the polygon plus a stroke along its edges (round joins soften the corners)
+		pts = [(x * u, y * u) for x, y in pts]
+		d.polygon(pts, fill=white)
+		d.line(pts + [pts[0]], fill=white, width=round(7 * u), joint='curve')
+		for x, y in pts:
+			r = 3.5 * u
+			d.ellipse((x - r, y - r, x + r, y + r), fill=white)
+
+	def box(x0, y0, x1, y1, r):
+		d.rounded_rectangle((x0 * u, y0 * u, x1 * u, y1 * u), r * u, fill=white)
+
+	if kind == 'play':
+		tri([(52, 42), (52, 86), (89, 64)])
+	elif kind == 'pause':
+		box(45, 42, 57, 86, 3)
+		box(71, 42, 83, 86, 3)
+	elif kind == 'stop':
+		box(45, 45, 83, 83, 7)
+	elif kind in ('prev', 'next'):
+		tri([(84, 44), (84, 84), (54, 64)])
+		box(42, 44, 50, 84, 3)
+		if kind == 'next':
+			big = big.transpose(Image.FLIP_LEFT_RIGHT)
+	elif kind in ('back10', 'fwd10'):
+		from PIL import ImageFont
+		cx, cy, r, w = 64 * u, 66 * u, 30 * u, round(6.5 * u)
+		# open circle, gap at the top left where the arrow head sits (drawn for 'back', mirrored for 'fwd')
+		d.arc((cx - r, cy - r, cx + r, cy + r), -95, 215, fill=white, width=w)
+		a = math.radians(-95)
+		hx, hy = cx + r * math.cos(a), cy + r * math.sin(a)
+		head = [(hx - 13 * u, hy), (hx + 3 * u, hy - 11 * u), (hx + 3 * u, hy + 11 * u)]
+		d.polygon(head, fill=white)
+		if kind == 'fwd10':
+			big = big.transpose(Image.FLIP_LEFT_RIGHT)
+			d = ImageDraw.Draw(big)
+		font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), round(25 * u))
+		d.text((cx, cy + 1 * u), '10', font=font, fill=white, anchor='mm')
+	elif kind == 'record':
+		d.ellipse((46 * u, 46 * u, 82 * u, 82 * u), fill=white)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def volume_icon(level, size=64):
+	"""DialogVolumeBar: speaker with 0-2 waves, or crossed out when muted (level 'mute')."""
+	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	s = size * SS
+	white = (255, 255, 255, 255)
+	w = round(s * 0.075)
+	d.polygon([(s * 0.14, s * 0.39), (s * 0.27, s * 0.39), (s * 0.45, s * 0.22), (s * 0.45, s * 0.78), (s * 0.27, s * 0.61), (s * 0.14, s * 0.61)], fill=white)
+	if level == 'mute':
+		d.line((s * 0.58, s * 0.38, s * 0.82, s * 0.62), fill=white, width=w)
+		d.line((s * 0.58, s * 0.62, s * 0.82, s * 0.38), fill=white, width=w)
+	else:
+		for i in range(level):
+			r = s * (0.16 + 0.15 * i)
+			c = s * 0.45
+			d.arc((c - r, s / 2 - r, c + r, s / 2 + r), -50, 50, fill=white, width=w)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def nib(canvas, disc, shadow_alpha):
+	"""Seek bar position dot: white disc with a soft shadow so it reads on bright pictures."""
+	img = Image.new('RGBA', (canvas, canvas), (0, 0, 0, 0))
+	o = (canvas - disc) // 2
+	sh = Image.new('RGBA', (canvas, canvas), (0, 0, 0, 0))
+	sh.paste(rounded(disc, disc, disc // 2, (0, 0, 0, shadow_alpha)), (o, o + 1))
+	img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)))
+	img.alpha_composite(rounded(disc, disc, disc // 2), (o, o))
+	return img
+
+
 if __name__ == '__main__':
 	os.makedirs(OUT, exist_ok=True)
 	save(Image.new('RGBA', (8, 8), (255, 255, 255, 255)), 'white.png')
@@ -256,4 +339,12 @@ if __name__ == '__main__':
 	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
 	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
 	save(icon_lumen(256, (255, 255, 255, 255)), 'settings_lumen.png')
+	# Player: seek bar track (9-slice, border="4", tinted in the skin), position dots, control icons, volume icons
+	save(rounded(24, 8, 4), 'osd_track.png')
+	save(nib(40, 22, 150), 'osd_nib.png')
+	save(nib(40, 32, 170), 'osd_nib_big.png')
+	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record'):
+		save(osd_icon(kind), 'osd_%s.png' % kind)
+	for level in (0, 1, 2, 'mute'):
+		save(volume_icon(level), 'vol_%s.png' % level)
 	print('textures written to', os.path.abspath(OUT))

@@ -1569,3 +1569,29 @@ msgstr ""
 msgctxt "#32248"
 msgid "Resume"
 msgstr ""
+
+#: /xml/VideoOSD.xml /xml/DialogSeekBar.xml
+#. player controls
+msgctxt "#32358"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32359"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32360"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32361"
+msgid "Info"
+msgstr ""
+
+msgctxt "#32362"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#32363"
+msgid "Left and right to skip  ·  Down for the controls"
+msgstr ""

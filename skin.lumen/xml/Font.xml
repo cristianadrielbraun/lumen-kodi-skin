@@ -228,5 +228,15 @@
 			<filename>Inter-Bold.ttf</filename>
 			<size>52</size>
 		</font>
+		<font>
+			<name>L_OSDTitle</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>56</size>
+		</font>
+		<font>
+			<name>L_OSDTime</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>25</size>
+		</font>
 	</fontset>
 </fonts>

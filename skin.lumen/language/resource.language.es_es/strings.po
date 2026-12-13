@@ -1353,3 +1353,29 @@ msgstr "Se rechazan descargas nuevas que dejarían en el disco menos espacio lib
 msgctxt "#32248"
 msgid "Resume"
 msgstr "Continuar"
+
+#: /xml/VideoOSD.xml /xml/DialogSeekBar.xml
+#. player controls
+msgctxt "#32358"
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgctxt "#32359"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "#32360"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "#32361"
+msgid "Info"
+msgstr "Información"
+
+msgctxt "#32362"
+msgid "Ends at"
+msgstr "Termina a las"
+
+msgctxt "#32363"
+msgid "Left and right to skip  ·  Down for the controls"
+msgstr "Izquierda y derecha para saltar  ·  Abajo para los controles"
