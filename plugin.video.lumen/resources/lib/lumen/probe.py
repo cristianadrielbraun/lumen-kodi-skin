@@ -1,8 +1,13 @@
-"""What is inside a source before playing it: the track list of a remote MKV, read with a few small range requests.
+"""What is inside a source before playing it: the track list of a remote MKV or MP4, read with a few range requests.
 
 Called from POV's source list ("Check Spanish subtitles" in a source's context menu, see povpatch.py): POV resolves
-the link as it would to play it, then report(link) reads only the MKV header (EBML: Segment > SeekHead / Tracks),
-usually the first megabyte, and describes the subtitle and audio tracks with the Spanish ones first.
+the link as it would to play it, then report(link) reads only the file's header and describes the subtitle and audio
+tracks with the Spanish ones first.
+  MKV: the EBML header (Segment > SeekHead / Tracks), usually within the first megabyte.
+  MP4: the moov box (trak > tkhd, mdia > mdhd / hdlr / elng, stsd). Files made for streaming keep it at the start;
+       others after the media data, which the first megabyte's box sizes point to: one more read, of moov alone.
+       mdhd only has a 3-letter language ('spa' for both Spanishes); elng ('es-419') or the track's name tell
+       them apart when the file has them.
 """
 import re
 from urllib.request import Request, urlopen
@@ -33,7 +38,7 @@ LANGS2 = {'en': 'eng', 'es': 'spa', 'fr': 'fre', 'de': 'ger', 'it': 'ita', 'pt':
 LATAM_TAGS = ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve')
 
 
-class NotMkv(Exception):
+class NotMkv(Exception):  # a format with no track list reader (AVI, ...)
 	pass
 
 
@@ -120,10 +125,12 @@ def _tracks_at(url, headers, pos):
 
 
 def tracks(url, headers=None):
-	"""Every track of the MKV at url: [{type (1 video, 2 audio, 17 subtitles), lang, ietf, name, forced, ...}]."""
+	"""Every track of the MKV or MP4 at url: [{type (1 video, 2 audio, 17 subtitles), lang, ietf, name, forced, ...}]."""
 	b = _read(url, headers, 0, FIRST)
+	if b[4:8] in MP4_TOP:
+		return mp4_tracks(url, headers, b)
 	if b[:4] != b'\x1a\x45\xdf\xa3':
-		raise NotMkv('MP4' if b[4:8] == b'ftyp' else 'AVI' if b[:4] == b'RIFF' else 'unknown')
+		raise NotMkv('AVI' if b[:4] == b'RIFF' else 'unknown')
 	seg = next((s for eid, s, e in _children(b, 0, len(b)) if eid == SEGMENT), None)
 	if seg is None:
 		raise IOError('no Segment in the header')
@@ -166,6 +173,144 @@ def _header_len(b, data_start):
 		if k == data_start and eid == TRACKS:
 			return n
 	return 0
+
+
+# ---- MP4 (ISO base media file format) ----------------------------------------------------------------------------
+
+MP4_TOP = (b'ftyp', b'moov', b'mdat', b'free', b'skip', b'wide', b'styp')
+MOOV_MAX = 48 << 20  # a moov is a few MB even for long films (its sample tables); bigger is not worth reading
+MP4_TYPES = {b'vide': 1, b'soun': 2, b'sbtl': 17, b'text': 17, b'subt': 17}  # handler type -> MKV track type
+MP4_SUBS = (b'tx3g', b'wvtt', b'stpp', b'text')  # subtitle sample formats Kodi plays (not c608 closed captions)
+GENERIC_NAMES = re.compile(r'^(?:sound|video|subtitle|text|timed ?text|hint)\s*handler$|^core media|^mainconcept|'
+                           r'^apple |^l-smash|^gpac|^isomedia|^handler$', re.I)
+AC3_CHANNELS = (2, 1, 2, 3, 3, 4, 4, 5)  # by acmod, without the LFE
+
+
+def _boxes(b, i, end):
+	"""(type, data start, box end) of the boxes in b[i:end]; the last one may end past len(b)."""
+	while i + 8 <= end:
+		size, kind, head = int.from_bytes(b[i:i + 4], 'big'), b[i + 4:i + 8], 8
+		if size == 1:
+			if i + 16 > len(b):
+				return
+			size, head = int.from_bytes(b[i + 8:i + 16], 'big'), 16
+		elif size == 0:
+			size = end - i
+		if size < head:
+			return
+		yield kind, i + head, i + size
+		i += size
+
+
+def _child(b, s, e, kind):
+	return next(((s2, e2) for k, s2, e2 in _boxes(b, s, e) if k == kind), (None, None))
+
+
+def _cstring(v):
+	return v.split(b'\0', 1)[0].decode('utf-8', 'replace').strip()
+
+
+def _mp4_channels(b, s, e, codec):
+	"""Channels from an audio sample entry (its data is b[s:e]): AC-3 / E-AC-3 from dac3 / dec3, else channelcount."""
+	if e - s < 28:
+		return 0
+	count = int.from_bytes(b[s + 16:s + 18], 'big')
+	for kind, s2, e2 in _boxes(b, s + 28, e):
+		if kind == b'dac3' and e2 - s2 >= 3:
+			v = int.from_bytes(b[s2:s2 + 3], 'big')
+			return AC3_CHANNELS[(v >> 11) & 7] + ((v >> 10) & 1)
+		if kind == b'dec3' and e2 - s2 >= 5:
+			v = int.from_bytes(b[s2 + 2:s2 + 5], 'big')  # first substream: fscod bsid asvc bsmod acmod lfeon
+			return AC3_CHANNELS[(v >> 9) & 7] + ((v >> 8) & 1)
+	return count if codec in (b'mp4a', b'Opus', b'fLaC', b'alac') else 0
+
+
+def _mp4_track(b, s, e):
+	t = {'type': 0, 'lang': 'und', 'ietf': '', 'name': '', 'forced': 0, 'default': 1, 'codec': '', 'channels': 0}
+	ts, te = _child(b, s, e, b'tkhd')
+	if ts is not None:
+		t['default'] = b[ts + 3] & 1  # flags: track enabled
+		at = ts + (20 if b[ts] == 1 else 12)
+		t['id'] = int.from_bytes(b[at:at + 4], 'big')
+	rs, re_ = _child(b, s, e, b'tref')
+	cs, ce = _child(b, rs, re_, b'chap') if rs is not None else (None, None)
+	if cs is not None:  # the track ids holding this track's chapter titles (a 'text' track, not subtitles)
+		t['chapters'] = [int.from_bytes(b[i:i + 4], 'big') for i in range(cs, ce - 3, 4)]
+	ms, me = _child(b, s, e, b'mdia')
+	if ms is None:
+		return t
+	hs, he = _child(b, ms, me, b'hdlr')
+	if hs is not None and he - hs >= 24:
+		t['type'] = MP4_TYPES.get(b[hs + 8:hs + 12], 0)
+		raw = b[hs + 24:he]
+		if raw and raw[0] == len(raw) - 1:  # QuickTime: a Pascal string
+			raw = raw[1:]
+		name = _cstring(raw)
+		if name and not GENERIC_NAMES.search(name):
+			t['name'] = name
+	ds, de = _child(b, ms, me, b'mdhd')
+	if ds is not None:
+		at = ds + (32 if b[ds] == 1 else 20)
+		if at + 2 <= de:
+			v = int.from_bytes(b[at:at + 2], 'big')
+			code = ''.join(chr(((v >> sh) & 31) + 0x60) for sh in (10, 5, 0))
+			if code.isalpha():
+				t['lang'] = code
+	ls, le = _child(b, ms, me, b'elng')
+	if ls is not None:
+		t['ietf'] = _cstring(b[ls + 4:le])
+	us, ue = _child(b, s, e, b'udta')
+	if us is not None:  # a track title in udta (name / title / \xa9nam) wins over the handler's name
+		for kind in (b'name', b'titl', b'\xa9nam'):
+			ns, ne = _child(b, us, ue, kind)
+			if ns is not None:
+				v = b[ns:ne]
+				name = _cstring(v[4:] if kind == b'\xa9nam' else v)
+				if name:
+					t['name'] = name
+					break
+	ns, ne = _child(b, ms, me, b'minf')
+	ss, se = _child(b, ns, ne, b'stbl') if ns is not None else (None, None)
+	xs, xe = _child(b, ss, se, b'stsd') if ss is not None else (None, None)
+	if xs is not None:
+		entry = next(_boxes(b, xs + 8, xe), None)
+		if entry:
+			codec, es_, ee = entry
+			t['codec'] = codec.decode('latin-1').strip()
+			if t['type'] == 2:
+				t['channels'] = _mp4_channels(b, es_, ee, codec)
+			if t['type'] == 17 and codec not in MP4_SUBS:
+				t['type'] = 0
+	if re.search(r'forced|forzad', t['name'], re.I):
+		t['forced'] = 1
+	return t
+
+
+def mp4_tracks(url, headers, first):
+	"""The tracks of an MP4 whose first bytes are `first`: find moov among the top-level boxes, read it, parse it."""
+	pos, b, base = 0, first, 0  # b holds file bytes from offset base
+	for _ in range(12):
+		if pos - base + 16 > len(b):  # the next box header lies past what we have
+			b, base = _read(url, headers, pos, 16), pos
+			if len(b) < 8:
+				break
+		i = pos - base
+		size, kind = int.from_bytes(b[i:i + 4], 'big'), b[i + 4:i + 8]
+		head = 8
+		if size == 1:
+			size, head = int.from_bytes(b[i + 8:i + 16], 'big'), 16
+		if kind == b'moov':
+			if size == 0 or size > MOOV_MAX:
+				raise IOError('the MP4 track list is too big to read (%d MB)' % (size >> 20))
+			if i + size > len(b):
+				b, base, i = _read(url, headers, pos, size), pos, 0
+			found = [_mp4_track(b, s, e) for k, s, e in _boxes(b, i + head, i + size) if k == b'trak']
+			chapters = {c for t in found for c in t.pop('chapters', ())}
+			return [t for t in found if t['type'] and t.get('id') not in chapters]
+		if size < head:  # size 0: the box runs to the end of the file, so no moov after it
+			break
+		pos += size
+	raise IOError('no MP4 track list (moov) found')
 
 
 def lang_name(t):
@@ -276,7 +421,7 @@ def check(url, headers=None):
 	except NotMkv as e:
 		kind = str(e)
 		return {'state': 'na', 'heading': lang.t('Can\'t look inside this file'),
-		        'detail': (lang.t('It is an %s file: only MKV track lists can be read.') % kind) if kind != 'unknown' else lang.t('Its format can\'t be read.')}
+		        'detail': (lang.t('It is an %s file: only MKV and MP4 track lists can be read.') % kind) if kind != 'unknown' else lang.t('Its format can\'t be read.')}
 	except Exception as e:
 		return {'state': 'error', 'heading': lang.t('Couldn\'t read this file'), 'detail': str(getattr(e, 'reason', None) or e)[:120]}
 
@@ -287,7 +432,7 @@ def report(url, headers=None):
 		return describe(tracks(url, headers))
 	except NotMkv as e:
 		kind = str(e)
-		return (lang.t('Can\'t check this file'), (lang.t('It is an %s file; Lumen can only read the track list of MKV files.') % kind)
+		return (lang.t('Can\'t check this file'), (lang.t('It is an %s file; Lumen can only read the track list of MKV and MP4 files.') % kind)
 		        if kind != 'unknown' else lang.t('Its format is not one Lumen can read the track list of.'), False)
 	except Exception as e:
 		return lang.t('Can\'t check this file'), lang.t('Reading its header failed: %s') % (getattr(e, 'reason', None) or e), False

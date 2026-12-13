@@ -10,7 +10,7 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - each row is described from POV's tags and the release name: quality tile with where it comes from,
     "WEB-DL · H.264 · Dolby Digital+ 5.1", release group and short name, size;
   - chips filter by quality, a toggle hides uncached torrents;
-  - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its MKV track list
+  - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
     (probe.py): the panel and the row's ES badge show the Spanish subtitles inside. The resolved link is kept,
     so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
     honoured when the source is actually played). Results are kept in CACHE, so badges stay next time.
@@ -252,9 +252,11 @@ def merge(results):
 def _load_cache():
 	try:
 		with open(CACHE) as f:
-			return json.load(f)
+			cache = json.load(f)
 	except (OSError, ValueError):
 		return {}
+	# MP4s were unreadable before probe.py learnt them (2026-12): check those again
+	return {k: v for k, v in cache.items() if not (v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''))}
 
 
 def _save_cache(cache):

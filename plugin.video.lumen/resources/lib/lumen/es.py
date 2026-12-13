@@ -271,11 +271,11 @@ ES = {
 	'Spanish (%s)': 'Español (%s)',
 	'%s, +%d more': '%s y %d más',
 	"Can't look inside this file": 'No se puede ver el contenido de este archivo',
-	'It is an %s file: only MKV track lists can be read.': 'Es un archivo %s: solo se pueden leer las pistas de archivos MKV.',
+	'It is an %s file: only MKV and MP4 track lists can be read.': 'Es un archivo %s: solo se pueden leer las pistas de archivos MKV y MP4.',
 	"Its format can't be read.": 'Su formato no se puede leer.',
 	"Couldn't read this file": 'No se pudo leer este archivo',
 	"Can't check this file": 'No se puede revisar este archivo',
-	'It is an %s file; Lumen can only read the track list of MKV files.': 'Es un archivo %s; Lumen solo puede leer las pistas de archivos MKV.',
+	'It is an %s file; Lumen can only read the track list of MKV and MP4 files.': 'Es un archivo %s; Lumen solo puede leer las pistas de archivos MKV y MP4.',
 	'Its format is not one Lumen can read the track list of.': 'Lumen no puede leer las pistas de este formato.',
 	'Reading its header failed: %s': 'No se pudo leer su encabezado: %s',
 	# kinds of Spanish
