@@ -1595,3 +1595,51 @@ msgstr ""
 msgctxt "#32363"
 msgid "Left and right to skip  ·  Down for the controls"
 msgstr ""
+
+msgctxt "#32364"
+msgid "Up Next card"
+msgstr ""
+
+msgctxt "#32365"
+msgid "Near the end of an episode, a card offers the next one. A downloaded episode plays its file."
+msgstr ""
+
+msgctxt "#32366"
+msgid "Countdown"
+msgstr ""
+
+msgctxt "#32367"
+msgid "The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long."
+msgstr ""
+
+msgctxt "#32368"
+msgid "Play the next episode by itself"
+msgstr ""
+
+msgctxt "#32369"
+msgid "When the countdown ends. After three episodes in a row without a key press, the card waits for you."
+msgstr ""
+
+msgctxt "#32370"
+msgid "Next episode's source"
+msgstr ""
+
+msgctxt "#32371"
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings."
+msgstr ""
+
+msgctxt "#32372"
+msgid "Choose from the list"
+msgstr ""
+
+msgctxt "#32373"
+msgid "Pick automatically"
+msgstr ""
+
+msgctxt "#32374"
+msgid "Skip Intro button"
+msgstr ""
+
+msgctxt "#32375"
+msgid "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off."
+msgstr ""

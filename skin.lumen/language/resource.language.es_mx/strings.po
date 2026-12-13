@@ -1379,3 +1379,51 @@ msgstr "Termina a las"
 msgctxt "#32363"
 msgid "Left and right to skip  ·  Down for the controls"
 msgstr "Izquierda y derecha para saltar  ·  Abajo para los controles"
+
+msgctxt "#32364"
+msgid "Up Next card"
+msgstr "Tarjeta del siguiente episodio"
+
+msgctxt "#32365"
+msgid "Near the end of an episode, a card offers the next one. A downloaded episode plays its file."
+msgstr "Cerca del final de un episodio, una tarjeta ofrece el siguiente. Un episodio descargado reproduce su archivo."
+
+msgctxt "#32366"
+msgid "Countdown"
+msgstr "Cuenta regresiva"
+
+msgctxt "#32367"
+msgid "The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long."
+msgstr "La tarjeta aparece cuando empiezan los créditos (según IntroDB / TheIntroDB), o este tiempo antes del final si no se conocen. Luego cuenta este tiempo."
+
+msgctxt "#32368"
+msgid "Play the next episode by itself"
+msgstr "Reproducir el siguiente automáticamente"
+
+msgctxt "#32369"
+msgid "When the countdown ends. After three episodes in a row without a key press, the card waits for you."
+msgstr "Al terminar la cuenta regresiva. Tras tres episodios seguidos sin presionar ninguna tecla, la tarjeta te espera."
+
+msgctxt "#32370"
+msgid "Next episode's source"
+msgstr "Fuente del siguiente episodio"
+
+msgctxt "#32371"
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings."
+msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: POV elige, según sus ajustes de calidad de Reproducción automática."
+
+msgctxt "#32372"
+msgid "Choose from the list"
+msgstr "Elegir de la lista"
+
+msgctxt "#32373"
+msgid "Pick automatically"
+msgstr "Elegir automáticamente"
+
+msgctxt "#32374"
+msgid "Skip Intro button"
+msgstr "Botón Saltar intro"
+
+msgctxt "#32375"
+msgid "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off."
+msgstr "Mientras suena la intro o el resumen de un episodio, un botón los salta. Los tiempos vienen de IntroDB y TheIntroDB, donde alguien los marcó. Reemplaza el Saltar intro de POV, que Lumen desactiva."

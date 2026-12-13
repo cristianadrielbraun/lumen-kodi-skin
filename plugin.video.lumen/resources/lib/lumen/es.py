@@ -392,4 +392,12 @@ ES = {
 	'CHECK SPANISH SUBTITLES': 'REVISAR SUBTÍTULOS EN ESPAÑOL',
 	'This source is a single episode.[CR]Pick a season or complete-series pack.': 'Esta fuente es un solo episodio.[CR]Elige un paquete de temporada o de la serie completa.',
 	'No episodes of season %d found in this source.[CR]Pick another pack.': 'No hay episodios de la temporada %d en esta fuente.[CR]Elige otro paquete.',
+	# ---- upnext.py: the Up Next card ----------------------------------------------------------------------------
+	'Play now': 'Reproducir ahora',
+	'Next episode': 'Siguiente episodio',
+	'Next episode in %d': 'Siguiente episodio en %d',
+	'Still watching?': '¿Sigues viendo?',
+	'Downloaded': 'Descargado',
+	'Skip intro': 'Saltar intro',
+	'Skip recap': 'Saltar resumen',
 }

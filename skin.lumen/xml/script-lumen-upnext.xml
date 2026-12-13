@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen's Up Next card (plugin.video.lumen lumen/upnext.py), opened by Lumen's service near the end of an episode.
+Window properties, all set by upnext.py: un.still (episode still, or the show's fanart), un.head ("Next episode in 12"),
+un.code ("S2 · E6"), un.title, un.meta ("45 min" / "Downloaded"), un.play (Play now pill), un.cancel.
+Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent).
+-->
+<window>
+	<defaultcontrol always="true">3301</defaultcontrol>
+	<animation type="WindowOpen" reversible="false">
+		<effect type="fade" start="0" end="100" time="240" />
+		<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
+	</animation>
+	<animation type="WindowClose" reversible="false">
+		<effect type="fade" start="100" end="0" time="180" />
+		<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
+	</animation>
+	<controls>
+		<control type="group">
+			<right>80</right>
+			<top>110</top>
+			<width>780</width>
+			<height>308</height>
+			<!-- shadow, then the card -->
+			<control type="image">
+				<left>-40</left>
+				<top>-36</top>
+				<width>860</width>
+				<height>388</height>
+				<texture border="56" colordiffuse="CCFFFFFF">lumen/shadow_landscape.png</texture>
+			</control>
+			<control type="image">
+				<width>780</width>
+				<height>308</height>
+				<texture border="22" colordiffuse="F21C1C21">lumen/card22.png</texture>
+			</control>
+			<!-- the next episode's still, with the countdown along its bottom edge -->
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>320</width>
+				<height>180</height>
+				<texture diffuse="lumen/mask_landscape.png" colordiffuse="FF2A2A30">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>320</width>
+				<height>180</height>
+				<aspectratio>scale</aspectratio>
+				<fadetime>200</fadetime>
+				<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window.Property(un.still)]</texture>
+			</control>
+			<control type="progress" id="3310">
+				<left>32</left>
+				<top>186</top>
+				<width>296</width>
+				<height>6</height>
+				<texturebg border="3" colordiffuse="59FFFFFF">lumen/osd_track.png</texturebg>
+				<midtexture border="3" colordiffuse="FFFFFFFF">lumen/osd_track.png</midtexture>
+				<visible>!String.IsEmpty(Window.Property(un.counting))</visible>
+			</control>
+			<!-- text -->
+			<control type="label">
+				<left>364</left>
+				<top>22</top>
+				<width>396</width>
+				<height>32</height>
+				<font>L_Small</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>[UPPERCASE]$INFO[Window.Property(un.head)][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<left>364</left>
+				<top>58</top>
+				<width>396</width>
+				<height>34</height>
+				<font>L_SrcL1</font>
+				<textcolor>99FFFFFF</textcolor>
+				<label>$INFO[Window.Property(un.code)]</label>
+			</control>
+			<control type="textbox">
+				<left>364</left>
+				<top>94</top>
+				<width>396</width>
+				<height>72</height>
+				<font>L_SrcL1</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Window.Property(un.title)]</label>
+			</control>
+			<control type="label">
+				<left>364</left>
+				<top>166</top>
+				<width>396</width>
+				<height>32</height>
+				<font>L_Small</font>
+				<textcolor>99FFFFFF</textcolor>
+				<label>$INFO[Window.Property(un.meta)]</label>
+			</control>
+			<!-- buttons -->
+			<control type="grouplist" id="3300">
+				<left>20</left>
+				<top>224</top>
+				<width>740</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<control type="button" id="3301">
+					<include>L_OSDPill</include>
+					<textoffsetx>40</textoffsetx>
+					<label>$INFO[Window.Property(un.play)]</label>
+				</control>
+				<control type="button" id="3302">
+					<include>L_OSDPill</include>
+					<label>$INFO[Window.Property(un.cancel)]</label>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen's Skip Intro pill (plugin.video.lumen lumen/upnext.py), shown while an episode's known intro or recap plays.
+Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK skips; left and right still seek).
+-->
+<window>
+	<defaultcontrol always="true">3401</defaultcontrol>
+	<animation type="WindowOpen" reversible="false">
+		<effect type="fade" start="0" end="100" time="240" />
+		<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
+	</animation>
+	<animation type="WindowClose" reversible="false">
+		<effect type="fade" start="100" end="0" time="180" />
+		<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
+	</animation>
+	<controls>
+		<control type="grouplist">
+			<right>80</right>
+			<top>110</top>
+			<width>800</width>
+			<height>72</height>
+			<orientation>horizontal</orientation>
+			<align>right</align>
+			<control type="button" id="3401">
+				<width>auto</width>
+				<height>72</height>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="E61C1C21">lumen/pill.png</texturenofocus>
+				<label>$INFO[Window.Property(skip.label)]</label>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+			</control>
+		</control>
+	</controls>
+</window>

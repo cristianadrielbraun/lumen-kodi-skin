@@ -60,6 +60,18 @@ STRINGS = {
     'Spain': 32354, 'Latin American': 32355,
     'Keep free space': 32356,
     'New downloads are refused if they would leave less than this free on the disk.': 32357,
+    'Up Next card': 32364,
+    'Near the end of an episode, a card offers the next one. A downloaded episode plays its file.': 32365,
+    'Countdown': 32366,
+    'The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long.': 32367,
+    'Play the next episode by itself': 32368,
+    'When the countdown ends. After three episodes in a row without a key press, the card waits for you.': 32369,
+    "Next episode's source": 32370,
+    "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings.": 32371,
+    'Choose from the list': 32372,
+    'Pick automatically': 32373,
+    'Skip Intro button': 32374,
+    "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.": 32375,
 }
 
 
@@ -123,6 +135,17 @@ CATS = [
   (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),
   (832, 'cycle', 'Hide after', 'Seconds without a key press before the player controls close.',
      dict(name='OSDAutoCloseTime', values=['4', '6', '10', '15'], default='4', fmt=lambda v: '%s %s' % (v, loc('seconds')), enable='Skin.HasSetting(OSDAutoClose)')),
+  (833, 'toggle', 'Up Next card', 'Near the end of an episode, a card offers the next one. A downloaded episode plays its file.',
+     dict(name='lumen_upnext_off', invert=True)),
+  (834, 'cycle', 'Countdown', 'The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long.',
+     dict(name='lumen_upnext_time', values=['20', '30', '45', '60'], default='30', fmt=lambda v: '%s %s' % (v, loc('seconds')),
+          enable='!Skin.HasSetting(lumen_upnext_off)')),
+  (835, 'toggle', 'Play the next episode by itself', 'When the countdown ends. After three episodes in a row without a key press, the card waits for you.',
+     dict(name='lumen_upnext_noauto', invert=True, enable='!Skin.HasSetting(lumen_upnext_off)')),
+  (836, 'cycle', "Next episode's source", "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings.",
+     dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
+  (837, 'toggle', 'Skip Intro button', "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.",
+     dict(name='lumen_skip_off', invert=True)),
  ]),
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
@@ -206,7 +229,8 @@ for cid, name, vis, items in CATS:
         elif kind == 'cycle':
             if spec.get('bool'):
                 w('\t\t\t\t\t<onclick>Skin.ToggleSetting(%s)</onclick>' % spec['name'])
-                spec['label2'] = [('Skin.HasSetting(%s)' % spec['name'], loc('Spain')), ('!Skin.HasSetting(%s)' % spec['name'], loc('Latin American'))]
+                on, off = spec.get('labels', ('Spain', 'Latin American'))
+                spec['label2'] = [('Skin.HasSetting(%s)' % spec['name'], loc(on)), ('!Skin.HasSetting(%s)' % spec['name'], loc(off))]
             else:
                 w('\t\t\t\t\t<onclick>Skin.SetString(%s,$VAR[LumenNext%d])</onclick>' % (spec['name'], iid))
                 if spec.get('also'):

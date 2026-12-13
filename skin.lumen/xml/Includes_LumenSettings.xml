@@ -59,6 +59,22 @@
 		<value condition="String.IsEqual(Skin.String(OSDAutoCloseTime),10)">15</value>
 		<value condition="String.IsEqual(Skin.String(OSDAutoCloseTime),15)">4</value>
 	</variable>
+	<variable name="LumenSetting834">
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),20)">20 $LOCALIZE[32348]</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_upnext_time),30) | String.IsEmpty(Skin.String(lumen_upnext_time))]">30 $LOCALIZE[32348]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),45)">45 $LOCALIZE[32348]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),60)">60 $LOCALIZE[32348]</value>
+	</variable>
+	<variable name="LumenNext834">
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),20)">30</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_upnext_time),30) | String.IsEmpty(Skin.String(lumen_upnext_time))]">45</value>
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),45)">60</value>
+		<value condition="String.IsEqual(Skin.String(lumen_upnext_time),60)">20</value>
+	</variable>
+	<variable name="LumenSetting836">
+		<value condition="Skin.HasSetting(lumen_upnext_auto)">$LOCALIZE[32373]</value>
+		<value condition="!Skin.HasSetting(lumen_upnext_auto)">$LOCALIZE[32372]</value>
+	</variable>
 	<variable name="LumenSetting843">
 		<value condition="Skin.HasSetting(lumen_subs_spain)">$LOCALIZE[32354]</value>
 		<value condition="!Skin.HasSetting(lumen_subs_spain)">$LOCALIZE[32355]</value>
@@ -100,6 +116,11 @@
 		<value condition="Control.HasFocus(822)">$LOCALIZE[32343]</value>
 		<value condition="Control.HasFocus(831)">$LOCALIZE[32345]</value>
 		<value condition="Control.HasFocus(832)">$LOCALIZE[32347]</value>
+		<value condition="Control.HasFocus(833)">$LOCALIZE[32365]</value>
+		<value condition="Control.HasFocus(834)">$LOCALIZE[32367]</value>
+		<value condition="Control.HasFocus(835)">$LOCALIZE[32369]</value>
+		<value condition="Control.HasFocus(836)">$LOCALIZE[32371]</value>
+		<value condition="Control.HasFocus(837)">$LOCALIZE[32375]</value>
 		<value condition="Control.HasFocus(841)">$LOCALIZE[32349]</value>
 		<value condition="Control.HasFocus(842)">$LOCALIZE[32351]</value>
 		<value condition="Control.HasFocus(843)">$LOCALIZE[32353]</value>

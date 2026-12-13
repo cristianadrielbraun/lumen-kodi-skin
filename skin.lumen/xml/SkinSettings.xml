@@ -159,6 +159,39 @@
 					<label2>$VAR[LumenSetting832]</label2>
 					<enable>Skin.HasSetting(OSDAutoClose)</enable>
 				</control>
+				<control type="radiobutton" id="833">
+					<label>$LOCALIZE[32364]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_upnext_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_upnext_off)</onclick>
+				</control>
+				<control type="button" id="834">
+					<label>$LOCALIZE[32366]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_upnext_time,$VAR[LumenNext834])</onclick>
+					<label2>$VAR[LumenSetting834]</label2>
+					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
+				</control>
+				<control type="radiobutton" id="835">
+					<label>$LOCALIZE[32368]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_upnext_noauto)</selected>
+					<onclick>Skin.ToggleSetting(lumen_upnext_noauto)</onclick>
+					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
+				</control>
+				<control type="button" id="836">
+					<label>$LOCALIZE[32370]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(lumen_upnext_auto)</onclick>
+					<label2>$VAR[LumenSetting836]</label2>
+					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
+				</control>
+				<control type="radiobutton" id="837">
+					<label>$LOCALIZE[32374]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
+				</control>
 			</control>
 			<control type="grouplist" id="750">
 				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>

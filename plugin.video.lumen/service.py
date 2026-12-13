@@ -40,9 +40,13 @@ class Player(xbmc.Player):
 		super().__init__()
 		self.service = service
 		self.play = None
+		self.upnext = None  # the Up Next watcher of the episode playing (lumen/upnext.py)
 
 	def onAVStarted(self):
 		self.play = None
+		if self.upnext:
+			self.upnext.abort()
+			self.upnext = None
 		try:
 			tag = self.getVideoInfoTag()
 			media, tmdb = tag.getMediaType(), tag.getUniqueID('tmdb')
@@ -51,6 +55,13 @@ class Player(xbmc.Player):
 				             'started': time.time(), 'percent': 0.0}
 		except RuntimeError:
 			pass
+		if self.play and self.play['media'] == 'episode':
+			try:
+				from lumen import upnext
+				self.upnext = upnext.Watcher(self, dict(self.play), self.service)
+				self.upnext.start()
+			except Exception as e:
+				refresh.log('up next not started: %s' % e, xbmc.LOGWARNING)
 
 	def sample(self):
 		"""Called every loop while playing; the position is no longer readable once playback has stopped."""
@@ -62,6 +73,9 @@ class Player(xbmc.Player):
 			pass
 
 	def finish(self, ended):
+		if self.upnext:
+			self.upnext.abort()
+			self.upnext = None
 		play, self.play = self.play, None
 		now = time.time()
 		self.service.continue_due = now + AFTER_PLAYBACK
@@ -126,9 +140,10 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				from lumen import downloads, povpatch, subs
+				from lumen import downloads, povpatch, subs, show, segments, upnext
 				from lumen import es
-				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs):
+				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
+				               show, segments, upnext):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0
@@ -153,6 +168,12 @@ class Service(xbmc.Monitor):
 						f.write(language)
 				except OSError:
 					pass
+			if not self.player.isPlaying():
+				try:
+					from lumen import upnext
+					upnext.pov_skip_off()
+				except Exception as e:
+					refresh.log("POV's Skip Intro not switched off: %s" % e, xbmc.LOGWARNING)
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
 				if now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(
