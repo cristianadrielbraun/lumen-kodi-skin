@@ -170,6 +170,7 @@ def describe(item, meta):
 	return {
 		'quality': quality, 'bucket': bucket, 'tile_q': {'4K': '4K'}.get(quality, quality if quality in ('1080p', '720p') else quality.upper()),
 		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or t('Video')), 'l2': ' · '.join(p for p in (group, short) if p),
+		'group': group,
 		'size': size_label, 'size_gb': size, 'from': t('%s, by %s') % (where, group) if group else where,
 		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': t('%s, multi-language') % (audio_full or '—') if multi else (audio_full or '—'),
 		'pack': pack}
@@ -288,15 +289,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.meta = kwargs['meta']
 		self.prescrape = kwargs.get('prescrape')
 		self.dl_mode = xbmcgui.Window(10000).getProperty('lumen.dl.mode')
-		self.rows = merge(kwargs['results'])
-		for row in self.rows:
-			row.update(describe(row['item'], self.meta))
-		order = {'cached': 0, 'cloud': 0, 'unchecked': 1, 'direct': 1, 'uncached': 2}
-		self.rows.sort(key=lambda r: (QUALITY_RANK.get(r['bucket'], 3), order.get(r['state'], 1)))
 		self.cache = _load_cache()
-		for row in self.rows:  # checked on an earlier visit: it resolved then, so it was cached
-			if row['state'] == 'unchecked' and self.cache.get(check_key(row, self.meta)):
-				row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		self.rows = ordered_rows(kwargs['results'], self.meta, self.cache)
 		self.selected = (None, '')
 		self.filter = None
 		self.cached_only = any(r['state'] == 'uncached' for r in self.rows)  # hides only what is known uncached
@@ -508,6 +502,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		elif not self.dl_mode and row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
 			item['unrestricted_link'] = row['link']  # already resolved by the check: POV plays it at once
 			self._store_to_cloud(item)
+		if not mode and not self.dl_mode:
+			from lumen import releases
+			releases.chosen(self.meta, row)
 		self.selected = ('play', item)
 		self.close()
 
@@ -608,9 +605,54 @@ def _no_store_during_checks():
 	settings._lumen_wrapped = True
 
 
+def ordered_rows(results, meta, cache):
+	"""The rows, described and in list order: for an episode, the cached sources of the release that last had Spanish
+	subtitles for this show first (releases.py, tagged in their second line), then by quality and cache state."""
+	from lumen import releases
+	rows = merge(results)
+	last = releases.last(meta.get('tmdb_id')) if meta.get('mediatype') == 'episode' else None
+	for row in rows:
+		row.update(describe(row['item'], meta))
+		if row['state'] == 'unchecked' and cache.get(check_key(row, meta)):  # checked on an earlier visit: it resolved then
+			row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		if releases.same_release(last, row):
+			row['same'] = True
+			row['l2'] = ' · '.join(p for p in (t('Same release as last episode'), row['l2']) if p)
+	order = {'cached': 0, 'cloud': 0, 'unchecked': 1, 'direct': 1, 'uncached': 2}
+	rows.sort(key=lambda r: (not (r.get('same') and r['state'] in ('cached', 'cloud')), QUALITY_RANK.get(r['bucket'], 3),
+	                         order.get(r['state'], 1)))
+	return rows
+
+
+AUTOPICK = 'lumen.autopick'  # Home window property: Up Next asked for this episode with "Pick automatically"
+
+
+def autopick(results, meta):
+	"""Up Next's automatic pick, when asked for this episode: the first cached row in list order (the release that last
+	had Spanish subtitles first). None: show the list (nothing cached, or not asked)."""
+	home = xbmcgui.Window(10000)
+	asked = home.getProperty(AUTOPICK)
+	if not asked or meta.get('mediatype') != 'episode':
+		return None
+	home.clearProperty(AUTOPICK)
+	if asked != '%s:%s:%s' % (meta.get('tmdb_id'), meta.get('season'), meta.get('episode')):
+		return None
+	row = next((r for r in ordered_rows(results, meta, _load_cache()) if r['state'] in ('cached', 'cloud')), None)
+	if row is None:
+		log('automatic pick: nothing cached, showing the list')
+		return None
+	log('automatic pick: %s%s' % (row['item'].get('name'), ' (same release as last episode)' if row.get('same') else ''))
+	from lumen import releases
+	releases.chosen(meta, row)
+	return ('play', dict(row['item']))
+
+
 def run(results, meta, prescrape=False):
 	"""What POV's SourceResults.run() returns. Raises if the window can't be shown (POV then shows its own)."""
 	_no_store_during_checks()
+	picked = autopick(results, meta)
+	if picked:
+		return picked
 	import xbmcvfs
 	path = xbmcvfs.translatePath('special://home/addons/plugin.video.lumen')
 	if not xbmc.getSkinDir() == 'skin.lumen':

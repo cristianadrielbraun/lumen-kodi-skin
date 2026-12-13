@@ -500,7 +500,7 @@ _hard_failures = {}
 
 
 def preferred():
-	"""Settings > Downloads: the Spanish the user wants first, 'latam' (default) or 'spain'."""
+	"""Settings > Playback > Preferred Spanish (streams and downloads): 'latam' (default) or 'spain'."""
 	from lumen import config
 	return 'spain' if config.skin_bool('lumen_subs_spain') else 'latam'
 

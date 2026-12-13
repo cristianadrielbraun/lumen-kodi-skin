@@ -1,0 +1,86 @@
+"""The release that last gave a show Spanish subtitles, so the next episode's source list can put it first.
+
+Within a season the same release group ("NTb", "FLUX"...) nearly always means the same subtitles. Two steps:
+  1. chosen(): the source list (sourcelist.py, running in POV's Python) notes what was picked to play, in a Home
+     window property, since playback starts in another process.
+  2. confirm(): when the episode starts, Lumen's service (tracks.py) looks at the tracks really inside the file; only
+     a release whose file has full Spanish subtitles is remembered, per show, in STATE/releases.json.
+The source list then tags and lists first that group's cached sources (same_release()), and Up Next's automatic pick
+prefers them (sourcelist.autopick).
+"""
+import json
+import os
+import time
+
+import xbmcgui
+
+from lumen import paths
+
+FILE = os.path.join(paths.STATE, 'releases.json')
+PENDING = 'lumen.play.src'  # Home window property: what the source list just handed to POV to play
+KEEP = 365 * 86400
+
+
+def _load():
+	try:
+		with open(FILE, encoding='utf-8') as f:
+			return json.load(f)
+	except (OSError, ValueError):
+		return {}
+
+
+def _save(data):
+	try:
+		os.makedirs(paths.STATE, exist_ok=True)
+		with open(FILE + '.tmp', 'w', encoding='utf-8') as f:
+			json.dump(data, f)
+		os.replace(FILE + '.tmp', FILE)
+	except OSError:
+		pass
+
+
+def _key(tmdb, season, episode):
+	return '%s:%s:%s' % (tmdb, int(season or 0), int(episode or 0))
+
+
+def chosen(meta, row):
+	"""The source list picked row to play (episodes only)."""
+	if meta.get('mediatype') != 'episode' or not row.get('group'):
+		return
+	xbmcgui.Window(10000).setProperty(PENDING, json.dumps({
+		'key': _key(meta.get('tmdb_id'), meta.get('season'), meta.get('episode')), 'group': row['group'],
+		'bucket': row.get('bucket') or '', 'name': row['item'].get('name') or ''}))
+
+
+def confirm(play, kinds):
+	"""The episode `play` started; kinds: the full Spanish subtitle tracks inside it ('latam' | 'spain' | 'unknown')."""
+	home = xbmcgui.Window(10000)
+	raw = home.getProperty(PENDING)
+	if not raw:
+		return None
+	home.clearProperty(PENDING)
+	try:
+		picked = json.loads(raw)
+	except ValueError:
+		return None
+	if play.get('media') != 'episode' or picked.get('key') != _key(play['tmdb'], play.get('season'), play.get('episode')):
+		return None
+	if not kinds:
+		return None
+	data = _load()
+	data[str(play['tmdb'])] = {'group': picked['group'], 'bucket': picked.get('bucket', ''), 'name': picked.get('name', ''),
+	                           'season': play.get('season'), 'episode': play.get('episode'), 'kinds': sorted(set(kinds)),
+	                           't': int(time.time())}
+	now = time.time()
+	_save({k: v for k, v in data.items() if now - v.get('t', 0) < KEEP})
+	return picked['group']
+
+
+def last(tmdb):
+	"""{group, bucket, season, episode, kinds} that last had Spanish subtitles for this show, or None."""
+	entry = _load().get(str(tmdb))
+	return entry if entry and time.time() - entry.get('t', 0) < KEEP else None
+
+
+def same_release(entry, row):
+	return bool(entry and row.get('group') and row['group'].lower() == entry['group'].lower())

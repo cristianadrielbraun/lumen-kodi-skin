@@ -1324,8 +1324,8 @@ msgstr "Español preferido"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#32353"
-msgid "Which Spanish comes first and plays by default. The other is kept too when found."
-msgstr "Qué español va primero y se usa por defecto. El otro también se guarda si se encuentra."
+msgid "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found."
+msgstr "Qué subtítulos en español se reproducen por defecto, en streams y descargas. Se distinguen por el nombre o la etiqueta de la pista; las descargas también guardan el otro si lo encuentran."
 
 #: /xml/Includes_LumenSettings.xml
 #. Spanish variant
@@ -1409,8 +1409,8 @@ msgid "Next episode's source"
 msgstr "Fuente del siguiente episodio"
 
 msgctxt "#32371"
-msgid "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings."
-msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: POV elige, según sus ajustes de calidad de Reproducción automática."
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first."
+msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: Lumen reproduce la primera fuente en caché, primero la versión que tuvo subtítulos en español en el episodio anterior."
 
 msgctxt "#32372"
 msgid "Choose from the list"
@@ -1435,3 +1435,11 @@ msgstr "Audio en idioma original"
 msgctxt "#32377"
 msgid "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track."
 msgstr "Si una fuente tiene varias pistas de audio, reproducir la del idioma original del título (según TMDb), no la predeterminada del archivo: inglés para Slow Horses aunque sea una versión italiana. Desactivado: la pista predeterminada del archivo."
+
+msgctxt "#32378"
+msgid "Choose Spanish subtitles"
+msgstr "Elegir subtítulos en español"
+
+msgctxt "#32379"
+msgid "At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show."
+msgstr "Al empezar la reproducción, activar subtítulos completos en español en tu variante preferida, no una pista forzada. Con audio en español, solo se muestran los forzados."

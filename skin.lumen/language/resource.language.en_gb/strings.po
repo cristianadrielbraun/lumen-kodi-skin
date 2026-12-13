@@ -1540,7 +1540,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#32353"
-msgid "Which Spanish comes first and plays by default. The other is kept too when found."
+msgid "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -1625,7 +1625,7 @@ msgid "Next episode's source"
 msgstr ""
 
 msgctxt "#32371"
-msgid "Choose from the list: Lumen's source list opens. Pick automatically: POV chooses, by its Auto Play quality settings."
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first."
 msgstr ""
 
 msgctxt "#32372"
@@ -1650,4 +1650,12 @@ msgstr ""
 
 msgctxt "#32377"
 msgid "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track."
+msgstr ""
+
+msgctxt "#32378"
+msgid "Choose Spanish subtitles"
+msgstr ""
+
+msgctxt "#32379"
+msgid "At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show."
 msgstr ""

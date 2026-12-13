@@ -12,7 +12,8 @@ end, and counts down lead() seconds of playback (pausing pauses it; never past t
   - Downloaded next episode: plays the file (action=dl_play), straight over the current one.
   - Otherwise POV plays it (mode=play_media). A while before the card, POV scrapes it in the background
     (background=true: nothing shows, the results land in POV's caches), so its source search is quick later.
-    Settings > Playback chooses whether POV opens Lumen's source list or picks a source by itself (autoplay=true).
+    Settings > Playback chooses whether Lumen's source list opens or picks by itself (sourcelist.autopick: the
+    release that last had Spanish subtitles first, releases.py).
 When the countdown ends the next episode starts, unless the setting says to wait, or three episodes in a row have
 started that way without a key press (still watching?).
 Settings (Lumen settings > Playback): lumen_upnext_off, lumen_upnext_time, lumen_upnext_auto, lumen_upnext_noauto,
@@ -120,10 +121,7 @@ def next_episode(tmdb_id, season, episode):
 def play_url(nxt):
 	if nxt['download']:
 		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_play', 'id': nxt['download'], 'percent': ''})
-	params = dict(mode='play_media', mediatype='episode', tmdb_id=nxt['tmdb'], season=nxt['season'], episode=nxt['episode'])
-	if pov_picks():
-		params['autoplay'] = 'true'
-	return _pov(**params)
+	return _pov(mode='play_media', mediatype='episode', tmdb_id=nxt['tmdb'], season=nxt['season'], episode=nxt['episode'])
 
 
 def prepare(nxt):
@@ -388,5 +386,10 @@ class Watcher(threading.Thread):
 			if not self.player.isPlaying():
 				break
 			xbmc.sleep(100)
-		xbmc.executebuiltin('ClearProperty(lumen.dl.mode,home)')
+		home = xbmcgui.Window(10000)
+		home.clearProperty('lumen.dl.mode')
+		if pov_picks():  # Lumen's source list picks instead of opening (sourcelist.autopick)
+			home.setProperty('lumen.autopick', '%s:%s:%s' % (nxt['tmdb'], nxt['season'], nxt['episode']))
+		else:
+			home.clearProperty('lumen.autopick')
 		xbmc.executebuiltin('PlayMedia(%s)' % url)

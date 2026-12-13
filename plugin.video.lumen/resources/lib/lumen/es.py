@@ -400,4 +400,6 @@ ES = {
 	'Downloaded': 'Descargado',
 	'Skip intro': 'Saltar intro',
 	'Skip recap': 'Saltar resumen',
+	# ---- releases.py / sourcelist.py: the release that last had Spanish subtitles ----------------------------------
+	'Same release as last episode': 'Misma versión que el episodio anterior',
 }

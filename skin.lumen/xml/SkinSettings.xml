@@ -198,6 +198,18 @@
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
+				<control type="radiobutton" id="839">
+					<label>$LOCALIZE[32378]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
+				</control>
+				<control type="button" id="843">
+					<label>$LOCALIZE[32352]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(lumen_subs_spain)</onclick>
+					<label2>$VAR[LumenSetting843]</label2>
+				</control>
 			</control>
 			<control type="grouplist" id="750">
 				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
@@ -215,13 +227,6 @@
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
-				</control>
-				<control type="button" id="843">
-					<label>$LOCALIZE[32352]</label>
-					<include>DefaultSettingButton</include>
-					<onclick>Skin.ToggleSetting(lumen_subs_spain)</onclick>
-					<label2>$VAR[LumenSetting843]</label2>
-					<enable>!Skin.HasSetting(lumen_subs_off) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[32356]</label>
