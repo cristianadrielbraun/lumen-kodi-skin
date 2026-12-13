@@ -402,4 +402,23 @@ ES = {
 	'Skip recap': 'Saltar resumen',
 	# ---- releases.py / sourcelist.py: the release that last had Spanish subtitles ----------------------------------
 	'Same release as last episode': 'Misma versión que el episodio anterior',
+	# ---- streamsubs.py: subtitles found online, and the subtitles panel ------------------------------------------
+	'Unknown language': 'Idioma desconocido',
+	'In the video': 'En el video',
+	'Forced': 'Forzados',
+	'For the hard of hearing': 'Para sordos',
+	'Made for this file': 'Hechos para este archivo',
+	'Says %s': 'Dice %s',
+	'No name': 'Sin nombre',
+	'Online': 'En línea',
+	'Off': 'Desactivados',
+	'Spanish subtitles from your a4kSubtitles services': 'Subtítulos en español de tus servicios de a4kSubtitles',
+	'Nothing found online': 'No se encontró nada en línea',
+	'Searching…': 'Buscando…',
+	'Downloading…': 'Descargando…',
+	'Could not download it: try another': 'No se pudo descargar: prueba otro',
+	'Sync and style': 'Sincronía y estilo',
+	'No subtitles': 'Sin subtítulos',
+	# ---- osdtracks.py: the player's track popovers ----------------------------------------------------------------
+	'Audio description': 'Audiodescripción',
 }

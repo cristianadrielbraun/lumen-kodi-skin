@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Lumen's subtitles panel (plugin.video.lumen lumen/streamsubs.py), opened by the player's Subtitles button.
+Window properties: subs.title (what is playing), subs.now (the subtitles on), subs.busy ("Searching…").
+Row properties (Container(3500).ListItem.Property): kind (off | track | search | result | none), l1, l2, on (1 = the
+subtitles showing), section (shown above the list for the focused row).
+Ids: 3500 list (its last row searches online), 3602 Sync and style (Kodi's subtitle settings; streamsubs.py sets its label).
+-->
+<window>
+	<defaultcontrol always="true">3500</defaultcontrol>
+	<animation type="WindowOpen" reversible="false">
+		<effect type="fade" start="0" end="100" time="240" />
+		<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
+	</animation>
+	<animation type="WindowClose" reversible="false">
+		<effect type="fade" start="100" end="0" time="180" />
+		<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
+	</animation>
+	<controls>
+		<control type="group">
+			<right>80</right>
+			<top>80</top>
+			<width>780</width>
+			<height>920</height>
+			<!-- shadow, then the card -->
+			<control type="image">
+				<left>-40</left>
+				<top>-36</top>
+				<width>860</width>
+				<height>1000</height>
+				<texture border="56" colordiffuse="CCFFFFFF">lumen/shadow_landscape.png</texture>
+			</control>
+			<control type="image">
+				<width>780</width>
+				<height>920</height>
+				<texture border="22" colordiffuse="F51C1C21">lumen/card22.png</texture>
+			</control>
+			<!-- header -->
+			<control type="label">
+				<left>40</left>
+				<top>30</top>
+				<width>700</width>
+				<height>32</height>
+				<font>L_Small</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>[UPPERCASE]$LOCALIZE[32358]$INFO[Window.Property(subs.title), · ,][/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>64</top>
+				<width>700</width>
+				<height>48</height>
+				<font>L_Header</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Window.Property(subs.now)]</label>
+			</control>
+			<!-- the focused row's section, and what is going on -->
+			<control type="label">
+				<left>42</left>
+				<top>136</top>
+				<width>400</width>
+				<height>30</height>
+				<font>L_Small</font>
+				<textcolor>73FFFFFF</textcolor>
+				<label>$INFO[Container(3500).ListItem.Property(section)]</label>
+			</control>
+			<control type="label">
+				<right>40</right>
+				<top>136</top>
+				<width>300</width>
+				<height>30</height>
+				<align>right</align>
+				<font>L_Small</font>
+				<textcolor>D9FFFFFF</textcolor>
+				<label>$INFO[Window.Property(subs.busy)]</label>
+				<animation effect="fade" start="100" end="35" time="600" pulse="true" condition="true">Conditional</animation>
+			</control>
+			<control type="list" id="3500">
+				<left>24</left>
+				<top>174</top>
+				<width>732</width>
+				<height>616</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">220</scrolltime>
+				<onup>noop</onup>
+				<ondown>3600</ondown>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<itemlayout height="88" width="732">
+					<control type="label">
+						<left>20</left>
+						<top>10</top>
+						<width>620</width>
+						<height>38</height>
+						<font>L_SrcL1</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(l1)]</label>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>46</top>
+						<width>620</width>
+						<height>28</height>
+						<font>L_SrcL2</font>
+						<textcolor>80FFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(l2)]</label>
+					</control>
+					<control type="group">
+						<left>672</left>
+						<top>24</top>
+						<visible>String.IsEqual(ListItem.Property(on),1)</visible>
+						<control type="image">
+							<width>34</width>
+							<height>34</height>
+							<texture colordiffuse="FFFFFFFF">lumen/disc34.png</texture>
+						</control>
+						<control type="label">
+							<width>34</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_SrcChip</font>
+							<textcolor>FF141416</textcolor>
+							<label>✓</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="88" width="732">
+					<control type="image">
+						<width>732</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>
+						<visible>Control.HasFocus(3500)</visible>
+						<animation effect="fade" start="0" end="100" time="120">Focus</animation>
+					</control>
+					<control type="image">
+						<width>732</width>
+						<height>80</height>
+						<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>
+						<visible>!Control.HasFocus(3500)</visible>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>10</top>
+						<width>620</width>
+						<height>38</height>
+						<font>L_SrcL1</font>
+						<textcolor>FF141416</textcolor>
+						<scroll>true</scroll>
+						<label>$INFO[ListItem.Property(l1)]</label>
+						<visible>Control.HasFocus(3500)</visible>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>46</top>
+						<width>620</width>
+						<height>28</height>
+						<font>L_SrcL2</font>
+						<textcolor>99141416</textcolor>
+						<label>$INFO[ListItem.Property(l2)]</label>
+						<visible>Control.HasFocus(3500)</visible>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>10</top>
+						<width>620</width>
+						<height>38</height>
+						<font>L_SrcL1</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(l1)]</label>
+						<visible>!Control.HasFocus(3500)</visible>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>46</top>
+						<width>620</width>
+						<height>28</height>
+						<font>L_SrcL2</font>
+						<textcolor>80FFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(l2)]</label>
+						<visible>!Control.HasFocus(3500)</visible>
+					</control>
+					<control type="group">
+						<left>672</left>
+						<top>23</top>
+						<visible>String.IsEqual(ListItem.Property(on),1)</visible>
+						<control type="image">
+							<width>34</width>
+							<height>34</height>
+							<texture colordiffuse="FF141416">lumen/disc34.png</texture>
+							<visible>Control.HasFocus(3500)</visible>
+						</control>
+						<control type="image">
+							<width>34</width>
+							<height>34</height>
+							<texture colordiffuse="FFFFFFFF">lumen/disc34.png</texture>
+							<visible>!Control.HasFocus(3500)</visible>
+						</control>
+						<control type="label">
+							<width>34</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_SrcChip</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<label>✓</label>
+							<visible>Control.HasFocus(3500)</visible>
+						</control>
+						<control type="label">
+							<width>34</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_SrcChip</font>
+							<textcolor>FF141416</textcolor>
+							<label>✓</label>
+							<visible>!Control.HasFocus(3500)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<!-- buttons -->
+			<control type="grouplist" id="3600">
+				<left>40</left>
+				<top>816</top>
+				<width>700</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<onup>3500</onup>
+				<ondown>noop</ondown>
+				<control type="button" id="3602">
+					<include>L_OSDPill</include>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

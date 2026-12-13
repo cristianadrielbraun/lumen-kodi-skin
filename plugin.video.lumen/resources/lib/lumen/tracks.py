@@ -19,6 +19,7 @@ import json
 import re
 
 import xbmc
+import xbmcgui
 
 from lumen import config, paths
 
@@ -87,13 +88,21 @@ def apply(play):
 	player = _video_player()
 	if player is None:
 		return
+	from lumen import releases
+	picked = releases.pending(play)
+	home = xbmcgui.Window(10000)
+	home.setProperty(PLAYING, json.dumps(dict(play, name=picked.get('name', '') if picked else '')))
 	audio = _audio(play, player)
 	subtitles = _rpc('Player.GetProperties', playerid=player, properties=['subtitles', 'currentsubtitle', 'subtitleenabled']) or {}
 	full = [s for s in subtitles.get('subtitles') or [] if _spanish(s) and not _forced(s)]
 	if subs_enabled():
 		_subtitles(player, subtitles, audio)
+	if not full and audio not in SPANISH and _stream_without_spanish(subtitles):
+		params = {k: play.get(k) or '' for k in ('media', 'tmdb', 'season', 'episode')}
+		params['name'] = picked.get('name', '') if picked else ''
+		from urllib.parse import urlencode
+		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?action=stream_subs&%s)' % urlencode(params))
 	try:
-		from lumen import releases
 		group = releases.confirm(play, [_kind(s) for s in full])
 		if group:
 			log('remembered release %s for %s (Spanish subtitles inside)' % (group, play['tmdb']))
@@ -124,6 +133,22 @@ def _audio(play, player):
 # ---- subtitles -----------------------------------------------------------------------------------------------------
 
 SPANISH = ('es', 'spa', 'esp', 'es-419', 'es-es', 'es-mx')
+
+
+PLAYING = 'lumen.playing'  # Home window property: {media, tmdb, season, episode, name} of the video playing
+
+
+def _stream_without_spanish(props):
+	"""A stream (not a downloaded file: those get theirs in subs.py) with no full Spanish subtitles: worth a search."""
+	try:
+		playing = xbmc.Player().getPlayingFile()
+	except RuntimeError:
+		return False
+	if not playing.startswith(('http://', 'https://')):
+		return False
+	if not props.get('subtitles'):  # not listed by JSON-RPC (player 0): Kodi's languages only, forced can't be told
+		return not any(code in SPANISH for code in xbmc.Player().getAvailableSubtitleStreams())
+	return True
 
 
 def subs_enabled():

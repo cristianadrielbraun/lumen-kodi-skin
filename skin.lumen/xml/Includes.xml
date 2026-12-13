@@ -7,6 +7,7 @@
 	<include file="Includes_LumenSettings.xml" />
 	<include file="Includes_LumenSeasons.xml" />
 	<include file="Includes_LumenPlayer.xml" />
+	<include file="Includes_LumenTracks.xml" />
 	<include file="Includes_Animations.xml" />
 	<include file="Includes_Games.xml" />
 	<include file="Includes_MediaMenu.xml" />

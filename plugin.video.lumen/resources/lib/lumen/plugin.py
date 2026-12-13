@@ -196,6 +196,12 @@ def run(argv):
 	if action == 'subs':
 		from lumen import subs
 		return subs.run(params, PROFILE)
+	if action == 'stream_subs':
+		from lumen import streamsubs
+		return streamsubs.auto(params)
+	if action == 'subtitles':
+		from lumen import streamsubs
+		return streamsubs.panel(params)
 	if action == 'subs_retry':
 		from lumen import subs
 		subs.retry(params)

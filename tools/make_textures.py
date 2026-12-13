@@ -234,6 +234,47 @@ def osd_icon(kind, size=128):
 		d.text((cx, cy + 1 * u), '10', font=font, fill=white, anchor='mm')
 	elif kind == 'record':
 		d.ellipse((46 * u, 46 * u, 82 * u, 82 * u), fill=white)
+	elif kind in ('subs', 'subsdl'):
+		# a screen with two caption lines; 'subsdl' adds a small down arrow on a cut-out disc at the bottom right
+		w = round(6 * u)
+		d.rounded_rectangle((38 * u, 44 * u, 90 * u, 84 * u), 9 * u, outline=white, width=w)
+		d.line((49 * u, 60 * u, 67 * u, 60 * u), fill=white, width=w)
+		d.line((73 * u, 60 * u, 79 * u, 60 * u), fill=white, width=w)
+		d.line((49 * u, 70 * u, 55 * u, 70 * u), fill=white, width=w)
+		d.line((61 * u, 70 * u, 79 * u, 70 * u), fill=white, width=w)
+		for x, y in ((49, 60), (67, 60), (73, 60), (79, 60), (49, 70), (55, 70), (61, 70), (79, 70)):  # round caps
+			r = w / 2
+			d.ellipse((x * u - r, y * u - r, x * u + r, y * u + r), fill=white)
+		if kind == 'subsdl':
+			cx, cy, r = 88 * u, 84 * u, 17 * u
+			d.ellipse((cx - r - 5 * u, cy - r - 5 * u, cx + r + 5 * u, cy + r + 5 * u), fill=(0, 0, 0, 0))
+			d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=white)
+			clear = (0, 0, 0, 0)
+			aw = round(4.5 * u)
+			d.line((cx, cy - 9 * u, cx, cy + 7 * u), fill=clear, width=aw)
+			d.line([(cx - 7 * u, cy + 1 * u), (cx, cy + 8 * u), (cx + 7 * u, cy + 1 * u)], fill=clear, width=aw, joint='curve')
+	elif kind == 'audio':
+		# sound bars of different heights, rounded
+		w = 8
+		for x, h in ((42, 16), (54, 34), (66, 44), (78, 26), (90, 12)):
+			x0 = x - w / 2
+			d.rounded_rectangle((x0 * u - 2 * u, (64 - h / 2) * u, (x0 + w) * u - 2 * u, (64 + h / 2) * u), w / 2 * u, fill=white)
+	elif kind == 'info':
+		w = round(6 * u)
+		d.ellipse((38 * u, 38 * u, 90 * u, 90 * u), outline=white, width=w)
+		d.ellipse((60.5 * u, 49 * u, 67.5 * u, 56 * u), fill=white)
+		d.rounded_rectangle((61 * u, 61 * u, 67 * u, 79 * u), 3 * u, fill=white)
+	elif kind == 'settings':
+		r_out, r_in, teeth, c = 27 * u, 20 * u, 8, 64 * u
+		pts = []
+		for i in range(teeth * 4):
+			a = 2 * math.pi * (i + 0.5) / (teeth * 4)
+			r = r_out if (i % 4) in (0, 1) else r_in
+			pts.append((c + r * math.cos(a), c + r * math.sin(a)))
+		d.polygon(pts, fill=white)
+		d.line(pts + [pts[0]], fill=white, width=round(3 * u), joint='curve')
+		hole = 9 * u
+		d.ellipse((c - hole, c - hole, c + hole, c + hole), fill=(0, 0, 0, 0))
 	return big.resize((size, size), Image.LANCZOS)
 
 
@@ -343,7 +384,7 @@ if __name__ == '__main__':
 	save(rounded(24, 8, 4), 'osd_track.png')
 	save(nib(40, 22, 150), 'osd_nib.png')
 	save(nib(40, 32, 170), 'osd_nib_big.png')
-	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record'):
+	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs', 'subsdl', 'audio', 'info', 'settings'):
 		save(osd_icon(kind), 'osd_%s.png' % kind)
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)

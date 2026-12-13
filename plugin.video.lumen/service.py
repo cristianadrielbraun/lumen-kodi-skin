@@ -41,12 +41,23 @@ class Player(xbmc.Player):
 		self.service = service
 		self.play = None
 		self.upnext = None  # the Up Next watcher of the episode playing (lumen/upnext.py)
+		self.osd = None  # the player's track popovers (lumen/osdtracks.py)
 
 	def onAVStarted(self):
 		self.play = None
 		if self.upnext:
 			self.upnext.abort()
 			self.upnext = None
+		if self.osd:
+			self.osd.abort()
+			self.osd = None
+		try:
+			if self.isPlayingVideo():
+				from lumen import osdtracks
+				self.osd = osdtracks.Watcher()
+				self.osd.start()
+		except Exception as e:
+			refresh.log('track popovers not started: %s' % e, xbmc.LOGWARNING)
 		try:
 			tag = self.getVideoInfoTag()
 			media, tmdb = tag.getMediaType(), tag.getUniqueID('tmdb')
@@ -83,6 +94,10 @@ class Player(xbmc.Player):
 			pass
 
 	def finish(self, ended):
+		xbmcgui.Window(10000).clearProperty('lumen.playing')
+		if self.osd:
+			self.osd.abort()
+			self.osd = None
 		if self.upnext:
 			self.upnext.abort()
 			self.upnext = None
@@ -150,10 +165,10 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext
+				from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext, osdtracks, streamsubs
 				from lumen import es
 				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
-				               show, segments, upnext, releases, tracks):
+				               show, segments, upnext, releases, tracks, osdtracks, streamsubs):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0

@@ -44,12 +44,27 @@ def _key(tmdb, season, episode):
 
 
 def chosen(meta, row):
-	"""The source list picked row to play (episodes only)."""
-	if meta.get('mediatype') != 'episode' or not row.get('group'):
-		return
+	"""The source list picked row to play. Its release name also goes to the subtitle search (streamsubs.py)."""
+	episode = meta.get('mediatype') == 'episode'
 	xbmcgui.Window(10000).setProperty(PENDING, json.dumps({
-		'key': _key(meta.get('tmdb_id'), meta.get('season'), meta.get('episode')), 'group': row['group'],
+		'key': _key(meta.get('tmdb_id'), meta.get('season') if episode else 0, meta.get('episode') if episode else 0),
+		'group': row.get('group') or '',
 		'bucket': row.get('bucket') or '', 'name': row['item'].get('name') or ''}))
+
+
+def pending(play):
+	"""What the source list handed to POV for `play` ({key, group, bucket, name}), or None; confirm() clears it."""
+	raw = xbmcgui.Window(10000).getProperty(PENDING)
+	try:
+		picked = json.loads(raw) if raw else None
+	except ValueError:
+		return None
+	return picked if picked and picked.get('key') == _play_key(play) else None
+
+
+def _play_key(play):
+	episode = play.get('media') == 'episode'
+	return _key(play['tmdb'], play.get('season') if episode else 0, play.get('episode') if episode else 0)
 
 
 def confirm(play, kinds):
@@ -63,9 +78,9 @@ def confirm(play, kinds):
 		picked = json.loads(raw)
 	except ValueError:
 		return None
-	if play.get('media') != 'episode' or picked.get('key') != _key(play['tmdb'], play.get('season'), play.get('episode')):
+	if play.get('media') != 'episode' or picked.get('key') != _play_key(play):
 		return None
-	if not kinds:
+	if not kinds or not picked.get('group'):
 		return None
 	data = _load()
 	data[str(play['tmdb'])] = {'group': picked['group'], 'bucket': picked.get('bucket', ''), 'name': picked.get('name', ''),

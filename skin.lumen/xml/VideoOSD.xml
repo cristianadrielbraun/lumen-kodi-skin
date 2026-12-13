@@ -2,7 +2,9 @@
 <!--
 Lumen player controls, under the seek bar drawn by DialogSeekBar (layout: Includes_LumenPlayer.xml).
 Left, round buttons: previous, back 10 s, play / pause, forward 10 s, next, stop (and record on Live TV).
-Right, the pills of the movie and episode pages: Subtitles, Audio, Video (Kodi's player settings), Info (plot).
+Right, round too: Subtitles and Audio (OK cycles the tracks through Lumen's service, Up picks one from the popover above them, filled by
+Lumen's service: lumen/osdtracks.py), Download subtitles (Lumen's panel, searching), Info (plot) and Settings (the
+full menu, window 1101); the pills of Live TV, discs and playlists before them.
 Up from the buttons focuses the hidden seek button 87: left / right skip, OK plays / pauses, down goes back;
 while it has focus Window(Home).Property(lumen.osd.scrub) is set (DialogSeekBar shows the hint) and the
 position dot grows.
@@ -157,30 +159,42 @@ position dot grows.
 						<onclick>ActivateWindow(1101)</onclick>
 						<visible>VideoPlayer.IsStereoscopic</visible>
 					</control>
-					<control type="button" id="70046">
-						<include>L_OSDPill</include>
-						<label>$LOCALIZE[32358]</label>
-						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+					<!-- subtitles / audio: OK cycles the tracks; their popover (Includes_LumenTracks.xml) shows above while
+					     focused, Up goes into it -->
+					<control type="radiobutton" id="70046">
+						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_subs.png" /></include>
+						<include>L_TrackIcon_subs_onup</include>
+						<onclick>SetProperty(lumen.osd.pick,subs:next,home)</onclick>
 						<visible>!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles</visible>
 					</control>
-					<control type="button" id="70049">
-						<include>L_OSDPill</include>
-						<label>$LOCALIZE[32359]</label>
-						<onclick>ActivateWindow(osdaudiosettings)</onclick>
+					<control type="radiobutton" id="70049">
+						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_audio.png" /></include>
+						<include>L_TrackIcon_audio_onup</include>
+						<onclick>SetProperty(lumen.osd.pick,audio:next,home)</onclick>
 					</control>
-					<control type="button" id="70050">
-						<include>L_OSDPill</include>
-						<label>$LOCALIZE[32360]</label>
-						<onclick>ActivateWindow(osdvideosettings)</onclick>
+					<!-- download subtitles: Lumen's subtitles panel, searching online right away -->
+					<control type="radiobutton" id="70051">
+						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_subsdl.png" /></include>
+						<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subtitles&amp;search=1)</onclick>
+						<visible>!VideoPlayer.Content(LiveTV) + System.AddonIsEnabled(plugin.video.lumen)</visible>
 					</control>
-					<control type="button" id="70043">
-						<include>L_OSDPill</include>
-						<label>$LOCALIZE[32361]</label>
+					<control type="radiobutton" id="70043">
+						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_info.png" /></include>
 						<onclick>Dialog.Close(VideoOSD)</onclick>
 						<onclick>ActivateWindow(fullscreeninfo)</onclick>
 					</control>
+					<!-- settings: the full menu (Custom_1101_SettingsList.xml: audio, subtitle, video and colour settings) -->
+					<control type="radiobutton" id="70048">
+						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_settings.png" /></include>
+						<onclick>SetProperty(settingslist_content,osd,home)</onclick>
+						<onclick>SetProperty(settingslist_header,$LOCALIZE[5],home)</onclick>
+						<onclick>ActivateWindow(1101)</onclick>
+					</control>
 				</control>
 			</control>
+
+			<include>L_TrackPopover_subs</include>
+			<include>L_TrackPopover_audio</include>
 
 			<!-- Seek mode (up from the buttons): a bigger dot over the bar's, left / right skip, OK plays / pauses -->
 			<control type="group" id="6000">

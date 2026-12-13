@@ -213,6 +213,105 @@ def _a4k(video, meta):
 	return api, core
 
 
+def describe(profile, job, filename):
+	"""What a4k searches by, for job {media, tmdb_id, season, episode, title, year} and the video's file name
+	(release name): its IMDb id from TMDb, and the episode's English name."""
+	imdb, episode_name = _imdb_ids(profile, job)
+	if not imdb:
+		raise RuntimeError('no IMDb id on TMDb')
+	is_episode = job['media'] == 'episode'
+	return {
+		'year': str(job.get('year') or ''), 'season': str(job['season']) if is_episode else '',
+		'episode': str(job['episode']) if is_episode else '', 'tvshow': job.get('title', '') if is_episode else '',
+		'title': episode_name if is_episode else job.get('title', ''), 'imdb_id': imdb, 'tv_show_imdb_id': imdb,
+		'tvshow_year': '', 'filename': filename, 'filename_without_ext': os.path.splitext(filename)[0]}
+
+def search_api(video, meta_values):
+	"""a4k's API object for `video`, described by meta_values (year, season, episode, tvshow, title, imdb_id,
+	tv_show_imdb_id, tvshow_year, filename, filename_without_ext) instead of what Kodi says is playing."""
+	api, core = _a4k(video, None)
+	from a4kSubtitles.lib.utils import DictAsObject
+	meta = DictAsObject(meta_values)
+	setattr(sys.modules['a4kSubtitles.lib.video'], '__get_basic_info', lambda core: meta)
+	api.lumen_meta = meta_values
+	return api
+
+
+EPISODE_CODE = re.compile(r'(?i)\bs(\d{1,2})[ ._-]?e(\d{1,3})\b|\b(\d{1,2})x(\d{2,3})\b')
+
+
+def other_episode(name, season, episode):
+	"""Does the result's name say another episode (S03E02 when S03E01 is wanted)? Season packs say none."""
+	m = EPISODE_CODE.search(name or '')
+	if not m or not season or not episode:
+		return False
+	s, e = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+	return (int(s), int(e)) != (int(season), int(episode))
+
+
+def spanish_rows(api, tag):
+	"""a4k's Spanish results for the right episode, best first as a4k sorted them (exact-file matches lead)."""
+	rows = api.search({'languages': 'Spanish', 'preferredlanguage': 'Spanish'}) or []
+	rows = [r for r in rows if (r.get('lang') or '').lower().startswith('spanish')]
+	meta = getattr(api, 'lumen_meta', {}) or {}
+	wrong = [r for r in rows if other_episode(r.get('name'), meta.get('season'), meta.get('episode'))]
+	rows = [r for r in rows if r not in wrong]
+	log('%s: %d Spanish results (%s)%s' % (tag, len(rows), ', '.join(sorted(set(r['service_name'] for r in rows))),
+	                                       ', %d for other episodes left out' % len(wrong) if wrong else ''))
+	return rows
+
+
+def download(api, row, tag, seen=None):
+	"""One a4k result downloaded and read: {kind, sync, text, ext, service, name}, or None (failed, not a subtitle,
+	or a duplicate of one in `seen`)."""
+	try:
+		path = api.download(row)
+	except Exception as e:
+		log('%s: download from %s failed: %s' % (tag, row['service_name'], e), xbmc.LOGWARNING)
+		return None
+	if not path or not os.path.exists(path):
+		log('%s: %s gave no file' % (tag, row['service_name']), xbmc.LOGWARNING)
+		return None
+	with open(path, 'rb') as f:
+		raw = f.read()
+	text, _ = _decode(raw)
+	if len(text) < 2000 or text.strip()[:1] in ('<', '{'):  # an error page or an empty file
+		log('%s: %s gave no subtitle (%d chars: %r)' % (tag, row['service_name'], len(text), text[:60]), xbmc.LOGWARNING)
+		return None
+	if seen is not None:
+		digest = hash(re.sub(r'\s+', '', text)[:20000])
+		if digest in seen:
+			log('%s: %s gave a duplicate' % (tag, row['service_name']))
+			return None
+		seen.add(digest)
+	ext = os.path.splitext(path)[1].lower() or '.srt'
+	return {'kind': classify(text, row.get('name')), 'sync': row.get('sync') == 'true', 'text': text,
+	        'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
+	        'service': row['service_name'], 'name': row.get('name') or ''}
+
+
+def gather(api, rows, want, tag, tries=TRIES):
+	"""Download rows until `want` of the preferred Spanish are kept (or `tries` downloads); best first.
+	OpenSubtitles' small daily quota goes to its synced rows and to rows whose name says the preferred variant."""
+	hint = SPAIN_HINT if preferred() == 'spain' else LATAM_HINT
+	rows = sorted(rows, key=lambda r: (r.get('sync') != 'true', not hint.search(r.get('name') or '')))
+	kept, seen, os_used, tried = [], set(), {}, 0
+	for row in rows:
+		if tried >= tries or sum(1 for k in kept if k['kind'] == preferred()) >= want:
+			break
+		if row['service_name'].startswith('opensubtitles'):  # account and account-free modes: both have daily limits
+			if os_used.get(row['service_name'], 0) >= OS_BUDGET.get(row['service_name'], 2):
+				continue
+			os_used[row['service_name']] = os_used.get(row['service_name'], 0) + 1
+		tried += 1
+		got = download(api, row, tag, seen)
+		if got:
+			kept.append(got)
+	order = rank()
+	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
+	return kept
+
+
 def fetch(profile, job, video):
 	"""Search, download, classify, keep the best WANT minus the Spanish tracks already inside the file. Returns the
 	number of Spanish subtitles available (inside + written)."""
@@ -222,60 +321,9 @@ def fetch(profile, job, video):
 		log('%s: %d Spanish track(s) inside the file (%s)' % (job['id'], len(inside), ', '.join(inside)))
 	if want <= 0:
 		return inside, write(video, [])
-	imdb, episode_name = _imdb_ids(profile, job)
-	if not imdb:
-		raise RuntimeError('no IMDb id on TMDb')
-	filename = os.path.basename(video)
-	is_episode = job['media'] == 'episode'
-	meta_values = {
-		'year': str(job.get('year') or ''), 'season': str(job['season']) if is_episode else '',
-		'episode': str(job['episode']) if is_episode else '', 'tvshow': job['title'] if is_episode else '',
-		'title': episode_name if is_episode else job['title'], 'imdb_id': imdb, 'tv_show_imdb_id': imdb,
-		'tvshow_year': '', 'filename': filename, 'filename_without_ext': os.path.splitext(filename)[0]}
-	api, core = _a4k(video, None)
-	from a4kSubtitles.lib.utils import DictAsObject
-	meta = DictAsObject(meta_values)
-	setattr(sys.modules['a4kSubtitles.lib.video'], '__get_basic_info', lambda core: meta)
-	rows = api.search({'languages': 'Spanish', 'preferredlanguage': 'Spanish'}) or []
-	rows = [r for r in rows if (r.get('lang') or '').lower().startswith('spanish')]
-	log('%s: %d Spanish results (%s)' % (job['id'], len(rows), ', '.join(sorted(set(r['service_name'] for r in rows)))))
-	# best rows first as a4k sorted them (exact-file matches lead); spend OpenSubtitles' small quota on its synced
-	# rows and on rows whose release name says Latin American
-	rows.sort(key=lambda r: (r.get('sync') != 'true', not LATAM_HINT.search(r.get('name') or '')))
-	kept, seen, os_used, tried = [], set(), {}, 0
-	for row in rows:
-		if tried >= TRIES or sum(1 for k in kept if k['kind'] == 'latam') >= want:
-			break
-		if row['service_name'].startswith('opensubtitles'):  # account and account-free modes: both have daily limits
-			if os_used.get(row['service_name'], 0) >= OS_BUDGET.get(row['service_name'], 2):
-				continue
-			os_used[row['service_name']] = os_used.get(row['service_name'], 0) + 1
-		tried += 1
-		try:
-			path = api.download(row)
-		except Exception as e:
-			log('%s: download from %s failed: %s' % (job['id'], row['service_name'], e), xbmc.LOGWARNING)
-			continue
-		if not path or not os.path.exists(path):
-			log('%s: %s gave no file' % (job['id'], row['service_name']), xbmc.LOGWARNING)
-			continue
-		with open(path, 'rb') as f:
-			raw = f.read()
-		text, _ = _decode(raw)
-		if len(text) < 2000 or text.strip()[:1] in ('<', '{'):  # an error page or an empty file
-			log('%s: %s gave no subtitle (%d chars: %r)' % (job['id'], row['service_name'], len(text), text[:60]), xbmc.LOGWARNING)
-			continue
-		digest = hash(re.sub(r'\s+', '', text)[:20000])
-		if digest in seen:
-			log('%s: %s gave a duplicate' % (job['id'], row['service_name']))
-			continue
-		seen.add(digest)
-		ext = os.path.splitext(path)[1].lower() or '.srt'
-		kept.append({'kind': classify(text, row.get('name')), 'sync': row.get('sync') == 'true', 'text': text,
-		             'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
-		             'service': row['service_name'], 'name': row.get('name') or ''})
-	order = rank()
-	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
+	api = search_api(video, describe(profile, job, os.path.basename(video)))
+	rows = spanish_rows(api, job['id'])
+	kept = gather(api, rows, want, job['id'])
 	kept = kept[:want]
 	details = write(video, kept, first_default=not any(k == preferred() for k in inside))
 	log('%s: kept %s' % (job['id'], ', '.join('%s%s/%s' % (k['kind'], '*' if k['sync'] else '', k['service']) for k in kept) or 'none'))
