@@ -1643,3 +1643,11 @@ msgstr ""
 msgctxt "#32375"
 msgid "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off."
 msgstr ""
+
+msgctxt "#32376"
+msgid "Original language audio"
+msgstr ""
+
+msgctxt "#32377"
+msgid "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track."
+msgstr ""

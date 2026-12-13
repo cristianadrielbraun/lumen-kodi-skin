@@ -72,6 +72,8 @@ STRINGS = {
     'Pick automatically': 32373,
     'Skip Intro button': 32374,
     "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.": 32375,
+    'Original language audio': 32376,
+    "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.": 32377,
 }
 
 
@@ -146,6 +148,8 @@ CATS = [
      dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
   (837, 'toggle', 'Skip Intro button', "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.",
      dict(name='lumen_skip_off', invert=True)),
+  (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
+     dict(name='lumen_audio_default', invert=True)),
  ]),
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',

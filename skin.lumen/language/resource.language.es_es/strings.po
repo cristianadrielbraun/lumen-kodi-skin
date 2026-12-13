@@ -1427,3 +1427,11 @@ msgstr "Botón Saltar intro"
 msgctxt "#32375"
 msgid "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off."
 msgstr "Mientras suena la intro o el resumen de un episodio, un botón los salta. Los tiempos vienen de IntroDB y TheIntroDB, donde alguien los ha marcado. Sustituye al Saltar intro de POV, que Lumen desactiva."
+
+msgctxt "#32376"
+msgid "Original language audio"
+msgstr "Audio en idioma original"
+
+msgctxt "#32377"
+msgid "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track."
+msgstr "Si una fuente tiene varias pistas de audio, reproducir la del idioma original del título (según TMDb), no la predeterminada del archivo: inglés para Slow Horses aunque sea una versión italiana. Desactivado: la pista predeterminada del archivo."

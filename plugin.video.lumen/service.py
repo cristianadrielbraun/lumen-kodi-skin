@@ -55,6 +55,16 @@ class Player(xbmc.Player):
 				             'started': time.time(), 'percent': 0.0}
 		except RuntimeError:
 			pass
+		if self.play:
+			play = dict(self.play)
+
+			def original_audio():
+				try:
+					from lumen import audio
+					audio.apply(play)
+				except Exception as e:
+					refresh.log('original-language audio failed: %s' % e, xbmc.LOGWARNING)
+			threading.Thread(target=original_audio, daemon=True).start()
 		if self.play and self.play['media'] == 'episode':
 			try:
 				from lumen import upnext
@@ -140,10 +150,10 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				from lumen import downloads, povpatch, subs, show, segments, upnext
+				from lumen import audio, downloads, povpatch, subs, show, segments, upnext
 				from lumen import es
 				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
-				               show, segments, upnext):
+				               show, segments, upnext, audio):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0

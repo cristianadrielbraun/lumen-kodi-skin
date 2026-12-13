@@ -192,6 +192,12 @@
 					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
 				</control>
+				<control type="radiobutton" id="838">
+					<label>$LOCALIZE[32376]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
+					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
+				</control>
 			</control>
 			<control type="grouplist" id="750">
 				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
