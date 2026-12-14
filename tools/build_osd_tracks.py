@@ -5,16 +5,18 @@ come from Lumen's service (plugin.video.lumen lumen/osdtracks.py), as Home windo
     lumen.osd.<kind>.<n>       row n's label (1-based; empty = no row)
     lumen.osd.<kind>.<n>.on    a check mark on the active row
     lumen.osd.<kind>.<n>.id    what picking it means (a track index, or 'off')
-    lumen.osd.<kind>.active    the active row's n (Up from the icon lands on it)
+    lumen.osd.<kind>.active    the active row's n
     lumen.osd.<kind>.rows      how many rows to show at once (1-VISIBLE): the card's height
 Picking a row sets lumen.osd.pick = <kind>:<id>; the service switches the track and clears it.
+The rows are a list (static content) so that it scrolls on its own: while the icon has focus, the service keeps the
+list's selected row on the active track (Control.Move), so cycling with OK scrolls along, and Up lands on it.
 
 Run after changing the layout: python3 tools/build_osd_tracks.py
 """
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'xml', 'Includes_LumenTracks.xml')
-ROWS = 16  # rows at most (the service fills up to this many)
+ROWS = 40  # rows at most (the service fills up to this many)
 VISIBLE = 8  # rows shown at once; more scroll
 ROW_H, ROW_GAP = 56, 4
 HEAD = 70  # header height (title and hint)
@@ -23,9 +25,9 @@ WIDTH = 600
 BOTTOM = 940  # the card's bottom edge (the icons start at 960)
 
 KINDS = {
-	# kind: (icon id, group id, grouplist id, first row id, title)
-	'subs': (70046, 7400, 7401, 7411, '$LOCALIZE[32358]'),
-	'audio': (70049, 7500, 7501, 7511, '$LOCALIZE[32359]'),
+	# kind: (icon id, group id, list id, scrollbar id, title)
+	'subs': (70046, 7400, 7401, 7402, '$LOCALIZE[32358]'),
+	'audio': (70049, 7500, 7501, 7502, '$LOCALIZE[32359]'),
 }
 
 
@@ -38,16 +40,38 @@ def prop(kind, suffix=''):
 
 
 def icon_onup(kind):
-	"""The <onup> lines for the player icon: to the active row, else the first."""
-	_, _, grouplist, first, _ = KINDS[kind]
-	lines = ['<onup condition="String.IsEqual(%s,%d)">%d</onup>' % (prop(kind, '.active'), n, first + n - 1)
-	         for n in range(1, ROWS + 1)]
-	lines.append('<onup condition="String.IsEmpty(%s)">%d</onup>' % (prop(kind, '.active'), first))
-	return lines
+	"""The <onup> line for the player icon: into the list (the service keeps it on the active row)."""
+	_, _, lst, _, _ = KINDS[kind]
+	return ['<onup condition="!String.IsEmpty(%s)">%d</onup>' % (prop(kind, '.rows'), lst)]
+
+
+def row_layout(tag, focused):
+	"""A row: label and check mark; the focused one is a white card with dark text while the list has focus."""
+	_, w = None, WIDTH - 2 * PAD
+	x = ['\t\t\t\t<%s height="%d" width="%d">' % (tag, ROW_H + ROW_GAP, w)]
+	looks = [('FFFFFFFF', '!Control.HasFocus($PARAM[list])' if focused else '')]
+	if focused:
+		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
+		         '<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>'
+		         '<visible>Control.HasFocus($PARAM[list])</visible></control>' % (w, ROW_H))
+		looks.append(('FF141416', 'Control.HasFocus($PARAM[list])'))
+		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
+		         '<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>'
+		         '<visible>!Control.HasFocus($PARAM[list])</visible></control>' % (w, ROW_H))  # the active track, cycling
+	for color, cond in looks:
+		vis = '<visible>%s</visible>' % cond if cond else ''
+		x.append('\t\t\t\t\t<control type="label"><left>22</left><width>%d</width><height>%d</height><aligny>center</aligny>'
+		         '<font>L_Card</font><textcolor>%s</textcolor><label>$INFO[ListItem.Label]</label>%s</control>'
+		         % (w - 80, ROW_H, color, vis))
+		x.append('\t\t\t\t\t<control type="label"><right>22</right><width>40</width><height>%d</height><aligny>center</aligny>'
+		         '<align>right</align><font>L_Card</font><textcolor>%s</textcolor><label>$INFO[ListItem.Label2]</label>%s</control>'
+		         % (ROW_H, color, vis))
+	x.append('\t\t\t\t</%s>' % tag)
+	return x
 
 
 def popover(kind):
-	icon, group, grouplist, first, title = KINDS[kind]
+	icon, group, lst, bar, title = KINDS[kind]
 	x = []
 	x.append('\t<include name="L_TrackPopover_%s">' % kind)
 	x.append('\t\t<control type="group" id="%d">' % group)
@@ -80,27 +104,34 @@ def popover(kind):
 	x.append('\t\t\t\t<font>L_Small</font><textcolor>73FFFFFF</textcolor>')
 	x.append('\t\t\t\t<label>$LOCALIZE[32382]</label>')
 	x.append('\t\t\t</control>')
-	x.append('\t\t\t<control type="grouplist" id="%d">' % grouplist)
-	x.append('\t\t\t\t<left>%d</left><top>%d</top><width>%d</width><height>%d</height>'
-	         % (PAD, HEAD - 8, WIDTH - 2 * PAD, VISIBLE * (ROW_H + ROW_GAP)))
-	x.append('\t\t\t\t<orientation>vertical</orientation><itemgap>%d</itemgap>' % ROW_GAP)
+	h = VISIBLE * (ROW_H + ROW_GAP)
+	x.append('\t\t\t<control type="list" id="%d">' % lst)
+	x.append('\t\t\t\t<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (PAD, HEAD - 8, WIDTH - 2 * PAD, h))
+	x.append('\t\t\t\t<orientation>vertical</orientation><pagecontrol>%d</pagecontrol>' % bar)
 	x.append('\t\t\t\t<scrolltime tween="cubic" easing="out">160</scrolltime>')
 	x.append('\t\t\t\t<onup>noop</onup><onleft>noop</onleft><onright>noop</onright>')
 	x.append('\t\t\t\t<ondown>%d</ondown>' % icon)
+	x += [l.replace('$PARAM[list]', str(lst)) for l in row_layout('itemlayout', False) + row_layout('focusedlayout', True)]
+	x.append('\t\t\t\t<content>')
 	for n in range(1, ROWS + 1):
 		row = prop(kind, '.%d' % n)
-		x.append('\t\t\t\t<control type="button" id="%d">' % (first + n - 1))
-		x.append('\t\t\t\t\t<width>%d</width><height>%d</height>' % (WIDTH - 2 * PAD, ROW_H))
-		x.append('\t\t\t\t\t<font>L_Card</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF141416</focusedcolor>')
-		x.append('\t\t\t\t\t<textoffsetx>22</textoffsetx><aligny>center</aligny>')
-		x.append('\t\t\t\t\t<texturefocus border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texturefocus>')
-		x.append('\t\t\t\t\t<texturenofocus />')
-		x.append('\t\t\t\t\t<label>$INFO[%s]</label>' % row)
-		x.append('\t\t\t\t\t<label2>$INFO[%s]</label2>' % prop(kind, '.%d.on' % n))
-		x.append('\t\t\t\t\t<onclick>SetProperty(lumen.osd.pick,%s:$INFO[%s],home)</onclick>' % (kind, prop(kind, '.%d.id' % n)))
-		x.append('\t\t\t\t\t<onclick>SetFocus(%d)</onclick>' % icon)
-		x.append('\t\t\t\t\t<visible>!String.IsEmpty(%s)</visible>' % row)
-		x.append('\t\t\t\t</control>')
+		x.append('\t\t\t\t\t<item>')
+		x.append('\t\t\t\t\t\t<label>$INFO[%s]</label>' % row)
+		x.append('\t\t\t\t\t\t<label2>$INFO[%s]</label2>' % prop(kind, '.%d.on' % n))
+		x.append('\t\t\t\t\t\t<onclick>SetProperty(lumen.osd.pick,%s:$INFO[%s],home)</onclick>' % (kind, prop(kind, '.%d.id' % n)))
+		x.append('\t\t\t\t\t\t<onclick>SetFocus(%d)</onclick>' % icon)
+		x.append('\t\t\t\t\t\t<visible>!String.IsEmpty(%s)</visible>' % row)
+		x.append('\t\t\t\t\t</item>')
+	x.append('\t\t\t\t</content>')
+	x.append('\t\t\t</control>')
+	x.append('\t\t\t<!-- a thin scrollbar when there are more rows than fit -->')
+	x.append('\t\t\t<control type="scrollbar" id="%d">' % bar)
+	x.append('\t\t\t\t<right>5</right><top>%d</top><width>4</width><height>%d</height>' % (HEAD - 8, h - ROW_GAP))
+	x.append('\t\t\t\t<texturesliderbackground colordiffuse="1AFFFFFF">lumen/white.png</texturesliderbackground>')
+	x.append('\t\t\t\t<texturesliderbar colordiffuse="80FFFFFF">lumen/white.png</texturesliderbar>')
+	x.append('\t\t\t\t<texturesliderbarfocus colordiffuse="80FFFFFF">lumen/white.png</texturesliderbarfocus>')
+	x.append('\t\t\t\t<orientation>vertical</orientation><showonepage>false</showonepage>')
+	x.append('\t\t\t\t<onleft>%d</onleft><onright>noop</onright><ondown>%d</ondown>' % (lst, icon))
 	x.append('\t\t\t</control>')
 	x.append('\t\t</control>')
 	x.append('\t</include>')
