@@ -43,6 +43,7 @@ class Player(xbmc.Player):
 		self.play = None
 		self.upnext = None  # the Up Next watcher of the episode playing (lumen/upnext.py)
 		self.osd = None  # the player's track popovers (lumen/osdtracks.py)
+		self.buffering = None  # the stream's buffering watcher (lumen/buffering.py)
 		self.attempt = None  # a start of a source Lumen's list picked, until its video shows (lumen/fallback.py)
 		self.stopping = False  # Lumen stopped a source that didn't start: not the user's Stop
 		self.followed = None  # the hand-off (its time) attempt follows
@@ -177,6 +178,9 @@ class Player(xbmc.Player):
 		if self.osd:
 			self.osd.abort()
 			self.osd = None
+		if self.buffering:
+			self.buffering.abort()
+			self.buffering = None
 		lumen_skin = config.lumen_skin()  # the popovers, the track choice and Up Next need Lumen's windows
 		try:
 			if lumen_skin and self.isPlayingVideo():
@@ -193,6 +197,11 @@ class Player(xbmc.Player):
 				             'started': time.time(), 'percent': 0.0}
 		except RuntimeError:
 			pass
+		if self.play:
+			try:
+				self._watch_buffering(lumen_skin)
+			except Exception as e:
+				refresh.log('buffering watch not started: %s' % e, xbmc.LOGWARNING)
 		if self.play and lumen_skin:
 			play = dict(self.play)
 
@@ -211,6 +220,23 @@ class Player(xbmc.Player):
 			except Exception as e:
 				refresh.log('up next not started: %s' % e, xbmc.LOGWARNING)
 
+	def _watch_buffering(self, lumen_skin):
+		"""The pill that offers another source when the stream keeps buffering (lumen/buffering.py): for a stream
+		Lumen's source list handed over (so Lumen knows which source to skip), with Lumen's skin. And, if this is the
+		title Lumen just switched away from, check it starts where that one was."""
+		from lumen import buffering, releases
+		play = dict(self.play)
+		threading.Thread(target=buffering.resumed, args=(self, play), daemon=True).start()
+		try:
+			picked = releases.picked()  # read now: the track choice (tracks.apply) clears it for episodes
+			url = self.getPlayingFile()
+		except RuntimeError:
+			return
+		ours = picked and picked.get('meta') and releases.pending(play) and time.time() - picked.get('t', 0) < 600
+		if lumen_skin and ours and url.startswith('http') and buffering.enabled():
+			self.buffering = buffering.Watcher(self, play, picked, self.service)
+			self.buffering.start()
+
 	def sample(self):
 		"""Called every loop while playing; the position is no longer readable once playback has stopped."""
 		try:
@@ -225,6 +251,9 @@ class Player(xbmc.Player):
 		if self.osd:
 			self.osd.abort()
 			self.osd = None
+		if self.buffering:
+			self.buffering.abort()
+			self.buffering = None
 		if self.upnext:
 			self.upnext.abort()
 			self.upnext = None

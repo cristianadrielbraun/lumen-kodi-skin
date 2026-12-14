@@ -17,6 +17,9 @@ download service exists (the isdir checks on <DL>).
 4. modules/downloader.py, new functions before factory(): lumen_season (Lumen's Download season: every episode of
    the season from a pack, one Lumen confirmation; only the first episode gets its link now, the others when their
    turn comes) and lumen_relink (factory action=lumen.relink: a fresh link for a queued or expired download).
+5. modules/player.py, POVPlayer.run: when Lumen switched sources in the middle of a video (it kept buffering, see
+   buffering.py), start the new one where the old one was (Window(Home).Property(lumen.resume)), without POV's
+   "Resume from…?" question. On its own (OPTIONAL): if POV changes this code, only that resume is lost.
 """
 import os
 
@@ -379,7 +382,31 @@ def factory(params):
 dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
-VERSION = 13  # bump whenever PATCHES change: files are re-patched from the original POV code
+PATCHES.append(('modules/player.py', [
+	("""class POVPlayer(MediaPlayer):
+""",
+	 """def lumen_resume(meta):  # LUMEN-PATCH: Lumen switched sources mid-video (it kept buffering): start where it was
+	try:
+		import json, time, xbmcgui
+		data = json.loads(xbmcgui.Window(10000).getProperty('lumen.resume') or '{}')
+		if meta.get('mediatype') == 'episode':
+			key = 'ep_%s_%s_%s' % (meta.get('tmdb_id'), int(meta.get('season') or 0), int(meta.get('episode') or 0))
+		else: key = 'movie_%s' % meta.get('tmdb_id')
+		if data.get('key') != key or time.time() - data.get('t', 0) > 900: return None
+		return str(round(float(data['percent']), 3))
+	except Exception: return None
+
+class POVPlayer(MediaPlayer):
+"""),
+	("""			else: bookmark = self.check_bookmarks()
+""",
+	 """			else: bookmark = lumen_resume(self.meta) or self.check_bookmarks()  # LUMEN-PATCH
+"""),
+]))
+OPTIONAL = {'modules/player.py'}  # patched on their own: the others call each other, so they go in together
+
+
+VERSION = 14  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 _state = {'missing': None}
@@ -406,6 +433,8 @@ def _missing_anchors(stamp):
 	"""The files that would need patching but whose code no longer has the text the patches replace."""
 	missing = []
 	for rel, edits in PATCHES:
+		if rel in OPTIONAL:
+			continue
 		text = _source(xbmcvfs.translatePath(POV + rel), stamp)
 		if text is None:
 			continue
@@ -425,7 +454,7 @@ def apply(log=None):
 		if missing != _state.get('missing'):  # once, not every hour
 			log('POV not patched: its code changed in %s (POV update?); Lumen needs a new patch for it' % ', '.join(missing))
 		_state['missing'] = missing
-		return {rel: 'missing anchor' if rel in missing else 'skipped' for rel, _ in PATCHES}
+		return {rel: 'missing anchor' if rel in missing else 'skipped' for rel, _ in PATCHES if rel not in OPTIONAL}
 	_state['missing'] = None
 	for rel, edits in PATCHES:
 		path = xbmcvfs.translatePath(POV + rel)

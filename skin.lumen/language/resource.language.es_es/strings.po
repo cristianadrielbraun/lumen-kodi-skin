@@ -1559,3 +1559,11 @@ msgstr "Restablecer el aspecto"
 msgctxt "#31717"
 msgid "Kodi's defaults for size, colour, bold, background, outline and position."
 msgstr "Los valores por defecto de Kodi para tamaño, color, negrita, fondo, contorno y posición."
+
+msgctxt "#31718"
+msgid "Offer another source when buffering"
+msgstr "Ofrecer otra fuente si se detiene a cargar"
+
+msgctxt "#31719"
+msgid "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list."
+msgstr "Cuando un stream se detiene a cargar una y otra vez, un botón en el lugar de Saltar intro ofrece la fuente más parecida, que empieza donde ibas. Para las fuentes reproducidas desde la lista de fuentes de Lumen."

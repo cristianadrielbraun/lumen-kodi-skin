@@ -42,6 +42,7 @@ BACK_ACTIONS = (9, 10, 92)  # parent dir, previous menu, back
 STOP_ACTION, LEFT, RIGHT = 13, 1, 2
 
 _state = {'auto_count': 0, 'auto_at': 0.0}
+CARD_LOCK = threading.Lock()  # one of Lumen's cards over the video at a time (Skip, Up Next, buffering.py's pill)
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -254,7 +255,9 @@ class Watcher(threading.Thread):
 			pos, total = where
 			for kind, (start, end) in skips:
 				if kind not in dismissed and start <= pos < end - 2:
-					if self._skip(kind, start, end) in ('cancel', 'skip'):
+					with CARD_LOCK:
+						choice = self._skip(kind, start, end)
+					if choice in ('cancel', 'skip'):
 						dismissed.add(kind)
 					break
 			if nxt:
@@ -263,7 +266,9 @@ class Watcher(threading.Thread):
 					prepared = True
 					prepare(nxt)
 				if show_at <= pos < total - 2:
-					if self._card(nxt, show_name, fanart, pos, total) != 'reshow':
+					with CARD_LOCK:
+						choice = self._card(nxt, show_name, fanart, pos, total)
+					if choice != 'reshow':
 						return
 			if self._wait(0.5):
 				return
@@ -290,9 +295,10 @@ class Watcher(threading.Thread):
 			card.doModal()
 		finally:
 			card.closed = True
+			card.ready.set()  # a timer still waiting for the window lets go
+			ticker.join(2)  # before the window goes: its timer reads it
 			choice = card.choice
 			del card
-		ticker.join(2)
 		log('%s pill closed: %s' % (kind, choice or 'gone'))
 		if choice == 'skip':
 			try:
@@ -358,9 +364,10 @@ class Watcher(threading.Thread):
 			card.doModal()
 		finally:
 			card.closed = True
+			card.ready.set()  # a timer still waiting for the window lets go
+			ticker.join(2)  # before the window goes: its timer reads it
 			choice = card.choice
 			del card
-		ticker.join(2)
 		log('card closed: choice=%s, end=%s' % (choice, outcome['end']))
 		if choice == 'play':
 			_state['auto_count'] = 0

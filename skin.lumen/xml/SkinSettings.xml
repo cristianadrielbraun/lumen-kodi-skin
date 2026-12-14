@@ -200,6 +200,12 @@
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
+				<control type="radiobutton" id="854">
+					<label>$LOCALIZE[31718]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_buffer_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
+				</control>
 				<control type="radiobutton" id="845">
 					<label>$LOCALIZE[31984]</label>
 					<include>DefaultSettingButton</include>

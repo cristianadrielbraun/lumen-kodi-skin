@@ -96,6 +96,8 @@ STRINGS = {
     'Styled subtitles': 31714,
     'Some subtitles (ASS, common in anime) bring their own fonts and colours. On: they get the look above too. Off: they keep their own.': 31715,
     'Reset the subtitle look': 31716,
+    'Offer another source when buffering': 31718,
+    "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.": 31719,
     "Kodi's defaults for size, colour, bold, background, outline and position.": 31717,
 }
 
@@ -177,6 +179,8 @@ CATS = [
      dict(name='lumen_skip_off', invert=True)),
   (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
      dict(name='lumen_audio_default', invert=True)),
+  (854, 'toggle', 'Offer another source when buffering', "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.",
+     dict(name='lumen_buffer_off', invert=True)),
   (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
      dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
  ]),

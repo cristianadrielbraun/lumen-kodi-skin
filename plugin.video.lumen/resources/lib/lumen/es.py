@@ -498,4 +498,9 @@ ES = {
 	'Thin': 'Fino', 'Normal': 'Normal', 'Thick': 'Grueso',
 	'Lower': 'Más abajo', 'Higher': 'Más arriba', 'Highest': 'Lo más arriba',
 	'The position can be changed when nothing is playing.': 'La posición se puede cambiar cuando no se reproduce nada.',
+	# ---- buffering.py: the stream keeps buffering ------------------------------------------------------------------
+	'Keeps buffering': 'Se detiene a cargar',
+	'Try another source': 'Probar otra fuente',
+	'Trying another source': 'Probando otra fuente',
+	'It starts where you were.': 'Empieza donde ibas.',
 }
