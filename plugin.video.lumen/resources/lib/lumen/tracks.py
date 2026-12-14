@@ -193,7 +193,7 @@ def _stream_without_subtitles(props):
 
 def subs_enabled():
 	"""Settings > Playback: choose the subtitle track (on unless switched off, and a language is set)."""
-	return bool(sublang.current()) and not config.skin_bool('lumen_subs_pick_off')
+	return sublang.active() and not config.skin_bool('lumen_subs_pick_off')
 
 
 def _in_language(s):

@@ -56,7 +56,7 @@ STRINGS = {
     'Subtitles': 31950,
     'Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles).': 31951,
     'Subtitle language': 31952,
-    "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language.": 31953,
+    "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
     'Spain': 31954, 'Latin American': 31955,
     'Keep free space': 31956,
     'New downloads are refused if they would leave less than this free on the disk.': 31957,
@@ -189,7 +189,7 @@ CATS = [
      dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
  ]),
  (6, 'Subtitles', None, [
-  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language.",
+  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
   (839, 'toggle', 'Choose the subtitle track', 'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.',

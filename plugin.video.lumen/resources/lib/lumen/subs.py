@@ -403,6 +403,9 @@ def run(params, profile):
 	video = downloads.local_path(job)
 	if not os.path.exists(video):
 		return
+	sublang.use(job)  # Kodi's Original language: this title's
+	if not sublang.current():
+		return
 	lang = _lang()
 	old = read_marker(video, lang) or {}
 	error = ''
@@ -425,9 +428,10 @@ def retry(params):
 	if not job or job.get('status') != 'done':
 		return
 	video = downloads.local_path(job)
-	marker = read_marker(video) or {}
-	marker['force'] = True
-	save_marker(video, marker)
+	with sublang.title(job):
+		marker = read_marker(video) or {}
+		marker['force'] = True
+		save_marker(video, marker)
 	from lumen.lang import t
 	xbmcgui.Dialog().notification('Lumen', t('Looking for more subtitles'), xbmcgui.NOTIFICATION_INFO, 2500, False)
 
@@ -510,7 +514,9 @@ def build_registry(jobs):
 			continue
 		video = os.path.join(paths.DOWNLOADS, job['dest'])
 		if os.path.exists(video):
-			entries.append(_entry(job, video, _running['id'] == job['id']))
+			with sublang.title(job):
+				if sublang.current():
+					entries.append(dict(_entry(job, video, _running['id'] == job['id']), lang=_lang()['key']))
 	data = json.dumps({'entries': entries}, sort_keys=True)
 	try:
 		with open(REGISTRY) as f:
@@ -531,9 +537,13 @@ def with_subtitles():
 			entries = json.load(f).get('entries', [])
 	except (OSError, ValueError):
 		return {}
-	lang = _lang()
-	return {e['id']: sublang.chip([d.get('kind') for d in e.get('subs') or []] + list(e.get('inside') or []), lang)
+	return {e['id']: sublang.chip([d.get('kind') for d in e.get('subs') or []] + list(e.get('inside') or []), _entry_lang(e))
 	        for e in entries if e.get('subs') or e.get('inside')}
+
+
+def _entry_lang(e):
+	"""The language a registry entry is about (each title's own with Kodi's Original language)."""
+	return sublang.make(e['lang']) if e.get('lang') else _lang()
 
 
 def entry(job_id):
@@ -565,7 +575,7 @@ def label(e):
 		return t('Subtitles: queued')
 	if e['state'] == 'searching':
 		return t('Subtitles: searching…')
-	lang = _lang()
+	lang = _entry_lang(e)
 	if lang['name'] == 'Spanish':
 		names = {'latam': t('%d Latino'), 'spain': t('%d Spain'), 'unknown': t('%d Spanish')}
 	else:
@@ -603,7 +613,7 @@ def enabled():
 	"""Settings > Downloads: fetch subtitles for finished downloads (on unless switched off, with a language set and
 	a4kSubtitles)."""
 	from lumen import config
-	return bool(sublang.current()) and not config.skin_bool('lumen_subs_off') and sublang.a4k()
+	return sublang.active() and not config.skin_bool('lumen_subs_off') and sublang.a4k()
 
 
 def service_tick(playing):
@@ -622,7 +632,7 @@ def _tick(jobs, playing):
 	if playing:
 		return
 	if _running['id']:
-		marker = read_marker(_running['video']) or {}
+		marker = read_marker(_running['video'], sublang.make(_running['lang']) if _running.get('lang') else None) or {}
 		if marker.get('time', 0) >= _running['since'] - 1:
 			_running['id'] = None
 		elif time.time() - _running['since'] < 300:
@@ -637,14 +647,24 @@ def _tick(jobs, playing):
 		video = os.path.join(paths.DOWNLOADS, job['dest'])
 		if not os.path.exists(video):
 			continue
-		marker = read_marker(video)
-		if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER and _lang()['name'] == 'Spanish':
-			try:
-				reclassify(video)
-			except Exception as e:
-				log('%s: re-sort failed: %s' % (job['id'], e), xbmc.LOGWARNING)
-			continue
-		if due(video):
-			_running.update(id=job['id'], video=video, since=time.time())
-			xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?action=subs&id=%s)' % job['id'])
-			return
+		with sublang.title(job):
+			if _tick_job(job, video):
+				return
+
+
+def _tick_job(job, video):
+	"""True: started the fetch for this job (one at a time)."""
+	if not sublang.current():  # Kodi's Original language, not known for this title
+		return False
+	marker = read_marker(video)
+	if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER and _lang()['name'] == 'Spanish':
+		try:
+			reclassify(video)
+		except Exception as e:
+			log('%s: re-sort failed: %s' % (job['id'], e), xbmc.LOGWARNING)
+		return False
+	if due(video):
+		_running.update(id=job['id'], video=video, since=time.time(), lang=_lang()['key'])
+		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?action=subs&id=%s)' % job['id'])
+		return True
+	return False

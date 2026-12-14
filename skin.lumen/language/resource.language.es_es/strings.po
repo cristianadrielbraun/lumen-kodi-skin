@@ -1300,8 +1300,8 @@ msgstr "Idioma de subtítulos"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31953"
-msgid "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language."
-msgstr "El idioma de los subtítulos de Lumen: la pista que se activa al empezar, la búsqueda en línea y los subtítulos de las descargas. La lista de Kodi, con el español en dos, latinoamericano y de España, que se distinguen por el nombre o la etiqueta de la pista. Seguir el ajuste de Kodi: el idioma de subtítulos preferido de Kodi."
+msgid "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own."
+msgstr "El idioma de los subtítulos de Lumen: la pista que se activa al empezar, la búsqueda en línea y los subtítulos de las descargas. La lista de Kodi, con el español en dos, latinoamericano y de España, que se distinguen por el nombre o la etiqueta de la pista. Seguir el ajuste de Kodi: el idioma de subtítulos preferido de Kodi; si es Idioma original, el de cada título."
 
 #: /xml/Includes_LumenSettings.xml
 #. Spanish variant

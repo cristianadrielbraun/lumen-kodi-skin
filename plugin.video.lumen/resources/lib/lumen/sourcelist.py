@@ -774,6 +774,10 @@ def autopick(results, meta):
 
 def run(results, meta, prescrape=False):
 	"""What POV's SourceResults.run() returns. Raises if the window can't be shown (POV then shows its own)."""
+	from lumen import sublang
+	sublang.use(meta)  # the subtitle language may be this title's original one (Kodi's setting)
+	if sublang.following_original():
+		sublang.show_code()
 	_no_store_during_checks()
 	picked = autopick(results, meta)
 	if picked:

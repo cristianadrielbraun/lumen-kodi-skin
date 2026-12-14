@@ -506,4 +506,5 @@ ES = {
 	# ---- origaudio.py: no audio in the original language ----------------------------------------------------------
 	'No %s audio': 'Sin audio en %s',
 	'This source has only: %s': 'Esta fuente solo tiene: %s',
+	'Original language': 'Idioma original',
 }

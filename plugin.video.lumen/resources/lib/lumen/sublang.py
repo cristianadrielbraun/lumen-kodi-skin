@@ -7,7 +7,10 @@ what a file has inside (probe.py) and the language chips.
 The choices are Kodi's own list of languages (the one under Settings > Player > Language), with Spanish split in two:
 Latin American and Spain. Kodi only has "Spanish" (and "Spanish (Mexico)"), and the two read differently; subtitle
 sites call both "Spanish", so Lumen tells them apart by the text (subs.classify) and by the track's tag or name.
-"Follow Kodi's setting" takes Kodi's preferred subtitle language instead.
+"Follow Kodi's setting" takes Kodi's preferred subtitle language instead. Kodi's "Original language" means the
+title's own (TMDb, tracks.original_language): English subtitles for Slow Horses, Japanese for an anime. That depends
+on the title, so Lumen has to know which one: the video playing (Window(Home).Property(lumen.playing)), or the one a
+piece of work is about (title(): the source list, a download's subtitles). With none, there is no language.
 
 Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'kodi', or a Kodi language name ('French',
 'Portuguese (Brazil)'). The older bool lumen_subs_spain (Preferred Spanish: Spain) still counts while it is unset.
@@ -21,6 +24,8 @@ import xbmc
 SETTING = 'lumen_subs_lang'
 LABEL_SETTING = 'lumen_subs_lang_label'  # what the settings page shows
 LATAM, SPAIN, KODI = 'es-419', 'es-ES', 'kodi'
+ORIGINAL = 'original'  # Kodi's setting: the title's original language
+ISO1_FIX = {'cn': 'zh'}  # TMDb's Cantonese
 DEFAULT = LATAM
 
 # ISO 639-2 has two forms for some languages: MKV and Kodi use the bibliographic one, other tools the terminology one
@@ -59,7 +64,8 @@ SPAIN_HINT = re.compile(r'castellano|espa[nñ]a|\bspain\b|\bcast\b|\bspa\b', re.
 LATAM_HINT = re.compile(r'latin|latam|\blat\b|latino|es[-_]?419|m[eé]xic|neutral', re.I)
 LATAM_TAGS = ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve')
 
-_cache = {'t': 0, 'kodi': None, 'names': None, 'made': {}}
+_cache = {'t': 0, 'kodi': None, 'names': None, 'made': {}, 'orig': {}}
+_title = {'now': None}  # (media, tmdb) this process works on (title()), before the video playing
 RECHECK = 30  # seconds: Kodi's own subtitle language is read again after this (Lumen's setting, every time)
 
 
@@ -137,14 +143,73 @@ def _kodi_choice():
 	value = (_rpc('Settings.GetSettingValue', setting='locale.subtitlelanguage') or {}).get('value') or ''
 	if value == 'default':  # Kodi's interface language
 		value = xbmc.getLanguage(xbmc.ENGLISH_NAME) or ''
-	if not value or value in ('none', 'forced_only', 'original'):
+	if value == 'original':
+		return ORIGINAL
+	if not value or value in ('none', 'forced_only'):
 		return None
-	if value.startswith('Spanish'):  # Kodi's Spanish is Spain's unless Kodi's language is Latin American
-		from lumen.lang import _kodi_language
-		latam = value == 'Spanish (Mexico)' or (_kodi_language().startswith('resource.language.es_') and
-		                                        not _kodi_language().endswith('_es'))
-		return LATAM if latam else SPAIN
+	if value.startswith('Spanish'):
+		return _spanish(value == 'Spanish (Mexico)')
 	return re.sub(r'\s*\(.*?\)\s*$', '', value) if value not in kodi_names() else value
+
+
+def _spanish(latam=False):
+	"""Kodi's Spanish is Spain's unless Kodi's language is Latin American."""
+	from lumen.lang import _kodi_language
+	ui = _kodi_language()
+	return LATAM if latam or (ui.startswith('resource.language.es_') and not ui.endswith('_es')) else SPAIN
+
+
+class title:
+	"""with sublang.title(meta): the work inside is about this title ({media | mediatype, tmdb | tmdb_id}), for
+	Kodi's "Original language". use(meta) sets it until changed."""
+
+	def __init__(self, meta):
+		self.meta = meta
+
+	def __enter__(self):
+		self.before = _title['now']
+		use(self.meta)
+		return self
+
+	def __exit__(self, *exc):
+		_title['now'] = self.before
+
+
+def use(meta):
+	media = (meta or {}).get('mediatype') or (meta or {}).get('media')
+	tmdb = (meta or {}).get('tmdb_id') or (meta or {}).get('tmdb')
+	_title['now'] = (('episode' if media in ('episode', 'tvshow', 'season') else 'movie'), str(tmdb)) if tmdb else None
+
+
+def _playing():
+	import xbmcgui
+	try:
+		data = json.loads(xbmcgui.Window(10000).getProperty('lumen.playing') or '{}')
+	except ValueError:
+		return None
+	return (data['media'], str(data['tmdb'])) if data.get('tmdb') and data.get('media') else None
+
+
+def original_value(media, tmdb):
+	"""The setting value for the title's original language ('English', LATAM...), or None (unknown)."""
+	key = (media, tmdb)
+	if key not in _cache['orig']:
+		try:
+			from lumen import tracks
+			code = tracks.original_language(media, tmdb)
+		except Exception:
+			return None  # no answer now (offline): asked again next time
+		code = ISO1_FIX.get(code, code)
+		if not code or code in ('xx', 'und'):
+			value = None
+		elif code == 'es':
+			value = _spanish()
+		elif code == 'pt':
+			value = 'Portuguese'
+		else:
+			value = xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or None
+		_cache['orig'][key] = value
+	return _cache['orig'][key]
 
 
 def setting():
@@ -155,14 +220,33 @@ def setting():
 	return SPAIN if xbmc.getCondVisibility('Skin.HasSetting(lumen_subs_spain)') else DEFAULT
 
 
+def _kodi():
+	now = time.time()
+	if now - _cache['t'] > RECHECK:
+		_cache['kodi'], _cache['t'] = _kodi_choice(), now
+	return _cache['kodi']
+
+
+def following_original():
+	"""Following Kodi's setting, set to Original language."""
+	return setting() == KODI and _kodi() == ORIGINAL
+
+
+def active():
+	"""Is there a subtitle language, or will there be one for each title (Original language)? For the switches that
+	turn Lumen's subtitle work on."""
+	return bool(current()) or following_original()
+
+
 def current():
-	"""The language Lumen's subtitles are in now, or None: following Kodi, set to none / forced only / original."""
+	"""The language Lumen's subtitles are in now, or None: following Kodi, set to none / forced only, or to original
+	with no title known (see title()) or none known for it."""
 	value = setting()
 	if value == KODI:
-		now = time.time()
-		if now - _cache['t'] > RECHECK:
-			_cache['kodi'], _cache['t'] = _kodi_choice(), now
-		value = _cache['kodi']
+		value = _kodi()
+	if value == ORIGINAL:
+		which = _title['now'] or _playing()
+		value = original_value(*which) if which else None
 	if not value:
 		return None
 	if value not in _cache['made']:
@@ -269,6 +353,8 @@ def label():
 	value = setting()
 	if value == KODI:
 		lang = current()
+		if following_original():
+			return '%s: %s' % (t("Kodi's setting"), t('Original language') + (' (%s)' % shown(lang) if lang else ''))
 		return '%s: %s' % (t("Kodi's setting"), shown(lang) if lang else t('None'))
 	return shown(make(value))
 
@@ -286,9 +372,17 @@ def publish():
 		_set(LABEL_SETTING, text)
 	import xbmcgui
 	home = xbmcgui.Window(10000)
+	if lang is None and following_original():  # no title known here: the source list sets its own (show_code())
+		return
 	code = chip(lang=lang)  # the empty chips (none inside, checking) and the player's download button
 	if home.getProperty('lumen.subs.code') != code:
 		home.setProperty('lumen.subs.code', code)
+
+
+def show_code():
+	"""The chips' code for the title in use (title() / use()): the source list, with Kodi's Original language."""
+	import xbmcgui
+	xbmcgui.Window(10000).setProperty('lumen.subs.code', chip())
 
 
 def pick():
