@@ -53,10 +53,10 @@ STRINGS = {
     'Seconds without a key press before the player controls close.': 31947,
     'seconds': 31948,
     'Off hides the Downloads tab and every download option. Files already downloaded stay.': 31949,
-    'Spanish subtitles': 31950,
-    'Look for Spanish subtitles once a download finishes (through a4kSubtitles).': 31951,
-    'Preferred Spanish': 31952,
-    "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found.": 31953,
+    'Subtitles': 31950,
+    'Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles).': 31951,
+    'Subtitle language': 31952,
+    "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language.": 31953,
     'Spain': 31954, 'Latin American': 31955,
     'Keep free space': 31956,
     'New downloads are refused if they would leave less than this free on the disk.': 31957,
@@ -67,19 +67,20 @@ STRINGS = {
     'Play the next episode by itself': 31968,
     'When the countdown ends. After three episodes in a row without a key press, the card waits for you.': 31969,
     "Next episode's source": 31970,
-    "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first.": 31971,
+    "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first.": 31971,
     'Choose from the list': 31972,
     'Pick automatically': 31973,
     'Skip Intro button': 31974,
     "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.": 31975,
-    'Find Spanish subtitles online': 31980,
+    'Find subtitles online': 31980,
     'Back stops the video': 31984,
     "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.": 31985,
-    "When a stream has no Spanish subtitles inside, search your a4kSubtitles services and turn on the best match.": 31981,
-    'Choose Spanish subtitles': 31978,
-    'At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show.': 31979,
+    'When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match.': 31981,
+    'Choose the subtitle track': 31978,
+    'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.': 31979,
     'Original language audio': 31976,
     "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.": 31977,
+    'Spanish (Latin America)': 31986,
 }
 
 
@@ -109,8 +110,9 @@ def label2(name, values, default, fmt):
 
 # (id, kind, label, help, spec); labels, help texts and value names are English keys of STRINGS.
 # An action's label2 is a list of (condition, text key) or a plain label string.
-# Lumen's subtitle features find and pick Spanish subtitles: their settings show with Kodi in Spanish
-SPANISH = 'String.StartsWith(System.Language,Spanish)'
+
+# the online search and the subtitles for downloads go through a4kSubtitles
+A4K = 'System.AddonIsEnabled(service.subtitles.a4ksubtitles)'
 
 CATS = [
  (1, 'General', None, [
@@ -153,26 +155,27 @@ CATS = [
           enable='!Skin.HasSetting(lumen_upnext_off)')),
   (835, 'toggle', 'Play the next episode by itself', 'When the countdown ends. After three episodes in a row without a key press, the card waits for you.',
      dict(name='lumen_upnext_noauto', invert=True, enable='!Skin.HasSetting(lumen_upnext_off)')),
-  (836, 'cycle', "Next episode's source", "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first.",
+  (836, 'cycle', "Next episode's source", "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first.",
      dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
   (837, 'toggle', 'Skip Intro button', "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.",
      dict(name='lumen_skip_off', invert=True)),
   (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
      dict(name='lumen_audio_default', invert=True)),
-  (839, 'toggle', 'Choose Spanish subtitles', 'At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show.',
-     dict(name='lumen_subs_pick_off', invert=True, visible=SPANISH)),
-  (840, 'toggle', 'Find Spanish subtitles online', "When a stream has no Spanish subtitles inside, search your a4kSubtitles services and turn on the best match.",
-     dict(name='lumen_streamsubs_off', invert=True, visible=SPANISH)),
+  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language.",
+     dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
+                                                ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
+  (839, 'toggle', 'Choose the subtitle track', 'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.',
+     dict(name='lumen_subs_pick_off', invert=True)),
+  (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match.",
+     dict(name='lumen_streamsubs_off', invert=True, enable=A4K)),
   (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
      dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
-  (843, 'cycle', 'Preferred Spanish', "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found.",
-     dict(name='lumen_subs_spain', bool=True, visible=SPANISH)),
  ]),
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (842, 'toggle', 'Spanish subtitles', 'Look for Spanish subtitles once a download finishes (through a4kSubtitles).',
-     dict(name='lumen_subs_off', invert=True, visible=SPANISH, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (842, 'toggle', 'Subtitles', 'Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles).',
+     dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + ' + A4K)),
   (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
      dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
           enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),

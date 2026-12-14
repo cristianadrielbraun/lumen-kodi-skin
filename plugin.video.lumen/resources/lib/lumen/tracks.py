@@ -7,13 +7,14 @@ Kodi's "original language" option relies on a flag most releases don't set. TMDb
 (original_language, ISO 639-1); Kodi 21 reports the tracks' languages in ISO 639-1 too (639-2 elsewhere: both match).
 Setting: lumen_audio_default (on = keep the file's default track).
 
-Subtitles: Kodi shows the first track tagged Spanish, which can be a forced one (signs and foreign lines only) or
-Spain's when Latin American is wanted. With audio in another language, Lumen turns on a full Spanish track in the
-preferred variant (subs.preferred(): Settings > Playback > Preferred Spanish), told apart by the track's name or tag;
-with Spanish audio, only a forced Spanish track, or none. Setting: lumen_subs_pick_off (on = Kodi's choice).
+Subtitles, in the subtitle language (sublang.py: Settings > Playback > Subtitle language): Kodi shows the first track
+tagged with it, which can be a forced one (signs and foreign lines only) or, for Spanish, Spain's when Latin American is
+wanted. With audio in another language, Lumen turns on a full track in that language (for Spanish, the chosen variant,
+told apart by the track's name or tag); with audio in that language, only a forced track, or none.
+Setting: lumen_subs_pick_off (on = Kodi's choice).
 
-Then releases.confirm() remembers the release if its file had full Spanish subtitles (the next episode's source list
-puts it first).
+Then releases.confirm() remembers the release if its file had full subtitles in the language (the next episode's
+source list puts it first).
 """
 import json
 import re
@@ -21,7 +22,7 @@ import re
 import xbmc
 import xbmcgui
 
-from lumen import config, paths
+from lumen import config, paths, sublang
 
 # ISO 639-1 (TMDb) -> ISO 639-2 codes a track may carry (bibliographic and terminology forms)
 CODES = {
@@ -94,7 +95,7 @@ def apply(play):
 	home.setProperty(PLAYING, json.dumps(dict(play, name=picked.get('name', '') if picked else '')))
 	audio = _audio(play, player)
 	subtitles = _rpc('Player.GetProperties', playerid=player, properties=['subtitles', 'currentsubtitle', 'subtitleenabled']) or {}
-	full = [s for s in subtitles.get('subtitles') or [] if _spanish(s) and not _forced(s)]
+	full = [s for s in subtitles.get('subtitles') or [] if _in_language(s) and not _forced(s)]
 	if subs_enabled():
 		_subtitles(player, subtitles, audio)
 	try:  # the subtitles saved for this title, back in the list (after the choice: it is about what's inside)
@@ -103,7 +104,7 @@ def apply(play):
 	except Exception as e:
 		log('saved subtitles not reloaded: %s' % e, xbmc.LOGWARNING)
 	from lumen import streamsubs
-	if streamsubs.enabled() and not full and audio not in SPANISH and _stream_without_spanish(subtitles):
+	if streamsubs.enabled() and not full and not sublang.matches(audio) and _stream_without_subtitles(subtitles):
 		params = {k: play.get(k) or '' for k in ('media', 'tmdb', 'season', 'episode')}
 		params['name'] = picked.get('name', '') if picked else ''
 		from urllib.parse import urlencode
@@ -111,7 +112,7 @@ def apply(play):
 	try:
 		group = releases.confirm(play, [_kind(s) for s in full])
 		if group:
-			log('remembered release %s for %s (Spanish subtitles inside)' % (group, play['tmdb']))
+			log('remembered release %s for %s (subtitles inside in the language)' % (group, play['tmdb']))
 	except Exception as e:
 		log('release not remembered: %s' % e, xbmc.LOGWARNING)
 
@@ -138,14 +139,14 @@ def _audio(play, player):
 
 # ---- subtitles -----------------------------------------------------------------------------------------------------
 
-SPANISH = ('es', 'spa', 'esp', 'es-419', 'es-es', 'es-mx')
 
 
 PLAYING = 'lumen.playing'  # Home window property: {media, tmdb, season, episode, name} of the video playing
 
 
-def _stream_without_spanish(props):
-	"""A stream (not a downloaded file: those get theirs in subs.py) with no full Spanish subtitles: worth a search."""
+def _stream_without_subtitles(props):
+	"""A stream (not a downloaded file: those get theirs in subs.py) with no full subtitles in the language: worth a
+	search."""
 	try:
 		playing = xbmc.Player().getPlayingFile()
 	except RuntimeError:
@@ -153,20 +154,18 @@ def _stream_without_spanish(props):
 	if not playing.startswith(('http://', 'https://')):
 		return False
 	if not props.get('subtitles'):  # not listed by JSON-RPC (player 0): Kodi's languages only, forced can't be told
-		return not any(code in SPANISH for code in xbmc.Player().getAvailableSubtitleStreams())
+		return not any(sublang.matches(code) for code in xbmc.Player().getAvailableSubtitleStreams())
 	return True
 
 
 def subs_enabled():
-	"""Settings > Playback; Lumen's subtitle features are about Spanish subtitles, so only with Kodi in Spanish."""
-	from lumen import lang
-	return lang.spanish() and not config.skin_bool('lumen_subs_pick_off')
+	"""Settings > Playback: choose the subtitle track (on unless switched off, and a language is set)."""
+	return bool(sublang.current()) and not config.skin_bool('lumen_subs_pick_off')
 
 
-def _spanish(s):
-	language = (s.get('language') or '').lower()
-	return language in SPANISH or language.startswith('es-') or \
-		bool(re.search(r'espa[nñ]ol|spanish|latino|castellano', s.get('name') or '', re.I))
+def _in_language(s):
+	"""Is the track (Kodi's {language, name}) in the subtitle language?"""
+	return sublang.matches(s.get('language'), s.get('name'))
 
 
 def _forced(s):
@@ -174,14 +173,9 @@ def _forced(s):
 
 
 def _kind(s):
-	"""'latam' | 'spain' | 'unknown', from the track's tag (es-419...) or its name ("Latino", "Castellano"...)."""
-	from lumen.subs import LATAM_HINT, SPAIN_HINT
-	language, name = (s.get('language') or '').lower(), s.get('name') or ''
-	if language in ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-us') or LATAM_HINT.search(name):
-		return 'latam'
-	if language == 'es-es' or re.search(r'castellano|espa[nñ]a|\bspain\b|\bcast\b', name, re.I):
-		return 'spain'
-	return 'unknown'
+	"""'latam' | 'spain' | 'unknown', from the track's tag (es-419...) or its name ("Latino", "Castellano"...); any
+	language but Spanish: 'unknown'."""
+	return sublang.kind(s.get('language'), s.get('name'))
 
 
 def _subtitles(player, props, audio):
@@ -191,20 +185,20 @@ def _subtitles(player, props, audio):
 			log('subtitles not listed for player %d: left as they are' % player)
 		return
 	current, on = props.get('currentsubtitle') or {}, bool(props.get('subtitleenabled'))
-	spanish = [s for s in streams if _spanish(s)]
-	if not spanish:
+	mine = [s for s in streams if _in_language(s)]
+	if not mine:
 		return
-	if audio in SPANISH:  # Spanish audio: only what a forced track adds (foreign lines, signs)
-		forced = [s for s in spanish if _forced(s)]
+	if sublang.matches(audio):  # audio in the subtitle language: only what a forced track adds (foreign lines, signs)
+		forced = [s for s in mine if _forced(s)]
 		if forced:
 			if not (on and current.get('index') == forced[0]['index']):
 				_rpc('Player.SetSubtitle', playerid=player, subtitle=forced[0]['index'], enable=True)
-				log('Spanish audio: forced subtitles %s (#%d)' % (forced[0].get('name') or '', forced[0]['index']))
-		elif on and _spanish(current) and not _forced(current):
+				log('audio in the subtitle language: forced subtitles %s (#%d)' % (forced[0].get('name') or '', forced[0]['index']))
+		elif on and _in_language(current) and not _forced(current):
 			_rpc('Player.SetSubtitle', playerid=player, subtitle='off')
-			log('Spanish audio: subtitles off')
+			log('audio in the subtitle language: subtitles off')
 		return
-	full = [s for s in spanish if not _forced(s)]
+	full = [s for s in mine if not _forced(s)]
 	if not full:
 		return
 	from lumen.subs import rank

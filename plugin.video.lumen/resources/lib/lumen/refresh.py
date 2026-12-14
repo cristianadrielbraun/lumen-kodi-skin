@@ -41,7 +41,7 @@ ITEM_VERSION = 3  # bump when listitem() output changes, so Kodi reloads rows it
 
 
 def downloads_signature():
-	"""Short fingerprint of every download's id and state, and of which have Spanish subtitles (the cards' badges)."""
+	"""Short fingerprint of every download's id and state, and of which have subtitles (the cards' badges)."""
 	import zlib
 	try:
 		with open(os.path.join(paths.DL, 'status.json')) as f:
@@ -49,8 +49,8 @@ def downloads_signature():
 	except (OSError, ValueError):
 		return 0
 	from lumen import subs
-	es = subs.with_spanish()
-	return zlib.crc32(','.join(sorted('%s=%s%s' % (j.get('id'), j.get('status'), '+es' if j.get('id') in es else '')
+	es = subs.with_subtitles()
+	return zlib.crc32(','.join(sorted('%s=%s%s' % (j.get('id'), j.get('status'), '+' + es[j['id']] if j.get('id') in es else '')
 	                                  for j in jobs)).encode()) % 100000
 
 

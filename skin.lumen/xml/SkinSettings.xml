@@ -198,19 +198,24 @@
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
+				<control type="button" id="843">
+					<label>$LOCALIZE[31952]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_lang)</onclick>
+					<label2>$VAR[LumenSetting843]</label2>
+				</control>
 				<control type="radiobutton" id="839">
 					<label>$LOCALIZE[31978]</label>
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
-					<visible>String.StartsWith(System.Language,Spanish)</visible>
 				</control>
 				<control type="radiobutton" id="840">
 					<label>$LOCALIZE[31980]</label>
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
-					<visible>String.StartsWith(System.Language,Spanish)</visible>
+					<enable>System.AddonIsEnabled(service.subtitles.a4ksubtitles)</enable>
 				</control>
 				<control type="radiobutton" id="845">
 					<label>$LOCALIZE[31984]</label>
@@ -218,13 +223,6 @@
 					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=backstop)</onclick>
-				</control>
-				<control type="button" id="843">
-					<label>$LOCALIZE[31952]</label>
-					<include>DefaultSettingButton</include>
-					<onclick>Skin.ToggleSetting(lumen_subs_spain)</onclick>
-					<label2>$VAR[LumenSetting843]</label2>
-					<visible>String.StartsWith(System.Language,Spanish)</visible>
 				</control>
 			</control>
 			<control type="grouplist" id="750">
@@ -242,8 +240,7 @@
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
-					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
-					<visible>String.StartsWith(System.Language,Spanish)</visible>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + System.AddonIsEnabled(service.subtitles.a4ksubtitles)</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[31956]</label>

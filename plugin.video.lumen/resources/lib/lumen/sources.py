@@ -34,6 +34,10 @@ class RateLimited(Exception):
 	pass
 
 
+class NoAccount(Exception):
+	"""No MDBList account in POV: nothing to ask MDBList with."""
+
+
 def _next_utc_midnight():
 	return (int(time.time()) // 86400 + 1) * 86400
 
@@ -71,6 +75,8 @@ def _int(value):
 def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 	"""GET (or POST with body) an MDBList API path, within the quota. Raises RateLimited instead of calling
 	when fewer than `reserve` calls would be left."""
+	if not token:
+		raise NoAccount(lang.t('Sign in to MDBList in POV\'s settings to see this list.'))
 	state = rate_state()
 	if state['remaining'] is not None and state['remaining'] <= reserve:
 		raise RateLimited(lang.t('MDBList quota: %s left, keeping %d for POV (resets %s)') % (

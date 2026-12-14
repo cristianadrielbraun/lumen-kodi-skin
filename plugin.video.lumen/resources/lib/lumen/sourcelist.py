@@ -11,7 +11,8 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
     "WEB-DL · H.264 · Dolby Digital+ 5.1", release group and short name, size;
   - chips filter by quality, a toggle hides uncached torrents;
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
-    (probe.py): the panel and the row's ES badge show the Spanish subtitles inside. The resolved link is kept,
+    (probe.py): the panel and the row's language chip (ES, EN...) show the subtitles inside in the subtitle language
+    (sublang.py). The resolved link is kept,
     so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
     honoured when the source is actually played). Results are kept in CACHE, so badges stay next time.
 """
@@ -256,8 +257,12 @@ def _load_cache():
 			cache = json.load(f)
 	except (OSError, ValueError):
 		return {}
-	# MP4s were unreadable before probe.py learnt them (2026-12): check those again
-	return {k: v for k, v in cache.items() if not (v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''))}
+	# MP4s were unreadable before probe.py learnt them (2026-12): check those again; and checks made for another
+	# subtitle language (Settings > Playback > Subtitle language: before it, always Spanish)
+	from lumen import sublang
+	now = (sublang.current() or {}).get('name')
+	return {k: v for k, v in cache.items() if not (v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''))
+	        and not (v.get('state') in ('yes', 'no', 'forced') and v.get('lang', 'Spanish') != now)}
 
 
 def _save_cache(cache):
@@ -393,20 +398,22 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			return
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
 		if row['state'] not in CHECKABLE:
-			props = {'es': '', 'chk': 'uncached', 'chk_head': t('Not cached') if row['state'] == 'uncached' else t('Nothing to check'),
+			props = {'es': '', 'es_code': '', 'chk': 'uncached', 'chk_head': t('Not cached') if row['state'] == 'uncached' else t('Nothing to check'),
 			         'chk_l1': t('There is no file to look inside until it is.') if row['state'] == 'uncached' else '', 'chk_l2': ''}
 		elif row.get('checking'):
-			props = {'es': 'checking', 'chk': 'checking', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
+			props = {'es': 'checking', 'es_code': '', 'chk': 'checking', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
 		elif res:
 			state = res['state']
 			if state in ('yes', 'no', 'forced'):
-				props = {'es': 'yes' if state == 'yes' else 'no', 'chk': state, 'chk_head': res['heading'],
+				from lumen import sublang  # LATAM / ESP / ES (checks saved before chips said which: from their kinds)
+				code = (res.get('code') or sublang.chip(res.get('kinds'))) if state == 'yes' else ''
+				props = {'es': 'yes' if state == 'yes' else 'no', 'es_code': code, 'chk': state, 'chk_head': res['heading'],
 				         'chk_l1': (t('Also: %s') % res['other']) if res.get('other') and res['other'] not in ('No subtitles inside', t('No subtitles inside')) else res.get('other', ''),
 				         'chk_l2': (t('Audio: %s') % res['audio']) if res.get('audio') else ''}
 			else:
-				props = {'es': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
+				props = {'es': '', 'es_code': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
 		else:
-			props = {'es': '', 'chk': 'waiting', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
+			props = {'es': '', 'es_code': '', 'chk': 'waiting', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
 		li.setProperties(props)
 
 	# the 1-second check
@@ -444,8 +451,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				res = {'state': 'error', 'heading': t('Can\'t be played'),
 				       'detail': t('It is a Blu-ray disc copy, which POV can\'t play.') if disc else t('POV couldn\'t get a playable file from it.')}
 			else:
-				from lumen import probe
+				from lumen import probe, sublang
 				res = probe.check(link)
+				res['lang'] = (sublang.current() or {}).get('name')
 		except Exception as e:
 			log('check failed: %r' % e, xbmc.LOGWARNING)
 			res = {'state': 'error', 'heading': t('Couldn\'t check this source'), 'detail': str(e)[:120]}
@@ -702,7 +710,7 @@ def start(rows, chosen, meta, report, cancelled=lambda: False):
 
 
 def ordered_rows(results, meta, cache):
-	"""The rows, described and in list order: for an episode, the cached sources of the release that last had Spanish
+	"""The rows, described and in list order: for an episode, the cached sources of the release that last had
 	subtitles for this show first (releases.py, tagged in their second line), then by quality and cache state."""
 	from lumen import fallback, releases
 	rows = merge(results)
@@ -728,7 +736,7 @@ AUTOPICK = 'lumen.autopick'  # Home window property: pick by itself for this tit
 
 def autopick(results, meta):
 	"""Pick by itself, when asked for this title: by Up Next's "Pick automatically", or by the service reopening a
-	title whose source failed to play (fallback.py). The first cached row (the release that last had Spanish
+	title whose source failed to play (fallback.py). The first cached row (the release that last had
 	subtitles first), or after a failure the most similar to the failed one; tried like Play, saying so in
 	notifications. None: show the list (nothing cached, nothing worked, or not asked)."""
 	from lumen import fallback

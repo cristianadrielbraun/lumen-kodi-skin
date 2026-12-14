@@ -38,7 +38,7 @@ def _downloads():
 
 
 DOWNLOADS = {}
-SUBS_ES = set()  # downloads with Spanish subtitles (subs.py registry)
+SUBS_ES = {}  # downloads with subtitles in the subtitle language: {id: chip text} (subs.py registry)
 
 
 LITE = False
@@ -95,6 +95,7 @@ def listitem(it):
 		li.setProperty('download', 'downloading' if dl['status'] == 'relink' else dl['status'])
 		if dl['status'] == 'done' and dl['id'] in SUBS_ES:
 			li.setProperty('subs_es', '1')
+			li.setProperty('subs_code', SUBS_ES[dl['id']])
 	if it['mediatype'] == 'episode' and it.get('episode'):
 		li.setProperty('ep_index', str(int(it['episode']) - 1))  # the show page puts the cursor on this episode
 	return it['path'], li, it['folder']
@@ -184,68 +185,16 @@ def prompt():
 	home.setProperty('lumen.page', 'search')
 
 
-def run(argv):
-	handle = int(argv[1])
-	params = dict(parse_qsl(argv[2].lstrip('?')))
-	action = params.get('action', 'root')
-	if action == 'prompt':
-		return prompt()
-	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
-		from lumen import refresh
-		return refresh.publish()
-	if action == 'subs':
-		from lumen import subs
-		return subs.run(params, PROFILE)
-	if action == 'backstop':  # the setting was clicked: the keymap follows it at once
-		from lumen import backstop
-		return backstop.sync()
-	if action == 'stream_subs':
-		from lumen import streamsubs
-		return streamsubs.auto(params)
-	if action == 'subtitles':
-		from lumen import streamsubs
-		return streamsubs.panel(params)
-	if action == 'subs_retry':
-		from lumen import subs
-		subs.retry(params)
-		from lumen import downloads
-		time.sleep(1)
-		return downloads.bump()
-	if action in ('dl_menu', 'dl_group_menu', 'dl_pause'):
-		from lumen import downloads
-		return {'dl_menu': downloads.item_menu, 'dl_group_menu': downloads.group_menu,
-		        'dl_pause': downloads.pause_toggle}[action](params)
-	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play', 'dl_season'):
-		from lumen import downloads
-		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,
-		        'dl_start': downloads.start, 'dl_play': downloads.play, 'dl_season': downloads.season}[action](params)
-	if action == 'povpatch':
-		from lumen import povpatch
-		return povpatch.apply()
-	if action == 'glass':  # rebuild the top bar's blurred glass for every row (after its size changed)
-		from lumen import refresh
-		refresh.add_glass()
-		return refresh.publish()
-	if action == 'mylist':
-		from lumen import mylist
-		return mylist.toggle(params)
-	if action == 'mark':
-		from lumen import movie
-		return movie.mark(params)
-	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads'):
-		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
-		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,
-		        'refresh_now': manager.refresh_now, 'display_mode': manager.display_mode,
-		        'toggle_downloads': manager.toggle_downloads}[action]()
+def _directory(action, params):
+	"""The ListItems of a directory action, and its content type. Raises when the page's data can't be had."""
+	global DOWNLOADS, SUBS_ES, LITE
 	content = 'videos'
 	items = []
-
-	global DOWNLOADS, SUBS_ES, LITE
 	from lumen import config
 	LITE = config.lite()
 	DOWNLOADS = _downloads()
 	from lumen import subs
-	SUBS_ES = subs.with_spanish()
+	SUBS_ES = subs.with_subtitles()
 	if action == 'widget':
 		data = read_widget(params['key']) or {}
 		rows = data.get('items', [])
@@ -306,6 +255,102 @@ def run(argv):
 		for key, spec in refresh.widgets().items():
 			li = xbmcgui.ListItem('%s: %s' % (t('Movies') if spec['media'] == 'movie' else t('TV'), t(spec['title'])), offscreen=True)
 			items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'widget', 'key': key}), li, True))
+
+	return items, content
+
+
+FAILED_SAID = 'lumen.failed_said'  # Home property: when the last "couldn't load" notification showed
+
+
+def _failed(action, e):
+	"""A page whose data can't be had: an empty page and one short notification (not Kodi's script error)."""
+	import xbmc
+	from lumen import sources
+	import traceback
+	xbmc.log('[lumen] %s failed: %s' % (action, traceback.format_exc()), xbmc.LOGWARNING)
+	if action == 'widget':  # a home row: the service retries; a notification per row would pile up
+		return
+	import socket
+	import urllib.error
+	if isinstance(e, (sources.RateLimited, sources.NoAccount)):
+		msg = str(e)
+	elif isinstance(e, urllib.error.HTTPError):
+		msg = t("The server answered with error %d.") % e.code
+	elif isinstance(e, (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError)):
+		msg = t("No connection. Try again in a moment.")
+	else:
+		msg = t("Lumen couldn't load this page.")
+	home = xbmcgui.Window(10000)
+	try:
+		last = float(home.getProperty(FAILED_SAID) or 0)
+	except ValueError:
+		last = 0
+	if time.time() - last > 20:
+		home.setProperty(FAILED_SAID, str(time.time()))
+		xbmcgui.Dialog().notification('Lumen', msg, xbmcgui.NOTIFICATION_WARNING, 6000)
+
+
+def run(argv):
+	handle = int(argv[1])
+	params = dict(parse_qsl(argv[2].lstrip('?')))
+	action = params.get('action', 'root')
+	if action == 'prompt':
+		return prompt()
+	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
+		from lumen import refresh
+		return refresh.publish()
+	if action == 'subs':
+		from lumen import subs
+		return subs.run(params, PROFILE)
+	if action == 'backstop':  # the setting was clicked: the keymap follows it at once
+		from lumen import backstop
+		return backstop.sync()
+	if action == 'subs_lang':  # Settings > Playback > Subtitle language
+		from lumen import sublang
+		return sublang.pick()
+	if action == 'stream_subs':
+		from lumen import streamsubs
+		return streamsubs.auto(params)
+	if action == 'subtitles':
+		from lumen import streamsubs
+		return streamsubs.panel(params)
+	if action == 'subs_retry':
+		from lumen import subs
+		subs.retry(params)
+		from lumen import downloads
+		time.sleep(1)
+		return downloads.bump()
+	if action in ('dl_menu', 'dl_group_menu', 'dl_pause'):
+		from lumen import downloads
+		return {'dl_menu': downloads.item_menu, 'dl_group_menu': downloads.group_menu,
+		        'dl_pause': downloads.pause_toggle}[action](params)
+	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play', 'dl_season'):
+		from lumen import downloads
+		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,
+		        'dl_start': downloads.start, 'dl_play': downloads.play, 'dl_season': downloads.season}[action](params)
+	if action == 'povpatch':
+		from lumen import povpatch
+		return povpatch.apply()
+	if action == 'glass':  # rebuild the top bar's blurred glass for every row (after its size changed)
+		from lumen import refresh
+		refresh.add_glass()
+		return refresh.publish()
+	if action == 'mylist':
+		from lumen import mylist
+		return mylist.toggle(params)
+	if action == 'mark':
+		from lumen import movie
+		return movie.mark(params)
+	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads'):
+		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
+		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,
+		        'refresh_now': manager.refresh_now, 'display_mode': manager.display_mode,
+		        'toggle_downloads': manager.toggle_downloads}[action]()
+	try:
+		items, content = _directory(action, params)
+	except Exception as e:
+		items, content = [], 'videos'
+		_failed(action, e)
 
 	# Tell the skin this page's data is in (it shows skeletons until the marker matches what is open).
 	done = {'seasons': ('lumen.show.loaded', params.get('tmdb_id')),

@@ -1,4 +1,5 @@
-"""Spanish subtitles for downloaded files, fetched once the file is on disk (action=subs&id=<job id>).
+"""Subtitles for downloaded files, fetched once the file is on disk (action=subs&id=<job id>), in the subtitle language
+(sublang.py: Settings > Playback > Subtitle language).
 
 Uses the a4kSubtitles add-on's own provider code and the accounts already set up in it (OpenSubtitles, SubDL,
 SubSource...), through its API entry point (a4kSubtitles/api.py). a4k normally describes the *playing* video; here
@@ -6,14 +7,16 @@ its two "what is playing" readers are swapped for the downloaded file, so it has
 exact-file match) and searches by its IMDb id, season and episode. Runs in its own plugin call: the swaps never
 touch the service or a real playback.
 
-a4k reports every Spanish variant as "Spanish", so each candidate is downloaded and classified by its text (Spain
-Spanish uses vosotros / habéis / vuestro...). Kept, best first: Latin American (exact-file matches first), then
-unknown, then Spain; up to WANT files, next to the video as Kodi 21 lists them separately:
+Spanish: a4k reports every variant as "Spanish", so each candidate is downloaded and classified by its text (Spain
+Spanish uses vosotros / habéis / vuestro...). Kept, best first: the preferred variant (exact-file matches first), then
+unknown, then the other; up to WANT files, next to the video as Kodi 21 lists them separately:
     <video>.Latino 1.es.default.srt, <video>.Latino 2.es.srt, <video>.Spain 1.es.srt
+Any other language: one kind, best first as a4k sorted them: <video>.French 1.fr.default.srt...
 (Kodi reads the tokens after the video's name from the right: flag, language, the rest is the shown name.)
 
 OpenSubtitles' free accounts download 20 subtitles a day, so it is asked for at most OS_BUDGET per file.
-A small marker (.<video>.lumen-subs.json) records the outcome so the service does not ask again too soon.
+A small marker per language (.<video>.lumen-subs.json for Spanish, .<video>.lumen-subs.<code>.json for the others)
+records the outcome so the service does not ask again too soon; another language's subtitles stay where they are.
 """
 import glob
 import json
@@ -26,7 +29,8 @@ import time
 import xbmc
 import xbmcvfs
 
-from lumen import paths
+from lumen import paths, sublang
+from lumen.sublang import LATAM_HINT, SPAIN_HINT  # noqa: F401 (other modules import them from here)
 
 A4K = 'service.subtitles.a4ksubtitles'
 WANT = 4
@@ -40,29 +44,35 @@ SPAIN = re.compile(r'\b(vosotr[oa]s|vuestr[oa]s?|os|sois|vais|\w+[áé]is|vale|c
 LATAM = re.compile(r'\b(ustedes|carros?|celular|manej(?:ar|a|o|as|é|ó)|ahorita|lentes|jugo|departamento|platicar|'
                    r'computadora|enojad[oa]s?|rentar|cuadras?|chamaco|plata|chévere)\b', re.I)
 CLASSIFIER = 3  # bump when classify() changes: subtitles already fetched are re-sorted and renamed (no downloads)
-SPAIN_HINT = re.compile(r'castellano|espa[nñ]a|\bspain\b|\bcast\b|\bspa\b', re.I)
-LATAM_HINT = re.compile(r'latin|latam|\blat\b|latino|es[-_]?419|m[eé]xic|neutral', re.I)
 
 
 def log(msg, level=xbmc.LOGINFO):
 	xbmc.log('[lumen] subs: %s' % msg, level)
 
 
-def marker_path(video):
+def _lang(lang=None):
+	return lang or sublang.current() or sublang.make(sublang.DEFAULT)
+
+
+def marker_path(video, lang=None):
 	folder, name = os.path.split(video)
-	return os.path.join(folder, '.%s.lumen-subs.json' % os.path.splitext(name)[0])
+	code = _lang(lang)['file']
+	return os.path.join(folder, '.%s.lumen-subs%s.json' % (os.path.splitext(name)[0], '' if code == 'es' else '.' + code))
 
 
-def read_marker(video):
+def read_marker(video, lang=None):
 	try:
-		with open(marker_path(video)) as f:
+		with open(marker_path(video, lang)) as f:
 			return json.load(f)
 	except (OSError, ValueError):
 		return None
 
 
-def classify(text, name):
-	"""'latam' | 'spain' | 'unknown' from the subtitle's words; the release name only breaks ties."""
+def classify(text, name, lang=None):
+	"""'latam' | 'spain' | 'unknown' from the subtitle's words; the release name only breaks ties. Spanish only:
+	any other language is 'unknown'."""
+	if _lang(lang)['name'] != 'Spanish':
+		return 'unknown'
 	spain, latam = len(SPAIN.findall(text)), len(LATAM.findall(text))
 	if spain >= 6 and spain >= 3 * max(latam, 1):
 		return 'spain'
@@ -138,20 +148,18 @@ def mkv_subtitle_tracks(path, limit=8 << 20):
 	return None
 
 
-def embedded_spanish(path):
-	"""Kinds ('latam' | 'spain' | 'unknown') of the full (not forced) Spanish subtitle tracks inside the file."""
+def embedded(path, lang=None):
+	"""Kinds ('latam' | 'spain' | 'unknown') of the full (not forced) subtitle tracks in the subtitle language inside
+	the file."""
+	lang = _lang(lang)
 	kinds = []
 	for t in mkv_subtitle_tracks(path) or []:
 		ietf, name = t['ietf'].lower(), t['name']
-		spanish = t['lang'] in ('spa', 'es', 'esp') or ietf.startswith('es') or re.search(r'espa[nñ]ol|spanish|latino|castellano', name, re.I)
-		if not spanish or t['forced'] or re.search(r'forced|forzad', name, re.I):
+		if not (sublang.matches(ietf, name, lang) or sublang.matches(t['lang'], '', lang)):
 			continue
-		if ietf in ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-us') or LATAM_HINT.search(name):
-			kinds.append('latam')
-		elif ietf == 'es-es' or SPAIN_HINT.search(name):
-			kinds.append('spain')
-		else:
-			kinds.append('unknown')
+		if t['forced'] or re.search(r'forced|forzad', name, re.I):
+			continue
+		kinds.append(sublang.kind(ietf, name, lang))
 	return kinds
 
 
@@ -249,19 +257,40 @@ def other_episode(name, season, episode):
 	return (int(s), int(e)) != (int(season), int(episode))
 
 
-def spanish_rows(api, tag):
-	"""a4k's Spanish results for the right episode, best first as a4k sorted them (exact-file matches lead)."""
-	rows = api.search({'languages': 'Spanish', 'preferredlanguage': 'Spanish'}) or []
-	rows = [r for r in rows if (r.get('lang') or '').lower().startswith('spanish')]
+def a4k_name(lang):
+	"""The language as a4k names it: its iso639 library's name, found by code ('lv' -> 'Latvian'; by Kodi's name
+	'Latvian, Lettish' or even 'Greek' it finds nothing, and a4k splits its language list at commas). Call after
+	search_api() (a4k's modules on the path)."""
+	if lang['name'] in ('Spanish', 'Portuguese (Brazil)'):  # a4k's own special case for the Brazilian one
+		return lang['name']
+	try:
+		from a4kSubtitles.lib.utils import get_lang_id
+		for code in [lang['iso1']] + sorted(c for c in lang['codes'] if len(c) == 3):
+			found = code and get_lang_id(code, xbmc.ENGLISH_NAME)
+			if found:
+				return found
+	except Exception as e:
+		log('a4k has no name for %s: %s' % (lang['name'], e), xbmc.LOGWARNING)
+	return re.split(r'[,;]', lang['name'])[0].strip()
+
+
+def language_rows(api, tag, lang=None):
+	"""a4k's results in the subtitle language for the right episode, best first as a4k sorted them (exact-file
+	matches lead)."""
+	lang = _lang(lang)
+	name = a4k_name(lang)
+	rows = api.search({'languages': name, 'preferredlanguage': name}) or []
+	same = (lambda l: l.startswith('spanish')) if name == 'Spanish' else (lambda l: l == name.lower())
+	rows = [r for r in rows if same((r.get('lang') or '').lower())]
 	meta = getattr(api, 'lumen_meta', {}) or {}
 	wrong = [r for r in rows if other_episode(r.get('name'), meta.get('season'), meta.get('episode'))]
 	rows = [r for r in rows if r not in wrong]
-	log('%s: %d Spanish results (%s)%s' % (tag, len(rows), ', '.join(sorted(set(r['service_name'] for r in rows))),
+	log('%s: %d %s results (%s)%s' % (tag, len(rows), name, ', '.join(sorted(set(r['service_name'] for r in rows))),
 	                                       ', %d for other episodes left out' % len(wrong) if wrong else ''))
 	return rows
 
 
-def download(api, row, tag, seen=None):
+def download(api, row, tag, seen=None, lang=None):
 	"""One a4k result downloaded and read: {kind, sync, text, ext, service, name}, or None (failed, not a subtitle,
 	or a duplicate of one in `seen`)."""
 	try:
@@ -285,66 +314,70 @@ def download(api, row, tag, seen=None):
 			return None
 		seen.add(digest)
 	ext = os.path.splitext(path)[1].lower() or '.srt'
-	return {'kind': classify(text, row.get('name')), 'sync': row.get('sync') == 'true', 'text': text,
+	return {'kind': classify(text, row.get('name'), lang), 'sync': row.get('sync') == 'true', 'text': text,
 	        'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
 	        'service': row['service_name'], 'name': row.get('name') or ''}
 
 
-def gather(api, rows, want, tag, tries=TRIES):
-	"""Download rows until `want` of the preferred Spanish are kept (or `tries` downloads); best first.
-	OpenSubtitles' small daily quota goes to its synced rows and to rows whose name says the preferred variant."""
-	hint = SPAIN_HINT if preferred() == 'spain' else LATAM_HINT
-	rows = sorted(rows, key=lambda r: (r.get('sync') != 'true', not hint.search(r.get('name') or '')))
+def gather(api, rows, want, tag, tries=TRIES, lang=None):
+	"""Download rows until `want` of the preferred kind are kept (or `tries` downloads); best first.
+	OpenSubtitles' small daily quota goes to its synced rows and to rows whose name says the preferred Spanish."""
+	lang = _lang(lang)
+	hint = sublang.hint(lang)
+	rows = sorted(rows, key=lambda r: (r.get('sync') != 'true', not (hint and hint.search(r.get('name') or ''))))
 	kept, seen, os_used, tried = [], set(), {}, 0
 	for row in rows:
-		if tried >= tries or sum(1 for k in kept if k['kind'] == preferred()) >= want:
+		if tried >= tries or sum(1 for k in kept if k['kind'] == preferred(lang)) >= want:
 			break
 		if row['service_name'].startswith('opensubtitles'):  # account and account-free modes: both have daily limits
 			if os_used.get(row['service_name'], 0) >= OS_BUDGET.get(row['service_name'], 2):
 				continue
 			os_used[row['service_name']] = os_used.get(row['service_name'], 0) + 1
 		tried += 1
-		got = download(api, row, tag, seen)
+		got = download(api, row, tag, seen, lang)
 		if got:
 			kept.append(got)
-	order = rank()
+	order = rank(lang)
 	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
 	return kept
 
 
-def fetch(profile, job, video):
-	"""Search, download, classify, keep the best WANT minus the Spanish tracks already inside the file. Returns the
-	number of Spanish subtitles available (inside + written)."""
-	inside = embedded_spanish(video)
+def fetch(profile, job, video, lang=None):
+	"""Search, download, classify, keep the best WANT minus the tracks in the subtitle language already inside the
+	file. Returns (kinds inside, details of the files written)."""
+	lang = _lang(lang)
+	inside = embedded(video, lang)
 	want = WANT - len(inside)
 	if inside:
-		log('%s: %d Spanish track(s) inside the file (%s)' % (job['id'], len(inside), ', '.join(inside)))
+		log('%s: %d %s track(s) inside the file (%s)' % (job['id'], len(inside), lang['name'], ', '.join(inside)))
 	if want <= 0:
-		return inside, write(video, [])
+		return inside, write(video, [], lang=lang)
 	api = search_api(video, describe(profile, job, os.path.basename(video)))
-	rows = spanish_rows(api, job['id'])
-	kept = gather(api, rows, want, job['id'])
+	rows = language_rows(api, job['id'], lang)
+	kept = gather(api, rows, want, job['id'], lang=lang)
 	kept = kept[:want]
-	details = write(video, kept, first_default=not any(k == preferred() for k in inside))
+	details = write(video, kept, first_default=not any(k == preferred(lang) for k in inside), lang=lang)
 	log('%s: kept %s' % (job['id'], ', '.join('%s%s/%s' % (k['kind'], '*' if k['sync'] else '', k['service']) for k in kept) or 'none'))
 	return inside, details
 
 
-def write(video, kept, first_default=True):
-	"""Replace the subtitles Lumen wrote earlier for this video with `kept` (UTF-8). Returns their details:
-	[{file, kind, sync, service}]."""
+def write(video, kept, first_default=True, lang=None):
+	"""Replace the subtitles Lumen wrote earlier for this video, in this language, with `kept` (UTF-8). Returns their
+	details: [{file, kind, sync, service}]."""
+	lang = _lang(lang)
 	base = os.path.splitext(video)[0]
-	for old in (read_marker(video) or {}).get('files', []):
+	for old in (read_marker(video, lang) or {}).get('files', []):
 		try:
 			os.remove(os.path.join(os.path.dirname(video), old))
 		except OSError:
 			pass
 	details, counts = [], {}
-	label = {'latam': 'Latino', 'unknown': 'Spanish', 'spain': 'Spain'}
+	label = {'latam': 'Latino', 'unknown': 'Spanish', 'spain': 'Spain'} if lang['name'] == 'Spanish' else {'unknown': lang['name']}
 	for i, k in enumerate(kept):
 		counts[k['kind']] = counts.get(k['kind'], 0) + 1
-		name = '%s %d%s' % (label[k['kind']], counts[k['kind']], ' synced' if k['sync'] else '')
-		path = '%s.%s.es%s%s' % (base, name, '.default' if i == 0 and first_default else '', k['ext'])
+		name = '%s %d%s' % (label.get(k['kind'], lang['name']), counts[k['kind']], ' synced' if k['sync'] else '')
+		name = re.sub(r'[\\/:*?"<>|.]', ' ', name)
+		path = '%s.%s.%s%s%s' % (base, name, lang['file'], '.default' if i == 0 and first_default else '', k['ext'])
 		with open(path + '.tmp', 'w', encoding='utf-8') as f:
 			f.write(k['text'])
 		os.replace(path + '.tmp', path)
@@ -352,16 +385,17 @@ def write(video, kept, first_default=True):
 	return details
 
 
-def save_marker(video, marker):
-	with open(marker_path(video) + '.tmp', 'w') as f:
+def save_marker(video, marker, lang=None):
+	path = marker_path(video, lang)
+	with open(path + '.tmp', 'w') as f:
 		json.dump(marker, f)
-	os.replace(marker_path(video) + '.tmp', marker_path(video))
+	os.replace(path + '.tmp', path)
 
 
 def run(params, profile):
 	"""action=subs&id=<job id>: fetch subtitles for a finished download; records the outcome in its marker:
-	{time, tries, count (Spanish subtitles available, built-in included), files, subs: [{file, kind, sync, service}],
-	 inside: [kinds of the built-in Spanish tracks], error, classifier}."""
+	{time, tries, count (subtitles in the language available, built-in included), files, subs: [{file, kind, sync,
+	 service}], inside: [kinds of the built-in tracks in the language], error, classifier, lang}."""
 	from lumen import downloads
 	job = downloads.index().get(params.get('id'))
 	if not job or job.get('status') != 'done':
@@ -369,17 +403,18 @@ def run(params, profile):
 	video = downloads.local_path(job)
 	if not os.path.exists(video):
 		return
-	old = read_marker(video) or {}
+	lang = _lang()
+	old = read_marker(video, lang) or {}
 	error = ''
 	try:
-		inside, details = fetch(profile, job, video)
+		inside, details = fetch(profile, job, video, lang)
 	except Exception as e:
 		import traceback
 		log('%s failed: %s\n%s' % (job['id'], e, traceback.format_exc()), xbmc.LOGWARNING)
 		error, inside, details = str(e), old.get('inside', []), old.get('subs', [])
 	save_marker(video, {'time': int(time.time()), 'tries': old.get('tries', 0) + 1, 'count': len(inside) + len(details),
 	                    'files': [d['file'] for d in details], 'subs': details, 'inside': inside, 'error': error,
-	                    'classifier': CLASSIFIER})
+	                    'classifier': CLASSIFIER, 'lang': lang['key']}, lang)
 
 
 def retry(params):
@@ -419,7 +454,7 @@ def reclassify(video):
 		             'ext': os.path.splitext(name)[1] or '.srt', 'service': services.get(name, '')})
 	order = rank()
 	kept.sort(key=lambda k: (order[k['kind']], not k['sync']))
-	inside = embedded_spanish(video)
+	inside = embedded(video)
 	details = write(video, kept, first_default=not any(k == preferred() for k in inside))
 	marker.update(files=[d['file'] for d in details], subs=details, inside=inside, count=len(inside) + len(details),
 	              classifier=CLASSIFIER)
@@ -488,13 +523,17 @@ def build_registry(jobs):
 	os.replace(REGISTRY + '.tmp', REGISTRY)
 
 
-def with_spanish():
-	"""Job ids whose file has at least one Spanish subtitle (fetched or built in): the cards' ES chip."""
+def with_subtitles():
+	"""{job id: chip text} for the files with at least one subtitle in the subtitle language (fetched or built in):
+	the cards' chip, LATAM / ESP / ES for Spanish (the best kind it has), else the language's code."""
 	try:
 		with open(REGISTRY) as f:
-			return {e['id'] for e in json.load(f).get('entries', []) if e.get('subs') or e.get('inside')}
+			entries = json.load(f).get('entries', [])
 	except (OSError, ValueError):
-		return set()
+		return {}
+	lang = _lang()
+	return {e['id']: sublang.chip([d.get('kind') for d in e.get('subs') or []] + list(e.get('inside') or []), lang)
+	        for e in entries if e.get('subs') or e.get('inside')}
 
 
 def entry(job_id):
@@ -518,15 +557,19 @@ def _when(ts):
 
 
 def label(e):
-	"""One line for the info pages, e.g. 'Spanish subtitles: 2 Latino · 1 Spain · 1 built-in'."""
+	"""One line for the info pages, e.g. 'Subtitles: 2 Latino · 1 Spain · 1 built-in'."""
 	from lumen.lang import t
 	if not e:
 		return ''
 	if e['state'] == 'waiting':
-		return t('Spanish subtitles: queued')
+		return t('Subtitles: queued')
 	if e['state'] == 'searching':
-		return t('Spanish subtitles: searching…')
-	names = {'latam': t('%d Latino'), 'spain': t('%d Spain'), 'unknown': t('%d Spanish')}
+		return t('Subtitles: searching…')
+	lang = _lang()
+	if lang['name'] == 'Spanish':
+		names = {'latam': t('%d Latino'), 'spain': t('%d Spain'), 'unknown': t('%d Spanish')}
+	else:
+		names = {k: '%d ' + sublang.shown(lang).replace('%', '%%') for k in ('latam', 'spain', 'unknown')}
 	parts = []
 	for kind in ('latam', 'unknown', 'spain'):
 		n = sum(1 for d in e['subs'] if d['kind'] == kind)
@@ -535,9 +578,9 @@ def label(e):
 	if e['inside']:
 		parts.append(t('1 built-in') if len(e['inside']) == 1 else t('%d built-in') % len(e['inside']))
 	if not parts:
-		text = t('No Spanish subtitles found')
+		text = t('No subtitles found in %s') % sublang.in_sentence(lang)
 		return text + ('  ·  ' + t('trying again %s') % _when(e['next_try']) if e['next_try'] else '')
-	text = t('Spanish subtitles: %s') % '  ·  '.join(parts)
+	text = t('Subtitles: %s') % '  ·  '.join(parts)
 	if e['state'] == 'partial' and e['next_try']:
 		text += '  ·  ' + t('more %s') % _when(e['next_try'])
 	return text
@@ -547,21 +590,20 @@ _running = {'id': None, 'video': None, 'since': 0}
 _hard_failures = {}
 
 
-def preferred():
-	"""Settings > Playback > Preferred Spanish (streams and downloads): 'latam' (default) or 'spain'."""
-	from lumen import config
-	return 'spain' if config.skin_bool('lumen_subs_spain') else 'latam'
+def preferred(lang=None):
+	"""The kind to pick first (sublang.preferred): the chosen Spanish, or 'unknown' for any other language."""
+	return sublang.preferred(_lang(lang))
 
 
-def rank():
-	return {'spain': 0, 'unknown': 1, 'latam': 2} if preferred() == 'spain' else {'latam': 0, 'unknown': 1, 'spain': 2}
+def rank(lang=None):
+	return sublang.rank(_lang(lang))
 
 
 def enabled():
-	"""Settings > Downloads: fetch Spanish subtitles for finished downloads (on unless switched off; only with
-	Kodi in Spanish)."""
-	from lumen import config, lang
-	return lang.spanish() and not config.skin_bool('lumen_subs_off')
+	"""Settings > Downloads: fetch subtitles for finished downloads (on unless switched off, with a language set and
+	a4kSubtitles)."""
+	from lumen import config
+	return bool(sublang.current()) and not config.skin_bool('lumen_subs_off') and sublang.a4k()
 
 
 def service_tick(playing):
@@ -596,7 +638,7 @@ def _tick(jobs, playing):
 		if not os.path.exists(video):
 			continue
 		marker = read_marker(video)
-		if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER:
+		if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER and _lang()['name'] == 'Spanish':
 			try:
 				reclassify(video)
 			except Exception as e:

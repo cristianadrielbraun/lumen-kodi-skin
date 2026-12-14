@@ -217,7 +217,7 @@ def episodes(profile, tmdb_id, season):
 	from lumen import downloads
 	dls = downloads.index()
 	from lumen import subs
-	subs_es = subs.with_spanish()
+	subs_es = subs.with_subtitles()
 	aired = sum(1 for e in data.get('episodes') or [] if e.get('air_date') and e['air_date'] <= today)
 	downloads.publish_season(tmdb_id, season, aired)
 	items = []
@@ -253,5 +253,6 @@ def episodes(profile, tmdb_id, season):
 			li.setProperty('download', 'downloading' if dl['status'] == 'relink' else dl['status'])
 			if dl['status'] == 'done' and dl['id'] in subs_es:
 				li.setProperty('subs_es', '1')
+				li.setProperty('subs_code', subs_es[dl['id']])
 		items.append((_pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), li, False))
 	return items

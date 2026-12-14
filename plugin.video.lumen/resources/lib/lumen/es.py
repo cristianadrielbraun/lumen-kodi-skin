@@ -8,6 +8,10 @@ the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb
 ES = {
 	# ---- row titles (config.BUILTIN, Continue Watching, resources/widgets.json, sources.because_widget) ----------
 	'Continue Watching': 'Seguir viendo',
+	"Sign in to MDBList in POV's settings to see this list.": 'Inicia sesión en MDBList en los ajustes de POV para ver esta lista.',
+	'The server answered with error %d.': 'El servidor respondió con el error %d.',
+	"No connection. Try again in a moment.": 'Sin conexión. Vuelve a intentarlo en un momento.',
+	"Lumen couldn't load this page.": 'Lumen no pudo cargar esta página.',
 	"Most of Lumen's rows come from your MDBList account. Sign in to MDBList in POV's settings (My Lists > MDBList) and they fill in.":
 		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en MDBList en los ajustes de POV (My Lists > MDBList) y se llenan.',
 	'My List': 'Mi lista',
@@ -239,17 +243,17 @@ ES = {
 	'Delete all %d downloaded movies (%s) from the disk?': '¿Eliminar del disco las %d películas descargadas (%s)?',
 	'Delete the %d downloaded (%s)': 'Eliminar los %d descargados (%s)',
 
-	# ---- subs.py: Spanish subtitles of downloads ------------------------------------------------------------------
+	# ---- subs.py: subtitles of downloads --------------------------------------------------------------------------
+	'Subtitles: queued': 'Subtítulos: en cola',
+	'Subtitles: searching…': 'Subtítulos: buscando…',
+	'Subtitles: %s': 'Subtítulos: %s',
+	'No subtitles found in %s': 'No se encontraron subtítulos en %s',
 	'Looking for more subtitles': 'Buscando más subtítulos',
-	'Spanish subtitles: queued': 'Subtítulos en español: en cola',
-	'Spanish subtitles: searching…': 'Subtítulos en español: buscando…',
-	'Spanish subtitles: %s': 'Subtítulos en español: %s',
 	'%d Latino': '%d latino',
 	'%d Spain': '%d de España',
 	'%d Spanish': '%d en español',
 	'1 built-in': '1 integrado',
 	'%d built-in': '%d integrados',
-	'No Spanish subtitles found': 'No se encontraron subtítulos en español',
 	'trying again %s': 'nuevo intento %s',
 	'more %s': 'más %s',
 	'within the hour': 'dentro de una hora',
@@ -258,14 +262,13 @@ ES = {
 	'in %d days': 'en %d días',
 
 	# ---- probe.py: what is inside a source ------------------------------------------------------------------------
-	'Spanish subtitles': 'Subtítulos en español',
-	'Only forced Spanish subtitles': 'Solo subtítulos forzados en español',
-	'No Spanish subtitles': 'Sin subtítulos en español',
+	'Subtitles in %s': 'Subtítulos en %s',
+	'Only forced subtitles in %s': 'Solo subtítulos forzados en %s',
+	'No subtitles in %s': 'Sin subtítulos en %s',
+	'Subtitles in %s inside: %d': 'Subtítulos en %s incluidos: %d',
+	'Only forced subtitles in %s inside': 'Solo incluye subtítulos forzados en %s',
+	'No subtitles in %s inside': 'No incluye subtítulos en %s',
 	'No subtitles inside': 'Sin subtítulos incluidos',
-	'Spanish subtitles inside: %d': 'Subtítulos en español incluidos: %d',
-	'Only forced Spanish subtitles inside': 'Solo incluye subtítulos forzados en español',
-	'No Spanish subtitles inside': 'No incluye subtítulos en español',
-	'Spanish:': 'Español:',
 	'%s, forced': '%s, forzados',
 	'This file has no subtitles inside.': 'Este archivo no incluye subtítulos.',
 	'Other subtitles: %s': 'Otros subtítulos: %s',
@@ -330,6 +333,39 @@ ES = {
 	'Basque': 'Euskera',
 	'Galician': 'Gallego',
 	'Unknown': 'Desconocido',
+	# the rest of Kodi's languages (Settings > Playback > Subtitle language)
+	'Spanish (Latin America)': 'Español (Latinoamérica)', 'Spanish (Spain)': 'Español (España)',
+	'Spanish (Mexico)': 'Español (México)', 'Portuguese (Brazil)': 'Portugués (Brasil)',
+	'Abkhazian': 'Abjasio', 'Afar': 'Afar', 'Afrikaans': 'Afrikáans', 'Akan': 'Akan', 'Albanian': 'Albanés',
+	'Amharic': 'Amárico', 'Aragonese': 'Aragonés', 'Armenian': 'Armenio', 'Assamese': 'Asamés', 'Avaric': 'Avar',
+	'Avestan': 'Avéstico', 'Aymara': 'Aimara', 'Azerbaijani': 'Azerí', 'Bambara': 'Bambara', 'Bashkir': 'Baskir',
+	'Belarusian': 'Bielorruso', 'Bengali; Bangla': 'Bengalí', 'Bihari': 'Bihari', 'Bislama': 'Bislama',
+	'Bosnian': 'Bosnio', 'Breton': 'Bretón', 'Burmese': 'Birmano', 'Chamorro': 'Chamorro', 'Chechen': 'Checheno',
+	'Chichewa': 'Chichewa', 'Church Slavic': 'Eslavo eclesiástico', 'Chuvash': 'Chuvasio', 'Cornish': 'Córnico',
+	'Corsican': 'Corso', 'Cree': 'Cree', 'Dhivehi': 'Divehi', 'Dzongkha': 'Dzongkha', 'Esperanto': 'Esperanto',
+	'Ewe': 'Ewe', 'Faroese': 'Feroés', 'Fijian': 'Fiyiano', 'Fulah': 'Fula', 'Ganda': 'Luganda', 'Georgian': 'Georgiano',
+	'Guarani': 'Guaraní', 'Gujarati': 'Guyaratí', 'Haitian': 'Criollo haitiano', 'Hausa': 'Hausa', 'Herero': 'Herero',
+	'Hiri Motu': 'Hiri motu', 'Ido': 'Ido', 'Igbo': 'Igbo', 'Interlingua': 'Interlingua', 'Interlingue': 'Interlingue',
+	'Inuktitut': 'Inuktitut', 'Inupiat': 'Iñupiaq', 'Irish': 'Irlandés', 'Javanese': 'Javanés',
+	'Kalaallisut': 'Groenlandés', 'Kannada': 'Canarés', 'Kanuri': 'Kanuri', 'Kashmiri': 'Cachemiro', 'Kazakh': 'Kazajo',
+	'Khmer': 'Jemer', 'Kikuyu': 'Kikuyu', 'Kinyarwanda': 'Kinyarwanda', 'Kirghiz': 'Kirguís', 'Kirundi': 'Kirundi',
+	'Komi': 'Komi', 'Kongo': 'Kikongo', 'Kuanyama': 'Kuanyama', 'Kurdish': 'Kurdo', 'Lao': 'Lao', 'Latin': 'Latín',
+	'Latvian, Lettish': 'Letón', 'Limburgan': 'Limburgués', 'Lingala': 'Lingala', 'Luba-Katanga': 'Luba-katanga',
+	'Luxembourgish': 'Luxemburgués', 'Macedonian': 'Macedonio', 'Malagasy': 'Malgache', 'Malayalam': 'Malayalam',
+	'Maltese': 'Maltés', 'Manx': 'Manés', 'Maori': 'Maorí', 'Marathi': 'Maratí', 'Marshallese': 'Marshalés',
+	'Mongolian': 'Mongol', 'Nauru': 'Nauruano', 'Navajo': 'Navajo', 'Ndebele, North': 'Ndebele del norte',
+	'Ndebele, South': 'Ndebele del sur', 'Ndonga': 'Ndonga', 'Nepali': 'Nepalí', 'Northern Sami': 'Sami septentrional',
+	'Norwegian Bokmål': 'Noruego bokmål', 'Norwegian Nynorsk': 'Noruego nynorsk', 'Occitan': 'Occitano',
+	'Ojibwa': 'Ojibwa', 'Oriya': 'Oriya', 'Oromo': 'Oromo', 'Ossetic': 'Osético', 'Pali': 'Pali',
+	'Pashto, Pushto': 'Pastún', 'Punjabi': 'Panyabí', 'Quechua': 'Quechua', 'Romansh': 'Romanche', 'Samoan': 'Samoano',
+	'Sangho': 'Sango', 'Sanskrit': 'Sánscrito', 'Sardinian': 'Sardo', 'Scottish Gaelic': 'Gaélico escocés',
+	'Serbo-Croatian': 'Serbocroata', 'Sesotho': 'Sesoto', 'Shona': 'Shona', 'Sichuan Yi': 'Yi de Sichuan',
+	'Sindhi': 'Sindi', 'Sinhalese': 'Cingalés', 'Somali': 'Somalí', 'Sundanese': 'Sundanés', 'Swahili': 'Suajili',
+	'Swati': 'Suazi', 'Tagalog': 'Tagalo', 'Tahitian': 'Tahitiano', 'Tajik': 'Tayiko', 'Tatar': 'Tártaro',
+	'Tibetan': 'Tibetano', 'Tigrinya': 'Tigriña', 'Tonga': 'Tongano', 'Tsonga': 'Tsonga', 'Tswana': 'Setsuana',
+	'Turkmen': 'Turcomano', 'Twi': 'Twi', 'Uighur': 'Uigur', 'Urdu': 'Urdu', 'Uzbek': 'Uzbeko', 'Venda': 'Venda',
+	'Volapuk': 'Volapük', 'Walloon': 'Valón', 'Welsh': 'Galés', 'Western Frisian': 'Frisón occidental', 'Wolof': 'Wólof',
+	'Xhosa': 'Xhosa', 'Yiddish': 'Ídish', 'Yoruba': 'Yoruba', 'Zhuang': 'Zhuang', 'Zulu': 'Zulú',
 
 	# ---- sourcelist.py: Lumen's source list -----------------------------------------------------------------------
 	'1 source': '1 fuente',
@@ -391,7 +427,6 @@ ES = {
 	"Can't check this source": 'No se puede revisar esta fuente',
 	'No link for it: it may no longer be available.': 'No hay enlace: puede que ya no esté disponible.',
 	'The check failed (details in the log).': 'La revisión falló (detalles en el registro).',
-	'CHECK SPANISH SUBTITLES': 'REVISAR SUBTÍTULOS EN ESPAÑOL',
 	'This source is a single episode.[CR]Pick a season or complete-series pack.': 'Esta fuente es un solo episodio.[CR]Elige un paquete de temporada o de la serie completa.',
 	'No episodes of season %d found in this source.[CR]Pick another pack.': 'No hay episodios de la temporada %d en esta fuente.[CR]Elige otro paquete.',
 	# ---- upnext.py: the Up Next card ----------------------------------------------------------------------------
@@ -402,7 +437,7 @@ ES = {
 	'Downloaded': 'Descargado',
 	'Skip intro': 'Saltar intro',
 	'Skip recap': 'Saltar resumen',
-	# ---- releases.py / sourcelist.py: the release that last had Spanish subtitles ----------------------------------
+	# ---- releases.py / sourcelist.py: the release that last had subtitles in the language --------------------------
 	'Same release as last episode': 'Misma versión que el episodio anterior',
 	# ---- streamsubs.py: subtitles found online, and the subtitles panel ------------------------------------------
 	'Unknown language': 'Idioma desconocido',
@@ -414,7 +449,6 @@ ES = {
 	'No name': 'Sin nombre',
 	'Online': 'En línea',
 	'Off': 'Desactivados',
-	'Spanish subtitles from your a4kSubtitles services': 'Subtítulos en español de tus servicios de a4kSubtitles',
 	'Nothing found online': 'No se encontró nada en línea',
 	'Searching…': 'Buscando…',
 	'Downloading…': 'Descargando…',
@@ -447,4 +481,13 @@ ES = {
 	'Choose another source': 'Elige otra fuente',
 	'Didn\'t work a moment ago': 'No funcionó hace un momento',
 	'the debrid service': 'el servicio de debrid',
+
+	# ---- sublang.py: Settings > Playback > Subtitle language -------------------------------------------------------
+	'Subtitle language': 'Idioma de subtítulos',
+	"Follow Kodi's setting": 'Seguir el ajuste de Kodi',
+	"Kodi's setting": 'Ajuste de Kodi',
+	'None': 'Ninguno',
+	'Subtitles': 'Subtítulos',
+	'Subtitles in %s from your a4kSubtitles services': 'Subtítulos en %s de tus servicios de a4kSubtitles',
+	'CHECK SUBTITLES': 'REVISAR SUBTÍTULOS',
 }

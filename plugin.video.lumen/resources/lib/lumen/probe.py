@@ -1,8 +1,8 @@
 """What is inside a source before playing it: the track list of a remote MKV or MP4, read with a few range requests.
 
-Called from POV's source list ("Check Spanish subtitles" in a source's context menu, see povpatch.py): POV resolves
-the link as it would to play it, then report(link) reads only the file's header and describes the subtitle and audio
-tracks with the Spanish ones first.
+Called from Lumen's source list (sourcelist.py) and POV's ("Check subtitles" in a source's context menu, see
+povpatch.py): POV resolves the link as it would to play it, then report(link) reads only the file's header and
+describes the subtitle and audio tracks with the ones in the subtitle language (sublang.py) first.
   MKV: the EBML header (Segment > SeekHead / Tracks), usually within the first megabyte.
   MP4: the moov box (trak > tkhd, mdia > mdhd / hdlr / elng, stsd). Files made for streaming keep it at the start;
        others after the media data, which the first megabyte's box sizes point to: one more read, of moov alone.
@@ -12,8 +12,7 @@ tracks with the Spanish ones first.
 import re
 from urllib.request import Request, urlopen
 
-from lumen import lang
-from lumen.subs import LATAM_HINT, SPAIN_HINT
+from lumen import lang, sublang
 
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 FIRST = 1 << 20
@@ -35,7 +34,6 @@ LANGS2 = {'en': 'eng', 'es': 'spa', 'fr': 'fre', 'de': 'ger', 'it': 'ita', 'pt':
           'zh': 'chi', 'ko': 'kor', 'ar': 'ara', 'pl': 'pol', 'nl': 'dut', 'sv': 'swe', 'no': 'nor', 'nb': 'nor',
           'da': 'dan', 'fi': 'fin', 'tr': 'tur', 'el': 'gre', 'he': 'heb', 'cs': 'cze', 'hu': 'hun', 'ro': 'rum',
           'uk': 'ukr', 'th': 'tha', 'vi': 'vie', 'id': 'ind', 'ca': 'cat', 'hi': 'hin'}
-LATAM_TAGS = ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve')
 
 
 class NotMkv(Exception):  # a format with no track list reader (AVI, ...)
@@ -319,18 +317,33 @@ def lang_name(t):
 	return LANGS.get(code or t['lang'], LANGS.get(LANGS2.get(t['lang'], ''), t['lang'] or 'Unknown'))
 
 
-def is_spanish(t):
-	return (t['lang'] in ('spa', 'es', 'esp') or t['ietf'].lower().startswith('es')
-	        or bool(re.search(r'espa[nñ]ol|spanish|latino|castellano', t['name'], re.I)))
+def _lang():
+	return sublang.current() or sublang.make(sublang.DEFAULT)
+
+
+def in_language(t, lg=None):
+	"""Is the track in the subtitle language? (its IETF tag, its 3-letter code or its name)"""
+	lg = lg or _lang()
+	return sublang.matches(t['ietf'], t['name'], lg) or sublang.matches(t['lang'], '', lg)
+
+
+KIND_WORD = {'latam': 'Latino', 'spain': 'Spain', 'unknown': 'Spanish'}
 
 
 def spanish_kind(t):
-	ietf = t['ietf'].lower()
-	if ietf in LATAM_TAGS or LATAM_HINT.search(t['name']):
-		return 'Latino'
-	if ietf == 'es-es' or SPAIN_HINT.search(t['name']):
-		return 'Spain'
-	return 'Spanish'
+	"""'Latino' | 'Spain' | 'Spanish' (Spanish tracks)."""
+	return KIND_WORD[sublang.kind(t['ietf'], t['name'], sublang.make(sublang.LATAM))]
+
+
+def track_kind(t, lg=None):
+	"""What to call a track in the subtitle language: Latino / Spain / Spanish, or the language's name."""
+	lg = lg or _lang()
+	return spanish_kind(t) if lg['name'] == 'Spanish' else sublang.shown(lg)
+
+
+def _name(lg):
+	"""The language in a sentence: Spanish (its two kinds are listed apart), else as Kodi names it."""
+	return sublang.in_sentence(sublang.make('Spanish') if lg['name'] == 'Spanish' else lg)
 
 
 def is_forced(t):
@@ -359,7 +372,7 @@ CHANNELS = {1: 'mono', 2: '2.0', 3: '2.1', 6: '5.1', 7: '6.1', 8: '7.1'}
 
 
 def _audio_label(t):
-	if is_spanish(t) and spanish_kind(t) != 'Spanish':
+	if sublang.matches(t['ietf'] or t['lang'], t['name'], sublang.make(sublang.LATAM)) and spanish_kind(t) != 'Spanish':
 		label = lang.t('Spanish (%s)') % lang.t(spanish_kind(t))
 	else:
 		label = _label(t)
@@ -368,43 +381,50 @@ def _audio_label(t):
 
 
 def facts(all_tracks):
-	"""{state: 'yes' | 'forced' | 'no', heading, spanish (kinds), other, audio} for the source list's panel."""
+	"""{state: 'yes' | 'forced' | 'no', heading, count, kinds, other, audio} for the source list's panel; about the
+	subtitle language (sublang.py)."""
+	lg = _lang()
 	subs = [t for t in all_tracks if t['type'] == 17]
 	audio = [t for t in all_tracks if t['type'] == 2]
-	spanish = [t for t in subs if is_spanish(t)]
-	full = [t for t in spanish if not is_forced(t)]
+	mine = [t for t in subs if in_language(t, lg)]
+	full = [t for t in mine if not is_forced(t)]
 	kinds = []
 	for t in full:
-		if spanish_kind(t) not in kinds:
-			kinds.append(spanish_kind(t))
+		if track_kind(t, lg) not in kinds:
+			kinds.append(track_kind(t, lg))
+	name = _name(lg)
 	if full:
 		state = 'yes'
-		heading = lang.t('Spanish subtitles: %s') % ', '.join(lang.t(k) for k in kinds) if kinds != ['Spanish'] else lang.t('Spanish subtitles')
-	elif spanish:
-		state, heading = 'forced', lang.t('Only forced Spanish subtitles')
+		heading = lang.t('Subtitles in %s') % name
+		if lg['name'] == 'Spanish' and kinds != ['Spanish']:
+			heading = '%s: %s' % (heading, ', '.join(lang.t(k) for k in kinds))
+	elif mine:
+		state, heading = 'forced', lang.t('Only forced subtitles in %s') % name
 	else:
-		state, heading = 'no', lang.t('No Spanish subtitles')
-	others = [_label(t) for t in subs if t not in spanish]
-	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds,
+		state, heading = 'no', lang.t('No subtitles in %s') % name
+	others = [_label(t) for t in subs if t not in mine]
+	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds, 'code': sublang.chip(kinds, lg),
 	        'other': _short_list(others) if others else ('' if subs else lang.t('No subtitles inside')),
 	        'audio': _short_list([_audio_label(t) for t in audio], 5)}
 
 
 def describe(all_tracks):
-	"""(heading, text, has full Spanish subtitles) for a dialog."""
+	"""(heading, text, has full subtitles in the subtitle language) for a dialog."""
+	lg = _lang()
 	f = facts(all_tracks)
 	subs = [t for t in all_tracks if t['type'] == 17]
-	spanish = [t for t in subs if is_spanish(t)]
+	mine = [t for t in subs if in_language(t, lg)]
+	name = _name(lg)
 	lines = []
 	if f['count']:
-		heading = lang.t('Spanish subtitles inside: %d') % f['count']
-	elif spanish:
-		heading = lang.t('Only forced Spanish subtitles inside')
+		heading = lang.t('Subtitles in %s inside: %d') % (name, f['count'])
+	elif mine:
+		heading = lang.t('Only forced subtitles in %s inside') % name
 	else:
-		heading = lang.t('No Spanish subtitles inside')
-	if spanish:
-		kinds = ' · '.join((lang.t('%s, forced') if is_forced(t) else '%s') % lang.t(spanish_kind(t)) for t in spanish)
-		lines.append('[B]%s[/B] %s' % (lang.t('Spanish:'), kinds))
+		heading = lang.t('No subtitles in %s inside') % name
+	if mine:
+		kinds = ' · '.join((lang.t('%s, forced') if is_forced(t) else '%s') % lang.t(track_kind(t, lg)) for t in mine)
+		lines.append('[B]%s:[/B] %s' % (name[:1].upper() + name[1:], kinds))
 	if f['other'] in ('No subtitles inside', lang.t('No subtitles inside')):
 		lines.append(lang.t('This file has no subtitles inside.'))
 	elif f['other']:
@@ -427,7 +447,7 @@ def check(url, headers=None):
 
 
 def report(url, headers=None):
-	"""(heading, text, has full Spanish subtitles) for the file at url; never raises."""
+	"""(heading, text, has full subtitles in the subtitle language) for the file at url; never raises."""
 	try:
 		return describe(tracks(url, headers))
 	except NotMkv as e:

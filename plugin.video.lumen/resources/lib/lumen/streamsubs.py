@@ -1,18 +1,19 @@
-"""Spanish subtitles while playing: found online for streams that have none inside, and Lumen's subtitles panel.
+"""Subtitles while playing, in the subtitle language (sublang.py): found online for streams that have none inside,
+and Lumen's subtitles panel.
 
 The engine is a4kSubtitles (its provider code and the accounts set up in it), through subs.py: search_api(),
-spanish_rows(), gather(), download(). Lumen decides what to search for and which result to use, and shows them.
+language_rows(), gather(), download(). Lumen decides what to search for and which result to use, and shows them.
 
-  action=stream_subs (from tracks.py when a stream starts with no Spanish subtitles and the audio isn't Spanish):
-      searches, downloads up to a few candidates (the preferred Spanish variant first, told apart by the text) and
-      turns on the best. Setting: Playback > Find Spanish subtitles online (lumen_streamsubs_off).
+  action=stream_subs (from tracks.py when a stream starts with no subtitles in the language and the audio is in
+      another): searches, downloads up to a few candidates (for Spanish, the preferred variant first, told apart by
+      the text) and turns on the best. Setting: Playback > Find subtitles online (lumen_streamsubs_off).
   action=subtitles (the player's Download subtitles button): the panel, only for downloads (the video's own tracks
       are in the player's Subtitles popover, osdtracks.py). It searches at once; a result is downloaded, sorted
       (Latino / Castellano), saved and turned on. "Sync and style" opens Kodi's own subtitle settings (delay, size...).
 
 Subtitles found for a title are kept in special://temp/lumen-subs/<title>/ for KEEP_DAYS, named so Kodi lists them
-as "Latino", "Castellano" or "Español" (Kodi shows "<name> (External)", language Spanish), with index.json:
-[{file, kind, sync, service, name}], best first. Watching the same title again puts them all back in the player's
+as "Latino", "Castellano" or "Español" (Kodi shows "<name> (External)", language Spanish), or by the language's own
+name ("Français (SubDL)"), with index.json: [{file, kind, sync, service, name, lang}], best first. Watching the same title again puts them all back in the player's
 list (reload(), from tracks.py), and auto() uses them without searching.
 """
 import json
@@ -27,7 +28,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import subs
+from lumen import sublang, subs
 from lumen.lang import t
 
 XML = 'script-lumen-subtitles.xml'
@@ -45,9 +46,19 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	"""Settings > Playback: find Spanish subtitles online (only with Kodi in Spanish)."""
-	from lumen import config, lang
-	return lang.spanish() and not config.skin_bool('lumen_streamsubs_off')
+	"""Settings > Playback: find subtitles online (on unless switched off, with a language set and a4kSubtitles)."""
+	from lumen import config
+	return bool(sublang.current()) and not config.skin_bool('lumen_streamsubs_off') and sublang.a4k()
+
+
+def _lang():
+	return sublang.current() or sublang.make(sublang.DEFAULT)
+
+
+def kind_label(kind, lang=None):
+	"""How a subtitle of this kind is named: Latino / Castellano / Español, or the language's own name."""
+	lang = lang or _lang()
+	return LABEL.get(kind, 'Español') if lang['name'] == 'Spanish' else sublang.shown(lang)
 
 
 def _key(play):
@@ -70,15 +81,17 @@ def _prune():
 		pass
 
 
-def known(play):
-	"""The subtitles found earlier for this title, best first: [{file (full path), kind, sync, service, name}]."""
+def known(play, every=False):
+	"""The subtitles found earlier for this title in the subtitle language (every: in any), best first:
+	[{file (full path), kind, sync, service, name, lang}]."""
 	folder = _folder(play)
 	try:
 		with open(os.path.join(folder, 'index.json'), encoding='utf-8') as f:
 			entries = json.load(f)
 	except (OSError, ValueError):
 		return []
-	found = [dict(e, file=os.path.join(folder, e['file'])) for e in entries if os.path.exists(os.path.join(folder, e['file']))]
+	found = [dict(e, file=os.path.join(folder, e['file'])) for e in entries if os.path.exists(os.path.join(folder, e['file']))
+	         and (every or e.get('lang', 'Spanish') == _lang()['name'])]
 	order = subs.rank()
 	return sorted(found, key=lambda e: (order.get(e['kind'], 1), not e.get('sync')))
 
@@ -87,13 +100,15 @@ def save(play, got):
 	"""Write one downloaded subtitle (subs.download()'s dict) into the title's folder; returns its index entry."""
 	folder = _folder(play)
 	os.makedirs(folder, exist_ok=True)
-	entries = [dict(e, file=os.path.basename(e['file'])) for e in known(play)]
-	same = sum(1 for e in entries if e['kind'] == got['kind'])
-	name = LABEL[got['kind']] + (' %d' % (same + 1) if same else '') + ' (%s)' % SERVICES.get(got['service'], got['service'])
-	name = re.sub(r'[\\/:*?"<>|.]', ' ', name) + '.es' + got['ext']
+	lang = _lang()
+	entries = [dict(e, file=os.path.basename(e['file'])) for e in known(play, every=True)]
+	same = sum(1 for e in entries if e['kind'] == got['kind'] and e.get('lang', 'Spanish') == lang['name'])
+	name = kind_label(got['kind'], lang) + (' %d' % (same + 1) if same else '') + ' (%s)' % SERVICES.get(got['service'], got['service'])
+	name = re.sub(r'[\\/:*?"<>|.]', ' ', name) + '.' + lang['file'] + got['ext']
 	with open(os.path.join(folder, name), 'w', encoding='utf-8') as f:
 		f.write(got['text'])
-	entry = {'file': name, 'kind': got['kind'], 'sync': got['sync'], 'service': got['service'], 'name': got['name']}
+	entry = {'file': name, 'kind': got['kind'], 'sync': got['sync'], 'service': got['service'], 'name': got['name'],
+	         'lang': lang['name']}
 	entries.append(entry)
 	with open(os.path.join(folder, 'index.json'), 'w', encoding='utf-8') as f:
 		json.dump(entries, f)
@@ -134,7 +149,7 @@ def strip_external(name):
 def _kodi_name(path):
 	"""The name Kodi lists a subtitle file under: "Latino (SubDL).es.srt" -> "Latino (SubDL)"."""
 	stem = os.path.splitext(os.path.basename(path))[0]
-	return stem[:-3] if stem.endswith('.es') else stem
+	return re.sub(r'\.[a-z]{2,3}$', '', stem)
 
 
 def _loaded(entry, tracks_list):
@@ -151,7 +166,7 @@ def reload(play):
 	"""When a title starts: put the subtitles saved for it (downloaded from the panel, or found by auto()) back in
 	the player's list, leaving the one chosen as it was. Kodi's setSubtitles() also turns the file on, so the choice
 	is put back afterwards."""
-	found = known(play)
+	found = known(play, every=True)
 	if not found:
 		return
 	from lumen import tracks
@@ -184,15 +199,15 @@ def turn_on(entry, quiet=False):
 	else:  # already in the list (reload()): no second copy
 		player.setSubtitleStream(index)
 	player.showSubtitles(True)
-	label = '%s · %s' % (LABEL.get(entry['kind'], 'Español'), SERVICES.get(entry['service'], entry['service']))
+	label = '%s · %s' % (kind_label(entry['kind']), SERVICES.get(entry['service'], entry['service']))
 	log('turned on %s (%s)' % (os.path.basename(entry['file']), entry.get('name') or ''))
 	if not quiet:
-		xbmcgui.Dialog().notification(t('Spanish subtitles'), label, xbmcgui.NOTIFICATION_INFO, 3500, False)
+		xbmcgui.Dialog().notification(t('Subtitles'), label, xbmcgui.NOTIFICATION_INFO, 3500, False)
 
 
 def auto(params):
-	"""action=stream_subs&media=&tmdb=&season=&episode=&name=: the stream that just started has no Spanish
-	subtitles; find some and turn on the best."""
+	"""action=stream_subs&media=&tmdb=&season=&episode=&name=: the stream that just started has no subtitles in the
+	language; find some and turn on the best."""
 	if not enabled():
 		return
 	playing = _playing()
@@ -208,7 +223,7 @@ def auto(params):
 	else:
 		try:
 			api = _api(params, playing)
-			kept = subs.gather(api, subs.spanish_rows(api, tag), 1, tag, tries=AUTO_TRIES)
+			kept = subs.gather(api, subs.language_rows(api, tag), 1, tag, tries=AUTO_TRIES)
 		except Exception as e:
 			log('%s: search failed: %s' % (tag, e), xbmc.LOGWARNING)
 			return
@@ -216,7 +231,7 @@ def auto(params):
 			save(play, got)
 		found = known(play)
 	if not found:
-		log('%s: no Spanish subtitles found' % tag)
+		log('%s: no %s subtitles found' % (tag, _lang()['name']))
 		return
 	if _playing() != playing:  # the user moved on while we searched
 		return
@@ -254,9 +269,8 @@ def _language_name(code):
 def _track_row(track, active):
 	from lumen import tracks
 	name, external = strip_external(track['name'])
-	spanish = tracks._spanish(track)
-	if spanish:
-		kind = LABEL[tracks._kind(track)] if not track['forced'] else _language_name('es')
+	if tracks._in_language(track):
+		kind = kind_label(tracks._kind(track)) if not track['forced'] else _language_name(track['language'])
 		l1 = name if name and kind.lower() in name.lower() else ' · '.join(p for p in (kind, name) if p)
 	else:
 		l1 = ' · '.join(p for p in (_language_name(track['language']), name) if p)
@@ -270,7 +284,9 @@ def _track_row(track, active):
 
 
 def _result_row(r):
-	hint = 'latam' if subs.LATAM_HINT.search(r.get('name') or '') else 'spain' if subs.SPAIN_HINT.search(r.get('name') or '') else ''
+	spanish = _lang()['name'] == 'Spanish'
+	name = r.get('name') or ''
+	hint = '' if not spanish else 'latam' if sublang.LATAM_HINT.search(name) else 'spain' if sublang.SPAIN_HINT.search(name) else ''
 	l2 = [SERVICES.get(r['service_name'], r['service_name'])]
 	if r.get('sync') == 'true':
 		l2.append(t('Made for this file'))
@@ -302,7 +318,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 
 	def _fill(self, keep=None):
 		"""Only what can be downloaded: the online results (a placeholder row while searching)."""
-		online = t('Spanish subtitles from your a4kSubtitles services')
+		online = t('Subtitles in %s from your a4kSubtitles services') % sublang.in_sentence(_lang())
 		if self.results is None:
 			rows = [{'kind': 'none', 'l1': t('Searching…'), 'l2': online, 'section': t('Online')}]
 		elif not self.results:
@@ -351,7 +367,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 	def _search_thread(self):
 		try:
 			self.api = _api(self.params, self.playing)
-			self.results = subs.spanish_rows(self.api, _key(self.play))
+			self.results = subs.language_rows(self.api, _key(self.play))
 		except Exception as e:
 			log('search failed: %s' % e, xbmc.LOGWARNING)
 			self.results = []

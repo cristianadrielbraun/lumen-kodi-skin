@@ -189,7 +189,7 @@ position dot grows.
 					<control type="radiobutton" id="70051">
 						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_subsdl.png" /></include>
 						<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subtitles&amp;search=1)</onclick>
-						<visible>!VideoPlayer.Content(LiveTV) + System.AddonIsEnabled(plugin.video.lumen) + String.StartsWith(System.Language,Spanish)</visible>
+						<visible>!VideoPlayer.Content(LiveTV) + System.AddonIsEnabled(plugin.video.lumen) + System.AddonIsEnabled(service.subtitles.a4ksubtitles) + !String.IsEmpty(Window(Home).Property(lumen.subs.code))</visible>
 					</control>
 					<control type="radiobutton" id="70043">
 						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_info.png" /></include>

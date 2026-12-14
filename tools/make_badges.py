@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Download state badges for the cards (skin.lumen/media/lumen/dl_*.png) and the Spanish subtitles chip
-(subs_es.png, white with a dark "ES", shown next to them): drawn at 4x and downsampled.
+"""Download state badges for the cards (skin.lumen/media/lumen/dl_*.png) and the subtitles chip
+(subs_chip.png, white, the skin writes the language's code on it, shown next to them): drawn at 4x and downsampled.
 done: green + arrow into tray, downloading: blue + arrow (pulses in the skin), queued: dark + outline + clock,
 failed: red + "!"."""
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
 SIZE, K = 88, 4
@@ -64,13 +64,11 @@ c, w = S // 2, 10 * K
 d.rounded_rectangle((c - w // 2, 20 * K, c + w // 2, 54 * K), radius=w // 2, fill=WHITE)
 d.ellipse((c - w // 2 - K, 61 * K, c + w // 2 + K, 61 * K + w + 2 * K), fill=WHITE)
 save(im, 'dl_failed.png')
-# Spanish subtitles: a white chip with "ES" (same height as the badges, wider)
-W = 128
-im = Image.new('RGBA', (W * K, S), (0, 0, 0, 0))
-d = ImageDraw.Draw(im)
-d.rounded_rectangle((2 * K, 6 * K, W * K - 2 * K, S - 6 * K), radius=22 * K, fill=(245, 245, 247, 255))
-font = ImageFont.truetype(os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'fonts', 'Inter-Bold.ttf'), 50 * K)
-box = d.textbbox((0, 0), 'ES', font=font)
-d.text(((W * K - (box[2] - box[0])) / 2 - box[0], (S - (box[3] - box[1])) / 2 - box[1]), 'ES', font=font, fill=(20, 20, 24, 255))
-im.resize((W, SIZE), Image.LANCZOS).save(os.path.join(OUT, 'subs_es.png'))
+# subtitles in the subtitle language: a white chip (same height as the badges, wider); the skin writes the
+# language's code on it (ES, EN...: Window(Home).Property(lumen.subs.code))
+for W, name in ((152, 'subs_chip.png'), (223, 'subs_chip_wide.png')):  # 52 x 30 and 76 x 30 (LATAM) in the skin
+	im = Image.new('RGBA', (W * K, S), (0, 0, 0, 0))
+	d = ImageDraw.Draw(im)
+	d.rounded_rectangle((2 * K, 6 * K, W * K - 2 * K, S - 6 * K), radius=22 * K, fill=(245, 245, 247, 255))
+	im.resize((W, SIZE), Image.LANCZOS).save(os.path.join(OUT, name))
 print('badges written')

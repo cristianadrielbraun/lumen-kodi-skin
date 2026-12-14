@@ -1523,24 +1523,24 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31950"
-msgid "Spanish subtitles"
+msgid "Subtitles"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31951"
-msgid "Look for Spanish subtitles once a download finishes (through a4kSubtitles)."
+msgid "Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles)."
 msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31952"
-msgid "Preferred Spanish"
+msgid "Subtitle language"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31953"
-msgid "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found."
+msgid "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -1625,7 +1625,7 @@ msgid "Next episode's source"
 msgstr ""
 
 msgctxt "#31971"
-msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first."
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first."
 msgstr ""
 
 msgctxt "#31972"
@@ -1653,19 +1653,19 @@ msgid "When a source has several audio tracks, play the one in the title's origi
 msgstr ""
 
 msgctxt "#31978"
-msgid "Choose Spanish subtitles"
+msgid "Choose the subtitle track"
 msgstr ""
 
 msgctxt "#31979"
-msgid "At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show."
+msgid "At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show."
 msgstr ""
 
 msgctxt "#31980"
-msgid "Find Spanish subtitles online"
+msgid "Find subtitles online"
 msgstr ""
 
 msgctxt "#31981"
-msgid "When a stream has no Spanish subtitles inside, search your a4kSubtitles services and turn on the best match."
+msgid "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match."
 msgstr ""
 
 msgctxt "#31982"
@@ -1686,4 +1686,8 @@ msgstr ""
 
 msgctxt "#31642"
 msgid "Reboot from eMMC/NAND"
+msgstr ""
+
+msgctxt "#31986"
+msgid "Spanish (Latin America)"
 msgstr ""

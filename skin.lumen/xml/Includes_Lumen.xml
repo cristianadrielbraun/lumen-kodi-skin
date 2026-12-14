@@ -15,7 +15,7 @@
 	<variable name="L_CardCaption">
 		<!-- episodes in the home rows: the download state goes in the caption (a corner badge on the show's artwork would
 		     read as "the whole show is downloaded"); the show page's episode cards keep the badge -->
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + String.IsEqual(ListItem.Property(subs_es),1)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]  [COLOR FFFFFFFF]· ES[/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + String.IsEqual(ListItem.Property(subs_es),1)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]  [COLOR FFFFFFFF]· $INFO[ListItem.Property(subs_code)][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
@@ -1248,8 +1248,16 @@
 			</control>
 			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_queued.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),queued)</visible></control>
 			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>lumen/dl_failed.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(download),failed)</visible></control>
-			<!-- Spanish subtitles (fetched or built in), right of the download badge -->
-			<control type="image"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>44</width><height>$PARAM[size]</height><texture>lumen/subs_es.png</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1)</visible></control>
+			<!-- subtitles in the subtitle language (fetched or built in), right of the download badge: LATAM / ESP / ES (which
+			     Spanish the file has), or the language's code, EN, FR... -->
+			<control type="group"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1) + !String.IsEmpty(ListItem.Property(subs_code)) + !String.IsEqual(ListItem.Property(subs_code),LATAM)</visible>
+				<control type="image"><width>52</width><height>$PARAM[size]</height><texture>lumen/subs_chip.png</texture></control>
+				<control type="label"><width>52</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label></control>
+			</control>
+			<control type="group"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1) + !String.IsEmpty(ListItem.Property(subs_code)) + String.IsEqual(ListItem.Property(subs_code),LATAM)</visible>
+				<control type="image"><width>76</width><height>$PARAM[size]</height><texture>lumen/subs_chip_wide.png</texture></control>
+				<control type="label"><width>76</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label></control>
+			</control>
 		</definition>
 	</include>
 
@@ -1354,7 +1362,7 @@
 				<label>$INFO[ListItem.Property(l2)]</label>
 			</control>
 			<control type="label">
-				<left>760</left>
+				<left>752</left>
 				<top>16</top>
 				<width>150</width>
 				<height>38</height>
@@ -1364,7 +1372,7 @@
 				<label>$INFO[ListItem.Property(size)]</label>
 			</control>
 			<control type="label">
-				<left>740</left>
+				<left>732</left>
 				<top>56</top>
 				<width>170</width>
 				<height>28</height>
@@ -1373,28 +1381,33 @@
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(prov)]</label>
 			</control>
-			<!-- ES: solid = Spanish subtitles inside, struck = none, pulsing outline = checking -->
+			<!-- solid = subtitles in the language inside, with which Spanish (LATAM / ESP / ES) or the language's code (EN...);
+			     struck = none, pulsing outline = checking, both with the preferred one's code. LATAM gets a wider chip,
+			     grown to the left (the cache icon is on its right) -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.subs.code))</visible>
 			<control type="group">
 				<left>934</left>
 				<top>33</top>
-				<control type="image">
-					<width>50</width>
-					<height>34</height>
-					<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
-					<visible>String.IsEqual(ListItem.Property(es),yes)</visible>
-				</control>
-				<control type="label">
-					<width>50</width>
-					<height>34</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>L_SrcChip</font>
-					<textcolor>$PARAM[chiptext]</textcolor>
-					<label>ES</label>
-					<visible>String.IsEqual(ListItem.Property(es),yes)</visible>
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(es),yes) + !String.IsEqual(ListItem.Property(es_code),LATAM)</visible>
+					<control type="image">
+						<width>50</width>
+						<height>34</height>
+						<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
+					</control>
+					<control type="label">
+						<width>50</width>
+						<height>34</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>L_SrcChip</font>
+						<textcolor>$PARAM[chiptext]</textcolor>
+						<label>$INFO[ListItem.Property(es_code)]</label>
+					</control>
 				</control>
 				<control type="group">
-					<visible>String.IsEqual(ListItem.Property(es),no) | String.IsEqual(ListItem.Property(es),checking)</visible>
+					<visible>[String.IsEqual(ListItem.Property(es),no) | String.IsEqual(ListItem.Property(es),checking)] + !String.IsEqual(Window(Home).Property(lumen.subs.code),LATAM)</visible>
 					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual(ListItem.Property(es),checking)">Conditional</animation>
 					<control type="image">
 						<width>50</width>
@@ -1408,7 +1421,7 @@
 						<aligny>center</aligny>
 						<font>L_SrcChip</font>
 						<textcolor>$PARAM[ring]</textcolor>
-						<label>ES</label>
+						<label>$INFO[Window(Home).Property(lumen.subs.code)]</label>
 					</control>
 					<control type="image">
 						<left>9</left>
@@ -1419,6 +1432,54 @@
 						<visible>String.IsEqual(ListItem.Property(es),no)</visible>
 					</control>
 				</control>
+			</control>
+			<control type="group">
+				<left>906</left>
+				<top>33</top>
+				<control type="group">
+					<visible>String.IsEqual(ListItem.Property(es),yes) + String.IsEqual(ListItem.Property(es_code),LATAM)</visible>
+					<control type="image">
+						<width>78</width>
+						<height>34</height>
+						<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
+					</control>
+					<control type="label">
+						<width>78</width>
+						<height>34</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>L_SrcChip</font>
+						<textcolor>$PARAM[chiptext]</textcolor>
+						<label>$INFO[ListItem.Property(es_code)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<visible>[String.IsEqual(ListItem.Property(es),no) | String.IsEqual(ListItem.Property(es),checking)] + String.IsEqual(Window(Home).Property(lumen.subs.code),LATAM)</visible>
+					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual(ListItem.Property(es),checking)">Conditional</animation>
+					<control type="image">
+						<width>78</width>
+						<height>34</height>
+						<texture border="9" colordiffuse="$PARAM[ring]">lumen/chip9_ring.png</texture>
+					</control>
+					<control type="label">
+						<width>78</width>
+						<height>34</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>L_SrcChip</font>
+						<textcolor>$PARAM[ring]</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.subs.code)]</label>
+					</control>
+					<control type="image">
+						<left>9</left>
+						<top>16</top>
+						<width>60</width>
+						<height>2</height>
+						<texture colordiffuse="$PARAM[ring]">lumen/white.png</texture>
+						<visible>String.IsEqual(ListItem.Property(es),no)</visible>
+					</control>
+				</control>
+			</control>
 			</control>
 			<!-- cached on the debrid service -->
 			<control type="group">

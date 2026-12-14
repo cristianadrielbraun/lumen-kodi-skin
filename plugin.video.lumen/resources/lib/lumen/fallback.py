@@ -11,7 +11,7 @@ link that resolves but doesn't play ends there. Lumen takes over both:
   automatic pick (sourcelist.autopick), which skips failed sources. After MAX_RETRIES, the list opens instead.
 
 Similar means, in order: cached before not-yet-checked, the nearest quality (lower first on a tie: more likely to
-play), Spanish subtitles found inside, the same release group, then the list's own order.
+play), subtitles in the subtitle language found inside, the same release group, then the list's own order.
 """
 import json
 import time

@@ -1283,25 +1283,25 @@ msgstr "Apagado oculta la pestaña Descargas y todas las opciones de descarga. L
 
 #: /xml/SkinSettings.xml
 msgctxt "#31950"
-msgid "Spanish subtitles"
-msgstr "Subtítulos en español"
+msgid "Subtitles"
+msgstr "Subtítulos"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31951"
-msgid "Look for Spanish subtitles once a download finishes (through a4kSubtitles)."
-msgstr "Busca subtítulos en español al terminar una descarga (con a4kSubtitles)."
+msgid "Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles)."
+msgstr "Busca subtítulos en tu idioma de subtítulos al terminar una descarga (con a4kSubtitles)."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31952"
-msgid "Preferred Spanish"
-msgstr "Español preferido"
+msgid "Subtitle language"
+msgstr "Idioma de subtítulos"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31953"
-msgid "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found."
-msgstr "Qué subtítulos en español se reproducen por defecto, en streams y descargas. Se distinguen por el nombre o la etiqueta de la pista; las descargas también guardan el otro si lo encuentran."
+msgid "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language."
+msgstr "El idioma de los subtítulos de Lumen: la pista que se activa al empezar, la búsqueda en línea y los subtítulos de las descargas. La lista de Kodi, con el español en dos, latinoamericano y de España, que se distinguen por el nombre o la etiqueta de la pista. Seguir el ajuste de Kodi: el idioma de subtítulos preferido de Kodi."
 
 #: /xml/Includes_LumenSettings.xml
 #. Spanish variant
@@ -1385,8 +1385,8 @@ msgid "Next episode's source"
 msgstr "Fuente del siguiente episodio"
 
 msgctxt "#31971"
-msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first."
-msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: Lumen reproduce la primera fuente en caché, primero la versión que tuvo subtítulos en español en el episodio anterior."
+msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first."
+msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: Lumen reproduce la primera fuente en caché, primero la versión que tuvo subtítulos en tu idioma en el episodio anterior."
 
 msgctxt "#31972"
 msgid "Choose from the list"
@@ -1413,20 +1413,20 @@ msgid "When a source has several audio tracks, play the one in the title's origi
 msgstr "Si una fuente tiene varias pistas de audio, reproducir la del idioma original del título (según TMDb), no la predeterminada del archivo: inglés para Slow Horses aunque sea una versión italiana. Desactivado: la pista predeterminada del archivo."
 
 msgctxt "#31978"
-msgid "Choose Spanish subtitles"
-msgstr "Elegir subtítulos en español"
+msgid "Choose the subtitle track"
+msgstr "Elegir la pista de subtítulos"
 
 msgctxt "#31979"
-msgid "At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show."
-msgstr "Al empezar la reproducción, activar subtítulos completos en español en tu variante preferida, no una pista forzada. Con audio en español, solo se muestran los forzados."
+msgid "At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show."
+msgstr "Al empezar la reproducción, activar subtítulos completos en tu idioma de subtítulos, no una pista forzada. Con audio en ese idioma, solo se muestran los forzados."
 
 msgctxt "#31980"
-msgid "Find Spanish subtitles online"
+msgid "Find subtitles online"
 msgstr "Buscar subtítulos en línea"
 
 msgctxt "#31981"
-msgid "When a stream has no Spanish subtitles inside, search your a4kSubtitles services and turn on the best match."
-msgstr "Cuando un stream no trae subtítulos en español, buscarlos en tus servicios de a4kSubtitles y activar el mejor."
+msgid "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match."
+msgstr "Cuando un stream no trae subtítulos en tu idioma de subtítulos, buscarlos en tus servicios de a4kSubtitles y activar el mejor."
 
 msgctxt "#31982"
 msgid "OK: next   ·   ▲ choose"
@@ -1491,3 +1491,7 @@ msgstr "Passthrough"
 msgctxt "#31642"
 msgid "Reboot from eMMC/NAND"
 msgstr "Reiniciar desde eMMC/NAND"
+
+msgctxt "#31986"
+msgid "Spanish (Latin America)"
+msgstr "Español (Latinoamérica)"

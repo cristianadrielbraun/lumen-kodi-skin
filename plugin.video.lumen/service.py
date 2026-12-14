@@ -340,6 +340,11 @@ class Service(xbmc.Monitor):
 					upnext.pov_skip_sync()
 				except Exception as e:
 					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
+			try:  # the settings page's Subtitle language, and the language chips' code (ES, EN...)
+				from lumen import sublang
+				sublang.publish()
+			except Exception as e:
+				refresh.log('subtitle language not published: %s' % e, xbmc.LOGWARNING)
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
 				if now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(

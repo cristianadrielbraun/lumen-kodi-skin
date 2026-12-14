@@ -76,8 +76,8 @@
 		<value condition="!Skin.HasSetting(lumen_upnext_auto)">$LOCALIZE[31972]</value>
 	</variable>
 	<variable name="LumenSetting843">
-		<value condition="Skin.HasSetting(lumen_subs_spain)">$LOCALIZE[31954]</value>
-		<value condition="!Skin.HasSetting(lumen_subs_spain)">$LOCALIZE[31955]</value>
+		<value condition="String.IsEmpty(Skin.String(lumen_subs_lang_label))">$LOCALIZE[31986]</value>
+		<value condition="!String.IsEmpty(Skin.String(lumen_subs_lang_label))">$INFO[Skin.String(lumen_subs_lang_label)]</value>
 	</variable>
 	<variable name="LumenSetting844">
 		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">5 GB</value>
@@ -122,10 +122,10 @@
 		<value condition="Control.HasFocus(836)">$LOCALIZE[31971]</value>
 		<value condition="Control.HasFocus(837)">$LOCALIZE[31975]</value>
 		<value condition="Control.HasFocus(838)">$LOCALIZE[31977]</value>
+		<value condition="Control.HasFocus(843)">$LOCALIZE[31953]</value>
 		<value condition="Control.HasFocus(839)">$LOCALIZE[31979]</value>
 		<value condition="Control.HasFocus(840)">$LOCALIZE[31981]</value>
 		<value condition="Control.HasFocus(845)">$LOCALIZE[31985]</value>
-		<value condition="Control.HasFocus(843)">$LOCALIZE[31953]</value>
 		<value condition="Control.HasFocus(841)">$LOCALIZE[31949]</value>
 		<value condition="Control.HasFocus(842)">$LOCALIZE[31951]</value>
 		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>

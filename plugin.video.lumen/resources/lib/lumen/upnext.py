@@ -14,7 +14,7 @@ end, and counts down lead() seconds of playback (pausing pauses it; never past t
   - Otherwise POV plays it (mode=play_media). A while before the card, POV scrapes it in the background
     (background=true: nothing shows, the results land in POV's caches), so its source search is quick later.
     Settings > Playback chooses whether Lumen's source list opens or picks by itself (sourcelist.autopick: the
-    release that last had Spanish subtitles first, releases.py).
+    release that last had subtitles in the subtitle language first, releases.py).
 When the countdown ends the next episode starts, unless the setting says to wait, or three episodes in a row have
 started that way without a key press (still watching?).
 Settings (Lumen settings > Playback): lumen_upnext_off, lumen_upnext_time, lumen_upnext_auto, lumen_upnext_noauto,

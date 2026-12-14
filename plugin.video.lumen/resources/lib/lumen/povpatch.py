@@ -114,11 +114,11 @@ PATCHES = [
 	except Exception:
 		return text
 
-def lumen_spanish():  # LUMEN-PATCH: Kodi in Spanish (Lumen's subtitle features are about Spanish subtitles)
+def lumen_subs_language():  # LUMEN-PATCH: Lumen's subtitle language is set (Settings > Playback)
 	try:
-		from lumen.lang import spanish
 		lumen_t('')  # puts Lumen on the path
-		return spanish()
+		from lumen import sublang
+		return bool(sublang.current())
 	except Exception:
 		return False
 
@@ -162,7 +162,7 @@ class SourceResults(BaseDialog):
 """),
 		("""		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """,
-		 """		if 'Uncached' not in cache_provider and lumen_spanish(): append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SPANISH SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
+		 """		if 'Uncached' not in cache_provider and lumen_subs_language(): append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
 		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """),
 	]),
@@ -379,7 +379,7 @@ def factory(params):
 dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
-VERSION = 12  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 13  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 _state = {'missing': None}

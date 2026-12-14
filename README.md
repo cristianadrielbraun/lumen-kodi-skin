@@ -7,7 +7,7 @@ A calm, poster-first Kodi skin for films and series, and the add-on that runs it
   - It builds the rows in the background from MDBList and TMDb.
   - It shows POV's sources in Lumen's list and moves to the next similar source when one fails.
   - It adds Up Next, Skip Intro, the player's track menus and Back-stops-the-video.
-  - With Kodi in Spanish, it adds Spanish subtitles, from inside the file or found online with a4kSubtitles.
+  - It picks subtitles in your language, from inside the file or found online with a4kSubtitles. The choice is any of Kodi's languages, with Spanish split into Latin American and Spain (Kodi has only one Spanish). It can also follow Kodi's own setting.
 
 Playback is POV's (plugin.video.pov). Lumen finds nothing and plays nothing by itself.
 
@@ -34,7 +34,7 @@ The zips don't update themselves; the repository does.
 
 - **Accounts:** a debrid service, such as Real-Debrid. This is how POV finds and plays sources.
 - **My Lists > MDBList: sign in.** Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
-- **Optional: a4kSubtitles** (`service.subtitles.a4ksubtitles`, from its own repository), for finding Spanish subtitles online.
+- **Optional: a4kSubtitles** (`service.subtitles.a4ksubtitles`, from its own repository), for finding subtitles online and for downloads.
 
 Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interface > Skin > Configure skin.
 

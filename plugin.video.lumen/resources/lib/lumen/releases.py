@@ -1,10 +1,11 @@
-"""The release that last gave a show Spanish subtitles, so the next episode's source list can put it first.
+"""The release that last gave a show subtitles in the subtitle language (sublang.py), so the next episode's source
+list can put it first.
 
 Within a season the same release group ("NTb", "FLUX"...) nearly always means the same subtitles. Two steps:
   1. chosen(): the source list (sourcelist.py, running in POV's Python) notes what was picked to play, in a Home
      window property, since playback starts in another process.
   2. confirm(): when the episode starts, Lumen's service (tracks.py) looks at the tracks really inside the file; only
-     a release whose file has full Spanish subtitles is remembered, per show, in STATE/releases.json.
+     a release whose file has full subtitles in the language is remembered, per show, in STATE/releases.json.
 The source list then tags and lists first that group's cached sources (same_release()), and Up Next's automatic pick
 prefers them (sourcelist.autopick).
 """
@@ -88,7 +89,7 @@ def _play_key(play):
 
 
 def confirm(play, kinds):
-	"""The episode `play` started; kinds: the full Spanish subtitle tracks inside it ('latam' | 'spain' | 'unknown')."""
+	"""The episode `play` started; kinds: the full subtitle tracks in the language inside it ('latam' | 'spain' | 'unknown')."""
 	home = xbmcgui.Window(10000)
 	raw = home.getProperty(PENDING)
 	if not raw:
@@ -112,7 +113,7 @@ def confirm(play, kinds):
 
 
 def last(tmdb):
-	"""{group, bucket, season, episode, kinds} that last had Spanish subtitles for this show, or None."""
+	"""{group, bucket, season, episode, kinds} that last had subtitles in the language for this show, or None."""
 	entry = _load().get(str(tmdb))
 	return entry if entry and time.time() - entry.get('t', 0) < KEEP else None
 

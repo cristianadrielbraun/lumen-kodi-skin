@@ -414,7 +414,7 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 		if e:
 			sub_state, sub_label = e['state'], subs.label(e)
 		elif subs.enabled():
-			sub_state, sub_label = 'waiting', t('Spanish subtitles: queued')
+			sub_state, sub_label = 'waiting', t('Subtitles: queued')
 		if sub_state in ('waiting', 'searching') and notify:
 			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 	home.setProperty(prefix + '.subs_state', sub_state)
@@ -670,7 +670,7 @@ def _episodes(tmdb_id, season):
 
 def item_label(job, hold=None, seen=False):
 	"""The Downloads page's status line for one download (the running one is replaced live by the skin); seen: a
-	finished download POV's records say was watched ('Watched  ·  3.4 GB  ·  Spanish subtitles: …')."""
+	finished download POV's records say was watched ('Watched  ·  3.4 GB  ·  Subtitles: …')."""
 	status_ = job['status']
 	size = int(job.get('size') or 0)
 	if status_ == 'done':
@@ -724,7 +724,7 @@ def page_items(key):
 	from urllib.parse import urlencode
 	from lumen import subs
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
-	es = subs.with_spanish()
+	es = subs.with_subtitles()
 	hold = paused()
 	seen = watched()
 	episodes = {}
@@ -750,6 +750,7 @@ def page_items(key):
 		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
 		li.setProperties({'id': j['id'], 'download': 'downloading' if j['status'] == 'relink' else j['status'],
 		                  'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
+		                  'subs_code': es.get(j['id'], '') if j['status'] == 'done' else '',
 		                  'watched': '1' if j['status'] == 'done' and j['id'] in seen else '',
 		                  'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'})
 		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_menu', 'id': j['id']}), li, False))
