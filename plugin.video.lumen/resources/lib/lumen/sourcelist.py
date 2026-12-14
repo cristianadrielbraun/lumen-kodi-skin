@@ -298,6 +298,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.closing = False
 		self.busy_key = None
 		self.lock = threading.Lock()
+		self.starting = self.cancelled = False
 
 	# building
 	def onInit(self):
@@ -377,12 +378,14 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		cached = row['state'] in ('cached', 'cloud')
 		section = {'cached': t('cached'), 'cloud': t('in your cloud'), 'unchecked': t('not checked yet'), 'uncached': t('not cached')}
 		return {
-			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'l2': row['l2'], 'size': row['size'],
+			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'size': row['size'],
+			'l2': ' · '.join(p for p in (t('Didn\'t work a moment ago'), row['l2']) if p) if row.get('dead') else row['l2'],
 			'prov': DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else ''),
 			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], t('direct'))),
 			'fname': row['item'].get('name') or '', 'f_size': row['size'] or '—', 'f_from': row['from'],
 			'f_video': row['video'], 'f_audio': row['audio'],
-			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''), 'f_status': row['status']}
+			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''),
+			'f_status': t('Didn\'t work a moment ago') if row.get('dead') else row['status']}
 
 	def _show_check(self, row):
 		li = row.get('li')
@@ -465,18 +468,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self._show_check(row)
 
 	def _resolve(self, row):
-		"""Resolve as POV's Play does, but never store the torrent in the debrid cloud (this is only a look)."""
-		if row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
-			return row['link']
-		item = row['item']
-		if item.get('scrape_provider') == 'aiostreams':
-			link = item.get('unrestricted_link') or item.get('url_dl')
-		else:
-			from modules.debrid import Source
-			link = item.get('unrestricted_link') or Source(item, self.meta).resolve_sources()
-		if link:
-			row['link'], row['link_t'] = link, time.time()
-		return link
+		return resolve(row, self.meta)
 
 	# actions
 	def _row(self):
@@ -497,27 +489,37 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				from modules.debrid import Source
 				Source(item, self.meta).manual_add_magnet_to_cloud()
 			return
-		if mode:
-			xbmcgui.Window(10000).setProperty('lumen.dl.mode', mode)
-		elif not self.dl_mode and row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
-			item['unrestricted_link'] = row['link']  # already resolved by the check: POV plays it at once
-			self._store_to_cloud(item)
-		if not mode and not self.dl_mode:
-			from lumen import releases
-			releases.chosen(self.meta, row)
-		self.selected = ('play', item)
-		self.close()
+		if mode or self.dl_mode:
+			if mode:
+				xbmcgui.Window(10000).setProperty('lumen.dl.mode', mode)
+			self.selected = ('play', item)
+			return self.close()
+		if self.starting:
+			return
+		self.starting, self.cancelled = True, False
+		threading.Thread(target=self._start_thread, args=(row,), name=CHECK_THREAD, daemon=True).start()
 
-	def _store_to_cloud(self, item):
-		"""The check skipped POV's "store torrent in the cloud"; do it now that the source is played."""
-		try:
-			from modules import settings
-			from modules.debrid import import_debrid
-			key = item.get('debrid') or ''
-			if key and str(item.get('url', '')).startswith('magnet') and settings.store_resolved_torrent_to_cloud(key):
-				threading.Thread(target=import_debrid(key).create_transfer, args=(item['url'],)).start()
-		except Exception as e:
-			log('store to cloud skipped: %r' % e, xbmc.LOGWARNING)
+	def _start_thread(self, chosen):
+		"""Play: the chosen source, or the most similar next ones when it fails (fallback.py), with the overlay."""
+		picked = start(self.rows, chosen, self.meta, self._report, lambda: self.cancelled or self.closing)
+		self.setProperty('src.start', '')
+		self.starting = False
+		if picked:
+			self.selected = ('play', picked)
+			self.close()
+		elif not self.cancelled:
+			for row in self.rows:  # say which ones failed
+				if row.get('dead') and row.get('li') is not None:
+					row['li'].setProperties(self._row_props(row))
+			xbmcgui.Dialog().notification(t('Couldn\'t play it'), t('None of the sources tried worked. Choose another.'),
+			                              xbmcgui.NOTIFICATION_WARNING, 5000, False)
+
+	def _report(self, n, total, row, note):
+		self.setProperty('src.start.head', t('Opening the source…') if n == 1 else t('Trying another source…'))
+		self.setProperty('src.start.src', describe_short(row))
+		self.setProperty('src.start.note', note)
+		self.setProperty('src.start.count', (t('Source %d of %d') % (n, total)) if total > 1 else '')
+		self.setProperty('src.start', '1')
 
 	def _more(self):
 		row = self._row()
@@ -562,6 +564,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
 
 	def onClick(self, cid):
+		if self.starting:
+			return
 		if cid in (LIST, PRIMARY):
 			self._choose(self._row())
 		elif cid == DOWNLOAD and xbmcgui.Window(10000).getProperty('lumen.dl.enabled'):
@@ -577,6 +581,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 
 	def onAction(self, action):
 		aid = action.getId()
+		if self.starting:  # trying sources: Back stops, the rest waits
+			if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
+				self.cancelled = True
+				self.setProperty('src.start.head', t('Cancelling…'))
+			return
 		if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
 			self.selected = (None, '')
 			self.close()
@@ -602,49 +611,153 @@ def _no_store_during_checks():
 		def store_usenet(debrid):
 			return False if threading.current_thread().name == CHECK_THREAD else usenet(debrid)
 		settings.store_resolved_usenet_to_cloud = store_usenet
+	settings._lumen_store_torrent = torrent
 	settings._lumen_wrapped = True
+
+
+def store_to_cloud(item):
+	"""The check skipped POV's "store torrent in the cloud"; do it now that the source is played."""
+	try:
+		from modules import settings
+		from modules.debrid import import_debrid
+		key = item.get('debrid') or ''
+		store = getattr(settings, '_lumen_store_torrent', settings.store_resolved_torrent_to_cloud)  # unwrapped
+		if key and str(item.get('url', '')).startswith('magnet') and store(key):
+			threading.Thread(target=import_debrid(key).create_transfer, args=(item['url'],)).start()
+	except Exception as e:
+		log('store to cloud skipped: %r' % e, xbmc.LOGWARNING)
+
+
+def resolve(row, meta, fresh=False):
+	"""Resolve as POV's Play does. In a CHECK_THREAD thread the torrent is never stored in the debrid cloud (checks
+	are only a look; Play stores it once a source is chosen: store_to_cloud). fresh: skip the link the
+	subtitle check resolved earlier."""
+	if not fresh and row.get('link') and time.time() - row.get('link_t', 0) < 3 * 3600:
+		return row['link']
+	item = row['item']
+	if item.get('scrape_provider') == 'aiostreams':
+		link = item.get('unrestricted_link') or item.get('url_dl')
+	else:
+		from modules.debrid import Source
+		link = (None if fresh else item.get('unrestricted_link')) or Source(item, meta).resolve_sources()
+	if link:
+		row['link'], row['link_t'] = link, time.time()
+	return link
+
+
+def describe_short(row):
+	"""One line for what is being tried: '1080p · Apple TV+ WEB-DL, by NTb · 3.0 GB'."""
+	return ' · '.join(p for p in (row.get('bucket'), row.get('from'), row.get('size')) if p)
+
+
+def _try(row, meta):
+	"""(link, '') when the source gives a link that answers, else (None, why)."""
+	from lumen import fallback
+	name = DEBRIDS.get(row['item'].get('debrid'), '') or t('the debrid service')
+	try:
+		link = resolve(row, meta)
+	except Exception as e:
+		log('resolve failed: %r' % e, xbmc.LOGWARNING)
+		link = None
+	if not link:
+		return None, t('%s gave no link') % name
+	if not str(link).startswith(('http://', 'https://')):
+		return link, ''  # a local or plugin path: Kodi opens it
+	ok, why = fallback.reachable(link)
+	if not ok and row.get('link_t', 0) and time.time() - row['link_t'] > 60:  # an older link from the check: ask again
+		link = resolve(row, meta, fresh=True)
+		ok, why = fallback.reachable(link) if link else (False, why)
+	return (link, '') if ok else (None, why)
+
+
+def start(rows, chosen, meta, report, cancelled=lambda: False):
+	"""Play `chosen`, or when it fails the most similar next ones (fallback.candidates), MAX_TRIES at most.
+	report(n, total, row, note) says what is being tried. Returns POV's item with its working link, or None."""
+	from lumen import fallback, releases
+	queue = [chosen] + fallback.candidates(rows, chosen, fallback.failed(meta))[:fallback.MAX_TRIES - 1]
+	note = ''
+	for n, row in enumerate(queue, 1):
+		if cancelled():
+			return None
+		report(n, len(queue), row, note)
+		started = time.time()
+		link, why = _try(row, meta)
+		if cancelled():
+			return None
+		if link:
+			item = dict(row['item'])
+			item['unrestricted_link'] = link  # POV plays it at once, without its own loop
+			if threading.current_thread().name == CHECK_THREAD:  # resolved without storing: store it now
+				store_to_cloud(item)
+			releases.chosen(meta, row)
+			log('start: %s (source %d of %d, %.1f s)' % (item.get('name'), n, len(queue), time.time() - started))
+			if n > 1:
+				xbmcgui.Dialog().notification(t('Playing another source'), describe_short(row), xbmcgui.NOTIFICATION_INFO, 4000, False)
+			return item
+		row['dead'] = True
+		fallback.note(meta, fallback.file_key(row['item']))
+		log('start: %s failed: %s' % (row['item'].get('name'), why), xbmc.LOGWARNING)
+		note = t('The previous one didn\'t work: %s.') % why
+	return None
 
 
 def ordered_rows(results, meta, cache):
 	"""The rows, described and in list order: for an episode, the cached sources of the release that last had Spanish
 	subtitles for this show first (releases.py, tagged in their second line), then by quality and cache state."""
-	from lumen import releases
+	from lumen import fallback, releases
 	rows = merge(results)
+	dead = fallback.failed(meta)
 	last = releases.last(meta.get('tmdb_id')) if meta.get('mediatype') == 'episode' else None
 	for row in rows:
 		row.update(describe(row['item'], meta))
 		if row['state'] == 'unchecked' and cache.get(check_key(row, meta)):  # checked on an earlier visit: it resolved then
 			row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		if fallback.file_key(row['item']) in dead:  # failed a moment ago (fallback.py)
+			row['dead'] = True
 		if releases.same_release(last, row):
 			row['same'] = True
 			row['l2'] = ' · '.join(p for p in (t('Same release as last episode'), row['l2']) if p)
 	order = {'cached': 0, 'cloud': 0, 'unchecked': 1, 'direct': 1, 'uncached': 2}
-	rows.sort(key=lambda r: (not (r.get('same') and r['state'] in ('cached', 'cloud')), QUALITY_RANK.get(r['bucket'], 3),
-	                         order.get(r['state'], 1)))
+	rows.sort(key=lambda r: (bool(r.get('dead')), not (r.get('same') and r['state'] in ('cached', 'cloud')),
+	                         QUALITY_RANK.get(r['bucket'], 3), order.get(r['state'], 1)))
 	return rows
 
 
-AUTOPICK = 'lumen.autopick'  # Home window property: Up Next asked for this episode with "Pick automatically"
+AUTOPICK = 'lumen.autopick'  # Home window property: pick by itself for this title (fallback.title_key)
 
 
 def autopick(results, meta):
-	"""Up Next's automatic pick, when asked for this episode: the first cached row in list order (the release that last
-	had Spanish subtitles first). None: show the list (nothing cached, or not asked)."""
+	"""Pick by itself, when asked for this title: by Up Next's "Pick automatically", or by the service reopening a
+	title whose source failed to play (fallback.py). The first cached row (the release that last had Spanish
+	subtitles first), or after a failure the most similar to the failed one; tried like Play, saying so in
+	notifications. None: show the list (nothing cached, nothing worked, or not asked)."""
+	from lumen import fallback
 	home = xbmcgui.Window(10000)
 	asked = home.getProperty(AUTOPICK)
-	if not asked or meta.get('mediatype') != 'episode':
+	if not asked:
 		return None
 	home.clearProperty(AUTOPICK)
-	if asked != '%s:%s:%s' % (meta.get('tmdb_id'), meta.get('season'), meta.get('episode')):
+	if asked != fallback.title_key(meta):
 		return None
-	row = next((r for r in ordered_rows(results, meta, _load_cache()) if r['state'] in ('cached', 'cloud')), None)
+	rows = ordered_rows(results, meta, _load_cache())
+	like = fallback.like(meta)
+	pool = fallback.candidates(rows, like, fallback.failed(meta)) if like else rows
+	row = next((r for r in pool if r['state'] in ('cached', 'cloud') and not r.get('dead')), None)
 	if row is None:
-		log('automatic pick: nothing cached, showing the list')
+		log('automatic pick: nothing cached left, showing the list')
 		return None
 	log('automatic pick: %s%s' % (row['item'].get('name'), ' (same release as last episode)' if row.get('same') else ''))
-	from lumen import releases
-	releases.chosen(meta, row)
-	return ('play', dict(row['item']))
+
+	def report(n, total, r, note):
+		if n > 1 or like:
+			xbmcgui.Dialog().notification(t('Trying another source…') if n > 1 or like else t('Opening the source…'),
+			                              describe_short(r), xbmcgui.NOTIFICATION_INFO, 6000, False)
+	picked = start(rows, row, meta, report)
+	if not picked:
+		xbmcgui.Dialog().notification(t('Couldn\'t play it'), t('None of the sources tried worked. Choose another.'),
+		                              xbmcgui.NOTIFICATION_WARNING, 5000, False)
+		return None
+	return ('play', picked)
 
 
 def run(results, meta, prescrape=False):

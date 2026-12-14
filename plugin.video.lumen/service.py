@@ -42,8 +42,133 @@ class Player(xbmc.Player):
 		self.play = None
 		self.upnext = None  # the Up Next watcher of the episode playing (lumen/upnext.py)
 		self.osd = None  # the player's track popovers (lumen/osdtracks.py)
+		self.attempt = None  # a start of a source Lumen's list picked, until its video shows (lumen/fallback.py)
+		self.stopping = False  # Lumen stopped a source that didn't start: not the user's Stop
+		self.followed = None  # the hand-off (its time) attempt follows
+		threading.Thread(target=self._handoffs, daemon=True).start()
+
+	def _follow(self, picked):
+		"""Follow the start of a source Lumen's list handed to POV (fallback.py), once per hand-off."""
+		if picked.get('t') == self.followed or time.time() - picked.get('t', 0) > 60:
+			return self.attempt
+		self.followed = picked.get('t')
+		self.attempt = {'picked': picked, 't': time.time(), 'url': '', 'opened': None}
+		return self.attempt
+
+	def _handoffs(self):
+		"""Notices the source list handing a source to POV, and watches that start: Kodi's "Playback failed" box
+		(Lumen closes it and says what it does instead), or no video fallback.START_WAIT seconds after Kodi began
+		opening it. A link that hangs keeps Kodi busy before it even begins, so the wait starts there."""
+		from lumen import fallback, releases
+		while not self.service.waitForAbort(0.5):
+			try:
+				picked = releases.picked()
+				if picked and picked.get('meta'):
+					self._follow(picked)
+				attempt = self.attempt
+				if not attempt:
+					continue
+				if self._failed_box() and not self.isPlaying():
+					xbmc.executebuiltin('Dialog.Close(okdialog)')
+					self.failed('error')
+				elif attempt['opened'] and time.time() - attempt['opened'] > fallback.START_WAIT:
+					self.failed('timeout')
+				elif not attempt['opened'] and time.time() - attempt['t'] > 180:
+					self.attempt = None  # never reached Kodi's player: POV stopped, or the user did
+			except Exception as e:
+				refresh.log('start watch failed: %s' % e, xbmc.LOGWARNING)
+
+	@staticmethod
+	def _failed_box():
+		"""Kodi's "Playback failed" box is open."""
+		return xbmc.getCondVisibility('Window.IsActive(okdialog)') and \
+			xbmc.getInfoLabel('Control.GetLabel(1)') == xbmc.getLocalizedString(16026)
+
+	def onPlayBackStarted(self):
+		"""Kodi begins opening something: if it is a source Lumen's list handed over, its START_WAIT begins."""
+		try:
+			from lumen import releases
+			picked = releases.picked()
+			attempt = self._follow(picked) if picked and picked.get('meta') else self.attempt
+			if attempt and not attempt['opened']:
+				attempt['opened'] = time.time()
+				try:
+					attempt['url'] = self.getPlayingFile()
+				except RuntimeError:
+					pass
+		except Exception as e:
+			refresh.log('start watch failed: %s' % e, xbmc.LOGWARNING)
+
+	def onPlayBackError(self):
+		self.failed('error')
+		self.finish(False)
+
+	def _judge(self, attempt):
+		"""Playback stopped before the video showed: a dead link (Kodi then shows its "Playback failed" box, or the
+		link doesn't answer), or the user's Back while it opened (the link answers, no box)."""
+		from lumen import fallback
+		box = False
+		for _ in range(15):
+			if self._failed_box():
+				box = True
+				break
+			xbmc.sleep(200)
+		if box or (attempt['url'].startswith('http') and not fallback.reachable(attempt['url'], timeout=8)[0]):
+			if box:
+				xbmc.executebuiltin('Dialog.Close(okdialog)')  # Kodi's "Playback failed": Lumen says it instead
+			self.failed('error', attempt)
+		else:
+			refresh.log('source stopped while opening: %s' % attempt['picked'].get('name'))
+
+	def failed(self, reason, attempt=None):
+		"""The source Lumen's list picked didn't play: note it, say so, and reopen the title picking the most similar
+		next source (sourcelist.autopick); after fallback.MAX_RETRIES the list opens instead."""
+		if attempt is None:
+			attempt, self.attempt = self.attempt, None
+		if not attempt:
+			return
+		from lumen import fallback, releases, upnext
+		picked = attempt['picked']
+		meta = picked['meta']
+		releases.drop()
+		refresh.log('source %s: %s after %.0f s' % (reason, picked.get('name'), time.time() - attempt['t']), xbmc.LOGWARNING)
+		head = lang.t('The source didn\'t start') if reason == 'timeout' else lang.t('The source failed')
+		dialog = xbmcgui.Dialog()
+		if fallback.retries(meta) >= fallback.MAX_RETRIES:
+			fallback.note(meta, picked.get('file'))
+			dialog.notification(head, lang.t('Choose another source'), xbmcgui.NOTIFICATION_WARNING, 6000, False)
+			again = False
+		else:
+			fallback.note(meta, picked.get('file'), retry={'bucket': picked.get('bucket'), 'group': picked.get('group')})
+			dialog.notification(head, lang.t('Looking for another…'), xbmcgui.NOTIFICATION_INFO, 6000, False)
+			again = True
+
+		def reopen():
+			if reason == 'timeout' and self.isPlaying():
+				self.stopping = True
+				self.stop()
+			for _ in range(50):  # until the player has let go
+				if not self.isPlaying():
+					break
+				xbmc.sleep(200)
+			xbmc.sleep(500)
+			home = xbmcgui.Window(10000)
+			home.clearProperty('lumen.dl.mode')
+			if again:
+				home.setProperty('lumen.autopick', fallback.title_key(meta))
+			params = {'mode': 'play_media', 'mediatype': meta['media'], 'tmdb_id': meta['tmdb']}
+			if meta['media'] == 'episode':
+				params.update(season=meta['season'], episode=meta['episode'])
+			xbmc.executebuiltin('PlayMedia(%s)' % upnext._pov(**params))
+		threading.Thread(target=reopen, daemon=True).start()
 
 	def onAVStarted(self):
+		self.attempt = None  # it plays: no fallback
+		try:
+			from lumen import fallback
+			fallback.forget()
+		except Exception:
+			pass
 		self.play = None
 		if self.upnext:
 			self.upnext.abort()
@@ -116,6 +241,11 @@ class Player(xbmc.Player):
 			self.service.confirm_queue.append(play)
 
 	def onPlayBackStopped(self):
+		attempt, self.attempt = self.attempt, None
+		if self.stopping:  # Lumen stopped a source that didn't start
+			self.stopping = False
+		elif attempt:  # stopped before the video showed: failed, or the user's Back?
+			threading.Thread(target=self._judge, args=(attempt,), daemon=True).start()
 		self.finish(False)
 
 	def onPlayBackEnded(self):
@@ -165,10 +295,10 @@ class Service(xbmc.Monitor):
 			if current and current != version:
 				# Hot deploy: pick up new code without restarting Kodi.
 				version = current
-				from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext, osdtracks, streamsubs
+				from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext, osdtracks, streamsubs, fallback
 				from lumen import es
 				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
-				               show, segments, upnext, releases, tracks, osdtracks, streamsubs):
+				               show, segments, upnext, releases, tracks, osdtracks, streamsubs, fallback):
 					importlib.reload(module)
 				refresh.log('code reloaded')
 				lists_due = 0

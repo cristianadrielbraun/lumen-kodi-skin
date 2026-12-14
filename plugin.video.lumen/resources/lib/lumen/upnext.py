@@ -389,7 +389,9 @@ class Watcher(threading.Thread):
 		home = xbmcgui.Window(10000)
 		home.clearProperty('lumen.dl.mode')
 		if pov_picks():  # Lumen's source list picks instead of opening (sourcelist.autopick)
-			home.setProperty('lumen.autopick', '%s:%s:%s' % (nxt['tmdb'], nxt['season'], nxt['episode']))
+			from lumen import fallback
+			home.setProperty('lumen.autopick', fallback.title_key({'media': 'episode', 'tmdb': nxt['tmdb'],
+			                                                       'season': nxt['season'], 'episode': nxt['episode']}))
 		else:
 			home.clearProperty('lumen.autopick')
 		xbmc.executebuiltin('PlayMedia(%s)' % url)

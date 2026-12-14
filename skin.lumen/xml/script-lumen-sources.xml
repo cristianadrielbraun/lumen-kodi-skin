@@ -2,7 +2,8 @@
 <!--
 Lumen's source list (plugin.video.lumen lumen/sourcelist.py), opened by POV in place of its own results window.
 Window properties: src.fanart / show / title / lead / meta / mode, src.chip.<id> (chip label, empty = hidden),
-src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, src.empty.
+src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, src.empty; while Play tries sources:
+src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
 Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2, size, prov, cached, es
 ('' | checking | yes | no), section, fname, f_size / f_from / f_video / f_audio / f_found / f_status, and the check:
 chk ('' | waiting | checking | yes | no | forced | na | error | uncached), chk_head, chk_l1, chk_l2.
@@ -325,6 +326,69 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<visible>!String.IsEqual(Window.Property(src.dl_mode),1) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
 				</control>
 				<include content="L_SrcButton"><param name="id" value="3203" /><param name="label" value="$LOCALIZE[32247]" /></include>
+			</control>
+		</control>
+		<!-- Play trying sources (sourcelist.start, lumen/fallback.py): what is being tried, and why the last one failed -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window.Property(src.start))</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="C80A0A0C">lumen/white.png</texture>
+			</control>
+			<control type="group">
+				<left>560</left>
+				<top>380</top>
+				<control type="image">
+					<left>-40</left>
+					<top>-36</top>
+					<width>880</width>
+					<height>392</height>
+					<texture border="56" colordiffuse="CCFFFFFF">lumen/shadow_landscape.png</texture>
+				</control>
+				<control type="image">
+					<width>800</width>
+					<height>312</height>
+					<texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>38</top>
+					<width>712</width>
+					<height>50</height>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Window.Property(src.start.head)]</label>
+					<animation effect="fade" start="100" end="55" time="700" pulse="true" condition="true">Conditional</animation>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>98</top>
+					<width>712</width>
+					<height>36</height>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$INFO[Window.Property(src.start.src)]</label>
+				</control>
+				<control type="textbox">
+					<left>44</left>
+					<top>146</top>
+					<width>712</width>
+					<height>80</height>
+					<font>L_Small</font>
+					<textcolor>A6FFFFFF</textcolor>
+					<label>$INFO[Window.Property(src.start.note)]</label>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>244</top>
+					<width>712</width>
+					<height>30</height>
+					<font>L_Small</font>
+					<textcolor>73FFFFFF</textcolor>
+					<label>$INFO[Window.Property(src.start.count),,   ·   ]$LOCALIZE[32383]</label>
+				</control>
 			</control>
 		</control>
 	</controls>

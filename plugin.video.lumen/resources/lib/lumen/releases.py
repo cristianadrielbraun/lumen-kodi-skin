@@ -48,8 +48,28 @@ def chosen(meta, row):
 	episode = meta.get('mediatype') == 'episode'
 	xbmcgui.Window(10000).setProperty(PENDING, json.dumps({
 		'key': _key(meta.get('tmdb_id'), meta.get('season') if episode else 0, meta.get('episode') if episode else 0),
-		'group': row.get('group') or '',
-		'bucket': row.get('bucket') or '', 'name': row['item'].get('name') or ''}))
+		'group': row.get('group') or '', 'file': _file(row), 't': int(time.time()),
+		'bucket': row.get('bucket') or '', 'name': row['item'].get('name') or '',
+		'meta': {'media': 'episode' if episode else 'movie', 'tmdb': meta.get('tmdb_id'),
+		         'season': meta.get('season') if episode else None, 'episode': meta.get('episode') if episode else None}}))
+
+
+def _file(row):
+	from lumen import fallback
+	return fallback.file_key(row['item'])
+
+
+def picked():
+	"""What the source list last handed to POV, whatever is playing: {key, group, bucket, name, file, meta}."""
+	raw = xbmcgui.Window(10000).getProperty(PENDING)
+	try:
+		return json.loads(raw) if raw else None
+	except ValueError:
+		return None
+
+
+def drop():
+	xbmcgui.Window(10000).clearProperty(PENDING)
 
 
 def pending(play):
