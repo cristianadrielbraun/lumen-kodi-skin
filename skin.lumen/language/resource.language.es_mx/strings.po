@@ -1567,3 +1567,11 @@ msgstr "Ofrecer otra fuente si se detiene a cargar"
 msgctxt "#31719"
 msgid "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list."
 msgstr "Cuando un stream se detiene a cargar una y otra vez, un botón en el lugar de Saltar intro ofrece la fuente más parecida, que empieza donde ibas. Para las fuentes reproducidas desde la lista de fuentes de Lumen."
+
+msgctxt "#31720"
+msgid "Warn when the original audio is missing"
+msgstr "Avisar si falta el audio original"
+
+msgctxt "#31721"
+msgid "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first."
+msgstr "Cuando una fuente no tiene audio en el idioma original del título (solo doblada), avisarlo al empezar. Para las fuentes reproducidas desde la lista de fuentes de Lumen, un botón en el lugar de Saltar intro ofrece otra fuente, primero las del idioma original."

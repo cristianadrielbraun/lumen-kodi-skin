@@ -503,4 +503,7 @@ ES = {
 	'Try another source': 'Probar otra fuente',
 	'Trying another source': 'Probando otra fuente',
 	'It starts where you were.': 'Empieza donde ibas.',
+	# ---- origaudio.py: no audio in the original language ----------------------------------------------------------
+	'No %s audio': 'Sin audio en %s',
+	'This source has only: %s': 'Esta fuente solo tiene: %s',
 }

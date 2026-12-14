@@ -6,6 +6,7 @@ multi-language releases often make their own dub the default (an Italian release
 Kodi's "original language" option relies on a flag most releases don't set. TMDb knows the original language
 (original_language, ISO 639-1); Kodi 21 reports the tracks' languages in ISO 639-1 too (639-2 elsewhere: both match).
 Setting: lumen_audio_default (on = keep the file's default track).
+No track in the original language (a dubbed-only release), every track's language known: origaudio.py says so.
 
 Subtitles, in the subtitle language (sublang.py: Settings > Subtitles > Subtitle language): Kodi shows the first track
 tagged with it, which can be a forced one (signs and foreign lines only) or, for Spanish, Spain's when Latin American is
@@ -37,6 +38,7 @@ CODES = {
 	'bn': ('ben',), 'ur': ('urd',), 'pa': ('pan',), 'mr': ('mar',), 'kn': ('kan',),
 }
 SKIP_WORDS = ('comment', 'descri', 'director')  # commentary and audio-description tracks
+UNKNOWN = ('', 'und', 'unk', 'mis', 'zxx', 'mul', 'xx')
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -73,6 +75,29 @@ def _codes(language):
 	return (language,) + CODES.get(language, ())
 
 
+def iso1(code):
+	"""ISO 639-1 for a track's code ('ita' -> 'it')."""
+	code = (code or '').lower().split('-')[0]
+	if len(code) == 2:
+		return code
+	return next((k for k, v in CODES.items() if code in v), code)
+
+
+def missing_original(streams, language):
+	"""{'want': the original language, 'heard': the tracks' languages (ISO 639-1)} when no track is in the original
+	language and every track's language is known; else None."""
+	if not streams or not language or language in UNKNOWN or best_track(streams, language):
+		return None
+	heard = []
+	for s in streams:
+		code = (s.get('language') or '').lower()
+		if code in UNKNOWN:
+			return None
+		if iso1(code) not in heard and iso1(code) != language and not any(w in (s.get('name') or '').lower() for w in SKIP_WORDS):
+			heard.append(iso1(code))
+	return {'want': language, 'heard': heard} if heard else None
+
+
 def best_track(streams, language):
 	"""The track to play for `language` (ISO 639-1), or None: not commentary or audio description; the file's
 	default among them, else the one with the most channels."""
@@ -93,7 +118,13 @@ def apply(play):
 	picked = releases.pending(play)
 	home = xbmcgui.Window(10000)
 	home.setProperty(PLAYING, json.dumps(dict(play, name=picked.get('name', '') if picked else '')))
-	audio = _audio(play, player)
+	audio, missing = _audio(play, player)
+	if missing:
+		try:
+			from lumen import origaudio
+			origaudio.warn(play, picked, missing)
+		except Exception as e:
+			log('no original audio: warning failed: %s' % e, xbmc.LOGWARNING)
 	subtitles = _rpc('Player.GetProperties', playerid=player, properties=['subtitles', 'currentsubtitle', 'subtitleenabled']) or {}
 	full = [s for s in subtitles.get('subtitles') or [] if _in_language(s) and not _forced(s)]
 	if subs_enabled():
@@ -118,23 +149,25 @@ def apply(play):
 
 
 def _audio(play, player):
-	"""Switch to the original-language track if needed; returns the language of the audio now playing."""
+	"""Switch to the original-language track if needed. (the language of the audio now playing, missing_original())."""
 	props = _rpc('Player.GetProperties', playerid=player, properties=['audiostreams', 'currentaudiostream']) or {}
 	streams, current = props.get('audiostreams') or [], props.get('currentaudiostream') or {}
 	playing = (current.get('language') or '').lower()
-	if not enabled() or len(streams) < 2:
-		return playing
+	if not enabled() or not streams:
+		return playing, None
 	language = original_language(play['media'], play['tmdb'])
-	if not language or playing in _codes(language):
-		return playing
+	missing = missing_original(streams, language)
+	if missing:
+		log('no %s track (tracks: %s)' % (language, ', '.join(s.get('language') or '?' for s in streams)))
+	if len(streams) < 2 or not language or playing in _codes(language):
+		return playing, missing
 	track = best_track(streams, language)
 	if not track:
-		log('no %s track (tracks: %s)' % (language, ', '.join(s.get('language') or '?' for s in streams)))
-		return playing
+		return playing, missing
 	_rpc('Player.SetAudioStream', playerid=player, stream=track['index'])
 	log('original language %s: %s (#%d) instead of %s (#%d)' % (language, track.get('language'), track['index'],
 	                                                             playing or '?', current.get('index', -1)))
-	return (track.get('language') or '').lower()
+	return (track.get('language') or '').lower(), None
 
 
 # ---- subtitles -----------------------------------------------------------------------------------------------------

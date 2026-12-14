@@ -1763,3 +1763,11 @@ msgstr ""
 msgctxt "#31719"
 msgid "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list."
 msgstr ""
+
+msgctxt "#31720"
+msgid "Warn when the original audio is missing"
+msgstr ""
+
+msgctxt "#31721"
+msgid "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first."
+msgstr ""

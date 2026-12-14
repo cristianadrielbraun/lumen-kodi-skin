@@ -747,7 +747,11 @@ def autopick(results, meta):
 	home.clearProperty(AUTOPICK)
 	if asked != fallback.title_key(meta):
 		return None
-	rows = ordered_rows(results, meta, _load_cache())
+	cache = _load_cache()
+	rows = ordered_rows(results, meta, cache)
+	for r in rows:  # what earlier visits found inside (subtitles, audio languages): the most similar source uses it
+		if r['state'] in CHECKABLE and not r.get('check'):
+			r['check'] = cache.get(check_key(r, meta))
 	like = fallback.like(meta)
 	pool = fallback.candidates(rows, like, fallback.failed(meta)) if like else rows
 	row = next((r for r in pool if r['state'] in ('cached', 'cloud') and not r.get('dead')), None)

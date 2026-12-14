@@ -405,7 +405,20 @@ def facts(all_tracks):
 	others = [_label(t) for t in subs if t not in mine]
 	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds, 'code': sublang.chip(kinds, lg),
 	        'other': _short_list(others) if others else ('' if subs else lang.t('No subtitles inside')),
-	        'audio': _short_list([_audio_label(t) for t in audio], 5)}
+	        'audio': _short_list([_audio_label(t) for t in audio], 5), 'alangs': audio_codes(audio)}
+
+
+def audio_codes(audio):
+	"""The audio tracks' languages, ISO 639-2 and 639-1 ('eng', 'en'), for fallback.audio_rank; [] if any is unknown."""
+	codes = []
+	for t in audio:
+		iso1 = (t.get('ietf') or '').split('-')[0].lower()
+		code = LANGS2.get(iso1, '') if iso1 else ''
+		code = code or (t.get('lang') or '').lower()
+		if code in ('', 'und', 'unk', 'mis', 'zxx', 'mul'):
+			return []
+		codes += [c for c in (code, iso1 or next((k for k, v in LANGS2.items() if v == code), '')) if c and c not in codes]
+	return codes
 
 
 def describe(all_tracks):

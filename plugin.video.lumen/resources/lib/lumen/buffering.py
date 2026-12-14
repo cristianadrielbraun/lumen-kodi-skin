@@ -113,47 +113,57 @@ class Watcher(threading.Thread):
 				return
 			stalls, since = [], None  # ignored: only after as many waits again
 
-	@staticmethod
-	def _free():
-		"""Nothing else on the video: no menu, no player controls, no dialog."""
-		return not xbmc.getCondVisibility('Window.IsActive(videoosd) | System.HasActiveModalDialog | '
-		                                  'System.HasVisibleModalDialog | Window.IsActive(fullscreeninfo)')
+	def _free(self):
+		return free()
 
 	def _offer(self):
 		"""The pill: 'skip' (OK), 'cancel' (Back), 'stop', or None (it went by itself)."""
-		from lumen import upnext
-		if not upnext.CARD_LOCK.acquire(blocking=False):  # Skip Intro or Up Next is showing
-			return None
+		return pill(self.player, t('Keeps buffering'), t('Try another source'), self._playing, self._wait)
+
+
+def free():
+	"""Nothing else on the video: no menu, no player controls, no dialog."""
+	return not xbmc.getCondVisibility('Window.IsActive(videoosd) | System.HasActiveModalDialog | '
+	                                  'System.HasVisibleModalDialog | Window.IsActive(fullscreeninfo)')
+
+
+def pill(player, why, action, playing, wait, show_for=SHOW_FOR):
+	"""Skip Intro's pill, saying "why · action", for show_for seconds: 'skip' (OK), 'cancel' (Back), 'stop', or None
+	(it went by itself, the video ended, or another of Lumen's cards is showing). playing(): still worth showing;
+	wait(seconds): True to stop waiting."""
+	from lumen import upnext
+	if not upnext.CARD_LOCK.acquire(blocking=False):  # Skip Intro or Up Next is showing
+		return None
+	try:
+		card = upnext.Card(upnext.SKIP_XML, upnext._addon_path(), 'Default', '1080i', focus=upnext.SKIP, player=player)
+		card.setProperty('skip.label', '[COLOR 8C141418]%s  ·  [/COLOR]%s' % (why, action))
+
+		def tick():
+			card.ready.wait(5)
+			end = time.time() + show_for
+			while not card.closed:
+				if time.time() > end or not playing() or wait(0.25):
+					card.close()
+					return
+
+		ticker = threading.Thread(target=tick, daemon=True)
+		ticker.start()
 		try:
-			card = upnext.Card(upnext.SKIP_XML, upnext._addon_path(), 'Default', '1080i', focus=upnext.SKIP,
-			                   player=self.player)
-			card.setProperty('skip.label', '[COLOR 8C141418]%s  ·  [/COLOR]%s' % (t('Keeps buffering'), t('Try another source')))
-
-			def tick():
-				card.ready.wait(5)
-				end = time.time() + SHOW_FOR
-				while not card.closed:
-					if time.time() > end or not self._playing() or self._wait(0.25):
-						card.close()
-						return
-
-			ticker = threading.Thread(target=tick, daemon=True)
-			ticker.start()
-			try:
-				card.doModal()
-			finally:
-				card.closed = True
-				card.ready.set()  # a timer still waiting for the window lets go
-				ticker.join(2)  # before the window goes: its timer reads it
-				choice = card.choice
-				del card
-			return choice
+			card.doModal()
 		finally:
-			upnext.CARD_LOCK.release()
+			card.closed = True
+			card.ready.set()  # a timer still waiting for the window lets go
+			ticker.join(2)  # before the window goes: its timer reads it
+			choice = card.choice
+			del card
+		return choice
+	finally:
+		upnext.CARD_LOCK.release()
 
 
-def switch(player, play, source):
-	"""Stop this source and start the most similar other one where this one was."""
+def switch(player, play, source, why=None):
+	"""Stop this source and start the most similar other one where this one was. why: more about what to avoid, for
+	fallback.candidates (the audio: {'want': original language, 'heard': [languages in this one]})."""
 	from lumen import fallback, upnext
 	meta = source['meta']
 	try:
@@ -164,7 +174,8 @@ def switch(player, play, source):
 	if total > 0:
 		home.setProperty(RESUME, json.dumps({'key': fallback.title_key(meta), 'percent': pos / total * 100.0,
 		                                     'time': pos, 't': time.time()}))
-	fallback.note(meta, source.get('file'), retry={'bucket': source.get('bucket'), 'group': source.get('group')})
+	fallback.swap(meta, source.get('file'))
+	fallback.note(meta, source.get('file'), retry=dict(why or {}, bucket=source.get('bucket'), group=source.get('group')))
 	log('switching from %s at %.0f s' % (source.get('name'), pos))
 	xbmcgui.Dialog().notification(t('Trying another source'), t('It starts where you were.'), xbmcgui.NOTIFICATION_INFO, 5000, False)
 	player.stop()
