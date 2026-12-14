@@ -20,6 +20,9 @@ download service exists (the isdir checks on <DL>).
 5. modules/player.py, POVPlayer.run: when Lumen switched sources in the middle of a video (it kept buffering, see
    buffering.py), start the new one where the old one was (Window(Home).Property(lumen.resume)), without POV's
    "Resume from…?" question. On its own (OPTIONAL): if POV changes this code, only that resume is lost.
+6. modules/sources.py, play_source: when POV searched out of sight (background: Up Next getting the next episode
+   ready, or a title's page opened, ahead.py), Lumen checks the top sources (sourcelist.precheck). An optional
+   edit (a third item, True): if POV changes this line, only the checks ahead are lost.
 """
 import os
 
@@ -382,6 +385,22 @@ def factory(params):
 dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
+PATCHES[0][1].append((
+	"""		if self.background: self.pov_background_url = bool(results)
+""",
+	"""		if self.background:
+			self.pov_background_url = bool(results)
+			try:  # LUMEN-PATCH: Lumen checks the top sources ahead (lumen/sourcelist.py, precheck)
+				import sys
+				lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+				if lib not in sys.path: sys.path.append(lib)
+				from lumen import sourcelist
+				if results: sourcelist.precheck(results, self.meta)
+			except Exception:
+				from traceback import format_exc
+				kodi_utils.logger('lumen', 'Lumen check ahead failed: %s' % format_exc())
+""", True))
+
 PATCHES.append(('modules/player.py', [
 	("""class POVPlayer(MediaPlayer):
 """,
@@ -406,7 +425,7 @@ class POVPlayer(MediaPlayer):
 OPTIONAL = {'modules/player.py'}  # patched on their own: the others call each other, so they go in together
 
 
-VERSION = 14  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 15  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 _state = {'missing': None}
@@ -429,6 +448,10 @@ def _source(path, stamp):
 	return text
 
 
+def _optional(edit):
+	return len(edit) > 2 and edit[2]
+
+
 def _missing_anchors(stamp):
 	"""The files that would need patching but whose code no longer has the text the patches replace."""
 	missing = []
@@ -438,7 +461,7 @@ def _missing_anchors(stamp):
 		text = _source(xbmcvfs.translatePath(POV + rel), stamp)
 		if text is None:
 			continue
-		if any(old not in text for old, _ in edits):
+		if any(e[0] not in text for e in edits if not _optional(e)):
 			missing.append(rel)
 	return missing
 
@@ -477,13 +500,17 @@ def apply(log=None):
 		else:  # unpatched (fresh install or POV update): this is the original
 			with open(orig, 'w', encoding='utf-8') as f:
 				f.write(text)
-		if any(old not in text for old, _ in edits):
+		if any(e[0] not in text for e in edits if not _optional(e)):
 			result[rel] = 'missing anchor'
 			log('POV patch skipped for %s: its code changed (POV update?); downloads from POV need a new patch' % rel)
 			continue
 		from lumen import paths
 		dl = paths.DL.replace('\\', '/')  # a Python string literal in POV's code; Windows accepts forward slashes
-		for old, new in edits:
+		for edit in edits:
+			old, new = edit[:2]
+			if old not in text:  # an optional edit whose code POV changed
+				log('POV patch: one optional change skipped in %s (its code changed)' % rel)
+				continue
 			text = text.replace(old, new.replace(DL_IN_PATCHES, dl), 1)
 		text += '\n%s\n' % stamp
 		with open(path + '.lumen-tmp', 'w', encoding='utf-8') as f:

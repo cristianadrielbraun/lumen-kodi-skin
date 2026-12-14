@@ -10,6 +10,8 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - each row is described from POV's tags and the release name: quality tile with where it comes from,
     "WEB-DL · H.264 · Dolby Digital+ 5.1", release group and short name, size;
   - chips filter by quality, a toggle hides uncached torrents;
+  - the top sources may already be checked: precheck(), while Up Next gets the next episode ready or a title's
+    page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
     (probe.py): the panel and the row's language chip (ES, EN...) show the subtitles inside in the subtitle language
     (sublang.py). The resolved link is kept,
@@ -265,7 +267,14 @@ def _load_cache():
 	        and not (v.get('state') in ('yes', 'no', 'forced') and v.get('lang', 'Spanish') != now)}
 
 
-def _save_cache(cache):
+def _save_cache(new):
+	"""Add these checks to the saved ones (others may have been saved meanwhile: a check ahead, the list)."""
+	try:
+		with open(CACHE) as f:
+			cache = json.load(f)
+	except (OSError, ValueError):
+		cache = {}
+	cache.update(new)
 	if len(cache) > CACHE_MAX:
 		for k in sorted(cache, key=lambda k: cache[k].get('t', 0))[:len(cache) - CACHE_MAX]:
 			del cache[k]
@@ -441,38 +450,13 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def _check(self, row, again=False):
 		row['checking'] = True
 		self._show_check(row)
-		started = time.time()
-		try:
-			link = self._resolve(row)
-			if not link and row['state'] == 'unchecked':
-				res = {'state': 'uncached', 'heading': t('Not cached'), 'detail': t('%s doesn\'t have this file ready.') % DEBRIDS.get(row['item'].get('debrid'), t('The debrid service'))}
-			elif not link:
-				disc = re.search(r'(?i)blu-?ray[ ._-]?disc|\bbdmv\b|\bm2ts\b|\bbd(?:25|50|66|100)\b|\biso\b|complete[ ._-]bluray', row['item'].get('name') or '')
-				res = {'state': 'error', 'heading': t('Can\'t be played'),
-				       'detail': t('It is a Blu-ray disc copy, which POV can\'t play.') if disc else t('POV couldn\'t get a playable file from it.')}
-			else:
-				from lumen import probe, sublang
-				res = probe.check(link)
-				res['lang'] = (sublang.current() or {}).get('name')
-		except Exception as e:
-			log('check failed: %r' % e, xbmc.LOGWARNING)
-			res = {'state': 'error', 'heading': t('Couldn\'t check this source'), 'detail': str(e)[:120]}
-		row['checking'] = False
-		row['check'] = res
-		if res['state'] == 'uncached':  # the check was also the cache check
-			row['state'], row['status'], row['found_uncached'] = 'uncached', res['detail'], True
-		elif row['state'] == 'unchecked':
-			row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+		res = check_row(row, self.meta)
 		if row.get('li') is not None:
 			row['li'].setProperties(self._row_props(row))
-		if res['state'] in ('error', 'uncached'):
-			row['failed'] = True
-		else:
-			res['t'] = int(time.time())
+		if res['state'] not in ('error', 'uncached'):
 			with self.lock:
 				self.cache[check_key(row, self.meta)] = res
 				_save_cache(self.cache)
-		log('%s: %s (%.1f s)' % (row['item'].get('name'), res['heading'], time.time() - started))
 		self._show_check(row)
 
 	def _resolve(self, row):
@@ -651,6 +635,97 @@ def resolve(row, meta, fresh=False):
 	if link:
 		row['link'], row['link_t'] = link, time.time()
 	return link
+
+
+def check_row(row, meta):
+	"""Resolve the row's source (as Play would, never storing it in the cloud: run it in a CHECK_THREAD thread) and
+	read what is inside (probe.check). Updates the row (check, state, failed) and returns the result."""
+	started = time.time()
+	try:
+		link = resolve(row, meta)
+		if not link and row['state'] == 'unchecked':
+			res = {'state': 'uncached', 'heading': t('Not cached'), 'detail': t('%s doesn\'t have this file ready.') % DEBRIDS.get(row['item'].get('debrid'), t('The debrid service'))}
+		elif not link:
+			disc = re.search(r'(?i)blu-?ray[ ._-]?disc|\bbdmv\b|\bm2ts\b|\bbd(?:25|50|66|100)\b|\biso\b|complete[ ._-]bluray', row['item'].get('name') or '')
+			res = {'state': 'error', 'heading': t('Can\'t be played'),
+			       'detail': t('It is a Blu-ray disc copy, which POV can\'t play.') if disc else t('POV couldn\'t get a playable file from it.')}
+		else:
+			from lumen import probe, sublang
+			res = probe.check(link)
+			res['lang'] = (sublang.current() or {}).get('name')
+	except Exception as e:
+		log('check failed: %r' % e, xbmc.LOGWARNING)
+		res = {'state': 'error', 'heading': t('Couldn\'t check this source'), 'detail': str(e)[:120]}
+	row['checking'] = False
+	row['check'] = res
+	if res['state'] == 'uncached':  # the check was also the cache check
+		row['state'], row['status'], row['found_uncached'] = 'uncached', res['detail'], True
+	elif row['state'] == 'unchecked':
+		row['state'], row['status'] = 'cached', t('Cached on %s') % DEBRIDS.get(row['item'].get('debrid'), 'debrid')
+	if res['state'] in ('error', 'uncached'):
+		row['failed'] = True
+	else:
+		res['t'] = int(time.time())
+	log('%s: %s (%.1f s)' % (row['item'].get('name'), res['heading'], time.time() - started))
+	return res
+
+
+PRECHECK_TOP = 6  # sources checked ahead, from the top of the list
+PRECHECK_AT_ONCE = 3
+PRECHECKED = 'lumen.prechecked'  # Home window property: {title key: time} of the titles checked ahead lately
+PRECHECK_AGAIN = 30 * 60
+
+
+def precheck(results, meta):
+	"""POV searched out of sight (Up Next getting the next episode ready, or a title's page opened: ahead.py): check
+	the top PRECHECK_TOP sources of the list now, so the list opens with what they have inside, and the automatic
+	pick and the swaps (fallback.py) know it. Called in POV's process; returns when done."""
+	from lumen import fallback, sublang
+	if config_off('lumen_precheck_off'):
+		return
+	key = fallback.title_key(meta)
+	home = xbmcgui.Window(10000)
+	try:
+		done = json.loads(home.getProperty(PRECHECKED) or '{}')
+	except ValueError:
+		done = {}
+	now = time.time()
+	done = {k: v for k, v in done.items() if now - v < PRECHECK_AGAIN}
+	if key in done:
+		log('checked ahead already: %s' % key)
+		return
+	done[key] = now
+	home.setProperty(PRECHECKED, json.dumps(done))
+	sublang.use(meta)
+	_no_store_during_checks()
+	cache = _load_cache()
+	rows = [r for r in ordered_rows(results, meta, cache) if r['state'] in CHECKABLE and not r.get('dead')][:PRECHECK_TOP]
+	todo = [r for r in rows if not cache.get(check_key(r, meta))]
+	log('checking ahead: %s, %d of the top %d sources' % (key, len(todo), len(rows)))
+	found, lock = {}, threading.Lock()
+
+	def work():
+		while True:
+			with lock:
+				if not todo:
+					return
+				row = todo.pop(0)
+			res = check_row(row, meta)
+			if res['state'] not in ('error', 'uncached'):
+				with lock:
+					found[check_key(row, meta)] = res
+	threads = [threading.Thread(target=work, name=CHECK_THREAD, daemon=True) for _ in range(PRECHECK_AT_ONCE)]
+	for th in threads:
+		th.start()
+	for th in threads:
+		th.join(120)
+	if found:
+		_save_cache(found)
+	log('checked ahead: %s, %d saved' % (key, len(found)))
+
+
+def config_off(name):
+	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % name)
 
 
 def describe_short(row):

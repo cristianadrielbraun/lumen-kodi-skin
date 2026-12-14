@@ -149,17 +149,25 @@ def seasons(profile, tmdb_id):
 	entry = _continue_entry(profile, tmdb_id)
 	watched, _ = _history(tmdb_id)
 	following = _after(numbered, max(watched)) if watched else None
+	offered = None  # the episode the Play button offers, from POV: its sources are checked ahead (ahead.py)
 	if entry:
 		label = t('Resume S%d · E%d') if entry.get('resume') else t('Play S%d · E%d')
 		home.setProperty('lumen.show.next_label', label % (entry['season'], entry['episode']))
 		home.setProperty('lumen.show.next_path', entry['path'])
+		if 'plugin.video.pov' in entry['path']:
+			offered = (entry['season'], entry['episode'])
 	elif following:
 		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % following)
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=following[0], episode=following[1]))
+		offered = following
 	elif numbered:
 		first = numbered[0]['season_number']
 		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % (first, 1))
 		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
+		offered = (first, 1)
+	if offered:
+		from lumen import ahead
+		ahead.request('episode', tmdb_id, *offered)
 	home.setProperty('lumen.show.seasons', t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered))
 	from lumen import mylist
 	mylist.publish('tv', tmdb_id)

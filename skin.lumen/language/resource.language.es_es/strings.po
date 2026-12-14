@@ -1575,3 +1575,11 @@ msgstr "Avisar si falta el audio original"
 msgctxt "#31721"
 msgid "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first."
 msgstr "Cuando una fuente no tiene audio en el idioma original del título (solo doblada), avisarlo al empezar. Para las fuentes reproducidas desde la lista de fuentes de Lumen, un botón en el lugar de Saltar intro ofrece otra fuente, primero las del idioma original."
+
+msgctxt "#31722"
+msgid "Check sources ahead"
+msgstr "Revisar fuentes por adelantado"
+
+msgctxt "#31723"
+msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages."
+msgstr "Al abrir la página de un título, y mientras se reproduce un episodio para el siguiente, POV busca en segundo plano y Lumen revisa las mejores fuentes: la lista de fuentes se abre sabiendo sus subtítulos e idiomas de audio."

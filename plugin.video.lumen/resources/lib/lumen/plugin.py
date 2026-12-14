@@ -240,9 +240,13 @@ def _directory(action, params):
 	elif action == 'cast':
 		from lumen import movie
 		items = movie.cast(PROFILE, params['tmdb_id'])
+		from lumen import ahead
+		ahead.request('movie', params['tmdb_id'])
 	elif action == 'episode_cast':
 		from lumen import movie
 		items = movie.episode(PROFILE, params['tmdb_id'], params.get('season') or 0, params.get('episode') or 0)
+		from lumen import ahead
+		ahead.request('episode', params['tmdb_id'], params.get('season'), params.get('episode'))
 	elif action == 'search':
 		query = params.get('query') or ''
 		if query:
