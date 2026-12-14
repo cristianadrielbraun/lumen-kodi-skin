@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-Lumen's subtitles panel (plugin.video.lumen lumen/streamsubs.py), opened by the player's Subtitles button.
-Window properties: subs.title (what is playing), subs.now (the subtitles on), subs.busy ("Searching…").
-Row properties (Container(3500).ListItem.Property): kind (off | track | search | result | none), l1, l2, on (1 = the
+Lumen's subtitle downloads (plugin.video.lumen lumen/streamsubs.py), opened by the player's Download subtitles button.
+Window properties: subs.title (what is playing), subs.now (the panel's heading: Download subtitles), subs.busy ("Searching…").
+Row properties (Container(3500).ListItem.Property): kind (result | search: search again | none: searching), l1, l2, on (1 = the
 subtitles showing), section (shown above the list for the focused row).
-Ids: 3500 list (its last row searches online), 3602 Sync and style (Kodi's subtitle settings; streamsubs.py sets its label).
+Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settings; streamsubs.py sets its label).
 -->
 <window>
 	<defaultcontrol always="true">3500</defaultcontrol>

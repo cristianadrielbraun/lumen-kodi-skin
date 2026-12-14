@@ -419,6 +419,9 @@ ES = {
 	'Could not download it: try another': 'No se pudo descargar: prueba otro',
 	'Sync and style': 'Sincronía y estilo',
 	'No subtitles': 'Sin subtítulos',
+	'Download subtitles': 'Descargar subtítulos',
+	'Search again': 'Buscar de nuevo',
+	'%d found': '%d encontrados',
 	# ---- osdtracks.py: the player's track popovers ----------------------------------------------------------------
 	'Audio description': 'Audiodescripción',
 	# ---- fallback.py / sourcelist.start: when a source fails --------------------------------------------------------

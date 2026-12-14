@@ -97,6 +97,11 @@ def apply(play):
 	full = [s for s in subtitles.get('subtitles') or [] if _spanish(s) and not _forced(s)]
 	if subs_enabled():
 		_subtitles(player, subtitles, audio)
+	try:  # the subtitles saved for this title, back in the list (after the choice: it is about what's inside)
+		from lumen import streamsubs
+		streamsubs.reload(play)
+	except Exception as e:
+		log('saved subtitles not reloaded: %s' % e, xbmc.LOGWARNING)
 	if not full and audio not in SPANISH and _stream_without_spanish(subtitles):
 		params = {k: play.get(k) or '' for k in ('media', 'tmdb', 'season', 'episode')}
 		params['name'] = picked.get('name', '') if picked else ''

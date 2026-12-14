@@ -6,13 +6,14 @@ spanish_rows(), gather(), download(). Lumen decides what to search for and which
   action=stream_subs (from tracks.py when a stream starts with no Spanish subtitles and the audio isn't Spanish):
       searches, downloads up to a few candidates (the preferred Spanish variant first, told apart by the text) and
       turns on the best. Setting: Playback > Find Spanish subtitles online (lumen_streamsubs_off).
-  action=subtitles (the player's Subtitles button): the panel. The tracks in the video, Off, and Search online;
-      a result is downloaded, sorted (Latino / Castellano), saved and turned on. "Sync and style" opens Kodi's own
-      subtitle settings (delay, size...).
+  action=subtitles (the player's Download subtitles button): the panel, only for downloads (the video's own tracks
+      are in the player's Subtitles popover, osdtracks.py). It searches at once; a result is downloaded, sorted
+      (Latino / Castellano), saved and turned on. "Sync and style" opens Kodi's own subtitle settings (delay, size...).
 
 Subtitles found for a title are kept in special://temp/lumen-subs/<title>/ for KEEP_DAYS, named so Kodi lists them
 as "Latino", "Castellano" or "Español" (Kodi shows "<name> (External)", language Spanish), with index.json:
-[{file, kind, sync, service, name}], best first. Watching the same title again loads them without searching.
+[{file, kind, sync, service, name}], best first. Watching the same title again puts them all back in the player's
+list (reload(), from tracks.py), and auto() uses them without searching.
 """
 import json
 import os
@@ -121,9 +122,66 @@ def _playing():
 		return ''
 
 
+def strip_external(name):
+	"""(name without Kodi's "(External)" suffix, in English or Kodi's language, whether it had it)."""
+	for word in ('(External)', xbmc.getLocalizedString(21602)):
+		if word and name.endswith(word):
+			return name[:-len(word)].rstrip(), True
+	return name, False
+
+
+def _kodi_name(path):
+	"""The name Kodi lists a subtitle file under: "Latino (SubDL).es.srt" -> "Latino (SubDL)"."""
+	stem = os.path.splitext(os.path.basename(path))[0]
+	return stem[:-3] if stem.endswith('.es') else stem
+
+
+def _loaded(entry, tracks_list):
+	"""The player's index of a saved subtitle already in its list, or None."""
+	want = _kodi_name(entry['file'])
+	for track in tracks_list:
+		name, external = strip_external(track['name'])
+		if external and name == want:
+			return track['index']
+	return None
+
+
+def reload(play):
+	"""When a title starts: put the subtitles saved for it (downloaded from the panel, or found by auto()) back in
+	the player's list, leaving the one chosen as it was. Kodi's setSubtitles() also turns the file on, so the choice
+	is put back afterwards."""
+	found = known(play)
+	if not found:
+		return
+	from lumen import tracks
+	player_id = tracks._video_player()
+	props = tracks._rpc('Player.GetProperties', playerid=player_id,
+	                    properties=['subtitles', 'currentsubtitle', 'subtitleenabled']) if player_id is not None else None
+	if not props:
+		return
+	have = [{'index': t_['index'], 'name': t_.get('name') or ''} for t_ in props.get('subtitles') or []]
+	missing = [e for e in found if _loaded(e, have) is None]
+	if not missing:
+		return
+	current = (props.get('currentsubtitle') or {}).get('index')
+	enabled = props.get('subtitleenabled')
+	player = xbmc.Player()
+	for entry in missing:
+		player.setSubtitles(entry['file'])
+	xbmc.sleep(300)
+	if current is not None and have:
+		player.setSubtitleStream(current)
+	player.showSubtitles(bool(enabled))
+	log('%s: %d saved subtitles back in the list' % (_key(play), len(missing)))
+
+
 def turn_on(entry, quiet=False):
 	player = xbmc.Player()
-	player.setSubtitles(entry['file'])
+	index = _loaded(entry, _tracks()[0])
+	if index is None:
+		player.setSubtitles(entry['file'])
+	else:  # already in the list (reload()): no second copy
+		player.setSubtitleStream(index)
 	player.showSubtitles(True)
 	label = '%s · %s' % (LABEL.get(entry['kind'], 'Español'), SERVICES.get(entry['service'], entry['service']))
 	log('turned on %s (%s)' % (os.path.basename(entry['file']), entry.get('name') or ''))
@@ -194,8 +252,7 @@ def _language_name(code):
 
 def _track_row(track, active):
 	from lumen import tracks
-	name = re.sub(r'\s*\(External\)$', '', track['name'])
-	external = name != track['name']
+	name, external = strip_external(track['name'])
 	spanish = tracks._spanish(track)
 	if spanish:
 		kind = LABEL[tracks._kind(track)] if not track['forced'] else _language_name('es')
@@ -237,27 +294,23 @@ class Panel(xbmcgui.WindowXMLDialog):
 		self.list = self.getControl(LIST)
 		self.setProperty('subs.title', xbmc.getInfoLabel('VideoPlayer.TVShowTitle') or xbmc.getInfoLabel('VideoPlayer.Title'))
 		self.getControl(STYLE).setLabel(t('Sync and style'))
+		self.setProperty('subs.now', t('Download subtitles'))
 		self._fill()
-		self.list.selectItem(next((i for i, r in enumerate(self.rows) if r.get('on')), 0))
 		self.setFocusId(LIST)
-		if self.params.get('search'):  # the player's Download subtitles button
-			self.list.selectItem(next((i for i, r in enumerate(self.rows) if r['kind'] == 'search'), 0))
-			self._search()
+		self._search()
 
 	def _fill(self, keep=None):
-		tracks, active = _tracks()
-		rows = [{'kind': 'off', 'l1': t('Off'), 'l2': '', 'on': '' if active is not None else '1', 'section': t('In the video')}]
-		rows += [_track_row(tr, active) for tr in tracks]
+		"""Only what can be downloaded: the online results (a placeholder row while searching)."""
+		online = t('Spanish subtitles from your a4kSubtitles services')
 		if self.results is None:
-			rows.append({'kind': 'search', 'l1': t('Search online'), 'l2': t('Spanish subtitles from your a4kSubtitles services'),
-			             'section': t('Online')})
+			rows = [{'kind': 'none', 'l1': t('Searching…'), 'l2': online, 'section': t('Online')}]
+		elif not self.results:
+			rows = [{'kind': 'search', 'l1': t('Nothing found online'), 'l2': t('Search again'), 'section': t('Online')}]
 		else:
-			rows += [_result_row(r) for r in self.results]
-			if not self.results:
-				rows.append({'kind': 'none', 'l1': t('Nothing found online'), 'l2': '', 'section': t('Online')})
+			rows = [_result_row(r) for r in self.results]
+			for r in rows:
+				r['section'] = '%s · %s' % (t('Online'), t('%d found') % len(rows))
 		self.rows = rows
-		now = next((r for r in rows if r.get('on') and r['kind'] == 'track'), None)
-		self.setProperty('subs.now', now['l1'] if now else t('No subtitles'))
 		pos = self.list.getSelectedPosition()
 		self.list.reset()
 		for r in rows:
@@ -278,15 +331,9 @@ class Panel(xbmcgui.WindowXMLDialog):
 		row = self.rows[pos] if 0 <= pos < len(self.rows) else None
 		if not row:
 			return
-		player = xbmc.Player()
-		if row['kind'] == 'off':
-			player.showSubtitles(False)
-			self.close()
-		elif row['kind'] == 'track':
-			player.setSubtitleStream(row['index'])
-			player.showSubtitles(True)
-			self.close()
-		elif row['kind'] == 'search':
+		if row['kind'] == 'search':
+			self.results = None
+			self._fill(keep=0)
 			self._search()
 		elif row['kind'] == 'result':
 			self._get(row)
@@ -297,8 +344,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 	def _search(self):
 		if self.busy:
 			return
-		self.busy = True
-		self._status(t('Searching…'))
+		self.busy = True  # the list's only row says "Searching…"
 		threading.Thread(target=self._search_thread, daemon=True).start()
 
 	def _search_thread(self):
@@ -310,8 +356,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 			self.results = []
 		self.busy = False
 		self._status('')
-		first = next((i for i, r in enumerate(self.rows) if r['kind'] == 'search'), None)
-		self._fill(keep=first)
+		self._fill(keep=0)
 
 	def _get(self, row):
 		self.busy = True
@@ -335,8 +380,8 @@ class Panel(xbmcgui.WindowXMLDialog):
 
 
 def panel(params):
-	"""action=subtitles: the player's Subtitles button. Without a TMDb id (not played through POV) it lists the
-	tracks, and Search online finds nothing."""
+	"""action=subtitles: the player's Download subtitles button. Without a TMDb id (not played through POV) the
+	search finds nothing."""
 	if not _playing():
 		return
 	try:  # the service's description of what is playing (tracks.py)
