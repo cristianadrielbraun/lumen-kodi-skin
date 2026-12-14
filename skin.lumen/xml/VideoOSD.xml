@@ -40,9 +40,16 @@ position dot grows.
 					<orientation>horizontal</orientation>
 					<onup>87</onup>
 					<ondown>noop</ondown>
-					<onleft>202</onleft>
-					<onright>202</onright>
-					<control type="radiobutton" id="600">
+					<!-- past either end: the next button in order, not the one last focused over there -->
+					<onleft>70048</onleft>
+					<onright condition="[VideoPlayer.HasMenu]">804</onright>
+					<onright condition="[VideoPlayer.Content(livetv)] + ![VideoPlayer.HasMenu]">70040</onright>
+					<onright condition="[VideoPlayer.Content(livetv) + VideoPlayer.HasEPG] + ![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)]">70041</onright>
+					<onright condition="[Integer.IsGreater(Playlist.Length(video),1)] + ![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)] + ![VideoPlayer.Content(livetv) + VideoPlayer.HasEPG]">70042</onright>
+					<onright condition="[VideoPlayer.HasTeletext] + ![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)] + ![VideoPlayer.Content(livetv) + VideoPlayer.HasEPG] + ![Integer.IsGreater(Playlist.Length(video),1)]">70045</onright>
+					<onright condition="[VideoPlayer.IsStereoscopic] + ![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)] + ![VideoPlayer.Content(livetv) + VideoPlayer.HasEPG] + ![Integer.IsGreater(Playlist.Length(video),1)] + ![VideoPlayer.HasTeletext]">70047</onright>
+					<onright condition="[!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles] + ![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)] + ![VideoPlayer.Content(livetv) + VideoPlayer.HasEPG] + ![Integer.IsGreater(Playlist.Length(video),1)] + ![VideoPlayer.HasTeletext] + ![VideoPlayer.IsStereoscopic]">70046</onright>
+					<onright condition="![VideoPlayer.HasMenu] + ![VideoPlayer.Content(livetv)] + ![VideoPlayer.Content(livetv) + VideoPlayer.HasEPG] + ![Integer.IsGreater(Playlist.Length(video),1)] + ![VideoPlayer.HasTeletext] + ![VideoPlayer.IsStereoscopic] + ![!VideoPlayer.Content(LiveTV) | VideoPlayer.HasSubtitles]">70049</onright>					<control type="radiobutton" id="600">
 						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_prev.png" /></include>
 						<onclick>PlayerControl(Previous)</onclick>
 						<visible>Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]</visible>
@@ -115,8 +122,14 @@ position dot grows.
 					<orientation>horizontal</orientation>
 					<onup>87</onup>
 					<ondown>noop</ondown>
-					<onleft>201</onleft>
-					<onright>201</onright>
+					<onleft condition="[PVR.CanRecordPlayingChannel + VideoPlayer.Content(livetv)]">608</onleft>
+					<onleft condition="![PVR.CanRecordPlayingChannel + VideoPlayer.Content(livetv)]">603</onleft>
+					<onright condition="[Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]]">600</onright>
+					<onright condition="[Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]]">601</onright>
+					<onright condition="[Player.PauseEnabled] + ![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)]">602</onright>
+					<onright condition="[Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.PauseEnabled]">606</onright>
+					<onright condition="[Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift] + ![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.PauseEnabled] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)]">607</onright>
+					<onright condition="![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | [Player.SeekEnabled + VideoPlayer.Content(livetv)]] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.PauseEnabled] + ![Player.SeekEnabled + !VideoPlayer.Content(livetv)] + ![Player.HasSceneMarkers | Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | PVR.IsTimeShift]">603</onright>
 					<control type="button" id="804">
 						<include>L_OSDPill</include>
 						<label>$LOCALIZE[33061]</label>
