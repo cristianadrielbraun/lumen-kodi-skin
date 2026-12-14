@@ -1,11 +1,11 @@
 """Up Next and Skip Intro: Lumen's cards over an episode (skin.lumen/xml/script-lumen-upnext.xml, script-lumen-skip.xml).
 
-Run by Lumen's service (service.py: Player.onAVStarted starts a Watcher for every episode with a TMDb id, from POV or
+Run by Lumen's service (servicemain.py: Player.onAVStarted starts a Watcher for every episode with a TMDb id, from POV or
 from Downloads). The episode's intro, recap and credits times come from IntroDB / TheIntroDB (segments.py).
 
 Skip Intro: while a known intro or recap plays, a "Skip intro" pill jumps to its end. Back hides it; left and right
 still seek. POV's own Skip Intro is switched off while Lumen's is on, and back on when Lumen's isn't in use
-(pov_skip_sync, called by service.py).
+(pov_skip_sync, called by servicemain.py).
 
 Up Next: the next episode comes from TMDb's season records (show.py's caches); one that has not aired yet, or a show
 that is caught up, gets no card. The card shows when the credits start (when known), else lead() seconds before the

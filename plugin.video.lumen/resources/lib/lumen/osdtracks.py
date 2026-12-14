@@ -154,7 +154,7 @@ def follow(state, wait):
 
 
 class Watcher(threading.Thread):
-	"""Runs while a video plays (service.py starts it in onAVStarted and stops it when playback ends)."""
+	"""Runs while a video plays (servicemain.py starts it in onAVStarted and stops it when playback ends)."""
 
 	def __init__(self):
 		super().__init__(name='lumen-osd-tracks', daemon=True)

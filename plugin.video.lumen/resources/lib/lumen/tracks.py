@@ -1,4 +1,4 @@
-"""The audio and subtitle tracks a movie or episode starts with. Called once per play by Lumen's service (service.py,
+"""The audio and subtitle tracks a movie or episode starts with. Called once per play by Lumen's service (servicemain.py,
 Player.onAVStarted); tracks the user picks later are left alone.
 
 Audio: the title's original language. Kodi plays the file's default track (locale.audiolanguage = mediadefault), and

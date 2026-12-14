@@ -6,7 +6,7 @@ link that resolves but doesn't play ends there. Lumen takes over both:
   Before handing over (sourcelist.py): Play resolves the chosen source and checks its link answers (reachable():
   real bytes, not an error page). If not, the list says why and tries the next of candidates(), up to MAX_TRIES;
   POV gets a link that works.
-  After handing over (service.py): if playback errors, or hasn't started after START_WAIT seconds, the service
+  After handing over (servicemain.py): if playback errors, or hasn't started after START_WAIT seconds, the service
   notes the source as failed (FAILED, a Home window property), says so, and asks for the title again with the
   automatic pick (sourcelist.autopick), which skips failed sources. After MAX_RETRIES, the list opens instead.
 

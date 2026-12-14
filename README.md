@@ -88,9 +88,11 @@ Several skin files are generated. Edit the generator, then run it:
 
 To deploy to a box over SSH:
 1. Write the box's address to `tools/box.env` as `KODI_HOST=root@<box ip>`. Git ignores that file.
-2. Run `KODI_PASS=... tools/deploy.sh [--hot] plugin.video.lumen skin.lumen`.
+2. Run `KODI_PASS=... tools/deploy.sh [--hot | --reinstall] plugin.video.lumen skin.lumen`.
 
-Use `--hot` for skin-only changes.
+The add-on stays enabled while it updates: its service starts again on the new code by itself, once nothing is
+playing. Use `--hot` for the skin (it reloads the skin), and `--reinstall` when `addon.xml` changes what Kodi
+registers (it switches the add-on off and on).
 
 ## Licences
 
