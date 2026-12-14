@@ -1495,3 +1495,67 @@ msgstr "Reiniciar desde eMMC/NAND"
 msgctxt "#31986"
 msgid "Spanish (Latin America)"
 msgstr "Español (Latinoamérica)"
+
+msgctxt "#31702"
+msgid "Size"
+msgstr "Tamaño"
+
+msgctxt "#31703"
+msgid "The size of the subtitle text. These rows set Kodi's own subtitle settings, so Kodi's dialogs show the same values."
+msgstr "El tamaño del texto de los subtítulos. Estas opciones cambian los ajustes de subtítulos de Kodi, así que sus diálogos muestran lo mismo."
+
+msgctxt "#31704"
+msgid "Text colour"
+msgstr "Color del texto"
+
+msgctxt "#31705"
+msgid "The colour of the subtitle text."
+msgstr "El color del texto de los subtítulos."
+
+msgctxt "#31706"
+msgid "Bold"
+msgstr "Negrita"
+
+msgctxt "#31707"
+msgid "Bold text, easier to read from the couch."
+msgstr "Texto en negrita, más fácil de leer desde el sillón."
+
+msgctxt "#31708"
+msgid "Background"
+msgstr "Fondo"
+
+msgctxt "#31709"
+msgid "Outline: a dark edge around each letter. Shadow: a soft shadow behind them. Box: a dark box behind each line, the easiest to read over bright scenes."
+msgstr "Contorno: un borde oscuro alrededor de cada letra. Sombra: una sombra suave detrás. Caja: una caja oscura detrás de cada línea, lo más legible sobre escenas claras."
+
+msgctxt "#31710"
+msgid "Outline"
+msgstr "Contorno"
+
+msgctxt "#31711"
+msgid "How thick the dark edge around the letters is. Not used with the box background."
+msgstr "El grosor del borde oscuro alrededor de las letras. No se usa con el fondo de caja."
+
+msgctxt "#31712"
+msgid "Position"
+msgstr "Posición"
+
+msgctxt "#31713"
+msgid "How far above the bottom of the picture subtitles sit. Raise them if your TV cuts off the edge of the picture. Kodi changes it only when nothing is playing."
+msgstr "Qué tan arriba del borde inferior de la imagen se muestran. Súbelos si tu TV recorta el borde de la imagen. Kodi solo lo cambia cuando no se reproduce nada."
+
+msgctxt "#31714"
+msgid "Styled subtitles"
+msgstr "Subtítulos con estilo"
+
+msgctxt "#31715"
+msgid "Some subtitles (ASS, common in anime) bring their own fonts and colours. On: they get the look above too. Off: they keep their own."
+msgstr "Algunos subtítulos (ASS, comunes en el anime) traen sus propias fuentes y colores. Activado: también usan el aspecto de arriba. Desactivado: conservan el suyo."
+
+msgctxt "#31716"
+msgid "Reset the subtitle look"
+msgstr "Restablecer el aspecto"
+
+msgctxt "#31717"
+msgid "Kodi's defaults for size, colour, bold, background, outline and position."
+msgstr "Los valores por defecto de Kodi para tamaño, color, negrita, fondo, contorno y posición."

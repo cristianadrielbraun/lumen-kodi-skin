@@ -1,4 +1,4 @@
-"""The language of Lumen's subtitles (Settings > Playback > Subtitle language).
+"""The language of Lumen's subtitles (Settings > Subtitles > Subtitle language).
 
 One language for everything Lumen does with subtitles: the track it turns on at the start of playback (tracks.py), the
 search online for streams (streamsubs.py), the subtitles fetched for downloads (subs.py), the source list's check of

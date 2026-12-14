@@ -7,7 +7,7 @@ Kodi's "original language" option relies on a flag most releases don't set. TMDb
 (original_language, ISO 639-1); Kodi 21 reports the tracks' languages in ISO 639-1 too (639-2 elsewhere: both match).
 Setting: lumen_audio_default (on = keep the file's default track).
 
-Subtitles, in the subtitle language (sublang.py: Settings > Playback > Subtitle language): Kodi shows the first track
+Subtitles, in the subtitle language (sublang.py: Settings > Subtitles > Subtitle language): Kodi shows the first track
 tagged with it, which can be a forced one (signs and foreign lines only) or, for Spanish, Spain's when Latin American is
 wanted. With audio in another language, Lumen turns on a full track in that language (for Spanish, the chosen variant,
 told apart by the track's name or tag); with audio in that language, only a forced track, or none.

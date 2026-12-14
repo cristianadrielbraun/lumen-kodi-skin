@@ -6,7 +6,7 @@ language_rows(), gather(), download(). Lumen decides what to search for and whic
 
   action=stream_subs (from tracks.py when a stream starts with no subtitles in the language and the audio is in
       another): searches, downloads up to a few candidates (for Spanish, the preferred variant first, told apart by
-      the text) and turns on the best. Setting: Playback > Find subtitles online (lumen_streamsubs_off).
+      the text) and turns on the best. Setting: Subtitles > Find subtitles online (lumen_streamsubs_off).
   action=subtitles (the player's Download subtitles button): the panel, only for downloads (the video's own tracks
       are in the player's Subtitles popover, osdtracks.py). It searches at once; a result is downloaded, sorted
       (Latino / Castellano), saved and turned on. "Sync and style" opens Kodi's own subtitle settings (delay, size...).

@@ -258,7 +258,7 @@ def _load_cache():
 	except (OSError, ValueError):
 		return {}
 	# MP4s were unreadable before probe.py learnt them (2026-12): check those again; and checks made for another
-	# subtitle language (Settings > Playback > Subtitle language: before it, always Spanish)
+	# subtitle language (Settings > Subtitles > Subtitle language: before it, always Spanish)
 	from lumen import sublang
 	now = (sublang.current() or {}).get('name')
 	return {k: v for k, v in cache.items() if not (v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''))

@@ -81,6 +81,22 @@ STRINGS = {
     'Original language audio': 31976,
     "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.": 31977,
     'Spanish (Latin America)': 31986,
+    'Size': 31702,
+    "The size of the subtitle text. These rows set Kodi's own subtitle settings, so Kodi's dialogs show the same values.": 31703,
+    'Text colour': 31704,
+    'The colour of the subtitle text.': 31705,
+    'Bold': 31706,
+    'Bold text, easier to read from the couch.': 31707,
+    'Background': 31708,
+    'Outline: a dark edge around each letter. Shadow: a soft shadow behind them. Box: a dark box behind each line, the easiest to read over bright scenes.': 31709,
+    'Outline': 31710,
+    'How thick the dark edge around the letters is. Not used with the box background.': 31711,
+    'Position': 31712,
+    'How far above the bottom of the picture subtitles sit. Raise them if your TV cuts off the edge of the picture. Kodi changes it only when nothing is playing.': 31713,
+    'Styled subtitles': 31714,
+    'Some subtitles (ASS, common in anime) bring their own fonts and colours. On: they get the look above too. Off: they keep their own.': 31715,
+    'Reset the subtitle look': 31716,
+    "Kodi's defaults for size, colour, bold, background, outline and position.": 31717,
 }
 
 
@@ -161,6 +177,10 @@ CATS = [
      dict(name='lumen_skip_off', invert=True)),
   (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
      dict(name='lumen_audio_default', invert=True)),
+  (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
+     dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
+ ]),
+ (6, 'Subtitles', None, [
   (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
@@ -168,8 +188,23 @@ CATS = [
      dict(name='lumen_subs_pick_off', invert=True)),
   (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match.",
      dict(name='lumen_streamsubs_off', invert=True, enable=A4K)),
-  (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
-     dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
+  (846, 'action', 'Size', "The size of the subtitle text. These rows set Kodi's own subtitle settings, so Kodi's dialogs show the same values.",
+     dict(onclick=PLUGIN % 'subs_style&amp;row=size', label2='$INFO[Window(Home).Property(lumen.subst.size)]')),
+  (847, 'action', 'Text colour', 'The colour of the subtitle text.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=color', label2='$INFO[Window(Home).Property(lumen.subst.color)]')),
+  (848, 'action_toggle', 'Bold', 'Bold text, easier to read from the couch.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=bold', selected='!String.IsEmpty(Window(Home).Property(lumen.subst.bold))')),
+  (849, 'action', 'Background', 'Outline: a dark edge around each letter. Shadow: a soft shadow behind them. Box: a dark box behind each line, the easiest to read over bright scenes.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=background', label2='$INFO[Window(Home).Property(lumen.subst.background)]')),
+  (850, 'action', 'Outline', 'How thick the dark edge around the letters is. Not used with the box background.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=outline', label2='$INFO[Window(Home).Property(lumen.subst.outline)]',
+          enable='String.IsEmpty(Window(Home).Property(lumen.subst.box))')),
+  (851, 'action', 'Position', 'How far above the bottom of the picture subtitles sit. Raise them if your TV cuts off the edge of the picture. Kodi changes it only when nothing is playing.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=position', label2='$INFO[Window(Home).Property(lumen.subst.position)]', enable='!Player.HasVideo')),
+  (852, 'action_toggle', 'Styled subtitles', 'Some subtitles (ASS, common in anime) bring their own fonts and colours. On: they get the look above too. Off: they keep their own.',
+     dict(onclick=PLUGIN % 'subs_style&amp;row=styled', selected='!String.IsEmpty(Window(Home).Property(lumen.subst.styled))')),
+  (853, 'action', 'Reset the subtitle look', "Kodi's defaults for size, colour, bold, background, outline and position.",
+     dict(onclick=PLUGIN % 'subs_style&amp;row=reset')),
  ]),
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
@@ -188,6 +223,7 @@ w('<?xml version="1.0" encoding="UTF-8"?>')
 w('<!-- Generated by tools/build_settings.py: Lumen\'s settings page (Configure skin, and the gear menu). -->')
 w('<window>')
 w('\t<defaultcontrol always="true">9000</defaultcontrol>')
+w('\t<onload>%s</onload>' % (PLUGIN % 'subs_style&amp;row=show'))
 w('\t<backgroundcolor>background</backgroundcolor>')
 w('\t<controls>')
 w('\t\t<include>DefaultBackground</include>')

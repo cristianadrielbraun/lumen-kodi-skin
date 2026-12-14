@@ -333,7 +333,7 @@ ES = {
 	'Basque': 'Euskera',
 	'Galician': 'Gallego',
 	'Unknown': 'Desconocido',
-	# the rest of Kodi's languages (Settings > Playback > Subtitle language)
+	# the rest of Kodi's languages (Settings > Subtitles > Subtitle language)
 	'Spanish (Latin America)': 'Español (Latinoamérica)', 'Spanish (Spain)': 'Español (España)',
 	'Spanish (Mexico)': 'Español (México)', 'Portuguese (Brazil)': 'Portugués (Brasil)',
 	'Abkhazian': 'Abjasio', 'Afar': 'Afar', 'Afrikaans': 'Afrikáans', 'Akan': 'Akan', 'Albanian': 'Albanés',
@@ -482,7 +482,7 @@ ES = {
 	'Didn\'t work a moment ago': 'No funcionó hace un momento',
 	'the debrid service': 'el servicio de debrid',
 
-	# ---- sublang.py: Settings > Playback > Subtitle language -------------------------------------------------------
+	# ---- sublang.py: Settings > Subtitles > Subtitle language -------------------------------------------------------
 	'Subtitle language': 'Idioma de subtítulos',
 	"Follow Kodi's setting": 'Seguir el ajuste de Kodi',
 	"Kodi's setting": 'Ajuste de Kodi',
@@ -490,4 +490,12 @@ ES = {
 	'Subtitles': 'Subtítulos',
 	'Subtitles in %s from your a4kSubtitles services': 'Subtítulos en %s de tus servicios de a4kSubtitles',
 	'CHECK SUBTITLES': 'REVISAR SUBTÍTULOS',
+
+	# ---- subsstyle.py: Settings > Subtitles, how they look ---------------------------------------------------------
+	'Small': 'Pequeño', 'Medium': 'Mediano', 'Large': 'Grande', 'Extra large': 'Muy grande',
+	'White': 'Blanco', 'Yellow': 'Amarillo', 'Light grey': 'Gris claro',
+	'Outline': 'Contorno', 'Shadow': 'Sombra', 'Box': 'Caja', 'Square box': 'Caja cuadrada',
+	'Thin': 'Fino', 'Normal': 'Normal', 'Thick': 'Grueso',
+	'Lower': 'Más abajo', 'Higher': 'Más arriba', 'Highest': 'Lo más arriba',
+	'The position can be changed when nothing is playing.': 'La posición se puede cambiar cuando no se reproduce nada.',
 }

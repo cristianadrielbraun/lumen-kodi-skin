@@ -1,5 +1,5 @@
 """Subtitles for downloaded files, fetched once the file is on disk (action=subs&id=<job id>), in the subtitle language
-(sublang.py: Settings > Playback > Subtitle language).
+(sublang.py: Settings > Subtitles > Subtitle language).
 
 Uses the a4kSubtitles add-on's own provider code and the accounts already set up in it (OpenSubtitles, SubDL,
 SubSource...), through its API entry point (a4kSubtitles/api.py). a4k normally describes the *playing* video; here

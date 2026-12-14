@@ -305,7 +305,10 @@ def run(argv):
 	if action == 'backstop':  # the setting was clicked: the keymap follows it at once
 		from lumen import backstop
 		return backstop.sync()
-	if action == 'subs_lang':  # Settings > Playback > Subtitle language
+	if action == 'subs_style':  # Settings > Subtitles: size, colour, background...
+		from lumen import subsstyle
+		return subsstyle.press(params)
+	if action == 'subs_lang':  # Settings > Subtitles > Subtitle language
 		from lumen import sublang
 		return sublang.pick()
 	if action == 'stream_subs':
