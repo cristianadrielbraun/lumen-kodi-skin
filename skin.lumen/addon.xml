@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.2.0" name="Lumen" provider-name="cristian">
+<addon id="skin.lumen" version="0.3.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.2.0"/>
+		<import addon="plugin.video.lumen" version="0.8.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Minimal Apple TV-style skin. System dialogs based on Estuary.</summary>
+		<summary lang="en_GB">A calm, poster-first skin for films and series</summary>
+		<summary lang="es_ES">Un skin tranquilo, de carteles, para películas y series</summary>
+		<summary lang="es_MX">Un skin tranquilo, de pósters, para películas y series</summary>
+		<description lang="en_GB">Lumen puts films and series first: rows of posters from your lists, show and film pages, its own source list and player controls. It works with POV, which finds and plays the sources, and with the Lumen add-on, which fills the rows. The system dialogs are adapted from Estuary.</description>
+		<description lang="es_ES">Lumen pone primero las películas y las series: filas de carteles de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Los diálogos del sistema están adaptados de Estuary.</description>
+		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Los diálogos del sistema están adaptados de Estuary.</description>
 		<platform>all</platform>
-		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<license>CC-BY-SA-4.0 AND GPL-2.0-only</license>
+		<news>0.3.0: works on Kodi 22, a font set for more languages, Lumen's own artwork.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

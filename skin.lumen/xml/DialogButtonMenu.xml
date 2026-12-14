@@ -56,13 +56,13 @@
 						<visible>System.CanReboot</visible>
 					</item>
 					<item>
-						<label>Reboot from eMMC/NAND</label>
+						<label>$LOCALIZE[31642]</label>
 						<onclick>System.ExecWait("/usr/sbin/rebootfromnand")</onclick>
 						<onclick>Reset()</onclick>
-						<visible>System.PathExist("/dev/system") | System.PathExist("/dev/userdata") | System.PathExist("/dev/data")</visible>
+						<visible>System.AddonIsEnabled(service.coreelec.settings) + [System.PathExist("/dev/system") | System.PathExist("/dev/userdata") | System.PathExist("/dev/data")]</visible>
 					</item>
 					<item>
-						<label>Restart Kodi</label>
+						<label>$LOCALIZE[13313] Kodi</label>
 						<onclick>RestartApp()</onclick>
 					</item>
 					<item>

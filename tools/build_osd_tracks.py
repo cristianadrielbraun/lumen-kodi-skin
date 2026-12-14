@@ -26,8 +26,8 @@ BOTTOM = 940  # the card's bottom edge (the icons start at 960)
 
 KINDS = {
 	# kind: (icon id, group id, list id, scrollbar id, title)
-	'subs': (70046, 7400, 7401, 7402, '$LOCALIZE[32358]'),
-	'audio': (70049, 7500, 7501, 7502, '$LOCALIZE[32359]'),
+	'subs': (70046, 7400, 7401, 7402, '$LOCALIZE[31958]'),
+	'audio': (70049, 7500, 7501, 7502, '$LOCALIZE[31959]'),
 }
 
 
@@ -102,7 +102,7 @@ def popover(kind):
 	x.append('\t\t\t<control type="label">')
 	x.append('\t\t\t\t<right>28</right><top>20</top><width>320</width><height>32</height><align>right</align>')
 	x.append('\t\t\t\t<font>L_Small</font><textcolor>73FFFFFF</textcolor>')
-	x.append('\t\t\t\t<label>$LOCALIZE[32382]</label>')
+	x.append('\t\t\t\t<label>$LOCALIZE[31982]</label>')
 	x.append('\t\t\t</control>')
 	h = VISIBLE * (ROW_H + ROW_GAP)
 	x.append('\t\t\t<control type="list" id="%d">' % lst)

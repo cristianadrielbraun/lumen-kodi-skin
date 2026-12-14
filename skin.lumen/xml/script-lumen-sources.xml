@@ -96,8 +96,8 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<focusedcolor>FF141416</focusedcolor>
 				<textoffsetx>24</textoffsetx>
 				<aligny>center</aligny>
-				<label>○  $LOCALIZE[32237]</label>
-				<altlabel>●  $LOCALIZE[32237]</altlabel>
+				<label>○  $LOCALIZE[31837]</label>
+				<altlabel>●  $LOCALIZE[31837]</altlabel>
 				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
 				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill.png</texturenofocus>
 				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
@@ -170,7 +170,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<height>100</height>
 			<font>L_Plot</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>$LOCALIZE[32238]</label>
+			<label>$LOCALIZE[31838]</label>
 			<visible>String.IsEqual(Window.Property(src.empty),1)</visible>
 		</control>
 
@@ -191,7 +191,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<height>30</height>
 				<font>L_Small</font>
 				<textcolor>73FFFFFF</textcolor>
-				<label>$LOCALIZE[32239]</label>
+				<label>$LOCALIZE[31839]</label>
 			</control>
 			<control type="textbox">
 				<left>40</left>
@@ -202,12 +202,12 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<textcolor>9EFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(fname)]</label>
 			</control>
-			<include content="L_SrcFact"><param name="top" value="132" /><param name="name" value="$LOCALIZE[32241]" /><param name="prop" value="f_size" /></include>
-			<include content="L_SrcFact"><param name="top" value="168" /><param name="name" value="$LOCALIZE[32242]" /><param name="prop" value="f_from" /></include>
-			<include content="L_SrcFact"><param name="top" value="204" /><param name="name" value="$LOCALIZE[32243]" /><param name="prop" value="f_video" /></include>
-			<include content="L_SrcFact"><param name="top" value="240" /><param name="name" value="$LOCALIZE[32244]" /><param name="prop" value="f_audio" /></include>
-			<include content="L_SrcFact"><param name="top" value="276" /><param name="name" value="$LOCALIZE[32245]" /><param name="prop" value="f_found" /></include>
-			<include content="L_SrcFact"><param name="top" value="312" /><param name="name" value="$LOCALIZE[32246]" /><param name="prop" value="f_status" /></include>
+			<include content="L_SrcFact"><param name="top" value="132" /><param name="name" value="$LOCALIZE[31841]" /><param name="prop" value="f_size" /></include>
+			<include content="L_SrcFact"><param name="top" value="168" /><param name="name" value="$LOCALIZE[31842]" /><param name="prop" value="f_from" /></include>
+			<include content="L_SrcFact"><param name="top" value="204" /><param name="name" value="$LOCALIZE[31843]" /><param name="prop" value="f_video" /></include>
+			<include content="L_SrcFact"><param name="top" value="240" /><param name="name" value="$LOCALIZE[31844]" /><param name="prop" value="f_audio" /></include>
+			<include content="L_SrcFact"><param name="top" value="276" /><param name="name" value="$LOCALIZE[31845]" /><param name="prop" value="f_found" /></include>
+			<include content="L_SrcFact"><param name="top" value="312" /><param name="name" value="$LOCALIZE[31846]" /><param name="prop" value="f_status" /></include>
 			<control type="image">
 				<left>40</left>
 				<top>364</top>
@@ -222,7 +222,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<height>30</height>
 				<font>L_Small</font>
 				<textcolor>73FFFFFF</textcolor>
-				<label>$LOCALIZE[32240]</label>
+				<label>$LOCALIZE[31840]</label>
 			</control>
 			<!-- ES chip in front of the heading when the check found (or ruled out) Spanish subtitles -->
 			<control type="group">
@@ -318,14 +318,14 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<texturenofocus border="32" colordiffuse="E6FFFFFF">lumen/pill.png</texturenofocus>
 					<animation effect="zoom" start="100" end="104" center="auto" time="120">Focus</animation>
 					<animation effect="zoom" start="104" end="100" center="auto" time="120">Unfocus</animation>
-					<label>▶  $LOCALIZE[32209]</label>
+					<label>▶  $LOCALIZE[31809]</label>
 				</control>
 				<control type="button" id="3202">
 					<include>L_SrcButtonLook</include>
-					<label>$LOCALIZE[32226]</label>
+					<label>$LOCALIZE[31826]</label>
 					<visible>!String.IsEqual(Window.Property(src.dl_mode),1) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
 				</control>
-				<include content="L_SrcButton"><param name="id" value="3203" /><param name="label" value="$LOCALIZE[32247]" /></include>
+				<include content="L_SrcButton"><param name="id" value="3203" /><param name="label" value="$LOCALIZE[31847]" /></include>
 			</control>
 		</control>
 		<!-- Play trying sources (sourcelist.start, lumen/fallback.py): what is being tried, and why the last one failed -->
@@ -387,7 +387,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<height>30</height>
 					<font>L_Small</font>
 					<textcolor>73FFFFFF</textcolor>
-					<label>$INFO[Window.Property(src.start.count),,   ·   ]$LOCALIZE[32383]</label>
+					<label>$INFO[Window.Property(src.start.count),,   ·   ]$LOCALIZE[31983]</label>
 				</control>
 			</control>
 		</control>

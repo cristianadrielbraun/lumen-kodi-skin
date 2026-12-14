@@ -13,8 +13,9 @@ import xbmcgui  # noqa: E402
 from lumen import bar, config, lang, paths, refresh, sources, store, tracking  # noqa: E402
 
 ADDON_XML = os.path.join(os.path.dirname(__file__), 'addon.xml')
-# Read by the box watchdog (tools/box/lumen-watchdog.py); only the CoreELEC box has one.
+# Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
 HEARTBEAT = os.path.join(paths.STATE, 'heartbeat.json') if paths.COREELEC else None
+WATCHDOG = '/storage/.config/system.d/lumen-watchdog.service'
 
 
 def code_version():
@@ -176,8 +177,9 @@ class Player(xbmc.Player):
 		if self.osd:
 			self.osd.abort()
 			self.osd = None
+		lumen_skin = config.lumen_skin()  # the popovers, the track choice and Up Next need Lumen's windows
 		try:
-			if self.isPlayingVideo():
+			if lumen_skin and self.isPlayingVideo():
 				from lumen import osdtracks
 				self.osd = osdtracks.Watcher()
 				self.osd.start()
@@ -191,7 +193,7 @@ class Player(xbmc.Player):
 				             'started': time.time(), 'percent': 0.0}
 		except RuntimeError:
 			pass
-		if self.play:
+		if self.play and lumen_skin:
 			play = dict(self.play)
 
 			def start_tracks():
@@ -201,7 +203,7 @@ class Player(xbmc.Player):
 				except Exception as e:
 					refresh.log('audio / subtitle tracks failed: %s' % e, xbmc.LOGWARNING)
 			threading.Thread(target=start_tracks, daemon=True).start()
-		if self.play and self.play['media'] == 'episode':
+		if self.play and lumen_skin and self.play['media'] == 'episode':
 			try:
 				from lumen import upnext
 				self.upnext = upnext.Watcher(self, dict(self.play), self.service)
@@ -269,7 +271,7 @@ class Service(xbmc.Monitor):
 		"""Tell the box watchdog whether Kodi's main thread still works. JSON-RPC Ping is answered by the
 		webserver thread even when the UI is frozen, so: post a no-op to the main thread (executebuiltin is
 		queued for it) and check on the next round that it ran."""
-		if not HEARTBEAT:
+		if not HEARTBEAT or not os.path.exists(WATCHDOG):  # nobody reads it: no writes every 10 s
 			return
 		home = xbmcgui.Window(10000)
 		if home.getProperty('lumen.heartbeat') == str(self.beat):
@@ -293,16 +295,25 @@ class Service(xbmc.Monitor):
 			now = time.time()
 			current = code_version()
 			if current and current != version:
-				# Hot deploy: pick up new code without restarting Kodi.
+				# Hot deploy (tools/deploy.sh --hot): pick up new code without restarting Kodi. An update from a
+				# repository restarts the service instead, so this only runs for a developer's copy.
 				version = current
-				from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext, osdtracks, streamsubs, fallback
-				from lumen import es
-				for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
-				               show, segments, upnext, releases, tracks, osdtracks, streamsubs, fallback):
-					importlib.reload(module)
-				refresh.log('code reloaded')
+				try:
+					from lumen import downloads, povpatch, releases, tracks, subs, show, segments, upnext, osdtracks, streamsubs, fallback, backstop
+					from lumen import es
+					for module in (lang, es, paths, sources, store, bar, config, refresh, tracking, downloads, povpatch, subs,
+					               show, segments, upnext, releases, tracks, osdtracks, streamsubs, fallback, backstop):
+						importlib.reload(module)
+					refresh.log('code reloaded')
+				except Exception as e:  # files still being replaced: the next change, or a restart, picks them up
+					refresh.log('code reload failed: %s' % e, xbmc.LOGWARNING)
 				lists_due = 0
 				self.continue_due = 0  # new row types get built right away
+			try:  # Back stops the video: the keymap follows the setting (lumen/backstop.py)
+				from lumen import backstop
+				backstop.sync()
+			except Exception as e:
+				refresh.log('back keymap: %s' % e, xbmc.LOGWARNING)
 			language = lang.code()
 			if self.language is None:  # what the rows on disk were built in (en-US before languages existed)
 				try:
@@ -326,9 +337,9 @@ class Service(xbmc.Monitor):
 			if not self.player.isPlaying():
 				try:
 					from lumen import upnext
-					upnext.pov_skip_off()
+					upnext.pov_skip_sync()
 				except Exception as e:
-					refresh.log("POV's Skip Intro not switched off: %s" % e, xbmc.LOGWARNING)
+					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
 				if now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(

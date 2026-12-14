@@ -16,7 +16,7 @@ OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 ROWS_TOP = 530
 GLASS = (686, 30, 634, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
 GLASS_WIDE = (110, 30, 1210, 84)  # grown left while search is focused
-MOVIES, TV_SHOWS = '$LOCALIZE[32200]', '$LOCALIZE[32201]'  # skin strings (language/*/strings.po)
+MOVIES, TV_SHOWS = '$LOCALIZE[31800]', '$LOCALIZE[31801]'  # skin strings (language/*/strings.po)
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
 TABS = ((9004, 770, 64, 'icon_download.png', 'downloads', 1160),  # icon tabs (a .png label). Downloads: hidden when
@@ -184,6 +184,12 @@ def build():
 			w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(r['id'])), param('visible', hero_condition(p, i))))
 	w('\t\t<control type="group"><top>90</top>')  # Surprise: below its Movies / TV Shows tabs
 	w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(SURPRISE)), param('visible', PICKED)))
+	w('\t\t</control>')
+	# what the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop
+	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in ps)
+	w('\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible>' % escape(setup))
+	w('\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/pill.png</texture></control>')
+	w('\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>')
 	w('\t\t</control>')
 
 	for p in ps:

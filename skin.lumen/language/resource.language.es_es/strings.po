@@ -1,7 +1,7 @@
 # Kodi Media Center language file
-# Addon Name: Estuary
-# Addon id: skin.estuary
-# Addon Provider: Team Kodi
+# Addon Name: Lumen
+# Addon id: skin.lumen
+# Addon Provider: Lumen (system dialogs from Estuary, Team Kodi)
 msgid ""
 msgstr ""
 "Project-Id-Version: KODI Main\n"
@@ -732,730 +732,762 @@ msgctxt "#31611"
 msgid "System"
 msgstr "Sistema"
 
-#~ msgctxt "#31612"
-#~ msgid "Add version"
-#~ msgstr "Añadir versión"
 
-#~ msgctxt "#31613"
-#~ msgid "Add extras"
-#~ msgstr "Añadir extras"
 
-#~ msgctxt "#31614"
-#~ msgid "Set default"
-#~ msgstr "Configurar por defecto"
 
-#~ msgctxt "#31615"
-#~ msgid "Extras"
-#~ msgstr "Extras"
 
-#~ msgctxt "#31059"
-#~ msgid "Select + X"
-#~ msgstr "Select + X"
 
-#~ msgctxt "#31060"
-#~ msgid "Select + Start"
-#~ msgstr "Select + Start"
 
-#~ msgctxt "#31137"
-#~ msgid "PVR info"
-#~ msgstr "Información de PVR"
 
-#~ msgctxt "#31138"
-#~ msgid "Player process info"
-#~ msgstr "Información de procesos del Reproductor"
 
 #: /xml/DialogPlayerProcessInfo.xml
-msgctxt "#32100"
+msgctxt "#31700"
 msgid "Display mode"
 msgstr "Modo de pantalla"
 
 #: /xml/DialogPlayerProcessInfo.xml
-msgctxt "#32101"
+msgctxt "#31701"
 msgid "EOTF & Gamut"
 msgstr "EOTF y gama"
 
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
-msgctxt "#32200"
+msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"
 
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
-msgctxt "#32201"
+msgctxt "#31801"
 msgid "TV Shows"
 msgstr "Series"
 
 #: /xml/Includes_Lumen.xml
 #. search field placeholder
-msgctxt "#32202"
+msgctxt "#31802"
 msgid "Movies and TV shows"
 msgstr "Películas y series"
 
 #: /xml/Includes_Lumen.xml
 #. episode download state
-msgctxt "#32203"
+msgctxt "#31803"
 msgid "Downloaded"
 msgstr "Descargado"
 
 #: /xml/Includes_Lumen.xml
 #. episode download state
-msgctxt "#32204"
+msgctxt "#31804"
 msgid "Downloading"
 msgstr "Descargando"
 
 #: /xml/Includes_Lumen.xml
 #. episode download state
-msgctxt "#32205"
+msgctxt "#31805"
 msgid "Queued"
 msgstr "En cola"
 
 #: /xml/Includes_Lumen.xml
 #. episode download state
-msgctxt "#32206"
+msgctxt "#31806"
 msgid "Download failed"
 msgstr "Error al descargar"
 
 #: /xml/Includes_Lumen.xml, /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32207"
+msgctxt "#31807"
 msgid "Watched"
 msgstr "Visto"
 
 #: /xml/Includes_Lumen.xml, /xml/Custom_1154_LumenMovie.xml
 #. after a percentage, as in "40% watched"
-msgctxt "#32208"
+msgctxt "#31808"
 msgid "watched"
 msgstr "visto"
 
 #: /xml/Includes_Lumen.xml, /xml/script-lumen-sources.xml
-msgctxt "#32209"
+msgctxt "#31809"
 msgid "Play"
 msgstr "Reproducir"
 
 #. Minutes, after a number
-msgctxt "#32210"
+msgctxt "#31810"
 msgid "min"
 msgstr "min"
 
 #: /xml/Includes_Lumen.xml
 #. followed by the search text in quotes
-msgctxt "#32211"
+msgctxt "#31811"
 msgid "No results for"
 msgstr "Sin resultados para"
 
 #: /xml/Includes_Lumen.xml
 #. Surprise page
-msgctxt "#32212"
+msgctxt "#31812"
 msgid "Nothing to pick yet: the rows on the Home tabs are still loading."
 msgstr "Aún no hay nada que elegir: las filas de Inicio siguen cargando."
 
 #: /xml/Includes_Lumen.xml
 #. Surprise page
-msgctxt "#32213"
+msgctxt "#31813"
 msgid "Open"
 msgstr "Abrir"
 
 #: /xml/Includes_Lumen.xml
 #. Surprise page, roll the dice again
-msgctxt "#32214"
+msgctxt "#31814"
 msgid "Roll again"
 msgstr "Volver a tirar"
 
 #: /xml/Includes_Lumen.xml
 #. Surprise page row
-msgctxt "#32215"
+msgctxt "#31815"
 msgid "Picks for you"
 msgstr "Elegidos para ti"
 
 #: /xml/Includes_Lumen.xml
-msgctxt "#32216"
+msgctxt "#31816"
 msgid "In My List"
 msgstr "En Mi lista"
 
 #: /xml/Includes_Lumen.xml
-msgctxt "#32217"
+msgctxt "#31817"
 msgid "My List"
 msgstr "Mi lista"
 
 #: /xml/Includes_Lumen.xml
-msgctxt "#32218"
+msgctxt "#31818"
 msgid "Mark as unwatched"
 msgstr "Marcar como no visto"
 
 #: /xml/Includes_Lumen.xml
-msgctxt "#32219"
+msgctxt "#31819"
 msgid "Mark as watched"
 msgstr "Marcar como visto"
 
 #: /xml/Includes_Lumen.xml
 #. Downloads page
-msgctxt "#32220"
+msgctxt "#31820"
 msgid "Pause downloads"
 msgstr "Pausar descargas"
 
 #: /xml/Includes_Lumen.xml
 #. Downloads page
-msgctxt "#32221"
+msgctxt "#31821"
 msgid "Resume downloads"
 msgstr "Reanudar descargas"
 
 #: /xml/Includes_Lumen.xml
 #. Downloads page
-msgctxt "#32222"
+msgctxt "#31822"
 msgid "No downloads yet. Use Download on a movie or episode page, or the season button on a show page."
 msgstr "Aún no hay descargas. Usa Descargar en la página de una película o episodio, o el botón de temporada en la de una serie."
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 #. before the director
-msgctxt "#32223"
+msgctxt "#31823"
 msgid "Directed by"
 msgstr "Dirección"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 #. before the writer
-msgctxt "#32224"
+msgctxt "#31824"
 msgid "Written by"
 msgstr "Guion"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32225"
+msgctxt "#31825"
 msgid "Search online"
 msgstr "Buscar en línea"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml, /xml/script-lumen-sources.xml
-msgctxt "#32226"
+msgctxt "#31826"
 msgid "Download"
 msgstr "Descargar"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32227"
+msgctxt "#31827"
 msgid "Delete download"
 msgstr "Borrar descarga"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32228"
+msgctxt "#31828"
 msgid "Find more subtitles"
 msgstr "Buscar más subtítulos"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32229"
+msgctxt "#31829"
 msgid "Cast & Crew"
 msgstr "Reparto y equipo"
 
 #: /xml/Custom_1151_LumenEpisodeMenu.xml, /xml/Custom_1155_LumenEpisode.xml
-msgctxt "#32230"
+msgctxt "#31830"
 msgid "Go to show"
 msgstr "Ir a la serie"
 
 #: /xml/Custom_1150_LumenShow.xml
 #. season letter, as in S1 · E2
-msgctxt "#32231"
+msgctxt "#31831"
 msgid "S"
 msgstr "T"
 
 #: /xml/Custom_1150_LumenShow.xml
 #. episode letter, as in S1 · E2
-msgctxt "#32232"
+msgctxt "#31832"
 msgid "E"
 msgstr "E"
 
 #: /xml/Custom_1153_LumenList.xml
 #. after a count, as in "40 titles"
-msgctxt "#32233"
+msgctxt "#31833"
 msgid "titles"
 msgstr "títulos"
 
 #: /xml/progress_media.xml
-msgctxt "#32234"
+msgctxt "#31834"
 msgid "Finding sources"
 msgstr "Buscando fuentes"
 
 #: /xml/progress_media.xml
 #. number of sources found
-msgctxt "#32235"
+msgctxt "#31835"
 msgid "Found"
 msgstr "Encontradas"
 
 #: /xml/progress_media.xml
-msgctxt "#32236"
+msgctxt "#31836"
 msgid "Back to cancel"
 msgstr "Atrás para cancelar"
 
 #: /xml/script-lumen-sources.xml
 #. filter
-msgctxt "#32237"
+msgctxt "#31837"
 msgid "Cached only"
 msgstr "Solo en caché"
 
 #: /xml/script-lumen-sources.xml
-msgctxt "#32238"
+msgctxt "#31838"
 msgid "No sources in this filter."
 msgstr "No hay fuentes con este filtro."
 
 #: /xml/script-lumen-sources.xml
 #. heading
-msgctxt "#32239"
+msgctxt "#31839"
 msgid "SOURCE"
 msgstr "FUENTE"
 
 #: /xml/script-lumen-sources.xml
 #. heading
-msgctxt "#32240"
+msgctxt "#31840"
 msgid "INSIDE THE FILE"
 msgstr "DENTRO DEL ARCHIVO"
 
 #: /xml/script-lumen-sources.xml
-msgctxt "#32241"
+msgctxt "#31841"
 msgid "Size"
 msgstr "Tamaño"
 
 #: /xml/script-lumen-sources.xml
 #. where the source comes from
-msgctxt "#32242"
+msgctxt "#31842"
 msgid "From"
 msgstr "Origen"
 
 #: /xml/script-lumen-sources.xml
-msgctxt "#32243"
+msgctxt "#31843"
 msgid "Video"
 msgstr "Video"
 
 #: /xml/script-lumen-sources.xml
-msgctxt "#32244"
+msgctxt "#31844"
 msgid "Audio"
 msgstr "Audio"
 
 #: /xml/script-lumen-sources.xml
 #. the scraper that found the source
-msgctxt "#32245"
+msgctxt "#31845"
 msgid "Found by"
 msgstr "Hallada por"
 
 #: /xml/script-lumen-sources.xml
-msgctxt "#32246"
+msgctxt "#31846"
 msgid "Status"
 msgstr "Estado"
 
 #: /xml/script-lumen-sources.xml
 #. button
-msgctxt "#32247"
+msgctxt "#31847"
 msgid "More"
 msgstr "Más"
 
 #: /xml/SkinSettings.xml
 #. category
-msgctxt "#32300"
+msgctxt "#31900"
 msgid "General"
 msgstr "General"
 
 #: /xml/SkinSettings.xml
 #. category
-msgctxt "#32301"
+msgctxt "#31901"
 msgid "Rows"
 msgstr "Filas"
 
 #: /xml/SkinSettings.xml
 #. category
-msgctxt "#32302"
+msgctxt "#31902"
 msgid "Surprise"
 msgstr "Sorpresa"
 
 #: /xml/SkinSettings.xml
 #. category
-msgctxt "#32303"
+msgctxt "#31903"
 msgid "Playback"
 msgstr "Reproducción"
 
 #: /xml/SkinSettings.xml
 #. category and setting
-msgctxt "#32304"
+msgctxt "#31904"
 msgid "Downloads"
 msgstr "Descargas"
 
 #: /xml/SkinSettings.xml
 #. window title
-msgctxt "#32305"
+msgctxt "#31905"
 msgid "Lumen settings"
 msgstr "Ajustes de Lumen"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32306"
+msgctxt "#31906"
 msgid "Lumen's settings. Kodi's own are under Settings in the gear menu."
 msgstr "Ajustes de Lumen. Los de Kodi están en Ajustes, en el menú del engranaje."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32310"
+msgctxt "#31910"
 msgid "Language"
 msgstr "Idioma"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32311"
+msgctxt "#31911"
 msgid "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish."
 msgstr "Lumen usa el idioma de Kodi. Español (México) pone en español Lumen, sus títulos y sinopsis, y los menús de Kodi."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32312"
+msgctxt "#31912"
 msgid "Start on"
 msgstr "Iniciar en"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32313"
+msgctxt "#31913"
 msgid "The page Lumen opens on when Kodi starts."
 msgstr "La página en la que abre Lumen al iniciar Kodi."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32314"
+msgctxt "#31914"
 msgid "Display mode"
 msgstr "Modo de pantalla"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32315"
+msgctxt "#31915"
 msgid "Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices."
 msgstr "Normal: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero: imágenes y efectos más livianos para equipos poco potentes."
 
 #: /xml/Includes_LumenSettings.xml
 #. display mode
-msgctxt "#32316"
+msgctxt "#31916"
 msgid "Lite"
 msgstr "Ligero"
 
 #: /xml/Includes_LumenSettings.xml
 #. display mode
-msgctxt "#32317"
+msgctxt "#31917"
 msgid "Regular"
 msgstr "Normal"
 
 #: /xml/SkinSettings.xml
-msgctxt "#32318"
+msgctxt "#31918"
 msgid "Show clock"
 msgstr "Mostrar reloj"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32319"
+msgctxt "#31919"
 msgid "The time in the top bar, next to the settings gear."
 msgstr "La hora en la barra superior, junto al engranaje de ajustes."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32320"
+msgctxt "#31920"
 msgid "Show the Surprise tab"
 msgstr "Mostrar la pestaña Sorpresa"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32321"
+msgctxt "#31921"
 msgid "The dice tab in the top bar, which picks a movie or show for you."
 msgstr "La pestaña del dado en la barra superior, que elige una película o serie por ti."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32322"
+msgctxt "#31922"
 msgid "Zoom on focus"
 msgstr "Zoom al enfocar"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32323"
+msgctxt "#31923"
 msgid "The focused card grows a little. Lite mode never zooms."
 msgstr "La tarjeta enfocada crece un poco. El modo Ligero nunca hace zoom."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32324"
+msgctxt "#31924"
 msgid "Top 10 rank numbers"
 msgstr "Números del Top 10"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32325"
+msgctxt "#31925"
 msgid "The big 1 to 10 numbers on the Top 10 rows."
 msgstr "Los números grandes del 1 al 10 en las filas Top 10."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32326"
+msgctxt "#31926"
 msgid "Slide animations"
 msgstr "Animaciones deslizantes"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32327"
+msgctxt "#31927"
 msgid "Windows slide in and out instead of fading."
 msgstr "Las ventanas entran y salen deslizándose en vez de desvanecerse."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32328"
+msgctxt "#31928"
 msgid "Manage rows"
 msgstr "Administrar filas"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32329"
+msgctxt "#31929"
 msgid "Choose which lists appear on the Movies and TV Shows pages, and their order."
 msgstr "Elige qué listas aparecen en las páginas Películas y Series, y su orden."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32330"
+msgctxt "#31930"
 msgid "Refresh lists now"
 msgstr "Actualizar listas ahora"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32331"
+msgctxt "#31931"
 msgid "Fetch every row from MDBList right away."
 msgstr "Trae todas las filas de MDBList de inmediato."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32332"
+msgctxt "#31932"
 msgid "Titles per row"
 msgstr "Títulos por fila"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32333"
+msgctxt "#31933"
 msgid "How many titles a row shows before its \"See all\" card. Automatic: 20 in Lite mode, 40 in Regular."
 msgstr "Cuántos títulos muestra una fila antes de su tarjeta \"Ver todo\". Automático: 20 en modo Ligero, 40 en Normal."
 
 #: /xml/Includes_LumenSettings.xml
 #. titles per row
-msgctxt "#32334"
+msgctxt "#31934"
 msgid "Automatic"
 msgstr "Automático"
 
 #: /xml/SkinSettings.xml
-msgctxt "#32335"
+msgctxt "#31935"
 msgid "Refresh lists every"
 msgstr "Actualizar listas cada"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32336"
+msgctxt "#31936"
 msgid "How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh."
 msgstr "Cada cuánto se vuelven a traer las filas de listas. Seguir viendo, Mi lista y las filas basadas en lo que ves se actualizan de todos modos tras cada reproducción. Un valor nuevo aplica desde la próxima actualización."
 
 #: /xml/Includes_LumenSettings.xml
 #. after a number, as in "6 hours"
-msgctxt "#32337"
+msgctxt "#31937"
 msgid "hours"
 msgstr "horas"
 
 #: /xml/SkinSettings.xml
-msgctxt "#32338"
+msgctxt "#31938"
 msgid "Sync watch history to MDBList"
 msgstr "Sincronizar historial con MDBList"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32339"
+msgctxt "#31939"
 msgid "Send MDBList the plays POV recorded only on this device."
 msgstr "Envía a MDBList lo que POV registró como visto solo en este equipo."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32340"
+msgctxt "#31940"
 msgid "Skip titles I have watched"
 msgstr "Omitir títulos que ya vi"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32341"
+msgctxt "#31941"
 msgid "Leave out movies you have seen and shows you have started."
 msgstr "Deja fuera las películas que ya viste y las series que ya empezaste."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32342"
+msgctxt "#31942"
 msgid "Minimum rating"
 msgstr "Calificación mínima"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32343"
+msgctxt "#31943"
 msgid "The TMDb rating a pick needs. If too few titles qualify, it goes half a point lower."
 msgstr "La calificación de TMDb que necesita una elección. Si muy pocos títulos califican, baja medio punto."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32344"
+msgctxt "#31944"
 msgid "Hide player controls automatically"
 msgstr "Ocultar controles automáticamente"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32345"
+msgctxt "#31945"
 msgid "Close the on-screen controls during playback after a few seconds without a key press."
 msgstr "Cierra los controles en pantalla durante la reproducción tras unos segundos sin presionar teclas."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32346"
+msgctxt "#31946"
 msgid "Hide after"
 msgstr "Ocultar después de"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32347"
+msgctxt "#31947"
 msgid "Seconds without a key press before the player controls close."
 msgstr "Segundos sin presionar teclas antes de que se cierren los controles."
 
 #: /xml/Includes_LumenSettings.xml
 #. after a number, as in "4 seconds"
-msgctxt "#32348"
+msgctxt "#31948"
 msgid "seconds"
 msgstr "segundos"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32349"
+msgctxt "#31949"
 msgid "Off hides the Downloads tab and every download option. Files already downloaded stay."
 msgstr "Apagado oculta la pestaña Descargas y todas las opciones de descarga. Los archivos ya descargados se conservan."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32350"
+msgctxt "#31950"
 msgid "Spanish subtitles"
 msgstr "Subtítulos en español"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32351"
+msgctxt "#31951"
 msgid "Look for Spanish subtitles once a download finishes (through a4kSubtitles)."
 msgstr "Busca subtítulos en español al terminar una descarga (con a4kSubtitles)."
 
 #: /xml/SkinSettings.xml
-msgctxt "#32352"
+msgctxt "#31952"
 msgid "Preferred Spanish"
 msgstr "Español preferido"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32353"
+msgctxt "#31953"
 msgid "Which Spanish subtitles play by default, in streams and downloads. Told apart by the track's name or tag; downloads keep the other too when found."
 msgstr "Qué subtítulos en español se reproducen por defecto, en streams y descargas. Se distinguen por el nombre o la etiqueta de la pista; las descargas también guardan el otro si lo encuentran."
 
 #: /xml/Includes_LumenSettings.xml
 #. Spanish variant
-msgctxt "#32354"
+msgctxt "#31954"
 msgid "Spain"
 msgstr "España"
 
 #: /xml/Includes_LumenSettings.xml
 #. Spanish variant
-msgctxt "#32355"
+msgctxt "#31955"
 msgid "Latin American"
 msgstr "Latinoamericano"
 
 #: /xml/SkinSettings.xml
-msgctxt "#32356"
+msgctxt "#31956"
 msgid "Keep free space"
 msgstr "Reservar espacio libre"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#32357"
+msgctxt "#31957"
 msgid "New downloads are refused if they would leave less than this free on the disk."
 msgstr "Se rechazan descargas nuevas que dejarían en el disco menos espacio libre que esto."
 
-msgctxt "#32248"
+msgctxt "#31848"
 msgid "Resume"
 msgstr "Continuar"
 
 #: /xml/VideoOSD.xml /xml/DialogSeekBar.xml
 #. player controls
-msgctxt "#32358"
+msgctxt "#31958"
 msgid "Subtitles"
 msgstr "Subtítulos"
 
-msgctxt "#32359"
+msgctxt "#31959"
 msgid "Audio"
 msgstr "Audio"
 
-msgctxt "#32360"
+msgctxt "#31960"
 msgid "Video"
 msgstr "Vídeo"
 
-msgctxt "#32361"
+msgctxt "#31961"
 msgid "Info"
 msgstr "Información"
 
-msgctxt "#32362"
+msgctxt "#31962"
 msgid "Ends at"
 msgstr "Termina a las"
 
-msgctxt "#32363"
+msgctxt "#31963"
 msgid "Left and right to skip  ·  Down for the controls"
 msgstr "Izquierda y derecha para saltar  ·  Abajo para los controles"
 
-msgctxt "#32364"
+msgctxt "#31964"
 msgid "Up Next card"
 msgstr "Tarjeta del siguiente episodio"
 
-msgctxt "#32365"
+msgctxt "#31965"
 msgid "Near the end of an episode, a card offers the next one. A downloaded episode plays its file."
 msgstr "Cerca del final de un episodio, una tarjeta ofrece el siguiente. Un episodio descargado reproduce su archivo."
 
-msgctxt "#32366"
+msgctxt "#31966"
 msgid "Countdown"
 msgstr "Cuenta atrás"
 
-msgctxt "#32367"
+msgctxt "#31967"
 msgid "The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long."
 msgstr "La tarjeta aparece cuando empiezan los créditos (según IntroDB / TheIntroDB), o este tiempo antes del final si no se conocen. Luego cuenta este tiempo."
 
-msgctxt "#32368"
+msgctxt "#31968"
 msgid "Play the next episode by itself"
 msgstr "Reproducir el siguiente automáticamente"
 
-msgctxt "#32369"
+msgctxt "#31969"
 msgid "When the countdown ends. After three episodes in a row without a key press, the card waits for you."
 msgstr "Al terminar la cuenta atrás. Tras tres episodios seguidos sin pulsar ninguna tecla, la tarjeta te espera."
 
-msgctxt "#32370"
+msgctxt "#31970"
 msgid "Next episode's source"
 msgstr "Fuente del siguiente episodio"
 
-msgctxt "#32371"
+msgctxt "#31971"
 msgid "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had Spanish subtitles in the last episode first."
 msgstr "Elegir de la lista: se abre la lista de fuentes de Lumen. Elegir automáticamente: Lumen reproduce la primera fuente en caché, primero la versión que tuvo subtítulos en español en el episodio anterior."
 
-msgctxt "#32372"
+msgctxt "#31972"
 msgid "Choose from the list"
 msgstr "Elegir de la lista"
 
-msgctxt "#32373"
+msgctxt "#31973"
 msgid "Pick automatically"
 msgstr "Elegir automáticamente"
 
-msgctxt "#32374"
+msgctxt "#31974"
 msgid "Skip Intro button"
 msgstr "Botón Saltar intro"
 
-msgctxt "#32375"
+msgctxt "#31975"
 msgid "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off."
 msgstr "Mientras suena la intro o el resumen de un episodio, un botón los salta. Los tiempos vienen de IntroDB y TheIntroDB, donde alguien los ha marcado. Sustituye al Saltar intro de POV, que Lumen desactiva."
 
-msgctxt "#32376"
+msgctxt "#31976"
 msgid "Original language audio"
 msgstr "Audio en idioma original"
 
-msgctxt "#32377"
+msgctxt "#31977"
 msgid "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track."
 msgstr "Si una fuente tiene varias pistas de audio, reproducir la del idioma original del título (según TMDb), no la predeterminada del archivo: inglés para Slow Horses aunque sea una versión italiana. Desactivado: la pista predeterminada del archivo."
 
-msgctxt "#32378"
+msgctxt "#31978"
 msgid "Choose Spanish subtitles"
 msgstr "Elegir subtítulos en español"
 
-msgctxt "#32379"
+msgctxt "#31979"
 msgid "At the start of playback, turn on full Spanish subtitles in your preferred variant, not a forced track. With Spanish audio, only forced subtitles show."
 msgstr "Al empezar la reproducción, activar subtítulos completos en español en tu variante preferida, no una pista forzada. Con audio en español, solo se muestran los forzados."
 
-msgctxt "#32380"
+msgctxt "#31980"
 msgid "Find Spanish subtitles online"
 msgstr "Buscar subtítulos en línea"
 
-msgctxt "#32381"
+msgctxt "#31981"
 msgid "When a stream has no Spanish subtitles inside, search your a4kSubtitles services and turn on the best match."
 msgstr "Cuando un stream no trae subtítulos en español, buscarlos en tus servicios de a4kSubtitles y activar el mejor."
 
-msgctxt "#32382"
+msgctxt "#31982"
 msgid "OK: next   ·   ▲ choose"
 msgstr "OK: siguiente   ·   ▲ elegir"
 
-msgctxt "#32383"
+msgctxt "#31983"
 msgid "Back to cancel"
 msgstr "Atrás para cancelar"
+
+msgctxt "#31984"
+msgid "Back stops the video"
+msgstr "Atrás detiene el vídeo"
+
+msgctxt "#31985"
+msgid "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus."
+msgstr "Atrás durante la reproducción detiene el vídeo, como el botón Detener. Desactivado: como en Kodi, el vídeo sigue reproduciéndose detrás de los menús."
+
+msgctxt "#31124"
+msgid "Playerprocessinfo"
+msgstr "Información del reproductor"
+
+msgctxt "#31630"
+msgid "System FPS"
+msgstr "FPS del sistema"
+
+msgctxt "#31631"
+msgid "CPU frequency"
+msgstr "Frecuencia de la CPU"
+
+msgctxt "#31632"
+msgid "SoC temp"
+msgstr "Temperatura del SoC"
+
+msgctxt "#31633"
+msgid "Video stream cache"
+msgstr "Caché del vídeo"
+
+msgctxt "#31634"
+msgid "Player process info"
+msgstr "Información del reproductor"
+
+msgctxt "#31635"
+msgid "Video source type"
+msgstr "Tipo de fuente de vídeo"
+
+msgctxt "#31638"
+msgid "Pixel format"
+msgstr "Formato de píxel"
+
+msgctxt "#31639"
+msgid "Video resolution"
+msgstr "Resolución del vídeo"
+
+msgctxt "#31640"
+msgid "Audio object base"
+msgstr "Audio basado en objetos"
+
+msgctxt "#31641"
+msgid "Passthrough"
+msgstr "Passthrough"
+
+msgctxt "#31642"
+msgid "Reboot from eMMC/NAND"
+msgstr "Reiniciar desde eMMC/NAND"

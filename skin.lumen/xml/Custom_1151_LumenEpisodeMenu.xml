@@ -68,7 +68,7 @@ Ids: 1161 play, 1162 go to show.
 				<control type="button" id="1162">
 					<width>600</width>
 					<height>72</height>
-					<label>$LOCALIZE[32230]</label>
+					<label>$LOCALIZE[31830]</label>
 					<font>L_MenuFocus</font>
 					<align>center</align>
 					<aligny>center</aligny>

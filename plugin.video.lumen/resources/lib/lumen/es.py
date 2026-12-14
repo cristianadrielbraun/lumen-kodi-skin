@@ -8,6 +8,8 @@ the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb
 ES = {
 	# ---- row titles (config.BUILTIN, Continue Watching, resources/widgets.json, sources.because_widget) ----------
 	'Continue Watching': 'Seguir viendo',
+	"Most of Lumen's rows come from your MDBList account. Sign in to MDBList in POV's settings (My Lists > MDBList) and they fill in.":
+		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en MDBList en los ajustes de POV (My Lists > MDBList) y se llenan.',
 	'My List': 'Mi lista',
 	'Top 10 Movies Today': 'Top 10 películas de hoy',
 	'Top 10 Shows Today': 'Top 10 series de hoy',

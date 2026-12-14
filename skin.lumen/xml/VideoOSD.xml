@@ -185,11 +185,11 @@ position dot grows.
 						<include>L_TrackIcon_audio_onup</include>
 						<onclick>SetProperty(lumen.osd.pick,audio:next,home)</onclick>
 					</control>
-					<!-- download subtitles: Lumen's subtitles panel, searching online right away -->
+					<!-- download subtitles: Lumen's subtitles panel, searching online right away (Spanish ones: with Kodi in Spanish) -->
 					<control type="radiobutton" id="70051">
 						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_subsdl.png" /></include>
 						<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subtitles&amp;search=1)</onclick>
-						<visible>!VideoPlayer.Content(LiveTV) + System.AddonIsEnabled(plugin.video.lumen)</visible>
+						<visible>!VideoPlayer.Content(LiveTV) + System.AddonIsEnabled(plugin.video.lumen) + String.StartsWith(System.Language,Spanish)</visible>
 					</control>
 					<control type="radiobutton" id="70043">
 						<include content="L_OSDDisc"><param name="icon" value="lumen/osd_info.png" /></include>

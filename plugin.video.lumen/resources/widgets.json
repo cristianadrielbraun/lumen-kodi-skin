@@ -1,10 +1,24 @@
 {
 	"movies_continue": {"source": "continue", "media": "movie", "title": "Continue Watching"},
-	"movies_top_watched": {"source": "mdblist", "list_id": 14, "media": "movie", "title": "Top Watched This Week"},
+	"movie_top10": {"source": "top10", "title": "Top 10 Movies Today", "media": "movie"},
+	"movie_watchlist": {"source": "watchlist", "title": "My List", "media": "movie"},
+	"movie_because_1": {"source": "because", "n": 1, "title": "Because you watched...", "media": "movie"},
+	"movie_saga": {"source": "saga", "title": "Continue the Saga", "media": "movie"},
 	"movies_streaming": {"source": "mdblist", "list_id": 86934, "media": "movie", "title": "Latest on Streaming"},
+	"movies_top_watched": {"source": "mdblist", "list_id": 14, "media": "movie", "title": "Top Watched This Week"},
+	"movie_because_2": {"source": "because", "n": 2, "title": "Because you watched...", "media": "movie"},
 	"movies_top_week": {"source": "mdblist", "list_id": 2236, "media": "movie", "title": "Top Movies of the Week"},
+	"movie_short": {"source": "discover", "params": {"with_runtime.lte": 100, "with_runtime.gte": 60}, "title": "Under 100 Minutes", "media": "movie"},
+	"movie_genres": {"source": "genres", "title": "Browse by Genre", "media": "movie"},
 	"tv_continue": {"source": "continue", "media": "tv", "title": "Continue Watching"},
+	"tv_top10": {"source": "top10", "title": "Top 10 Shows Today", "media": "tv"},
+	"tv_new": {"source": "airing", "mode": "new", "title": "New Episodes", "media": "tv"},
+	"tv_watchlist": {"source": "watchlist", "title": "My List", "media": "tv"},
+	"tv_because_1": {"source": "because", "n": 1, "title": "Because you watched...", "media": "tv"},
+	"tv_soon": {"source": "airing", "mode": "soon", "title": "Coming Soon", "media": "tv"},
+	"tv_trending": {"source": "mdblist", "list_id": 88434, "media": "tv", "title": "Trending Shows"},
 	"tv_latest": {"source": "mdblist", "list_id": 2194, "media": "tv", "title": "Latest TV Shows"},
-	"tv_netflix": {"source": "mdblist", "list_id": 3082, "media": "tv", "title": "Netflix Shows"},
-	"tv_trending": {"source": "mdblist", "list_id": 88434, "media": "tv", "title": "Trending Shows"}
+	"tv_because_2": {"source": "because", "n": 2, "title": "Because you watched...", "media": "tv"},
+	"tv_genres": {"source": "genres", "title": "Browse by Genre", "media": "tv"},
+	"tv_netflix": {"source": "mdblist", "list_id": 3082, "media": "tv", "title": "Netflix Shows"}
 }

@@ -102,7 +102,8 @@ def apply(play):
 		streamsubs.reload(play)
 	except Exception as e:
 		log('saved subtitles not reloaded: %s' % e, xbmc.LOGWARNING)
-	if not full and audio not in SPANISH and _stream_without_spanish(subtitles):
+	from lumen import streamsubs
+	if streamsubs.enabled() and not full and audio not in SPANISH and _stream_without_spanish(subtitles):
 		params = {k: play.get(k) or '' for k in ('media', 'tmdb', 'season', 'episode')}
 		params['name'] = picked.get('name', '') if picked else ''
 		from urllib.parse import urlencode
@@ -157,7 +158,9 @@ def _stream_without_spanish(props):
 
 
 def subs_enabled():
-	return not config.skin_bool('lumen_subs_pick_off')
+	"""Settings > Playback; Lumen's subtitle features are about Spanish subtitles, so only with Kodi in Spanish."""
+	from lumen import lang
+	return lang.spanish() and not config.skin_bool('lumen_subs_pick_off')
 
 
 def _spanish(s):

@@ -558,9 +558,10 @@ def rank():
 
 
 def enabled():
-	"""Settings > Downloads: fetch Spanish subtitles for finished downloads (on unless switched off)."""
-	from lumen import config
-	return not config.skin_bool('lumen_subs_off')
+	"""Settings > Downloads: fetch Spanish subtitles for finished downloads (on unless switched off; only with
+	Kodi in Spanish)."""
+	from lumen import config, lang
+	return lang.spanish() and not config.skin_bool('lumen_subs_off')
 
 
 def service_tick(playing):

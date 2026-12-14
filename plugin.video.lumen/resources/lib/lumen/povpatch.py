@@ -2,7 +2,9 @@
 
 Applied by the Lumen service at start and every hour, so a POV update (which overwrites them) is patched again.
 Each patch is a text replacement anchored on POV's code and marked LUMEN-PATCH; already patched files are left
-alone, and a missing anchor (POV changed that code) is logged and skipped, never half-applied.
+alone. The patches call each other across files, so they go in together or not at all: a missing anchor in any
+file (POV changed that code) is logged once and nothing is patched. POV's own downloads change only where Lumen's
+download service exists (the isdir checks on <DL>).
 
 1. modules/sources.py, display_results: when Lumen's Download button opened the source list
    (Window(Home).Property(lumen.dl.mode)), picking a source resolves it exactly like playback would and downloads
@@ -76,7 +78,8 @@ PATCHES = [
 		kodi_utils.logger('lumen', 'source list closed: download mode=%r, action=%r' % (lumen_dl, action))  # LUMEN-PATCH
 		if action == 'play' and lumen_dl == 'season':  # LUMEN-PATCH: Lumen's Download season: every episode of a pack
 			self.progress_dialog.kill()
-			from modules.downloader import lumen_season
+			try: from modules.downloader import lumen_season
+			except ImportError: return kodi_utils.notification('Lumen: season downloads need an update for this POV version')  # its downloader isn't patched
 			return lumen_season(chosen_item, self.meta)
 		if action == 'play' and lumen_dl:  # LUMEN-PATCH: Lumen's Download button: download this source instead
 			self.progress_dialog.kill()
@@ -110,6 +113,14 @@ PATCHES = [
 		return t(text)
 	except Exception:
 		return text
+
+def lumen_spanish():  # LUMEN-PATCH: Kodi in Spanish (Lumen's subtitle features are about Spanish subtitles)
+	try:
+		from lumen.lang import spanish
+		lumen_t('')  # puts Lumen on the path
+		return spanish()
+	except Exception:
+		return False
 
 def lumen_subs_check(source, meta):  # LUMEN-PATCH: resolve the link as Play would, read the MKV's track list
 	import sys
@@ -151,7 +162,7 @@ class SourceResults(BaseDialog):
 """),
 		("""		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """,
-		 """		if 'Uncached' not in cache_provider: append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SPANISH SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
+		 """		if 'Uncached' not in cache_provider and lumen_spanish(): append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SPANISH SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
 		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
 """),
 	]),
@@ -236,7 +247,7 @@ class ProgressMedia(BaseDialog):
 """),
 		("""	default_foldername = kodi_utils.dialog().input(ls(32228), defaultt=default_name)
 """,
-		 """	default_foldername = default_name  # LUMEN-PATCH: no folder prompt (Lumen names the files)
+		 """	default_foldername = default_name if os.path.isdir('/storage/.lumen/dl') else kodi_utils.dialog().input(ls(32228), defaultt=default_name)  # LUMEN-PATCH: with Lumen's downloads, no folder prompt (Lumen names the files)
 """),
 		("""	chosen_list = _select_pack_choices(params, source, pack_choices)
 	if not chosen_list: return
@@ -244,10 +255,14 @@ class ProgressMedia(BaseDialog):
 	text = '%s[CR]%s' % (ls(32688) % size_label, ls(32689))
 	if not kodi_utils.confirm_dialog(text=text): return
 """,
-		 """	if params.get('action') == 'meta.file': chosen_list = [max(pack_choices, key=lambda i: i.get('size') or 0)]  # LUMEN-PATCH: main file
+		 """	lumen = os.path.isdir('/storage/.lumen/dl')  # LUMEN-PATCH: Lumen's download service is on this device
+	if lumen and params.get('action') == 'meta.file': chosen_list = [max(pack_choices, key=lambda i: i.get('size') or 0)]  # LUMEN-PATCH: main file
 	else: chosen_list = _select_pack_choices(params, source, pack_choices)
 	if not chosen_list: return
-	# LUMEN-PATCH: no POV size confirmation (Lumen asks, with free space)
+	if not lumen:  # LUMEN-PATCH: with Lumen's downloads, Lumen asks instead (with free space)
+		size_label = sum(i['size'] for i in chosen_list) / (1024 * 1024)
+		text = '%s[CR]%s' % (ls(32688) % size_label, ls(32689))
+		if not kodi_utils.confirm_dialog(text=text): return
 """),
 	]),
 ]
@@ -364,7 +379,39 @@ def factory(params):
 dict(PATCHES)['modules/downloader.py'].append((FACTORY_ANCHOR, SEASON_CODE))
 
 
-VERSION = 11  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 12  # bump whenever PATCHES change: files are re-patched from the original POV code
+
+
+_state = {'missing': None}
+
+
+def _source(path, stamp):
+	"""The POV code a file would be patched from: None if it is patched at this version already, '' if absent."""
+	if not os.path.exists(path):
+		return ''
+	with open(path, encoding='utf-8') as f:
+		text = f.read()
+	if stamp in text:
+		return None
+	if MARK in text:  # an older patch version: the original next to it
+		try:
+			with open(path + '.lumen-orig', encoding='utf-8') as f:
+				return f.read()
+		except OSError:
+			return ''
+	return text
+
+
+def _missing_anchors(stamp):
+	"""The files that would need patching but whose code no longer has the text the patches replace."""
+	missing = []
+	for rel, edits in PATCHES:
+		text = _source(xbmcvfs.translatePath(POV + rel), stamp)
+		if text is None:
+			continue
+		if any(old not in text for old, _ in edits):
+			missing.append(rel)
+	return missing
 
 
 def apply(log=None):
@@ -373,6 +420,13 @@ def apply(log=None):
 	log = log or (lambda m: xbmc.log('[lumen] ' + m, xbmc.LOGINFO))
 	stamp = '# %s v%d' % (MARK, VERSION)
 	result = {}
+	missing = _missing_anchors(stamp)
+	if missing:  # the patches call each other across files: all of them or none
+		if missing != _state.get('missing'):  # once, not every hour
+			log('POV not patched: its code changed in %s (POV update?); Lumen needs a new patch for it' % ', '.join(missing))
+		_state['missing'] = missing
+		return {rel: 'missing anchor' if rel in missing else 'skipped' for rel, _ in PATCHES}
+	_state['missing'] = None
 	for rel, edits in PATCHES:
 		path = xbmcvfs.translatePath(POV + rel)
 		orig = path + '.lumen-orig'

@@ -138,31 +138,11 @@ def episode(profile, tmdb_id, season, number):
 # POV does the marking (its own watched list + MDBList, the provider it is set to); Lumen reads POV's database to
 # know the current state and refreshes its own rows afterwards.
 
-POV_DB = 'special://profile/addon_data/plugin.video.pov/mdblcache.db'
-POV_OLD_DB = 'special://profile/addon_data/plugin.video.pov/watched.db'
-
-
 def is_watched(tmdb_id, season=None, episode=None):
-	import os
-	import sqlite3
-	import xbmcvfs
-	path = xbmcvfs.translatePath(POV_DB)
-	if not os.path.exists(path):
-		path = xbmcvfs.translatePath(POV_OLD_DB)
-		if not os.path.exists(path):
-			return False
-	con = sqlite3.connect(path, timeout=5)
-	try:
-		if season is None:
-			row = con.execute("SELECT 1 FROM watched_status WHERE db_type = 'movie' AND media_id = ?", (str(tmdb_id),)).fetchone()
-		else:
-			row = con.execute("SELECT 1 FROM watched_status WHERE db_type = 'episode' AND media_id = ? AND season = ? AND episode = ?",
-			                  (str(tmdb_id), int(season), int(episode))).fetchone()
-		return bool(row)
-	except sqlite3.Error:
-		return False
-	finally:
-		con.close()
+	"""From POV's watched records for its "Watched Status Provider" (POV, Trakt or MDBList), as the show page reads them."""
+	from lumen import show
+	key = ('movie', str(tmdb_id)) if season is None else ('episode', str(tmdb_id), int(season), int(episode))
+	return key in show.watched_all()
 
 
 def mark(params):

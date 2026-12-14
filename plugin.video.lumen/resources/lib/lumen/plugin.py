@@ -196,6 +196,9 @@ def run(argv):
 	if action == 'subs':
 		from lumen import subs
 		return subs.run(params, PROFILE)
+	if action == 'backstop':  # the setting was clicked: the keymap follows it at once
+		from lumen import backstop
+		return backstop.sync()
 	if action == 'stream_subs':
 		from lumen import streamsubs
 		return streamsubs.auto(params)

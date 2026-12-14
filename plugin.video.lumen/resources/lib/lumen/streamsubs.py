@@ -45,8 +45,9 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	from lumen import config
-	return not config.skin_bool('lumen_streamsubs_off')
+	"""Settings > Playback: find Spanish subtitles online (only with Kodi in Spanish)."""
+	from lumen import config, lang
+	return lang.spanish() and not config.skin_bool('lumen_streamsubs_off')
 
 
 def _key(play):

@@ -4,7 +4,8 @@ Run by Lumen's service (service.py: Player.onAVStarted starts a Watcher for ever
 from Downloads). The episode's intro, recap and credits times come from IntroDB / TheIntroDB (segments.py).
 
 Skip Intro: while a known intro or recap plays, a "Skip intro" pill jumps to its end. Back hides it; left and right
-still seek. POV's own Skip Intro is switched off while Lumen's is on (service.py, with the POV patches).
+still seek. POV's own Skip Intro is switched off while Lumen's is on, and back on when Lumen's isn't in use
+(pov_skip_sync, called by service.py).
 
 Up Next: the next episode comes from TMDb's season records (show.py's caches); one that has not aired yet, or a show
 that is caught up, gets no card. The card shows when the credits start (when known), else lead() seconds before the
@@ -19,6 +20,7 @@ started that way without a key press (still watching?).
 Settings (Lumen settings > Playback): lumen_upnext_off, lumen_upnext_time, lumen_upnext_auto, lumen_upnext_noauto,
 lumen_skip_off.
 """
+import os
 import threading
 import time
 from urllib.parse import urlencode
@@ -67,18 +69,29 @@ def plays_itself():
 	return not config.skin_bool('lumen_upnext_noauto')
 
 
-def pov_skip_off():
-	"""While Lumen's Skip Intro is on, POV's own is switched off (two pills over one intro). Called by the service."""
-	if not skip_enabled():
-		return
+def pov_skip_sync():
+	"""While Lumen's Skip Intro is on (Lumen's skin, the setting on), POV's own is switched off: two pills over one
+	intro. When it no longer is (another skin, or the setting off), POV's comes back, if Lumen was what switched it
+	off. Called by the service."""
 	import xbmcaddon
+	from lumen import paths
+	marker = paths.state('pov_skip_switched_off')
 	try:
 		pov = xbmcaddon.Addon('plugin.video.pov')
 	except RuntimeError:  # POV not installed
 		return
-	if pov.getSetting('skip_intro.enable') == 'true':
-		pov.setSetting('skip_intro.enable', 'false')
-		log("POV's Skip Intro switched off (Lumen's is on)")
+	on = pov.getSetting('skip_intro.enable') == 'true'
+	if config.lumen_skin() and skip_enabled():
+		if on:
+			pov.setSetting('skip_intro.enable', 'false')
+			with open(marker, 'w') as f:
+				f.write('1')
+			log("POV's Skip Intro switched off (Lumen's is on)")
+	elif os.path.exists(marker):
+		if not on:
+			pov.setSetting('skip_intro.enable', 'true')
+			log("POV's Skip Intro switched back on (Lumen's is not in use)")
+		os.remove(marker)
 
 
 def _pov(**params):

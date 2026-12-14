@@ -159,21 +159,30 @@ def more_path(spec, more):
 	return ''
 
 
+TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
+SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
+NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in to MDBList in POV's settings (My Lists > MDBList) and they fill in."
+
+
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	"""Refresh the given widgets (default: all). Skips those checked less than max_age seconds ago (a Kodi
-	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable. Raises
-	RateLimited when the MDBList quota does not allow it (after saving what was done)."""
+	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable (the rows that
+	need only TMDb are refreshed anyway, and the home page says how to sign in). Raises RateLimited when the
+	MDBList quota does not allow it (after saving what was done)."""
 	with _lock:
 		s = store()
 		defs = widgets()
 		f = fetcher(s.read_meta(), reserve)
+		from lumen import lang
+		xbmcgui.Window(10000).setProperty(SETUP, '' if f.mdblist_token else lang.t(NO_MDBLIST))
+		todo = list(defs) if keys is None else keys
 		if not f.mdblist_token:
-			return None
+			todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]
 		checked = s.read_checked()
 		changed, limited = [], None
 		monitor = xbmc.Monitor()
 		lite = config.lite()
-		for key in keys or list(defs):
+		for key in todo:
 			if monitor.abortRequested():
 				break  # Kodi is shutting down: stop now instead of being killed mid-request (crash-prone)
 			spec = defs.get(key)
@@ -206,7 +215,7 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 			publish()
 		if limited:
 			raise limited
-		return changed
+		return changed if f.mdblist_token else None
 
 
 def keys_for(source):

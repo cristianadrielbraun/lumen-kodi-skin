@@ -81,7 +81,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.ep.aired),,  •  ]$INFO[Window(Home).Property(lumen.ep.runtime),, $LOCALIZE[32210]  •  ]$INFO[Window(Home).Property(lumen.ep.rating),TMDb ,]</label>
+					<label>$INFO[Window(Home).Property(lumen.ep.aired),,  •  ]$INFO[Window(Home).Property(lumen.ep.runtime),, $LOCALIZE[31810]  •  ]$INFO[Window(Home).Property(lumen.ep.rating),TMDb ,]</label>
 				</control>
 				<control type="group">
 					<width>30</width>
@@ -96,7 +96,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$LOCALIZE[32207]</label>
+					<label>$LOCALIZE[31807]</label>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.watched))</visible>
 				</control>
 			</control>
@@ -123,7 +123,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.ep.director),[COLOR 80FFFFFF]$LOCALIZE[32223][/COLOR]  ,]$INFO[Window(Home).Property(lumen.ep.writer),     [COLOR 80FFFFFF]$LOCALIZE[32224][/COLOR]  ,]</label>
+				<label>$INFO[Window(Home).Property(lumen.ep.director),[COLOR 80FFFFFF]$LOCALIZE[31823][/COLOR]  ,]$INFO[Window(Home).Property(lumen.ep.writer),     [COLOR 80FFFFFF]$LOCALIZE[31824][/COLOR]  ,]</label>
 				<visible>$EXP[L_EpLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
@@ -158,7 +158,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1198">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32225]</label>
+				<label>$LOCALIZE[31825]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -187,7 +187,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1194">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32226]</label>
+				<label>$LOCALIZE[31826]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -215,7 +215,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1196">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32227]</label>
+				<label>$LOCALIZE[31827]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -229,7 +229,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1197">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32228]</label>
+				<label>$LOCALIZE[31828]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -244,7 +244,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<control type="button" id="1191">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32230]</label>
+				<label>$LOCALIZE[31830]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -278,7 +278,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<height>40</height>
 			<font>L_Menu</font>
 			<textcolor>CCFFFFFF</textcolor>
-			<label>$LOCALIZE[32229]</label>
+			<label>$LOCALIZE[31829]</label>
 			<visible>!$EXP[L_EpLoaded] | Integer.IsGreater(Container(1192).NumItems,0) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
 		</control>
 		<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>

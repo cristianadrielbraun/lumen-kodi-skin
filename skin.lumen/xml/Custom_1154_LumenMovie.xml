@@ -60,7 +60,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.movie.year),,  •  ]$INFO[Window(Home).Property(lumen.movie.genre),,  •  ]$INFO[Window(Home).Property(lumen.movie.runtime),, $LOCALIZE[32210]  •  ]$INFO[Window(Home).Property(lumen.movie.cert),,  •  ]$INFO[Window(Home).Property(lumen.movie.rating),TMDb ,]</label>
+					<label>$INFO[Window(Home).Property(lumen.movie.year),,  •  ]$INFO[Window(Home).Property(lumen.movie.genre),,  •  ]$INFO[Window(Home).Property(lumen.movie.runtime),, $LOCALIZE[31810]  •  ]$INFO[Window(Home).Property(lumen.movie.cert),,  •  ]$INFO[Window(Home).Property(lumen.movie.rating),TMDb ,]</label>
 				</control>
 				<control type="group">
 					<width>30</width>
@@ -75,7 +75,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$LOCALIZE[32207]</label>
+					<label>$LOCALIZE[31807]</label>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.watched))</visible>
 				</control>
 			</control>
@@ -107,7 +107,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.movie.director),[COLOR 80FFFFFF]$LOCALIZE[32223][/COLOR]  ,]$INFO[Window(Home).Property(lumen.movie.writer),     [COLOR 80FFFFFF]$LOCALIZE[32224][/COLOR]  ,]</label>
+				<label>$INFO[Window(Home).Property(lumen.movie.director),[COLOR 80FFFFFF]$LOCALIZE[31823][/COLOR]  ,]$INFO[Window(Home).Property(lumen.movie.writer),     [COLOR 80FFFFFF]$LOCALIZE[31824][/COLOR]  ,]</label>
 				<visible>$EXP[L_MovieLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
@@ -125,7 +125,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<control type="button" id="1180">
 				<width>auto</width>
 				<height>64</height>
-				<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[32208]]</label>
+				<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -141,7 +141,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<control type="button" id="1187">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32225]</label>
+				<label>$LOCALIZE[31825]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -183,7 +183,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<control type="button" id="1183">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32226]</label>
+				<label>$LOCALIZE[31826]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -211,7 +211,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<control type="button" id="1185">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32227]</label>
+				<label>$LOCALIZE[31827]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -225,7 +225,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<control type="button" id="1186">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[32228]</label>
+				<label>$LOCALIZE[31828]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -259,7 +259,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<height>40</height>
 			<font>L_Menu</font>
 			<textcolor>CCFFFFFF</textcolor>
-			<label>$LOCALIZE[32229]</label>
+			<label>$LOCALIZE[31829]</label>
 			<visible>!$EXP[L_MovieLoaded] | Integer.IsGreater(Container(1181).NumItems,0) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
 		</control>
 		<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>

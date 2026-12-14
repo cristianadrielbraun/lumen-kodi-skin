@@ -43,7 +43,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 				<height>32</height>
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
-				<label>[UPPERCASE]$LOCALIZE[32358]$INFO[Window.Property(subs.title), · ,][/UPPERCASE]</label>
+				<label>[UPPERCASE]$LOCALIZE[31958]$INFO[Window.Property(subs.title), · ,][/UPPERCASE]</label>
 			</control>
 			<control type="label">
 				<left>40</left>

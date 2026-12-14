@@ -77,10 +77,10 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 		<value condition="Player.Forwarding">$LOCALIZE[31039] $VAR[VideoPlayerForwardRewindVar]</value>
 		<value condition="Player.Rewinding">$LOCALIZE[31038] $VAR[VideoPlayerForwardRewindVar]</value>
 		<value condition="Player.IsTempo">$LOCALIZE[31142]: $INFO[Player.PlaySpeed]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.osd.scrub))">[COLOR 99FFFFFF]$LOCALIZE[32363][/COLOR]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.osd.scrub))">[COLOR 99FFFFFF]$LOCALIZE[31963][/COLOR]</value>
 		<value condition="Player.Paused">$LOCALIZE[112]</value>
-		<value condition="VideoPlayer.HasEPG">[COLOR 99FFFFFF]$INFO[PVR.EpgEventFinishTime,$LOCALIZE[32362] ][/COLOR]</value>
-		<value>[COLOR 99FFFFFF]$INFO[Player.FinishTime,$LOCALIZE[32362] ][/COLOR]</value>
+		<value condition="VideoPlayer.HasEPG">[COLOR 99FFFFFF]$INFO[PVR.EpgEventFinishTime,$LOCALIZE[31962] ][/COLOR]</value>
+		<value>[COLOR 99FFFFFF]$INFO[Player.FinishTime,$LOCALIZE[31962] ][/COLOR]</value>
 	</variable>
 
 	<!-- Round icon button (VideoOSD transport): soft disc, white icon; focused: white disc, dark icon.

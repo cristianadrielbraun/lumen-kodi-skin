@@ -26,7 +26,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>$INFO[Container(1170).NumItems,, $LOCALIZE[32233]]</label>
+			<label>$INFO[Container(1170).NumItems,, $LOCALIZE[31833]]</label>
 		</control>
 		<control type="group">
 			<top>530</top>

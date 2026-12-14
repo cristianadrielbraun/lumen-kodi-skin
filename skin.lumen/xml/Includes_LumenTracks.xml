@@ -36,12 +36,12 @@
 			<control type="label">
 				<left>28</left><top>20</top><width>260</width><height>32</height>
 				<font>L_Small</font><textcolor>B3FFFFFF</textcolor>
-				<label>[UPPERCASE]$LOCALIZE[32358][/UPPERCASE]</label>
+				<label>[UPPERCASE]$LOCALIZE[31958][/UPPERCASE]</label>
 			</control>
 			<control type="label">
 				<right>28</right><top>20</top><width>320</width><height>32</height><align>right</align>
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
-				<label>$LOCALIZE[32382]</label>
+				<label>$LOCALIZE[31982]</label>
 			</control>
 			<control type="list" id="7401">
 				<left>14</left><top>62</top><width>572</width><height>480</height>
@@ -393,12 +393,12 @@
 			<control type="label">
 				<left>28</left><top>20</top><width>260</width><height>32</height>
 				<font>L_Small</font><textcolor>B3FFFFFF</textcolor>
-				<label>[UPPERCASE]$LOCALIZE[32359][/UPPERCASE]</label>
+				<label>[UPPERCASE]$LOCALIZE[31959][/UPPERCASE]</label>
 			</control>
 			<control type="label">
 				<right>28</right><top>20</top><width>320</width><height>32</height><align>right</align>
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
-				<label>$LOCALIZE[32382]</label>
+				<label>$LOCALIZE[31982]</label>
 			</control>
 			<control type="list" id="7501">
 				<left>14</left><top>62</top><width>572</width><height>480</height>

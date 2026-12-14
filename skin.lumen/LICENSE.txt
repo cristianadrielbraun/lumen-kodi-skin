@@ -1,10 +1,24 @@
-Estuary by phil65 (Team Kodi)
+Lumen, a skin for Kodi
 
-Estuary Artwork is licensed under a
-Creative Commons Attribution-ShareAlike 4.0 Unported License.
-You can find the license details here: <http://creativecommons.org/licenses/by-sa/4.0/>.
+Lumen is a modified version of Estuary by phil65 (Team Kodi), from the copy CoreELEC ships. Lumen's own screens
+(home, show, movie, episode, source list, player, settings and the windows named Custom_115x and script-lumen-*)
+are new; the system dialogs are Estuary's, restyled and adapted. The changes are recorded in the project's history.
 
-Estuary code work is licensed under
-GNU General Public License (GPL), Version 2.0
-You can find the license details here: <https://www.gnu.org/licenses/gpl-2.0>.
+Lumen's changes and new screens: Copyright (c) 2026 Cristián Braun.
 
+Lumen keeps Estuary's licences:
+
+  Artwork: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+    https://creativecommons.org/licenses/by-sa/4.0/
+  Code (the skin's XML): GNU General Public License, version 2 (GPL-2.0)
+    Full text: LICENSES/GPL-2.0.txt, or https://www.gnu.org/licenses/gpl-2.0
+
+Fonts, under the SIL Open Font License 1.1:
+  Inter by The Inter Project Authors: fonts/inter_license.txt
+  Noto Mono by Google: fonts/noto_license.txt
+
+Estuary's original notice:
+
+  Estuary by phil65 (Team Kodi)
+  Estuary Artwork is licensed under a Creative Commons Attribution-ShareAlike 4.0 Unported License.
+  Estuary code work is licensed under GNU General Public License (GPL), Version 2.0.

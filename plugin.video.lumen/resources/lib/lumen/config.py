@@ -65,6 +65,12 @@ def skin_bool(name):
 	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % name)
 
 
+def lumen_skin():
+	"""The player features (track popovers, Up Next, Skip Intro, Back stops) need Lumen's windows: only under its skin."""
+	import xbmc
+	return xbmc.getSkinDir() == 'skin.lumen'
+
+
 def skin_num(name, default):
 	"""A numeric skin string (the settings page cycles through fixed values); `default` while unset."""
 	import xbmc

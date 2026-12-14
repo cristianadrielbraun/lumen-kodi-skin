@@ -215,7 +215,7 @@
 					<width>870</width>
 					<aligny>bottom</aligny>
 					<label></label>
-					<font>font8</font>
+					<font>font10</font>
 					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="progress">
@@ -303,7 +303,7 @@
 					<width>870</width>
 					<aligny>bottom</aligny>
 					<label></label>
-					<font>font8</font>
+					<font>font10</font>
 					<shadowcolor>black</shadowcolor>
 				</control>
 				<control type="progress">
@@ -321,7 +321,7 @@
 					<width>430</width>
 					<height>45</height>
 					<aligny>bottom</aligny>
-					<label>$INFO[Player.Process(amlogic.displaymode),[COLOR button_focus]$LOCALIZE[32100]:[/COLOR] ]</label>
+					<label>$INFO[Player.Process(amlogic.displaymode),[COLOR button_focus]$LOCALIZE[31700]:[/COLOR] ]</label>
 					<font>font12</font>
 					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>
@@ -330,7 +330,7 @@
 					<width>430</width>
 					<height>45</height>
 					<aligny>bottom</aligny>
-					<label>$INFO[Player.Process(amlogic.eoft_gamut),[COLOR button_focus]$LOCALIZE[32101]:[/COLOR] ]</label>
+					<label>$INFO[Player.Process(amlogic.eoft_gamut),[COLOR button_focus]$LOCALIZE[31701]:[/COLOR] ]</label>
 					<font>font12</font>
 					<shadowcolor>black</shadowcolor>
 					<visible>Player.HasVideo</visible>

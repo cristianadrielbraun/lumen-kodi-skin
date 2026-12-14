@@ -25,7 +25,13 @@ MAX_SEASON_BUTTONS = 40
 
 def cached(profile, name, ttl, fetch):
 	"""fetch() through a disk cache; when fetching fails, a stale copy is better than an error page."""
-	path = os.path.join(profile, 'tmdb', name + '.json')
+	safe = name.replace('|', '.')  # lang.key's 'movie_1|es-MX': Windows refuses | in a file name
+	path = os.path.join(profile, 'tmdb', safe + '.json')
+	if safe != name and not os.path.exists(path):
+		try:  # a copy saved under the old name (Linux, Android)
+			os.replace(os.path.join(profile, 'tmdb', name + '.json'), path)
+		except OSError:
+			pass
 	stale = None
 	try:
 		with open(path, encoding='utf-8') as f:
@@ -40,10 +46,13 @@ def cached(profile, name, ttl, fetch):
 		if stale is not None:
 			return stale
 		raise
-	os.makedirs(os.path.dirname(path), exist_ok=True)
-	with open(path + '.tmp', 'w', encoding='utf-8') as f:
-		json.dump(data, f)
-	os.replace(path + '.tmp', path)
+	try:
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		with open(path + '.tmp', 'w', encoding='utf-8') as f:
+			json.dump(data, f)
+		os.replace(path + '.tmp', path)
+	except OSError:  # a full disk: the page still shows, uncached
+		pass
 	return data
 
 

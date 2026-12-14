@@ -89,7 +89,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 				<aligny>center</aligny>
 				<font>L_Header</font>
 				<textcolor>FFFFFFFF</textcolor>
-				<label>$LOCALIZE[32234]</label>
+				<label>$LOCALIZE[31834]</label>
 			</control>
 			<control type="progress" id="5000">
 				<top>90</top>
@@ -107,7 +107,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 				<itemgap>16</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<visible>String.IsEqual(Window.Property(lumen.p.scraping),1)</visible>
-				<include content="L_ProgTile"><param name="prop" value="total" /><param name="name" value="$LOCALIZE[32235]" /><param name="bg" value="2EFFFFFF" /></include>
+				<include content="L_ProgTile"><param name="prop" value="total" /><param name="name" value="$LOCALIZE[31835]" /><param name="bg" value="2EFFFFFF" /></include>
 				<include content="L_ProgTile"><param name="prop" value="4k" /><param name="name" value="4K" /><param name="bg" value="12FFFFFF" /></include>
 				<include content="L_ProgTile"><param name="prop" value="1080p" /><param name="name" value="1080p" /><param name="bg" value="12FFFFFF" /></include>
 				<include content="L_ProgTile"><param name="prop" value="720p" /><param name="name" value="720p" /><param name="bg" value="12FFFFFF" /></include>
@@ -165,7 +165,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<height>32</height>
 			<font>L_Small</font>
 			<textcolor>66FFFFFF</textcolor>
-			<label>$LOCALIZE[32236]</label>
+			<label>$LOCALIZE[31836]</label>
 			<visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
 		</control>
 	</controls>
