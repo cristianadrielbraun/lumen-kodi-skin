@@ -4,8 +4,10 @@
 # `systemctl enable --now wifi-watchdog` on the box to go back).
 set -e
 HERE=$(dirname "$0")
-BOX=${BOX:-192.168.0.103}
-SSH="sshpass -p $KODI_PASS ssh -o StrictHostKeyChecking=no root@$BOX"
+[ -f "$HERE/../box.env" ] && . "$HERE/../box.env"  # KODI_HOST=root@<box ip>, kept out of git
+BOX=${BOX:-${KODI_HOST#root@}}; [ -n "$BOX" ] || { echo "set BOX (the box's ip) or KODI_HOST in tools/box.env" >&2; exit 1; }
+export SSHPASS="$KODI_PASS"
+SSH="sshpass -e ssh -o StrictHostKeyChecking=accept-new root@$BOX"
 cat "$HERE/lumen-watchdog.py" | $SSH 'mkdir -p /storage/.lumen && cat > /storage/.lumen/lumen-watchdog.py'
 cat "$HERE/lumen-watchdog.service" | $SSH 'cat > /storage/.config/system.d/lumen-watchdog.service'
 $SSH 'systemctl daemon-reload

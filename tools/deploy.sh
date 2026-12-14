@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Usage: KODI_PASS=... tools/deploy.sh [--hot] plugin.video.lumen [skin.lumen ...]
+# Usage: KODI_PASS=... tools/deploy.sh [--hot] plugin.video.lumen [skin.lumen ...]   (KODI_HOST: see below)
 #   default: copy, then disable/enable (first install)
 #   --hot:   copy, UpdateLocalAddons, back to Home (ReloadSkin under an open custom window/dialog segfaulted
 #            Kodi on 2026-12-05), ReloadSkin (safe while skin.lumen is the active skin;
 #            bump the addon version for Kodi to restart Python code)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=${KODI_HOST:-root@192.168.0.103}
+[ -f tools/box.env ] && . tools/box.env  # your box's address, kept out of git: KODI_HOST=root@<box ip>
+HOST=${KODI_HOST:?set KODI_HOST (root@<box ip>), or write it to tools/box.env}
 HOT=0; [ "${1:-}" = --hot ] && { HOT=1; shift; }
 ssh_() { SSHPASS="${KODI_PASS:?set KODI_PASS}" sshpass -e ssh -o StrictHostKeyChecking=accept-new "$HOST" "$@"; }
 ssh_ "mkdir -p /storage/.lumen && cat > /storage/.lumen/rpc.py" < tools/rpc.py

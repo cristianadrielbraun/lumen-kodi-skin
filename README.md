@@ -1,0 +1,103 @@
+# Lumen
+
+A calm, poster-first Kodi skin for films and series, and the add-on that runs it.
+
+- **skin.lumen** is the skin. It has home rows, show, film and episode pages, a source list and player controls. The system dialogs are adapted from Estuary.
+- **plugin.video.lumen** is its companion add-on:
+  - It builds the rows in the background from MDBList and TMDb.
+  - It shows POV's sources in Lumen's list and moves to the next similar source when one fails.
+  - It adds Up Next, Skip Intro, the player's track menus and Back-stops-the-video.
+  - With Kodi in Spanish, it adds Spanish subtitles, from inside the file or found online with a4kSubtitles.
+
+Playback is POV's (plugin.video.pov). Lumen finds nothing and plays nothing by itself.
+
+Needs Kodi 21 (Omega) or newer, on any platform: Android TV, CoreELEC/LibreELEC, Windows, Linux, macOS.
+
+## Install
+
+1. In Kodi, go to Settings > System > Add-ons and turn on **Unknown sources**.
+2. Go to Settings > File manager > Add source, and enter the repository's address:
+   `https://<your-user>.github.io/<repo>/`
+3. Go to Add-ons > Install from zip file. Pick that source, then `repository.lumen.zip`.
+4. Go to Add-ons > Install from repository > Lumen repository > Look and feel > Skin > **Lumen**.
+   Kodi installs the Lumen add-on and POV with it. POV comes from its author's repository, which the Lumen repository points to.
+5. Switch to the skin, and keep it when Kodi asks.
+
+**Without a repository:** install the zips from a USB stick or a download folder, in this order:
+1. POV, from its own repository
+2. `plugin.video.lumen-*.zip`
+3. `skin.lumen-*.zip`
+
+The zips don't update themselves; the repository does.
+
+## First setup (in POV's settings)
+
+- **Accounts:** a debrid service, such as Real-Debrid. This is how POV finds and plays sources.
+- **My Lists > MDBList: sign in.** Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
+- **Optional: a4kSubtitles** (`service.subtitles.a4ksubtitles`, from its own repository), for finding Spanish subtitles online.
+
+Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interface > Skin > Configure skin.
+
+## What Lumen changes outside itself
+
+While it is installed, Lumen's service:
+
+- **Patches a few parts of POV's code.** This shows POV's sources in Lumen's list, and adds Lumen's downloads on CoreELEC.
+  - The patches go in together or not at all: if a POV update changes that code, nothing is patched and POV works as it always did.
+  - POV keeps its originals next to the patched files (`*.lumen-orig`). Reinstalling POV removes the patches.
+- **Turns off POV's own Skip Intro** while Lumen's is on, and turns it back on when you leave the skin.
+- **Writes a keymap** (`userdata/keymaps/lumen_back.xml`) so that Back stops the video. It is removed when you turn the setting off or switch to another skin.
+
+To uninstall cleanly:
+1. Switch to another skin first, and wait about 10 seconds.
+2. Uninstall the skin, then the Lumen add-on.
+3. Reinstall POV if you want its original code back.
+
+## Downloads (CoreELEC only)
+
+On a CoreELEC box, Lumen can download films and episodes through a small system service that keeps running across Kodi restarts. See `tools/box/`:
+- `install-downloader.sh` installs the download service.
+- `install-watchdog.sh` installs an optional health watchdog.
+
+On other platforms the Downloads tab stays hidden.
+
+## Building the repository
+
+```sh
+python3 tools/build_repo.py https://<your-user>.github.io/<repo>/
+```
+
+This writes `dist/repo/`. Upload that folder as it is: GitHub Pages, any web server, or a folder on your network. It contains:
+- the zips
+- `addons.xml` and `addons.xml.md5`
+- `repository.lumen.zip`
+- an `index.html` for Kodi's file manager
+
+Bump `version` in an add-on's `addon.xml` before building, or Kodi won't offer the update.
+
+## Development
+
+Several skin files are generated. Edit the generator, then run it:
+
+| File | Generator |
+|---|---|
+| `Home.xml` | `tools/build_home.py` |
+| `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
+| `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |
+| The season row | `tools/build_season_row.py` |
+
+To deploy to a box over SSH:
+1. Write the box's address to `tools/box.env` as `KODI_HOST=root@<box ip>`. Git ignores that file.
+2. Run `KODI_PASS=... tools/deploy.sh [--hot] plugin.video.lumen skin.lumen`.
+
+Use `--hot` for skin-only changes.
+
+## Licences
+
+- **skin.lumen:**
+  - Artwork: CC BY-SA 4.0
+  - XML: GPL-2.0, like Estuary, which it is based on (see `skin.lumen/LICENSE.txt`)
+  - Fonts: Inter and Noto Mono, under the SIL Open Font License
+- **plugin.video.lumen:** MIT (see `plugin.video.lumen/LICENSE.txt`)
+
+POV, a4kSubtitles, MDBList and TMDb belong to their authors. Lumen uses them and does not include them.
