@@ -248,6 +248,11 @@
 			<filename>Inter-Bold.ttf</filename>
 			<size>44</size>
 		</font>
+		<font>
+			<name>L_Mono</name>
+			<filename>NotoMono-Regular.ttf</filename>
+			<size>26</size>
+		</font>
 	</fontset>
 	<fontset id="Arial" idloc="31053">
 		<!-- Kodi's own Arial (special://xbmc/media/Fonts), for languages Inter does not cover: Chinese, Japanese, Korean, Arabic, Hebrew, Thai... (Settings > Interface > Skin > Fonts) -->
@@ -523,6 +528,11 @@
 			<filename>arial.ttf</filename>
 			<style>bold</style>
 			<size>44</size>
+		</font>
+		<font>
+			<name>L_Mono</name>
+			<filename>NotoMono-Regular.ttf</filename>
+			<size>26</size>
 		</font>
 	</fontset>
 </fonts>

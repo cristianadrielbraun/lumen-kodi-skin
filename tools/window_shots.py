@@ -72,7 +72,7 @@ SHOTS = {
 		win('eventlog'),
 		win('filemanager'),
 		win('programs'),
-		win('favouritesbrowser'),
+		('favouritesbrowser', 'favouritesbrowser', [b('ActivateWindow(favouritesbrowser)'), ('sleep', 1.5), py('xbmc.log("[shots] favourites: " + "|".join(xbmc.getInfoLabel("Container(50).%s" % k) for k in ("NumItems", "ListItem.Label", "ListItem.Icon", "ListItem.Label2")), xbmc.LOGINFO)')]),
 		win('addonbrowser'),
 		('addoninformation', 'addoninformation', [
 			b('ActivateWindow(addonbrowser,addons://user/xbmc.python.pluginsource/,return)'), ('sleep', 2),
@@ -111,9 +111,19 @@ SHOTS = {
 		                                               'useDetails=True)')]),
 		('selectdialog (multi)', 'selectdialog', [py('xbmcgui.Dialog().multiselect("Choose genres", ["Drama", "Comedy", '
 		                                             '"Thriller", "Documentary"], preselect=[0, 2])')]),
-		('contextmenu', 'contextmenu', [py('xbmcgui.Dialog().contextmenu(["Play", "Resume from 12:04", "Add to My '
+		# the gear menu's variant (plugin.video.lumen manager.main_menu): Home's lumen.menu property, an icon per row
+		('selectdialog (gear menu)', 'selectdialog', [py('gear_menu()')]),
+		('contextmenu', 'contextmenu', [b('ClearProperty(lumen.menu,10000)'), py('xbmcgui.Dialog().contextmenu(["Play", "Resume from 12:04", "Add to My '
 		                                   'List", "Information", "Mark as watched"])')]),
 		('virtualkeyboard', 'virtualkeyboard', [py('xbmcgui.Dialog().input("Search films and series", "slow ho")')]),
+		# navigation: from the last key of the long row down to shorter rows (expect the focus on ' and then on the
+		# cursor-left key of the bottom row)
+		('virtualkeyboard (down to a shorter row)', 'virtualkeyboard',
+		 [py('xbmcgui.Dialog().input("Search films and series", "slow ho")'), ('sleep', 1.5)] + [b('Action(right)')] * 12
+		 + [b('Action(down)')]),
+		('virtualkeyboard (down to the bottom row)', 'virtualkeyboard',
+		 [py('xbmcgui.Dialog().input("Search films and series", "slow ho")'), ('sleep', 1.5)] + [b('Action(right)')] * 12
+		 + [b('Action(down)')] * 3),
 		('numericinput', 'numericinput', [py('xbmcgui.Dialog().numeric(0, "Enter the PIN")')]),
 		('numericinput (time)', 'numericinput', [py('xbmcgui.Dialog().numeric(2, "Go to time", "01:12")')]),
 		('notification', 'notification', [py('xbmcgui.Dialog().notification("Download finished", "Slow Horses S03E01", '
@@ -198,6 +208,19 @@ def art(i):
 	return {'poster': '%%s/poster%%d.png' %% (MEDIA, i %% 3), 'fanart': '%%s/fanart%%d.png' %% (MEDIA, i %% 3),
 	        'thumb': '%%s/thumb%%d.png' %% (MEDIA, i %% 3), 'landscape': '%%s/thumb%%d.png' %% (MEDIA, i %% 3),
 	        'clearlogo': MEDIA + '/logo.png', 'icon': '%%s/poster%%d.png' %% (MEDIA, i %% 3)}
+
+
+def gear_menu():
+	"""The gear menu as plugin.video.lumen shows it: Home's lumen.menu property, an icon on each row, one row dimmed."""
+	xbmcgui.Window(10000).setProperty('lumen.menu', 'gear')
+	items = []
+	for label, icon in (('Refresh lists', 'refresh'), ('Sync watch history', 'upload'), ('Performance', 'gauge'),
+	                    ('Lumen settings', 'sun'), ('Settings', 'gear'), ('Reload Lumen', 'reload'), ('Exit Kodi', 'exit')):
+		li = xbmcgui.ListItem(label)
+		li.setProperty('lumen.icon', 'lumen/menu_%%s.png' %% icon)
+		items.append(li)
+	items[1].setProperty('lumen.dim', '1')
+	xbmcgui.Dialog().select('Lumen', items)
 
 
 def film_items():

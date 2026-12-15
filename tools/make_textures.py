@@ -598,6 +598,76 @@ def volume_icon(level, size=64):
 	return big.resize((size, size), Image.LANCZOS)
 
 
+def kb_icon(kind, size=64):
+	"""DialogKeyboard's function keys: white line icons, tinted dark on the focused key. shift / caps: an arrow up
+	(outlined; filled when on), caps with a bar under it; sym: the symbols key ('#+=', or 'abc' to go back);
+	back: backspace; left / right: move the cursor."""
+	import math
+	from PIL import ImageFont
+	s = size * SS
+	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	white = (255, 255, 255, 255)
+	w = round(s * 0.07)
+	P = lambda x, y: (s * x, s * y)
+	if kind.startswith(('shift', 'caps')):
+		top = 0.16 if kind.startswith('caps') else 0.2
+		arrow = [P(0.5, top), P(0.82, top + 0.34), P(0.64, top + 0.34), P(0.64, top + 0.6), P(0.36, top + 0.6),
+		         P(0.36, top + 0.34), P(0.18, top + 0.34)]
+		if kind.endswith('_on'):
+			d.polygon(arrow, fill=white)
+		d.line(arrow + [arrow[0], arrow[1]], fill=white, width=w, joint='curve')
+		if kind.startswith('caps'):
+			d.rounded_rectangle((*P(0.36, 0.84), *P(0.64, 0.84 + 0.07)), w / 2, fill=white)
+	elif kind.startswith('sym'):  # twice as wide: the key shows it at 96 x 48
+		big = Image.new('RGBA', (2 * s, s), (0, 0, 0, 0))
+		d = ImageDraw.Draw(big)
+		font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-SemiBold.ttf'), round(s * 0.5))
+		d.text((s, s / 2), '#+=' if kind == 'sym_off' else 'abc', font=font, fill=white, anchor='mm')
+		return big.resize((2 * size, size), Image.LANCZOS)
+	elif kind == 'back':  # a key cap pointing left, with an x in it
+		body = [P(0.08, 0.5), P(0.32, 0.24), P(0.9, 0.24), P(0.9, 0.76), P(0.32, 0.76)]
+		d.line(body + [body[0], body[1]], fill=white, width=w, joint='curve')
+		for a, b in ((P(0.48, 0.38), P(0.72, 0.62)), (P(0.48, 0.62), P(0.72, 0.38))):
+			d.line((a, b), fill=white, width=w)
+			for x, y in (a, b):
+				d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=white)
+	elif kind in ('left', 'right'):
+		pts = [P(0.6, 0.26), P(0.36, 0.5), P(0.6, 0.74)]
+		d.line(pts, fill=white, width=round(w * 1.2), joint='curve')
+		for x, y in (pts[0], pts[2]):
+			r = w * 0.6
+			d.ellipse((x - r, y - r, x + r, y + r), fill=white)
+		if kind == 'right':
+			big = big.transpose(Image.FLIP_LEFT_RIGHT)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def pointer(size=48):
+	"""The mouse pointer (Pointer.xml): a white arrow with a thin dark edge, its tip at the top left corner."""
+	s = size * SS
+	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	u = s / 48.0
+	arrow = [(3, 2), (3, 36), (12, 28), (18, 42), (24, 39), (18, 26), (30, 26)]
+	arrow = [(x * u, y * u) for x, y in arrow]
+	d.polygon(arrow, fill=(20, 20, 24, 255))
+	d.line(arrow + [arrow[0]], fill=(20, 20, 24, 255), width=round(4 * u), joint='curve')
+	inner = Image.new('L', (s, s), 0)
+	ImageDraw.Draw(inner).polygon(arrow, fill=255)
+	inner = inner.filter(ImageFilter.MinFilter(round(2 * u) * 2 + 1))
+	big.paste((255, 255, 255, 255), (0, 0), inner)
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def slider_bar(w=48, h=40, bar=8):
+	"""A slider's track (9-slice, border="8,0,8,0"): a thin rounded bar across the middle of a control as tall as its
+	nib (osd_nib.png), so Kodi can draw both at the control's height."""
+	img = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+	img.alpha_composite(rounded(w, bar, bar // 2), (0, (h - bar) // 2))
+	return img
+
+
 def nib(canvas, disc, shadow_alpha):
 	"""Seek bar position dot: white disc with a soft shadow so it reads on bright pictures."""
 	img = Image.new('RGBA', (canvas, canvas), (0, 0, 0, 0))
@@ -705,6 +775,15 @@ def generate(shape):
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)
 	save(ring34(), 'ring34.png')
+	# Phase 2 dialogs (build_dialogs.py): keyboard keys, slider track, pointer, profile pictures, colour swatches
+	for kind in ('shift_off', 'shift_on', 'caps_off', 'caps_on', 'sym_off', 'sym_on', 'back', 'left', 'right'):
+		save(kb_icon(kind), 'kb_%s.png' % kind)
+	save(slider_bar(), 'slider_bar.png')
+	save(pointer(), 'pointer.png')
+	save(rounded(240, 240, 32), 'mask_avatar.png')
+	save(ring(260, 260, around(32, 6), 4, exact=True), 'ring_avatar.png')
+	save(rounded(88, 88, 18), 'swatch.png')
+	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')

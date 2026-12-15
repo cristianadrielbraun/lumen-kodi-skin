@@ -1506,6 +1506,16 @@ msgctxt "#31988"
 msgid "Rewinding"
 msgstr "Retrocediendo"
 
+#: xml/DialogSelect.xml (game saves: start a new save file)
+msgctxt "#31989"
+msgid "New save"
+msgstr "Nuevo guardado"
+
+#: xml/DialogButtonMenu.xml (the power menu's heading)
+msgctxt "#31990"
+msgid "Turn off or exit"
+msgstr "Apagar o salir"
+
 msgctxt "#31702"
 msgid "Size"
 msgstr "Tamaño"
