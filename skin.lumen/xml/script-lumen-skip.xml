@@ -5,14 +5,7 @@ Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK
 -->
 <window>
 	<defaultcontrol always="true">3401</defaultcontrol>
-	<animation type="WindowOpen" reversible="false">
-		<effect type="fade" start="0" end="100" time="240" />
-		<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
-	</animation>
-	<animation type="WindowClose" reversible="false">
-		<effect type="fade" start="100" end="0" time="180" />
-		<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
-	</animation>
+	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>
 		<!-- one card in three pieces, so it fits the label and still ends in the >> icon: the left end, the button
 		     (the label), the right end with the icon. Corners as Up Next's card (card22: Corners > Posters, cards and

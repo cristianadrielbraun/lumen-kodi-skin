@@ -11,7 +11,7 @@
 			<height>68</height>
 			<texture colordiffuse="button_focus" border="2">icons/file-manager/left-right.png</texture>
 			<animation effect="fade" start="0" end="100" time="300" delay="100">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+			<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 		</control>
 		<control type="group">
 			<left>0</left>
@@ -74,8 +74,8 @@
 		<control type="group">
 			<bottom>0</bottom>
 			<height>65</height>
-			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<control type="label">
 				<right>380</right>
 				<width>400</width>

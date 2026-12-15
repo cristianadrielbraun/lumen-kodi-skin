@@ -25,7 +25,7 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	return not config.skin_bool('lumen_precheck_off') and config.lumen_skin() and \
+	return not config.skin_bool('lumen_precheck_off') and not config.lite() and config.lumen_skin() and \
 		xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.pov)')
 
 

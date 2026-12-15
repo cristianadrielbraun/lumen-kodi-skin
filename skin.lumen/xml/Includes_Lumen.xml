@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Lumen: Apple TV-style home building blocks. Everything Lumen-specific lives here and in Home.xml. -->
 <includes>
+	<!-- a Lumen list's scroll: $PARAM[time] ms; Lite: 120 ms, fewer frames to draw on a weak device and quicker to
+	     settle. Read when a window loads (Lumen settings > Performance reloads the skin) -->
+	<include name="L_Scroll">
+		<include content="L_ScrollTime" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_ScrollTime" condition="Skin.HasSetting(lumen_lite)"><param name="time" value="120" /></include>
+	</include>
+	<include name="L_ScrollTime">
+		<scrolltime tween="cubic" easing="out">$PARAM[time]</scrolltime>
+	</include>
 	<!-- Shared left edge for text and cards: 40 (TV is set to Screen Fit, no overscan, no GUI calibration).
 	     Lists start 20 earlier because cards carry 20px focus padding. -->
 
@@ -390,7 +399,7 @@
 					<onup>$PARAM[up]</onup>
 					<ondown>$PARAM[down]</ondown>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /></include>
-					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
 					<itemlayout width="248" height="370">
@@ -496,7 +505,7 @@
 					<onup>$PARAM[up]</onup>
 					<ondown>$PARAM[down]</ondown>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /></include>
-					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
 					<itemlayout width="428" height="310">
@@ -748,9 +757,9 @@
 	</include>
 
 	<include name="L_PageAnimation">
-		<animation effect="fade" start="0" end="100" time="250">Visible</animation>
-		<animation effect="slide" start="0,24" end="0,0" time="320" tween="cubic" easing="out">Visible</animation>
-		<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+		<animation effect="fade" start="0" end="100" time="250" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+		<animation effect="slide" start="0,24" end="0,0" time="320" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+		<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 	</include>
 	<!-- Watched toggle labels for the movie / episode pages (state comes from POV via the plugin) -->
 	<variable name="L_MovieListLabel">
@@ -783,8 +792,8 @@
 		<animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out" condition="$PARAM[condition]">Conditional</animation>
 	</include>
 	<include name="L_FadeVisible">
-		<animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out">Visible</animation>
-		<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+		<animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+		<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 	</include>
 	<include name="L_SkelBar">
 		<definition>
@@ -796,7 +805,7 @@
 				<visible>$PARAM[visible]</visible>
 				<texture border="5" colordiffuse="1FFFFFFF">lumen/skel_line.png</texture>
 				<include>L_SkelPulse</include>
-				<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			</control>
 		</definition>
 	</include>
@@ -806,8 +815,8 @@
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<visible>$PARAM[visible]</visible>
-				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 				<control type="group">
 					<include>L_SkelPulse</include>
 					<control type="image"><left>20</left><top>24</top><width>150</width><height>225</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
@@ -850,8 +859,8 @@
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<visible>$PARAM[visible]</visible>
-				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 				<control type="group">
 					<include>L_SkelPulse</include>
 					<control type="image"><left>20</left><top>0</top><width>180</width><height>64</height><texture border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texture></control>
@@ -869,8 +878,8 @@
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<visible>$PARAM[visible]</visible>
-				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 				<control type="group">
 					<include>L_SkelPulse</include>
 					<control type="image"><left>20</left><top>20</top><width>400</width><height>225</height><texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
@@ -990,7 +999,7 @@
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
 			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
 			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
-			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<content>plugin://plugin.video.lumen/?action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
 			<itemlayout width="660" height="140">
 				<control type="image">
@@ -1113,7 +1122,7 @@
 			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
 			<onback>1160</onback>
 			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
-			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<content>plugin://plugin.video.lumen/?action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
 			<itemlayout width="1140" height="128">
 				<include>L_DlPageItem</include>

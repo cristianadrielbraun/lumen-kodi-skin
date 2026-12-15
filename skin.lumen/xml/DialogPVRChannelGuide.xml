@@ -3,8 +3,8 @@
 	<defaultcontrol always="true">11</defaultcontrol>
 	<controls>
 		<control type="group">
-			<animation effect="fade" start="0" end="100" time="100">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="100">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="100" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="100" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<animation effect="fade" start="100" end="75" time="0" condition="true">Conditional</animation>
 			<visible>!Window.IsActive(fullscreenvideo)</visible>
 			<include>ColoredBackgroundImages</include>
@@ -75,7 +75,7 @@
 						</control>
 						<control type="group">
 							<visible>!String.IsEmpty(ListItem.Plot) + Control.HasFocus(11)</visible>
-							<animation effect="fade" start="0" end="100" time="200">Focus</animation>
+							<animation effect="fade" start="0" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 							<control type="image">
 								<left>772</left>
 								<top>-100</top>

@@ -1322,23 +1322,23 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31914"
-msgid "Display mode"
+msgid "Performance"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31915"
-msgid "Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices."
+msgid "Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
-#. display mode
+#. performance
 msgctxt "#31916"
 msgid "Lite"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
-#. display mode
+#. performance
 msgctxt "#31917"
 msgid "Regular"
 msgstr ""
@@ -1373,7 +1373,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31923"
-msgid "The focused card grows a little. Lite mode never zooms."
+msgid "The focused card grows a little. Off in Lite mode."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -1395,7 +1395,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31927"
-msgid "Windows slide in and out instead of fading."
+msgid "Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -1428,7 +1428,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31933"
-msgid "How many titles a row shows before its \"See all\" card. Automatic: 20 in Lite mode, 40 in Regular."
+msgid "How many titles a row shows before its \"See all\" card. Automatic: 40. Lite mode shows 20 at most."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -1777,7 +1777,7 @@ msgid "Check sources ahead"
 msgstr ""
 
 msgctxt "#31723"
-msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages."
+msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down."
 msgstr ""
 
 msgctxt "#31724"
@@ -1986,4 +1986,12 @@ msgstr ""
 
 msgctxt "#31775"
 msgid "After a month"
+msgstr ""
+
+msgctxt "#31776"
+msgid "Disabled in Lite mode"
+msgstr ""
+
+msgctxt "#31777"
+msgid "Limited to 20 in Lite mode"
 msgstr ""

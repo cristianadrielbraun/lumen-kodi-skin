@@ -7,7 +7,7 @@
 			<top>940</top>
 			<width>600</width>
 			<visible>[Control.HasFocus(70046) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))</visible>
-			<animation effect="fade" time="150">VisibleChange</animation>
+			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),2)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-260" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),3)">Conditional</animation>
@@ -364,7 +364,7 @@
 			<top>940</top>
 			<width>600</width>
 			<visible>[Control.HasFocus(70049) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))</visible>
-			<animation effect="fade" time="150">VisibleChange</animation>
+			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),2)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-260" time="0" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),3)">Conditional</animation>

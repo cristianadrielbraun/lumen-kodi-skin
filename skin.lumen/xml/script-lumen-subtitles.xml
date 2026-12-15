@@ -8,14 +8,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 -->
 <window>
 	<defaultcontrol always="true">3500</defaultcontrol>
-	<animation type="WindowOpen" reversible="false">
-		<effect type="fade" start="0" end="100" time="240" />
-		<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
-	</animation>
-	<animation type="WindowClose" reversible="false">
-		<effect type="fade" start="100" end="0" time="180" />
-		<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
-	</animation>
+	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>
 		<control type="group">
 			<right>40</right>
@@ -189,7 +182,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<height>80</height>
 						<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>
 						<visible>Control.HasFocus(3500)</visible>
-						<animation effect="fade" start="0" end="100" time="120">Focus</animation>
+						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 					</control>
 					<control type="image">
 						<width>732</width>

@@ -538,8 +538,8 @@
 			<height>540</height>
 			<width>100%</width>
 			<control type="image">
-				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">
@@ -644,8 +644,8 @@
 			<height>410</height>
 			<width>100%</width>
 			<control type="image">
-				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">
@@ -739,8 +739,8 @@
 			<height>540</height>
 			<width>100%</width>
 			<control type="image">
-				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<texture colordiffuse="E6FFFFFF">dialogs/dialog-bg-nobo.png</texture>
 			</control>
 			<control type="panel" id="10811">

@@ -10,11 +10,11 @@
 			<width>400</width>
 			<height>64</height>
 			<animation effect="fade" start="100" end="0" time="200" delay="1000" condition="Player.Muted">Conditional</animation>
-			<animation type="WindowOpen" reversible="false">
+			<animation type="WindowOpen" reversible="false" condition="!Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="0" end="100" time="150" />
 				<effect type="slide" start="0,-20" end="0,0" time="200" tween="cubic" easing="out" />
 			</animation>
-			<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<control type="progress" id="29999">
 				<include>HiddenObject</include>
 				<info>Player.Volume</info>

@@ -12,8 +12,8 @@
 			<top>-1080</top>
 			<width>5760</width>
 			<height>3240</height>
-			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<texture colordiffuse="B0FFFFFF">colors/black.png</texture>
 		</control>
 		<control type="button">

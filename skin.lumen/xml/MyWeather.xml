@@ -35,7 +35,7 @@
 		<control type="group">
 			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
 			<animation effect="fade" start="100" end="bg_alpha" time="0" condition="Player.HasMedia">Conditional</animation>
-			<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)">WindowOpen</animation>
+			<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 			<include>ColoredBackgroundImages</include>
 		</control>
 		<control type="multiimage">
@@ -44,9 +44,9 @@
 			<aspectratio>scale</aspectratio>
 			<fadetime>400</fadetime>
 			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
-			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-			<animation effect="fade" time="400">VisibleChange</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
+			<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<imagepath background="true" colordiffuse="bg_overlay">$VAR[WeatherFanartVar]</imagepath>
 			<visible>!Player.HasMedia</visible>
 		</control>
@@ -89,7 +89,7 @@
 					<shadowcolor>text_shadow</shadowcolor>
 					<label>$LOCALIZE[31154]</label>
 					<visible>Control.HasFocus(20)</visible>
-					<animation effect="fade" time="400">VisibleChange</animation>
+					<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				</control>
 				<control type="button" id="20">
 					<left>2.5%</left>
@@ -206,7 +206,7 @@
 		<include>BottomBar</include>
 		<control type="group">
 			<visible>String.StartsWith(Weather.Temperature,$LOCALIZE[503])</visible>
-			<animation effect="fade" time="400">VisibleChange</animation>
+			<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<texture>colors/black.png</texture>
 				<include>FullScreenDimensions</include>

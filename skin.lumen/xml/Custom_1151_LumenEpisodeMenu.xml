@@ -6,8 +6,7 @@ Ids: 1161 play, 1162 go to show.
 -->
 <window type="dialog" id="1151">
 	<defaultcontrol always="true">1161</defaultcontrol>
-	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	<include content="L_WinFade"><param name="open" value="200" /><param name="close" value="150" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>
@@ -15,7 +14,7 @@ Ids: 1161 play, 1162 go to show.
 			<texture colordiffuse="F00B0B0F">lumen/white.png</texture>
 		</control>
 		<control type="group">
-			<animation effect="zoom" start="94" end="100" center="960,540" time="240" tween="cubic" easing="out">WindowOpen</animation>
+			<include>L_WinZoomIn</include>
 			<control type="image">
 				<left>560</left>
 				<top>250</top>

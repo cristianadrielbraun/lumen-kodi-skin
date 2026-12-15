@@ -9,8 +9,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 -->
 <window type="dialog" id="1155">
 	<defaultcontrol always="true">1190</defaultcontrol>
-	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>
@@ -289,7 +288,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<width>1900</width>
 			<height>344</height>
 			<orientation>horizontal</orientation>
-			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<onup>1189</onup>
 			<onclick>SetFocus(1190)</onclick>
 			<itemlayout width="176" height="344">

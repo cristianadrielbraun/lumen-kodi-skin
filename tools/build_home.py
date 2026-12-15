@@ -8,6 +8,7 @@ PEEK taller than its slot and the grouplist overlaps them by that much (negative
 the next row show below the focused one as a hint that there is more.
 """
 import os
+import re
 from xml.sax.saxutils import escape, quoteattr
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -161,8 +162,7 @@ def build():
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
 	for media in ('movie', 'tv'):  # Surprise: a fresh roll per Kodi session, kept until Roll again
 		w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s))">SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onload>' % (media, media))
-	w('\t<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>')
-	w('\t<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>')
+	w('\t<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->')
 	w('\t<controls>')
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="FF0B0B0F">lumen/white.png</texture></control>')
 
@@ -176,7 +176,7 @@ def build():
 	w('\t\t<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>')
 	w('\t\t<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>')
 
-	x.extend(top_bar_background(ps))
+	x.extend(lite_snap(top_bar_background(ps)))
 
 	w('\t\t<!-- Hero text -->')
 	for p in ps:
@@ -204,7 +204,7 @@ def build():
 		w('\t\t\t\t\t<width>1920</width>')
 		w('\t\t\t\t\t<height>%d</height>' % (ROW_HEIGHT + PEEK))
 		w('\t\t\t\t\t<itemgap>%d</itemgap>' % -PEEK)
-		w('\t\t\t\t\t<scrolltime tween="cubic" easing="out">250</scrolltime>')
+		w('\t\t\t\t\t<include content="L_Scroll"><param name="time" value="250" /></include>')  # Lite: quicker
 		w('\t\t\t\t\t<orientation>vertical</orientation>')
 		for i, r in enumerate(rows):
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
@@ -233,7 +233,7 @@ def build():
 	w('\t\t\t<include>L_DownloadsBody</include>')
 	w('\t\t</control>')
 
-	x.extend(top_bar())
+	x.extend(lite_snap(top_bar()))
 	w('\t</controls>')
 	w('</window>')
 	return '\n'.join(x) + '\n'
@@ -268,6 +268,23 @@ def into(page, rows):
 	tv = escape('String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)')
 	return ('<onclick condition="%s">SetFocus(1722)</onclick><onclick condition="!%s">SetFocus(1721)</onclick>'
 	        '<ondown condition="%s">1722</ondown><ondown condition="!%s">1721</ondown>' % (tv, tv, tv, tv))
+
+
+def lite_snap(lines):
+	"""Lite mode: the top bar's moves happen at once (the tab highlight jumps to the new tab, the search field opens
+	and closes, pieces fade): each timed Conditional animation is written twice, as it is for Regular and with no
+	time for Lite. Not to save work: it makes Lite feel quicker. (Conditional animations follow their condition
+	live; only window-level ones need an include condition.)"""
+	anim = re.compile(r'<animation ([^>]*?)time="(\d+)"([^>]*?)condition="([^"]*)">Conditional</animation>')
+
+	def both(m):
+		before, time, after, cond = m.groups()
+		if time == '0':
+			return m.group(0)
+		regular = '<animation %stime="%s"%scondition="[%s] + !%s">Conditional</animation>' % (before, time, after, cond, LITE)
+		lite = '<animation %stime="0"%scondition="[%s] + %s">Conditional</animation>' % (before, after, cond, LITE)
+		return regular + lite
+	return [anim.sub(both, line) for line in lines]
 
 
 def top_bar_background(ps):

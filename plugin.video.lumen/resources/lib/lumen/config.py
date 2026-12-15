@@ -86,14 +86,17 @@ def lists_every():
 
 
 def row_limit():
-	"""Titles per home row (Settings > Rows): 20 or 40 when chosen, otherwise 20 in lite mode and all (up to
-	sources.LIST_LIMIT, 40) in regular mode. None = no cut."""
+	"""Titles per home row (Settings > Rows): 20 or 40 when chosen, otherwise all (up to sources.LIST_LIMIT, 40).
+	Lite mode: 20 at most, whatever is chosen. None = no cut."""
 	n = int(skin_num('lumen_row_size', 0))
-	return n if n else (LITE_ROW if lite() else None)
+	if lite():
+		return min(n, LITE_ROW) if n else LITE_ROW
+	return n or None
 
 
 def lite():
-	"""Lite mode: smaller artwork, no blurred glass, shorter rows, fewer fades. For weak devices."""
+	"""Lite mode, for weak devices: smaller artwork, no blurred glass, shorter rows, no animations, quicker scrolling;
+	it also turns off Zoom on focus, Slide animations and Check sources ahead (their rows show Off)."""
 	import xbmc
 	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % LITE_SETTING)
 

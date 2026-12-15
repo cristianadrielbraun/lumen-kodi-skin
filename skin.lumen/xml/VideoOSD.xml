@@ -29,7 +29,7 @@ position dot grows.
 		<control type="group">
 			<include>Animation_BottomSlide</include>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
-			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="group" id="200">
 				<control type="grouplist" id="201">
 					<left>80</left>

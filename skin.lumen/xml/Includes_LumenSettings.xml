@@ -49,6 +49,7 @@
 		<value condition="String.IsEmpty(Skin.String(lumen_corners_lists))">$LOCALIZE[31741]</value>
 	</variable>
 	<variable name="LumenSetting815">
+		<value condition="Skin.HasSetting(lumen_lite)">20</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_row_size),20)">20</value>
 		<value condition="String.IsEqual(Skin.String(lumen_row_size),40)">40</value>

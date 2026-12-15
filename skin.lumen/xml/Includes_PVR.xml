@@ -263,7 +263,7 @@
 	</include>
 	<include name="PVRProgress">
 		<control type="group">
-			<animation effect="fade" time="400">VisibleChange</animation>
+			<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<visible>!Player.ChannelPreviewActive</visible>
 			<control type="group">
 				<visible>Player.SeekEnabled | VideoPlayer.HasEPG</visible>
@@ -336,7 +336,7 @@
 			</control>
 		</control>
 		<control type="group">
-			<animation effect="fade" time="400">VisibleChange</animation>
+			<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<visible>Player.ChannelPreviewActive</visible>
 			<control type="label">
 				<top>22</top>

@@ -143,9 +143,9 @@
 				<control type="radiobutton" id="806">
 					<label>$LOCALIZE[31922]</label>
 					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_no_zoom)</selected>
-					<onclick>Skin.ToggleSetting(lumen_no_zoom)</onclick>
-					<enable>!Skin.HasSetting(lumen_lite)</enable>
+					<selected>[!Skin.HasSetting(lumen_no_zoom)] + !Skin.HasSetting(lumen_lite)</selected>
+					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
+					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_no_zoom)</onclick>
 				</control>
 				<control type="radiobutton" id="807">
 					<label>$LOCALIZE[31924]</label>
@@ -156,8 +156,9 @@
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
 					<include>DefaultSettingButton</include>
-					<selected>Skin.HasSetting(slide_animations)</selected>
-					<onclick>Skin.ToggleSetting(slide_animations)</onclick>
+					<selected>[Skin.HasSetting(slide_animations)] + !Skin.HasSetting(lumen_lite)</selected>
+					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
+					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(slide_animations)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="720">
@@ -172,8 +173,9 @@
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include>DefaultSettingButton</include>
-					<onclick>Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=publish)</onclick>
+					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],3000)</onclick>
+					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
+					<onclick condition="!Skin.HasSetting(lumen_lite)">RunPlugin(plugin://plugin.video.lumen/?action=publish)</onclick>
 					<label2>$VAR[LumenSetting815]</label2>
 				</control>
 				<control type="button" id="813">
@@ -294,8 +296,9 @@
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
 					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_precheck_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_precheck_off)</onclick>
+					<selected>[!Skin.HasSetting(lumen_precheck_off)] + !Skin.HasSetting(lumen_lite)</selected>
+					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
+					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>

@@ -25,7 +25,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 				<height>660</height>
 				<texture>lumen/grad_bottom.png</texture>
 				<visible>$EXP[L_OSDShowTitle]</visible>
-				<animation effect="fade" time="250">VisibleChange</animation>
+				<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			</control>
 			<control type="image">
 				<top>780</top>
@@ -33,7 +33,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 				<height>300</height>
 				<texture>lumen/grad_bottom.png</texture>
 				<visible>!$EXP[L_OSDShowTitle]</visible>
-				<animation effect="fade" time="250">VisibleChange</animation>
+				<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			</control>
 
 			<control type="group">
@@ -42,7 +42,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 				<control type="group">
 					<left>80</left>
 					<visible>$EXP[L_OSDShowTitle] + !Window.IsVisible(playerprocessinfo)</visible>
-					<animation effect="fade" time="250">VisibleChange</animation>
+					<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 					<control type="group">
 						<animation effect="slide" start="0,0" end="0,-190" time="300" tween="cubic" easing="out" condition="$EXP[L_OSDInfo]">Conditional</animation>
 						<control type="image">
@@ -79,7 +79,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 					<control type="group">
 						<visible>$EXP[L_OSDInfo]</visible>
 						<animation effect="fade" start="0" end="100" time="300" delay="100">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
+						<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<control type="label">
 							<top>676</top>
 							<width>1100</width>
@@ -125,7 +125,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 					<shadowcolor>40000000</shadowcolor>
 					<label>$VAR[L_OSDRes]$VAR[L_OSDHdr]$VAR[L_OSDAudio]</label>
 					<visible>$EXP[L_OSDShowTitle] + !Window.IsVisible(playerprocessinfo) + Window.IsActive(fullscreenvideo)</visible>
-					<animation effect="fade" time="250">VisibleChange</animation>
+					<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 					<animation effect="slide" start="0,0" end="0,-190" time="300" tween="cubic" easing="out" condition="$EXP[L_OSDInfo]">Conditional</animation>
 				</control>
 

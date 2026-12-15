@@ -6,8 +6,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 -->
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
-	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>

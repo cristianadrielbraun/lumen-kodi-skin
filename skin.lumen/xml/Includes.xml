@@ -49,7 +49,7 @@
 		<param name="bottom_offset">list_bottom_offset</param>
 		<definition>
 			<control type="group">
-				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="System.HasActiveModalDialog">Conditional</animation>
 				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
 				<control type="group">
@@ -69,7 +69,7 @@
 						<orientation>vertical</orientation>
 						<texturesliderbackground />
 						<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+						<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<animation effect="slide" end="6,0" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(531)">conditional</animation>
 						<visible>Control.IsVisible(52) | Control.IsVisible(500) | Control.IsVisible(55) | Control.IsVisible(501) | Control.IsVisible(54)</visible>
 					</control>
@@ -92,7 +92,7 @@
 						<visible>Control.IsVisible(51) | Control.IsVisible(53)</visible>
 						<animation effect="slide" end="0,6" time="300" tween="sine" easing="inout" condition="!Control.HasFocus(5199)">conditional</animation>
 						<animation effect="fade" start="0" end="100" time="200" delay="300">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+						<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<animation effect="slide" end="0,90" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 						<hitrect x="0" y="20" w="100%" h="40" />
 					</control>
@@ -700,8 +700,8 @@
 						<focusedlayout height="401" width="320">
 							<control type="group">
 								<top>150</top>
-								<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="150,320">Focus</animation>
-								<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="150,320">UnFocus</animation>
+								<animation effect="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="150,320" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
+								<animation effect="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="150,320" condition="!Skin.HasSetting(lumen_lite)">UnFocus</animation>
 								<include content="InfoWallMusicLayout">
 									<param name="fallback_image" value="DefaultAddon.png" />
 									<param name="focused" value="true" />
@@ -743,8 +743,8 @@
 			<control type="grouplist">
 				<left>20</left>
 				<top>5</top>
-				<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<width>1400</width>
 				<height>80</height>
 				<itemgap>0</itemgap>
@@ -778,7 +778,7 @@
 				<right>100</right>
 				<top>$PARAM[posy]</top>
 				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<height>150</height>
 				<itemgap>0</itemgap>
 				<orientation>vertical</orientation>
@@ -818,7 +818,7 @@
 				<texturenofocus colordiffuse="button_focus">overlays/arrowdown.png</texturenofocus>
 				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
 				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<onclick>SetFocus($PARAM[container_id])</onclick>
 				<onclick>PageDown</onclick>
 				<visible>Container($PARAM[container_id]).HasNext + Control.IsVisible($PARAM[container_id])</visible>
@@ -833,7 +833,7 @@
 				<texturenofocus colordiffuse="button_focus" flipy="true">overlays/arrowdown.png</texturenofocus>
 				<animation effect="zoom" start="100,0" end="100,100" center="auto" time="200" delay="10">VisibleChange</animation>
 				<animation effect="zoom" start="100,0" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200">WindowClose</animation>
+				<animation effect="zoom" start="100,100" end="100,0" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<onclick>SetFocus($PARAM[container_id])</onclick>
 				<onclick>PageUp</onclick>
 				<visible>Container($PARAM[container_id]).HasPrevious + Control.IsVisible($PARAM[container_id])</visible>
@@ -853,9 +853,9 @@
 				<width>28</width>
 				<height>28</height>
 				<texture flipx="true" colordiffuse="button_focus">overlays/arrowright.png</texture>
-				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
+				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasPrevious</visible>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -865,9 +865,9 @@
 				<width>28</width>
 				<height>28</height>
 				<texture colordiffuse="button_focus">overlays/arrowright.png</texture>
-				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200">VisibleChange</animation>
+				<animation effect="zoom" start="0,100" end="100,100" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<animation effect="zoom" start="0,100" end="100,100" delay="500" center="auto" time="200">WindowOpen</animation>
-				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200">WindowClose</animation>
+				<animation effect="zoom" start="100,100" end="0,100" center="auto" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<visible>Control.IsVisible($PARAM[list_id]) + Container($PARAM[list_id]).HasNext</visible>
 				<visible>$PARAM[visible]</visible>
 			</control>
@@ -899,9 +899,9 @@
 			<top>-2000</top>
 			<width>6000</width>
 			<height>6000</height>
-			<animation effect="fade" time="300">VisibleChange</animation>
-			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" time="300" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+			<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<texture colordiffuse="80FFFFFF">colors/black.png</texture>
 			<visible>$PARAM[darken_bg]</visible>
 		</control>
@@ -979,14 +979,14 @@
 			<control type="group">
 				<animation effect="slide" end="0,-112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 				<depth>DepthBars</depth>
-				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup)] + !Window.IsVisible(1109)">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="[[Window.Previous(fullscreenvideo) | Window.Previous(startup)] + !Window.IsVisible(1109)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
 					<width>110%</width>
 					<height>130</height>
 					<texture>frame/InfoBar.png</texture>
-					<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+					<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(screencalibration)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				</control>
 				<control type="grouplist">
 					<width>900</width>
@@ -1019,8 +1019,8 @@
 					<shadowcolor>text_shadow</shadowcolor>
 					<height>100</height>
 					<width>900</width>
-					<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-					<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+					<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 					<animation effect="slide" end="70,0" time="200" reversible="true" condition="Control.IsVisible(799)">Conditional</animation>
 				</control>
 				<control type="grouplist">
@@ -1032,11 +1032,11 @@
 					<width>900</width>
 					<itemgap>10</itemgap>
 					<visible>!Window.IsVisible(extendedprogressdialog) + !Window.IsActive(fullscreenvideo)</visible>
-					<animation effect="fade" time="150">VisibleChange</animation>
+					<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 					<control type="group">
 						<width>600</width>
 						<visible>!Control.IsVisible(503) + Player.HasMedia + String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))</visible>
-						<animation effect="fade" time="200">VisibleChange</animation>
+						<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 						<control type="grouplist">
 							<left>-75</left>
 							<orientation>horizontal</orientation>
@@ -1082,7 +1082,7 @@
 							<left>-70</left>
 							<width>50</width>
 							<height>50</height>
-							<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+							<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(screencalibration)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 							<texture>$INFO[System.ProfileThumb]</texture>
 							<aspectratio>scale</aspectratio>
 						</control>
@@ -1095,7 +1095,7 @@
 							<aligny>center</aligny>
 							<height>110</height>
 							<width max="600">auto</width>
-							<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+							<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(screencalibration)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 							<label>$INFO[System.ProfileName]</label>
 						</control>
 					</control>
@@ -1104,7 +1104,7 @@
 						<shadowcolor>text_shadow</shadowcolor>
 						<height>200</height>
 						<width>auto</width>
-						<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(screencalibration)">WindowClose</animation>
+						<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(screencalibration)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 						<label>$INFO[System.Time]</label>
 					</control>
 				</control>
@@ -1173,8 +1173,8 @@
 					<visible>Container.Scrolling</visible>
 					<visible>!Container.Content(seasons)</visible>
 					<visible>Container.SortMethod(1) | Container.SortMethod(4) | Container.SortMethod(12) | Container.SortMethod(10) | Container.SortMethod(7) | Container.SortMethod(29) | Container.SortMethod(17)</visible>
-					<animation effect="fade" start="0" end="100" time="200" reversible="true">VisibleChange</animation>
-					<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+					<animation effect="fade" start="0" end="100" time="200" reversible="true" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+					<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				</control>
 			</control>
 			<include condition="Skin.HasSetting(touchmode) + !Window.IsActive(home)">TouchBackButton</include>
@@ -1187,8 +1187,8 @@
 		<height>100</height>
 		<orientation>horizontal</orientation>
 		<usecontrolcoords>true</usecontrolcoords>
-		<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-		<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+		<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 		<animation effect="slide" end="0,16" time="200" reversible="true" condition="String.IsEmpty(Control.GetLabel(18900))">Conditional</animation>
 		<animation effect="slide" end="70,0" time="200" reversible="true" condition="Control.IsVisible(799)">Conditional</animation>
 		<control type="label">
@@ -1262,20 +1262,20 @@
 				<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
 				<control type="group">
 					<animation effect="fade" start="100" end="bg_alpha" time="0" condition="!Control.IsVisible(31111)">Conditional</animation>
-					<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)">WindowOpen</animation>
+					<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 					<include>ColoredBackgroundImages</include>
 				</control>
 				<control type="group" id="31111">
 					<visible>!Window.IsActive(Home) + [![Player.HasVideo | [Player.HasAudio + Visualisation.Enabled + !String.IsEmpty(Visualisation.Name)]] | !String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))]</visible>
 					<depth>DepthBackground</depth>
-					<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-					<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-					<animation effect="fade" time="400">VisibleChange</animation>
+					<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
+					<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 					<control type="image" id="32111">
 						<include>FullScreenDimensions</include>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<fadetime>400</fadetime>
-						<animation effect="fade" time="400">VisibleChange</animation>
+						<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 						<texture background="true" colordiffuse="37FFFFFF">$VAR[MediaFanartVar]</texture>
 						<visible>!Control.IsVisible(502) | $EXP[infodialog_active]</visible>
 					</control>
@@ -1287,7 +1287,7 @@
 						<aspectratio aligny="center" scalediffuse="false">scale</aspectratio>
 						<fadetime>400</fadetime>
 						<include>OpenClose_Left</include>
-						<animation effect="fade" time="400">VisibleChange</animation>
+						<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 						<texture background="true" colordiffuse="37FFFFFF">$VAR[PosterVar]</texture>
 						<visible>!Control.IsVisible(32111)</visible>
 					</control>
@@ -1301,8 +1301,8 @@
 			<control type="group">
 				<animation effect="slide" end="0,112" time="300" tween="sine" easing="inout" condition="$EXP[infodialog_active]">conditional</animation>
 				<depth>DepthBars</depth>
-				<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(visualisation) | Window.Next(screencalibration)">WindowClose</animation>
-				<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(startup) | Window.Previous(visualisation)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(visualisation) | Window.Next(screencalibration)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(startup) | Window.Previous(visualisation)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 				<bottom>0</bottom>
 				<control type="image">
 					<left>0</left>
@@ -1315,9 +1315,9 @@
 					<visible>$PARAM[info_visible]</visible>
 					<visible>!System.HasActiveModalDialog</visible>
 					<visible>!Skin.HasSetting(touchmode)</visible>
-					<animation effect="fade" time="400">VisibleChange</animation>
-					<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-					<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+					<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+					<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+					<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 					<control type="button">
 						<bottom>20</bottom>
 						<left>12</left>
@@ -1326,7 +1326,7 @@
 						<animation effect="rotate" end="-90" center="auto" time="200" reversible="true" condition="Control.IsVisible(51) | Control.IsVisible(53)">Conditional</animation>
 						<texturefocus colordiffuse="button_focus">frame/menu-nofo.png</texturefocus>
 						<texturenofocus colordiffuse="FFCCCCCC">frame/menu-nofo.png</texturenofocus>
-						<animation effect="fade" time="200">VisibleChange</animation>
+						<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 						<onclick>SetFocus(9000)</onclick>
 						<visible>!Control.IsVisible(6160)</visible>
 					</control>
@@ -1337,7 +1337,7 @@
 						<height>36</height>
 						<texturefocus colordiffuse="button_focus">icons/menu.png</texturefocus>
 						<texturenofocus colordiffuse="FFCCCCCC">icons/menu.png</texturenofocus>
-						<animation effect="fade" time="200">VisibleChange</animation>
+						<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 						<onclick>SetFocus(9000)</onclick>
 						<visible>Window.IsActive(MyPVRGuide.xml)</visible>
 					</control>
@@ -1359,8 +1359,8 @@
 	</include>
 	<include name="BottomBarTwoListInfo">
 		<control type="group">
-			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<control type="grouplist">
 				<orientation>horizontal</orientation>
 				<align>right</align>
@@ -1419,7 +1419,7 @@
 		<param name="onunfocus_id">200</param>
 		<definition>
 			<control type="progress">
-				<animation effect="fade" end="0" time="200">WindowClose</animation>
+				<animation effect="fade" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<left>0</left>
 				<width>$PARAM[width]</width>
 				<height>15</height>
@@ -1429,7 +1429,7 @@
 				<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
 			</control>
 			<control type="progress" id="23">
-				<animation effect="fade" end="0" time="200">WindowClose</animation>
+				<animation effect="fade" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 				<left>0</left>
 				<width>$PARAM[width]</width>
 				<height>15</height>
@@ -1498,8 +1498,8 @@
 			<orientation>horizontal</orientation>
 			<visible>Skin.HasSetting(touchmode)</visible>
 			<visible>!Window.IsActive(home) + !Window.IsActive(filemanager)</visible>
-			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="[Window.Previous(home)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(home)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<itemgap>0</itemgap>
 			<left>-8</left>
 			<width>480</width>
@@ -1560,8 +1560,8 @@
 			<align>center</align>
 			<aligny>center</aligny>
 			<onclick>Action(Back)</onclick>
-			<animation effect="fade" start="0" end="100" time="400" condition="Window.Previous(home)">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300" condition="Window.Next(home)">WindowClose</animation>
+			<animation effect="fade" start="0" end="100" time="400" condition="[Window.Previous(home)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="300" condition="[Window.Next(home)] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<texturefocus colordiffuse="button_focus">buttons/roundbutton-fo.png</texturefocus>
 			<texturenofocus />
 			<radioposx>30</radioposx>
@@ -1649,8 +1649,8 @@
 		<focusedlayout height="260" width="400">
 			<control type="group">
 				<depth>DepthContentPopout</depth>
-				<animation effect="zoom" center="200,130" start="100" end="104" time="200" tween="cubic" easing="out">Focus</animation>
-				<animation effect="zoom" center="200,130" start="104" end="100" time="200" tween="cubic" easing="out">UnFocus</animation>
+				<animation effect="zoom" center="200,130" start="100" end="104" time="200" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
+				<animation effect="zoom" center="200,130" start="104" end="100" time="200" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">UnFocus</animation>
 				<control type="image">
 					<left>14</left>
 					<top>14</top>

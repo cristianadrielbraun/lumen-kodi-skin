@@ -60,13 +60,13 @@ ES = {
 	'Downloads on': 'Descargas activadas',
 	'Downloads off': 'Descargas desactivadas',
 	'Sync watch history to MDBList': 'Sincronizar historial con MDBList',
-	'Display mode: %s': 'Modo de pantalla: %s',
-	'Display mode': 'Modo de pantalla',
+	'Performance: %s': 'Rendimiento: %s',
+	'Performance': 'Rendimiento',
 	'Regular': 'Normal',
 	'Lite': 'Ligero',
 	'Sharp artwork, frosted glass top bar, 40 titles per row': 'Imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila',
-	'Smaller artwork, plain cards and glass, 20 titles per row, fewer fades. For weak devices':
-		'Imágenes más pequeñas, tarjetas y vidrio simples, 20 títulos por fila, menos transiciones. Para equipos poco potentes',
+	'Smaller artwork, plain cards and glass, 20 titles per row, no animations, no checking sources ahead. For weak devices':
+		'Imágenes más pequeñas, tarjetas y vidrio simples, 20 títulos por fila, sin animaciones ni revisión de fuentes por adelantado. Para equipos poco potentes',
 	'Lumen settings': 'Ajustes de Lumen',
 	'Kodi settings': 'Ajustes de Kodi',
 	'Lists updated (%d changed)': 'Listas actualizadas (%d con cambios)',

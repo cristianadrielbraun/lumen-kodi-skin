@@ -37,31 +37,33 @@ STRINGS = {
     'After 1 day': 31773,
     'After a week': 31774,
     'After a month': 31775,
+    'Disabled in Lite mode': 31776,
+    'Limited to 20 in Lite mode': 31777,
     'Lumen settings': 31905,
     "Lumen's settings. Kodi's own are under Settings in the gear menu.": 31906,
     'Language': 31910,
     "Lumen's menus and Kodi's. Titles and plots follow Metadata language.": 31911,
     'Start on': 31912,
     'The page Lumen opens on when Kodi starts.': 31913,
-    'Display mode': 31914,
-    'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.': 31915,
+    'Performance': 31914,
+    'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off.': 31915,
     'Lite': 31916, 'Regular': 31917,
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
     'Show the Surprise tab': 31920,
     'The dice tab in the top bar, which picks a movie or show for you.': 31921,
     'Zoom on focus': 31922,
-    'The focused card grows a little. Lite mode never zooms.': 31923,
+    'The focused card grows a little. Off in Lite mode.': 31923,
     'Top 10 rank numbers': 31924,
     'The big 1 to 10 numbers on the Top 10 rows.': 31925,
     'Slide animations': 31926,
-    'Windows slide in and out instead of fading.': 31927,
+    'Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation.': 31927,
     'Manage rows': 31928,
     'Choose which lists appear on the Movies and TV Shows pages, and their order.': 31929,
     'Refresh lists now': 31930,
     'Fetch every row from MDBList right away.': 31931,
     'Titles per row': 31932,
-    'How many titles a row shows before its "See all" card. Automatic: 20 in Lite mode, 40 in Regular.': 31933,
+    'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.': 31933,
     'Automatic': 31934,
     'Refresh lists every': 31935,
     'How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh.': 31936,
@@ -125,7 +127,7 @@ STRINGS = {
     'Subtitle sites': 31724,
     'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.': 31725,
     'Check sources ahead': 31722,
-    "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages.": 31723,
+    "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down.": 31723,
     'Warn when the original audio is missing': 31720,
     "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.": 31721,
     "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.": 31719,
@@ -162,6 +164,9 @@ def corners_row(key):
                        [('String.IsEmpty(%s)' % name, loc('Same as Corners'))])
 
 
+LITE = 'Skin.HasSetting(lumen_lite)'  # Lumen settings > Performance: Lite
+
+
 def loc(text):
     return '$LOCALIZE[%d]' % STRINGS[text]
 
@@ -196,7 +201,7 @@ CATS = [
      dict(onclick=PLUGIN % 'language', label2='$VAR[LumenLanguageName]')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
      dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
-  (802, 'action', 'Display mode', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.',
+  (802, 'action', 'Performance', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off.',
      dict(onclick=PLUGIN % 'display_mode', label2=[('Skin.HasSetting(lumen_lite)', loc('Lite')), ('!Skin.HasSetting(lumen_lite)', loc('Regular'))])),
  ]),
  (7, 'Metadata', None, [
@@ -222,16 +227,16 @@ CATS = [
   (861, 'action', 'Buttons and pills', "Buttons, pills and chips, the season pills, the player's buttons and its seek bar.", corners_row('buttons')),
   (862, 'action', 'Settings lists', 'The highlight of setting rows and lists, and their on/off switches and sliders.', corners_row('lists')),
   (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
-  (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Lite mode never zooms.',
-     dict(name='lumen_no_zoom', invert=True, enable='!Skin.HasSetting(lumen_lite)')),
+  (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Off in Lite mode.',
+     dict(name='lumen_no_zoom', invert=True, lite=True)),
   (807, 'toggle', 'Top 10 rank numbers', 'The big 1 to 10 numbers on the Top 10 rows.', dict(name='lumen_no_rank', invert=True)),
-  (804, 'toggle', 'Slide animations', 'Windows slide in and out instead of fading.', dict(name='slide_animations')),
+  (804, 'toggle', 'Slide animations', 'Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
  ]),
  (2, 'Rows', None, [
   (811, 'action', 'Manage rows', 'Choose which lists appear on the Movies and TV Shows pages, and their order.', dict(onclick=PLUGIN % 'manage')),
-  (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 20 in Lite mode, 40 in Regular.',
+  (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
-          also=PLUGIN % 'publish')),
+          also=PLUGIN % 'publish', lite=('20', 'Limited to 20 in Lite mode'))),
   (813, 'cycle', 'Refresh lists every', 'How often the list rows are fetched again. Continue Watching, My List and the rows that follow what you watch update after every play anyway. A new value applies from the next refresh.',
      dict(name='lumen_refresh_hours', values=['3', '6', '12', '24'], default='6', fmt=lambda v: '%s %s' % (v, loc('hours')))),
   (812, 'action', 'Refresh lists now', 'Fetch every row from MDBList right away.', dict(onclick=PLUGIN % 'refresh_now')),
@@ -266,8 +271,8 @@ CATS = [
      dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
  ]),
  (9, 'Sources', None, [
-  (856, 'toggle', 'Check sources ahead', "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages.",
-     dict(name='lumen_precheck_off', invert=True)),
+  (856, 'toggle', 'Check sources ahead', "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down.",
+     dict(name='lumen_precheck_off', invert=True, lite=True)),
   (854, 'toggle', 'Offer another source when buffering', "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.",
      dict(name='lumen_buffer_off', invert=True)),
  ]),
@@ -384,7 +389,13 @@ for cid, name, vis, items in CATS:
         w('\t\t\t\t<control type="%s" id="%d">' % (ctype, iid))
         w('\t\t\t\t\t<label>%s</label>' % loc(label))
         w('\t\t\t\t\t<include>DefaultSettingButton</include>')
-        if kind == 'toggle':
+        if kind == 'toggle' and spec.get('lite'):
+            # turned off by Lite mode: shows Off there, and OK says why instead of changing it
+            sel = ('!' if spec.get('invert') else '') + 'Skin.HasSetting(%s)' % spec['name']
+            w('\t\t\t\t\t<selected>[%s] + !%s</selected>' % (sel, LITE))
+            w('\t\t\t\t\t<onclick condition="%s">Notification(Lumen,%s,3000)</onclick>' % (LITE, loc('Disabled in Lite mode')))
+            w('\t\t\t\t\t<onclick condition="!%s">Skin.ToggleSetting(%s)</onclick>' % (LITE, spec['name']))
+        elif kind == 'toggle':
             sel = ('!' if spec.get('invert') else '') + 'Skin.HasSetting(%s)' % spec['name']
             w('\t\t\t\t\t<selected>%s</selected>' % sel)
             w('\t\t\t\t\t<onclick>Skin.ToggleSetting(%s)</onclick>' % spec['name'])
@@ -405,11 +416,17 @@ for cid, name, vis, items in CATS:
                 on, off = spec.get('labels', ('Spain', 'Latin American'))
                 spec['label2'] = [('Skin.HasSetting(%s)' % spec['name'], loc(on)), ('!Skin.HasSetting(%s)' % spec['name'], loc(off))]
             else:
-                w('\t\t\t\t\t<onclick>Skin.SetString(%s,$VAR[LumenNext%d])</onclick>' % (spec['name'], iid))
+                only = ''
+                if spec.get('lite'):  # held by Lite mode: shows its value there, and OK says why instead of stepping
+                    only = ' condition="!%s"' % LITE
+                    w('\t\t\t\t\t<onclick condition="%s">Notification(Lumen,%s,3000)</onclick>' % (LITE, loc(spec['lite'][1])))
+                w('\t\t\t\t\t<onclick%s>Skin.SetString(%s,$VAR[LumenNext%d])</onclick>' % (only, spec['name'], iid))
                 if spec.get('also'):
-                    w('\t\t\t\t\t<onclick>%s</onclick>' % spec['also'])
+                    w('\t\t\t\t\t<onclick%s>%s</onclick>' % (only, spec['also']))
                 spec['next'] = cycle_next(spec['name'], spec['values'], spec['default'])
                 spec['label2'] = label2(spec['name'], spec['values'], spec['default'], spec['fmt'])
+                if spec.get('lite'):
+                    spec['label2'] = [(LITE, spec['fmt'](spec['lite'][0]))] + spec['label2']
             w('\t\t\t\t\t<label2>$VAR[LumenSetting%d]</label2>' % iid)
         if spec.get('enable'):
             w('\t\t\t\t\t<enable>%s</enable>' % escape(spec['enable']))

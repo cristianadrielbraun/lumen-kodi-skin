@@ -9,8 +9,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 -->
 <window>
 	<defaultcontrol>10</defaultcontrol>
-	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>

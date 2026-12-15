@@ -684,9 +684,9 @@
 				<label>$VAR[VideoInfoBottomLabelVar]</label>
 				<visible>Control.HasFocus(6)</visible>
 				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-				<animation effect="fade" start="0" end="100" time="300">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
+				<animation effect="fade" start="0" end="100" time="300" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			</control>
 			<include content="InfoDialogTopBarInfo">
 				<param name="main_label" value="$VAR[VideoInfoMainLabelVar]" />
@@ -695,7 +695,7 @@
 		</control>
 		<control type="group">
 			<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)">Conditional</animation>
 			<centerleft>50%</centerleft>
 			<width>1920</width>
@@ -704,7 +704,7 @@
 			<include>MediaFlags</include>
 			<control type="group">
 				<visible>Control.HasFocus(50) + !String.IsEqual(ListItem.DBType,set)</visible>
-				<animation effect="fade" time="200">VisibleChange</animation>
+				<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<top>10</top>
 				<left>0</left>
 				<control type="image">
@@ -724,7 +724,7 @@
 			</control>
 			<control type="group">
 				<visible>Control.HasFocus(138)</visible>
-				<animation effect="fade" time="200">VisibleChange</animation>
+				<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<top>10</top>
 				<left>0</left>
 				<control type="image">

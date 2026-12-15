@@ -682,7 +682,7 @@ def precheck(results, meta):
 	the top PRECHECK_TOP sources of the list now, so the list opens with what they have inside, and the automatic
 	pick and the swaps (fallback.py) know it. Called in POV's process; returns when done."""
 	from lumen import fallback, sublang
-	if config_off('lumen_precheck_off'):
+	if config_off('lumen_precheck_off') or config_off('lumen_lite'):  # Lite turns Check sources ahead off
 		return
 	key = fallback.title_key(meta)
 	home = xbmcgui.Window(10000)

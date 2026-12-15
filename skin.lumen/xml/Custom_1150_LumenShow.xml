@@ -7,8 +7,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 -->
 <window type="window" id="1150">
 	<defaultcontrol always="true">1160</defaultcontrol>
-	<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>
@@ -30,7 +29,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<control type="group">
 			<left>40</left>
 			<visible>!Control.HasFocus(1152)</visible>
-			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<!-- Translated title below (original titles on): under the logo, which gets 40 px less height -->
 			<control type="image">
 				<top>90</top>
@@ -98,7 +97,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<control type="group">
 			<left>40</left>
 			<visible>Control.HasFocus(1152)</visible>
-			<animation effect="fade" time="200">VisibleChange</animation>
+			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<top>90</top>
 				<width>420</width>
@@ -221,7 +220,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>16</itemgap>
-			<scrolltime tween="cubic" easing="out">250</scrolltime>
+			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<onup>1160</onup>
 			<ondown>1152</ondown>
 			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_ShowLoaded]" /></include>
@@ -2158,7 +2157,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<width>1900</width>
 			<height>310</height>
 			<orientation>horizontal</orientation>
-			<scrolltime tween="cubic" easing="out">300</scrolltime>
+			<include content="L_Scroll"><param name="time" value="300" /></include>
 			<preloaditems>2</preloaditems>
 			<onup>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</onup>
 			<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>

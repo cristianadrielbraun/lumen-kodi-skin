@@ -5,11 +5,11 @@ spinner (lumen/spinner.png, tools/make_textures.py spinner()) turning clockwise.
 -->
 <window>
 	<animation effect="fade" start="0" end="100" time="300" delay="150">WindowOpen</animation>
-	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<include content="L_WinFadeOut"><param name="close" value="200" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="group">
 			<visible>!Window.IsActive(startup) + !Player.Caching</visible>
-			<animation effect="fade" time="300">VisibleChange</animation>
+			<animation effect="fade" time="300" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<left>-40</left>
 				<top>-40</top>

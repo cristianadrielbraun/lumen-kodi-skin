@@ -46,7 +46,7 @@
 							<width>20</width>
 							<height>30</height>
 							<texture>icons/keyboard/arrowleft.png</texture>
-							<animation effect="fade" start="0" end="100" time="150">VisibleChange</animation>
+							<animation effect="fade" start="0" end="100" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 							<visible>Control.HasFocus(11) + Container(11).HasPrevious</visible>
 						</control>
 						<control type="image">
@@ -55,7 +55,7 @@
 							<width>20</width>
 							<height>30</height>
 							<texture>icons/keyboard/arrowright.png</texture>
-							<animation effect="fade" start="0" end="100" time="150">VisibleChange</animation>
+							<animation effect="fade" start="0" end="100" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 							<visible>Control.HasFocus(11) + !String.IsEqual(Container(11).CurrentItem, Container(11).NumItems)</visible>
 						</control>
 					</control>

@@ -31,7 +31,7 @@ def main_menu():
 	actions = [(t('Refresh lists now'), refresh_now), (t('Manage rows'), manage)]
 	if downloads.available():  # on the CoreELEC box: only where its download service runs
 		actions.append(((t('Downloads: On') if downloads.enabled() else t('Downloads: Off')), toggle_downloads))
-	actions += [(t('Sync watch history to MDBList'), send_history), (t('Display mode: %s') % mode, display_mode),
+	actions += [(t('Sync watch history to MDBList'), send_history), (t('Performance: %s') % mode, display_mode),
 	            (t('Lumen settings'), lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
 	            (t('Kodi settings'), lambda: xbmc.executebuiltin('ActivateWindow(Settings)'))]
 	choice = dialog.select('Lumen', [label for label, _ in actions])
@@ -56,9 +56,9 @@ def display_mode():
 	lite = config.lite()
 	options = [
 		xbmcgui.ListItem(t('Regular'), t('Sharp artwork, frosted glass top bar, 40 titles per row')),
-		xbmcgui.ListItem(t('Lite'), t('Smaller artwork, plain cards and glass, 20 titles per row, fewer fades. For weak devices')),
+		xbmcgui.ListItem(t('Lite'), t('Smaller artwork, plain cards and glass, 20 titles per row, no animations, no checking sources ahead. For weak devices')),
 	]
-	choice = dialog.select(t('Display mode'), options, preselect=1 if lite else 0, useDetails=True)
+	choice = dialog.select(t('Performance'), options, preselect=1 if lite else 0, useDetails=True)
 	if choice < 0 or choice == int(lite):
 		return
 	if choice == 1:
@@ -74,7 +74,10 @@ def display_mode():
 			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 	xbmc.sleep(200)  # let the skin setting land before the rows read it
 	refresh.publish()
-	notify(t('Display mode: %s') % (t('Lite') if choice == 1 else t('Regular')))
+	# Lite's animations and scroll speed are read when a window loads (Includes_Animations.xml, L_Scroll): reload
+	xbmc.executebuiltin('ReloadSkin()')
+	xbmc.sleep(1500)
+	notify(t('Performance: %s') % (t('Lite') if choice == 1 else t('Regular')))
 
 
 # The languages Lumen is translated into (lang.py, es.py, the skin's strings.po), by their own name as the settings

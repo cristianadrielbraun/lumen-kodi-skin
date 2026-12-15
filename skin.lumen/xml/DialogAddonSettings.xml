@@ -160,7 +160,7 @@
 				<onleft>5</onleft>
 				<onright>9000</onright>
 				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			</control>
 		</control>
 	</controls>

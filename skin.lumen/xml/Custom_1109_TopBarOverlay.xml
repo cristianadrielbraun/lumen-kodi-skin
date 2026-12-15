@@ -12,7 +12,7 @@ part of the player (DialogSeekBar) whenever the title is up: controls, Info pane
 	<controls>
 		<control type="group">
 			<visible>$EXP[L_OSDShowTitle] | Window.IsActive(musicosd) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
-			<animation effect="fade" time="250">VisibleChange</animation>
+			<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<width>1920</width>
 				<height>200</height>

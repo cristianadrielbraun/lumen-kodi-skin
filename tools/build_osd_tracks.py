@@ -80,7 +80,7 @@ def popover(kind):
 	x.append('\t\t\t<width>%d</width>' % WIDTH)
 	x.append('\t\t\t<visible>[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()] + !String.IsEmpty(%s)</visible>'
 	         % (icon, group, prop(kind, '.rows')))
-	x.append('\t\t\t<animation effect="fade" time="150">VisibleChange</animation>')
+	x.append('\t\t\t<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>')  # Lite: no fades
 	for n in range(1, VISIBLE + 1):  # the card grows upwards from BOTTOM
 		x.append('\t\t\t<animation effect="slide" start="0,0" end="0,-%d" time="0" condition="String.IsEqual(%s,%d)">Conditional</animation>'
 		         % (height(n), prop(kind, '.rows'), n))
