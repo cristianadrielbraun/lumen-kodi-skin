@@ -526,4 +526,10 @@ ES = {
 	'App key': 'Clave de app',
 	'API key': 'Clave de API',
 	'Leave it empty?': '¿Dejarlo vacío?',
+	'Not installed': 'No instalado',
+	'If you use a4kSubtitles, its keys can be copied from here': 'Si usas a4kSubtitles, sus claves se pueden copiar desde aquí',
+	'Set': 'Configurada',
+	'Not set': 'Sin configurar',
+	"OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key here. Your downloads per day stay those of your account.":
+		'OpenSubtitles pide una clave propia para cada app, además de tu cuenta. Registra Lumen una vez, gratis: inicia sesión en opensubtitles.com, abre opensubtitles.com/consumers, agrega un consumidor llamado Lumen e ingresa su clave aquí. Tus descargas por día siguen siendo las de tu cuenta.',
 }

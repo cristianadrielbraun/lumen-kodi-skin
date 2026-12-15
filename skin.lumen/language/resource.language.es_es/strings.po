@@ -1589,5 +1589,5 @@ msgid "Subtitle sites"
 msgstr "Sitios de subtítulos"
 
 msgctxt "#31725"
-msgid "Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied."
-msgstr "Dónde busca Lumen subtítulos en línea: OpenSubtitles (sin cuenta, o con la tuya), SubDL y Subsource con tus claves de API. La primera vez se copian las claves configuradas en a4kSubtitles."
+msgid "Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied."
+msgstr "Dónde busca Lumen subtítulos en línea: OpenSubtitles (sin cuenta, o con la tuya más una clave de app que registras para Lumen), SubDL y Subsource con tus claves de API. La primera vez se copian las claves configuradas en a4kSubtitles."

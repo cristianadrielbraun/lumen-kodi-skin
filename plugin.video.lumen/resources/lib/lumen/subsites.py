@@ -610,16 +610,22 @@ def settings():
 		         ('opensubtitles_quick', t('OpenSubtitles (no account)'), state('opensubtitles_quick')),
 		         ('subdl', 'SubDL', state('subdl', lambda: (cfg.get('subdl') or {}).get('key'))),
 		         ('subsource', 'Subsource', state('subsource', lambda: (cfg.get('subsource') or {}).get('key')))]
-		if a4k_installed():
-			lines.append(('import', t('Copy the keys from a4kSubtitles'), ''))
+		has_a4k = a4k_installed()
+		lines.append(('import', t('Copy the keys from a4kSubtitles'), '' if has_a4k else t('Not installed')))
 		items = []
-		for _, label, label2 in lines:
+		for site, label, label2 in lines:
 			li = xbmcgui.ListItem(label, label2, offscreen=True)
+			if site == 'import' and not has_a4k:
+				li.setProperty('lumen.dim', '1')  # greyed out (DialogSelect): there is nothing to copy from
 			items.append(li)
 		choice = dialog.select(t('Subtitle sites'), items)
 		if choice < 0:
 			break
 		site = lines[choice][0]
+		if site == 'import' and not has_a4k:
+			dialog.notification(t('Subtitle sites'), t('If you use a4kSubtitles, its keys can be copied from here'), xbmcgui.NOTIFICATION_INFO,
+			                    3000, False)
+			continue
 		if site == 'import':
 			got = import_a4k()
 			dialog.notification(t('Subtitle sites'), (t('Copied: %s') % ', '.join(NAMES[s] for s in got)) if got else t('a4kSubtitles has no keys'),
@@ -631,34 +637,47 @@ def settings():
 
 
 def _site_menu(dialog, cfg, site):
+	import xbmcgui
 	from lumen.lang import t
 	off = cfg.setdefault('off', [])
-	toggle = t('Switch on') if site in off else t('Switch off')
+	entry = cfg.setdefault(site, {}) if site != 'opensubtitles_quick' else {}
+	toggle = ('toggle', t('Switch on') if site in off else t('Switch off'), '')
+
+	def is_set(field):
+		return t('Set') if entry.get(field) else t('Not set')
 	if site == 'opensubtitles_quick':
-		options = [toggle]
+		rows = [toggle]
 	elif site == 'opensubtitles':
-		options = [t('Username'), t('Password'), t('App key'), toggle]
+		rows = [('username', t('Username'), entry.get('username') or t('Not set')),
+		        ('password', t('Password'), is_set('password')),
+		        ('app_key', t('App key'), is_set('app_key')), toggle]
 	else:
-		options = [t('API key'), toggle]
-	choice = dialog.select(NAMES.get(site, site) if site != 'opensubtitles_quick' else t('OpenSubtitles (no account)'), options)
+		rows = [('key', t('API key'), is_set('key')), toggle]
+	title = NAMES.get(site, site) if site != 'opensubtitles_quick' else t('OpenSubtitles (no account)')
+	choice = dialog.select(title, [xbmcgui.ListItem(label, label2, offscreen=True) for _, label, label2 in rows])
 	if choice < 0:
 		return
-	if options[choice] == toggle:
+	field, label, _ = rows[choice]
+	if field == 'toggle':
 		if site in off:
 			off.remove(site)
 		else:
 			off.append(site)
 		return
-	import xbmcgui
-	entry = cfg.setdefault(site, {})
-	field = {t('Username'): 'username', t('Password'): 'password', t('App key'): 'app_key', t('API key'): 'key'}[options[choice]]
+	if field == 'app_key' and not entry.get('app_key'):
+		dialog.ok(t('App key'), t(APP_KEY_HELP))
 	hidden = xbmcgui.ALPHANUM_HIDE_INPUT if field == 'password' else 0
-	value = dialog.input(options[choice], '' if field == 'password' else entry.get(field, ''), type=xbmcgui.INPUT_ALPHANUM,
+	value = dialog.input(label, '' if field == 'password' else entry.get(field, ''), type=xbmcgui.INPUT_ALPHANUM,
 	                     option=hidden)
-	if value or dialog.yesno(options[choice], t('Leave it empty?')):
+	if value or dialog.yesno(label, t('Leave it empty?')):
 		entry[field] = value.strip()
 		if site == 'opensubtitles':
 			try:
 				os.remove(TOKENS)
 			except OSError:
 				pass
+
+
+APP_KEY_HELP = ("OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in "
+                "at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key "
+                "here. Your downloads per day stay those of your account.")

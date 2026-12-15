@@ -101,6 +101,19 @@
 							<textcolor>DDFFFFFF</textcolor>
 							
 							<label>$INFO[ListItem.Label]</label>
+							<visible>String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						</control>
+						<!-- a row that can't be chosen now (ListItem property lumen.dim) -->
+						<control type="label">
+							<left>24</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>4DFFFFFF</textcolor>
+							
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!String.IsEmpty(ListItem.Property(lumen.dim))</visible>
 						</control>
 						<control type="label">
 							<left>574</left>
@@ -145,6 +158,19 @@
 							<textcolor>FF141418</textcolor>
 							<scroll>true</scroll>
 							<label>$INFO[ListItem.Label]</label>
+							<visible>String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						</control>
+						<!-- a row that can't be chosen now (ListItem property lumen.dim) -->
+						<control type="label">
+							<left>24</left>
+							<width>544</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>L_Menu</font>
+							<textcolor>66141418</textcolor>
+							<scroll>true</scroll>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!String.IsEmpty(ListItem.Property(lumen.dim))</visible>
 						</control>
 						<control type="label">
 							<left>574</left>
