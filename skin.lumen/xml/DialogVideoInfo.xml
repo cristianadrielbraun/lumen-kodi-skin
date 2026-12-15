@@ -338,7 +338,7 @@
 								<height>80</height>
 								<bottom>10</bottom>
 								<texture>overlays/overlayfade.png</texture>
-								<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+								<animation effect="fade" start="100" end="80" time="1" condition="true">Conditional</animation>
 							</control>
 							<control type="label">
 								<left>25</left>
@@ -390,7 +390,7 @@
 								<height>80</height>
 								<bottom>10</bottom>
 								<texture>overlays/overlayfade.png</texture>
-								<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+								<animation effect="fade" start="100" end="80" time="1" condition="true">Conditional</animation>
 							</control>
 							<control type="label">
 								<left>25</left>
@@ -451,7 +451,7 @@
 								<height>180</height>
 								<bottom>10</bottom>
 								<texture>overlays/overlayfade.png</texture>
-								<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+								<animation effect="fade" start="100" end="80" time="1" condition="true">Conditional</animation>
 								<visible>String.IsEmpty(ListItem.Art(poster))</visible>
 							</control>
 							<control type="textbox">
@@ -494,7 +494,7 @@
 								<height>180</height>
 								<bottom>10</bottom>
 								<texture>overlays/overlayfade.png</texture>
-								<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+								<animation effect="fade" start="100" end="80" time="1" condition="true">Conditional</animation>
 								<visible>String.IsEmpty(ListItem.Art(poster))</visible>
 							</control>
 							<control type="textbox">
@@ -711,7 +711,7 @@
 					<left>21</left>
 					<width>36</width>
 					<height>36</height>
-					<animation effect="rotate" end="-90" center="36,19" time="0" condition="true">Conditional</animation>
+					<animation effect="rotate" end="-90" center="36,19" time="1" condition="true">Conditional</animation>
 					<texture colordiffuse="grey">frame/menu-nofo.png</texture>
 				</control>
 				<control type="label">

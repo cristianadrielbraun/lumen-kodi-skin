@@ -18,7 +18,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
 		</control>
 		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
@@ -2202,14 +2202,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 							<param name="zoom" value="104" />
 							<param name="center" value="220,132" />
 						</include>
-						<control type="image">
-							<left>-20</left>
-							<top>6</top>
-							<width>480</width>
-							<height>305</height>
-							<texture>lumen/shadow_landscape.png</texture>
-							<visible>Control.HasFocus(1152)</visible>
-						</control>
+						<include content="L_CardShadow"><param name="id" value="1152" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 						<include content="L_LandscapeCard" />
 						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
 						<include content="L_FocusRing"><param name="id" value="1152" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>

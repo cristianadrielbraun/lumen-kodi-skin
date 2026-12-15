@@ -81,8 +81,10 @@ def popover(kind):
 	x.append('\t\t\t<visible>[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()] + !String.IsEmpty(%s)</visible>'
 	         % (icon, group, prop(kind, '.rows')))
 	x.append('\t\t\t<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>')  # Lite: no fades
-	for n in range(1, VISIBLE + 1):  # the card grows upwards from BOTTOM
-		x.append('\t\t\t<animation effect="slide" start="0,0" end="0,-%d" time="0" condition="String.IsEqual(%s,%d)">Conditional</animation>'
+	# the card grows upwards from BOTTOM; 1 ms, not 0: a 0 ms Conditional animation whose condition is false keeps Kodi
+	# redrawing the whole screen every frame
+	for n in range(1, VISIBLE + 1):
+		x.append('\t\t\t<animation effect="slide" start="0,0" end="0,-%d" time="1" condition="String.IsEqual(%s,%d)">Conditional</animation>'
 		         % (height(n), prop(kind, '.rows'), n))
 	x.append('\t\t\t<!-- shadow and card, one per height -->')
 	for n in range(1, VISIBLE + 1):

@@ -15,7 +15,7 @@
 			</control>
 			<control type="group">
 				<visible>!$PARAM[only_label_condition]</visible>
-				<animation effect="slide" start="0,0" end="0,16" time="0" condition="!$EXP[listitem_has_epg_event_info]">Conditional</animation>
+				<animation effect="slide" start="0,0" end="0,16" time="1" condition="!$EXP[listitem_has_epg_event_info]">Conditional</animation>
 				<control type="image">
 					<left>29</left>
 					<top>17</top>
@@ -131,7 +131,7 @@
 					<left>0</left>
 					<top>0</top>
 					<right>0</right>
-					<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+					<animation effect="fade" start="100" end="0" time="1">UnFocus</animation>
 					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
 					<visible>Control.HasFocus($PARAM[list_id])</visible>
 				</control>
@@ -699,7 +699,7 @@
 				<onright>10</onright>
 				<orientation>vertical</orientation>
 				<texturesliderbackground colordiffuse="22FFFFFF">colors/white.png</texturesliderbackground>
-				<animation effect="fade" start="100" end="40" time="0" condition="!system.getbool(input.enablemouse)">Conditional</animation>
+				<animation effect="fade" start="100" end="40" time="1" condition="!system.getbool(input.enablemouse)">Conditional</animation>
 				<visible>Control.IsVisible($PARAM[control_id])</visible>
 			</control>
 		</definition>

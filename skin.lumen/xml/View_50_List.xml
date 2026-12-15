@@ -86,7 +86,7 @@
 						<left>301</left>
 						<top>560</top>
 						<control type="group">
-							<animation effect="fade" time="0" condition="$PARAM[animation]">VisibleChange</animation>
+							<animation effect="fade" time="1" condition="$PARAM[animation]">VisibleChange</animation>
 							<include content="UserRatingContent" condition="Skin.HasSetting(circle_userrating)">
 								<param name="infolabel" value="MusicPlayer.UserRating" />
 							</include>
@@ -266,7 +266,7 @@
 					<left>273</left>
 					<top>560</top>
 					<include condition="Skin.HasSetting(circle_rating) | Skin.HasSetting(circle_userrating)">RatingCircle</include>
-					<animation effect="slide" end="0,-140" time="0" condition="String.IsEqual(ListItem.DbType,episode)">conditional</animation>
+					<animation effect="slide" end="0,-140" time="1" condition="String.IsEqual(ListItem.DbType,episode)">conditional</animation>
 				</control>
 				<control type="group">
 					<visible>!Container.Content() | !String.isempty(ListItem.Plot)</visible>

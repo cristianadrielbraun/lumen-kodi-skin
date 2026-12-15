@@ -1009,7 +1009,7 @@
 			<height>100</height>
 			<align>center</align>
 			<aligny>center</aligny>
-			<animation effect="slide" end="0,-92" time="0" condition="true">Conditional</animation>
+			<animation effect="slide" end="0,-92" time="1" condition="true">Conditional</animation>
 			<font>font30_title</font>
 			<label>$INFO[Window(weather).Property(Map.$PARAM[item_id].Heading)]</label>
 			<visible>Weather.IsFetched + !String.IsEmpty(Window(weather).Property(Map.$PARAM[item_id].Area)) + !String.IsEmpty(Window(weather).Property(Map.IsFetched))</visible>

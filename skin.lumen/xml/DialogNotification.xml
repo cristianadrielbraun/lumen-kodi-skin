@@ -9,10 +9,10 @@
 			<width>620</width>
 			<include>OpenClose_Right</include>
 			<!-- in the player: up in the corner (Home's top bar is not there; the player's clock is top left) -->
-			<animation effect="slide" end="0,-90" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
+			<animation effect="slide" end="0,-90" time="1" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
 			<!-- below Up Next (308 tall) or Skip intro (84) when one is up, 20 px under it -->
-			<animation effect="slide" end="0,328" time="0" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
-			<animation effect="slide" end="0,104" time="0" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-skip.xml) + !Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
+			<animation effect="slide" end="0,328" time="1" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
+			<animation effect="slide" end="0,104" time="1" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-skip.xml) + !Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
 			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
 			<control type="image">
 				<left>0</left>

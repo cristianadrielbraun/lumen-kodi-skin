@@ -251,6 +251,11 @@ NOT_SEARCH = '!Control.HasFocus(9001)'
 DARK = 'FF141418'
 
 
+# Instant animations take 1 ms, never 0: a 0 ms Conditional animation whose condition is false keeps Kodi redrawing the
+# whole window every frame (Home at rest: about 180 redraws a second, 1 with 1 ms; the box drew it at 30 fps nonstop)
+INSTANT = 1
+
+
 def fade_out(condition, time=150):
 	return '<animation effect="fade" start="100" end="0" time="%d" condition="%s">Conditional</animation>' % (time, escape(condition))
 
@@ -272,17 +277,17 @@ def into(page, rows):
 
 def lite_snap(lines):
 	"""Lite mode: the top bar's moves happen at once (the tab highlight jumps to the new tab, the search field opens
-	and closes, pieces fade): each timed Conditional animation is written twice, as it is for Standard and with no
-	time for Lite. Not to save work: it makes Lite feel quicker. (Conditional animations follow their condition
+	and closes, pieces fade): each timed Conditional animation is written twice, as it is for Standard and instant
+	(INSTANT) for Lite. Not to save work: it makes Lite feel quicker. (Conditional animations follow their condition
 	live; only window-level ones need an include condition.)"""
 	anim = re.compile(r'<animation ([^>]*?)time="(\d+)"([^>]*?)condition="([^"]*)">Conditional</animation>')
 
 	def both(m):
 		before, time, after, cond = m.groups()
-		if time == '0':
+		if int(time) <= INSTANT:  # already instant
 			return m.group(0)
 		regular = '<animation %stime="%s"%scondition="[%s] + !%s">Conditional</animation>' % (before, time, after, cond, LITE)
-		lite = '<animation %stime="0"%scondition="[%s] + %s">Conditional</animation>' % (before, after, cond, LITE)
+		lite = '<animation %stime="%d"%scondition="[%s] + %s">Conditional</animation>' % (before, INSTANT, after, cond, LITE)
 		return regular + lite
 	return [anim.sub(both, line) for line in lines]
 
@@ -305,10 +310,10 @@ def top_bar_background(ps):
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
 		for p in ps:
 			for i, row in enumerate(p['rows']):
-				out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
+				out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
 				           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
 				           '<visible>%s</visible></control>' % (gw, gh, mask, row['id'], escape(hero_condition(p, i))))
-		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><fadetime>300</fadetime>'
+		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
 		           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
 		           '<visible>%s</visible></control>' % (gw, gh, mask, SURPRISE, escape(PICKED)))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
@@ -351,7 +356,7 @@ def hidden_after(page):
 	return [on for name, on in HIDEABLE if names.index(page) < names.index(name)]
 
 
-def shift_right(page, time=0):
+def shift_right(page, time=INSTANT):
 	"""The bar shrinks from the left when tabs are hidden: whatever is left of a hidden tab moves right one tab
 	width (one animation per hidden tab; Kodi adds them up). Tabs right of it keep their place."""
 	return ''.join('<animation effect="slide" end="%d,0" time="%d" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (

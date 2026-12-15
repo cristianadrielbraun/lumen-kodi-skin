@@ -3,10 +3,12 @@
 	<!-- Lite mode (Skin.HasSetting(lumen_lite)): no window, dialog or visibility animations. Each X below shows its
 	     X_Anim only when not in Lite: an include condition, read when a window loads (Lumen settings > Performance reloads the
 	     skin), because Kodi ignores an animation's own condition at window level -->
+	<!-- Instant animations, here and in every window, take time="1", never "0": a 0 ms Conditional animation whose condition
+	     is false keeps Kodi redrawing the whole window every frame (Home at rest went from about 180 redraws a second to 1) -->
 	<include name="Animation_FocusTextureFade">
 		<animation effect="fade" start="0" end="100" time="200" tween="sine" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
-		<animation effect="fade" start="0" end="100" time="0" condition="Skin.HasSetting(lumen_lite)">Focus</animation>  <!-- Lite: at once (UnFocus leaves it at 0) -->
-		<animation effect="fade" start="100" end="0" time="0">UnFocus</animation>
+		<animation effect="fade" start="0" end="100" time="1" condition="Skin.HasSetting(lumen_lite)">Focus</animation>  <!-- Lite: at once (UnFocus leaves it at 0) -->
+		<animation effect="fade" start="100" end="0" time="1">UnFocus</animation>
 	</include>
 	<include name="Animation_DialogPopupOpenClose">
 		<include condition="!Skin.HasSetting(lumen_lite)">Animation_DialogPopupOpenClose_Anim</include>

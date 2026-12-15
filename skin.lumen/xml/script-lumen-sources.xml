@@ -23,7 +23,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window.Property(src.fanart)]</texture>
 		</control>
 		<control type="image">

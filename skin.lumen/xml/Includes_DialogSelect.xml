@@ -14,13 +14,13 @@
 		<control type="group">
 			<left>480</left>
 			<top>176</top>
-			<animation effect="slide" end="0,266" time="0" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,228" time="0" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,190" time="0" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,152" time="0" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,114" time="0" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,76" time="0" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
-			<animation effect="slide" end="0,38" time="0" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,266" time="1" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,228" time="1" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,190" time="1" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,152" time="1" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,114" time="1" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,76" time="1" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
+			<animation effect="slide" end="0,38" time="1" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
 			<control type="group">
 				<control type="image">
 					<width>960</width>
@@ -288,13 +288,13 @@
 				<orientation>horizontal</orientation>
 				<align>right</align>
 				<itemgap>16</itemgap>
-				<animation effect="slide" end="0,-532" time="0" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-456" time="0" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-380" time="0" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-304" time="0" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-228" time="0" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-152" time="0" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
-				<animation effect="slide" end="0,-76" time="0" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-532" time="1" condition="Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-456" time="1" condition="Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-380" time="1" condition="Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-304" time="1" condition="Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-228" time="1" condition="Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-152" time="1" condition="Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)">Conditional</animation>
+				<animation effect="slide" end="0,-76" time="1" condition="Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)">Conditional</animation>
 				<onup condition="Control.IsVisible(3)">3</onup>
 				<onup condition="Control.IsVisible(6)">6</onup>
 				<onleft condition="Control.IsVisible(3)">3</onleft>

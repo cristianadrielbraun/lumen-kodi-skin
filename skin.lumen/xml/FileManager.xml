@@ -56,7 +56,7 @@
 			</include>
 			<control type="scrollbar" id="61">
 				<left>800</left>
-				<animation effect="slide" end="5,0" time="0" condition="true">Conditional</animation>
+				<animation effect="slide" end="5,0" time="1" condition="true">Conditional</animation>
 				<top>list_top_offset</top>
 				<width>12</width>
 				<bottom>list_bottom_offset</bottom>

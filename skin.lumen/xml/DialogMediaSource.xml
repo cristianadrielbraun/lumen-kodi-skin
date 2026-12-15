@@ -61,7 +61,7 @@
 					<bottom>0</bottom>
 					<right>0</right>
 					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
-					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+					<animation effect="fade" start="100" end="50" time="1">UnFocus</animation>
 				</control>
 				<control type="label">
 					<left>10</left>

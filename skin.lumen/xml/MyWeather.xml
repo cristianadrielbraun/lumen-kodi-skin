@@ -33,8 +33,8 @@
 			<visible>Player.HasAudio</visible>
 		</control>
 		<control type="group">
-			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
-			<animation effect="fade" start="100" end="bg_alpha" time="0" condition="Player.HasMedia">Conditional</animation>
+			<animation effect="zoom" center="auto" end="102,102" time="1" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="fade" start="100" end="bg_alpha" time="1" condition="Player.HasMedia">Conditional</animation>
 			<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 			<include>ColoredBackgroundImages</include>
 		</control>
@@ -43,7 +43,7 @@
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
 			<fadetime>400</fadetime>
-			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+			<animation effect="zoom" center="auto" end="102,102" time="1" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
 			<animation effect="fade" start="0" end="100" time="400" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 			<animation effect="fade" start="100" end="0" time="300" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 			<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
@@ -210,7 +210,7 @@
 			<control type="image">
 				<texture>colors/black.png</texture>
 				<include>FullScreenDimensions</include>
-				<animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+				<animation effect="fade" start="100" end="70" time="1" condition="true">Conditional</animation>
 			</control>
 			<control type="group">
 				<depth>DepthMax</depth>

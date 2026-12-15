@@ -19,7 +19,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
 		</control>
 		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>

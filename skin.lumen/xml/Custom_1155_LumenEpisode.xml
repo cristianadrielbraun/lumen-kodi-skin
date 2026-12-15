@@ -20,7 +20,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
 			<visible>String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
 		</control>
@@ -29,7 +29,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window(Home).Property(lumen.ep.still)]</texture>
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
 		</control>

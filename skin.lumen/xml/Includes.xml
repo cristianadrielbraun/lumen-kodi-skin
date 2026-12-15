@@ -114,7 +114,7 @@
 		<param name="animation">False</param>
 		<definition>
 			<control type="group">
-				<animation effect="fade" time="0" condition="$PARAM[animation]">VisibleChange</animation>
+				<animation effect="fade" time="1" condition="$PARAM[animation]">VisibleChange</animation>
 				<include content="UserRatingContent" condition="Skin.HasSetting(circle_userrating)">
 					<param name="infolabel" value="ListItem.UserRating" />
 				</include>
@@ -271,7 +271,7 @@
 					<right>0</right>
 					<bottom>0</bottom>
 					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
-					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+					<animation effect="fade" start="100" end="50" time="1">UnFocus</animation>
 				</control>
 				<control type="group">
 					<visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
@@ -601,7 +601,7 @@
 						<right>0</right>
 						<bottom>0</bottom>
 						<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
-						<animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus($PARAM[list_id])">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="1" condition="!Control.HasFocus($PARAM[list_id])">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>15</left>
@@ -756,7 +756,7 @@
 					<shadowcolor>text_shadow</shadowcolor>
 					<height>35</height>
 					<scroll>true</scroll>
-					<animation effect="slide" start="0,0" end="0,15" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
+					<animation effect="slide" start="0,0" end="0,15" time="1" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
 				</control>
 				<control type="label" id="$PARAM[id]">
 					<label>$PARAM[sub_label]</label>
@@ -790,7 +790,7 @@
 					<height>65</height>
 					<align>center</align>
 					<scroll>true</scroll>
-					<animation effect="slide" start="0,0" end="0,25" time="0" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
+					<animation effect="slide" start="0,0" end="0,25" time="1" condition="String.IsEmpty(Control.GetLabel($PARAM[id]))">Conditional</animation>
 				</control>
 				<control type="label" id="$PARAM[id]">
 					<label>$PARAM[sub_label]</label>
@@ -1259,9 +1259,9 @@
 			</control>
 			<control type="group">
 				<include>FullScreenDimensions</include>
-				<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
+				<animation effect="zoom" center="auto" end="102,102" time="1" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
 				<control type="group">
-					<animation effect="fade" start="100" end="bg_alpha" time="0" condition="!Control.IsVisible(31111)">Conditional</animation>
+					<animation effect="fade" start="100" end="bg_alpha" time="1" condition="!Control.IsVisible(31111)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="300" condition="[Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)] + !Skin.HasSetting(lumen_lite)">WindowOpen</animation>
 					<include>ColoredBackgroundImages</include>
 				</control>
@@ -1426,7 +1426,7 @@
 				<info>Player.ProgressCache</info>
 				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
 				<midtexture>colors/white50.png</midtexture>
-				<animation effect="fade" start="100" end="80" time="0" condition="true">Conditional</animation>
+				<animation effect="fade" start="100" end="80" time="1" condition="true">Conditional</animation>
 			</control>
 			<control type="progress" id="23">
 				<animation effect="fade" end="0" time="200" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
@@ -1754,7 +1754,7 @@
 					<right>0</right>
 					<bottom>0</bottom>
 					<texture border="20" colordiffuse="button_focus">lumen/row_focus.png</texture>
-					<animation effect="fade" start="100" end="50" time="0">UnFocus</animation>
+					<animation effect="fade" start="100" end="50" time="1">UnFocus</animation>
 				</control>
 				<control type="image">
 					<left>12</left>

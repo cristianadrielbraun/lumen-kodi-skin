@@ -20,7 +20,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<width>1920</width>
 			<height>1080</height>
 			<aspectratio>scale</aspectratio>
-			<fadetime>400</fadetime>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
 			<texture background="true">$INFO[Window.Property(tikiskins.source_progress.fanart)]</texture>
 		</control>
 		<control type="image">
@@ -131,7 +131,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<font>L_Plot</font>
 			<textcolor>D9FFFFFF</textcolor>
 			<visible>!String.IsEqual(Window.Property(lumen.p.scraping),1) | String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
-			<animation effect="slide" start="0,0" end="0,-142" time="0" condition="String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-142" time="1" condition="String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)">Conditional</animation>
 		</control>
 		<!-- a question with two buttons (resume or start over ...) -->
 		<control type="group">
