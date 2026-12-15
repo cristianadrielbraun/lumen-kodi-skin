@@ -94,6 +94,18 @@ def row_limit():
 	return n or None
 
 
+def remember_place():
+	"""Before a change that reloads the skin from Lumen settings: the settings page comes back on this page and row
+	(SkinSettings.xml onload reads lumen_return_cat / lumen_return_row and clears them)."""
+	import xbmc
+	if not xbmc.getCondVisibility('Window.IsActive(skinsettings)'):
+		return
+	pos, row = xbmc.getInfoLabel('Container(9000).CurrentItem'), xbmc.getInfoLabel('System.CurrentControlId')
+	if pos.isdigit() and row.isdigit():
+		xbmc.executebuiltin('Skin.SetString(lumen_return_cat,%d)' % (int(pos) - 1))
+		xbmc.executebuiltin('Skin.SetString(lumen_return_row,%s)' % row)
+
+
 def lite():
 	"""Lite mode, for weak devices: smaller artwork, no blurred glass, shorter rows, no animations, quicker scrolling;
 	it also turns off Zoom on focus, Slide animations and Check sources ahead (their rows show Off)."""

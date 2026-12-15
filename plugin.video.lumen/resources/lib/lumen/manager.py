@@ -75,6 +75,7 @@ def display_mode():
 	xbmc.sleep(200)  # let the skin setting land before the rows read it
 	refresh.publish()
 	# Lite's animations and scroll speed are read when a window loads (Includes_Animations.xml, L_Scroll): reload
+	config.remember_place()
 	xbmc.executebuiltin('ReloadSkin()')
 	xbmc.sleep(1500)
 	notify(t('Performance: %s') % (t('Lite') if choice == 1 else t('Standard')))

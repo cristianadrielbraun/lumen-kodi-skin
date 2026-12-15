@@ -3,6 +3,10 @@
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<onload>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=show)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(9000,$INFO[Skin.String(lumen_return_cat)],absolute)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>
+	<onload>Skin.Reset(lumen_return_cat)</onload>
+	<onload>Skin.Reset(lumen_return_row)</onload>
 	<backgroundcolor>background</backgroundcolor>
 	<controls>
 		<include>DefaultBackground</include>
@@ -153,6 +157,24 @@
 					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
 				</control>
+				<control type="button" id="809">
+					<label>$LOCALIZE[31778]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_backdrop,$VAR[LumenNext809])</onclick>
+					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
+					<onclick>Skin.SetString(lumen_return_row,809)</onclick>
+					<onclick>ReloadSkin()</onclick>
+					<label2>$VAR[LumenSetting809]</label2>
+				</control>
+				<control type="button" id="810">
+					<label>$LOCALIZE[31783]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_info_backdrop,$VAR[LumenNext810])</onclick>
+					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
+					<onclick>Skin.SetString(lumen_return_row,810)</onclick>
+					<onclick>ReloadSkin()</onclick>
+					<label2>$VAR[LumenSetting810]</label2>
+				</control>
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
 					<include>DefaultSettingButton</include>
@@ -173,7 +195,7 @@
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include>DefaultSettingButton</include>
-					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],3000)</onclick>
+					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">RunPlugin(plugin://plugin.video.lumen/?action=publish)</onclick>
 					<label2>$VAR[LumenSetting815]</label2>

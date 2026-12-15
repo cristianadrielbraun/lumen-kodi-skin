@@ -16,22 +16,14 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<height>1080</height>
 			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
 		</control>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+		<control type="group">
 			<visible>String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
+			<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include>
 		</control>
 		<!-- The episode's own still when there is one -->
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true">$INFO[Window(Home).Property(lumen.ep.still)]</texture>
+		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
+			<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.ep.still)]" /></include>
 		</control>
 		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
 		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>

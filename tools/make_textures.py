@@ -43,6 +43,27 @@ def save(img, name):
 	DONE[name] = img
 
 
+def backdrop_masks(w=860, h=484, low=60, left=320, top=150, bottom=200):
+	"""Backdrop size Small (Includes_Lumen.xml: L_BackdropSmall, L_BackdropMirror): alpha masks fading the w x h picture
+	into the background, eased, over left / top / bottom px of a frame h tall. The picture is drawn low px lower than the
+	frame (faces sit above the middle of most backdrops), its bottom low px masked off; above it a copy flipped upside
+	down fills the frame's first low px with the picture's top rows mirrored. Kodi flips a flipy texture's mask with it,
+	so that mask is drawn upside down, and covers the whole copy (a mask follows a scale crop, so the copy is not cropped)."""
+	def ease(t):
+		t = min(max(t, 0.0), 1.0)
+		return t * t * t * (t * (t * 6 - 15) + 10)
+	across = [ease((x + 0.5) / left) for x in range(w)]
+	def mask(rows):  # rows: the frame alpha of each row
+		img = Image.new('L', (w, len(rows)))
+		img.putdata([round(255 * a * r) for r in rows for a in across])
+		out = Image.new('RGBA', img.size, (255, 255, 255, 0)); out.putalpha(img)
+		return out
+	frame = lambda y: ease((y + 0.5) / top) * ease((h - y - 0.5) / bottom)
+	picture = mask([frame(y + low) for y in range(h)])
+	mirror = mask([frame(low - 1 - y) if y < low else 0.0 for y in range(h)])
+	return picture, mirror
+
+
 def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0):
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), corner(r, scale) * SS, fill=fill)
@@ -482,6 +503,10 @@ def generate(shape):
 	# Card masks match card sizes exactly so the corner radius is not stretched.
 	save(rounded(220, 330, 16), 'mask_poster.png')
 	save(rounded(400, 225, 16), 'mask_landscape.png')
+	save(rounded(800, 450, 16), 'mask_backdrop.png')
+	picture, mirror = backdrop_masks()
+	save(picture, 'bd_small_mask.png')
+	save(mirror, 'bd_small_top.png')  # Backdrop size: Card (Includes_Lumen.xml: L_Backdrop)
 	save(shadow(220, 330, 16, 40, 18, 170), 'shadow_poster.png')
 	save(shadow(400, 225, 16, 40, 18, 170), 'shadow_landscape.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.

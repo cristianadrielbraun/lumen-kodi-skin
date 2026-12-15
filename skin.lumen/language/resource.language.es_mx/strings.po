@@ -1799,3 +1799,35 @@ msgstr "Desactivado en el modo Ligero"
 msgctxt "#31777"
 msgid "Limited to 20 in Lite mode"
 msgstr "Limitado a 20 en el modo Ligero"
+
+msgctxt "#31778"
+msgid "Home backdrop"
+msgstr "Fondo del inicio"
+
+msgctxt "#31779"
+msgid "The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
+msgstr "La imagen detrás del título en la página de inicio. Grande: a lo ancho de la derecha de la pantalla. Pequeño: a la derecha, a casi su propio tamaño, más nítida. Tarjeta: igual, con esquinas redondeadas. El modo Ligero solo ofrece Pequeño y Tarjeta: sus imágenes tienen menos resolución y se verían borrosas más grandes. Kodi recarga la apariencia para cambiarlo."
+
+msgctxt "#31780"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "#31781"
+msgid "Small"
+msgstr "Pequeño"
+
+msgctxt "#31782"
+msgid "Card"
+msgstr "Tarjeta"
+
+msgctxt "#31783"
+msgid "Info page backdrop"
+msgstr "Fondo de las fichas"
+
+msgctxt "#31784"
+msgid "The picture behind a movie's, show's or episode's page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
+msgstr "La imagen detrás de la página de una película, serie o episodio. Pantalla completa: detrás de toda la página. Grande, Pequeño y Tarjeta: como en la página de inicio. El modo Ligero solo ofrece Pequeño y Tarjeta: sus imágenes tienen menos resolución y se verían borrosas más grandes. Kodi recarga la apariencia para cambiarlo."
+
+msgctxt "#31785"
+msgid "Full screen"
+msgstr "Pantalla completa"

@@ -154,32 +154,136 @@
 
 	<!-- Backdrop of the focused item in list $PARAM[id]: 1440x810 in the top right (the only part the gradients leave
 	     visible), its left and bottom edges fading into the page. Keep in sync with lumen/bar.py BACKDROP. -->
+	<!-- the backdrop picture on the right, its left and bottom edges (and top and right, when it sits clear of the screen's
+	     edges) fading into the background; edge_top is from the picture's top -->
+	<include name="L_BackdropArea">
+		<control type="group">
+			<top>$PARAM[top]</top>
+			<control type="image">  <!-- Lite: no cross-fade, so only one backdrop is held and drawn at a time -->
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<include content="L_FadeTime"><param name="time" value="400" /></include>
+				<texture background="true">$PARAM[art]</texture>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[edge_w]</width>
+				<height>$PARAM[height]</height>
+				<texture colordiffuse="FF0B0B0F">lumen/fade_edge_l.png</texture>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[edge_top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[edge_h]</height>
+				<texture colordiffuse="FF0B0B0F">lumen/fade_edge_b.png</texture>
+			</control>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[top_edge_h]</height>
+				<texture colordiffuse="FF0B0B0F" flipy="true">lumen/fade_edge_b.png</texture>
+			</control>
+			<control type="image">
+				<left>$PARAM[right_edge_left]</left>
+				<width>$PARAM[right_edge_w]</width>
+				<height>$PARAM[height]</height>
+				<texture colordiffuse="FF0B0B0F" flipx="true">lumen/fade_edge_l.png</texture>
+			</control>
+		</control>
+	</include>
+	<!-- Small: one picture, faded by its mask's alpha into whatever is behind it -->
+	<include name="L_BackdropSmall">
+		<control type="image">
+			<left>$PARAM[left]</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<aspectratio>scale</aspectratio>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
+			<texture background="true" diffuse="lumen/$PARAM[mask]">$PARAM[art]</texture>
+		</control>
+	</include>
+	<include name="L_BackdropMirror">
+		<control type="image">  <!-- above a picture drawn lower than its frame: the picture upside down, its mask showing only
+		                             its last rows (the picture's top rows, mirrored), faded like the frame (make_textures.py) -->
+			<left>$PARAM[left]</left>
+			<top>$PARAM[strip_top]</top>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[strip_h]</height>
+			<aspectratio>scale</aspectratio>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
+			<texture background="true" flipy="true" diffuse="lumen/$PARAM[strip_mask]">$PARAM[art]</texture>
+		</control>
+	</include>
+	<!-- The picture behind a movie's, show's or episode's page ($PARAM[art]): Lumen settings > Appearance > Info page
+	     backdrop, Full screen (under the page's gradients), or Large, Small or Card as on Home (L_Backdrop); Lite offers
+	     Small and Card only (anything else counts as Small). Small is bigger than Home's (nothing beside it here):
+	     1000 x 563 in a frame from y 60 to 623, its masks (and the 60 px it sits lower, now 70) scaled with it.
+	     Read when the window loads -->
+	<include name="L_InfoBackdropFull">
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio>scale</aspectratio>
+			<include content="L_FadeTime"><param name="time" value="400" /></include>
+			<texture background="true">$PARAM[art]</texture>
+		</control>
+	</include>
+	<include name="L_InfoBackdrop">
+		<definition>
+			<include content="L_InfoBackdropFull" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+				<param name="art" value="$PARAM[art]" />
+			</include>
+			<include content="L_BackdropArea" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="1440" /><param name="height" value="810" />
+				<param name="edge_w" value="420" /><param name="edge_top" value="510" /><param name="edge_h" value="300" /><param name="top_edge_h" value="0" />
+				<param name="right_edge_left" value="1920" /><param name="right_edge_w" value="0" />
+			</include>
+			<include content="L_BackdropSmall" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="top" value="130" /><param name="width" value="1000" /><param name="height" value="563" /><param name="mask" value="bd_small_mask.png" />
+			</include>
+			<include content="L_BackdropMirror" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="width" value="1000" />
+				<param name="strip_top" value="-433" /><param name="strip_h" value="563" /><param name="strip_mask" value="bd_small_top.png" />
+			</include>
+			<include content="L_BackdropSmall" condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="1080" /><param name="top" value="128" /><param name="width" value="800" /><param name="height" value="450" /><param name="mask" value="mask_backdrop.png" />
+			</include>
+		</definition>
+	</include>
 	<include name="L_Backdrop">
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
-				<control type="image">  <!-- Lite: no cross-fade, so only one backdrop is held and drawn at a time -->
-					<left>480</left>
-					<width>1440</width>
-					<height>810</height>
-					<aspectratio>scale</aspectratio>
-					<include content="L_FadeTime"><param name="time" value="400" /></include>
-					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(fanart)]</texture>
-				</control>
-				<control type="image">
-					<left>480</left>
-					<width>420</width>
-					<height>810</height>
-					<texture colordiffuse="FF0B0B0F">lumen/fade_edge_l.png</texture>
-				</control>
-				<control type="image">
-					<left>480</left>
-					<top>510</top>
-					<width>1440</width>
-					<height>300</height>
-					<texture colordiffuse="FF0B0B0F">lumen/fade_edge_b.png</texture>
-				</control>
+				<!-- Lumen settings > Appearance > Backdrop size: Large, Small or Card; Lite offers Small and Card only (Large
+				     counts as Small there). Lite gets TMDb's w780 backdrop (plugin: config.shrink), which Small and Card draw at
+				     about its own size on a 1080p screen, sharper than stretched to 1440 x 810. Small: 860 x 484 against the right
+				     edge, its mask (bd_small_mask.png) fading it into the background on the left (320 px), top (150) and bottom
+				     (200), in a frame from y 90 to 574. Faces sit above the middle of most backdrops, so the picture is
+				     drawn 60 px lower (its bottom 60 px are never shown), and the 60 px above it hold its top rows mirrored
+				     (L_BackdropMirror): no edge where the picture starts, and the frame's fades stay where they were.
+				     Masks: tools/make_textures.py, backdrop_masks.
+				     Card: 800 x 450 inside the margins, with the cards' corners. Read when the window loads (changing either
+				     setting reloads the skin) -->
+				<include content="L_BackdropArea" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="1440" /><param name="height" value="810" />
+					<param name="edge_w" value="420" /><param name="edge_top" value="510" /><param name="edge_h" value="300" /><param name="top_edge_h" value="0" />
+					<param name="right_edge_left" value="1920" /><param name="right_edge_w" value="0" />
+				</include>
+				<include content="L_BackdropSmall" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1060" /><param name="top" value="150" /><param name="width" value="860" /><param name="height" value="484" /><param name="mask" value="bd_small_mask.png" />
+				</include>
+				<include content="L_BackdropMirror" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1060" /><param name="width" value="860" />
+					<param name="strip_top" value="-334" /><param name="strip_h" value="484" /><param name="strip_mask" value="bd_small_top.png" />
+				</include>
+				<include content="L_BackdropSmall" condition="String.IsEqual(Skin.String(lumen_backdrop),card)">
+					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1080" /><param name="top" value="128" /><param name="width" value="800" /><param name="height" value="450" /><param name="mask" value="mask_backdrop.png" />
+				</include>
 			</control>
 		</definition>
 	</include>

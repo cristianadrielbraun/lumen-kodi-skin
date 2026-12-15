@@ -48,6 +48,34 @@
 		<value condition="String.IsEqual(Skin.String(lumen_corners_lists),square)">$LOCALIZE[31730]</value>
 		<value condition="String.IsEmpty(Skin.String(lumen_corners_lists))">$LOCALIZE[31741]</value>
 	</variable>
+	<variable name="LumenSetting809">
+		<value condition="Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_backdrop),card)">$LOCALIZE[31781]</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_backdrop),large) | String.IsEmpty(Skin.String(lumen_backdrop))]">$LOCALIZE[31780]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),small)">$LOCALIZE[31781]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),card)">$LOCALIZE[31782]</value>
+	</variable>
+	<variable name="LumenNext809">
+		<value condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_backdrop),card)">small</value>
+		<value condition="Skin.HasSetting(lumen_lite)">card</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_backdrop),large) | String.IsEmpty(Skin.String(lumen_backdrop))]">small</value>
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),small)">card</value>
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),card)">large</value>
+	</variable>
+	<variable name="LumenSetting810">
+		<value condition="Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">$LOCALIZE[31781]</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_info_backdrop),full) | String.IsEmpty(Skin.String(lumen_info_backdrop))]">$LOCALIZE[31785]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),large)">$LOCALIZE[31780]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),small)">$LOCALIZE[31781]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">$LOCALIZE[31782]</value>
+	</variable>
+	<variable name="LumenNext810">
+		<value condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),card)">small</value>
+		<value condition="Skin.HasSetting(lumen_lite)">card</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_info_backdrop),full) | String.IsEmpty(Skin.String(lumen_info_backdrop))]">large</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),large)">small</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),small)">card</value>
+		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">full</value>
+	</variable>
 	<variable name="LumenSetting815">
 		<value condition="Skin.HasSetting(lumen_lite)">20</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
@@ -202,6 +230,8 @@
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31919]</value>
 		<value condition="Control.HasFocus(806)">$LOCALIZE[31923]</value>
 		<value condition="Control.HasFocus(807)">$LOCALIZE[31925]</value>
+		<value condition="Control.HasFocus(809)">$LOCALIZE[31779]</value>
+		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>
 		<value condition="Control.HasFocus(804)">$LOCALIZE[31927]</value>
 		<value condition="Control.HasFocus(811)">$LOCALIZE[31929]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>

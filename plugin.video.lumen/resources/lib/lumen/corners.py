@@ -145,6 +145,8 @@ def apply(change=None):
 		target = CUSTOM[1] if now == CUSTOM[0] else CUSTOM[0]
 		build(shapes, target)
 	if target != now:
+		from lumen import config
+		config.remember_place()  # Kodi reloads the skin: Lumen settings comes back on this row
 		_set_theme(target)
 	for name in CUSTOM:  # the one Kodi no longer uses
 		path = os.path.join(_media(), name + '.xbt')
