@@ -371,7 +371,7 @@
 							<top>20</top>
 							<width>220</width>
 							<height>330</height>
-							<aspectratio>scale</aspectratio>
+							<aspectratio scalediffuse="false">scale</aspectratio>
 							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 						</control>
 						<include>L_PosterExtras</include>
@@ -405,7 +405,7 @@
 								<top>20</top>
 								<width>220</width>
 								<height>330</height>
-								<aspectratio>scale</aspectratio>
+								<aspectratio scalediffuse="false">scale</aspectratio>
 								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
 							<include>L_PosterExtras</include>
@@ -508,7 +508,7 @@
 			<top>20</top>
 			<width>400</width>
 			<height>225</height>
-			<aspectratio>scale</aspectratio>
+			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(fanart)]</texture>
 		</control>
 		<control type="image">
@@ -971,7 +971,7 @@
 					<top>16</top>
 					<width>72</width>
 					<height>108</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 				</control>
 				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
@@ -1016,7 +1016,7 @@
 					<top>16</top>
 					<width>72</width>
 					<height>108</height>
-					<aspectratio>scale</aspectratio>
+					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
 				</control>
 				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
@@ -1112,7 +1112,7 @@
 			<top>14</top>
 			<width>178</width>
 			<height>100</height>
-			<aspectratio>scale</aspectratio>
+			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
 		</control>
 		<include content="L_DlBadge"><param name="left" value="24" /><param name="top" value="20" /><param name="es_left" value="58" /></include>

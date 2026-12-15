@@ -31,7 +31,7 @@
 							<width>120</width>
 							<height>120</height>
 							<texture fallback="DefaultAddon.png">$INFO[Listitem.Icon]</texture>
-							<aspectratio>scale</aspectratio>
+							<aspectratio scalediffuse="false">scale</aspectratio>
 							<bordertexture colordiffuse="border_alpha">colors/black.png</bordertexture>
 							<bordersize>4</bordersize>
 						</control>
@@ -78,7 +78,7 @@
 							<width>120</width>
 							<height>120</height>
 							<texture fallback="DefaultAddon.png">$INFO[Listitem.Icon]</texture>
-							<aspectratio>scale</aspectratio>
+							<aspectratio scalediffuse="false">scale</aspectratio>
 							<bordertexture colordiffuse="border_alpha">colors/black.png</bordertexture>
 							<bordersize>4</bordersize>
 						</control>

@@ -47,7 +47,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 				<top>20</top>
 				<width>320</width>
 				<height>180</height>
-				<aspectratio>scale</aspectratio>
+				<aspectratio scalediffuse="false">scale</aspectratio>
 				<fadetime>200</fadetime>
 				<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window.Property(un.still)]</texture>
 			</control>

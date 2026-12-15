@@ -307,7 +307,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 						<left>20</left>
 						<width>150</width>
 						<height>225</height>
-						<aspectratio>scale</aspectratio>
+						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
 					</control>
 					<control type="label">
@@ -348,7 +348,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 							<left>20</left>
 							<width>150</width>
 							<height>225</height>
-							<aspectratio>scale</aspectratio>
+							<aspectratio scalediffuse="false">scale</aspectratio>
 							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
 						</control>
 						<control type="image">

@@ -1234,13 +1234,13 @@
 		<control type="image">
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
+			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture colordiffuse="primary_background">special://skin/extras/backgrounds/primary.jpg</texture>
 		</control>
 		<control type="image">
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
+			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture colordiffuse="secondary_background" fallback="special://skin/extras/backgrounds/pattern1.jpg">$INFO[Skin.String(background_overlay),special://skin/extras/backgrounds/pattern,.jpg]</texture>
 		</control>
 	</include>
@@ -1273,7 +1273,7 @@
 					<animation effect="fade" time="400">VisibleChange</animation>
 					<control type="image" id="32111">
 						<include>FullScreenDimensions</include>
-						<aspectratio>scale</aspectratio>
+						<aspectratio scalediffuse="false">scale</aspectratio>
 						<fadetime>400</fadetime>
 						<animation effect="fade" time="400">VisibleChange</animation>
 						<texture background="true" colordiffuse="37FFFFFF">$VAR[MediaFanartVar]</texture>
@@ -1284,7 +1284,7 @@
 						<top>0</top>
 						<right>1193</right>
 						<height>100%</height>
-						<aspectratio aligny="center">scale</aspectratio>
+						<aspectratio aligny="center" scalediffuse="false">scale</aspectratio>
 						<fadetime>400</fadetime>
 						<include>OpenClose_Left</include>
 						<animation effect="fade" time="400">VisibleChange</animation>
