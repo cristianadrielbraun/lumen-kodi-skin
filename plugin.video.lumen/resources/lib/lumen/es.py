@@ -532,4 +532,8 @@ ES = {
 	'Not set': 'Sin configurar',
 	"OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key here. Your downloads per day stay those of your account.":
 		'OpenSubtitles pide una clave propia para cada app, además de tu cuenta. Registra Lumen una vez, gratis: inicia sesión en opensubtitles.com, abre opensubtitles.com/consumers, agrega un consumidor llamado Lumen e ingresa su clave aquí. Tus descargas por día siguen siendo las de tu cuenta.',
+	"SubDL gives each account its own API key. Sign up at subdl.com and copy the key from your account panel, then enter it here.":
+		'SubDL da a cada cuenta su propia clave de API. Regístrate en subdl.com, copia la clave desde el panel de tu cuenta e ingrésala aquí.',
+	"Subsource gives each account its own API key. Sign in at subsource.net, create a key in the API tab of your account dashboard (free keys are available) and enter it here.":
+		'Subsource da a cada cuenta su propia clave de API. Inicia sesión en subsource.net, crea una clave en la pestaña API del panel de tu cuenta (hay claves gratuitas) e ingrésala aquí.',
 }

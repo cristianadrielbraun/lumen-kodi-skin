@@ -666,6 +666,8 @@ def _site_menu(dialog, cfg, site):
 		return
 	if field == 'app_key' and not entry.get('app_key'):
 		dialog.ok(t('App key'), t(APP_KEY_HELP))
+	elif field == 'key' and not entry.get('key') and site in KEY_HELP:
+		dialog.ok(label, t(KEY_HELP[site]))
 	hidden = xbmcgui.ALPHANUM_HIDE_INPUT if field == 'password' else 0
 	value = dialog.input(label, '' if field == 'password' else entry.get(field, ''), type=xbmcgui.INPUT_ALPHANUM,
 	                     option=hidden)
@@ -678,6 +680,12 @@ def _site_menu(dialog, cfg, site):
 				pass
 
 
+KEY_HELP = {  # where each site gives your API key, shown before asking for it the first time
+	'subdl': "SubDL gives each account its own API key. Sign up at subdl.com and copy the key from your account "
+	         "panel, then enter it here.",
+	'subsource': "Subsource gives each account its own API key. Sign in at subsource.net, create a key in the API tab "
+	             "of your account dashboard (free keys are available) and enter it here.",
+}
 APP_KEY_HELP = ("OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in "
                 "at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key "
                 "here. Your downloads per day stay those of your account.")
