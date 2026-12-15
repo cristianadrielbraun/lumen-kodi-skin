@@ -374,6 +374,9 @@ class Service(xbmc.Monitor):
 			try:  # the settings page's Subtitle language, and the language chips' code (ES, EN...)
 				from lumen import sublang
 				sublang.publish()
+				if xbmc.getCondVisibility('Window.IsActive(skinsettings)'):  # Settings > Subtitles > Subtitle sites
+					from lumen import subsites
+					subsites.publish()
 				if xbmc.getCondVisibility('Window.IsActive(skinsettings)'):  # Settings > Subtitles shows Kodi's values
 					from lumen import subsstyle
 					subsstyle.publish()

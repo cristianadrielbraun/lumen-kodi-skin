@@ -1529,7 +1529,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31951"
-msgid "Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles)."
+msgid "Look for subtitles in your subtitle language once a download finishes, on your subtitle sites."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -1665,7 +1665,7 @@ msgid "Find subtitles online"
 msgstr ""
 
 msgctxt "#31981"
-msgid "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match."
+msgid "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match."
 msgstr ""
 
 msgctxt "#31982"
@@ -1778,4 +1778,12 @@ msgstr ""
 
 msgctxt "#31723"
 msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages."
+msgstr ""
+
+msgctxt "#31724"
+msgid "Subtitle sites"
+msgstr ""
+
+msgctxt "#31725"
+msgid "Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied."
 msgstr ""

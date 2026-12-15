@@ -1,14 +1,14 @@
 """Subtitles for downloaded files, fetched once the file is on disk (action=subs&id=<job id>), in the subtitle language
 (sublang.py: Settings > Subtitles > Subtitle language).
 
-Uses the a4kSubtitles add-on's own provider code and the accounts already set up in it (OpenSubtitles, SubDL,
-SubSource...), through its API entry point (a4kSubtitles/api.py). a4k normally describes the *playing* video; here
-its two "what is playing" readers are swapped for the downloaded file, so it hashes the real file (OpenSubtitles'
-exact-file match) and searches by its IMDb id, season and episode. Runs in its own plugin call: the swaps never
-touch the service or a real playback.
+Searches Lumen's subtitle sites (subsites.py: OpenSubtitles, SubDL, Subsource) by the file's IMDb id, season and
+episode, and OpenSubtitles' hash of the file (exact-file matches). OpenSubtitles with your account goes through
+a4kSubtitles' own code until Lumen has an app key for it (a4k_api(): a4k normally describes the *playing* video; its
+two "what is playing" readers are swapped for our file). Runs in its own plugin call.
 
-Spanish: a4k reports every variant as "Spanish", so each candidate is downloaded and classified by its text (Spain
-Spanish uses vosotros / habéis / vuestro...). Kept, best first: the preferred variant (exact-file matches first), then
+Spanish: most sites report every variant as "Spanish", so each candidate is downloaded and classified by its text
+(Spain Spanish uses vosotros / habéis / vuestro...); what a site says (Subsource's Latin American Spanish, es-419 in
+a SubDL file name) decides when the text doesn't. Kept, best first: the preferred variant (exact-file matches first), then
 unknown, then the other; up to WANT files, next to the video as Kodi 21 lists them separately:
     <video>.Latino 1.es.default.srt, <video>.Latino 2.es.srt, <video>.Spain 1.es.srt
 Any other language: one kind, best first as a4k sorted them: <video>.French 1.fr.default.srt...
@@ -192,6 +192,28 @@ def _imdb_ids(profile, job):
 	return data.get('imdb_id') or '', name
 
 
+def a4k_api(video, meta_values, only=None):
+	"""a4kSubtitles' API object for `video`, described by meta_values (year, season, episode, tvshow, title, imdb_id,
+	tv_show_imdb_id, tvshow_year, filename, filename_without_ext) instead of what Kodi says is playing. only: the a4k
+	services to search (the others are switched off for this call)."""
+	api, core = _a4k(video, None)
+	from a4kSubtitles.lib.utils import DictAsObject
+	meta = DictAsObject(meta_values)
+	setattr(sys.modules['a4kSubtitles.lib.video'], '__get_basic_info', lambda core: meta)
+	if only:
+		kodi = core.kodi
+		real = getattr(kodi, '_lumen_real_bool', None) or kodi.get_bool_setting
+		kodi._lumen_real_bool = real
+
+		def get_bool_setting(*args):
+			if len(args) == 2 and args[1] == 'enabled' and args[0] not in only:
+				return False
+			return real(*args)
+		kodi.get_bool_setting = get_bool_setting
+	api.lumen_meta = meta_values
+	return api
+
+
 def _a4k(video, meta):
 	"""a4k's API object, with its readers of the playing video pointed at our file."""
 	path = xbmcvfs.translatePath('special://home/addons/%s' % A4K)
@@ -235,14 +257,9 @@ def describe(profile, job, filename):
 		'tvshow_year': '', 'filename': filename, 'filename_without_ext': os.path.splitext(filename)[0]}
 
 def search_api(video, meta_values):
-	"""a4k's API object for `video`, described by meta_values (year, season, episode, tvshow, title, imdb_id,
-	tv_show_imdb_id, tvshow_year, filename, filename_without_ext) instead of what Kodi says is playing."""
-	api, core = _a4k(video, None)
-	from a4kSubtitles.lib.utils import DictAsObject
-	meta = DictAsObject(meta_values)
-	setattr(sys.modules['a4kSubtitles.lib.video'], '__get_basic_info', lambda core: meta)
-	api.lumen_meta = meta_values
-	return api
+	"""The search for `video`, described by meta_values (describe()): Lumen's subtitle sites (subsites.Engine)."""
+	from lumen import subsites
+	return subsites.Engine(video, meta_values)
 
 
 EPISODE_CODE = re.compile(r'(?i)\bs(\d{1,2})[ ._-]?e(\d{1,3})\b|\b(\d{1,2})x(\d{2,3})\b')
@@ -278,10 +295,15 @@ def language_rows(api, tag, lang=None):
 	"""a4k's results in the subtitle language for the right episode, best first as a4k sorted them (exact-file
 	matches lead)."""
 	lang = _lang(lang)
-	name = a4k_name(lang)
-	rows = api.search({'languages': name, 'preferredlanguage': name}) or []
-	same = (lambda l: l.startswith('spanish')) if name == 'Spanish' else (lambda l: l == name.lower())
-	rows = [r for r in rows if same((r.get('lang') or '').lower())]
+	from lumen import subsites
+	if isinstance(api, subsites.Engine):
+		name = lang['name']
+		rows = api.search(lang)
+	else:  # a4k's API
+		name = a4k_name(lang)
+		rows = api.search({'languages': name, 'preferredlanguage': name}) or []
+		same = (lambda l: l.startswith('spanish')) if name == 'Spanish' else (lambda l: l == name.lower())
+		rows = [r for r in rows if same((r.get('lang') or '').lower())]
 	meta = getattr(api, 'lumen_meta', {}) or {}
 	wrong = [r for r in rows if other_episode(r.get('name'), meta.get('season'), meta.get('episode'))]
 	rows = [r for r in rows if r not in wrong]
@@ -314,7 +336,10 @@ def download(api, row, tag, seen=None, lang=None):
 			return None
 		seen.add(digest)
 	ext = os.path.splitext(path)[1].lower() or '.srt'
-	return {'kind': classify(text, row.get('name'), lang), 'sync': row.get('sync') == 'true', 'text': text,
+	kind = classify(text, row.get('name'), lang)
+	if kind == 'unknown' and row.get('variant') in ('latam', 'spain'):  # the site said which (subsites.py)
+		kind = row['variant']
+	return {'kind': kind, 'sync': row.get('sync') == 'true', 'text': text,
 	        'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
 	        'service': row['service_name'], 'name': row.get('name') or ''}
 
@@ -324,7 +349,9 @@ def gather(api, rows, want, tag, tries=TRIES, lang=None):
 	OpenSubtitles' small daily quota goes to its synced rows and to rows whose name says the preferred Spanish."""
 	lang = _lang(lang)
 	hint = sublang.hint(lang)
-	rows = sorted(rows, key=lambda r: (r.get('sync') != 'true', not (hint and hint.search(r.get('name') or ''))))
+	first = preferred(lang)
+	rows = sorted(rows, key=lambda r: (r.get('sync') != 'true', not (r.get('variant') == first or
+	                                                                 (hint and hint.search(r.get('name') or '')))))
 	kept, seen, os_used, tried = [], set(), {}, 0
 	for row in rows:
 		if tried >= tries or sum(1 for k in kept if k['kind'] == preferred(lang)) >= want:
@@ -613,7 +640,8 @@ def enabled():
 	"""Settings > Downloads: fetch subtitles for finished downloads (on unless switched off, with a language set and
 	a4kSubtitles)."""
 	from lumen import config
-	return sublang.active() and not config.skin_bool('lumen_subs_off') and sublang.a4k()
+	from lumen import subsites
+	return sublang.active() and not config.skin_bool('lumen_subs_off') and subsites.available()
 
 
 def service_tick(playing):

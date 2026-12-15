@@ -312,6 +312,9 @@ def run(argv):
 	if action == 'subs_style':  # Settings > Subtitles: size, colour, background...
 		from lumen import subsstyle
 		return subsstyle.press(params)
+	if action == 'subsites':  # Settings > Subtitles > Subtitle sites
+		from lumen import subsites
+		return subsites.settings()
 	if action == 'subs_lang':  # Settings > Subtitles > Subtitle language
 		from lumen import sublang
 		return sublang.pick()

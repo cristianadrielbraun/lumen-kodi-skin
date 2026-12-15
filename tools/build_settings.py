@@ -54,7 +54,7 @@ STRINGS = {
     'seconds': 31948,
     'Off hides the Downloads tab and every download option. Files already downloaded stay.': 31949,
     'Subtitles': 31950,
-    'Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles).': 31951,
+    'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.': 31951,
     'Subtitle language': 31952,
     "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
     'Spain': 31954, 'Latin American': 31955,
@@ -75,7 +75,7 @@ STRINGS = {
     'Find subtitles online': 31980,
     'Back stops the video': 31984,
     "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.": 31985,
-    'When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match.': 31981,
+    'When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match.': 31981,
     'Choose the subtitle track': 31978,
     'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.': 31979,
     'Original language audio': 31976,
@@ -97,6 +97,8 @@ STRINGS = {
     'Some subtitles (ASS, common in anime) bring their own fonts and colours. On: they get the look above too. Off: they keep their own.': 31715,
     'Reset the subtitle look': 31716,
     'Offer another source when buffering': 31718,
+    'Subtitle sites': 31724,
+    'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.': 31725,
     'Check sources ahead': 31722,
     "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages.": 31723,
     'Warn when the original audio is missing': 31720,
@@ -133,8 +135,6 @@ def label2(name, values, default, fmt):
 # (id, kind, label, help, spec); labels, help texts and value names are English keys of STRINGS.
 # An action's label2 is a list of (condition, text key) or a plain label string.
 
-# the online search and the subtitles for downloads go through a4kSubtitles
-A4K = 'System.AddonIsEnabled(service.subtitles.a4ksubtitles)'
 
 CATS = [
  (1, 'General', None, [
@@ -196,10 +196,12 @@ CATS = [
   (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
+  (857, 'action', 'Subtitle sites', 'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.',
+     dict(onclick=PLUGIN % 'subsites', label2='$INFO[Skin.String(lumen_subsites_label)]')),
   (839, 'toggle', 'Choose the subtitle track', 'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.',
      dict(name='lumen_subs_pick_off', invert=True)),
-  (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match.",
-     dict(name='lumen_streamsubs_off', invert=True, enable=A4K)),
+  (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match.",
+     dict(name='lumen_streamsubs_off', invert=True)),
   (846, 'action', 'Size', "The size of the subtitle text. These rows set Kodi's own subtitle settings, so Kodi's dialogs show the same values.",
      dict(onclick=PLUGIN % 'subs_style&amp;row=size', label2='$INFO[Window(Home).Property(lumen.subst.size)]')),
   (847, 'action', 'Text colour', 'The colour of the subtitle text.',
@@ -221,8 +223,8 @@ CATS = [
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (842, 'toggle', 'Subtitles', 'Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles).',
-     dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + ' + A4K)),
+  (842, 'toggle', 'Subtitles', 'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.',
+     dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
      dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
           enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),

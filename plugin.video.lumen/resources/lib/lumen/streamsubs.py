@@ -1,8 +1,8 @@
 """Subtitles while playing, in the subtitle language (sublang.py): found online for streams that have none inside,
 and Lumen's subtitles panel.
 
-The engine is a4kSubtitles (its provider code and the accounts set up in it), through subs.py: search_api(),
-language_rows(), gather(), download(). Lumen decides what to search for and which result to use, and shows them.
+The engine is Lumen's subtitle sites (subsites.py), through subs.py: search_api(), language_rows(), gather(),
+download(). Lumen decides what to search for and which result to use, and shows them.
 
   action=stream_subs (from tracks.py when a stream starts with no subtitles in the language and the audio is in
       another): searches, downloads up to a few candidates (for Spanish, the preferred variant first, told apart by
@@ -37,7 +37,7 @@ KEEP_DAYS = 14
 AUTO_TRIES = 4  # downloads at most when searching by itself
 LABEL = {'latam': 'Latino', 'spain': 'Castellano', 'unknown': 'Español'}
 SERVICES = {'opensubtitles': 'OpenSubtitles', 'opensubtitles_quick': 'OpenSubtitles', 'subdl': 'SubDL',
-            'subsource': 'SubSource', 'bsplayer': 'BSPlayer', 'podnadpisi': 'Podnadpisi', 'addic7ed': 'Addic7ed'}
+            'subsource': 'Subsource', 'bsplayer': 'BSPlayer', 'podnadpisi': 'Podnadpisi', 'addic7ed': 'Addic7ed'}
 LIST, STYLE = 3500, 3602
 
 
@@ -48,7 +48,8 @@ def log(msg, level=xbmc.LOGINFO):
 def enabled():
 	"""Settings > Playback: find subtitles online (on unless switched off, with a language set and a4kSubtitles)."""
 	from lumen import config
-	return sublang.active() and not config.skin_bool('lumen_streamsubs_off') and sublang.a4k()
+	from lumen import subsites
+	return sublang.active() and not config.skin_bool('lumen_streamsubs_off') and subsites.available()
 
 
 def _lang():
@@ -116,7 +117,7 @@ def save(play, got):
 
 
 def _release_name(params, playing):
-	"""The release's file name, which a4k ranks results by: the source list's pick, else the stream URL's tail."""
+	"""The release's file name, which results are ranked by: the source list's pick, else the stream URL's tail."""
 	name = params.get('name') or ''
 	if not name and playing:
 		name = unquote(urlparse(playing).path.rsplit('/', 1)[-1])
@@ -318,7 +319,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 
 	def _fill(self, keep=None):
 		"""Only what can be downloaded: the online results (a placeholder row while searching)."""
-		online = t('Subtitles in %s from your a4kSubtitles services') % sublang.in_sentence(_lang())
+		online = t('Subtitles in %s from your subtitle sites') % sublang.in_sentence(_lang())
 		if self.results is None:
 			rows = [{'kind': 'none', 'l1': t('Searching…'), 'l2': online, 'section': t('Online')}]
 		elif not self.results:

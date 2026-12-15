@@ -488,7 +488,7 @@ ES = {
 	"Kodi's setting": 'Ajuste de Kodi',
 	'None': 'Ninguno',
 	'Subtitles': 'Subtítulos',
-	'Subtitles in %s from your a4kSubtitles services': 'Subtítulos en %s de tus servicios de a4kSubtitles',
+	'Subtitles in %s from your subtitle sites': 'Subtítulos en %s de tus sitios de subtítulos',
 	'CHECK SUBTITLES': 'REVISAR SUBTÍTULOS',
 
 	# ---- subsstyle.py: Settings > Subtitles, how they look ---------------------------------------------------------
@@ -507,4 +507,23 @@ ES = {
 	'No %s audio': 'Sin audio en %s',
 	'This source has only: %s': 'Esta fuente solo tiene: %s',
 	'Original language': 'Idioma original',
+	# ---- subsites.py: Settings > Subtitles > Subtitle sites -------------------------------------------------------
+	'Subtitle sites': 'Sitios de subtítulos',
+	'Switched off': 'Desactivado',
+	'Ready': 'Listo',
+	'Needs a key': 'Sin clave',
+	'No account': 'Sin cuenta',
+	'Via a4kSubtitles': 'Vía a4kSubtitles',
+	'Needs an app key': 'Sin clave de app',
+	'OpenSubtitles (no account)': 'OpenSubtitles (sin cuenta)',
+	'Copy the keys from a4kSubtitles': 'Copiar las claves de a4kSubtitles',
+	'Copied: %s': 'Copiadas: %s',
+	'a4kSubtitles has no keys': 'a4kSubtitles no tiene claves',
+	'Switch on': 'Activar',
+	'Switch off': 'Desactivar',
+	'Username': 'Usuario',
+	'Password': 'Contraseña',
+	'App key': 'Clave de app',
+	'API key': 'Clave de API',
+	'Leave it empty?': '¿Dejarlo vacío?',
 }

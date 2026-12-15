@@ -1289,8 +1289,8 @@ msgstr "Subtítulos"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31951"
-msgid "Look for subtitles in your subtitle language once a download finishes (through a4kSubtitles)."
-msgstr "Busca subtítulos en tu idioma de subtítulos al terminar una descarga (con a4kSubtitles)."
+msgid "Look for subtitles in your subtitle language once a download finishes, on your subtitle sites."
+msgstr "Buscar subtítulos en tu idioma de subtítulos cuando termina una descarga, en tus sitios de subtítulos."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31952"
@@ -1425,8 +1425,8 @@ msgid "Find subtitles online"
 msgstr "Buscar subtítulos en línea"
 
 msgctxt "#31981"
-msgid "When a stream has no subtitles in your subtitle language inside, search your a4kSubtitles services and turn on the best match."
-msgstr "Cuando un stream no trae subtítulos en tu idioma de subtítulos, buscarlos en tus servicios de a4kSubtitles y activar el mejor."
+msgid "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match."
+msgstr "Cuando un stream no tiene subtítulos en tu idioma de subtítulos, buscar en tus sitios de subtítulos y activar el mejor resultado."
 
 msgctxt "#31982"
 msgid "OK: next   ·   ▲ choose"
@@ -1583,3 +1583,11 @@ msgstr "Revisar fuentes por adelantado"
 msgctxt "#31723"
 msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages."
 msgstr "Al abrir la página de un título, y mientras se reproduce un episodio para el siguiente, POV busca en segundo plano y Lumen revisa las mejores fuentes: la lista de fuentes se abre sabiendo sus subtítulos e idiomas de audio."
+
+msgctxt "#31724"
+msgid "Subtitle sites"
+msgstr "Sitios de subtítulos"
+
+msgctxt "#31725"
+msgid "Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied."
+msgstr "Dónde busca Lumen subtítulos en línea: OpenSubtitles (sin cuenta, o con la tuya), SubDL y Subsource con tus claves de API. La primera vez se copian las claves configuradas en a4kSubtitles."

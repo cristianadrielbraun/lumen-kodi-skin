@@ -237,6 +237,12 @@
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_lang)</onclick>
 					<label2>$VAR[LumenSetting843]</label2>
 				</control>
+				<control type="button" id="857">
+					<label>$LOCALIZE[31724]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subsites)</onclick>
+					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
+				</control>
 				<control type="radiobutton" id="839">
 					<label>$LOCALIZE[31978]</label>
 					<include>DefaultSettingButton</include>
@@ -248,7 +254,6 @@
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
-					<enable>System.AddonIsEnabled(service.subtitles.a4ksubtitles)</enable>
 				</control>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
@@ -315,7 +320,7 @@
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
-					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + System.AddonIsEnabled(service.subtitles.a4ksubtitles)</enable>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[31956]</label>

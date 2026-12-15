@@ -7,7 +7,7 @@ A calm, poster-first Kodi skin for films and series, and the add-on that runs it
   - It builds the rows in the background from MDBList and TMDb.
   - It shows POV's sources in Lumen's list and moves to the next similar source when one fails.
   - It adds Up Next, Skip Intro, the player's track menus and Back-stops-the-video.
-  - It picks subtitles in your language, from inside the file or found online with a4kSubtitles. The choice is any of Kodi's languages, with Spanish split into Latin American and Spain (Kodi has only one Spanish). It can also follow Kodi's own setting.
+  - It picks subtitles in your language, from inside the file or found online (OpenSubtitles, SubDL, Subsource). The choice is any of Kodi's languages, with Spanish split into Latin American and Spain (Kodi has only one Spanish). It can also follow Kodi's own setting.
 
 Playback is POV's (plugin.video.pov). Lumen finds nothing and plays nothing by itself.
 
@@ -34,7 +34,8 @@ The zips don't update themselves; the repository does.
 
 - **Accounts:** a debrid service, such as Real-Debrid. This is how POV finds and plays sources.
 - **My Lists > MDBList: sign in.** Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
-- **Optional: a4kSubtitles** (`service.subtitles.a4ksubtitles`, from its own repository), for finding subtitles online and for downloads.
+- **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites. If a4kSubtitles is installed, Lumen copies the keys and the OpenSubtitles account set there the first time.
+  - OpenSubtitles with your account needs an app key registered for Lumen (opensubtitles.com, API consumers), entered in the same place. Until then, Lumen searches your account through a4kSubtitles, if it is installed.
 
 Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interface > Skin > Configure skin.
 
@@ -101,5 +102,6 @@ registers (it switches the add-on off and on).
   - XML: GPL-2.0, like Estuary, which it is based on (see `skin.lumen/LICENSE.txt`)
   - Fonts: Inter and Noto Mono, under the SIL Open Font License
 - **plugin.video.lumen:** MIT (see `plugin.video.lumen/LICENSE.txt`)
+  - The subtitle sites' API calls (`subsites.py`) follow a4kSubtitles' provider code, MIT, (c) 2020 newt-sc.
 
 POV, a4kSubtitles, MDBList and TMDb belong to their authors. Lumen uses them and does not include them.
