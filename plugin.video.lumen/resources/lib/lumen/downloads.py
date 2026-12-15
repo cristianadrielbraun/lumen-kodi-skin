@@ -653,7 +653,7 @@ def _cached_meta(media, tmdb_id):
 	from lumen import refresh
 	from lumen import lang
 	meta = refresh.store().read_meta()
-	hit = meta.get(lang.key('%s:%s' % (media, tmdb_id))) or meta.get('%s:%s' % (media, tmdb_id))
+	hit = meta.get(lang.key('%s:%s' % (media, tmdb_id), titled=True)) or meta.get('%s:%s' % (media, tmdb_id))
 	return hit['d'] if hit else {}
 
 

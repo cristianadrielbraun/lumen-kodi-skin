@@ -1306,7 +1306,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31911"
-msgid "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish."
+msgid "Lumen's menus and Kodi's. Titles and plots follow Metadata language."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -1850,4 +1850,24 @@ msgstr ""
 
 msgctxt "#31741"
 msgid "Same as Corners"
+msgstr ""
+
+msgctxt "#31742"
+msgid "Metadata language"
+msgstr ""
+
+msgctxt "#31743"
+msgid "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise."
+msgstr ""
+
+msgctxt "#31744"
+msgid "Same as Kodi"
+msgstr ""
+
+msgctxt "#31745"
+msgid "Titles in the original language"
+msgstr ""
+
+msgctxt "#31746"
+msgid "Movie and show titles as they were released (La casa de papel, Amélie); the rest stays in the metadata language. Titles in alphabets Lumen can't draw (Japanese, Korean, Chinese...) stay translated."
 msgstr ""

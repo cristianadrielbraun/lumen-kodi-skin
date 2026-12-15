@@ -113,6 +113,25 @@ def language():
 	_rpc('Settings.SetSettingValue', setting='locale.language', value=addon)  # Kodi reloads in it
 
 
+META_LANGUAGES = (('', None), ('en', 'English'), ('es-MX', 'Español (Latinoamérica)'), ('es-ES', 'Español (España)'))
+
+
+def meta_language():
+	"""Lumen settings > Metadata language: TMDb's titles, plots, genres and episode names in Kodi's language (empty)
+	or a fixed one (lang.META_SETTING). The service rebuilds the rows in it (servicemain, lang.signature())."""
+	from lumen import lang
+	now = lang.meta_setting()
+	labels = [name or t('Same as Kodi') for _, name in META_LANGUAGES]
+	ids = [i for i, _ in META_LANGUAGES]
+	choice = dialog.select(t('Metadata language'), labels, preselect=ids.index(now) if now in ids else 0)
+	if choice < 0 or ids[choice] == now:
+		return
+	if ids[choice]:
+		xbmc.executebuiltin('Skin.SetString(%s,%s)' % (lang.META_SETTING, ids[choice]))
+	else:
+		xbmc.executebuiltin('Skin.Reset(%s)' % lang.META_SETTING)
+
+
 def refresh_now():
 	"""Re-fetch every row from MDBList right away (the service does it every 6 hours)."""
 	from lumen.sources import RateLimited

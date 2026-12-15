@@ -299,6 +299,8 @@ ES = {
 	# Language (manager.language)
 	'Language': 'Idioma',
 	'(not installed)': '(no instalado)',
+	'Metadata language': 'Idioma de los metadatos',
+	'Same as Kodi': 'Igual que Kodi',
 	'Tabs': 'Pestañas',
 	'Posters, cards and panels': 'Pósters, tarjetas y paneles',
 	'Buttons and pills': 'Botones y píldoras',

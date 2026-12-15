@@ -127,16 +127,17 @@ class Fetcher:
 	# ---- metadata ------------------------------------------------------
 
 	def details(self, media, tmdb_id):
-		key = lang.key('%s:%s' % (media, tmdb_id))  # Spanish records are kept apart (switching back is instant)
+		key = lang.key('%s:%s' % (media, tmdb_id), titled=True)  # each language apart (switching back is instant)
 		hit = self.meta.get(key)
 		if hit and time.time() - hit['t'] < META_TTL:
 			return hit['d']
 		try:
+			logos = ORIGINAL_LOGOS if lang.originals() else 'es,en,null' if lang.spanish() else 'en,null'
 			if lang.spanish():  # English record + translations laid over it (lang.py)
 				d = lang.overlay(self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images,translations',
-				                           include_image_language='es,en,null'))
+				                           include_image_language=logos))
 			else:
-				d = self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images', include_image_language='en,null')
+				d = self.tmdb('/%s/%s' % (media, tmdb_id), language='en-US', append_to_response='images', include_image_language=logos)
 		except Exception as e:
 			self.log('tmdb %s failed: %s' % (key, e))
 			return hit['d'] if hit else None
@@ -459,7 +460,7 @@ def _short_date(date):
 		t = time.strptime(date, '%Y-%m-%d')
 	except ValueError:
 		return date
-	if lang.spanish():
+	if lang.ui_spanish():
 		return '%s %d %s' % (WEEKDAYS_ES[t.tm_wday], t.tm_mday, lang.MONTHS_ES[t.tm_mon - 1])
 	return '%s %d %s' % (time.strftime('%a', t), t.tm_mday, time.strftime('%b', t))
 
@@ -472,8 +473,19 @@ def _img(size, path):
 	return IMG + size + path if path else ''
 
 
-def _pick_logo(images):
+# Titles in the original language: the logos fetched with a record (TMDb sends only the languages asked for), so the
+# original title's own logo is there. Languages whose titles Lumen's font draws (lang.drawn)
+ORIGINAL_LOGOS = ('en,null,es,fr,de,it,pt,nl,sv,da,no,nb,fi,is,pl,cs,sk,sl,hr,sr,bs,hu,ro,bg,ru,uk,el,tr,ca,eu,gl,et,lv,lt,'
+                  'vi,id,ms,tl,sq,mk,af')
+
+
+def _pick_logo(images, original=None):
+	"""The title logo: in the metadata language, else English, else any. original: the original title is shown
+	(language code): its own logo, or one without language; none else (the text title, not a translated logo)."""
 	logos = (images or {}).get('logos') or []
+	if original:
+		own = [l for l in logos if l.get('iso_639_1') == original] or [l for l in logos if not l.get('iso_639_1')]
+		return _img(LOGO, own[0]['file_path']) if own else ''
 	en = []
 	if lang.spanish():  # a Spanish title wants a Spanish logo when there is one
 		en = [l for l in logos if l.get('iso_639_1') == 'es']
@@ -484,6 +496,7 @@ def _pick_logo(images):
 def _meta(media, d):
 	movie = media == 'movie'
 	date = d.get('release_date' if movie else 'first_air_date') or ''
+	original = lang.original_title(d, movie)
 	if movie:
 		runtime = d.get('runtime')
 	else:
@@ -491,7 +504,7 @@ def _meta(media, d):
 	return {
 		'media': media,
 		'tmdb_id': d['id'],
-		'title': d.get('title' if movie else 'name') or '',
+		'title': original or d.get('title' if movie else 'name') or '',
 		'year': int(date[:4]) if date[:4].isdigit() else 0,
 		'premiered': date,
 		'plot': d.get('overview') or '',
@@ -503,7 +516,7 @@ def _meta(media, d):
 		'seasons': d.get('number_of_seasons') or 0,
 		'poster': _img(POSTER, d.get('poster_path')),
 		'fanart': _img(FANART, d.get('backdrop_path')),
-		'clearlogo': _pick_logo(d.get('images')),
+		'clearlogo': _pick_logo(d.get('images'), (d.get('original_language') or 'xx') if original else None),
 		'collection': (d.get('belongs_to_collection') or {}).get('id') if movie else None,
 	}
 

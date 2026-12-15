@@ -186,7 +186,7 @@ def in_sentence(lang):
 	"""The language's name inside a sentence: lower case in Spanish ('Subtítulos en francés')."""
 	from lumen import lang as ui
 	name = shown(lang)
-	return name[:1].lower() + name[1:] if ui.spanish() else name
+	return name[:1].lower() + name[1:] if ui.ui_spanish() else name
 
 
 def _kodi_choice():

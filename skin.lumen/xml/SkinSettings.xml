@@ -50,6 +50,18 @@
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
+				<control type="button" id="863">
+					<label>$LOCALIZE[31742]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=meta_language)</onclick>
+					<label2>$VAR[LumenSetting863]</label2>
+				</control>
+				<control type="radiobutton" id="864">
+					<label>$LOCALIZE[31745]</label>
+					<include>DefaultSettingButton</include>
+					<selected>Skin.HasSetting(lumen_original_titles)</selected>
+					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
+				</control>
 				<control type="button" id="801">
 					<label>$LOCALIZE[31912]</label>
 					<include>DefaultSettingButton</include>

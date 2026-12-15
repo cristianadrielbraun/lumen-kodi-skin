@@ -33,7 +33,7 @@ def name(language):
 	from lumen import lang, probe
 	english = probe.LANGS.get(probe.LANGS2.get(language, language), '') or xbmc.convertLanguage(language, xbmc.ENGLISH_NAME) or language
 	shown = t(english)
-	return shown[:1].lower() + shown[1:] if lang.spanish() else shown
+	return shown[:1].lower() + shown[1:] if lang.ui_spanish() else shown
 
 
 def warn(play, source, missing):

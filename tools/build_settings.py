@@ -15,7 +15,7 @@ STRINGS = {
     'Lumen settings': 31905,
     "Lumen's settings. Kodi's own are under Settings in the gear menu.": 31906,
     'Language': 31910,
-    "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish.": 31911,
+    "Lumen's menus and Kodi's. Titles and plots follow Metadata language.": 31911,
     'Start on': 31912,
     'The page Lumen opens on when Kodi starts.': 31913,
     'Display mode': 31914,
@@ -119,6 +119,11 @@ STRINGS = {
     'Settings lists': 31739,
     'The highlight of setting rows and lists, and their on/off switches and sliders.': 31740,
     'Same as Corners': 31741,
+    'Metadata language': 31742,
+    "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise.": 31743,
+    'Same as Kodi': 31744,
+    'Titles in the original language': 31745,
+    "Movie and show titles as they were released (La casa de papel, Amélie); the rest stays in the metadata language. Titles in alphabets Lumen can't draw (Japanese, Korean, Chinese...) stay translated.": 31746,
 }
 
 
@@ -160,8 +165,15 @@ def label2(name, values, default, fmt):
 
 CATS = [
  (1, 'General', None, [
-  (800, 'action', 'Language', "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish.",
+  (800, 'action', 'Language', "Lumen's menus and Kodi's. Titles and plots follow Metadata language.",
      dict(onclick=PLUGIN % 'language', label2='$VAR[LumenLanguageName]')),
+  (863, 'action', 'Metadata language', "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise.",
+     dict(onclick=PLUGIN % 'meta_language', label2=[('String.IsEqual(Skin.String(lumen_meta_lang),en)', 'English'),
+                                                  ('String.IsEqual(Skin.String(lumen_meta_lang),es-MX)', 'Español (Latinoamérica)'),
+                                                  ('String.IsEqual(Skin.String(lumen_meta_lang),es-ES)', 'Español (España)'),
+                                                  ('String.IsEmpty(Skin.String(lumen_meta_lang))', loc('Same as Kodi'))])),
+  (864, 'toggle', 'Titles in the original language', "Movie and show titles as they were released (La casa de papel, Amélie); the rest stays in the metadata language. Titles in alphabets Lumen can't draw (Japanese, Korean, Chinese...) stay translated.",
+     dict(name='lumen_original_titles')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
      dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
   (802, 'action', 'Display mode', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.',

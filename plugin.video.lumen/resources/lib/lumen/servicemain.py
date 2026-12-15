@@ -350,7 +350,7 @@ class Service(xbmc.Monitor):
 				backstop.sync()
 			except Exception as e:
 				refresh.log('back keymap: %s' % e, xbmc.LOGWARNING)
-			language = lang.code()
+			language = lang.signature()  # metadata language, Kodi's, original titles
 			if self.language is None:  # what the rows on disk were built in (en-US before languages existed)
 				try:
 					with open(os.path.join(refresh.PROFILE, 'rows_language')) as f:
@@ -358,7 +358,7 @@ class Service(xbmc.Monitor):
 				except OSError:
 					self.language = 'en-US'
 			if language != self.language and not self.player.isPlaying():
-				# Kodi's language changed (Settings > Interface > Regional): titles now, then every row in it
+				# Kodi's language, the metadata language or original titles changed: titles now, then every row
 				self.language = language
 				refresh.log('language now %s: rebuilding every row' % language)
 				refresh.publish()

@@ -1,12 +1,16 @@
-"""Language: Lumen follows Kodi's interface language (Settings > Interface > Regional > Language).
+"""Languages: Lumen's own text follows Kodi's interface language (Settings > Interface > Regional > Language); the
+metadata follows Lumen settings > General > Metadata language, Kodi's language unless set.
 
-Spanish Kodi (resource.language.es_*) turns two things Spanish:
+  - Lumen's own interface text, through t('English text'): Spanish Kodi (resource.language.es_*) looks it up in es.py
+    by the English string itself, and falls back to the English when missing. Format after translating:
+    t('%d titles') % n. The skin's own strings live in skin.lumen/language/*/strings.po (Kodi picks them by its
+    language). ui_spanish() and date() go with it.
   - TMDb metadata: titles, plots, taglines, genres, episode names. English stays the base record (it is always
-    complete); the Spanish text is laid over it field by field, Latin American first, then Spain, so a title
-    without a translation simply stays English.
-  - Lumen's own interface text, through t('English text'): the Spanish is looked up in es.py by the English
-    string itself, and falls back to the English when missing. Format after translating: t('%d titles') % n.
-The skin's own strings live in skin.lumen/language/*/strings.po (Kodi picks them by the same setting).
+    complete); in Spanish the translation is laid over it field by field, Latin American first, then Spain, or the
+    other way round, so a title without a translation simply stays English. chain(), spanish(), code(), key(),
+    overlay() and genre() go with it.
+  - Titles in the original language (a skin bool): a movie's or show's title as TMDb has it originally, the rest in
+    the metadata language, unless Lumen's font can't draw it (title()).
 """
 import json
 import re
@@ -14,6 +18,9 @@ import time
 
 _state = {'checked': 0, 'chain': ()}
 RECHECK = 30  # seconds: the service is long-lived and the user may switch Kodi's language meanwhile
+META_SETTING = 'lumen_meta_lang'  # skin string: empty (Kodi's language), en, es-MX, es-ES
+ORIGINAL_SETTING = 'lumen_original_titles'  # skin bool
+CHAINS = {'en': (), 'es-MX': ('es-MX', 'es-ES'), 'es-ES': ('es-ES', 'es-MX')}
 
 
 def _kodi_language():
@@ -26,8 +33,16 @@ def _kodi_language():
 		return ''
 
 
-def chain():
-	"""TMDb languages to lay over the English record, best first: () for English."""
+def _skin(info):
+	try:
+		import xbmc
+		return xbmc.getInfoLabel(info)
+	except Exception:
+		return ''
+
+
+def ui_chain():
+	"""Kodi's language as TMDb languages, best first: () for English (and any language Lumen isn't translated into)."""
 	now = time.time()
 	if now - _state['checked'] > RECHECK:
 		addon = _kodi_language()  # e.g. resource.language.es_mx
@@ -40,7 +55,25 @@ def chain():
 	return _state['chain']
 
 
+def ui_spanish():
+	"""Lumen's own text in Spanish (Kodi's language)."""
+	return bool(ui_chain())
+
+
+def meta_setting():
+	value = _skin('Skin.String(%s)' % META_SETTING)
+	return value if value in CHAINS else ''
+
+
+def chain():
+	"""TMDb languages to lay over the English record, best first: () for English. Lumen's Metadata language, or
+	Kodi's."""
+	value = meta_setting()
+	return CHAINS[value] if value else ui_chain()
+
+
 def spanish():
+	"""Metadata in Spanish."""
 	return bool(chain())
 
 
@@ -49,9 +82,63 @@ def code():
 	return chain()[0] if chain() else 'en-US'
 
 
-def key(base):
-	"""Cache key for language-dependent records: English records keep their old keys."""
-	return base + ('|' + chain()[0] if chain() else '')
+def key(base, titled=False):
+	"""Cache key for language-dependent records: English records keep their old keys. titled: records whose title
+	follows Titles in the original language."""
+	return base + ('|' + chain()[0] if chain() else '') + ('|orig' if titled and originals() else '')
+
+
+def signature():
+	"""What the rows on disk depend on (servicemain rebuilds them when it changes): the metadata language, Kodi's
+	when it differs (row names), original titles. The plain case stays the language code alone ('en-US', 'es-MX')."""
+	sig = code()
+	ui = ui_chain()[0] if ui_chain() else 'en-US'
+	if ui != sig:
+		sig += '.ui-' + ui
+	return sig + ('.orig' if originals() else '')
+
+
+# ---- original titles --------------------------------------------------------
+
+def originals():
+	return _cond('Skin.HasSetting(%s)' % ORIGINAL_SETTING)
+
+
+def _cond(condition):
+	try:
+		import xbmc
+		return xbmc.getCondVisibility(condition)
+	except Exception:
+		return False
+
+
+_drawn = []
+
+
+def drawn(text):
+	"""Lumen's font draws every character of text (fontchars.py: Kodi has no fallback font, a missing one shows as a
+	box). Latin with its extensions, Greek, Cyrillic: yes. Japanese, Korean, Chinese, Thai, Hindi, Arabic: no."""
+	if not _drawn:
+		from lumen.fontchars import RANGES
+		for part in ''.join(RANGES).split(','):
+			a, _, b = part.partition('-')
+			_drawn.append((int(a, 16), int(b or a, 16)))
+	import bisect
+	starts = [a for a, _ in _drawn]
+	for c in text:
+		i = bisect.bisect_right(starts, ord(c)) - 1
+		if i < 0 or ord(c) > _drawn[i][1]:
+			return False
+	return True
+
+
+def original_title(d, movie):
+	"""The original title to show in place of the translated one, or '' (setting off, none, or not drawable)."""
+	if not originals():
+		return ''
+	import unicodedata
+	value = unicodedata.normalize('NFC', (d.get('original_title' if movie else 'original_name') or '').strip())
+	return value if value and drawn(value) else ''
 
 
 # ---- metadata -------------------------------------------------------------
@@ -73,6 +160,10 @@ def overlay(d, fields=('title', 'name', 'overview', 'tagline')):
 		else:
 			if f == 'tagline':  # a lone English line under Spanish text looks broken; no tagline reads fine
 				d[f] = ''
+			elif f in ('title', 'name') and (d.get('original_language') or '') == chain()[0][:2]:
+				# a Spanish-language title has no Spanish translation (TMDb leaves it empty): its own title, not the
+				# English one (La casa de papel, not Money Heist)
+				d[f] = d.get('original_' + f) or d.get(f)
 	if d.get('genres'):
 		d['genres'] = [dict(g, name=genre(g.get('id'), g.get('name'))) for g in d['genres']]
 	return d
@@ -118,7 +209,7 @@ def date(iso, long=True):
 		t = time.strptime(iso, '%Y-%m-%d')
 	except (TypeError, ValueError):
 		return iso or ''
-	month = MONTHS_ES[t.tm_mon - 1] if chain() else time.strftime('%b', t)
+	month = MONTHS_ES[t.tm_mon - 1] if ui_chain() else time.strftime('%b', t)
 	return ('%d %s %d' % (t.tm_mday, month, t.tm_year)) if long else ('%d %s' % (t.tm_mday, month))
 
 
@@ -126,7 +217,7 @@ def date(iso, long=True):
 
 def t(text):
 	"""Lumen's interface text in Kodi's language (Spanish from es.py, by the English string; English otherwise)."""
-	if not text or not chain():
+	if not text or not ui_chain():
 		return text
 	from lumen.es import ES
 	return ES.get(text, text)
