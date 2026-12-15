@@ -43,7 +43,22 @@ SPAIN = re.compile(r'\b(vosotr[oa]s|vuestr[oa]s?|os|sois|vais|\w+[áé]is|vale|c
                    r'ordenador|gilipollas|joder|hostias?|cabread[oa]s?|t[ií][oa]s?|mola|guay)\b', re.I)
 LATAM = re.compile(r'\b(ustedes|carros?|celular|manej(?:ar|a|o|as|é|ó)|ahorita|lentes|jugo|departamento|platicar|'
                    r'computadora|enojad[oa]s?|rentar|cuadras?|chamaco|plata|chévere)\b', re.I)
-CLASSIFIER = 3  # bump when classify() changes: subtitles already fetched are re-sorted and renamed (no downloads)
+# Portuguese: Brazil's and Portugal's forms (the progressive "estou fazendo" / "estou a fazer"; ô/ê or ó/é before m or
+# n: econômico / económico, gênero / género; words only one uses)
+BRAZIL = re.compile(r'\b(?:estou|está|estava|estamos|estão|estavam|esteve|ficou|fica|fico|vou|vai|vamos|continua|continuo|'
+                    r'anda|andava)\s+\w+[aeiô]ndo\b|\b\w*[êô][mn][aeiouí]\w*|\b(?:ônibus|trem|celular|geladeira|banheiro|'
+                    r'xícara|sorvete|suco|cadê|garot[oa]s?|moleque|bebês?|vocês?|né)\b', re.I)
+PORTUGAL = re.compile(r'\b(?:estou|está|estás|estava|estavas|estamos|estão|estavam|esteve|ficou|fica|fico|continua|'
+                      r'continuo|anda|andava)\s+a\s+\w+[aei]r\b|\b\w*[éó][mn][aeiouí]\w*|\b(?:comboio|telemóvel|'
+                      r'frigorífico|autocarro|chávena|sumo|miúd[oa]s?|raparigas?|fixe|facto|contacto|exacto|actor|acção|'
+                      r'direcção|óptimo|objectivo|projecto|pequeno-almoço|bebés?|estás|tens|podes|queres|sabes|vens|fazes)\b', re.I)
+# Chinese: common characters written differently in Simplified and Traditional (这 / 這, 们 / 們...)
+HANS = re.compile('[这们个说时为会来对国没还么过发现开问让东车门见长头话爱无样种电动实应当听进点关经给记谁吗认识请谢钱买卖难边'
+                  '远将从气马鸡乐欢亲鱼学写总带万与云爷妈觉战杀枪张闻际业体处务华报声变结极坏够层岁]')
+HANT = re.compile('[這們個說時為會來對國沒還麼過發現開問讓東車門見長頭話愛無樣種電動實應當聽進點關經給記誰嗎認識請謝錢買賣難邊'
+                  '遠將從氣馬雞樂歡親魚學寫總帶萬與雲爺媽覺戰殺槍張聞際業體處務華報聲變結極壞夠層歲]')
+CJK = re.compile('[一-鿿]')
+CLASSIFIER = 4  # bump when classify() changes: subtitles already fetched are re-sorted and renamed (no downloads)
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -69,19 +84,37 @@ def read_marker(video, lang=None):
 
 
 def classify(text, name, lang=None):
-	"""'latam' | 'spain' | 'unknown' from the subtitle's words; the release name only breaks ties. Spanish only:
-	any other language is 'unknown'."""
-	if _lang(lang)['name'] != 'Spanish':
+	"""Which variant a subtitle is from its text ('latam' | 'spain', 'br' | 'pt', 'hans' | 'hant'); the release name
+	only breaks ties. 'unknown' when it can't tell, and for a language with one variant."""
+	lang = _lang(lang)
+	family = lang.get('family')
+	if family == 'Spanish':
+		spain, latam = len(SPAIN.findall(text)), len(LATAM.findall(text))
+		if spain >= 6 and spain >= 3 * max(latam, 1):
+			return 'spain'
+		if latam >= 2 and latam >= 2 * spain:
+			return 'latam'
+		if LATAM_HINT.search(name or '') and spain < 6:
+			return 'latam'
+		if SPAIN_HINT.search(name or '') and latam < 2:
+			return 'spain'
 		return 'unknown'
-	spain, latam = len(SPAIN.findall(text)), len(LATAM.findall(text))
-	if spain >= 6 and spain >= 3 * max(latam, 1):
-		return 'spain'
-	if latam >= 2 and latam >= 2 * spain:
-		return 'latam'
-	if LATAM_HINT.search(name or '') and spain < 6:
-		return 'latam'
-	if SPAIN_HINT.search(name or '') and latam < 2:
-		return 'spain'
+	if family == 'Portuguese':
+		(a, b), least, ratio = (len(BRAZIL.findall(text)), len(PORTUGAL.findall(text))), 8, 3
+	elif family == 'Chinese':
+		(a, b), least, ratio = (len(HANS.findall(text)), len(HANT.findall(text))), 20, 4
+	else:
+		return 'unknown'
+	first, second = sublang.FAMILIES[family]['kinds']
+	if a >= least and a >= ratio * max(b, 1):
+		return first
+	if b >= least and b >= ratio * max(a, 1):
+		return second
+	hints = sublang.FAMILIES[family]['hint']
+	if hints[first].search(name or '') and b < least:
+		return first
+	if hints[second].search(name or '') and a < least:
+		return second
 	return 'unknown'
 
 
@@ -163,8 +196,26 @@ def embedded(path, lang=None):
 	return kinds
 
 
-def _decode(raw):
-	for enc in ('utf-8-sig', 'cp1252', 'latin-1'):
+def _decode(raw, lang=None):
+	"""(text, encoding) of a subtitle file: UTF-8; Chinese ones may be GB (Simplified) or Big5 (Traditional): the
+	one that gives the most Chinese characters; else Western."""
+	try:
+		return raw.decode('utf-8-sig'), 'utf-8-sig'
+	except UnicodeDecodeError:
+		pass
+	if (lang or {}).get('family') == 'Chinese':
+		best = None
+		for enc in ('gb18030', 'big5hkscs'):
+			try:
+				text = raw.decode(enc)
+			except UnicodeDecodeError:
+				continue
+			score = len(HANS.findall(text)) + len(HANT.findall(text)) + len(CJK.findall(text)) // 10
+			if best is None or score > best[0]:
+				best = (score, text, enc)
+		if best:
+			return best[1], best[2]
+	for enc in ('cp1252', 'latin-1'):
 		try:
 			return raw.decode(enc), enc
 		except UnicodeDecodeError:
@@ -325,7 +376,7 @@ def download(api, row, tag, seen=None, lang=None):
 		return None
 	with open(path, 'rb') as f:
 		raw = f.read()
-	text, _ = _decode(raw)
+	text, _ = _decode(raw, lang)
 	if len(text) < 2000 or text.strip()[:1] in ('<', '{'):  # an error page or an empty file
 		log('%s: %s gave no subtitle (%d chars: %r)' % (tag, row['service_name'], len(text), text[:60]), xbmc.LOGWARNING)
 		return None
@@ -337,8 +388,9 @@ def download(api, row, tag, seen=None, lang=None):
 		seen.add(digest)
 	ext = os.path.splitext(path)[1].lower() or '.srt'
 	kind = classify(text, row.get('name'), lang)
-	if kind == 'unknown' and row.get('variant') in ('latam', 'spain'):  # the site said which (subsites.py)
-		kind = row['variant']
+	said = row.get('variant') or row.get('tagged')  # the site's data, else a language code in the file name
+	if kind == 'unknown' and said and said != 'unknown':  # (subsites.py)
+		kind = said
 	return {'kind': kind, 'sync': row.get('sync') == 'true', 'text': text,
 	        'ext': ext if ext in ('.srt', '.ass', '.ssa', '.sub', '.vtt') else '.srt',
 	        'service': row['service_name'], 'name': row.get('name') or ''}
@@ -399,12 +451,12 @@ def write(video, kept, first_default=True, lang=None):
 		except OSError:
 			pass
 	details, counts = [], {}
-	label = {'latam': 'Latino', 'unknown': 'Spanish', 'spain': 'Spain'} if lang['name'] == 'Spanish' else {'unknown': lang['name']}
 	for i, k in enumerate(kept):
-		counts[k['kind']] = counts.get(k['kind'], 0) + 1
-		name = '%s %d%s' % (label.get(k['kind'], lang['name']), counts[k['kind']], ' synced' if k['sync'] else '')
+		counts[k['kind']] = counts.get(k['kind'], 0) + 1  # "Latino 1", "Brasil 1", "Simplified 1" (sublang.FAMILIES)
+		name = '%s %d%s' % (sublang.kind_word(k['kind'], lang), counts[k['kind']], ' synced' if k['sync'] else '')
 		name = re.sub(r'[\\/:*?"<>|.]', ' ', name)
-		path = '%s.%s.%s%s%s' % (base, name, lang['file'], '.default' if i == 0 and first_default else '', k['ext'])
+		path = '%s.%s.%s%s%s' % (base, name, sublang.kind_file(k['kind'], lang), '.default' if i == 0 and first_default else '',
+		                          k['ext'])
 		with open(path + '.tmp', 'w', encoding='utf-8') as f:
 			f.write(k['text'])
 		os.replace(path + '.tmp', path)
@@ -464,7 +516,7 @@ def retry(params):
 
 
 def _kind_of(name):
-	return 'latam' if '.Latino ' in name else 'spain' if '.Spain ' in name else 'unknown'
+	return next((k for w, k in sublang.WORD_KIND.items() if '.%s ' % w in name), 'unknown')
 
 
 def reclassify(video):
@@ -604,11 +656,15 @@ def label(e):
 		return t('Subtitles: searching…')
 	lang = _entry_lang(e)
 	if lang['name'] == 'Spanish':
-		names = {'latam': t('%d Latino'), 'spain': t('%d Spain'), 'unknown': t('%d Spanish')}
+		names = {k: t('%d Spanish') for k in sublang.KINDS}
+		names.update(latam=t('%d Latino'), spain=t('%d Spain'))
+	elif lang.get('family'):  # "2 Brasil · 1 Portuguese", "1 Simplified"
+		names = {k: '%d ' + t(sublang.kind_word(k, lang)).replace('%', '%%') for k in sublang.KINDS}
 	else:
-		names = {k: '%d ' + sublang.shown(lang).replace('%', '%%') for k in ('latam', 'spain', 'unknown')}
+		names = {k: '%d ' + sublang.shown(lang).replace('%', '%%') for k in sublang.KINDS}
 	parts = []
-	for kind in ('latam', 'unknown', 'spain'):
+	order = sublang.rank(lang)
+	for kind in sorted(sublang.KINDS, key=lambda k: order[k]):
 		n = sum(1 for d in e['subs'] if d['kind'] == kind)
 		if n:
 			parts.append(names[kind] % n)
@@ -685,7 +741,7 @@ def _tick_job(job, video):
 	if not sublang.current():  # Kodi's Original language, not known for this title
 		return False
 	marker = read_marker(video)
-	if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER and _lang()['name'] == 'Spanish':
+	if marker and not marker.get('force') and marker.get('classifier', 1) < CLASSIFIER and _lang().get('family'):
 		try:
 			reclassify(video)
 		except Exception as e:

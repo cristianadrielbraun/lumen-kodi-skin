@@ -327,23 +327,24 @@ def in_language(t, lg=None):
 	return sublang.matches(t['ietf'], t['name'], lg) or sublang.matches(t['lang'], '', lg)
 
 
-KIND_WORD = {'latam': 'Latino', 'spain': 'Spain', 'unknown': 'Spanish'}
-
-
 def spanish_kind(t):
-	"""'Latino' | 'Spain' | 'Spanish' (Spanish tracks)."""
-	return KIND_WORD[sublang.kind(t['ietf'], t['name'], sublang.make(sublang.LATAM))]
+	"""'Latino' | 'Spain' | 'Spanish' (Spanish tracks: the audio's label)."""
+	es = sublang.make(sublang.LATAM)
+	return sublang.kind_word(sublang.kind(t['ietf'], t['name'], es), es)
 
 
 def track_kind(t, lg=None):
-	"""What to call a track in the subtitle language: Latino / Spain / Spanish, or the language's name."""
+	"""What to call a track in the subtitle language: its variant's word (Latino / Spain / Spanish, Brasil /
+	Portugal / Portuguese, Simplified / Traditional / Chinese: sublang.FAMILIES), or the language's name."""
 	lg = lg or _lang()
-	return spanish_kind(t) if lg['name'] == 'Spanish' else sublang.shown(lg)
+	if lg.get('family'):
+		return sublang.kind_word(sublang.kind(t['ietf'], t['name'], lg), lg)
+	return sublang.shown(lg)
 
 
 def _name(lg):
-	"""The language in a sentence: Spanish (its two kinds are listed apart), else as Kodi names it."""
-	return sublang.in_sentence(sublang.make('Spanish') if lg['name'] == 'Spanish' else lg)
+	"""The language in a sentence: a family's plain name (its variants are listed apart), else as Kodi names it."""
+	return sublang.in_sentence(sublang.make(lg['family']) if lg.get('family') else lg)
 
 
 def is_forced(t):
@@ -396,7 +397,7 @@ def facts(all_tracks):
 	if full:
 		state = 'yes'
 		heading = lang.t('Subtitles in %s') % name
-		if lg['name'] == 'Spanish' and kinds != ['Spanish']:
+		if lg.get('family') and kinds != [sublang.kind_word('unknown', lg)]:
 			heading = '%s: %s' % (heading, ', '.join(lang.t(k) for k in kinds))
 	elif mine:
 		state, heading = 'forced', lang.t('Only forced subtitles in %s') % name

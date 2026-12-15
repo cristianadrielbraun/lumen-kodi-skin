@@ -1362,7 +1362,7 @@
 				<label>$INFO[ListItem.Property(l2)]</label>
 			</control>
 			<control type="label">
-				<left>752</left>
+				<left>744</left>
 				<top>16</top>
 				<width>150</width>
 				<height>38</height>
@@ -1372,7 +1372,7 @@
 				<label>$INFO[ListItem.Property(size)]</label>
 			</control>
 			<control type="label">
-				<left>732</left>
+				<left>724</left>
 				<top>56</top>
 				<width>170</width>
 				<height>28</height>
@@ -1394,7 +1394,7 @@
 					<control type="image">
 						<width>50</width>
 						<height>34</height>
-						<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
+						<texture border="17" colordiffuse="$PARAM[chip]">lumen/disc34.png</texture>
 					</control>
 					<control type="label">
 						<width>50</width>
@@ -1412,7 +1412,7 @@
 					<control type="image">
 						<width>50</width>
 						<height>34</height>
-						<texture border="9" colordiffuse="$PARAM[ring]">lumen/chip9_ring.png</texture>
+						<texture border="17" colordiffuse="$PARAM[ring]">lumen/ring34.png</texture>
 					</control>
 					<control type="label">
 						<width>50</width>
@@ -1424,9 +1424,9 @@
 						<label>$INFO[Window(Home).Property(lumen.subs.code)]</label>
 					</control>
 					<control type="image">
-						<left>9</left>
+						<left>12</left>
 						<top>16</top>
-						<width>32</width>
+						<width>26</width>
 						<height>2</height>
 						<texture colordiffuse="$PARAM[ring]">lumen/white.png</texture>
 						<visible>String.IsEqual(ListItem.Property(es),no)</visible>
@@ -1434,17 +1434,17 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>906</left>
+				<left>898</left>
 				<top>33</top>
 				<control type="group">
 					<visible>String.IsEqual(ListItem.Property(es),yes) + String.IsEqual(ListItem.Property(es_code),LATAM)</visible>
 					<control type="image">
-						<width>78</width>
+						<width>86</width>
 						<height>34</height>
-						<texture border="9" colordiffuse="$PARAM[chip]">lumen/chip9.png</texture>
+						<texture border="17" colordiffuse="$PARAM[chip]">lumen/disc34.png</texture>
 					</control>
 					<control type="label">
-						<width>78</width>
+						<width>86</width>
 						<height>34</height>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1457,12 +1457,12 @@
 					<visible>[String.IsEqual(ListItem.Property(es),no) | String.IsEqual(ListItem.Property(es),checking)] + String.IsEqual(Window(Home).Property(lumen.subs.code),LATAM)</visible>
 					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual(ListItem.Property(es),checking)">Conditional</animation>
 					<control type="image">
-						<width>78</width>
+						<width>86</width>
 						<height>34</height>
-						<texture border="9" colordiffuse="$PARAM[ring]">lumen/chip9_ring.png</texture>
+						<texture border="17" colordiffuse="$PARAM[ring]">lumen/ring34.png</texture>
 					</control>
 					<control type="label">
-						<width>78</width>
+						<width>86</width>
 						<height>34</height>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1471,7 +1471,7 @@
 						<label>$INFO[Window(Home).Property(lumen.subs.code)]</label>
 					</control>
 					<control type="image">
-						<left>9</left>
+						<left>13</left>
 						<top>16</top>
 						<width>60</width>
 						<height>2</height>

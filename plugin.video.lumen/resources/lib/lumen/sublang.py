@@ -4,16 +4,21 @@ One language for everything Lumen does with subtitles: the track it turns on at 
 search online for streams (streamsubs.py), the subtitles fetched for downloads (subs.py), the source list's check of
 what a file has inside (probe.py) and the language chips.
 
-The choices are Kodi's own list of languages (the one under Settings > Player > Language), with Spanish split in two:
-Latin American and Spain. Kodi only has "Spanish" (and "Spanish (Mexico)"), and the two read differently; subtitle
-sites call both "Spanish", so Lumen tells them apart by the text (subs.classify) and by the track's tag or name.
+The choices are Kodi's own list of languages (the one under Settings > Player > Language), with Spanish split in two,
+Latin American and Spain (Kodi only has "Spanish" and "Spanish (Mexico)"), and Chinese in two, Simplified and
+Traditional characters (Kodi has one "Chinese"). Kodi already lists Portuguese twice, Brazil and Portugal.
+
+Those three are families (FAMILIES): two variants ("kinds") each, which read differently, plus 'unknown' (in the
+language, which variant unsaid). A subtitle or a track of the family counts as being in the language; the chosen
+variant comes first (rank()), then an unknown one, then the other. A kind is told by the track's tag or name (kind()),
+by what a subtitle site's data says (subsites.py), and by the text (subs.classify).
 "Follow Kodi's setting" takes Kodi's preferred subtitle language instead. Kodi's "Original language" means the
 title's own (TMDb, tracks.original_language): English subtitles for Slow Horses, Japanese for an anime. That depends
 on the title, so Lumen has to know which one: the video playing (Window(Home).Property(lumen.playing)), or the one a
 piece of work is about (title(): the source list, a download's subtitles). With none, there is no language.
 
-Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'kodi', or a Kodi language name ('French',
-'Portuguese (Brazil)'). The older bool lumen_subs_spain (Preferred Spanish: Spain) still counts while it is unset.
+Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'zh-Hans', 'zh-Hant', 'kodi', or a Kodi
+language name ('French', 'Portuguese (Brazil)'). The older bool lumen_subs_spain (Preferred Spanish: Spain) still counts while it is unset.
 """
 import json
 import re
@@ -24,6 +29,7 @@ import xbmc
 SETTING = 'lumen_subs_lang'
 LABEL_SETTING = 'lumen_subs_lang_label'  # what the settings page shows
 LATAM, SPAIN, KODI = 'es-419', 'es-ES', 'kodi'
+CHS, CHT = 'zh-Hans', 'zh-Hant'  # Chinese in Simplified / Traditional characters
 ORIGINAL = 'original'  # Kodi's setting: the title's original language
 ISO1_FIX = {'cn': 'zh'}  # TMDb's Cantonese
 DEFAULT = LATAM
@@ -43,12 +49,13 @@ NATIVE = {
 	'Danish': ('Dansk',), 'Norwegian': ('Norsk',), 'Finnish': ('Suomi',), 'Russian': ('Русский',),
 	'Ukrainian': ('Українська',), 'Bulgarian': ('Български',), 'Serbian': ('Srpski', 'Српски'), 'Croatian': ('Hrvatski',),
 	'Slovenian': ('Slovenščina',), 'Arabic': ('العربية',), 'Hebrew': ('עברית',), 'Persian': ('فارسی', 'Farsi'),
-	'Hindi': ('हिन्दी',), 'Chinese': ('中文', 'Mandarin', 'Cantonese'), 'Japanese': ('日本語',), 'Korean': ('한국어',),
+	'Hindi': ('हिन्दी',), 'Chinese': ('中文', '简体', '繁體', '繁体', '簡體', '國語', '粵語', 'Mandarin', 'Cantonese'), 'Japanese': ('日本語',), 'Korean': ('한국어',),
 	'Thai': ('ไทย',), 'Vietnamese': ('Tiếng Việt',), 'Indonesian': ('Bahasa Indonesia',), 'Malay': ('Bahasa Melayu',),
 	'Catalan': ('Català', 'Catala'), 'Basque': ('Euskara',), 'Galician': ('Galego',), 'Estonian': ('Eesti',),
 	'Latvian': ('Latviešu',), 'Lithuanian': ('Lietuvių',), 'Icelandic': ('Íslenska',),
 }
-EXTRA_CODES = {'Portuguese (Brazil)': ('pob', 'pb', 'pt-br'), 'Portuguese': ('pt-pt',), 'Chinese': ('cmn', 'yue', 'zh-cn', 'zh-tw', 'zh-hans', 'zh-hant'),
+EXTRA_CODES = {'Portuguese (Brazil)': ('pob', 'pb', 'pt-br'), 'Portuguese': ('pt-pt',),
+               'Chinese': ('cmn', 'yue', 'zh-cn', 'zh-tw', 'zh-hk', 'zh-sg', 'zh-mo', 'zh-hans', 'zh-hant', 'chs', 'cht', 'zht', 'zhe'),
                'Spanish': ('esp', 'es-419', 'es-es', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve'),
                'Norwegian': ('nob', 'nno', 'nb', 'nn')}
 FILE_CODE = {'Portuguese (Brazil)': 'pob'}  # the token Kodi reads in "<video>.<name>.<code>.srt"
@@ -59,10 +66,42 @@ FALLBACK = ('Arabic', 'Chinese', 'Czech', 'Danish', 'Dutch', 'English', 'Finnish
             'Hindi', 'Hungarian', 'Indonesian', 'Italian', 'Japanese', 'Korean', 'Norwegian', 'Polish', 'Portuguese',
             'Portuguese (Brazil)', 'Romanian', 'Russian', 'Swedish', 'Thai', 'Turkish', 'Ukrainian', 'Vietnamese')
 
-# Spanish only: Latin American and Spain told apart by a track's tag or name, or a release name
+# the variants told apart by a track's tag or name, or a release name
 SPAIN_HINT = re.compile(r'castellano|espa[nñ]a|\bspain\b|\bcast\b|\bspa\b', re.I)
 LATAM_HINT = re.compile(r'latin|latam|\blat\b|latino|es[-_]?419|m[eé]xic|neutral', re.I)
 LATAM_TAGS = ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve')
+BR_HINT = re.compile(r'brazil|brasil|pt[-_ .]?br\b|\bpob\b', re.I)
+PT_HINT = re.compile(r'portugal|europeu|european|pt[-_ .]pt\b', re.I)
+HANS_HINT = re.compile(r'简|simplified|\bchs\b|zh[-_ .]?(cn|hans|sg)\b', re.I)
+HANT_HINT = re.compile(r'繁|traditional|\bcht\b|big5|zh[-_ .]?(tw|hant|hk)\b', re.I)
+
+# the languages with two variants. chip: the source list's and the panel's pill; name: a subtitle's name in Kodi's
+# list; word: in a download's subtitle file names and the source list's checks (probe.py)
+FAMILIES = {
+	'Spanish': {'kinds': ('latam', 'spain'), 'keys': {'latam': LATAM, 'spain': SPAIN}, 'names': ('Spanish',),
+	            'chip': {'latam': 'LATAM', 'spain': 'ESP', 'unknown': 'ES'},
+	            'name': {'latam': 'Latino', 'spain': 'Castellano', 'unknown': 'Español'},
+	            'word': {'latam': 'Latino', 'spain': 'Spain', 'unknown': 'Spanish'},
+	            'tags': {'latam': LATAM_TAGS, 'spain': ('es-es',)}, 'hint': {'latam': LATAM_HINT, 'spain': SPAIN_HINT}},
+	'Portuguese': {'kinds': ('br', 'pt'), 'keys': {'br': 'Portuguese (Brazil)', 'pt': 'Portuguese'},
+	               'names': ('Portuguese', 'Portuguese (Brazil)'),
+	               'chip': {'br': 'BR', 'pt': 'PT', 'unknown': 'POR'},
+	               'name': {'br': 'Português (Brasil)', 'pt': 'Português (Portugal)', 'unknown': 'Português'},
+	               'word': {'br': 'Brasil', 'pt': 'Portugal', 'unknown': 'Portuguese'},
+	               'tags': {'br': ('pt-br', 'pob', 'pb'), 'pt': ('pt-pt',)}, 'hint': {'br': BR_HINT, 'pt': PT_HINT}},
+	'Chinese': {'kinds': ('hans', 'hant'), 'keys': {'hans': CHS, 'hant': CHT}, 'names': ('Chinese',),
+	            'chip': {'hans': 'SC', 'hant': 'TC', 'unknown': 'ZH'},
+	            # (not 简体中文: Lumen's font has no Chinese characters, and Kodi falls back to none)
+	            'name': {'hans': 'Chinese (Simplified)', 'hant': 'Chinese (Traditional)', 'unknown': 'Chinese'},
+	            'word': {'hans': 'Simplified', 'hant': 'Traditional', 'unknown': 'Chinese'},
+	            'tags': {'hans': ('zh-hans', 'zh-cn', 'zh-sg', 'chs'), 'hant': ('zh-hant', 'zh-tw', 'zh-hk', 'zh-mo', 'cht', 'zht')},
+	            'hint': {'hans': HANS_HINT, 'hant': HANT_HINT}},
+}
+VARIANT_OF = {key: (fam, kind) for fam, f in FAMILIES.items() for kind, key in f['keys'].items()}
+LABELS = {LATAM: 'Spanish (Latin America)', SPAIN: 'Spanish (Spain)', CHS: 'Chinese (Simplified)', CHT: 'Chinese (Traditional)'}
+KINDS = ('unknown',) + tuple(k for f in FAMILIES.values() for k in f['kinds'])
+# a check's words back to kinds (probe.py; older checks: Latino / Spain / Spanish)
+WORD_KIND = {w: k for f in FAMILIES.values() for k, w in f['word'].items()}
 
 _cache = {'t': 0, 'kodi': None, 'names': None, 'made': {}, 'orig': {}}
 _title = {'now': None}  # (media, tmdb) this process works on (title()), before the video playing
@@ -100,29 +139,41 @@ def _codes(name):
 			if code in ALT:
 				codes.add(ALT[code])
 	codes.update(EXTRA_CODES.get(name, ()))
-	if name == 'Portuguese (Brazil)':
-		codes -= {'pt', 'por'}  # those are Portugal's (or unsaid): a Brazilian track says so
 	return codes
 
 
+def family_of(name):
+	"""The family (FAMILIES) a setting value or a language name belongs to, or None."""
+	if name in VARIANT_OF:
+		return VARIANT_OF[name][0]
+	return next((f for f, d in FAMILIES.items() if name in d['names']), None)
+
+
 def make(key):
-	"""The language for a setting value: {key, name, iso1, codes, variant, label (English, as Kodi names languages),
-	file, short, words}."""
-	if key in (LATAM, SPAIN):
-		name, variant = 'Spanish', 'latam' if key == LATAM else 'spain'
-		label = 'Spanish (Latin America)' if key == LATAM else 'Spanish (Spain)'
-	else:
-		name, variant, label = key, None, key
-	codes = _codes(name)
+	"""The language for a setting value: {key, name, iso1, codes, family, variant, label (English, as Kodi names
+	languages), file, short, words}. A family's variant (LATAM, 'Portuguese (Brazil)', CHS...) matches every track and
+	subtitle of the family (codes, words), its variant first; the family's plain name ('Spanish') has no variant."""
+	family, variant = VARIANT_OF.get(key, (family_of(key), None))
+	name = key if family == 'Portuguese' or not family else family  # sites search the two Portugueses apart
+	label = LABELS.get(key, key)
+	names = FAMILIES[family]['names'] if family else (name,)
+	codes = set().union(*(_codes(n) for n in names))
 	iso1 = sorted(c for c in codes if len(c) == 2)[0] if any(len(c) == 2 for c in codes) else ''
-	if name == 'Portuguese (Brazil)':
-		iso1 = 'pt'  # its chip says PT; its tracks are told apart by codes and names, not by this
 	first = re.split(r'[,;]', name)[0].strip()  # 'Latvian, Lettish', 'Bengali; Bangla': the first name
-	words = sorted({re.escape(w) for w in (name, first) + NATIVE.get(name, ()) if w}, key=len, reverse=True)
-	return {'key': key, 'name': name, 'iso1': iso1, 'codes': codes, 'variant': variant, 'label': label,
+	words = sorted({re.escape(w) for n in names for w in (n, re.split(r'[,;]', n)[0].strip()) + NATIVE.get(n, ()) if w},
+	               key=len, reverse=True)
+	return {'key': key, 'name': name, 'iso1': iso1, 'codes': codes, 'family': family, 'variant': variant, 'label': label,
 	        'file': FILE_CODE.get(name) or iso1 or (sorted(codes, key=lambda c: (len(c), c)) or ['und'])[0],
 	        'short': (iso1 or first[:2]).upper(),
-	        'words': re.compile(r'(?<!\w)(%s)(?!\w)' % '|'.join(words), re.I)}
+	        'words': _words(words)}
+
+
+def _words(words):
+	"""A pattern for a language's names: whole words, but Chinese and Japanese ones anywhere (no spaces there)."""
+	cjk = [w for w in words if re.search('[\u3040-\u9fff]', w)]
+	latin = [w for w in words if w not in cjk]
+	parts = ([r'(?<!\w)(?:%s)(?!\w)' % '|'.join(latin)] if latin else []) + (['(?:%s)' % '|'.join(cjk)] if cjk else [])
+	return re.compile('|'.join(parts), re.I)
 
 
 def shown(lang):
@@ -149,6 +200,8 @@ def _kodi_choice():
 		return None
 	if value.startswith('Spanish'):
 		return _spanish(value == 'Spanish (Mexico)')
+	if value.startswith('Chinese'):
+		return _chinese('Tradition' in value)
 	return re.sub(r'\s*\(.*?\)\s*$', '', value) if value not in kodi_names() else value
 
 
@@ -157,6 +210,13 @@ def _spanish(latam=False):
 	from lumen.lang import _kodi_language
 	ui = _kodi_language()
 	return LATAM if latam or (ui.startswith('resource.language.es_') and not ui.endswith('_es')) else SPAIN
+
+
+def _chinese(traditional=False):
+	"""Kodi's Chinese is Simplified unless Kodi's language is Taiwan's or Hong Kong's."""
+	from lumen.lang import _kodi_language
+	ui = _kodi_language()
+	return CHT if traditional or ui.endswith(('_tw', '_hk')) else CHS
 
 
 class title:
@@ -199,11 +259,14 @@ def original_value(media, tmdb):
 			code = tracks.original_language(media, tmdb)
 		except Exception:
 			return None  # no answer now (offline): asked again next time
+		cantonese = code == 'cn'  # Hong Kong's: Traditional characters
 		code = ISO1_FIX.get(code, code)
 		if not code or code in ('xx', 'und'):
 			value = None
 		elif code == 'es':
 			value = _spanish()
+		elif code == 'zh':
+			value = _chinese(cantonese)
 		elif code == 'pt':
 			value = 'Portuguese'
 		else:
@@ -267,83 +330,116 @@ def forget():
 # ---- tracks and results ------------------------------------------------------------------------------------------
 
 def matches(language, name='', lang=None):
-	"""Is a track (its language tag, its name) in the subtitle language?"""
+	"""Is a track (its language tag, its name) in the subtitle language? (Any variant of a family's.)"""
 	lang = lang or current()
 	if not lang:
 		return False
 	tag = (language or '').lower()
 	if tag in lang['codes']:
 		return True
-	if lang['iso1'] and tag.startswith(lang['iso1'] + '-') and lang['name'] != 'Portuguese (Brazil)' and not \
-			(lang['name'] == 'Portuguese' and tag == 'pt-br'):
+	if lang['iso1'] and tag.startswith(lang['iso1'] + '-'):
 		return True
 	return bool(lang['words'].search(name or ''))
 
 
-def kind(language, name='', lang=None):
-	"""'latam' | 'spain' | 'unknown': which Spanish a track is (tag es-419 / es-ES, or "Latino" / "Castellano" in its
-	name). Every other language has one kind, 'unknown'."""
+def family(lang=None):
+	"""The language's family (FAMILIES entry), or None (a language with one variant)."""
 	lang = lang or current()
-	if not lang or lang['name'] != 'Spanish':
+	return FAMILIES.get((lang or {}).get('family'))
+
+
+def kind(language, name='', lang=None):
+	"""Which variant a track is, from its tag (es-419, pt-BR, zh-Hant...) or its name ("Latino", "Brasil", "繁體"...):
+	'latam' | 'spain', 'br' | 'pt', 'hans' | 'hant', or 'unknown' (unsaid, or a language with one variant)."""
+	fam = family(lang)
+	if not fam:
 		return 'unknown'
 	tag = (language or '').lower()
-	if tag in LATAM_TAGS or LATAM_HINT.search(name or ''):
-		return 'latam'
-	if tag == 'es-es' or SPAIN_HINT.search(name or ''):
-		return 'spain'
+	for k in fam['kinds']:
+		if tag in fam['tags'][k] or fam['hint'][k].search(name or ''):
+			return k
 	return 'unknown'
 
 
 def preferred(lang=None):
-	"""The kind to pick first: the chosen Spanish, or 'unknown' (the only kind) for any other language."""
+	"""The kind to pick first: the chosen variant, or 'unknown' (the only kind) for any other language."""
 	lang = lang or current()
 	return (lang or {}).get('variant') or 'unknown'
 
 
 def rank(lang=None):
-	"""Order of the kinds, best first (a sort key)."""
+	"""Order of the kinds, best first (a sort key): the chosen variant, an unknown one, the other."""
 	first = preferred(lang)
-	if first == 'spain':
-		return {'spain': 0, 'unknown': 1, 'latam': 2}
-	if first == 'latam':
-		return {'latam': 0, 'unknown': 1, 'spain': 2}
-	return {'unknown': 0, 'latam': 1, 'spain': 1}
+	order = {k: 2 for k in KINDS}
+	order['unknown'] = 0 if first == 'unknown' else 1
+	order[first] = 0
+	return order
 
 
-# the chips: which Spanish a file has (LATAM / ESP; ES when its tracks don't say); other languages, their code
-CHIP = {'latam': 'LATAM', 'spain': 'ESP', 'unknown': 'ES'}
-WORD_KIND = {'Latino': 'latam', 'Spain': 'spain', 'Spanish': 'unknown'}  # probe.py's words for the kinds
+def kind_chip(kind, lang=None):
+	"""The pill's text for a kind: LATAM / ESP / ES, BR / PT / POR, SC / TC / ZH; '' for other languages."""
+	fam = family(lang)
+	return fam['chip'].get(kind, fam['chip']['unknown']) if fam else ''
+
+
+def kind_name(kind, lang=None):
+	"""A subtitle's name in Kodi's list: Latino / Castellano / Español, Português (Brasil)..., Chinese (Simplified)
+	(in Lumen's language)..."""
+	from lumen.lang import t
+	fam = family(lang)
+	return t(fam['name'].get(kind, fam['name']['unknown'])) if fam else shown(lang or current())
+
+
+def kind_word(kind, lang=None):
+	"""The kind's word in file names and checks: Latino / Spain / Spanish, Brasil / Portugal / Portuguese..."""
+	fam = family(lang)
+	return fam['word'].get(kind, fam['word']['unknown']) if fam else (lang or current())['name']
+
+
+def kind_file(kind, lang=None):
+	"""The language code a subtitle file of this kind carries (Kodi reads it): Portugal's and Brazil's apart."""
+	lang = lang or current()
+	return {'br': 'pob', 'pt': 'pt'}.get(kind) if lang.get('family') == 'Portuguese' and kind in ('br', 'pt') else lang['file']
+
+
+def same_language(name, lang=None):
+	"""Is a saved entry's language (a language name) this one, or of its family?"""
+	lang = lang or current()
+	return bool(lang) and (name == lang['name'] or (lang['family'] is not None and family_of(name) == lang['family']))
 
 
 def chip(kinds=None, lang=None):
-	"""The chip's text for subtitles of these kinds (the best by rank()), or, without kinds, for the preferred one."""
+	"""The chip's text for subtitles of these kinds (the best by rank()), or, without kinds, for the preferred one;
+	a language with one variant: its code (EN...)."""
 	lang = lang or current()
 	if not lang:
 		return ''
-	if lang['name'] != 'Spanish':
+	if not family(lang):
 		return lang['short']
 	kinds = [WORD_KIND.get(k, k) for k in kinds or ()]
 	order = rank(lang)
 	best = min(kinds, key=lambda k: order.get(k, 1)) if kinds else preferred(lang)
-	return CHIP.get(best, 'ES')
+	return kind_chip(best, lang)
 
 
 def hint(lang=None):
-	"""A release name pattern that says the preferred kind (Spanish only), or None."""
-	first = preferred(lang)
-	return LATAM_HINT if first == 'latam' else SPAIN_HINT if first == 'spain' else None
+	"""A release name pattern that says the preferred kind (a family's language), or None."""
+	fam, first = family(lang), preferred(lang)
+	return fam['hint'].get(first) if fam else None
 
 
 # ---- the setting -------------------------------------------------------------------------------------------------
 
 def options():
 	"""[(value, label)] for the picker: Kodi's setting, the two Spanishes, the most asked for (a long list on a
-	remote), then the rest of Kodi's languages."""
+	remote), then the rest of Kodi's languages (Chinese as its two variants)."""
 	from lumen.lang import t
 	out = [(KODI, t("Follow Kodi's setting")), (LATAM, shown(make(LATAM))), (SPAIN, shown(make(SPAIN)))]
 	names = [n for n in kodi_names() if not n.startswith('Spanish')]
 	common = [n for n in COMMON if n in names]
-	rest = [(n, shown(make(n))) for n in names if n not in common]
+	rest = [(n, shown(make(n))) for n in names if n not in common and not n.startswith('Chinese')]
+	if any(n.startswith('Chinese') for n in names):
+		rest += [(CHS, shown(make(CHS))), (CHT, shown(make(CHT)))]
 	return out + [(n, shown(make(n))) for n in common] + sorted(rest, key=lambda o: o[1].lower())
 
 

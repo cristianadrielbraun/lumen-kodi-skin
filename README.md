@@ -7,7 +7,7 @@ A calm, poster-first Kodi skin for films and series, and the add-on that runs it
   - It builds the rows in the background from MDBList and TMDb.
   - It shows POV's sources in Lumen's list and moves to the next similar source when one fails.
   - It adds Up Next, Skip Intro, the player's track menus and Back-stops-the-video.
-  - It picks subtitles in your language, from inside the file or found online (OpenSubtitles, SubDL, Subsource). The choice is any of Kodi's languages, with Spanish split into Latin American and Spain (Kodi has only one Spanish). It can also follow Kodi's own setting.
+  - It picks subtitles in your language, from inside the file or found online (OpenSubtitles, SubDL, Subsource). The choice is any of Kodi's languages, with Spanish split into Latin American and Spain, and Chinese into Simplified and Traditional (Kodi has one of each). For those and Portuguese (Brazil and Portugal), each subtitle's variant is told from the site's data, the track's tag or the text itself, and shown on a pill. It can also follow Kodi's own setting.
 
 Playback is POV's (plugin.video.pov). Lumen finds nothing and plays nothing by itself.
 

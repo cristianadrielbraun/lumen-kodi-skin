@@ -2,7 +2,9 @@
 
 Replaces a4kSubtitles as the engine of subs.py (downloads) and streamsubs.py (streams): Engine has the two calls they
 use, search(lang) -> rows and download(row) -> a file. Rows: {service_name, name, lang, sync ('true' | 'false'),
-impaired, variant ('latam' | 'spain' | None: what the site says about Spanish), ...}.
+impaired, variant, tagged, ...}. For Spanish, variant ('latam' | 'spain' | None) is what the site's own data says
+(OpenSubtitles' and Subsource's language): a fact, the panel's ✓ pill; tagged is what a language code in the file name
+says (es-419, es-ES: the uploader's naming), only a clue.
 
 The sites (SITES), each searched by IMDb id (season and episode for an episode):
   opensubtitles_quick  OpenSubtitles without an account: a public read-only mirror (opensubtitles-v3.strem.io).
@@ -56,9 +58,34 @@ SUBSOURCE_LANGS = {
 	'chinese_cantonese', 'big_5_code', 'chinese_bg_code', 'chinese_bilingual'), 'fa': ('farsi_persian',),
 	'gl': ('gaelician',), 'eo': ('espranto',), 'ps': ('pashto', 'pushto'), 'si': ('sinhala', 'sinhalese'),
 }
-VARIANT_WORDS = {'spanish_latin_america': 'latam', 'spanish_spain': 'spain'}
+# the languages with two variants (sublang.FAMILIES): the codes each site is asked for, and the variant each one means
+# as the site's own data says (None: the language, the variant unsaid). Checked against the sites in 2026-12.
+FAMILY_CODES = {
+	'Spanish': {'subdl': {'ES': None}, 'opensubtitles': {'ea': 'latam', 'es': None, 'sp': 'spain'},
+	            'subsource': {'spanish': None, 'spanish_latin_america': 'latam', 'spanish_spain': 'spain'}},
+	'Portuguese': {'quick': {'pob': 'br', 'por': 'pt'}, 'subdl': {'BR_PT': 'br', 'PT': 'pt'},
+	               'opensubtitles': {'pt-br': 'br', 'pt-pt': 'pt'},
+	               'subsource': {'brazilian_portuguese': 'br', 'portuguese': 'pt'}},
+	# SubDL's and Subsource's Chinese come from Subscene's "GB code" and "Big 5 code", encodings: Big5 holds only
+	# Traditional characters, GB both (SubDL's ZH has .cht files): GB is unsaid, the text tells (subs.classify)
+	'Chinese': {'quick': {'chi': 'hans', 'zht': 'hant', 'zhe': None}, 'subdl': {'ZH': None, 'ZH_BG': 'hant'},
+	            'opensubtitles': {'zh-cn': 'hans', 'zh-tw': 'hant', 'ze': None, 'zh-ca': None},
+	            'subsource': {'chinese': None, 'chinese_simplified': 'hans', 'chinese_bg_code': None,
+	                          'chinese_traditional': 'hant', 'big_5_code': 'hant', 'chinese_bilingual': None,
+	                          'chinese_cantonese': None}},
+}
+# a language code in a file name: the uploader's naming, a clue (es-419, pt-BR, zh-Hant...)
 NAME_VARIANT = ((re.compile(r'(?i)(?<![a-z0-9])es[-_]?(419|la|mx|lat)(?![a-z0-9])'), 'latam'),
-                (re.compile(r'(?i)(?<![a-z0-9])es[-_]es(?![a-z0-9])'), 'spain'))
+                (re.compile(r'(?i)(?<![a-z0-9])es[-_]es(?![a-z0-9])'), 'spain'),
+                (re.compile(r'(?i)(?<![a-z0-9])(pt[-_]br|pob)(?![a-z0-9])'), 'br'),
+                (re.compile(r'(?i)(?<![a-z0-9])pt[-_]pt(?![a-z0-9])'), 'pt'),
+                (re.compile(r'(?i)(?<![a-z0-9])(zh[-_](cn|hans|sg)|chs)(?![a-z0-9])'), 'hans'),
+                (re.compile(r'(?i)(?<![a-z0-9])(zh[-_](tw|hant|hk)|cht|big5)(?![a-z0-9])'), 'hant'))
+
+
+def _codes_for(lang, site):
+	"""{site's code: variant} for a family's language, or None (a language with one variant)."""
+	return FAMILY_CODES.get(lang.get('family'), {}).get(site)
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -187,7 +214,7 @@ def _safe(url):
 def _row(site, name, lang, sync=False, impaired=False, variant=None, **extra):
 	return dict({'service_name': site, 'service': NAMES.get(site, site), 'name': name or '', 'lang': lang['name'],
 	             'sync': 'true' if sync else 'false', 'impaired': 'true' if impaired else 'false',
-	             'variant': variant or _name_variant(name)}, **extra)
+	             'variant': variant, 'tagged': extra.pop('tagged', None) or _name_variant(name)}, **extra)
 
 
 def _name_variant(name):
@@ -209,9 +236,8 @@ def search_quick(meta, lang, cfg):
 	else:
 		path = 'movie/%s' % imdb
 	data = _http('https://opensubtitles-v3.strem.io/subtitles/%s.json' % path, timeout=8)
-	want = {'pob'} if lang['name'] == 'Portuguese (Brazil)' else set(c for c in lang['codes'] if len(c) == 3)
-	if lang['name'] == 'Portuguese':
-		want.discard('pob')
+	codes = _codes_for(lang, 'quick')
+	want = set(codes) if codes else set(c for c in lang['codes'] if len(c) == 3)
 	rows = []
 	for s in data.get('subtitles') or []:
 		url = s.get('url') or ''
@@ -220,13 +246,15 @@ def search_quick(meta, lang, cfg):
 			continue
 		name = s.get('movieReleaseName') or s.get('subtitleFileName') or 'OpenSubtitles %s' % s.get('id', '')
 		rows.append(_row('opensubtitles_quick', name, lang, impaired=bool(re.search(r'(?i)[-.]HI\b', s.get('subtitleFileName') or '')),
+		                 variant=(codes or {}).get(s.get('lang')),
 		                 url=url, id='opensubtitles:%s' % s.get('id'), file=s.get('subtitleFileName') or ''))
 	return rows
 
 
 def search_subdl(meta, lang, cfg):
 	key = (cfg.get('subdl') or {}).get('key')
-	params = {'languages': 'BR_PT' if lang['name'] == 'Portuguese (Brazil)' else _iso1(lang).upper(),
+	codes = _codes_for(lang, 'subdl')
+	params = {'languages': ','.join(codes) if codes else _iso1(lang).upper(),
 	          'imdb_id': meta['imdb_id'], 'type': 'tv' if meta['episode'] else 'movie'}
 	if meta['episode']:
 		params.update(season=meta['season'], episode=meta['episode'])
@@ -240,8 +268,8 @@ def search_subdl(meta, lang, cfg):
 		if meta['episode'] and s.get('episode') not in (None, '', 0) and str(s.get('episode')) != str(meta['episode']):
 			continue
 		name = s.get('release_name') or s.get('name') or ''
-		rows.append(_row('subdl', name, lang, impaired=bool(s.get('hi')),
-		                 variant=_name_variant(s.get('name')) or _name_variant(name),
+		rows.append(_row('subdl', name, lang, impaired=bool(s.get('hi')), variant=(codes or {}).get(s.get('language')),
+		                 tagged=_name_variant(s.get('name')) or _name_variant(name),
 		                 url='https://dl.subdl.com' + s['url'], pack=not s.get('episode')))
 	return rows
 
@@ -259,11 +287,8 @@ def search_subsource(meta, lang, cfg):
 		break
 	if not movie:
 		return []
-	names = SUBSOURCE_LANGS.get(_iso1(lang), (re.split(r'[,;(]', lang['name'])[0].strip().lower().replace(' ', '_'),))
-	if lang['name'] == 'Portuguese (Brazil)':
-		names = ('brazilian_portuguese',)
-	elif lang['name'] == 'Portuguese':
-		names = ('portuguese',)
+	codes = _codes_for(lang, 'subsource') or {}
+	names = tuple(codes) or SUBSOURCE_LANGS.get(_iso1(lang), (re.split(r'[,;(]', lang['name'])[0].strip().lower().replace(' ', '_'),))
 	data = _http(api + '/subtitles', {'movieId': movie, 'language': ','.join(names)}, h).get('data') or []
 	rows = []
 	for s in data:
@@ -271,7 +296,7 @@ def search_subsource(meta, lang, cfg):
 			continue
 		release = (s.get('releaseInfo') or [''])[0]
 		rows.append(_row('subsource', release, lang, impaired=bool(s.get('hearingImpaired')),
-		                 variant=VARIANT_WORDS.get(s.get('language')) or _name_variant(release),
+		                 variant=codes.get(s.get('language')),
 		                 url='%s/subtitles/%s/download' % (api, s['subtitleId']), headers=h,
 		                 pack=(s.get('files') or 1) > 1, rating=(s.get('rating') or {}).get('total') or 0))
 	return rows
@@ -281,7 +306,6 @@ class OpenSubtitles:
 	"""OpenSubtitles with your account and Lumen's own app key (api.opensubtitles.com). Searches are free; downloads
 	count against the account's daily allowance."""
 	API = 'https://api.opensubtitles.com/api/v1'
-	VARIANTS = {'ea': 'latam', 'sp': 'spain'}
 
 	def __init__(self, cfg):
 		self.account = cfg.get('opensubtitles') or {}
@@ -312,9 +336,9 @@ class OpenSubtitles:
 
 	def search(self, meta, lang):
 		token, base = self.token()
-		# its own codes (infos/languages): Spanish is es (unsaid), sp (Spain) and ea (Latin America)
-		codes = {'Portuguese (Brazil)': 'pt-br', 'Portuguese': 'pt-pt', 'Spanish': 'ea,es,sp'}.get(lang['name'], _iso1(lang))
-		params = {'languages': codes}
+		# its own codes (infos/languages): Spanish is es (unsaid), sp (Spain) and ea (Latin America)...
+		codes = _codes_for(lang, 'opensubtitles') or {}
+		params = {'languages': ','.join(codes) or _iso1(lang)}
 		imdb = int(meta['imdb_id'][2:])
 		if meta['episode']:
 			params.update(parent_imdb_id=imdb, season_number=meta['season'], episode_number=meta['episode'])
@@ -331,7 +355,7 @@ class OpenSubtitles:
 				continue
 			name = a.get('release') or files[0].get('file_name') or ''
 			rows.append(_row('opensubtitles', name, lang, sync=bool(a.get('moviehash_match')),
-			                 variant=self.VARIANTS.get(a.get('language')) or _name_variant(name),
+			                 variant=codes.get((a.get('language') or '').lower()),
 			                 impaired=bool(a.get('hearing_impaired')), file_id=files[0]['file_id'],
 			                 id='opensubtitles:%s' % a.get('legacy_subtitle_id'), rating=a.get('ratings') or 0))
 		return rows
@@ -464,10 +488,9 @@ class Engine:
 		for r in rows:
 			if r.get('service_name') != 'opensubtitles':
 				continue
-			r = dict(r, via='a4k')
+			r = dict(r, via='a4k', variant=None, tagged=_name_variant(r.get('name')))
 			if r.get('dedup_key'):  # 'opensubtitles:<id>', the same id as the mirror's rows: one copy
 				r['id'] = r['dedup_key']
-			r.setdefault('variant', _name_variant(r.get('name')))
 			out.append(r)
 		return out
 

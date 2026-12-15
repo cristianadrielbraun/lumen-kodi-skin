@@ -6,7 +6,7 @@ src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, s
 src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
 Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2, size, prov, cached, es
 ('' | checking | yes | no), section, fname, f_size / f_from / f_video / f_audio / f_found / f_status, and the check:
-chk ('' | waiting | checking | yes | no | forced | na | error | uncached), chk_head, chk_l1, chk_l2.
+chk ('' | waiting | checking | yes | no | forced | na | error | uncached), chk_head, chk_code (the heading chip's code), chk_l1, chk_l2.
 Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Download), 3202 Download, 3203 More.
 -->
 <window>
@@ -224,62 +224,119 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31840]</label>
 			</control>
-			<!-- ES chip in front of the heading when the check found (or ruled out) Spanish subtitles -->
+			<!-- the subtitle chip in front of the heading when the check found (solid: its code, LATAM / BR / EN...) or ruled
+			     out (struck: the preferred code) subtitles in the language; LATAM's is wider, the heading moves right -->
 			<control type="group">
 				<left>40</left>
-				<top>424</top>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)</visible>
+				<top>425</top>
+				<visible>[String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)] + !String.IsEqual(Container(3100).ListItem.Property(chk_code),LATAM)</visible>
 				<control type="image">
-					<width>48</width>
-					<height>36</height>
-					<texture border="9" colordiffuse="FFFFFFFF">lumen/chip9.png</texture>
+					<width>56</width>
+					<height>34</height>
+					<texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture>
 					<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
 				</control>
 				<control type="image">
-					<width>48</width>
-					<height>36</height>
-					<texture border="9" colordiffuse="59FFFFFF">lumen/chip9_ring.png</texture>
+					<width>56</width>
+					<height>34</height>
+					<texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture>
 					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
 				</control>
 				<control type="label">
-					<width>48</width>
-					<height>36</height>
+					<width>56</width>
+					<height>34</height>
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>L_SrcChip</font>
 					<textcolor>FF141416</textcolor>
-					<label>ES</label>
+					<label>$INFO[Container(3100).ListItem.Property(chk_code)]</label>
 					<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
 				</control>
 				<control type="label">
-					<width>48</width>
-					<height>36</height>
+					<width>56</width>
+					<height>34</height>
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>L_SrcChip</font>
 					<textcolor>66FFFFFF</textcolor>
-					<label>ES</label>
+					<label>$INFO[Container(3100).ListItem.Property(chk_code)]</label>
 					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
 				</control>
 				<control type="image">
-					<left>8</left>
-					<top>17</top>
+					<left>12</left>
+					<top>16</top>
 					<width>32</width>
 					<height>2</height>
 					<texture colordiffuse="66FFFFFF">lumen/white.png</texture>
 					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
 				</control>
 			</control>
+			<control type="group">
+				<left>40</left>
+				<top>425</top>
+				<visible>[String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)] + String.IsEqual(Container(3100).ListItem.Property(chk_code),LATAM)</visible>
+				<control type="image">
+					<width>84</width>
+					<height>34</height>
+					<texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture>
+					<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
+				</control>
+				<control type="image">
+					<width>84</width>
+					<height>34</height>
+					<texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture>
+					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
+				</control>
+				<control type="label">
+					<width>84</width>
+					<height>34</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcChip</font>
+					<textcolor>FF141416</textcolor>
+					<label>$INFO[Container(3100).ListItem.Property(chk_code)]</label>
+					<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
+				</control>
+				<control type="label">
+					<width>84</width>
+					<height>34</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcChip</font>
+					<textcolor>66FFFFFF</textcolor>
+					<label>$INFO[Container(3100).ListItem.Property(chk_code)]</label>
+					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
+				</control>
+				<control type="image">
+					<left>13</left>
+					<top>16</top>
+					<width>58</width>
+					<height>2</height>
+					<texture colordiffuse="66FFFFFF">lumen/white.png</texture>
+					<visible>!String.IsEqual(Container(3100).ListItem.Property(chk),yes)</visible>
+				</control>
+			</control>
 			<control type="label">
-				<left>104</left>
+				<left>110</left>
 				<top>420</top>
-				<width>506</width>
+				<width>500</width>
 				<height>44</height>
 				<font>L_SrcHead</font>
 				<scroll>true</scroll>
 				<textcolor>FFFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(chk_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)</visible>
+				<visible>[String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)] + !String.IsEqual(Container(3100).ListItem.Property(chk_code),LATAM)</visible>
+			</control>
+			<control type="label">
+				<left>138</left>
+				<top>420</top>
+				<width>472</width>
+				<height>44</height>
+				<font>L_SrcHead</font>
+				<scroll>true</scroll>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Container(3100).ListItem.Property(chk_head)]</label>
+				<visible>[String.IsEqual(Container(3100).ListItem.Property(chk),yes) | String.IsEqual(Container(3100).ListItem.Property(chk),no) | String.IsEqual(Container(3100).ListItem.Property(chk),forced)] + String.IsEqual(Container(3100).ListItem.Property(chk_code),LATAM)</visible>
 			</control>
 			<control type="label">
 				<left>40</left>

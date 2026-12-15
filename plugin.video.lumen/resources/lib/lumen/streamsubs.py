@@ -35,7 +35,7 @@ XML = 'script-lumen-subtitles.xml'
 ROOT = xbmcvfs.translatePath('special://temp/lumen-subs')
 KEEP_DAYS = 14
 AUTO_TRIES = 4  # downloads at most when searching by itself
-LABEL = {'latam': 'Latino', 'spain': 'Castellano', 'unknown': 'Español'}
+LABEL = {'latam': 'Latino', 'spain': 'Castellano', 'unknown': 'Español'}  # the clue's words ("Says Latino"), Spanish
 SERVICES = {'opensubtitles': 'OpenSubtitles', 'opensubtitles_quick': 'OpenSubtitles', 'subdl': 'SubDL',
             'subsource': 'Subsource', 'bsplayer': 'BSPlayer', 'podnadpisi': 'Podnadpisi', 'addic7ed': 'Addic7ed'}
 LIST, STYLE = 3500, 3602
@@ -57,9 +57,9 @@ def _lang():
 
 
 def kind_label(kind, lang=None):
-	"""How a subtitle of this kind is named: Latino / Castellano / Español, or the language's own name."""
-	lang = lang or _lang()
-	return LABEL.get(kind, 'Español') if lang['name'] == 'Spanish' else sublang.shown(lang)
+	"""How a subtitle of this kind is named: Latino / Castellano / Español, Português (Brasil)..., Chinese (Simplified)...
+	(sublang.FAMILIES), or the language's own name."""
+	return sublang.kind_name(kind, lang or _lang())
 
 
 def _key(play):
@@ -92,7 +92,7 @@ def known(play, every=False):
 	except (OSError, ValueError):
 		return []
 	found = [dict(e, file=os.path.join(folder, e['file'])) for e in entries if os.path.exists(os.path.join(folder, e['file']))
-	         and (every or e.get('lang', 'Spanish') == _lang()['name'])]
+	         and (every or sublang.same_language(e.get('lang', 'Spanish'), _lang()))]
 	order = subs.rank()
 	return sorted(found, key=lambda e: (order.get(e['kind'], 1), not e.get('sync')))
 
@@ -103,9 +103,9 @@ def save(play, got):
 	os.makedirs(folder, exist_ok=True)
 	lang = _lang()
 	entries = [dict(e, file=os.path.basename(e['file'])) for e in known(play, every=True)]
-	same = sum(1 for e in entries if e['kind'] == got['kind'] and e.get('lang', 'Spanish') == lang['name'])
+	same = sum(1 for e in entries if e['kind'] == got['kind'] and sublang.same_language(e.get('lang', 'Spanish'), lang))
 	name = kind_label(got['kind'], lang) + (' %d' % (same + 1) if same else '') + ' (%s)' % SERVICES.get(got['service'], got['service'])
-	name = re.sub(r'[\\/:*?"<>|.]', ' ', name) + '.' + lang['file'] + got['ext']
+	name = re.sub(r'[\\/:*?"<>|.]', ' ', name) + '.' + sublang.kind_file(got['kind'], lang) + got['ext']
 	with open(os.path.join(folder, name), 'w', encoding='utf-8') as f:
 		f.write(got['text'])
 	entry = {'file': name, 'kind': got['kind'], 'sync': got['sync'], 'service': got['service'], 'name': got['name'],
@@ -285,17 +285,24 @@ def _track_row(track, active):
 
 
 def _result_row(r):
-	spanish = _lang()['name'] == 'Spanish'
+	lang = _lang()
+	fam = sublang.family(lang)  # Spanish, Portuguese, Chinese: which variant (sublang.FAMILIES)
 	name = r.get('name') or ''
-	hint = '' if not spanish else 'latam' if sublang.LATAM_HINT.search(name) else 'spain' if sublang.SPAIN_HINT.search(name) else ''
+	hint = next((k for k in fam['kinds'] if fam['hint'][k].search(name)), '') if fam else ''
+	hint = hint or (r.get('tagged') if fam else '') or ''
+	known = r.get('variant') if fam else None  # the site's own data says which variant: a fact
 	l2 = [SERVICES.get(r['service_name'], r['service_name'])]
 	if r.get('sync') == 'true':
 		l2.append(t('Made for this file'))
-	if hint:
-		l2.append(t('Says %s') % LABEL[hint])
+	if hint and hint != known:  # the name's clue, unless the pill already says the same
+		l2.append(t('Says %s') % (LABEL[hint] if hint in LABEL else sublang.kind_name(hint, lang)))
 	if r.get('impaired') == 'true':
 		l2.append(t('For the hard of hearing'))
-	return {'kind': 'result', 'row': r, 'l1': r.get('name') or t('No name'), 'l2': ' · '.join(l2), 'section': t('Online')}
+	# the pill (script-lumen-subtitles.xml): filled ✓ LATAM / ✓ BR / ✓ SC... when known, outlined ES / POR / ZH when
+	# only the language is
+	chip = sublang.kind_chip(known or 'unknown', lang) if fam else ''
+	return {'kind': 'result', 'row': r, 'l1': r.get('name') or t('No name'), 'l2': ' · '.join(l2), 'section': t('Online'),
+	        'chip': chip, 'chip_ok': '1' if known else ''}
 
 
 class Panel(xbmcgui.WindowXMLDialog):
@@ -333,7 +340,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 		self.list.reset()
 		for r in rows:
 			li = xbmcgui.ListItem(r['l1'])
-			li.setProperties({k: r.get(k, '') for k in ('kind', 'l1', 'l2', 'on', 'section')})
+			li.setProperties({k: r.get(k, '') for k in ('kind', 'l1', 'l2', 'on', 'section', 'chip', 'chip_ok')})
 			r['li'] = li
 			self.list.addItem(li)
 		self.list.selectItem(keep if keep is not None else max(0, pos))

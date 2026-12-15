@@ -417,6 +417,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				from lumen import sublang  # LATAM / ESP / ES (checks saved before chips said which: from their kinds)
 				code = (res.get('code') or sublang.chip(res.get('kinds'))) if state == 'yes' else ''
 				props = {'es': 'yes' if state == 'yes' else 'no', 'es_code': code, 'chk': state, 'chk_head': res['heading'],
+				         'chk_code': code or sublang.chip(),  # the heading's chip: struck, the preferred code
 				         'chk_l1': (t('Also: %s') % res['other']) if res.get('other') and res['other'] not in ('No subtitles inside', t('No subtitles inside')) else res.get('other', ''),
 				         'chk_l2': (t('Audio: %s') % res['audio']) if res.get('audio') else ''}
 			else:

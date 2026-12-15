@@ -283,10 +283,14 @@ ES = {
 	'It is an %s file; Lumen can only read the track list of MKV and MP4 files.': 'Es un archivo %s; Lumen solo puede leer las pistas de archivos MKV y MP4.',
 	'Its format is not one Lumen can read the track list of.': 'Lumen no puede leer las pistas de este formato.',
 	'Reading its header failed: %s': 'No se pudo leer su encabezado: %s',
-	# kinds of Spanish
+	# kinds of Spanish, Portuguese and Chinese (sublang.FAMILIES)
 	'Latino': 'Latino',
 	'Spain': 'España',
 	'Spanish': 'Español',
+	'Brasil': 'Brasil',
+	'Portugal': 'Portugal',
+	'Simplified': 'Simplificado',
+	'Traditional': 'Tradicional',
 	# languages of audio and subtitle tracks
 	'English': 'Inglés',
 	'French': 'Francés',
@@ -336,6 +340,7 @@ ES = {
 	# the rest of Kodi's languages (Settings > Subtitles > Subtitle language)
 	'Spanish (Latin America)': 'Español (Latinoamérica)', 'Spanish (Spain)': 'Español (España)',
 	'Spanish (Mexico)': 'Español (México)', 'Portuguese (Brazil)': 'Portugués (Brasil)',
+	'Chinese (Simplified)': 'Chino (simplificado)', 'Chinese (Traditional)': 'Chino (tradicional)',
 	'Abkhazian': 'Abjasio', 'Afar': 'Afar', 'Afrikaans': 'Afrikáans', 'Akan': 'Akan', 'Albanian': 'Albanés',
 	'Amharic': 'Amárico', 'Aragonese': 'Aragonés', 'Armenian': 'Armenio', 'Assamese': 'Asamés', 'Avaric': 'Avar',
 	'Avestan': 'Avéstico', 'Aymara': 'Aimara', 'Azerbaijani': 'Azerí', 'Bambara': 'Bambara', 'Bashkir': 'Baskir',

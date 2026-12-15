@@ -56,7 +56,7 @@ STRINGS = {
     'Subtitles': 31950,
     'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.': 31951,
     'Subtitle language': 31952,
-    "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
+    "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
     'Spain': 31954, 'Latin American': 31955,
     'Keep free space': 31956,
     'New downloads are refused if they would leave less than this free on the disk.': 31957,
@@ -193,7 +193,7 @@ CATS = [
      dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
  ]),
  (6, 'Subtitles', None, [
-  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, told apart by the track's name or tag. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
+  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
   (857, 'action', 'Subtitle sites', 'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.',
