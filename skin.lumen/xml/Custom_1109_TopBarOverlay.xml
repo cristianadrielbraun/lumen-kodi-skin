@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-Lumen player, top of the screen: the clock (as on Home), with a mute mark beside it. Shown with the bottom
+Lumen player, top left: the clock, with a mute mark beside it (the top right is for Skip Intro, Up Next and other popups). Shown with the bottom
 part of the player (DialogSeekBar) whenever the title is up: controls, Info panel or pause; not for a plain seek.
 -->
 <window type="dialog" id="1109">
@@ -19,21 +19,13 @@ part of the player (DialogSeekBar) whenever the title is up: controls, Info pane
 				<texture>lumen/grad_top.png</texture>
 			</control>
 			<control type="grouplist">
-				<right>80</right>
+				<left>80</left>
 				<top>46</top>
 				<width>600</width>
 				<height>40</height>
-				<align>right</align>
 				<orientation>horizontal</orientation>
 				<itemgap>16</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
-				<control type="image">
-					<top>2</top>
-					<width>36</width>
-					<height>36</height>
-					<texture colordiffuse="BFFFFFFF">lumen/vol_mute.png</texture>
-					<visible>Player.Muted</visible>
-				</control>
 				<control type="label">
 					<width>auto</width>
 					<height>40</height>
@@ -41,6 +33,13 @@ part of the player (DialogSeekBar) whenever the title is up: controls, Info pane
 					<font>L_Clock</font>
 					<textcolor>BFFFFFFF</textcolor>
 					<label>$INFO[System.Time]</label>
+				</control>
+				<control type="image">
+					<top>2</top>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="BFFFFFFF">lumen/vol_mute.png</texture>
+					<visible>Player.Muted</visible>
 				</control>
 			</control>
 		</control>

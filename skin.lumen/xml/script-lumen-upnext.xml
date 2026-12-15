@@ -18,7 +18,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 	<controls>
 		<control type="group">
 			<right>80</right>
-			<top>110</top>
+			<top>40</top>
 			<width>780</width>
 			<height>308</height>
 			<!-- shadow, then the card -->

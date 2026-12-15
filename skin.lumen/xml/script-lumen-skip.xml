@@ -16,7 +16,7 @@ Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK
 	<controls>
 		<control type="grouplist">
 			<right>80</right>
-			<top>110</top>
+			<top>40</top>
 			<width>800</width>
 			<height>72</height>
 			<orientation>horizontal</orientation>

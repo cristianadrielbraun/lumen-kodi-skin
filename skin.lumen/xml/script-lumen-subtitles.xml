@@ -19,7 +19,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 	<controls>
 		<control type="group">
 			<right>80</right>
-			<top>80</top>
+			<top>40</top>
 			<width>780</width>
 			<height>920</height>
 			<!-- shadow, then the card -->

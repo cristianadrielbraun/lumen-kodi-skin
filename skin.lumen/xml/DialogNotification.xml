@@ -8,6 +8,8 @@
 			<right>40</right>
 			<width>620</width>
 			<include>OpenClose_Right</include>
+			<!-- in the player: up in the corner (Home's top bar is not there; the player's clock is top left) -->
+			<animation effect="slide" end="0,-90" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
 			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
 			<control type="image">
 				<left>0</left>
