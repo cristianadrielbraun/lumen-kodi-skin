@@ -84,6 +84,8 @@ def listitem(it):
 	else:
 		li.setArt(it['art'])
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
+	if m.get('translated'):
+		li.setProperty('translated', m['translated'])  # original title shown: the translated one, under the logo
 	if it.get('rank'):
 		li.setProperty('rank', str(it['rank']))  # Top 10: the skin draws the number
 	if it.get('badge'):
@@ -352,7 +354,7 @@ def run(argv):
 		from lumen import movie
 		return movie.mark(params)
 	if action in ('corners', 'corners_custom', 'corners_section'):
-		from lumen import corners  # Lumen settings > General: Corners, and per section
+		from lumen import corners  # Lumen settings > Appearance: Corners, and per section
 		if action == 'corners_section':
 			return corners.pick_section(params.get('section'))
 		return corners.pick() if action == 'corners' else corners.toggle_custom()

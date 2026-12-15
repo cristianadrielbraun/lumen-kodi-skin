@@ -31,12 +31,14 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<left>40</left>
 			<visible>!Control.HasFocus(1152)</visible>
 			<animation effect="fade" time="200">VisibleChange</animation>
+			<!-- Translated title below (original titles on): under the logo, which gets 40 px less height -->
 			<control type="image">
 				<top>90</top>
 				<width>640</width>
 				<height>220</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+				<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
 			</control>
 			<control type="textbox">
 				<top>140</top>
@@ -45,7 +47,33 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
-				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo))</visible>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
+			</control>
+			<control type="image">
+				<top>90</top>
+				<width>640</width>
+				<height>180</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+				<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
+			</control>
+			<control type="textbox">
+				<top>140</top>
+				<width>1000</width>
+				<height>130</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
+			</control>
+			<control type="label">
+				<top>274</top>
+				<width>1000</width>
+				<height>40</height>
+				<font>L_Header</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.show.translated)]</label>
+				<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))</visible>
 			</control>
 			<control type="label">
 				<top>332</top>

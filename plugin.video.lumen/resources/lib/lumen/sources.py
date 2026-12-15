@@ -505,6 +505,7 @@ def _meta(media, d):
 		'media': media,
 		'tmdb_id': d['id'],
 		'title': original or d.get('title' if movie else 'name') or '',
+		'translated': lang.translated(d, movie, original),
 		'year': int(date[:4]) if date[:4].isdigit() else 0,
 		'premiered': date,
 		'plot': d.get('overview') or '',

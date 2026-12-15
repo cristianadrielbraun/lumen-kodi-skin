@@ -29,9 +29,12 @@
 				</focusedlayout>
 				<content>
 					<item id="1"><label>$LOCALIZE[31900]</label><onclick>SetFocus(10000)</onclick></item>
+					<item id="7"><label>$LOCALIZE[31749]</label><onclick>SetFocus(10000)</onclick></item>
+					<item id="8"><label>$LOCALIZE[31750]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="2"><label>$LOCALIZE[31901]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="3"><label>$LOCALIZE[31902]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="4"><label>$LOCALIZE[31903]</label><onclick>SetFocus(10000)</onclick></item>
+					<item id="9"><label>$LOCALIZE[31751]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="6"><label>$LOCALIZE[31950]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="5"><label>$LOCALIZE[31904]</label><onclick>SetFocus(10000)</onclick><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible></item>
 				</content>
@@ -50,18 +53,6 @@
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
-				<control type="button" id="863">
-					<label>$LOCALIZE[31742]</label>
-					<include>DefaultSettingButton</include>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=meta_language)</onclick>
-					<label2>$VAR[LumenSetting863]</label2>
-				</control>
-				<control type="radiobutton" id="864">
-					<label>$LOCALIZE[31745]</label>
-					<include>DefaultSettingButton</include>
-					<selected>Skin.HasSetting(lumen_original_titles)</selected>
-					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
-				</control>
 				<control type="button" id="801">
 					<label>$LOCALIZE[31912]</label>
 					<include>DefaultSettingButton</include>
@@ -74,6 +65,35 @@
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
 				</control>
+			</control>
+			<control type="grouplist" id="770">
+				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<onleft>9000</onleft><onright>9000</onright><onup>770</onup><ondown>770</ondown>
+				<visible>Container(9000).HasFocus(7)</visible>
+				<control type="button" id="863">
+					<label>$LOCALIZE[31742]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=meta_language)</onclick>
+					<label2>$VAR[LumenSetting863]</label2>
+				</control>
+				<control type="radiobutton" id="864">
+					<label>$LOCALIZE[31745]</label>
+					<include>DefaultSettingButton</include>
+					<selected>Skin.HasSetting(lumen_original_titles)</selected>
+					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
+				</control>
+				<control type="radiobutton" id="865">
+					<label>$LOCALIZE[31747]</label>
+					<include>DefaultSettingButton</include>
+					<selected>Skin.HasSetting(lumen_translated_titles)</selected>
+					<onclick>Skin.ToggleSetting(lumen_translated_titles)</onclick>
+					<visible>Skin.HasSetting(lumen_original_titles)</visible>
+				</control>
+			</control>
+			<control type="grouplist" id="780">
+				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<onleft>9000</onleft><onright>9000</onright><onup>780</onup><ondown>780</ondown>
+				<visible>Container(9000).HasFocus(8)</visible>
 				<control type="button" id="808">
 					<label>$LOCALIZE[31726]</label>
 					<include>DefaultSettingButton</include>
@@ -120,12 +140,6 @@
 					<selected>!Skin.HasSetting(lumen_no_clock)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_clock)</onclick>
 				</control>
-				<control type="radiobutton" id="805">
-					<label>$LOCALIZE[31920]</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_no_surprise)</selected>
-					<onclick>Skin.ToggleSetting(lumen_no_surprise)</onclick>
-				</control>
 				<control type="radiobutton" id="806">
 					<label>$LOCALIZE[31922]</label>
 					<include>DefaultSettingButton</include>
@@ -155,11 +169,6 @@
 					<include>DefaultSettingButton</include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=manage)</onclick>
 				</control>
-				<control type="button" id="812">
-					<label>$LOCALIZE[31930]</label>
-					<include>DefaultSettingButton</include>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=refresh_now)</onclick>
-				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include>DefaultSettingButton</include>
@@ -173,6 +182,11 @@
 					<onclick>Skin.SetString(lumen_refresh_hours,$VAR[LumenNext813])</onclick>
 					<label2>$VAR[LumenSetting813]</label2>
 				</control>
+				<control type="button" id="812">
+					<label>$LOCALIZE[31930]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=refresh_now)</onclick>
+				</control>
 				<control type="button" id="814">
 					<label>$LOCALIZE[31938]</label>
 					<include>DefaultSettingButton</include>
@@ -183,6 +197,12 @@
 				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
 				<onleft>9000</onleft><onright>9000</onright><onup>730</onup><ondown>730</ondown>
 				<visible>Container(9000).HasFocus(3)</visible>
+				<control type="radiobutton" id="805">
+					<label>$LOCALIZE[31920]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_no_surprise)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_surprise)</onclick>
+				</control>
 				<control type="radiobutton" id="821">
 					<label>$LOCALIZE[31940]</label>
 					<include>DefaultSettingButton</include>
@@ -213,6 +233,32 @@
 					<label2>$VAR[LumenSetting832]</label2>
 					<enable>Skin.HasSetting(OSDAutoClose)</enable>
 				</control>
+				<control type="radiobutton" id="845">
+					<label>$LOCALIZE[31984]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=backstop)</onclick>
+				</control>
+				<control type="radiobutton" id="837">
+					<label>$LOCALIZE[31974]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
+				</control>
+				<control type="radiobutton" id="838">
+					<label>$LOCALIZE[31976]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
+					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
+				</control>
+				<control type="radiobutton" id="855">
+					<label>$LOCALIZE[31720]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_origaudio_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_origaudio_off)</onclick>
+					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
+				</control>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
 					<include>DefaultSettingButton</include>
@@ -240,25 +286,11 @@
 					<label2>$VAR[LumenSetting836]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
-				<control type="radiobutton" id="837">
-					<label>$LOCALIZE[31974]</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
-				</control>
-				<control type="radiobutton" id="838">
-					<label>$LOCALIZE[31976]</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
-					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
-				</control>
-				<control type="radiobutton" id="855">
-					<label>$LOCALIZE[31720]</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_origaudio_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_origaudio_off)</onclick>
-					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
-				</control>
+			</control>
+			<control type="grouplist" id="790">
+				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
+				<visible>Container(9000).HasFocus(9)</visible>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
 					<include>DefaultSettingButton</include>
@@ -270,13 +302,6 @@
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_buffer_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
-				</control>
-				<control type="radiobutton" id="845">
-					<label>$LOCALIZE[31984]</label>
-					<include>DefaultSettingButton</include>
-					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=backstop)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="760">

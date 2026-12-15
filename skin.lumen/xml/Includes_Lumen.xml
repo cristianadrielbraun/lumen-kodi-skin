@@ -90,6 +90,7 @@
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.year,$ESCINFO[Container($PARAM[id]).ListItem.Year],home)</onclick>
@@ -113,6 +114,7 @@
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.year,$ESCINFO[Container($PARAM[id]).ListItem.Year],home)</onclick>
@@ -182,6 +184,8 @@
 				<left>40</left>
 				<visible>$PARAM[visible]</visible>
 				<animation effect="fade" time="300" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+				<!-- Lumen settings > Translated title below (original titles on): the title in the metadata language under
+				     the logo; the logo gets 40 px less height so the lines below stay put -->
 				<control type="image">
 					<top>120</top>
 					<width>560</width>
@@ -191,6 +195,7 @@
 					<aspectratio align="left" aligny="bottom">keep</aspectratio>
 					<fadetime>250</fadetime>
 					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+					<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
 				</control>
 				<control type="textbox">
 					<top>160</top>
@@ -200,7 +205,37 @@
 					<font>L_Title</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
-					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo))</visible>
+					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
+				</control>
+				<control type="image">
+					<top>120</top>
+					<width>560</width>
+					<height>150</height>
+					<align>left</align>
+					<aligny>bottom</aligny>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<fadetime>250</fadetime>
+					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
+					<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
+				</control>
+				<control type="textbox">
+					<top>160</top>
+					<width>1000</width>
+					<height>110</height>
+					<aligny>bottom</aligny>
+					<font>L_Title</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
+					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
+				</control>
+				<control type="label">
+					<top>276</top>
+					<width>1000</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItem.Property(translated)]</label>
+					<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))</visible>
 				</control>
 				<control type="label">
 					<top>330</top>

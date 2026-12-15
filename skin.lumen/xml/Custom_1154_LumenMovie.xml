@@ -30,12 +30,14 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 		<control type="group">
 			<left>40</left>
 			<!-- Title logo, or the title as text when there is no logo -->
+			<!-- Translated title below (original titles on): under the logo, which gets 40 px less height -->
 			<control type="image">
 				<top>70</top>
 				<width>640</width>
 				<height>200</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.movie.logo)]</texture>
+				<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
 			</control>
 			<control type="textbox">
 				<top>110</top>
@@ -44,7 +46,33 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.movie.title)]</label>
-				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.logo))</visible>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.logo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
+			</control>
+			<control type="image">
+				<top>70</top>
+				<width>640</width>
+				<height>160</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.movie.logo)]</texture>
+				<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
+			</control>
+			<control type="textbox">
+				<top>110</top>
+				<width>1000</width>
+				<height>120</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<label>$INFO[Window(Home).Property(lumen.movie.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.logo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
+			</control>
+			<control type="label">
+				<top>234</top>
+				<width>1000</width>
+				<height>40</height>
+				<font>L_Header</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.movie.translated)]</label>
+				<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))</visible>
 			</control>
 			<!-- Year • genres • runtime • age rating • score -->
 			<!-- Details line, then a "Watched" tag when POV has it as watched -->

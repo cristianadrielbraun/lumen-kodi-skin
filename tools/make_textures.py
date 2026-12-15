@@ -1,6 +1,6 @@
 """Generates skin.lumen/media/lumen/*.png and the corner themes. Run: python3 tools/make_textures.py
 
-Corners (Lumen settings > General > Corners) are Kodi skin themes: media/Soft.xbt and media/Square.xbt hold the
+Corners (Lumen settings > Appearance > Corners) are Kodi skin themes: media/Soft.xbt and media/Square.xbt hold the
 textures whose corners differ from the round ones (Round is the skin's own media), and Kodi takes a theme's texture
 over the skin's wherever it is used, buttons and masks included. Every radius goes through corner(): Round keeps it,
 Soft caps it at SOFT px on screen, Square makes it 0. The themes are written by xbt.py (the format Kodi 21 reads)."""

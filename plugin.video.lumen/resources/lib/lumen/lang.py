@@ -1,5 +1,5 @@
 """Languages: Lumen's own text follows Kodi's interface language (Settings > Interface > Regional > Language); the
-metadata follows Lumen settings > General > Metadata language, Kodi's language unless set.
+metadata follows Lumen settings > Metadata > Metadata language, Kodi's language unless set.
 
   - Lumen's own interface text, through t('English text'): Spanish Kodi (resource.language.es_*) looks it up in es.py
     by the English string itself, and falls back to the English when missing. Format after translating:
@@ -10,7 +10,8 @@ metadata follows Lumen settings > General > Metadata language, Kodi's language u
     other way round, so a title without a translation simply stays English. chain(), spanish(), code(), key(),
     overlay() and genre() go with it.
   - Titles in the original language (a skin bool): a movie's or show's title as TMDb has it originally, the rest in
-    the metadata language, unless Lumen's font can't draw it (title()).
+    the metadata language, unless Lumen's font can't draw it (original_title()). The translated one rides along
+    (translated()), for the skin to show under the logo.
 """
 import json
 import re
@@ -85,7 +86,7 @@ def code():
 def key(base, titled=False):
 	"""Cache key for language-dependent records: English records keep their old keys. titled: records whose title
 	follows Titles in the original language."""
-	return base + ('|' + chain()[0] if chain() else '') + ('|orig' if titled and originals() else '')
+	return base + ('|' + chain()[0] if chain() else '') + ('|original' if titled and originals() else '')
 
 
 def signature():
@@ -95,7 +96,7 @@ def signature():
 	ui = ui_chain()[0] if ui_chain() else 'en-US'
 	if ui != sig:
 		sig += '.ui-' + ui
-	return sig + ('.orig' if originals() else '')
+	return sig + ('.original' if originals() else '')
 
 
 # ---- original titles --------------------------------------------------------
@@ -130,6 +131,13 @@ def drawn(text):
 		if i < 0 or ord(c) > _drawn[i][1]:
 			return False
 	return True
+
+
+def translated(d, movie, original):
+	"""With the original title shown: the title in the metadata language, when it reads differently ('' otherwise).
+	The skin shows it under the title logo when Lumen settings > Metadata > Translated title below is on."""
+	value = (d.get('title' if movie else 'name') or '').strip()
+	return value if original and value and value.casefold() != original.casefold() else ''
 
 
 def original_title(d, movie):

@@ -314,7 +314,7 @@ def top_bar_background(ps):
 
 
 DL_GAP = 76  # an icon tab's width + gap
-SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > General > Show the Surprise tab
+SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > Surprise > Show the Surprise tab
 HIDEABLE = (('downloads', DL_ON), ('surprise', SP_ON))  # icon tabs that can be hidden; the tabs after them slide over
 
 
@@ -449,7 +449,7 @@ def top_bar():
 			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"'), shift_right(page)))
 	w('<control type="label"><left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
 	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label>'
-	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > General
+	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > Appearance > Show clock
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
 	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>%d</onleft>' % TABS[-1][0])

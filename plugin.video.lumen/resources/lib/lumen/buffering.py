@@ -11,7 +11,7 @@ Lumen's automatic pick (the most similar source: quality, then release group, th
 POV starts it where this one was (Window(Home).Property(lumen.resume), read by the POV patch, povpatch.py; the
 service seeks there itself if POV didn't). Back: not again for this video. Ignored for SHOW_FOR seconds: it goes,
 and comes back only after as many waits again (MAX_OFFERS a video). Not in the last END_GAP seconds.
-Setting: Playback > Offer another source when buffering (lumen_buffer_off).
+Setting: Sources > Offer another source when buffering (lumen_buffer_off).
 """
 import json
 import threading

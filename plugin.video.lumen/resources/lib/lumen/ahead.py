@@ -6,7 +6,7 @@ The page: a movie's (Custom_1154_LumenMovie.xml, action=cast), an episode's (Cus
 action=episode_cast), a show's (Custom_1150_LumenShow.xml, action=seasons: the episode its Play button offers).
 Up Next does the same for the next episode while the current one plays (upnext.prepare).
 Not while a video plays, not for a downloaded title, not again for the same title within AGAIN seconds.
-Setting: Playback > Check sources ahead (lumen_precheck_off).
+Setting: Sources > Check sources ahead (lumen_precheck_off).
 """
 import json
 import time
