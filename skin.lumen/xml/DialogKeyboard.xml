@@ -47,7 +47,7 @@
 				<top>184</top>
 				<width>1542</width>
 				<height>100</height>
-				<texture border="32" colordiffuse="lumen_soft">lumen/pill.png</texture>
+				<texture border="32" colordiffuse="lumen_soft">lumen/panel.png</texture>
 			</control>
 			<control type="edit" id="312">
 				<centerleft>50%</centerleft>
@@ -625,7 +625,7 @@
 							<left>10</left>
 							<width>480</width>
 							<height>50</height>
-							<texture border="25" colordiffuse="button_focus">lumen/pill.png</texture>
+							<texture border="25" colordiffuse="button_focus">lumen/list_pill.png</texture>
 							<include>Animation_FocusTextureFade</include>
 						</control>
 						<control type="label">

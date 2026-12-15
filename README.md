@@ -86,6 +86,7 @@ Several skin files are generated. Edit the generator, then run it:
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |
 | The season row | `tools/build_season_row.py` |
+| `media/lumen/*.png`, and the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) | `tools/make_textures.py` |
 
 To deploy to a box over SSH:
 1. Write the box's address to `tools/box.env` as `KODI_HOST=root@<box ip>`. Git ignores that file.

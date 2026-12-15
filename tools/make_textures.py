@@ -1,7 +1,14 @@
-"""Generates skin.lumen/media/lumen/*.png. Run: python3 tools/make_textures.py"""
+"""Generates skin.lumen/media/lumen/*.png and the corner themes. Run: python3 tools/make_textures.py
+
+Corners (Lumen settings > General > Corners) are Kodi skin themes: media/Soft.xbt and media/Square.xbt hold the
+textures whose corners differ from the round ones (Round is the skin's own media), and Kodi takes a theme's texture
+over the skin's wherever it is used, buttons and masks included. Every radius goes through corner(): Round keeps it,
+Soft caps it at SOFT px on screen, Square makes it 0. The themes are written by xbt.py (the format Kodi 21 reads)."""
 import os
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+import xbt
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
 SS = 4  # supersampling for smooth edges
@@ -9,13 +16,36 @@ GLASS = (686, 30, 634, 84)  # x, y, w, h of the glass bar behind the tabs (keep 
 GLASS_WIDE = (110, 30, 1210, 84)  # same bar, grown left to hold the open search field
 
 
+SHAPES = ('round', 'soft', 'square')
+THEMES = {'soft': 'Soft', 'square': 'Square'}  # media/<name>.xbt: the value of Kodi's lookandfeel.skintheme
+SOFT = 8  # Soft's corner radius, in screen pixels (1080p)
+# drawn once by hand: Round keeps these files as they are; Soft and Square are made from them (season_pill) or
+# drawn alike (disc, skel_line)
+KEEP_ROUND = ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png', 'disc.png', 'skel_line.png')
+SHAPE = 'round'
+# Estuary's textures (the skin's Textures.xbt) still drawn on Lumen's screens: toggles, sliders, round buttons. Saved
+# under '/' (relative to media/, not media/lumen/): only their Soft and Square versions are written, into the themes
+ESTUARY = {}
+DONE = {}  # name -> image, for the shape being generated
+
+
+def corner(r, scale=1.0):
+	"""A corner radius (texture pixels) for the shape being generated. scale: texture pixels per screen pixel, for
+	textures the skin draws smaller or larger than they are."""
+	if SHAPE == 'square':
+		return 0
+	if SHAPE == 'soft':
+		return min(r, SOFT * scale)
+	return r
+
+
 def save(img, name):
-	img.save(os.path.join(OUT, name), optimize=True)
+	DONE[name] = img
 
 
-def rounded(w, h, r, fill=(255, 255, 255, 255)):
+def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0):
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
-	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r * SS, fill=fill)
+	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), corner(r, scale) * SS, fill=fill)
 	return big.resize((w, h), Image.LANCZOS)
 
 
@@ -43,11 +73,141 @@ def gradient(w, h, horizontal, stops):
 	return img
 
 
-def ring(w, h, r, width):
-	"""Focus ring: white outline of the given width, drawn at the very edge of a w x h image."""
+def ring(w, h, r, width, exact=False):
+	"""Focus ring: white outline of the given width, drawn at the very edge of a w x h image. exact: r is already the
+	shape's radius (around())."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+	r = r if exact else corner(r)
 	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=width * SS)
 	return big.resize((w, h), Image.LANCZOS)
+
+
+def around(card_r, gap):
+	"""The radius of a ring drawn gap px outside a card of radius card_r: concentric with it, square with it."""
+	r = corner(card_r)
+	return r + gap if r else 0
+
+
+def ring34():
+	"""The subtitles panel's outlined pill (border="17"): a 2 px outline."""
+	S8, N = 8, 34
+	big = Image.new('L', (N * S8, N * S8), 0)
+	d = ImageDraw.Draw(big)
+	if SHAPE == 'round':
+		d.ellipse((0, 0, N * S8 - 1, N * S8 - 1), fill=255)
+		d.ellipse((2 * S8, 2 * S8, (N - 2) * S8 - 1, (N - 2) * S8 - 1), fill=0)
+	else:
+		r = corner(17)
+		d.rounded_rectangle((0, 0, N * S8 - 1, N * S8 - 1), r * S8, fill=255)
+		d.rounded_rectangle((2 * S8, 2 * S8, (N - 2) * S8 - 1, (N - 2) * S8 - 1), max(r - 2, 0) * S8, fill=0)
+	im = Image.new('RGBA', (N, N), (255, 255, 255, 0))
+	im.putalpha(big.reduce(S8))
+	return im
+
+
+def subs_chip(w):
+	"""The posters' subtitles chip (white, the skin writes the code on it): w x 88, shown at a third (52 x 30)."""
+	S8 = 8
+	big = Image.new('L', (w * S8, 88 * S8), 0)
+	ImageDraw.Draw(big).rounded_rectangle((0, 3 * S8, w * S8 - 1, 85 * S8 - 1), radius=corner(41, 88 / 30) * S8, fill=255)
+	im = Image.new('RGBA', (w, 88), (245, 245, 247, 0))
+	im.putalpha(big.reduce(S8))
+	return im
+
+
+def season_pill(name):
+	"""The season row's pills with a check disc (128 x 64, border="32,0,64,0"), made from the Round original: its
+	colours and its check mark, on the shape's pill and disc."""
+	src = Image.open(os.path.join(OUT, name)).convert('RGBA')
+	bg, disc_col = src.getpixel((40, 32)), src.getpixel((85, 22))
+	out = rounded(128, 64, 32, bg)
+	inner = 25 if SHAPE == 'round' else min(corner(25), max(SOFT - 2, 0))
+	mask = Image.new('L', (128, 64), 0)
+	big = Image.new('L', (50 * SS, 50 * SS), 0)
+	ImageDraw.Draw(big).rounded_rectangle((0, 0, 50 * SS - 1, 50 * SS - 1), inner * SS, fill=255)
+	mask.paste(big.resize((50, 50), Image.LANCZOS), (71, 7))
+	out = Image.composite(Image.new('RGBA', (128, 64), disc_col), out, mask)
+	cx, cy = 95.5, 31.5  # the check mark: the original's pixels well inside its disc
+	px, sp = out.load(), src.load()
+	for y in range(64):
+		for x in range(64, 128):
+			if (x - cx) ** 2 + (y - cy) ** 2 <= 21 ** 2:
+				px[x, y] = sp[x, y]
+	return out
+
+
+def estuary(name):
+	if not ESTUARY:
+		ESTUARY['data'], ESTUARY['entries'] = xbt.entries(os.path.join(OUT, '..', 'Textures.xbt'))
+	return xbt.image(ESTUARY['data'], ESTUARY['entries'][name][0])
+
+
+def knob_r(r):
+	"""A knob inside an outline: round, a little rounder than its outline (Soft), square."""
+	return r if SHAPE == 'round' else min(r, max(SOFT - 3, 0)) if SHAPE == 'soft' else 0
+
+
+def outline(size, box, r, width):
+	"""A white outline of the given width (px) around box, at the shape's radius."""
+	big = Image.new('RGBA', (size[0] * SS, size[1] * SS), (0, 0, 0, 0))
+	x0, y0, x1, y1 = box
+	ImageDraw.Draw(big).rounded_rectangle((x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1), corner(r) * SS,
+	                                      outline=(255, 255, 255, 255), width=round(width * SS))
+	return big.resize(size, Image.LANCZOS)
+
+
+def blob(size, box, r, colour):
+	"""A filled shape (a knob, a disc) in box, at radius r."""
+	big = Image.new('RGBA', (size[0] * SS, size[1] * SS), (0, 0, 0, 0))
+	x0, y0, x1, y1 = box
+	ImageDraw.Draw(big).rounded_rectangle((x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1), r * SS, fill=colour)
+	return big.resize(size, Image.LANCZOS)
+
+
+def estuary_toggle(name):
+	"""Estuary's switch (120 x 75, shown 1:1): an outline and a knob, kept where they are, in the shape."""
+	src = estuary(name)
+	if SHAPE == 'round':
+		return src
+	box = src.getchannel('A').getbbox()
+	img = outline(src.size, box, (box[3] - box[1]) / 2, 2.5)
+	# the knob: the run of pixels on the middle row between the outline's two sides, then its height on its middle column
+	alpha = src.getchannel('A')
+	mid = (box[1] + box[3]) // 2
+	runs, x = [], box[0]
+	while x < box[2]:
+		if alpha.getpixel((x, mid)) > 40:
+			start = x
+			while x < box[2] and alpha.getpixel((x, mid)) > 40:
+				x += 1
+			runs.append((start, x))
+		x += 1
+	knob = [r for r in runs if r[0] > box[0] and r[1] < box[2]]
+	if knob:
+		x0, x1 = knob[0]
+		cx = (x0 + x1) // 2
+		ys = [y for y in range(box[1] + 3, box[3] - 3) if alpha.getpixel((cx, y)) > 40]
+		k = (x0, ys[0], x1, ys[-1] + 1)
+		colour = src.getpixel((cx, mid))
+		img.alpha_composite(blob(src.size, k, knob_r((k[3] - k[1]) / 2), colour))
+	return img
+
+
+def estuary_disc(name, knob=False):
+	"""One of Estuary's discs (a round button's focus, the slider's dot), in the shape, same place and colour."""
+	src = estuary(name)
+	if SHAPE == 'round':
+		return src
+	box = src.getchannel('A').getbbox()
+	colour = src.getpixel(((box[0] + box[2]) // 2, (box[1] + box[3]) // 2))
+	r = (box[3] - box[1]) / 2
+	return blob(src.size, box, knob_r(r) if knob else corner(r), colour)
+
+
+def estuary_track(name):
+	"""Estuary's slider track (150 x 28, border="10"): an outline at the very edge."""
+	src = estuary(name)
+	return src if SHAPE == 'round' else outline(src.size, (0, 0) + src.size, src.size[1] / 2, 2.5)
 
 
 def more_card(w, h):
@@ -71,15 +231,15 @@ def more_card(w, h):
 def progress_steps(w, h, folder):
 	"""Live progress bar for the Downloads tab: one image per 2 % (p0.png .. p100.png); the skin picks the file
 	by a Home property, since Kodi's progress control can't read a window property as a number."""
-	os.makedirs(os.path.join(OUT, folder), exist_ok=True)
 	for pct in range(0, 101, 2):
 		big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 		d = ImageDraw.Draw(big)
-		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), h * SS // 2, fill=(255, 255, 255, 64))
+		r = h * SS // 2 if SHAPE == 'round' else corner(h / 2) * SS
+		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r, fill=(255, 255, 255, 64))
 		fill = round(w * SS * pct / 100.0)
 		if fill >= h * SS:
-			d.rounded_rectangle((0, 0, fill - 1, h * SS - 1), h * SS // 2, fill=(59, 130, 246, 255))
-		big.resize((w, h), Image.LANCZOS).save(os.path.join(OUT, folder, 'p%d.png' % pct))
+			d.rounded_rectangle((0, 0, fill - 1, h * SS - 1), r, fill=(59, 130, 246, 255))
+		save(big.resize((w, h), Image.LANCZOS), '%s/p%d.png' % (folder, pct))
 
 
 def spinner(size, spokes=12):
@@ -149,8 +309,10 @@ def icon_gear(size, color, bg=None):
 	d = ImageDraw.Draw(big)
 	s = size * SS
 	c = s / 2
-	if bg:
+	if bg and SHAPE == 'round':
 		d.ellipse((0, 0, s - 1, s - 1), fill=bg)
+	elif bg:
+		d.rounded_rectangle((0, 0, s - 1, s - 1), corner(size / 2) * SS, fill=bg)
 	import math
 	r_out, r_in, teeth = s * 0.30, s * 0.22, 8
 	pts = []
@@ -308,8 +470,10 @@ def nib(canvas, disc, shadow_alpha):
 	return img
 
 
-if __name__ == '__main__':
-	os.makedirs(OUT, exist_ok=True)
+def generate(shape):
+	"""Every texture, drawn for one shape: {name: image}."""
+	global SHAPE, DONE
+	SHAPE, DONE = shape, {}
 	save(Image.new('RGBA', (8, 8), (255, 255, 255, 255)), 'white.png')
 	# Card masks match card sizes exactly so the corner radius is not stretched.
 	save(rounded(220, 330, 16), 'mask_poster.png')
@@ -320,18 +484,24 @@ if __name__ == '__main__':
 	save(more_card(220, 330), 'more_poster.png')
 	progress_steps(640, 10, 'prog')
 	save(badge_check(36), 'badge_check.png')
-	save(ring(240, 350, 26, 4), 'ring_poster.png')
-	save(ring(420, 245, 26, 4), 'ring_landscape.png')
+	save(ring(240, 350, around(16, 10), 4, exact=True), 'ring_poster.png')
+	save(ring(420, 245, around(16, 10), 4, exact=True), 'ring_landscape.png')
 	# Kodi dialog buttons (9-slice, border="44"): a pill with 12 px of transparent padding all round, the room
 	# Estuary's dialogbutton textures had (dialog button lists stack them with negative gaps)
 	pad = Image.new('RGBA', (88, 88), (0, 0, 0, 0))
 	pad.alpha_composite(rounded(64, 64, 32), (12, 12))
 	save(pad, 'pill_pad.png')
+	save(pad, 'list_pad.png')  # the same, for list rows (context menu): its own file so Corners can tell them apart
 	# list-row focus (9-slice, border="20"): small radius so short rows stay rounded rectangles, 4 px inset
 	row = Image.new('RGBA', (48, 48), (0, 0, 0, 0))
 	row.alpha_composite(rounded(40, 40, 14), (4, 4))
 	save(row, 'row_focus.png')
 	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
+	# the same pill under other names, one per Corners section (corners.py): panels and dialogs, list and setting row
+	# highlights, the top bar's search circle. A section's own file is the only way its corners can differ from the
+	# buttons' (a theme swaps textures by name)
+	for name in ('panel.png', 'list_pill.png', 'tab_pill.png'):
+		save(rounded(64, 64, 32), name)
 	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
 	save(rounded(40, 40, 14), 'card14.png')  # quality tiles, border="14"
 	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"
@@ -365,9 +535,9 @@ if __name__ == '__main__':
 	save(rounded(gh, gh, gh // 2), 'bar_pill.png')  # 9-slice, border = gh/2
 	save(rounded(gh, gh, gh // 2).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
 	save(rounded(gh, gh, gh // 2).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
-	ring = Image.new('RGBA', (gh * SS, gh * SS), (0, 0, 0, 0))
-	ImageDraw.Draw(ring).rounded_rectangle((0, 0, gh * SS - 1, gh * SS - 1), gh // 2 * SS, outline=(255, 255, 255, 255), width=2 * SS)
-	save(ring.resize((gh, gh), Image.LANCZOS), 'bar_edge.png')  # 9-slice, border = gh/2
+	edge = Image.new('RGBA', (gh * SS, gh * SS), (0, 0, 0, 0))
+	ImageDraw.Draw(edge).rounded_rectangle((0, 0, gh * SS - 1, gh * SS - 1), corner(gh // 2) * SS, outline=(255, 255, 255, 255), width=2 * SS)
+	save(edge.resize((gh, gh), Image.LANCZOS), 'bar_edge.png')  # 9-slice, border = gh/2
 	# Search bar caps, so the expand animation never squashes the round ends.
 	pill = rounded(64, 64, 32)
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')
@@ -386,4 +556,45 @@ if __name__ == '__main__':
 		save(osd_icon(kind), 'osd_%s.png' % kind)
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)
+	save(ring34(), 'ring34.png')
+	for w, name in ((152, 'subs_chip.png'), (223, 'subs_chip_wide.png')):  # 52 x 30 and 76 x 30 (LATAM) in the skin
+		save(subs_chip(w), name)
+	# drawn by hand for Round (KEEP_ROUND): the player's control discs (88, shown at 64), loading skeleton lines,
+	# the season row's check pills
+	save(rounded(88, 88, 44, scale=88 / 64), 'disc.png')
+	save(rounded(32, 32, 5), 'skel_line.png')
+	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
+		save(season_pill(name), name)
+	# Estuary's, from Textures.xbt (themes only): switches, slider, round button focus
+	for name in ('buttons/radio-button-on.png', 'buttons/radio-button-off.png'):
+		save(estuary_toggle(name), '/' + name)
+	save(estuary_track('buttons/slider-back.png'), '/buttons/slider-back.png')
+	save(estuary_disc('buttons/slider-nib.png', knob=True), '/buttons/slider-nib.png')
+	save(estuary_disc('buttons/roundbutton-fo.png'), '/buttons/roundbutton-fo.png')
+	save(estuary_disc('osd/fullscreen/buttons/button-fo.png'), '/osd/fullscreen/buttons/button-fo.png')
+	return DONE
+
+
+def pack(images, name):
+	"""media/<name>.xbt from {path under media/lumen/ ('/' + path: under media/): image}."""
+	bundle = {(path[1:] if path.startswith('/') else 'lumen/' + path): img for path, img in images.items()}
+	xbt.write(os.path.join(OUT, '..', name + '.xbt'), bundle)
+
+
+def same(a, b):
+	return a.size == b.size and ImageChops.difference(a.convert('RGBA'), b.convert('RGBA')).getbbox() is None
+
+
+if __name__ == '__main__':
+	sets = {shape: generate(shape) for shape in SHAPES}
+	for path, img in sets['round'].items():
+		dest = os.path.join(OUT, path)
+		if path in KEEP_ROUND or path.startswith('/') or (os.path.exists(dest) and same(img, Image.open(dest))):
+			continue  # unchanged pixels: the file stays as it is
+		os.makedirs(os.path.dirname(dest), exist_ok=True)
+		img.save(dest, optimize=True)
 	print('textures written to', os.path.abspath(OUT))
+	for shape, name in THEMES.items():
+		changed = {p: img for p, img in sets[shape].items() if not same(img, sets['round'][p])}
+		pack(changed, name)
+		print('%s.xbt: %d textures' % (name, len(changed)))

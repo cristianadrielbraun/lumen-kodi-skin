@@ -188,7 +188,7 @@ def build():
 	# what the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop
 	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in ps)
 	w('\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible>' % escape(setup))
-	w('\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/pill.png</texture></control>')
+	w('\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>')
 	w('\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>')
 	w('\t\t</control>')
 
@@ -344,7 +344,7 @@ def shift_right(page, time=0):
 def tab_highlight():
 	"""One highlight sliding between the tabs, made of three pieces that never overlap (overlapping
 	translucent pieces look darker/brighter than the rest while fading): left cap and right cap slide with
-	the tabs' edges; the middle bar zooms horizontally about a point chosen so its edges stay glued to the caps.
+	the tabs' edges; the middle bar slides with the left cap and stretches between them.
 	Drawn at the first tab, then chained: step i moves it from tab i-1 to tab i and stays applied for every tab
 	from i on, so going to a neighbouring tab runs exactly one step (two zooms running at once, one reversing,
 	multiply and throw the middle bar off). Kodi applies the last listed animation first, so the steps are
@@ -358,22 +358,17 @@ def tab_highlight():
 		steps.append((anim % ('slide', 'end="%d,0"' % (xb - xa), cond), anim % ('slide', 'end="%d,0"' % ((xb + wb) - (xa + wa)), cond)))
 	left, right = (''.join(st[j] for st in reversed(steps)) for j in range(2))
 	(_, x1, w1, _, _, _) = TABS[0]
-	# Middle bar: icon tabs are 2r wide (the caps alone make the circle), so it only exists from the first text
-	# tab on, drawn there and chained over the text tabs after it.
-	t0 = next(i for i, t in enumerate(TABS) if t[2] > 2 * r)
-	(_, mx, mw, _, _, _) = TABS[t0]
-	m1, m2 = mx + r, mx + mw - r
-	msteps = []
-	for i in range(t0 + 1, len(TABS)):
-		(_, xa, wa, _, _, _), (_, xb, wb, _, _, _) = TABS[i - 1], TABS[i]
-		cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
-		dl, dr = xb - xa, (xb + wb) - (xa + wa)
-		a1, a2 = xa + r, xa + wa - r  # middle bar edges at tab i-1
-		k = (a2 - a1 + dr - dl) / float(a2 - a1)  # its width ratio tab i / tab i-1
-		msteps.append(anim % ('slide', 'end="%d,0"' % dl, cond) if abs(k - 1) < 1e-6 else
-		              anim % ('zoom', 'start="100,100" end="%.3f,100" center="%.2f,72"' % (k * 100, (a1 + dl - a1 * k) / (1 - k)), cond))
-	middle = ''.join(reversed(msteps)) + '<visible>%s</visible><animation effect="fade" time="150">VisibleChange</animation>' % escape(
-		' | '.join(PAGE % t[4] for t in TABS[t0:]))
+	# Middle bar: a 1 px sliver at the left cap's inner edge while on an icon tab (2r wide: the caps alone make the
+	# circle), that slides with the left cap and stretches horizontally to fill the text tabs: zoomed about its own
+	# left edge, then slid (slides listed before zooms), so it moves as one piece with the caps
+	zooms = []
+	for i in range(1, len(TABS)):
+		wa, wb = (max(1, TABS[k][2] - 2 * r) for k in (i - 1, i))
+		if wa != wb:
+			cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
+			end = ('%.3f' % (wb * 100.0 / wa)).rstrip('0').rstrip('.')
+			zooms.append(anim % ('zoom', 'start="100,100" end="%s,100" center="%d,72"' % (end, x1 + r), cond))
+	middle = ''.join(st[0] for st in steps) + ''.join(zooms)
 	out = []
 	for name, hidden, color in (
 		# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
@@ -392,7 +387,7 @@ def tab_highlight():
 					DL_GAP, escape('%s + [%s]' % (on[1:], earlier)))
 		out.append('\t\t\t<control type="group">' + shifts)
 		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left))
-		out.append('\t\t\t\t' + image(m1, 40, m2 - m1, 64, 'white.png', color, middle))
+		out.append('\t\t\t\t' + image(x1 + r, 40, 1, 64, 'white.png', color, middle))
 		out.append('\t\t\t\t' + image(x1 + w1 - r, 40, r, 64, 'pill_r.png', color, right))
 		out.append('\t\t\t</control>')
 		out.append('\t\t\t</control>')
@@ -405,7 +400,7 @@ def top_bar():
 	w = lambda line: out.append('\t\t\t' + line)
 	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
-	w(image(696, 40, 64, 64, 'pill.png', '2EFFFFFF', '<visible>%s + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
+	w(image(696, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
 	w(image(710, 54, 36, 36, 'icon_search.png', 'D9FFFFFF', fade_out(SEARCH, 120)))
 	# expanded field: right cap stays, middle stretches left, left cap (with icon) slides out
 	travel = 576

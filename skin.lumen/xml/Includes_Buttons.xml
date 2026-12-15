@@ -48,7 +48,7 @@
 	<!-- Lumen focus for setting rows (Kodi and add-on settings): white pill, dark text, and the toggle / spin
 	     arrows / slider nib drawn dark on it (white on white would vanish). -->
 	<include name="LumenSettingFocus">
-		<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+		<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 		<focusedcolor>lumen_focus_text</focusedcolor>
 		<textureradioonfocus colordiffuse="lumen_focus_text">buttons/radio-button-on.png</textureradioonfocus>
 		<textureradioofffocus colordiffuse="lumen_focus_text">buttons/radio-button-off.png</textureradioofffocus>

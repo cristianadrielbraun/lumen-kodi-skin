@@ -290,6 +290,16 @@ ES = {
 	'Brasil': 'Brasil',
 	'Portugal': 'Portugal',
 	'Simplified': 'Simplificado',
+	# Corners (manager.corners)
+	'Corners': 'Esquinas',
+	'Round': 'Redondeadas',
+	'Soft': 'Suaves',
+	'Square': 'Rectas',
+	'Same as Corners': 'Igual que Esquinas',
+	'Tabs': 'Pestañas',
+	'Posters, cards and panels': 'Pósters, tarjetas y paneles',
+	'Buttons and pills': 'Botones y píldoras',
+	'Settings lists': 'Listas de ajustes',
 	'Traditional': 'Tradicional',
 	# languages of audio and subtitle tracks
 	'English': 'Inglés',

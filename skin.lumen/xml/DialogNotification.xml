@@ -14,7 +14,7 @@
 				<top>0</top>
 				<width>620</width>
 				<height>124</height>
-				<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>  <!-- Lumen: rounded card under the top bar -->
+				<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>  <!-- Lumen: rounded card under the top bar -->
 			</control>
 			<control type="image" id="400">
 				<description>avatar</description>

@@ -331,6 +331,11 @@ class Service(xbmc.Monitor):
 	def run(self):
 		refresh.log('service started')
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		try:  # Corners: Kodi's theme set in Kodi's settings, or a Custom theme a skin update removed
+			from lumen import corners
+			corners.check()
+		except Exception as e:  # never stops the service
+			refresh.log('corners: %s' % e)
 		lists_due = renew_due = patch_due = 0
 		version = code_version()
 		while not self.abortRequested():

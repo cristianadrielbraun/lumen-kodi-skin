@@ -22,8 +22,8 @@
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
 				</itemlayout>
 				<focusedlayout height="80" width="430">
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
+					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
+					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
 				</focusedlayout>
@@ -61,6 +61,46 @@
 					<include>DefaultSettingButton</include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
+				</control>
+				<control type="button" id="808">
+					<label>$LOCALIZE[31726]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners)</onclick>
+					<label2>$VAR[LumenSetting808]</label2>
+				</control>
+				<control type="radiobutton" id="858">
+					<label>$LOCALIZE[31731]</label>
+					<include>DefaultSettingButton</include>
+					<selected>Skin.HasSetting(lumen_corners_custom)</selected>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_custom)</onclick>
+				</control>
+				<control type="button" id="859">
+					<label>$LOCALIZE[31733]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=tabs)</onclick>
+					<label2>$VAR[LumenSetting859]</label2>
+					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
+				</control>
+				<control type="button" id="860">
+					<label>$LOCALIZE[31735]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=cards)</onclick>
+					<label2>$VAR[LumenSetting860]</label2>
+					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
+				</control>
+				<control type="button" id="861">
+					<label>$LOCALIZE[31737]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=buttons)</onclick>
+					<label2>$VAR[LumenSetting861]</label2>
+					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
+				</control>
+				<control type="button" id="862">
+					<label>$LOCALIZE[31739]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=lists)</onclick>
+					<label2>$VAR[LumenSetting862]</label2>
+					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="radiobutton" id="803">
 					<label>$LOCALIZE[31918]</label>

@@ -25,49 +25,49 @@
 				<control type="image">
 					<width>960</width>
 					<height>728</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>![Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6) | Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)]</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>196</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,1) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,1) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>272</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,2) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,2) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>348</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,3) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,3) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>424</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,4) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,4) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>500</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,5) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,5) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>576</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,6) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,6) + Control.IsVisible(6)</visible>
 				</control>
 				<control type="image">
 					<width>960</width>
 					<height>652</height>
-					<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 					<visible>Integer.IsEqual(Container(3).NumItems,7) + Control.IsVisible(3) | Integer.IsEqual(Container(6).NumItems,7) + Control.IsVisible(6)</visible>
 				</control>
 			</control>
@@ -139,13 +139,13 @@
 						<control type="image">
 							<width>904</width>
 							<height>64</height>
-							<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
+							<texture border="32" colordiffuse="FFFFFFFF">lumen/list_pill.png</texture>
 							<visible>Control.HasFocus(3)</visible>
 						</control>
 						<control type="image">
 							<width>904</width>
 							<height>64</height>
-							<texture border="32" colordiffuse="FF3A3A40">lumen/pill.png</texture>
+							<texture border="32" colordiffuse="FF3A3A40">lumen/list_pill.png</texture>
 							<visible>!Control.HasFocus(3)</visible>
 						</control>
 						
@@ -239,13 +239,13 @@
 						<control type="image">
 							<width>904</width>
 							<height>64</height>
-							<texture border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texture>
+							<texture border="32" colordiffuse="FFFFFFFF">lumen/list_pill.png</texture>
 							<visible>Control.HasFocus(6)</visible>
 						</control>
 						<control type="image">
 							<width>904</width>
 							<height>64</height>
-							<texture border="32" colordiffuse="FF3A3A40">lumen/pill.png</texture>
+							<texture border="32" colordiffuse="FF3A3A40">lumen/list_pill.png</texture>
 							<visible>!Control.HasFocus(6)</visible>
 						</control>
 						<control type="image"><left>12</left><top>6</top><width>52</width><height>52</height><aspectratio>keep</aspectratio><texture>$INFO[ListItem.Art(thumb)]</texture></control>

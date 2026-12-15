@@ -1591,3 +1591,67 @@ msgstr "Sitios de subtítulos"
 msgctxt "#31725"
 msgid "Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied."
 msgstr "Dónde busca Lumen subtítulos en línea: OpenSubtitles (sin cuenta, o con la tuya más una clave de app que registras para Lumen), SubDL y Subsource con tus claves de API. La primera vez se copian las claves configuradas en a4kSubtitles."
+
+msgctxt "#31726"
+msgid "Corners"
+msgstr "Esquinas"
+
+msgctxt "#31727"
+msgid "Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them."
+msgstr "Esquinas redondeadas, suaves o rectas en todos los botones, píldoras, tarjetas y pósters. Kodi recarga la apariencia para cambiarlas."
+
+msgctxt "#31728"
+msgid "Round"
+msgstr "Redondeadas"
+
+msgctxt "#31729"
+msgid "Soft"
+msgstr "Suaves"
+
+msgctxt "#31730"
+msgid "Square"
+msgstr "Rectas"
+
+msgctxt "#31731"
+msgid "Corners for each section"
+msgstr "Esquinas por sección"
+
+msgctxt "#31732"
+msgid "Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all."
+msgstr "Elige las esquinas de la barra superior, los pósters y tarjetas, los botones y las listas de ajustes por separado. Desactivado: Esquinas las define todas."
+
+msgctxt "#31733"
+msgid "Tabs"
+msgstr "Pestañas"
+
+msgctxt "#31734"
+msgid "The top bar: the tabs' highlight, the search circle and the settings gear."
+msgstr "La barra superior: el resaltado de las pestañas, el círculo de búsqueda y el engranaje de ajustes."
+
+msgctxt "#31735"
+msgid "Posters, cards and panels"
+msgstr "Pósters, tarjetas y paneles"
+
+msgctxt "#31736"
+msgid "Posters and episode cards with their badges and progress bars, the downloads, dialogs and panels."
+msgstr "Pósters y tarjetas de episodios con sus insignias y barras de progreso, las descargas, los diálogos y los paneles."
+
+msgctxt "#31737"
+msgid "Buttons and pills"
+msgstr "Botones y píldoras"
+
+msgctxt "#31738"
+msgid "Buttons, pills and chips, the season pills, the player's buttons and its seek bar."
+msgstr "Botones, píldoras y etiquetas, las píldoras de temporadas, los botones del reproductor y su barra de avance."
+
+msgctxt "#31739"
+msgid "Settings lists"
+msgstr "Listas de ajustes"
+
+msgctxt "#31740"
+msgid "The highlight of setting rows and lists, and their on/off switches and sliders."
+msgstr "El resaltado de las filas de ajustes y de las listas, y sus interruptores y deslizadores."
+
+msgctxt "#31741"
+msgid "Same as Corners"
+msgstr "Igual que Esquinas"

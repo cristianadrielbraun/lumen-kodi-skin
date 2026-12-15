@@ -110,7 +110,7 @@
 				<textoffsetx>32</textoffsetx>
 				<aligny>center</aligny>
 				<font>font37</font>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 				<focusedcolor>lumen_focus_text</focusedcolor>
 				<texturenofocus />
 			</control>
@@ -153,7 +153,7 @@
 				<onclick>SettingsLevelChange</onclick>
 				<textoffsetx>84</textoffsetx>
 				<textoffsety>0</textoffsety>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 				<focusedcolor>lumen_focus_text</focusedcolor>
 				<texturenofocus />
 				<radioposx>28</radioposx>

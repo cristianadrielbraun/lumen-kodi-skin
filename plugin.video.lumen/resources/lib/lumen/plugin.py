@@ -351,6 +351,11 @@ def run(argv):
 	if action == 'mark':
 		from lumen import movie
 		return movie.mark(params)
+	if action in ('corners', 'corners_custom', 'corners_section'):
+		from lumen import corners  # Lumen settings > General: Corners, and per section
+		if action == 'corners_section':
+			return corners.pick_section(params.get('section'))
+		return corners.pick() if action == 'corners' else corners.toggle_custom()
 	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads'):
 		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
 		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,

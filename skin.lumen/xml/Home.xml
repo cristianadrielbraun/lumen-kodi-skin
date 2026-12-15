@@ -304,7 +304,7 @@
 		<include content="L_HeroText"><param name="id" value="1710" /><param name="visible" value="String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]" /></include>
 		</control>
 		<control type="group"><left>1160</left><top>130</top><visible>!String.IsEmpty(Window(Home).Property(lumen.setup)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)]</visible>
-			<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/pill.png</texture></control>
+			<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>
 			<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>
 		</control>
 		<!-- Page: movies -->
@@ -1017,7 +1017,7 @@
 		<!-- Top bar: search field that expands left, tabs, clock + settings -->
 		<control type="group" id="8999">
 			<control type="group"><animation effect="slide" end="76,0" time="0" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">Conditional</animation><animation effect="slide" end="76,0" time="0" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation><!-- search: moves right with the bar while tabs are hidden -->
-			<control type="image"><left>696</left><top>40</top><width>64</width><height>64</height><texture border="32" colordiffuse="2EFFFFFF">lumen/pill.png</texture><visible>!Control.HasFocus(9001) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible></control>
+			<control type="image"><left>696</left><top>40</top><width>64</width><height>64</height><texture border="32" colordiffuse="2EFFFFFF">lumen/tab_pill.png</texture><visible>!Control.HasFocus(9001) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible></control>
 			<control type="image"><left>710</left><top>54</top><width>36</width><height>36</height><texture colordiffuse="D9FFFFFF">lumen/icon_search.png</texture><animation effect="fade" start="100" end="0" time="120" condition="Control.HasFocus(9001)">Conditional</animation></control>
 			<control type="image"><left>728</left><top>40</top><width>32</width><height>64</height><texture colordiffuse="FFFFFFFF">lumen/pill_r.png</texture><animation effect="fade" start="100" end="0" time="200" condition="!Control.HasFocus(9001)">Conditional</animation></control>
 			<control type="image"><left>152</left><top>40</top><width>576</width><height>64</height><texture colordiffuse="FFFFFFFF">lumen/white.png</texture><animation effect="zoom" start="100,100" end="1,100" center="728,72" time="280" tween="cubic" easing="out" condition="!Control.HasFocus(9001)">Conditional</animation><animation effect="fade" start="100" end="0" time="200" condition="!Control.HasFocus(9001)">Conditional</animation></control>

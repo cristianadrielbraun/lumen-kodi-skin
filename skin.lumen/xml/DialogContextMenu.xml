@@ -33,7 +33,7 @@
 				<top>0</top>
 				<width>450</width>
 				<height>780</height>
-				<texture border="32" colordiffuse="lumen_panel">lumen/pill.png</texture>  <!-- Lumen: rounded panel -->
+				<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>  <!-- Lumen: rounded panel -->
 			</control>
 			<control type="grouplist" id="996">
 				<description>grouplist for context buttons</description>
@@ -57,7 +57,7 @@
 			<width>450</width>
 			<height>72</height>
 			<align>center</align>
-			<texturefocus border="44" colordiffuse="lumen_focus">lumen/pill_pad.png</texturefocus>  <!-- inset pill -->
+			<texturefocus border="44" colordiffuse="lumen_focus">lumen/list_pad.png</texturefocus>  <!-- inset pill -->
 			<focusedcolor>lumen_focus_text</focusedcolor>
 			<texturenofocus />
 		</control>

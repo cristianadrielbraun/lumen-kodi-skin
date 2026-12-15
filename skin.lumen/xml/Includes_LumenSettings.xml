@@ -13,6 +13,35 @@
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31916]</value>
 		<value condition="!Skin.HasSetting(lumen_lite)">$LOCALIZE[31917]</value>
 	</variable>
+	<variable name="LumenSetting808">
+		<value condition="String.IsEqual(Skin.String(lumen_corners),soft)">$LOCALIZE[31729]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners),square)">$LOCALIZE[31730]</value>
+		<value condition="!String.IsEqual(Skin.String(lumen_corners),soft) + !String.IsEqual(Skin.String(lumen_corners),square)">$LOCALIZE[31728]</value>
+	</variable>
+	<variable name="LumenSetting859">
+		<value condition="String.IsEqual(Skin.String(lumen_corners_tabs),round)">$LOCALIZE[31728]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_tabs),soft)">$LOCALIZE[31729]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_tabs),square)">$LOCALIZE[31730]</value>
+		<value condition="String.IsEmpty(Skin.String(lumen_corners_tabs))">$LOCALIZE[31741]</value>
+	</variable>
+	<variable name="LumenSetting860">
+		<value condition="String.IsEqual(Skin.String(lumen_corners_cards),round)">$LOCALIZE[31728]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_cards),soft)">$LOCALIZE[31729]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_cards),square)">$LOCALIZE[31730]</value>
+		<value condition="String.IsEmpty(Skin.String(lumen_corners_cards))">$LOCALIZE[31741]</value>
+	</variable>
+	<variable name="LumenSetting861">
+		<value condition="String.IsEqual(Skin.String(lumen_corners_buttons),round)">$LOCALIZE[31728]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_buttons),soft)">$LOCALIZE[31729]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_buttons),square)">$LOCALIZE[31730]</value>
+		<value condition="String.IsEmpty(Skin.String(lumen_corners_buttons))">$LOCALIZE[31741]</value>
+	</variable>
+	<variable name="LumenSetting862">
+		<value condition="String.IsEqual(Skin.String(lumen_corners_lists),round)">$LOCALIZE[31728]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_lists),soft)">$LOCALIZE[31729]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners_lists),square)">$LOCALIZE[31730]</value>
+		<value condition="String.IsEmpty(Skin.String(lumen_corners_lists))">$LOCALIZE[31741]</value>
+	</variable>
 	<variable name="LumenSetting815">
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_row_size),20)">20</value>
@@ -102,6 +131,12 @@
 		<value condition="Control.HasFocus(800)">$LOCALIZE[31911]</value>
 		<value condition="Control.HasFocus(801)">$LOCALIZE[31913]</value>
 		<value condition="Control.HasFocus(802)">$LOCALIZE[31915]</value>
+		<value condition="Control.HasFocus(808)">$LOCALIZE[31727]</value>
+		<value condition="Control.HasFocus(858)">$LOCALIZE[31732]</value>
+		<value condition="Control.HasFocus(859)">$LOCALIZE[31734]</value>
+		<value condition="Control.HasFocus(860)">$LOCALIZE[31736]</value>
+		<value condition="Control.HasFocus(861)">$LOCALIZE[31738]</value>
+		<value condition="Control.HasFocus(862)">$LOCALIZE[31740]</value>
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31919]</value>
 		<value condition="Control.HasFocus(805)">$LOCALIZE[31921]</value>
 		<value condition="Control.HasFocus(806)">$LOCALIZE[31923]</value>

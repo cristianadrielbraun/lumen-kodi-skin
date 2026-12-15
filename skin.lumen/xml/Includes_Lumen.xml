@@ -963,7 +963,7 @@
 					<top>6</top>
 					<width>652</width>
 					<height>128</height>
-					<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
 					<visible>!Control.HasFocus(1160) + String.IsEqual(ListItem.Property(group),Container(1160).ListItem.Property(group))</visible>
 				</control>
 				<control type="image">
@@ -1000,7 +1000,7 @@
 					<top>6</top>
 					<width>652</width>
 					<height>128</height>
-					<texture border="32" colordiffuse="FFD4D4D8">lumen/pill.png</texture>  <!-- light grey, not full white -->
+					<texture border="32" colordiffuse="FFD4D4D8">lumen/panel.png</texture>  <!-- light grey, not full white -->
 					<visible>Control.HasFocus(1160)</visible>
 				</control>
 				<control type="image">
@@ -1008,7 +1008,7 @@
 					<top>6</top>
 					<width>652</width>
 					<height>128</height>
-					<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
 					<visible>!Control.HasFocus(1160)</visible>
 				</control>
 				<control type="image">
@@ -1089,7 +1089,7 @@
 					<top>4</top>
 					<width>1132</width>
 					<height>120</height>
-					<texture border="32" colordiffuse="26FFFFFF">lumen/pill.png</texture>
+					<texture border="32" colordiffuse="26FFFFFF">lumen/panel.png</texture>
 					<visible>Control.HasFocus(1162)</visible>
 				</control>
 				<include>L_DlPageItem</include>

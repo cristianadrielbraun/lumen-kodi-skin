@@ -105,7 +105,29 @@ STRINGS = {
     "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.": 31721,
     "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.": 31719,
     "Kodi's defaults for size, colour, bold, background, outline and position.": 31717,
+    'Corners': 31726,
+    'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.': 31727,
+    'Round': 31728, 'Soft': 31729, 'Square': 31730,
+    'Corners for each section': 31731,
+    'Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all.': 31732,
+    'Tabs': 31733,
+    "The top bar: the tabs' highlight, the search circle and the settings gear.": 31734,
+    'Posters, cards and panels': 31735,
+    'Posters and episode cards with their badges and progress bars, the downloads, dialogs and panels.': 31736,
+    'Buttons and pills': 31737,
+    "Buttons, pills and chips, the season pills, the player's buttons and its seek bar.": 31738,
+    'Settings lists': 31739,
+    'The highlight of setting rows and lists, and their on/off switches and sliders.': 31740,
+    'Same as Corners': 31741,
 }
+
+
+def corners_row(key):
+    """A section's Corners row: shown with Corners for each section on; empty value: the same as Corners."""
+    name = 'Skin.String(lumen_corners_%s)' % key
+    return dict(onclick=PLUGIN % ('corners_section&amp;section=' + key), visible='Skin.HasSetting(lumen_corners_custom)',
+                label2=[('String.IsEqual(%s,%s)' % (name, v), loc(v.title())) for v in ('round', 'soft', 'square')] +
+                       [('String.IsEmpty(%s)' % name, loc('Same as Corners'))])
 
 
 def loc(text):
@@ -144,6 +166,16 @@ CATS = [
      dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
   (802, 'action', 'Display mode', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.',
      dict(onclick=PLUGIN % 'display_mode', label2=[('Skin.HasSetting(lumen_lite)', loc('Lite')), ('!Skin.HasSetting(lumen_lite)', loc('Regular'))])),
+  (808, 'action', 'Corners', 'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.',
+     dict(onclick=PLUGIN % 'corners', label2=[('String.IsEqual(Skin.String(lumen_corners),soft)', loc('Soft')),
+                                             ('String.IsEqual(Skin.String(lumen_corners),square)', loc('Square')),
+                                             ('!String.IsEqual(Skin.String(lumen_corners),soft) + !String.IsEqual(Skin.String(lumen_corners),square)', loc('Round'))])),
+  (858, 'action_toggle', 'Corners for each section', 'Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all.',
+     dict(selected='Skin.HasSetting(lumen_corners_custom)', onclick=PLUGIN % 'corners_custom')),
+  (859, 'action', 'Tabs', "The top bar: the tabs' highlight, the search circle and the settings gear.", corners_row('tabs')),
+  (860, 'action', 'Posters, cards and panels', 'Posters and episode cards with their badges and progress bars, the downloads, dialogs and panels.', corners_row('cards')),
+  (861, 'action', 'Buttons and pills', "Buttons, pills and chips, the season pills, the player's buttons and its seek bar.", corners_row('buttons')),
+  (862, 'action', 'Settings lists', 'The highlight of setting rows and lists, and their on/off switches and sliders.', corners_row('lists')),
   (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
   (805, 'toggle', 'Show the Surprise tab', 'The dice tab in the top bar, which picks a movie or show for you.', dict(name='lumen_no_surprise', invert=True)),
   (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Lite mode never zooms.',
@@ -258,8 +290,8 @@ w('''		<control type="group">
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
 				</itemlayout>
 				<focusedlayout height="80" width="430">
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
+					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
+					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
 					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
 				</focusedlayout>

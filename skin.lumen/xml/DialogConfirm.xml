@@ -22,7 +22,7 @@ Ids as Kodi expects: 1 header, 9 text, 20 progress, 10 no, 11 yes, 12 custom (Ko
 			<control type="image">
 				<width>960</width>
 				<height>440</height>
-				<texture border="32" colordiffuse="F21C1C21">lumen/pill.png</texture>
+				<texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture>
 			</control>
 			<control type="label" id="1">
 				<left>48</left>
