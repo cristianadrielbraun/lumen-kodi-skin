@@ -331,8 +331,6 @@ if __name__ == '__main__':
 	row = Image.new('RGBA', (48, 48), (0, 0, 0, 0))
 	row.alpha_composite(rounded(40, 40, 14), (4, 4))
 	save(row, 'row_focus.png')
-	save(ring(240, 350, 0, 4), 'ring_poster_sq.png')  # lite mode: square cards, square ring
-	save(ring(420, 245, 0, 4), 'ring_landscape_sq.png')
 	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
 	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
 	save(rounded(40, 40, 14), 'card14.png')  # quality tiles, border="14"
