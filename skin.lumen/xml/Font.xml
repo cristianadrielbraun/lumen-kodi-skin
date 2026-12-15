@@ -144,6 +144,11 @@
 			<size>29</size>
 		</font>
 		<font>
+			<name>L_Skip</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>33</size>
+		</font>
+		<font>
 			<name>L_Header</name>
 			<filename>Inter-SemiBold.ttf</filename>
 			<size>30</size>
@@ -394,6 +399,12 @@
 			<filename>arial.ttf</filename>
 			<style>bold</style>
 			<size>29</size>
+		</font>
+		<font>
+			<name>L_Skip</name>
+			<filename>arial.ttf</filename>
+			<style>bold</style>
+			<size>33</size>
 		</font>
 		<font>
 			<name>L_Header</name>

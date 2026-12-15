@@ -394,6 +394,10 @@ def osd_icon(kind, size=128):
 			d = ImageDraw.Draw(big)
 		font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), round(25 * u))
 		d.text((cx, cy + 1 * u), '10', font=font, fill=white, anchor='mm')
+	elif kind == 'skip':
+		# two rounded triangles, >>: the Skip intro pill (script-lumen-skip.xml)
+		tri([(36, 44), (36, 84), (64, 64)])
+		tri([(66, 44), (66, 84), (94, 64)])
 	elif kind == 'record':
 		d.ellipse((46 * u, 46 * u, 82 * u, 82 * u), fill=white)
 	elif kind in ('subs', 'subsdl'):
@@ -503,6 +507,9 @@ def generate(shape):
 	for name in ('panel.png', 'list_pill.png', 'tab_pill.png'):
 		save(rounded(64, 64, 32), name)
 	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
+	# its two ends, for a card that grows with its label (the Skip intro pill: border="22,22,0,22" / "0,22,22,22")
+	save(rounded(64, 64, 22).crop((0, 0, 32, 64)), 'card22_l.png')
+	save(rounded(64, 64, 22).crop((32, 0, 64, 64)), 'card22_r.png')
 	save(rounded(40, 40, 14), 'card14.png')  # quality tiles, border="14"
 	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"
 	save(rounded(24, 24, 9), 'chip9.png')  # ES chip, border="9"
@@ -552,7 +559,7 @@ def generate(shape):
 	save(rounded(24, 8, 4), 'osd_track.png')
 	save(nib(40, 22, 150), 'osd_nib.png')
 	save(nib(40, 32, 170), 'osd_nib_big.png')
-	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs', 'subsdl', 'audio', 'info', 'settings'):
+	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs', 'subsdl', 'audio', 'info', 'settings', 'skip'):
 		save(osd_icon(kind), 'osd_%s.png' % kind)
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)

@@ -158,10 +158,11 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 							<righttexture colordiffuse="80FFFFFF">lumen/white.png</righttexture>
 							<info>Player.Chapters</info>
 						</control>
+						<!-- the position dot: Kodi centres it at percent x width of the slider (held 20 px inside the ends),
+						     so the slider spans exactly the bar to sit on the end of the white fill -->
 						<control type="slider" id="401">
-							<left>-20</left>
 							<top>-16</top>
-							<width>1800</width>
+							<width>1760</width>
 							<height>40</height>
 							<texturesliderbar colordiffuse="00FFFFFF">lumen/osd_nib.png</texturesliderbar>
 							<textureslidernib>lumen/osd_nib.png</textureslidernib>
@@ -188,9 +189,8 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 							<visible>!Player.SeekEnabled</visible>
 						</control>
 						<control type="slider" id="403">
-							<left>-20</left>
 							<top>-16</top>
-							<width>1800</width>
+							<width>1760</width>
 							<height>40</height>
 							<texturesliderbar colordiffuse="00FFFFFF">lumen/osd_nib.png</texturesliderbar>
 							<textureslidernib>lumen/osd_nib.png</textureslidernib>
