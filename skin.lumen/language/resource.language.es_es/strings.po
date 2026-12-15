@@ -1753,8 +1753,8 @@ msgid "Download hours"
 msgstr "Horario de descargas"
 
 msgctxt "#31766"
-msgid "Downloads only run between these hours; the rest wait in the queue. Any time: whenever something is queued."
-msgstr "Las descargas solo avanzan en este horario; el resto espera en la cola. A cualquier hora: siempre que haya algo en cola."
+msgid "Downloads only run between these hours; the rest wait in the queue. Mostly for a CoreELEC box or a device that keeps Kodi running: elsewhere Kodi has to be open then. Any time: whenever something is queued."
+msgstr "Las descargas solo avanzan en este horario; el resto espera en la cola. Pensado sobre todo para un equipo CoreELEC o uno que tenga Kodi siempre abierto: en otros, Kodi tiene que estar abierto a esa hora. A cualquier hora: siempre que haya algo en cola."
 
 msgctxt "#31767"
 msgid "Any time"
