@@ -1,6 +1,7 @@
-"""Downloads: Kodi side of the box's lumen-downloader service (tools/box/lumen-downloader.py).
+"""Downloads: Kodi's side of the downloader (lumen/downloader.py). On the CoreELEC box it is a system service outside
+Kodi; on any other Kodi, Lumen's service runs it as a thread (servicemain).
 
-The service owns the queue and the files; Kodi only drops requests in its inbox and reads its status file.
+The downloader owns the queue and the files; Kodi only drops requests in its inbox and reads its status file.
 How a download starts:
   1. Lumen's Download button sets Window(Home).Property(lumen.dl.mode) and opens POV's source list (patched,
      see povpatch.py): picking a source downloads instead of playing. POV's own "Download" option works too.
@@ -23,7 +24,6 @@ STATE = paths.DL
 INBOX = os.path.join(STATE, 'inbox')
 STATUS = os.path.join(STATE, 'status.json')
 PENDING = os.path.join(STATE, 'pending')
-ROOT = paths.DOWNLOADS
 
 
 def keep_free():
@@ -35,20 +35,85 @@ def keep_free():
 GB = float(1 << 30)
 
 
-OFF_SETTING = 'lumen_dl_off'  # skin bool: the user switched downloads off (gear menu)
+OFF_SETTING = 'lumen_dl_off'  # skin bool, the CoreELEC box: the user switched downloads off (on by default)
+ON_SETTING = 'lumen_dl_on'  # skin bool, any other Kodi: the user switched downloads on (off by default)
 
 
 def available():
-	"""Downloads need the download service (on the CoreELEC box: tools/box/lumen-downloader.py), which writes
-	STATUS. On any other Kodi there is none."""
-	return os.path.isfile(STATUS)
+	"""On the CoreELEC box, downloads need its download service, which writes STATUS. Any other Kodi runs the
+	downloader itself (servicemain), once downloads are switched on."""
+	return os.path.isfile(STATUS) if paths.COREELEC else True
 
 
 def enabled():
-	"""Available and not switched off: the Downloads tab, buttons and source options show (Home property
+	"""Available and switched on: the Downloads tab, buttons and source options show (Home property
 	lumen.dl.enabled, kept by the service). Files already downloaded stay either way."""
 	import xbmc
-	return available() and not xbmc.getCondVisibility('Skin.HasSetting(%s)' % OFF_SETTING)
+	if paths.COREELEC:
+		return available() and not xbmc.getCondVisibility('Skin.HasSetting(%s)' % OFF_SETTING)
+	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % ON_SETTING)
+
+
+def set_enabled(on):
+	if paths.COREELEC:
+		xbmc.executebuiltin(('Skin.Reset(%s)' if on else 'Skin.SetBool(%s)') % OFF_SETTING)
+	else:
+		xbmc.executebuiltin(('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % ON_SETTING)
+
+
+def folder_label(root=None):
+	"""The download folder as the settings row shows it: Default, or the path, short (~ for the home folder, and the
+	last folders only when it is long)."""
+	root = root or paths.download_root()
+	if root == paths.DOWNLOADS:
+		return t('Default')
+	home = os.path.expanduser('~')
+	if home not in ('~', '/', '') and (root == home or root.startswith(os.path.join(home, ''))):
+		root = '~' + root[len(home):]
+	if len(root) > 40:
+		parts = root.replace('\\', '/').rstrip('/').split('/')
+		root = '…/' + '/'.join(parts[-2:])
+	return root
+
+
+def pick_folder():
+	"""Lumen settings > Downloads > Download folder: where new downloads go (downloader.current_root()). A folder on
+	this device: the downloader writes files directly, so network folders (smb://, nfs://) can't be used."""
+	dialog = xbmcgui.Dialog()
+	now = paths.download_root()
+	options = [t('Choose a folder')]
+	if now != paths.DOWNLOADS:
+		options.append(t('Back to the default folder'))
+	choice = dialog.select(t('Download folder'), options) if len(options) > 1 else 0
+	if choice < 0:
+		return
+	if choice == 1:
+		folder = paths.DOWNLOADS
+	else:
+		folder = dialog.browse(3, t('Download folder'), 'files', defaultt=now)
+		if not folder or folder == now:
+			return
+		import xbmcvfs
+		folder = xbmcvfs.translatePath(folder)
+		if '://' in folder:
+			dialog.ok(t('Download folder'), t("Downloads need a folder on this device: network folders can't be used."))
+			return
+	folder = folder.rstrip('/\\') or folder
+	try:
+		os.makedirs(folder, exist_ok=True)
+		probe = os.path.join(folder, '.lumen-write-test')
+		open(probe, 'w').close()
+		os.remove(probe)
+	except OSError as e:
+		dialog.ok(t('Download folder'), t("Lumen can't write to this folder:[CR]%s") % e)
+		return
+	os.makedirs(paths.DL, exist_ok=True)
+	tmp = paths.DL_CONFIG + '.tmp'
+	with open(tmp, 'w') as f:
+		json.dump({'root': folder} if folder != paths.DOWNLOADS else {}, f)
+	os.replace(tmp, paths.DL_CONFIG)
+	xbmcgui.Window(10000).setProperty('lumen.dl.root', folder_label(folder))
+	xbmc.log('[lumen] download folder: %s' % folder, xbmc.LOGINFO)
 
 
 def gb(n):
@@ -56,10 +121,14 @@ def gb(n):
 
 
 def free_space():
+	root = paths.download_root()
 	try:
-		return shutil.disk_usage(ROOT).free
+		return shutil.disk_usage(root).free
 	except OSError:
-		return shutil.disk_usage(os.path.dirname(ROOT.rstrip('/\\'))).free
+		try:
+			return shutil.disk_usage(os.path.dirname(root.rstrip('/\\'))).free
+		except OSError:
+			return 0
 
 
 def status():
@@ -90,7 +159,8 @@ def state_of(jobs, media, tmdb_id, season=None, episode=None):
 
 
 def local_path(job):
-	return os.path.join(ROOT, job['dest'])
+	"""A job's file: in the folder it was downloaded to (jobs from before the folder setting: the default)."""
+	return os.path.join(job.get('root') or paths.DOWNLOADS, job['dest'])
 
 
 def _clean(name):
@@ -98,7 +168,7 @@ def _clean(name):
 
 
 def destination(meta, ext):
-	"""Path relative to ROOT: Movies/Title (Year)/Title (Year).ext, TV/Show (Year)/Season 01/Show S01E02.ext"""
+	"""Path relative to the download folder: Movies/Title (Year)/Title (Year).ext, TV/Show (Year)/Season 01/Show S01E02.ext"""
 	title = _clean(meta.get('title'))  # meta: the job (title, year, media, season, episode)
 	year = meta.get('year')
 	if meta.get('media') == 'episode':
@@ -425,7 +495,8 @@ def start(params):
 	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povpatch.py)."""
 	from urllib.parse import urlencode
 	if not enabled():
-		xbmcgui.Dialog().notification('Lumen', t('Downloads need the Lumen download service (CoreELEC box only)'), xbmcgui.NOTIFICATION_WARNING, 4000)
+		xbmcgui.Dialog().notification('Lumen', t('Downloads need the Lumen download service') if not available() else
+		                              t('Downloads are off (Lumen settings > Downloads)'), xbmcgui.NOTIFICATION_WARNING, 4000)
 		return
 	media = params.get('media')
 	pov = {'mode': 'play_media', 'mediatype': 'episode' if media == 'season' else media, 'tmdb_id': params.get('tmdb_id'),

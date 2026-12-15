@@ -587,11 +587,12 @@ def _entry(job, video, running):
 
 
 def build_registry(jobs):
+	from lumen import downloads
 	entries = []
 	for job in jobs:
 		if job.get('status') != 'done':
 			continue
-		video = os.path.join(paths.DOWNLOADS, job['dest'])
+		video = downloads.local_path(job)
 		if os.path.exists(video):
 			with sublang.title(job):
 				if sublang.current():
@@ -713,6 +714,7 @@ def service_tick(playing):
 
 
 def _tick(jobs, playing):
+	from lumen import downloads
 	if playing:
 		return
 	if _running['id']:
@@ -728,7 +730,7 @@ def _tick(jobs, playing):
 	for job in jobs:
 		if job.get('status') != 'done' or _hard_failures.get(job['id'], 0) >= 2:
 			continue
-		video = os.path.join(paths.DOWNLOADS, job['dest'])
+		video = downloads.local_path(job)
 		if not os.path.exists(video):
 			continue
 		with sublang.title(job):

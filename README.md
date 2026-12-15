@@ -43,7 +43,7 @@ Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interf
 
 While it is installed, Lumen's service:
 
-- **Patches a few parts of POV's code.** This shows POV's sources in Lumen's list, and adds Lumen's downloads on CoreELEC.
+- **Patches a few parts of POV's code.** This shows POV's sources in Lumen's list, and adds Lumen's downloads.
   - The patches go in together or not at all: if a POV update changes that code, nothing is patched and POV works as it always did.
   - POV keeps its originals next to the patched files (`*.lumen-orig`). Reinstalling POV removes the patches.
 - **Turns off POV's own Skip Intro** while Lumen's is on, and turns it back on when you leave the skin.
@@ -54,13 +54,13 @@ To uninstall cleanly:
 2. Uninstall the skin, then the Lumen add-on.
 3. Reinstall POV if you want its original code back.
 
-## Downloads (CoreELEC only)
+## Downloads
 
-On a CoreELEC box, Lumen can download films and episodes through a small system service that keeps running across Kodi restarts. See `tools/box/`:
-- `install-downloader.sh` installs the download service.
-- `install-watchdog.sh` installs an optional health watchdog.
-
-On other platforms the Downloads tab stays hidden.
+Lumen can download films and episodes, and whole seasons, to a folder on the device (Lumen settings > Downloads > Download folder).
+- **Any Kodi:** switch them on in Lumen settings > Downloads. They run while Kodi is open; a download cut off by closing Kodi resumes when it opens again.
+- **CoreELEC:** a small system service does the downloading outside Kodi, so downloads keep going while Kodi restarts or is closed. See `tools/box/`:
+  - `install-downloader.sh` installs the download service (`plugin.video.lumen/resources/lib/lumen/downloader.py`, the same code Kodi runs elsewhere).
+  - `install-watchdog.sh` installs an optional health watchdog.
 
 ## Building the repository
 

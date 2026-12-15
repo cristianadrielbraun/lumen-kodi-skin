@@ -295,6 +295,7 @@ class Service(xbmc.Monitor):
 		self.dl_signature = None
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.dl_watcher = None
+		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 
 	def pause(self, seconds):
@@ -303,6 +304,7 @@ class Service(xbmc.Monitor):
 
 	def stop(self):
 		self.stopped.set()
+		self.downloader(False)
 		for name in ('osd', 'upnext', 'buffering'):
 			watcher = getattr(self.player, name, None)
 			if watcher:
@@ -416,6 +418,10 @@ class Service(xbmc.Monitor):
 			from lumen import downloads
 			dl_on = downloads.enabled()
 			dl_here = '1' if downloads.available() else ''
+			self.downloader(dl_on)
+			root = downloads.folder_label()
+			if xbmcgui.Window(10000).getProperty('lumen.dl.root') != root:
+				xbmcgui.Window(10000).setProperty('lumen.dl.root', root)  # Lumen settings > Downloads > Download folder
 			if xbmcgui.Window(10000).getProperty('lumen.dl.available') != dl_here:
 				xbmc.executebuiltin('SetProperty(lumen.dl.available,%s,home)' % dl_here)  # Lumen settings: Downloads section
 			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
@@ -436,6 +442,26 @@ class Service(xbmc.Monitor):
 			self.confirm_due(now)
 			if self.waitForAbort(10):
 				break
+		self.downloader(False)  # Kodi closes
+
+	def downloader(self, on):
+		"""Any Kodi but the CoreELEC box (whose download service runs outside Kodi): run the downloader
+		(lumen/downloader.py) in a thread while downloads are on. Closing Kodi stops it; a partial file resumes at
+		the next start."""
+		if paths.COREELEC:
+			return
+		running = self.dl_thread is not None and self.dl_thread.is_alive()
+		if on and not running and not self.stopped.is_set():
+			from lumen import downloader
+			self.dl_stop = threading.Event()
+			self.dl_thread = threading.Thread(target=downloader.run, name='lumen-downloader', daemon=True, args=(
+				self.dl_stop, paths.DL, paths.DOWNLOADS, os.path.join(paths.STATE, 'logs', 'downloads.log'), self.player.isPlaying))
+			self.dl_thread.start()
+			refresh.log('downloader started')
+		elif not on and running:
+			self.dl_stop.set()
+			self.dl_thread.join(8)
+			refresh.log('downloader stopped')
 
 	def onNotification(self, sender, method, data):
 		if sender == 'plugin.video.lumen' and method.endswith('dl_watch'):

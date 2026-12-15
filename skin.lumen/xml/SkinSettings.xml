@@ -392,6 +392,13 @@
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=toggle_downloads)</onclick>
 				</control>
+				<control type="button" id="866">
+					<label>$LOCALIZE[31752]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_folder)</onclick>
+					<label2>$INFO[Window(Home).Property(lumen.dl.root)]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
 				<control type="radiobutton" id="842">
 					<label>$LOCALIZE[31950]</label>
 					<include>DefaultSettingButton</include>

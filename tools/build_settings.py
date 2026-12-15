@@ -13,6 +13,8 @@ STRINGS = {
     'Movies': 31800, 'TV Shows': 31801,
     'General': 31900, 'Rows': 31901, 'Surprise': 31902, 'Playback': 31903, 'Downloads': 31904,
     'Metadata': 31749, 'Appearance': 31750, 'Sources': 31751,
+    'Download folder': 31752,
+    'Where new downloads go: a folder on this device. Downloads already done stay where they are.': 31753,
     'Lumen settings': 31905,
     "Lumen's settings. Kodi's own are under Settings in the gear menu.": 31906,
     'Language': 31910,
@@ -278,6 +280,9 @@ CATS = [
  (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
   (841, 'action_toggle', 'Downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (866, 'action', 'Download folder', 'Where new downloads go: a folder on this device. Downloads already done stay where they are.',
+     dict(onclick=PLUGIN % 'dl_folder', label2='$INFO[Window(Home).Property(lumen.dl.root)]',
+          enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (842, 'toggle', 'Subtitles', 'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.',
      dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',

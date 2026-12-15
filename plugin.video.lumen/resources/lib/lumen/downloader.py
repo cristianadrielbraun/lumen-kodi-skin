@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Lumen download service: runs outside Kodi (lumen-downloader.service), so downloads survive Kodi restarts.
+"""Lumen's downloader: the queue and the files. Standard library only, and it runs two ways:
+- On the CoreELEC box, as a system service outside Kodi (tools/box/lumen-downloader.service, installed as
+  /storage/.lumen/lumen-downloader.py by tools/box/install-downloader.sh): downloads go on while Kodi restarts.
+- On any other Kodi, inside Lumen's service (servicemain), as a thread: run(stop, ...). Downloads go on while Kodi
+  is open; a partial file resumes when it opens again.
 
 Protocol (single writer per file):
 - Kodi (plugin.video.lumen) drops requests into INBOX as <anything>.json and never touches the rest:
-    {"cmd": "add", "job": {...}}   job: id, url, headers, size, dest (path relative to ROOT), title, media,
+    {"cmd": "add", "job": {...}}   job: id, url, headers, size, dest (path relative to the root), title, media,
                                    tmdb_id, season, episode, poster
     {"cmd": "cancel", "id": ...}   stop and forget a queued / running / failed job (removes its partial file)
     {"cmd": "delete", "id": ...}   remove a finished download from disk
@@ -16,14 +20,14 @@ Protocol (single writer per file):
   A job without url (season episodes) or whose link expired goes to status "relink" and keeps its queue slot;
   the Lumen service in Kodi asks POV for a new link (job["relink"] = {debrid, link}) and sends it back.
 - This service owns JOBS (its state) and publishes STATUS for Kodi to read (atomic replace):
-    {"updated": epoch, "free": bytes, "jobs": [{id, title, media, tmdb_id, season, episode, dest, size, done,
-     status: queued|downloading|done|failed, error, speed}], "paused": bool}
+    {"updated": epoch, "free": bytes, "root": folder, "jobs": [{id, title, media, tmdb_id, season, episode, root,
+     dest, size, done, status: queued|downloading|done|failed, error, speed}], "paused": bool}
+- The download folder: CONFIG {"root": folder} (Lumen settings > Downloads > Download folder), else the default.
+  A job keeps the folder it was added in (job root): changing it moves nothing.
 
-Downloads go to ROOT/<dest>.part with HTTP Range resume, then are renamed. While Kodi plays (Lumen heartbeat),
-downloads pause and resume afterwards. Network errors retry with backoff;
+Downloads go to <root>/<dest>.part with HTTP Range resume, then are renamed. While Kodi plays (Lumen heartbeat,
+or the player itself inside Kodi), downloads pause and resume afterwards. Network errors retry with backoff;
 a 403/404/410 means the (Real-Debrid) link expired: the job fails and has to be re-added from POV.
-
-Install / update: tools/box/install-downloader.sh (from the repo).
 """
 import glob
 import json
@@ -34,14 +38,51 @@ import time
 import urllib.error
 import urllib.request
 
-ROOT = '/storage/downloads'
+# The CoreELEC box's paths; configure() sets another device's
+ROOT = '/storage/downloads'  # the default download folder (and every job's from before job roots existed)
 STATE = '/storage/.lumen/dl'
-INBOX = os.path.join(STATE, 'inbox')
-JOBS = os.path.join(STATE, 'jobs.json')
-STATUS = os.path.join(STATE, 'status.json')
 LOG = '/storage/.lumen/logs/downloads.log'
 HEARTBEAT = '/storage/.lumen/heartbeat.json'  # written by the Lumen service: is Kodi playing?
-PAUSED = os.path.join(STATE, 'paused')  # exists while the user paused all downloads
+PLAYING = None  # inside Kodi: a function saying whether Kodi plays (no heartbeat needed)
+STOP = None  # inside Kodi: a threading.Event, set when the Lumen service stops
+
+
+def configure(state, root, log_path, playing=None, stop=None):
+	global STATE, ROOT, LOG, HEARTBEAT, PLAYING, STOP
+	STATE, ROOT, LOG, HEARTBEAT, PLAYING, STOP = state, root, log_path, None, playing, stop
+	_paths()
+
+
+def _paths():
+	global INBOX, JOBS, STATUS, PAUSED, CONFIG
+	INBOX = os.path.join(STATE, 'inbox')
+	JOBS = os.path.join(STATE, 'jobs.json')
+	STATUS = os.path.join(STATE, 'status.json')
+	PAUSED = os.path.join(STATE, 'paused')  # exists while the user paused all downloads
+	CONFIG = os.path.join(STATE, 'config.json')  # written by Lumen: {"root": the download folder}
+
+
+_paths()
+
+
+def current_root():
+	"""The download folder new jobs go to: Lumen's setting, or the default."""
+	try:
+		with open(CONFIG) as f:
+			root = json.load(f).get('root')
+		if root:
+			return root
+	except (OSError, ValueError, AttributeError):
+		pass
+	return ROOT
+
+
+def root_of(job):
+	return job.get('root') or ROOT
+
+
+def stopping():
+	return STOP is not None and STOP.is_set()
 
 TICK = 1  # also how often STATUS is rewritten (live progress on the info pages)
 CHUNK = 1 << 20
@@ -74,10 +115,14 @@ def save():
 	with lock:
 		snapshot = [dict(j) for j in jobs]  # workers update their job dicts without the lock: copy first
 		write_json(JOBS, [{k: v for k, v in j.items() if not k.startswith('_')} for j in snapshot])
-		free = shutil.disk_usage(ROOT).free
-		public = [{k: j.get(k) for k in ('id', 'title', 'media', 'tmdb_id', 'season', 'episode', 'dest', 'size',
+		root = current_root()
+		try:
+			free = shutil.disk_usage(root).free
+		except OSError:  # the folder is gone (a drive unplugged)
+			free = 0
+		public = [{k: j.get(k) for k in ('id', 'title', 'media', 'tmdb_id', 'season', 'episode', 'root', 'dest', 'size',
 		                                 'done', 'status', 'error', 'speed', 'added', 'finished', 'relink')} for j in snapshot]
-		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': ROOT, 'jobs': public,
+		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': root, 'jobs': public,
 		                    'paused': user_paused()})
 
 
@@ -86,7 +131,7 @@ def find(job_id):
 
 
 def path_of(job):
-	return os.path.join(ROOT, job['dest'])
+	return os.path.join(root_of(job), job['dest'])
 
 
 def remove_files(job):
@@ -101,8 +146,9 @@ def remove_files(job):
 		except OSError:
 			pass
 	folder = os.path.dirname(path_of(job))
-	# remove now-empty folders up to ROOT (Season 01, then the show / movie folder)
-	while folder.startswith(ROOT + '/') and os.path.isdir(folder):
+	# remove now-empty folders up to the job's root (Season 01, then the show / movie folder)
+	root = os.path.join(root_of(job), '')
+	while folder.startswith(root) and os.path.isdir(folder):
 		leftovers = [f for f in os.listdir(folder) if not f.startswith('.')]
 		if any(not f.endswith('.srt') for f in leftovers):
 			break
@@ -113,6 +159,7 @@ def remove_files(job):
 def add_job(new):
 	"""Under the lock."""
 	job = dict(new, status='queued', done=0, error='', speed=0, added=int(time.time()), relinks=0)
+	job.setdefault('root', current_root())
 	old = find(job['id'])
 	if old and old['status'] in ('queued', 'downloading', 'relink'):
 		return
@@ -215,12 +262,21 @@ class Paused(Exception):
 	pass
 
 
+class Stopped(Exception):
+	"""Kodi closes (downloader inside Kodi): the partial file stays and resumes at the next start."""
+
+
 def user_paused():
 	return os.path.exists(PAUSED)
 
 
 def playing():
 	"""Kodi is playing something (fresh heartbeat says so): never compete with a stream for the Wi-Fi."""
+	if PLAYING is not None:
+		try:
+			return bool(PLAYING())
+		except Exception:
+			return False
 	try:
 		with open(HEARTBEAT) as f:
 			beat = json.load(f)
@@ -254,6 +310,8 @@ def download(job):
 						job.update(status='queued', speed=0, error='')
 						log('held %s at %d MB' % (job['id'], have >> 20))
 						return
+					if stopping():
+						raise Stopped()
 					if playing():
 						raise Paused()
 					chunk = resp.read(CHUNK)
@@ -278,10 +336,16 @@ def download(job):
 		except Paused:
 			job.update(error='Paused while playing', speed=0)
 			log('paused %s at %d MB' % (job['id'], have >> 20))
-			while playing() and job['id'] not in cancelled:
-				time.sleep(5)
+			while playing() and job['id'] not in cancelled and not stopping():
+				time.sleep(1)
+			if stopping():
+				return
 			job['error'] = ''
 			continue
+		except Stopped:
+			job.update(speed=0)
+			log('stopped %s at %d MB (resumes at the next start)' % (job['id'], have >> 20))
+			return
 		except urllib.error.HTTPError as e:
 			if e.code in (403, 404, 410):
 				if job.get('relink') and job.get('relinks', 0) < MAX_RELINKS:
@@ -298,7 +362,11 @@ def download(job):
 			err = 'HTTP %d' % e.code
 		except Exception as e:  # network trouble: retry with backoff
 			err = str(e) or e.__class__.__name__
-		if shutil.disk_usage(ROOT).free < 1 << 30:
+		try:
+			full = shutil.disk_usage(root_of(job)).free < 1 << 30
+		except OSError:
+			full = False
+		if full:
 			job.update(status='failed', error='Disk full', speed=0)
 			log('failed %s: disk full' % job['id'])
 			return
@@ -307,7 +375,7 @@ def download(job):
 		job.update(error='%s; retrying in %d s' % (err, delay), speed=0)
 		log('error %s: %s (retry %d in %d s)' % (job['id'], err, attempt, delay))
 		for _ in range(delay):
-			if job['id'] in cancelled:
+			if job['id'] in cancelled or stopping():
 				return
 			time.sleep(1)
 		job['error'] = ''
@@ -355,7 +423,13 @@ def start_workers():
 def main():
 	global jobs
 	os.makedirs(INBOX, exist_ok=True)
-	os.makedirs(ROOT, exist_ok=True)
+	os.makedirs(os.path.dirname(LOG), exist_ok=True)
+	try:
+		os.makedirs(current_root(), exist_ok=True)
+	except OSError as e:
+		log('download folder %s: %s' % (current_root(), e))
+	workers.clear()
+	cancelled.clear()
 	try:
 		with open(JOBS) as f:
 			jobs = json.load(f)
@@ -366,12 +440,29 @@ def main():
 			j['status'] = 'queued'
 		elif j['status'] == 'done' and os.path.exists(path_of(j)):
 			fix_extension(j)  # files finished before this check existed
-	log('started, %d jobs' % len(jobs))
-	while True:
+	log('started, %d jobs, folder %s' % (len(jobs), current_root()))
+	while not stopping():
 		handle_inbox()
 		start_workers()
 		save()
-		time.sleep(TICK)
+		if STOP is not None:
+			STOP.wait(TICK)
+		else:
+			time.sleep(TICK)
+	for t in list(workers.values()):  # Kodi closes: let the downloads write their last chunk
+		t.join(5)
+	with lock:
+		for j in jobs:
+			if j['status'] == 'downloading':
+				j['status'] = 'queued'
+	save()
+	log('stopped')
+
+
+def run(stop, state, root, log_path, playing):
+	"""Inside Kodi (Lumen's service, on a device without the box's service): until stop is set."""
+	configure(state, root, log_path, playing, stop)
+	main()
 
 
 if __name__ == '__main__':

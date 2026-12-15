@@ -161,8 +161,15 @@ ES = {
 	'Download not found': 'No se encontró la descarga',
 	'Resume from %s': 'Continuar desde %s',
 	'Play from the beginning': 'Reproducir desde el principio',
-	'Downloads need the Lumen download service (CoreELEC box only)':
-		'Las descargas necesitan el servicio de descargas de Lumen (solo en el equipo CoreELEC)',
+	'Downloads need the Lumen download service': 'Las descargas necesitan el servicio de descargas de Lumen',
+	'Downloads are off (Lumen settings > Downloads)': 'Las descargas están desactivadas (Ajustes de Lumen > Descargas)',
+	'Download folder': 'Carpeta de descargas',
+	'Default': 'Predeterminada',
+	'Choose a folder': 'Elegir una carpeta',
+	'Back to the default folder': 'Volver a la carpeta predeterminada',
+	"Downloads need a folder on this device: network folders can't be used.":
+		'Las descargas necesitan una carpeta en este equipo: no se pueden usar carpetas de red.',
+	"Lumen can't write to this folder:[CR]%s": 'Lumen no puede escribir en esta carpeta:[CR]%s',
 
 	# ---- downloads.py: season button and stop / delete ----------------------------------------------------------
 	'Paused season %d  ·  %d%%  ·  %d of %d': 'Temporada %d en pausa  ·  %d%%  ·  %d de %d',

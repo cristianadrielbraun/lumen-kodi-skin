@@ -29,7 +29,7 @@ def main_menu():
 	mode = t('Lite') if config.lite() else t('Regular')
 	from lumen import downloads
 	actions = [(t('Refresh lists now'), refresh_now), (t('Manage rows'), manage)]
-	if downloads.available():  # only where the download service runs (the CoreELEC box)
+	if downloads.available():  # on the CoreELEC box: only where its download service runs
 		actions.append(((t('Downloads: On') if downloads.enabled() else t('Downloads: Off')), toggle_downloads))
 	actions += [(t('Sync watch history to MDBList'), send_history), (t('Display mode: %s') % mode, display_mode),
 	            (t('Lumen settings'), lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
@@ -44,7 +44,7 @@ def toggle_downloads():
 	already downloaded stays."""
 	from lumen import downloads
 	on = not downloads.enabled()
-	xbmc.executebuiltin(('Skin.Reset(%s)' if on else 'Skin.SetBool(%s)') % downloads.OFF_SETTING)
+	downloads.set_enabled(on)
 	xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if on else ''))  # now, not at the service's next tick
 	if not on and xbmc.getCondVisibility('String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
 		xbmc.executebuiltin('SetFocus(9002)')
