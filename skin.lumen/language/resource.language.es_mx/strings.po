@@ -987,7 +987,7 @@ msgstr "Tamaño"
 #. where the source comes from
 msgctxt "#31842"
 msgid "From"
-msgstr "Origen"
+msgstr "Procedencia"
 
 #: /xml/script-lumen-sources.xml
 msgctxt "#31843"
@@ -1349,8 +1349,8 @@ msgid "Info"
 msgstr "Información"
 
 msgctxt "#31962"
-msgid "Ends at"
-msgstr "Termina a las"
+msgid "Ends"
+msgstr "Termina"
 
 msgctxt "#31963"
 msgid "Left and right to skip  ·  Down for the controls"
@@ -1495,6 +1495,16 @@ msgstr "Reiniciar desde eMMC/NAND"
 msgctxt "#31986"
 msgid "Spanish (Latin America)"
 msgstr "Español (Latinoamérica)"
+
+#: xml/Includes_LumenPlayer.xml (the player, fast-forwarding at 4×)
+msgctxt "#31987"
+msgid "Fast-forwarding"
+msgstr "Avanzando"
+
+#: xml/Includes_LumenPlayer.xml (the player, rewinding at 4×)
+msgctxt "#31988"
+msgid "Rewinding"
+msgstr "Retrocediendo"
 
 msgctxt "#31702"
 msgid "Size"

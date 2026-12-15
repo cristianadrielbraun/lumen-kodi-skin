@@ -7,31 +7,31 @@
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>
 	<onload>Skin.Reset(lumen_return_cat)</onload>
 	<onload>Skin.Reset(lumen_return_row)</onload>
-	<backgroundcolor>background</backgroundcolor>
+	<include>L_PageOpen</include>
 	<controls>
-		<include>DefaultBackground</include>
-		<control type="group">
-			<include>OpenClose_Left</include>
-			<control type="list" id="9000">
-				<left>20</left>
-				<top>133</top>
-				<width>430</width>
-				<height>760</height>
-				<onright>10000</onright>
-				<onleft>10000</onleft>
-				<onup>9000</onup>
-				<ondown>9000</ondown>
-				<scrolltime>0</scrolltime>
-				<itemlayout height="80" width="430">
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
-				</itemlayout>
-				<focusedlayout height="80" width="430">
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
-				</focusedlayout>
-				<content>
+		<include>L_PageBackground</include>
+		<include content="L_PageTitle"><param name="label" value="$LOCALIZE[31905]" /></include>
+		<include>L_PageClock</include>
+		<control type="list" id="9000">
+			<left>80</left>
+			<top>160</top>
+			<width>400</width>
+			<height>720</height>
+			<onright>10000</onright>
+			<onleft>10000</onleft>
+			<onup>9000</onup>
+			<ondown>9000</ondown>
+			<scrolltime>0</scrolltime>
+			<itemlayout height="80" width="400">
+				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_text_dim</textcolor><label>$INFO[ListItem.Label]</label></control>
+			</itemlayout>
+			<focusedlayout height="80" width="400">
+				<control type="image"><top>4</top><width>400</width><height>72</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
+				<control type="image"><top>4</top><width>400</width><height>72</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
+				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
+				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
+			</focusedlayout>
+			<content>
 					<item id="1"><label>$LOCALIZE[31900]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="7"><label>$LOCALIZE[31749]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="8"><label>$LOCALIZE[31750]</label><onclick>SetFocus(10000)</onclick></item>
@@ -41,125 +41,126 @@
 					<item id="9"><label>$LOCALIZE[31751]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="6"><label>$LOCALIZE[31950]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="5"><label>$LOCALIZE[31904]</label><onclick>SetFocus(10000)</onclick><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible></item>
-				</content>
-			</control>
+			</content>
 		</control>
 		<control type="group" id="10000">
-			<left>490</left>
-			<include>OpenClose_Right</include>
+			<left>540</left>
 			<control type="grouplist" id="710">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>710</onup><ondown>710</ondown>
 				<visible>Container(9000).HasFocus(1)</visible>
+				<include>L_SwapIn</include>
 				<control type="button" id="800">
 					<label>$LOCALIZE[31910]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
 				<control type="button" id="801">
 					<label>$LOCALIZE[31912]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_start,$VAR[LumenNext801])</onclick>
 					<label2>$VAR[LumenSetting801]</label2>
 				</control>
 				<control type="button" id="802">
 					<label>$LOCALIZE[31914]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
 				</control>
 			</control>
 			<control type="grouplist" id="770">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>770</onup><ondown>770</ondown>
 				<visible>Container(9000).HasFocus(7)</visible>
+				<include>L_SwapIn</include>
 				<control type="button" id="863">
 					<label>$LOCALIZE[31742]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=meta_language)</onclick>
 					<label2>$VAR[LumenSetting863]</label2>
 				</control>
 				<control type="radiobutton" id="864">
 					<label>$LOCALIZE[31745]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>Skin.HasSetting(lumen_original_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
 				</control>
 				<control type="radiobutton" id="865">
 					<label>$LOCALIZE[31747]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>Skin.HasSetting(lumen_translated_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_translated_titles)</onclick>
 					<visible>Skin.HasSetting(lumen_original_titles)</visible>
 				</control>
 			</control>
 			<control type="grouplist" id="780">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>780</onup><ondown>780</ondown>
 				<visible>Container(9000).HasFocus(8)</visible>
+				<include>L_SwapIn</include>
 				<control type="button" id="808">
 					<label>$LOCALIZE[31726]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners)</onclick>
 					<label2>$VAR[LumenSetting808]</label2>
 				</control>
 				<control type="radiobutton" id="858">
 					<label>$LOCALIZE[31731]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>Skin.HasSetting(lumen_corners_custom)</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_custom)</onclick>
 				</control>
 				<control type="button" id="859">
 					<label>$LOCALIZE[31733]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=tabs)</onclick>
 					<label2>$VAR[LumenSetting859]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="860">
 					<label>$LOCALIZE[31735]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=cards)</onclick>
 					<label2>$VAR[LumenSetting860]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="861">
 					<label>$LOCALIZE[31737]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=buttons)</onclick>
 					<label2>$VAR[LumenSetting861]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="862">
 					<label>$LOCALIZE[31739]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=corners_section&amp;section=lists)</onclick>
 					<label2>$VAR[LumenSetting862]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="radiobutton" id="803">
 					<label>$LOCALIZE[31918]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_no_clock)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_clock)</onclick>
 				</control>
 				<control type="radiobutton" id="806">
 					<label>$LOCALIZE[31922]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>[!Skin.HasSetting(lumen_no_zoom)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_no_zoom)</onclick>
 				</control>
 				<control type="radiobutton" id="807">
 					<label>$LOCALIZE[31924]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
 				</control>
 				<control type="button" id="809">
 					<label>$LOCALIZE[31778]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_backdrop,$VAR[LumenNext809])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,809)</onclick>
@@ -168,7 +169,7 @@
 				</control>
 				<control type="button" id="810">
 					<label>$LOCALIZE[31783]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_info_backdrop,$VAR[LumenNext810])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,810)</onclick>
@@ -177,24 +178,25 @@
 				</control>
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>[Skin.HasSetting(slide_animations)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(slide_animations)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="720">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>720</onup><ondown>720</ondown>
 				<visible>Container(9000).HasFocus(2)</visible>
+				<include>L_SwapIn</include>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=manage)</onclick>
 				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">RunPlugin(plugin://plugin.video.lumen/?action=publish)</onclick>
@@ -202,305 +204,304 @@
 				</control>
 				<control type="button" id="813">
 					<label>$LOCALIZE[31935]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_refresh_hours,$VAR[LumenNext813])</onclick>
 					<label2>$VAR[LumenSetting813]</label2>
 				</control>
 				<control type="button" id="812">
 					<label>$LOCALIZE[31930]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=refresh_now)</onclick>
 				</control>
 				<control type="button" id="814">
 					<label>$LOCALIZE[31938]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=send_history)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="730">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>730</onup><ondown>730</ondown>
 				<visible>Container(9000).HasFocus(3)</visible>
+				<include>L_SwapIn</include>
 				<control type="radiobutton" id="805">
 					<label>$LOCALIZE[31920]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_no_surprise)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_surprise)</onclick>
 				</control>
 				<control type="radiobutton" id="821">
 					<label>$LOCALIZE[31940]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_surprise_seen)</selected>
 					<onclick>Skin.ToggleSetting(lumen_surprise_seen)</onclick>
 				</control>
 				<control type="button" id="822">
 					<label>$LOCALIZE[31942]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_surprise_min,$VAR[LumenNext822])</onclick>
 					<label2>$VAR[LumenSetting822]</label2>
 				</control>
 			</control>
 			<control type="grouplist" id="740">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>740</onup><ondown>740</ondown>
 				<visible>Container(9000).HasFocus(4)</visible>
+				<include>L_SwapIn</include>
 				<control type="radiobutton" id="831">
 					<label>$LOCALIZE[31944]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>Skin.HasSetting(OSDAutoClose)</selected>
 					<onclick>Skin.ToggleSetting(OSDAutoClose)</onclick>
 				</control>
 				<control type="button" id="832">
 					<label>$LOCALIZE[31946]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(OSDAutoCloseTime,$VAR[LumenNext832])</onclick>
 					<label2>$VAR[LumenSetting832]</label2>
 					<enable>Skin.HasSetting(OSDAutoClose)</enable>
 				</control>
 				<control type="radiobutton" id="845">
 					<label>$LOCALIZE[31984]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=backstop)</onclick>
 				</control>
 				<control type="radiobutton" id="837">
 					<label>$LOCALIZE[31974]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
 				</control>
 				<control type="radiobutton" id="838">
 					<label>$LOCALIZE[31976]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
 				<control type="radiobutton" id="855">
 					<label>$LOCALIZE[31720]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_origaudio_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_origaudio_off)</onclick>
 					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
 				</control>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_off)</onclick>
 				</control>
 				<control type="button" id="834">
 					<label>$LOCALIZE[31966]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_upnext_time,$VAR[LumenNext834])</onclick>
 					<label2>$VAR[LumenSetting834]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="radiobutton" id="835">
 					<label>$LOCALIZE[31968]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_noauto)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_noauto)</onclick>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="button" id="836">
 					<label>$LOCALIZE[31970]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.ToggleSetting(lumen_upnext_auto)</onclick>
 					<label2>$VAR[LumenSetting836]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 			</control>
 			<control type="grouplist" id="790">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
 				<visible>Container(9000).HasFocus(9)</visible>
+				<include>L_SwapIn</include>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>[!Skin.HasSetting(lumen_precheck_off)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_buffer_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="760">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>760</onup><ondown>760</ondown>
 				<visible>Container(9000).HasFocus(6)</visible>
+				<include>L_SwapIn</include>
 				<control type="button" id="843">
 					<label>$LOCALIZE[31952]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_lang)</onclick>
 					<label2>$VAR[LumenSetting843]</label2>
 				</control>
 				<control type="button" id="857">
 					<label>$LOCALIZE[31724]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subsites)</onclick>
 					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
 				</control>
 				<control type="radiobutton" id="839">
 					<label>$LOCALIZE[31978]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
 				</control>
 				<control type="radiobutton" id="840">
 					<label>$LOCALIZE[31980]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
 				</control>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=size)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.size)]</label2>
 				</control>
 				<control type="button" id="847">
 					<label>$LOCALIZE[31704]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=color)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.color)]</label2>
 				</control>
 				<control type="radiobutton" id="848">
 					<label>$LOCALIZE[31706]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.bold))</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=bold)</onclick>
 				</control>
 				<control type="button" id="849">
 					<label>$LOCALIZE[31708]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=background)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.background)]</label2>
 				</control>
 				<control type="button" id="850">
 					<label>$LOCALIZE[31710]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=outline)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.outline)]</label2>
 					<enable>String.IsEmpty(Window(Home).Property(lumen.subst.box))</enable>
 				</control>
 				<control type="button" id="851">
 					<label>$LOCALIZE[31712]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=position)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.position)]</label2>
 					<enable>!Player.HasVideo</enable>
 				</control>
 				<control type="radiobutton" id="852">
 					<label>$LOCALIZE[31714]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.styled))</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=styled)</onclick>
 				</control>
 				<control type="button" id="853">
 					<label>$LOCALIZE[31716]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=reset)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="750">
-				<top>133</top><left>0</left><right>70</right><bottom>160</bottom>
+				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>750</onup><ondown>750</ondown>
 				<visible>Container(9000).HasFocus(5)</visible>
+				<include>L_SwapIn</include>
 				<control type="radiobutton" id="841">
 					<label>$LOCALIZE[31754]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=toggle_downloads)</onclick>
 				</control>
 				<control type="button" id="866">
 					<label>$LOCALIZE[31752]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_folder)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="867">
 					<label>$LOCALIZE[31756]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_folder&amp;kind=tv)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root_tv)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="842">
 					<label>$LOCALIZE[31755]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="868">
 					<label>$LOCALIZE[31758]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_dl_concurrent,$VAR[LumenNext868])</onclick>
 					<label2>$VAR[LumenSetting868]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="869">
 					<label>$LOCALIZE[31760]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_dl_limit,$VAR[LumenNext869])</onclick>
 					<label2>$VAR[LumenSetting869]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="870">
 					<label>$LOCALIZE[31763]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_keep_playing)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_keep_playing)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="871">
 					<label>$LOCALIZE[31765]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_dl_hours,$VAR[LumenNext871])</onclick>
 					<label2>$VAR[LumenSetting871]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="872">
 					<label>$LOCALIZE[31768]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_notify_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_notify_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="873">
 					<label>$LOCALIZE[31770]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
 					<label2>$VAR[LumenSetting873]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[31956]</label>
-					<include>DefaultSettingButton</include>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
 					<label2>$VAR[LumenSetting844]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 			</control>
 		</control>
-		<include content="TopBar">
-			<param name="breadcrumbs_label" value="$LOCALIZE[31905]" />
+		<include content="L_HelpText">
+			<param name="left" value="576" />
+			<param name="top" value="912" />
+			<param name="width" value="1228" />
+			<param name="height" value="120" />
+			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
-		<control type="textbox" id="6">
-			<include>OpenClose_Right</include>
-			<left>510</left>
-			<bottom>40</bottom>
-			<width>1340</width>
-			<height>100</height>
-			<font>font12</font>
-			<textcolor>B3FFFFFF</textcolor>
-			<label>$VAR[LumenSettingHelp]</label>
-		</control>
 	</controls>
 </window>

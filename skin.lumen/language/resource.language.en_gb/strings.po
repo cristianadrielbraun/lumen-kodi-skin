@@ -1589,7 +1589,7 @@ msgid "Info"
 msgstr ""
 
 msgctxt "#31962"
-msgid "Ends at"
+msgid "Ends"
 msgstr ""
 
 msgctxt "#31963"
@@ -1690,6 +1690,16 @@ msgstr ""
 
 msgctxt "#31986"
 msgid "Spanish (Latin America)"
+msgstr ""
+
+#: xml/Includes_LumenPlayer.xml (the player, fast-forwarding at 4×)
+msgctxt "#31987"
+msgid "Fast-forwarding"
+msgstr ""
+
+#: xml/Includes_LumenPlayer.xml (the player, rewinding at 4×)
+msgctxt "#31988"
+msgid "Rewinding"
 msgstr ""
 
 msgctxt "#31702"

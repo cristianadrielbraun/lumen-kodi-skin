@@ -178,36 +178,4 @@
 		</animation>
 	</include>
 	<!-- windows' own open / close animations (Lumen's pages, popups and dialogs), off in Lite like the ones above -->
-	<include name="L_WinFade">
-		<include content="L_WinFade_Anim" condition="!Skin.HasSetting(lumen_lite)"><param name="open" value="$PARAM[open]" /><param name="close" value="$PARAM[close]" /></include>
-	</include>
-	<include name="L_WinFade_Anim">
-		<animation effect="fade" start="0" end="100" time="$PARAM[open]">WindowOpen</animation>
-		<animation effect="fade" start="100" end="0" time="$PARAM[close]">WindowClose</animation>
-	</include>
-	<include name="L_WinFadeOut">
-		<include content="L_WinFadeOut_Anim" condition="!Skin.HasSetting(lumen_lite)"><param name="close" value="$PARAM[close]" /></include>
-	</include>
-	<include name="L_WinFadeOut_Anim">
-		<animation effect="fade" start="100" end="0" time="$PARAM[close]">WindowClose</animation>
-	</include>
-	<include name="L_WinZoomIn">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_WinZoomIn_Anim</include>
-	</include>
-	<include name="L_WinZoomIn_Anim">
-		<animation effect="zoom" start="94" end="100" center="960,540" time="240" tween="cubic" easing="out">WindowOpen</animation>
-	</include>
-	<include name="L_WinSlideRight">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_WinSlideRight_Anim</include>
-	</include>
-	<include name="L_WinSlideRight_Anim">
-		<animation type="WindowOpen" reversible="false">
-			<effect type="fade" start="0" end="100" time="240" />
-			<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
-		</animation>
-		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="180" />
-			<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
-		</animation>
-	</include>
 </includes>

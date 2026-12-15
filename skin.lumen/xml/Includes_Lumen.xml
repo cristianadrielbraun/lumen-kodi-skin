@@ -1298,21 +1298,6 @@
 	</include>
 
 	<!-- Pill button for Lumen-styled Kodi dialogs (label is set by Kodi) -->
-	<include name="L_DialogButton">
-		<definition>
-			<control type="button" id="$PARAM[id]">
-				<width>auto</width>
-				<height>64</height>
-				<font>L_MenuFocus</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<focusedcolor>FF141418</focusedcolor>
-				<textoffsetx>40</textoffsetx>
-				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF3A3A40">lumen/pill.png</texturenofocus>
-			</control>
-		</definition>
-	</include>
 	<!-- Source list (script-lumen-sources.xml) ============================================================ -->
 	<include name="L_SrcChip">
 		<definition>

@@ -430,8 +430,8 @@ def main():
 	for h in text_hits:
 		langs[h[0]] += 1
 	print('  %d identical to Estuary\'s (%s)' % (len(text_hits), ', '.join('%s %d' % kv for kv in sorted(langs.items())) or 'none'))
-	for lang, ctxt, text, ectxt in [h for h in text_hits if h[0].endswith('en_gb')][:top]:
-		print('    %-8s %-40s = Estuary %s' % (ctxt or '(header)', json.dumps(text)[:40], ectxt))
+	for lang, ctxt, text, ectxt in sorted(text_hits, key=lambda h: not h[0].endswith('en_gb'))[:top]:
+		print('    %-6s %-8s %-40s = Estuary %s' % (lang.rsplit('.', 1)[1], ctxt or '(header)', json.dumps(text, ensure_ascii=False)[:40], ectxt))
 	if id_notes:
 		print('  note: %d en_gb ids share a number with an Estuary string but not its text' % len(id_notes))
 	failed |= bool(text_hits)

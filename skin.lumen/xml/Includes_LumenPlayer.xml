@@ -71,12 +71,20 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 		<value condition="Player.Seeking | !String.IsEmpty(Player.SeekNumeric)">$INFO[Player.Duration]</value>
 		<value>$INFO[Player.TimeRemaining,-]</value>
 	</variable>
+	<!-- fast-forward / rewind speed (Kodi's Player.Forwarding2x... and Player.Rewinding2x...) -->
+	<variable name="L_OSDSpeed">
+		<value condition="Player.Forwarding2x | Player.Rewinding2x">2×</value>
+		<value condition="Player.Forwarding4x | Player.Rewinding4x">4×</value>
+		<value condition="Player.Forwarding8x | Player.Rewinding8x">8×</value>
+		<value condition="Player.Forwarding16x | Player.Rewinding16x">16×</value>
+		<value condition="Player.Forwarding32x | Player.Rewinding32x">32×</value>
+	</variable>
 	<variable name="L_OSDCenter">
 		<value condition="!String.IsEmpty(Player.SeekStepSize)">$INFO[Player.SeekStepSize]</value>
 		<value condition="!String.IsEmpty(Player.SeekOffset) + Player.HasPerformedSeek(3)">$INFO[Player.SeekOffset]</value>
-		<value condition="Player.Forwarding">$LOCALIZE[31039] $VAR[VideoPlayerForwardRewindVar]</value>
-		<value condition="Player.Rewinding">$LOCALIZE[31038] $VAR[VideoPlayerForwardRewindVar]</value>
-		<value condition="Player.IsTempo">$LOCALIZE[31142]: $INFO[Player.PlaySpeed]</value>
+		<value condition="Player.Forwarding">$LOCALIZE[31987] $VAR[L_OSDSpeed]</value>
+		<value condition="Player.Rewinding">$LOCALIZE[31988] $VAR[L_OSDSpeed]</value>
+		<value condition="Player.IsTempo">$LOCALIZE[224] $INFO[Player.PlaySpeed]×</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.osd.scrub))">[COLOR 99FFFFFF]$LOCALIZE[31963][/COLOR]</value>
 		<value condition="Player.Paused">$LOCALIZE[112]</value>
 		<value condition="VideoPlayer.HasEPG">[COLOR 99FFFFFF]$INFO[PVR.EpgEventFinishTime,$LOCALIZE[31962] ][/COLOR]</value>
@@ -97,8 +105,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 			<textureradioofffocus colordiffuse="FF141418">$PARAM[icon]</textureradioofffocus>
 			<textureradioonnofocus>$PARAM[icon]</textureradioonnofocus>
 			<textureradiooffnofocus>$PARAM[icon]</textureradiooffnofocus>
-			<textureradioondisabled colordiffuse="disabled">$PARAM[icon]</textureradioondisabled>
-			<textureradiooffdisabled colordiffuse="disabled">$PARAM[icon]</textureradiooffdisabled>
+			<textureradioondisabled colordiffuse="lumen_disabled">$PARAM[icon]</textureradioondisabled>
+			<textureradiooffdisabled colordiffuse="lumen_disabled">$PARAM[icon]</textureradiooffdisabled>
 			<radioposx>1</radioposx>
 			<radioposy>1</radioposy>
 			<radiowidth>62</radiowidth>

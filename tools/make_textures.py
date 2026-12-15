@@ -231,6 +231,26 @@ def estuary_track(name):
 	return src if SHAPE == 'round' else outline(src.size, (0, 0) + src.size, src.size[1] / 2, 2.5)
 
 
+def switch(on, w=144, h=80, scale=2.0):
+	"""Settings switch (Includes_LumenCore.xml: L_SettingToggle), drawn at twice its 72 x 40 on screen and tinted in the
+	skin. On: a filled track with the knob cut out on the right, so the row behind shows through it (dark knob on a white
+	track, white knob on a dark one when the row is focused). Off: an outline track with a filled knob on the left."""
+	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	track_r = corner(h / 2, scale) * SS
+	inset = 10 * SS  # knob to track edge
+	k = h * SS - 2 * inset  # knob size
+	knob_rad = corner(k / 2 / SS, scale) * SS
+	if on:
+		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), track_r, fill=(255, 255, 255, 255))
+		x = w * SS - inset - k
+		d.rounded_rectangle((x, inset, x + k - 1, inset + k - 1), knob_rad, fill=(0, 0, 0, 0))
+	else:
+		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), track_r, outline=(255, 255, 255, 255), width=int(4 * SS))
+		d.rounded_rectangle((inset, inset, inset + k - 1, inset + k - 1), knob_rad, fill=(255, 255, 255, 255))
+	return big.resize((w, h), Image.LANCZOS)
+
+
 def more_card(w, h):
 	"""'See all' poster: dark card, circled arrow, label. Drawn by the plugin as a normal poster."""
 	from PIL import ImageFont
@@ -685,6 +705,9 @@ def generate(shape):
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)
 	save(ring34(), 'ring34.png')
+	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
+	save(switch(True), 'switch_on.png')
+	save(switch(False), 'switch_off.png')
 	for w, name in ((152, 'subs_chip.png'), (223, 'subs_chip_wide.png')):  # 52 x 30 and 76 x 30 (LATAM) in the skin
 		save(subs_chip(w), name)
 	# drawn by hand for Round (KEEP_ROUND): the player's control discs (88, shown at 64), loading skeleton lines,

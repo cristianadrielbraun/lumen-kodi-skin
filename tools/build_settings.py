@@ -362,53 +362,60 @@ w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>')
 w('\t<onload>Skin.Reset(lumen_return_cat)</onload>')
 w('\t<onload>Skin.Reset(lumen_return_row)</onload>')
-w('\t<backgroundcolor>background</backgroundcolor>')
+w('\t<include>L_PageOpen</include>')
 w('\t<controls>')
-w('\t\t<include>DefaultBackground</include>')
-# category list
-w('''		<control type="group">
-			<include>OpenClose_Left</include>
-			<control type="list" id="9000">
-				<left>20</left>
-				<top>133</top>
-				<width>430</width>
-				<height>760</height>
-				<onright>10000</onright>
-				<onleft>10000</onleft>
-				<onup>9000</onup>
-				<ondown>9000</ondown>
-				<scrolltime>0</scrolltime>
-				<itemlayout height="80" width="430">
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control>
-				</itemlayout>
-				<focusedlayout height="80" width="430">
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
-					<control type="image"><width>430</width><height>76</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
-					<control type="label"><left>32</left><width>380</width><height>76</height><font>font37</font><aligny>center</aligny><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
-				</focusedlayout>
-				<content>''')
+w('\t\t<include>L_PageBackground</include>')
+w('\t\t<include content="L_PageTitle"><param name="label" value="%s" /></include>' % loc('Lumen settings'))
+w('\t\t<include>L_PageClock</include>')
+# categories: the focused one a white pill while the list has focus, a soft one while the rows do
+CAT = dict(left=80, top=160, width=400, row=80)
+item = '<control type="label"><left>36</left><width>%d</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>%%s</textcolor><label>$INFO[ListItem.Label]</label>%%s</control>' % (CAT['width'] - 60)
+pill = '<control type="image"><top>4</top><width>%d</width><height>72</height><texture border="32" colordiffuse="%%s">lumen/list_pill.png</texture><visible>%%s</visible></control>' % CAT['width']
+w('''		<control type="list" id="9000">
+			<left>%(left)d</left>
+			<top>%(top)d</top>
+			<width>%(width)d</width>
+			<height>720</height>
+			<onright>10000</onright>
+			<onleft>10000</onleft>
+			<onup>9000</onup>
+			<ondown>9000</ondown>
+			<scrolltime>0</scrolltime>
+			<itemlayout height="%(row)d" width="%(width)d">''' % CAT)
+w('\t\t\t\t' + item % ('lumen_text_dim', ''))
+w('\t\t\t</itemlayout>')
+w('\t\t\t<focusedlayout height="%(row)d" width="%(width)d">' % CAT)
+w('\t\t\t\t' + pill % ('lumen_focus', 'Control.HasFocus(9000)'))
+w('\t\t\t\t' + pill % ('lumen_soft', '!Control.HasFocus(9000)'))
+w('\t\t\t\t' + item % ('lumen_focus_text', '<visible>Control.HasFocus(9000)</visible>'))
+w('\t\t\t\t' + item % ('lumen_text', '<visible>!Control.HasFocus(9000)</visible>'))
+w('\t\t\t</focusedlayout>')
+w('\t\t\t<content>')
 for cid, name, vis, _ in CATS:
     w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, loc(name), '<visible>%s</visible>' % escape(vis) if vis else ''))
-w('''				</content>
-			</control>
+w('''			</content>
 		</control>''')
+ROWS = dict(left=540, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
-w('\t\t\t<left>490</left>')
-w('\t\t\t<include>OpenClose_Right</include>')
+w('\t\t\t<left>%(left)d</left>' % ROWS)
 helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>133</top><left>0</left><right>70</right><bottom>160</bottom>')
+    w('\t\t\t\t<top>160</top><left>0</left><width>%(width)d</width><height>720</height><itemgap>4</itemgap>' % ROWS)
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
+    w('\t\t\t\t<include>L_SwapIn</include>')
     for iid, kind, label, help_, spec in items:
         helps.append((iid, loc(help_)))
         ctype = 'radiobutton' if kind in ('toggle', 'action_toggle') else 'button'
         w('\t\t\t\t<control type="%s" id="%d">' % (ctype, iid))
         w('\t\t\t\t\t<label>%s</label>' % loc(label))
-        w('\t\t\t\t\t<include>DefaultSettingButton</include>')
+        if ctype == 'radiobutton':
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /></include>'
+              % (ROWS['width'], ROWS['width'] - 36 - 72))
+        else:
+            w('\t\t\t\t\t<include content="L_SettingRow"><param name="width" value="%d" /></include>' % ROWS['width'])
         if kind == 'toggle' and spec.get('lite'):
             # turned off by Lite mode: shows Off there, and OK says why instead of changing it
             sel = ('!' if spec.get('invert') else '') + 'Skin.HasSetting(%s)' % spec['name']
@@ -465,20 +472,14 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
         w('\t\t\t\t</control>')
     w('\t\t\t</control>')
 w('\t\t</control>')
-w('''		<include content="TopBar">
-			<param name="breadcrumbs_label" value="%s" />
+w('''		<include content="L_HelpText">
+			<param name="left" value="%d" />
+			<param name="top" value="912" />
+			<param name="width" value="%d" />
+			<param name="height" value="120" />
+			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
-		<control type="textbox" id="6">
-			<include>OpenClose_Right</include>
-			<left>510</left>
-			<bottom>40</bottom>
-			<width>1340</width>
-			<height>100</height>
-			<font>font12</font>
-			<textcolor>B3FFFFFF</textcolor>
-			<label>$VAR[LumenSettingHelp]</label>
-		</control>
-	</controls>''' % loc('Lumen settings'))
+	</controls>''' % (ROWS['left'] + 36, ROWS['width'] - 72))
 L.append('</window>')
 xml = '\n'.join(L)
 # label2 values and the help line are <variable>s, which live in an includes file
