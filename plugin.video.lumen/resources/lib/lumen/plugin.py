@@ -338,7 +338,7 @@ def run(argv):
 		        'dl_pause': downloads.pause_toggle}[action](params)
 	if action == 'dl_folder':
 		from lumen import downloads  # Lumen settings > Downloads > Download folder
-		return downloads.pick_folder()
+		return downloads.pick_folder(tv=params.get('kind') == 'tv')
 	if action in ('dl_add', 'dl_cancel', 'dl_retry', 'dl_start', 'dl_play', 'dl_season'):
 		from lumen import downloads
 		return {'dl_add': downloads.add, 'dl_cancel': downloads.cancel, 'dl_retry': downloads.retry,

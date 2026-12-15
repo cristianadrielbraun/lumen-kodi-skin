@@ -114,6 +114,58 @@
 		<value condition="String.IsEmpty(Skin.String(lumen_subs_lang_label))">$LOCALIZE[31986]</value>
 		<value condition="!String.IsEmpty(Skin.String(lumen_subs_lang_label))">$INFO[Skin.String(lumen_subs_lang_label)]</value>
 	</variable>
+	<variable name="LumenSetting868">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_concurrent),1) | String.IsEmpty(Skin.String(lumen_dl_concurrent))]">1</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),2)">2</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),3)">3</value>
+	</variable>
+	<variable name="LumenNext868">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_concurrent),1) | String.IsEmpty(Skin.String(lumen_dl_concurrent))]">2</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),2)">3</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),3)">1</value>
+	</variable>
+	<variable name="LumenSetting869">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_limit),0) | String.IsEmpty(Skin.String(lumen_dl_limit))]">$LOCALIZE[31762]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),1)">1 MB/s</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),2)">2 MB/s</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),5)">5 MB/s</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),10)">10 MB/s</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),20)">20 MB/s</value>
+	</variable>
+	<variable name="LumenNext869">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_limit),0) | String.IsEmpty(Skin.String(lumen_dl_limit))]">1</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),1)">2</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),2)">5</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),5)">10</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),10)">20</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_limit),20)">0</value>
+	</variable>
+	<variable name="LumenSetting871">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_hours),any) | String.IsEmpty(Skin.String(lumen_dl_hours))]">$LOCALIZE[31767]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),22-07)">22:00 – 07:00</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),00-08)">00:00 – 08:00</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),01-07)">01:00 – 07:00</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),02-06)">02:00 – 06:00</value>
+	</variable>
+	<variable name="LumenNext871">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_hours),any) | String.IsEmpty(Skin.String(lumen_dl_hours))]">22-07</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),22-07)">00-08</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),00-08)">01-07</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),01-07)">02-06</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),02-06)">any</value>
+	</variable>
+	<variable name="LumenSetting873">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">$LOCALIZE[31772]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">$LOCALIZE[31773]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">$LOCALIZE[31774]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">$LOCALIZE[31775]</value>
+	</variable>
+	<variable name="LumenNext873">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">1</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">7</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">30</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">0</value>
+	</variable>
 	<variable name="LumenSetting844">
 		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">5 GB</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_keep_free),10) | String.IsEmpty(Skin.String(lumen_keep_free))]">10 GB</value>
@@ -184,7 +236,14 @@
 		<value condition="Control.HasFocus(853)">$LOCALIZE[31717]</value>
 		<value condition="Control.HasFocus(841)">$LOCALIZE[31949]</value>
 		<value condition="Control.HasFocus(866)">$LOCALIZE[31753]</value>
+		<value condition="Control.HasFocus(867)">$LOCALIZE[31757]</value>
 		<value condition="Control.HasFocus(842)">$LOCALIZE[31951]</value>
+		<value condition="Control.HasFocus(868)">$LOCALIZE[31759]</value>
+		<value condition="Control.HasFocus(869)">$LOCALIZE[31761]</value>
+		<value condition="Control.HasFocus(870)">$LOCALIZE[31764]</value>
+		<value condition="Control.HasFocus(871)">$LOCALIZE[31766]</value>
+		<value condition="Control.HasFocus(872)">$LOCALIZE[31769]</value>
+		<value condition="Control.HasFocus(873)">$LOCALIZE[31771]</value>
 		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>
 		<value condition="Control.HasFocus(9000)">$LOCALIZE[31906]</value>
 	</variable>

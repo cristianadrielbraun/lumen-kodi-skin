@@ -61,9 +61,13 @@ def set_enabled(on):
 		xbmc.executebuiltin(('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % ON_SETTING)
 
 
-def folder_label(root=None):
-	"""The download folder as the settings row shows it: Default, or the path, short (~ for the home folder, and the
-	last folders only when it is long)."""
+def folder_label(root=None, tv=False):
+	"""A download folder as the settings rows show it: Default (TV: Same as the download folder), or the path, short
+	(~ for the home folder, and the last folders only when it is long)."""
+	if tv:
+		root = root or _config().get('root_tv')
+		if not root:
+			return t('Same as the download folder')
 	root = root or paths.download_root()
 	if root == paths.DOWNLOADS:
 		return t('Default')
@@ -76,52 +80,170 @@ def folder_label(root=None):
 	return root
 
 
-def pick_folder():
-	"""Lumen settings > Downloads > Download folder: where new downloads go (downloader.current_root()). A folder on
-	this device: the downloader writes files directly, so network folders (smb://, nfs://) can't be used."""
+def _config():
+	try:
+		with open(paths.DL_CONFIG) as f:
+			data = json.load(f)
+		return data if isinstance(data, dict) else {}
+	except (OSError, ValueError):
+		return {}
+
+
+def _write_config(data):
+	os.makedirs(paths.DL, exist_ok=True)
+	tmp = paths.DL_CONFIG + '.tmp'
+	with open(tmp, 'w') as f:
+		json.dump(data, f, sort_keys=True)
+	os.replace(tmp, paths.DL_CONFIG)
+
+
+# Lumen settings > Downloads (skin settings) -> the downloader's config (it can't read Kodi's settings on the box)
+CONCURRENT = 'lumen_dl_concurrent'  # 1 / 2 / 3
+LIMIT = 'lumen_dl_limit'  # MB/s, 0: none
+KEEP_PLAYING = 'lumen_dl_keep_playing'  # bool: don't pause while playing
+HOURS = 'lumen_dl_hours'  # any / 22-07 / 00-08 / 01-07 / 02-06
+NOTIFY_OFF = 'lumen_dl_notify_off'  # bool
+AUTODELETE = 'lumen_dl_autodelete'  # days after watching, 0: never
+
+
+def wanted_config():
+	from lumen import config
+	data = {k: v for k, v in _config().items() if k in ('root', 'root_tv')}
+	data['concurrent'] = int(config.skin_num(CONCURRENT, 1))
+	data['limit'] = int(config.skin_num(LIMIT, 0) * 1048576)
+	data['pause_playing'] = not config.skin_bool(KEEP_PLAYING)
+	value = xbmc.getInfoLabel('Skin.String(%s)' % HOURS)
+	if re.match(r'^\d{1,2}-\d{1,2}$', value or ''):
+		data['hours'] = value
+	return data
+
+
+def sync_config():
+	"""Copy the settings to the downloader's config when they changed (the service, every tick)."""
+	data = wanted_config()
+	if data != _config():
+		_write_config(data)
+		xbmc.log('[lumen] download settings: %s' % json.dumps({k: v for k, v in data.items() if not k.startswith('root')}), xbmc.LOGINFO)
+
+
+def hours():
+	"""The download hours (from, to), or None (any time)."""
+	try:
+		a, b = (int(x) for x in (_config().get('hours') or '').split('-'))
+		return (a % 24, b % 24) if a != b else None
+	except ValueError:
+		return None
+
+
+def in_hours():
+	window = hours()
+	if not window:
+		return True
+	h, (a, b) = time.localtime().tm_hour, window
+	return a <= h < b if a < b else (h >= a or h < b)
+
+
+def pick_folder(tv=False):
+	"""Lumen settings > Downloads > Download folder / TV folder: where new downloads go (downloader.current_root()).
+	A folder on this device: the downloader writes files directly, so network folders (smb://, nfs://) can't be used."""
 	dialog = xbmcgui.Dialog()
-	now = paths.download_root()
+	key = 'root_tv' if tv else 'root'
+	title = t('TV folder') if tv else t('Download folder')
+	now = _config().get(key) or ('' if tv else paths.DOWNLOADS)
 	options = [t('Choose a folder')]
-	if now != paths.DOWNLOADS:
+	if tv and now:
+		options.append(t('Same as the download folder'))
+	elif not tv and now != paths.DOWNLOADS:
 		options.append(t('Back to the default folder'))
-	choice = dialog.select(t('Download folder'), options) if len(options) > 1 else 0
+	choice = dialog.select(title, options) if len(options) > 1 else 0
 	if choice < 0:
 		return
 	if choice == 1:
-		folder = paths.DOWNLOADS
+		folder = '' if tv else paths.DOWNLOADS
 	else:
-		folder = dialog.browse(3, t('Download folder'), 'files', defaultt=now)
+		folder = dialog.browse(3, title, 'files', defaultt=now or paths.download_root())
 		if not folder or folder == now:
 			return
 		import xbmcvfs
 		folder = xbmcvfs.translatePath(folder)
 		if '://' in folder:
-			dialog.ok(t('Download folder'), t("Downloads need a folder on this device: network folders can't be used."))
+			dialog.ok(title, t("Downloads need a folder on this device: network folders can't be used."))
 			return
-	folder = folder.rstrip('/\\') or folder
-	try:
-		os.makedirs(folder, exist_ok=True)
-		probe = os.path.join(folder, '.lumen-write-test')
-		open(probe, 'w').close()
-		os.remove(probe)
-	except OSError as e:
-		dialog.ok(t('Download folder'), t("Lumen can't write to this folder:[CR]%s") % e)
+	if folder:
+		folder = folder.rstrip('/\\') or folder
+		try:
+			os.makedirs(folder, exist_ok=True)
+			probe = os.path.join(folder, '.lumen-write-test')
+			open(probe, 'w').close()
+			os.remove(probe)
+		except OSError as e:
+			dialog.ok(title, t("Lumen can't write to this folder:[CR]%s") % e)
+			return
+	data = _config()
+	if folder and folder != (paths.DOWNLOADS if not tv else None):
+		data[key] = folder
+	else:
+		data.pop(key, None)
+	_write_config(data)
+	publish_folders()
+	xbmc.log('[lumen] %s: %s' % ('TV folder' if tv else 'download folder', folder or 'same as the download folder'), xbmc.LOGINFO)
+
+
+_finished = {'ids': None, 'pending': []}
+
+
+def notify_finished(playing):
+	"""Lumen settings > Downloads > Notify when a download finishes (the service, every tick): 'Downloaded: Fight
+	Club'. Not over a video: they wait until playback stops."""
+	from lumen import config
+	done = {j['id']: j for j in status().get('jobs', []) if j.get('status') == 'done'}
+	if _finished['ids'] is None:  # the service just started: only what finishes from now on
+		_finished['ids'] = set(done)
 		return
-	os.makedirs(paths.DL, exist_ok=True)
-	tmp = paths.DL_CONFIG + '.tmp'
-	with open(tmp, 'w') as f:
-		json.dump({'root': folder} if folder != paths.DOWNLOADS else {}, f)
-	os.replace(tmp, paths.DL_CONFIG)
-	xbmcgui.Window(10000).setProperty('lumen.dl.root', folder_label(folder))
-	xbmc.log('[lumen] download folder: %s' % folder, xbmc.LOGINFO)
+	new = [done[i] for i in done if i not in _finished['ids']]
+	_finished['ids'] = set(done)
+	if config.skin_bool(NOTIFY_OFF):
+		_finished['pending'] = []
+		return
+	_finished['pending'] += new
+	if playing or not _finished['pending']:
+		return
+	jobs, _finished['pending'] = _finished['pending'], []
+	text = t('Downloaded: %s') % short_name(jobs[0]) if len(jobs) == 1 else t('%d downloads finished') % len(jobs)
+	xbmcgui.Dialog().notification('Lumen', text, xbmcgui.NOTIFICATION_INFO, 4000, False)
+	xbmc.log('[lumen] download notification: %s' % text, xbmc.LOGINFO)
+
+
+def delete_watched_after(playing):
+	"""Lumen settings > Downloads > Delete watched downloads: downloads watched more than N days ago go (the service,
+	every few minutes). Only by the date POV recorded; one without a date stays."""
+	from lumen import config
+	days = config.skin_num(AUTODELETE, 0)
+	if days <= 0 or playing:
+		return 0
+	seen, now = watched(), time.time()
+	old = [j for j in status().get('jobs', []) if j.get('status') == 'done' and seen.get(j['id']) and now - seen[j['id']] > days * 86400]
+	for j in old:
+		send('delete', id=j['id'])
+		xbmc.log('[lumen] download deleted, watched %d days ago: %s' % ((now - seen[j['id']]) // 86400, j['id']), xbmc.LOGINFO)
+	return len(old)
+
+
+def publish_folders():
+	"""The folder rows' values (Lumen settings > Downloads)."""
+	home = xbmcgui.Window(10000)
+	for prop, label in (('lumen.dl.root', folder_label()), ('lumen.dl.root_tv', folder_label(tv=True))):
+		if home.getProperty(prop) != label:
+			home.setProperty(prop, label)
 
 
 def gb(n):
 	return '%.1f GB' % (n / GB) if n >= GB / 10 else '%d MB' % (n >> 20)
 
 
-def free_space():
-	root = paths.download_root()
+def free_space(media=None):
+	"""Free space where a new download of this kind goes (episodes: the TV folder when set)."""
+	root = (_config().get('root_tv') if media == 'episode' else None) or paths.download_root()
 	try:
 		return shutil.disk_usage(root).free
 	except OSError:
@@ -206,7 +328,7 @@ def add(params):
 	job['id'] = job_id(job['media'], job['tmdb_id'], job.get('season'), job.get('episode'))
 	job['dest'] = destination(job, job.get('ext') or '.mkv')
 	dialog = xbmcgui.Dialog()
-	size, free = int(job.get('size') or 0), free_space()
+	size, free = int(job.get('size') or 0), free_space(job.get('media'))
 	label = job['title'] if job['media'] == 'movie' else '%s S%02dE%02d' % (job['title'], int(job['season']), int(job['episode']))
 	if job.get('probe_error'):
 		xbmc.log('[lumen] dl_add: link check failed: %s' % job['probe_error'], xbmc.LOGWARNING)
@@ -273,7 +395,7 @@ def add_batch(data):
 	if not new:
 		dialog.ok(t('Download season'), t('%s[CR]All %d episodes are already downloaded or queued.') % (label, here))
 		return
-	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space(), _queued_remainder(jobs)
+	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space('episode'), _queued_remainder(jobs)
 	after = free - queued - size
 	count = t('1 episode') if len(new) == 1 else t('%d episodes') % len(new)
 	if here:
@@ -442,6 +564,8 @@ def progress_label(job):
 		if paused():
 			size, done = int(job.get('size') or 0), int(job.get('done') or 0)
 			return t('Paused at %d%%') % (100 * done // size) if size and done else t('Paused')
+		if not in_hours():
+			return t('Waits for %02d:00') % hours()[0]
 		return t('Queued')
 	if job.get('status') == 'relink':
 		return (t('Downloading %d%%') % (100 * int(job.get('done') or 0) // int(job['size']))
@@ -753,7 +877,7 @@ def item_label(job, hold=None, seen=False):
 		return '[COLOR FFF87171]%s[/COLOR]  ·  %s' % (t('Failed'), job.get('error') or t('unknown error'))
 	if status_ == 'queued':
 		held = paused() if hold is None else hold
-		label = progress_label(job) if held else t('Queued')
+		label = progress_label(job) if held else t('Queued') if in_hours() else t('Waits for %02d:00') % hours()[0]
 		done = int(job.get('done') or 0)
 		if not held and done and size:
 			label += '  ·  ' + t('%d%% done') % (100 * done // size)
@@ -944,7 +1068,8 @@ def publish_page(force=False):
 	home = xbmcgui.Window(10000)
 	st = status()
 	jobs = st.get('jobs', [])
-	running = next((j for j in jobs if j['status'] in RUNNING), None)
+	active = [j for j in jobs if j['status'] in RUNNING]
+	running = active[0] if active else None
 	waiting = sum(1 for j in jobs if j['status'] == 'queued')
 	failed = sum(1 for j in jobs if j['status'] == 'failed')
 	more = ('  ·  ' + t('%d more queued') % waiting) if waiting else ''
@@ -952,6 +1077,11 @@ def publish_page(force=False):
 		now = t('Downloads paused') + ('  ·  ' + t('%d waiting') % (waiting + (1 if running else 0)) if waiting or running else '')
 	elif running:
 		now = '%s  ·  %s%s' % (short_name(running), progress_label(running), more)
+		if len(active) > 1:
+			now = '%s  ·  %s%s' % (short_name(running), progress_label(running),
+			                       '  ·  ' + t('%d more downloading') % (len(active) - 1)) + more
+	elif waiting and not in_hours():
+		now = t('Downloads wait for the download hours (%02d:00 to %02d:00)') % hours() + '  ·  ' + t('%d waiting') % waiting
 	elif waiting:
 		now = t('Starting the next download…')
 	else:

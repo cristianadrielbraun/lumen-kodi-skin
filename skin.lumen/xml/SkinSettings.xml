@@ -387,7 +387,7 @@
 				<onleft>9000</onleft><onright>9000</onright><onup>750</onup><ondown>750</ondown>
 				<visible>Container(9000).HasFocus(5)</visible>
 				<control type="radiobutton" id="841">
-					<label>$LOCALIZE[31904]</label>
+					<label>$LOCALIZE[31754]</label>
 					<include>DefaultSettingButton</include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</selected>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=toggle_downloads)</onclick>
@@ -399,11 +399,60 @@
 					<label2>$INFO[Window(Home).Property(lumen.dl.root)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
+				<control type="button" id="867">
+					<label>$LOCALIZE[31756]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_folder&amp;kind=tv)</onclick>
+					<label2>$INFO[Window(Home).Property(lumen.dl.root_tv)]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
 				<control type="radiobutton" id="842">
-					<label>$LOCALIZE[31950]</label>
+					<label>$LOCALIZE[31755]</label>
 					<include>DefaultSettingButton</include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="868">
+					<label>$LOCALIZE[31758]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_dl_concurrent,$VAR[LumenNext868])</onclick>
+					<label2>$VAR[LumenSetting868]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="869">
+					<label>$LOCALIZE[31760]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_dl_limit,$VAR[LumenNext869])</onclick>
+					<label2>$VAR[LumenSetting869]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="radiobutton" id="870">
+					<label>$LOCALIZE[31763]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_dl_keep_playing)</selected>
+					<onclick>Skin.ToggleSetting(lumen_dl_keep_playing)</onclick>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="871">
+					<label>$LOCALIZE[31765]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_dl_hours,$VAR[LumenNext871])</onclick>
+					<label2>$VAR[LumenSetting871]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="radiobutton" id="872">
+					<label>$LOCALIZE[31768]</label>
+					<include>DefaultSettingButton</include>
+					<selected>!Skin.HasSetting(lumen_dl_notify_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_dl_notify_off)</onclick>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="873">
+					<label>$LOCALIZE[31770]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
+					<label2>$VAR[LumenSetting873]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">

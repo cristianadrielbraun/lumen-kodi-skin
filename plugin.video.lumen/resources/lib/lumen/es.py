@@ -165,6 +165,13 @@ ES = {
 	'Downloads are off (Lumen settings > Downloads)': 'Las descargas están desactivadas (Ajustes de Lumen > Descargas)',
 	'Download folder': 'Carpeta de descargas',
 	'Default': 'Predeterminada',
+	'TV folder': 'Carpeta de series',
+	'Same as the download folder': 'La misma que la de descargas',
+	'Waits for %02d:00': 'Espera a las %02d:00',
+	'%d more downloading': '%d más en curso',
+	'Downloads wait for the download hours (%02d:00 to %02d:00)': 'Las descargas esperan al horario de descargas (de %02d:00 a %02d:00)',
+	'Downloaded: %s': 'Descargado: %s',
+	'%d downloads finished': '%d descargas terminadas',
 	'Choose a folder': 'Elegir una carpeta',
 	'Back to the default folder': 'Volver a la carpeta predeterminada',
 	"Downloads need a folder on this device: network folders can't be used.":

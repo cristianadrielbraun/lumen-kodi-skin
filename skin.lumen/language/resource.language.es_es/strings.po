@@ -1703,3 +1703,91 @@ msgstr "Carpeta de descargas"
 msgctxt "#31753"
 msgid "Where new downloads go: a folder on this device. Downloads already done stay where they are."
 msgstr "Dónde se guardan las descargas nuevas: una carpeta en este equipo. Las descargas ya hechas se quedan donde están."
+
+msgctxt "#31754"
+msgid "Enable downloads"
+msgstr "Activar descargas"
+
+msgctxt "#31755"
+msgid "Download subtitles automatically"
+msgstr "Descargar subtítulos automáticamente"
+
+msgctxt "#31756"
+msgid "TV folder"
+msgstr "Carpeta de series"
+
+msgctxt "#31757"
+msgid "Where new episode downloads go. Same as the download folder unless you choose one: TV on a USB drive, for example."
+msgstr "Dónde se guardan los episodios nuevos. La misma que la carpeta de descargas salvo que elijas otra: las series en un disco USB, por ejemplo."
+
+msgctxt "#31758"
+msgid "Downloads at the same time"
+msgstr "Descargas a la vez"
+
+msgctxt "#31759"
+msgid "How many downloads run together. One finishes each title sooner; more use the connection better when a site is slow."
+msgstr "Cuántas descargas van a la vez. Con una, cada título termina antes; con más, se aprovecha mejor la conexión si un sitio va lento."
+
+msgctxt "#31760"
+msgid "Speed limit"
+msgstr "Límite de velocidad"
+
+msgctxt "#31761"
+msgid "The most all downloads together may use, so streaming and the rest of the house keep their share."
+msgstr "Lo máximo que pueden usar todas las descargas juntas, para que el streaming y el resto de la casa tengan su parte."
+
+msgctxt "#31762"
+msgid "No limit"
+msgstr "Sin límite"
+
+msgctxt "#31763"
+msgid "Pause downloads while playing"
+msgstr "Pausar descargas al reproducir"
+
+msgctxt "#31764"
+msgid "Downloads wait while something plays, so they never compete with the stream. Off: they keep going."
+msgstr "Las descargas esperan mientras se reproduce algo, para no competir con el streaming. Desactivado: siguen."
+
+msgctxt "#31765"
+msgid "Download hours"
+msgstr "Horario de descargas"
+
+msgctxt "#31766"
+msgid "Downloads only run between these hours; the rest wait in the queue. Any time: whenever something is queued."
+msgstr "Las descargas solo avanzan en este horario; el resto espera en la cola. A cualquier hora: siempre que haya algo en cola."
+
+msgctxt "#31767"
+msgid "Any time"
+msgstr "A cualquier hora"
+
+msgctxt "#31768"
+msgid "Notify when a download finishes"
+msgstr "Avisar al terminar una descarga"
+
+msgctxt "#31769"
+msgid "A short message when a download is ready. During a video it waits until playback stops."
+msgstr "Un aviso breve cuando una descarga está lista. Durante un video espera a que termine la reproducción."
+
+msgctxt "#31770"
+msgid "Delete watched downloads"
+msgstr "Borrar descargas vistas"
+
+msgctxt "#31771"
+msgid "Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them."
+msgstr "Las descargas que viste se borran del disco este tiempo después de verlas, con sus subtítulos. Nunca: quedan hasta que las borres."
+
+msgctxt "#31772"
+msgid "Never"
+msgstr "Nunca"
+
+msgctxt "#31773"
+msgid "After 1 day"
+msgstr "Al día siguiente"
+
+msgctxt "#31774"
+msgid "After a week"
+msgstr "A la semana"
+
+msgctxt "#31775"
+msgid "After a month"
+msgstr "Al mes"

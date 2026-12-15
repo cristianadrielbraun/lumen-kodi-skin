@@ -22,7 +22,9 @@ Protocol (single writer per file):
 - This service owns JOBS (its state) and publishes STATUS for Kodi to read (atomic replace):
     {"updated": epoch, "free": bytes, "root": folder, "jobs": [{id, title, media, tmdb_id, season, episode, root,
      dest, size, done, status: queued|downloading|done|failed, error, speed}], "paused": bool}
-- The download folder: CONFIG {"root": folder} (Lumen settings > Downloads > Download folder), else the default.
+- Lumen settings > Downloads, copied by Lumen into CONFIG (read every tick, so changes apply at once):
+    {"root": folder, "root_tv": folder for episodes, "concurrent": 1-3, "limit": bytes/s for all downloads (0: none),
+     "pause_playing": bool (default true), "hours": "01-07" (only download from 01:00 to 07:00)}
   A job keeps the folder it was added in (job root): changing it moves nothing.
 
 Downloads go to <root>/<dest>.part with HTTP Range resume, then are renamed. While Kodi plays (Lumen heartbeat,
@@ -65,16 +67,79 @@ def _paths():
 _paths()
 
 
-def current_root():
-	"""The download folder new jobs go to: Lumen's setting, or the default."""
+cfg = {}  # CONFIG, reread every tick (read_config)
+
+
+def read_config():
 	try:
 		with open(CONFIG) as f:
-			root = json.load(f).get('root')
-		if root:
-			return root
-	except (OSError, ValueError, AttributeError):
-		pass
-	return ROOT
+			data = json.load(f)
+	except (OSError, ValueError):
+		data = {}
+	cfg.clear()
+	cfg.update(data if isinstance(data, dict) else {})
+
+
+def current_root(media=None):
+	"""The download folder new jobs go to: Lumen's setting (episodes: the TV folder when set), or the default."""
+	if media == 'episode' and cfg.get('root_tv'):
+		return cfg['root_tv']
+	return cfg.get('root') or ROOT
+
+
+def concurrent():
+	try:
+		return max(1, min(MAX_CONCURRENT, int(cfg.get('concurrent') or 1)))
+	except (TypeError, ValueError):
+		return 1
+
+
+def hours():
+	"""(from, to) hours of the download window, or None (any time)."""
+	try:
+		a, b = (int(x) for x in str(cfg.get('hours') or '').split('-'))
+		return (a % 24, b % 24) if a != b else None
+	except ValueError:
+		return None
+
+
+def in_hours(now=None):
+	window = hours()
+	if not window:
+		return True
+	h = time.localtime(now).tm_hour
+	a, b = window
+	return a <= h < b if a < b else (h >= a or h < b)
+
+
+_rate = {'next': 0.0}
+_rate_lock = threading.Lock()
+
+
+def throttle(n, job):
+	"""Speed limit (cfg limit, bytes/s, shared by every download): wait until n more bytes fit, allowing a 1 s burst."""
+	try:
+		limit = int(cfg.get('limit') or 0)
+	except (TypeError, ValueError):
+		limit = 0
+	if limit <= 0:
+		return
+	with _rate_lock:
+		now = time.time()
+		_rate['next'] = max(_rate['next'], now - 1) + n / float(limit)
+		wait = _rate['next'] - now - 1
+	while wait > 0 and job['id'] not in cancelled and not stopping():
+		time.sleep(min(wait, 0.5))
+		wait -= 0.5
+
+
+def read_size():
+	"""Bytes per read: smaller under a low speed limit, so the speed stays even."""
+	try:
+		limit = int(cfg.get('limit') or 0)
+	except (TypeError, ValueError):
+		limit = 0
+	return max(64 << 10, min(CHUNK, limit // 4)) if limit > 0 else CHUNK
 
 
 def root_of(job):
@@ -87,7 +152,7 @@ def stopping():
 TICK = 1  # also how often STATUS is rewritten (live progress on the info pages)
 CHUNK = 1 << 20
 TIMEOUT = 30
-CONCURRENT = 1
+MAX_CONCURRENT = 3
 RETRY_DELAYS = (10, 30, 60, 120, 300)
 MAX_RELINKS = 5
 UA = 'Mozilla/5.0 (Linux) Kodi Lumen downloader'
@@ -123,7 +188,7 @@ def save():
 		public = [{k: j.get(k) for k in ('id', 'title', 'media', 'tmdb_id', 'season', 'episode', 'root', 'dest', 'size',
 		                                 'done', 'status', 'error', 'speed', 'added', 'finished', 'relink')} for j in snapshot]
 		write_json(STATUS, {'updated': int(time.time()), 'free': free, 'root': root, 'jobs': public,
-		                    'paused': user_paused()})
+		                    'paused': user_paused(), 'hours': list(hours() or []), 'in_hours': in_hours()})
 
 
 def find(job_id):
@@ -159,7 +224,7 @@ def remove_files(job):
 def add_job(new):
 	"""Under the lock."""
 	job = dict(new, status='queued', done=0, error='', speed=0, added=int(time.time()), relinks=0)
-	job.setdefault('root', current_root())
+	job.setdefault('root', current_root(job.get('media')))
 	old = find(job['id'])
 	if old and old['status'] in ('queued', 'downloading', 'relink'):
 		return
@@ -272,6 +337,8 @@ def user_paused():
 
 def playing():
 	"""Kodi is playing something (fresh heartbeat says so): never compete with a stream for the Wi-Fi."""
+	if cfg.get('pause_playing') is False:  # Lumen settings > Downloads > Pause while playing: off
+		return False
 	if PLAYING is not None:
 		try:
 			return bool(PLAYING())
@@ -306,19 +373,20 @@ def download(job):
 			with open(part, mode) as f:
 				last = 0
 				while job['id'] not in cancelled:
-					if user_paused():  # back in the queue; its partial file resumes later
+					if user_paused() or not in_hours():  # back in the queue; its partial file resumes later
 						job.update(status='queued', speed=0, error='')
-						log('held %s at %d MB' % (job['id'], have >> 20))
+						log('held %s at %d MB%s' % (job['id'], have >> 20, '' if in_hours() else ' (outside the download hours)'))
 						return
 					if stopping():
 						raise Stopped()
 					if playing():
 						raise Paused()
-					chunk = resp.read(CHUNK)
+					chunk = resp.read(read_size())
 					if not chunk:
 						break
 					f.write(chunk)
 					have += len(chunk)
+					throttle(len(chunk), job)
 					job['done'] = have
 					now = time.time()
 					if now - last > 1:
@@ -395,14 +463,14 @@ def run_job(job):
 
 def start_workers():
 	with lock:
-		if user_paused():
+		if user_paused() or not in_hours():
 			for j in jobs:  # a link that arrived while paused: wait in the queue (it keeps its url)
 				if j['status'] == 'downloading' and j['id'] not in workers:
 					j['status'] = 'queued'
 			return
 		running = [j for j in jobs if j['status'] in ('downloading', 'relink')]  # relink keeps its slot
 		for j in jobs:
-			if len(running) >= CONCURRENT:
+			if len(running) >= concurrent():
 				break
 			if j['status'] == 'queued':
 				if j.get('url'):
@@ -422,6 +490,7 @@ def start_workers():
 
 def main():
 	global jobs
+	read_config()
 	os.makedirs(INBOX, exist_ok=True)
 	os.makedirs(os.path.dirname(LOG), exist_ok=True)
 	try:
@@ -442,6 +511,7 @@ def main():
 			fix_extension(j)  # files finished before this check existed
 	log('started, %d jobs, folder %s' % (len(jobs), current_root()))
 	while not stopping():
+		read_config()
 		handle_inbox()
 		start_workers()
 		save()

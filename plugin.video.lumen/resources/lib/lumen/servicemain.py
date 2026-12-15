@@ -296,6 +296,7 @@ class Service(xbmc.Monitor):
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.dl_watcher = None
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
+		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 
 	def pause(self, seconds):
@@ -418,10 +419,17 @@ class Service(xbmc.Monitor):
 			from lumen import downloads
 			dl_on = downloads.enabled()
 			dl_here = '1' if downloads.available() else ''
+			try:  # Lumen settings > Downloads: to the downloader's config, the folder rows; finished / watched downloads
+				downloads.sync_config()
+				downloads.publish_folders()
+				if dl_on:
+					downloads.notify_finished(self.player.isPlaying())
+					if now >= self.autodelete_due:
+						self.autodelete_due = now + 600
+						downloads.delete_watched_after(self.player.isPlaying())
+			except Exception as e:
+				refresh.log('download settings: %s' % e, xbmc.LOGWARNING)
 			self.downloader(dl_on)
-			root = downloads.folder_label()
-			if xbmcgui.Window(10000).getProperty('lumen.dl.root') != root:
-				xbmcgui.Window(10000).setProperty('lumen.dl.root', root)  # Lumen settings > Downloads > Download folder
 			if xbmcgui.Window(10000).getProperty('lumen.dl.available') != dl_here:
 				xbmc.executebuiltin('SetProperty(lumen.dl.available,%s,home)' % dl_here)  # Lumen settings: Downloads section
 			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
