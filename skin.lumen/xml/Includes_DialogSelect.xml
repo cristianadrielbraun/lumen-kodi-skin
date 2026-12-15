@@ -3,6 +3,46 @@
 	<!-- Lumen select dialog: dark rounded panel over a dimmed screen, pill rows, panel height fits the item count
 	     (up to 8 rows, then it scrolls) and stays centered. Ids as Kodi expects: 1 header, 3 list, 6 detailed
 	     list (with thumbs), 5 OK and 8 extra button (multi-select / add-on dialogs; Back cancels). -->
+	<!-- The gear menu (plugin: manager.main_menu sets Window(Home).Property(lumen.menu) while it is open): narrower than
+	     the default, an icon on each row (ListItem property lumen.icon), centred for 4 to 10 rows -->
+	<include name="LumenMenuLayout">
+		<control type="image"><left>-200</left><top>-200</top><width>2320</width><height>1480</height><texture colordiffuse="B3000000">lumen/white.png</texture></control>
+		<control type="group">
+			<left>620</left>
+			<top>100</top>
+			<animation effect="slide" end="0,228" time="1" condition="Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
+			<animation effect="slide" end="0,190" time="1" condition="Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+			<animation effect="slide" end="0,152" time="1" condition="Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+			<animation effect="slide" end="0,114" time="1" condition="Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
+			<animation effect="slide" end="0,76" time="1" condition="Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
+			<animation effect="slide" end="0,38" time="1" condition="Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
+			<control type="image"><width>680</width><height>424</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsLess(Container(3).NumItems,5)</visible></control>
+			<control type="image"><width>680</width><height>500</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsEqual(Container(3).NumItems,5)</visible></control>
+			<control type="image"><width>680</width><height>576</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsEqual(Container(3).NumItems,6)</visible></control>
+			<control type="image"><width>680</width><height>652</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsEqual(Container(3).NumItems,7)</visible></control>
+			<control type="image"><width>680</width><height>728</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsEqual(Container(3).NumItems,8)</visible></control>
+			<control type="image"><width>680</width><height>804</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>Integer.IsEqual(Container(3).NumItems,9)</visible></control>
+			<control type="image"><width>680</width><height>880</height><texture border="32" colordiffuse="F21C1C21">lumen/panel.png</texture><visible>!Integer.IsLess(Container(3).NumItems,10)</visible></control>
+			<control type="label" id="1"><left>28</left><top>24</top><width>624</width><height>56</height><font>L_Header</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny></control>
+			<control type="list" id="3">
+				<left>28</left><top>104</top><width>624</width><height>760</height>
+				<onup>3</onup><ondown>3</ondown><onleft>3</onleft><onright>3</onright>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="624" height="76">
+					<control type="image"><left>22</left><top>14</top><width>36</width><height>36</height><texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture></control>
+					<control type="label"><left>78</left><width>526</width><height>64</height><aligny>center</aligny><font>L_Menu</font><textcolor>DDFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+				</itemlayout>
+				<focusedlayout width="624" height="76">
+					<control type="image"><width>624</width><height>64</height><texture border="32" colordiffuse="FFFFFFFF">lumen/list_pill.png</texture><visible>Control.HasFocus(3)</visible></control>
+					<control type="image"><width>624</width><height>64</height><texture border="32" colordiffuse="FF3A3A40">lumen/list_pill.png</texture><visible>!Control.HasFocus(3)</visible></control>
+					<control type="image"><left>22</left><top>14</top><width>36</width><height>36</height><texture colordiffuse="FF141418">$INFO[ListItem.Property(lumen.icon)]</texture><visible>Control.HasFocus(3)</visible></control>
+					<control type="image"><left>22</left><top>14</top><width>36</width><height>36</height><texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture><visible>!Control.HasFocus(3)</visible></control>
+					<control type="label"><left>78</left><width>526</width><height>64</height><aligny>center</aligny><font>L_Menu</font><textcolor>FF141418</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(3)</visible></control>
+					<control type="label"><left>78</left><width>526</width><height>64</height><aligny>center</aligny><font>L_Menu</font><textcolor>DDFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(3)</visible></control>
+				</focusedlayout>
+			</control>
+		</control>
+	</include>
 	<include name="DefaultDialogSelectLayout">
 		<control type="image">
 			<left>-200</left>

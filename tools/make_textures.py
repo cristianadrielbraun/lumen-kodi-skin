@@ -367,6 +367,100 @@ def icon_lumen(size, color):
 			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=color)
 	return big.resize((size, size), Image.LANCZOS)
 
+
+def menu_icon(kind, size=72, color=(255, 255, 255, 255)):
+	"""The gear menu's row icons (manager.main_menu, LumenMenuLayout in Includes_DialogSelect.xml): line drawings with
+	the stroke of the top bar's search and download icons; the skin tints them dark on the focused row."""
+	import math
+	s = size * SS
+	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	w = round(s * 0.09)
+	c = s / 2
+	P = lambda x, y: (s * x, s * y)
+
+	def dot(x, y, r=w / 2):  # round cap
+		d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+
+	def line(pts):
+		d.line(pts, fill=color, width=w, joint='curve')
+		dot(*pts[0]); dot(*pts[-1])
+
+	def arc(r, start, end, head=False):
+		"""Clockwise from start to end (degrees from 3 o'clock); head: an arrowhead at end, pointing on round."""
+		d.arc((c - r, c - r, c + r, c + r), start, end, fill=color, width=w)
+		for a in (start, end):
+			t = math.radians(a)
+			dot(c + (r - w / 2) * math.cos(t), c + (r - w / 2) * math.sin(t))
+		if head:  # a solid isosceles triangle: its base across the arc's end, its tip straight ahead along the arc's direction
+			t = math.radians(end)
+			fwd, out = (-math.sin(t), math.cos(t)), (math.cos(t), math.sin(t))
+			rm = r - w / 2  # the stroke's middle
+			base = (c + rm * math.cos(t), c + rm * math.sin(t))
+			half, L = w * 1.25, s * 0.16
+			tip = (base[0] + L * fwd[0], base[1] + L * fwd[1])
+			d.polygon([(base[0] + half * out[0], base[1] + half * out[1]), tip,
+			           (base[0] - half * out[0], base[1] - half * out[1])], fill=color)
+
+	def outline(shape):
+		"""A filled shape (L mask) drawn as a w-wide outline."""
+		inner = shape.filter(ImageFilter.MinFilter(2 * w + 1))
+		ring = ImageChops.subtract(shape, inner)
+		big.paste(color, (0, 0), ring)
+
+	R = s * 0.31
+	if kind == 'refresh':  # two arrows round: fetch the lists again
+		arc(R, 205, 300, head=True)
+		arc(R, 25, 120, head=True)
+	elif kind == 'reload':  # one arrow round, clockwise
+		arc(R, -25, 235, head=True)
+	elif kind == 'upload':  # sync watch history: an arrow up out of a tray (the Downloads icon, reversed)
+		line([P(0.5, 0.64), P(0.5, 0.2)])
+		line([P(0.3, 0.38), P(0.5, 0.18), P(0.7, 0.38)])
+		line([P(0.2, 0.62), P(0.2, 0.8), P(0.8, 0.8), P(0.8, 0.62)])
+	elif kind == 'gauge':  # Performance
+		arc(R, 150, 390)
+		t = math.radians(-50)
+		line([(c, c + s * 0.06), (c + s * 0.22 * math.cos(t), c + s * 0.06 + s * 0.22 * math.sin(t))])
+		dot(c, c + s * 0.06, w * 0.9)
+	elif kind == 'sun':  # Lumen settings
+		r = s * 0.13
+		d.ellipse((c - r, c - r, c + r, c + r), outline=color, width=w)
+		for i in range(8):
+			a = 2 * math.pi * i / 8
+			line([(c + s * 0.27 * math.cos(a), c + s * 0.27 * math.sin(a)), (c + s * 0.36 * math.cos(a), c + s * 0.36 * math.sin(a))])
+	elif kind == 'gear':  # Kodi settings
+		mask = Image.new('L', (s, s), 0)
+		m = ImageDraw.Draw(mask)
+		r_out, r_in, teeth = s * 0.42, s * 0.32, 8
+		pts = []
+		for i in range(teeth * 4):
+			a = 2 * math.pi * (i - 0.5) / (teeth * 4)
+			pts.append((c + (r_out if (i % 4) in (0, 1) else r_in) * math.cos(a), c + (r_out if (i % 4) in (0, 1) else r_in) * math.sin(a)))
+		m.polygon(pts, fill=255)
+		outline(mask)
+		r = s * 0.085
+		d.ellipse((c - r, c - r, c + r, c + r), outline=color, width=w)
+	elif kind == 'exit':  # leave Kodi: a door bracket and an arrow out of it
+		line([P(0.46, 0.2), P(0.2, 0.2), P(0.2, 0.8), P(0.46, 0.8)])
+		line([P(0.42, 0.5), P(0.8, 0.5)])
+		line([P(0.65, 0.35), P(0.8, 0.5), P(0.65, 0.65)])
+	elif kind == 'power':
+		arc(R, -55, 235)
+		line([P(0.5, 0.14), P(0.5, 0.46)])
+	elif kind == 'restart':  # the power symbol whose ring comes round again
+		arc(R, -55, 205, head=True)
+		line([P(0.5, 0.14), P(0.5, 0.46)])
+	elif kind == 'moon':  # suspend
+		mask = Image.new('L', (s, s), 0)
+		m = ImageDraw.Draw(mask)
+		r = s * 0.33
+		m.ellipse((c - r, c - r, c + r, c + r), fill=255)
+		r2, ox, oy = s * 0.27, s * 0.17, -s * 0.13
+		m.ellipse((c + ox - r2, c + oy - r2, c + ox + r2, c + oy + r2), fill=0)
+		big.paste(color, (0, 0), mask)  # filled: a w-wide outline of so thin a crescent fills it anyway
+	return big.resize((size, size), Image.LANCZOS)
+
 def osd_icon(kind, size=128):
 	"""Player controls (VideoOSD): white glyph centred on a transparent square, drawn to sit inside a 64 px disc
 	(the skin shows it at 64 x 64 over lumen/disc.png and tints it dark when focused)."""
@@ -580,6 +674,8 @@ def generate(shape):
 	save(icon_gear(64, (255, 255, 255, 170)), 'gear_nf.png')
 	save(icon_gear(64, (20, 20, 24, 255), bg=(255, 255, 255, 255)), 'gear_fo.png')
 	save(icon_lumen(256, (255, 255, 255, 255)), 'settings_lumen.png')
+	for kind in ('refresh', 'upload', 'gauge', 'sun', 'gear', 'reload', 'exit', 'restart', 'moon', 'power'):
+		save(menu_icon(kind), 'menu_%s.png' % kind)
 	# Player: seek bar track (9-slice, border="4", tinted in the skin), position dots, control icons, volume icons
 	save(rounded(24, 8, 4), 'osd_track.png')
 	save(nib(40, 22, 150), 'osd_nib.png')
