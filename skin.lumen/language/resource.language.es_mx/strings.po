@@ -1088,8 +1088,8 @@ msgstr "Rendimiento"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31915"
-msgid "Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off."
-msgstr "Normal: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero, para equipos poco potentes: imágenes más livianas, sin animaciones, desplazamiento más rápido, y sin Zoom al enfocar, Animaciones deslizantes ni Revisar fuentes por adelantado."
+msgid "Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off."
+msgstr "Estándar: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero, para equipos poco potentes: imágenes más livianas, sin animaciones, desplazamiento más rápido, y sin Zoom al enfocar, Animaciones deslizantes ni Revisar fuentes por adelantado."
 
 #: /xml/Includes_LumenSettings.xml
 #. performance
@@ -1100,8 +1100,8 @@ msgstr "Ligero"
 #: /xml/Includes_LumenSettings.xml
 #. performance
 msgctxt "#31917"
-msgid "Regular"
-msgstr "Normal"
+msgid "Standard"
+msgstr "Estándar"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31918"

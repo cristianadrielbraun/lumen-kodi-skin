@@ -62,7 +62,7 @@ ES = {
 	'Sync watch history to MDBList': 'Sincronizar historial con MDBList',
 	'Performance: %s': 'Rendimiento: %s',
 	'Performance': 'Rendimiento',
-	'Regular': 'Normal',
+	'Standard': 'Estándar',
 	'Lite': 'Ligero',
 	'Sharp artwork, frosted glass top bar, 40 titles per row': 'Imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila',
 	'Smaller artwork, plain cards and glass, 20 titles per row, no animations, no checking sources ahead. For weak devices':

@@ -53,7 +53,7 @@ def flat(rows):
 
 
 LITE_SETTING = 'lumen_lite'  # skin bool; set from the gear menu
-LITE_ROW = 20  # titles per home row in lite mode (Regular: sources.LIST_LIMIT)
+LITE_ROW = 20  # titles per home row in lite mode (Standard: sources.LIST_LIMIT)
 # TMDb sizes in lite mode: posters 500 -> 342 px wide, backdrops 1280 -> 780. Logos (.png) keep theirs.
 LITE_SIZES = (('/w500/', '/w342/'), ('/w1280/', '/w780/'))
 

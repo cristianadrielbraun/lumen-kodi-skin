@@ -272,7 +272,7 @@ def into(page, rows):
 
 def lite_snap(lines):
 	"""Lite mode: the top bar's moves happen at once (the tab highlight jumps to the new tab, the search field opens
-	and closes, pieces fade): each timed Conditional animation is written twice, as it is for Regular and with no
+	and closes, pieces fade): each timed Conditional animation is written twice, as it is for Standard and with no
 	time for Lite. Not to save work: it makes Lite feel quicker. (Conditional animations follow their condition
 	live; only window-level ones need an include condition.)"""
 	anim = re.compile(r'<animation ([^>]*?)time="(\d+)"([^>]*?)condition="([^"]*)">Conditional</animation>')

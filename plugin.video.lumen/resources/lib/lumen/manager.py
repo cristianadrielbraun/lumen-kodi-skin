@@ -26,7 +26,7 @@ def notify(msg):
 
 
 def main_menu():
-	mode = t('Lite') if config.lite() else t('Regular')
+	mode = t('Lite') if config.lite() else t('Standard')
 	from lumen import downloads
 	actions = [(t('Refresh lists now'), refresh_now), (t('Manage rows'), manage)]
 	if downloads.available():  # on the CoreELEC box: only where its download service runs
@@ -52,10 +52,10 @@ def toggle_downloads():
 
 
 def display_mode():
-	"""Regular or Lite: lite trades artwork sharpness and some polish for speed on weak devices."""
+	"""Standard or Lite: lite trades artwork sharpness and some polish for speed on weak devices."""
 	lite = config.lite()
 	options = [
-		xbmcgui.ListItem(t('Regular'), t('Sharp artwork, frosted glass top bar, 40 titles per row')),
+		xbmcgui.ListItem(t('Standard'), t('Sharp artwork, frosted glass top bar, 40 titles per row')),
 		xbmcgui.ListItem(t('Lite'), t('Smaller artwork, plain cards and glass, 20 titles per row, no animations, no checking sources ahead. For weak devices')),
 	]
 	choice = dialog.select(t('Performance'), options, preselect=1 if lite else 0, useDetails=True)
@@ -77,7 +77,7 @@ def display_mode():
 	# Lite's animations and scroll speed are read when a window loads (Includes_Animations.xml, L_Scroll): reload
 	xbmc.executebuiltin('ReloadSkin()')
 	xbmc.sleep(1500)
-	notify(t('Performance: %s') % (t('Lite') if choice == 1 else t('Regular')))
+	notify(t('Performance: %s') % (t('Lite') if choice == 1 else t('Standard')))
 
 
 # The languages Lumen is translated into (lang.py, es.py, the skin's strings.po), by their own name as the settings
