@@ -77,6 +77,42 @@ def display_mode():
 	notify(t('Display mode: %s') % (t('Lite') if choice == 1 else t('Regular')))
 
 
+# The languages Lumen is translated into (lang.py, es.py, the skin's strings.po), by their own name as the settings
+# page shows them (Includes_LumenSettings.xml: LumenLanguageName)
+LANGUAGES = (('resource.language.en_gb', 'English'), ('resource.language.es_mx', 'Español (México)'),
+             ('resource.language.es_es', 'Español (España)'))
+NOT_INSTALLED = 'FF808088'  # grey that reads on the dialog's dark rows and on its white focused one
+
+
+def _rpc(method, **params):
+	import json
+	res = json.loads(xbmc.executeJSONRPC(json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params})))
+	return res.get('result') or {}
+
+
+def language():
+	"""Lumen settings > Language: Kodi's interface language, one of Lumen's. Lumen's text and the titles' plots follow
+	it (lang.py). One not installed in Kodi shows grey; picking it offers to install it (Kodi asks), then switches."""
+	now = _rpc('Settings.GetSettingValue', setting='locale.language').get('value')
+	installed = [xbmc.getCondVisibility('System.HasAddon(%s)' % i) for i, _ in LANGUAGES]
+	labels = [name if ok else '[COLOR %s]%s  %s[/COLOR]' % (NOT_INSTALLED, name, t('(not installed)'))
+	          for (_, name), ok in zip(LANGUAGES, installed)]
+	ids = [i for i, _ in LANGUAGES]
+	choice = dialog.select(t('Language'), labels, preselect=ids.index(now) if now in ids else -1)
+	if choice < 0 or ids[choice] == now:
+		return
+	addon = ids[choice]
+	if not installed[choice]:
+		xbmc.executebuiltin('InstallAddon(%s)' % addon, True)  # Kodi asks, then downloads it
+		monitor = xbmc.Monitor()
+		for _ in range(120):  # up to a minute
+			if xbmc.getCondVisibility('System.HasAddon(%s)' % addon) or monitor.waitForAbort(0.5):
+				break
+		if not xbmc.getCondVisibility('System.HasAddon(%s)' % addon):
+			return  # declined, or the download failed (Kodi says why)
+	_rpc('Settings.SetSettingValue', setting='locale.language', value=addon)  # Kodi reloads in it
+
+
 def refresh_now():
 	"""Re-fetch every row from MDBList right away (the service does it every 6 hours)."""
 	from lumen.sources import RateLimited

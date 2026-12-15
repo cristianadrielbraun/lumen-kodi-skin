@@ -47,7 +47,7 @@
 				<control type="button" id="800">
 					<label>$LOCALIZE[31910]</label>
 					<include>DefaultSettingButton</include>
-					<onclick>ActivateWindow(InterfaceSettings)</onclick>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
 				<control type="button" id="801">

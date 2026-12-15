@@ -296,6 +296,9 @@ ES = {
 	'Soft': 'Suaves',
 	'Square': 'Rectas',
 	'Same as Corners': 'Igual que Esquinas',
+	# Language (manager.language)
+	'Language': 'Idioma',
+	'(not installed)': '(no instalado)',
 	'Tabs': 'Pestañas',
 	'Posters, cards and panels': 'Pósters, tarjetas y paneles',
 	'Buttons and pills': 'Botones y píldoras',

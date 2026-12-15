@@ -356,11 +356,11 @@ def run(argv):
 		if action == 'corners_section':
 			return corners.pick_section(params.get('section'))
 		return corners.pick() if action == 'corners' else corners.toggle_custom()
-	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads'):
+	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads', 'language'):
 		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
 		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,
 		        'refresh_now': manager.refresh_now, 'display_mode': manager.display_mode,
-		        'toggle_downloads': manager.toggle_downloads}[action]()
+		        'toggle_downloads': manager.toggle_downloads, 'language': manager.language}[action]()
 	try:
 		items, content = _directory(action, params)
 	except Exception as e:

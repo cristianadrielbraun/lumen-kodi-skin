@@ -161,7 +161,7 @@ def label2(name, values, default, fmt):
 CATS = [
  (1, 'General', None, [
   (800, 'action', 'Language', "Lumen follows Kodi's language. Español (México) turns Lumen, its titles and plots, and Kodi's menus to Spanish.",
-     dict(onclick='ActivateWindow(InterfaceSettings)', label2='$VAR[LumenLanguageName]')),
+     dict(onclick=PLUGIN % 'language', label2='$VAR[LumenLanguageName]')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
      dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
   (802, 'action', 'Display mode', 'Regular: sharp artwork, frosted glass top bar, 40 titles per row. Lite: lighter artwork and effects for weak devices.',
