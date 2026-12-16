@@ -33,7 +33,7 @@ SECTION_OF = (
 	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/shadow_', 'lumen/chip9',
 	           'lumen/grad_rank', 'lumen/skel_line', 'lumen/prog/', 'lumen/subs_chip', 'lumen/card', 'lumen/panel.png',
 	           'lumen/disc132')),
-	('lists', ('lumen/row_focus', 'lumen/list_', 'buttons/radio-button', 'buttons/slider-')),
+	('lists', ('lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),
 )
 
 
