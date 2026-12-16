@@ -9,10 +9,16 @@
 			<param name="label" value="$LOCALIZE[7]" />
 		</include>
 		<include>L_PageClock</include>
+		<include content="L_Card">
+			<param name="left" value="64" />
+			<param name="top" value="144" />
+			<param name="width" value="876" />
+			<param name="height" value="872" />
+		</include>
 		<control type="label" id="101">
-			<left>80</left>
-			<top>128</top>
-			<width>860</width>
+			<left>100</left>
+			<top>156</top>
+			<width>804</width>
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
@@ -22,15 +28,15 @@
 		</control>
 		<control type="list" id="20">
 			<left>80</left>
-			<top>180</top>
-			<width>860</width>
+			<top>200</top>
+			<width>844</width>
 			<height>760</height>
 			<orientation>vertical</orientation>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<onright>21</onright>
 			<onleft>noop</onleft>
 			<pagecontrol>60</pagecontrol>
-			<itemlayout height="76" width="860">
+			<itemlayout height="76" width="844">
 				<control type="image">
 					<left>20</left>
 					<top>16</top>
@@ -42,7 +48,7 @@
 				<control type="label">
 					<left>84</left>
 					<top>4</top>
-					<width>480</width>
+					<width>464</width>
 					<height>68</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
@@ -51,7 +57,7 @@
 					<label>$INFO[ListItem.Label]</label>
 				</control>
 				<control type="label">
-					<left>564</left>
+					<left>548</left>
 					<top>4</top>
 					<width>228</width>
 					<height>68</height>
@@ -63,7 +69,7 @@
 					<label>$INFO[ListItem.Label2]</label>
 				</control>
 				<control type="group">
-					<left>792</left>
+					<left>776</left>
 					<top>18</top>
 					<width>40</width>
 					<height>40</height>
@@ -84,11 +90,11 @@
 					</control>
 				</control>
 			</itemlayout>
-			<focusedlayout height="76" width="860">
+			<focusedlayout height="76" width="844">
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
-					<width>860</width>
+					<width>844</width>
 					<height>68</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<visible>Control.HasFocus(20)</visible>
@@ -96,7 +102,7 @@
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
-					<width>860</width>
+					<width>844</width>
 					<height>68</height>
 					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 					<visible>!Control.HasFocus(20)</visible>
@@ -114,7 +120,7 @@
 					<control type="label">
 						<left>84</left>
 						<top>4</top>
-						<width>480</width>
+						<width>464</width>
 						<height>68</height>
 						<font>L_MenuFocus</font>
 						<textcolor>lumen_focus_text</textcolor>
@@ -123,7 +129,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>564</left>
+						<left>548</left>
 						<top>4</top>
 						<width>228</width>
 						<height>68</height>
@@ -135,7 +141,7 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 					<control type="group">
-						<left>792</left>
+						<left>776</left>
 						<top>18</top>
 						<width>40</width>
 						<height>40</height>
@@ -169,7 +175,7 @@
 					<control type="label">
 						<left>84</left>
 						<top>4</top>
-						<width>480</width>
+						<width>464</width>
 						<height>68</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -178,7 +184,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>564</left>
+						<left>548</left>
 						<top>4</top>
 						<width>228</width>
 						<height>68</height>
@@ -190,7 +196,7 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 					<control type="group">
-						<left>792</left>
+						<left>776</left>
 						<top>18</top>
 						<width>40</width>
 						<height>40</height>
@@ -215,8 +221,8 @@
 		</control>
 		<control type="label" id="12">
 			<left>80</left>
-			<top>948</top>
-			<width>860</width>
+			<top>964</top>
+			<width>824</width>
 			<height>36</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
@@ -225,10 +231,16 @@
 			<aligny>center</aligny>
 			<label></label>
 		</control>
+		<include content="L_Card">
+			<param name="left" value="980" />
+			<param name="top" value="144" />
+			<param name="width" value="876" />
+			<param name="height" value="872" />
+		</include>
 		<control type="label" id="102">
-			<left>980</left>
-			<top>128</top>
-			<width>860</width>
+			<left>1016</left>
+			<top>156</top>
+			<width>804</width>
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
@@ -237,16 +249,16 @@
 			<label></label>
 		</control>
 		<control type="list" id="21">
-			<left>980</left>
-			<top>180</top>
-			<width>860</width>
+			<left>996</left>
+			<top>200</top>
+			<width>844</width>
 			<height>760</height>
 			<orientation>vertical</orientation>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<onleft>20</onleft>
 			<onright>noop</onright>
 			<pagecontrol>61</pagecontrol>
-			<itemlayout height="76" width="860">
+			<itemlayout height="76" width="844">
 				<control type="image">
 					<left>20</left>
 					<top>16</top>
@@ -258,7 +270,7 @@
 				<control type="label">
 					<left>84</left>
 					<top>4</top>
-					<width>480</width>
+					<width>464</width>
 					<height>68</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
@@ -267,7 +279,7 @@
 					<label>$INFO[ListItem.Label]</label>
 				</control>
 				<control type="label">
-					<left>564</left>
+					<left>548</left>
 					<top>4</top>
 					<width>228</width>
 					<height>68</height>
@@ -279,7 +291,7 @@
 					<label>$INFO[ListItem.Label2]</label>
 				</control>
 				<control type="group">
-					<left>792</left>
+					<left>776</left>
 					<top>18</top>
 					<width>40</width>
 					<height>40</height>
@@ -300,11 +312,11 @@
 					</control>
 				</control>
 			</itemlayout>
-			<focusedlayout height="76" width="860">
+			<focusedlayout height="76" width="844">
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
-					<width>860</width>
+					<width>844</width>
 					<height>68</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<visible>Control.HasFocus(21)</visible>
@@ -312,7 +324,7 @@
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
-					<width>860</width>
+					<width>844</width>
 					<height>68</height>
 					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 					<visible>!Control.HasFocus(21)</visible>
@@ -330,7 +342,7 @@
 					<control type="label">
 						<left>84</left>
 						<top>4</top>
-						<width>480</width>
+						<width>464</width>
 						<height>68</height>
 						<font>L_MenuFocus</font>
 						<textcolor>lumen_focus_text</textcolor>
@@ -339,7 +351,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>564</left>
+						<left>548</left>
 						<top>4</top>
 						<width>228</width>
 						<height>68</height>
@@ -351,7 +363,7 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 					<control type="group">
-						<left>792</left>
+						<left>776</left>
 						<top>18</top>
 						<width>40</width>
 						<height>40</height>
@@ -385,7 +397,7 @@
 					<control type="label">
 						<left>84</left>
 						<top>4</top>
-						<width>480</width>
+						<width>464</width>
 						<height>68</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -394,7 +406,7 @@
 						<label>$INFO[ListItem.Label]</label>
 					</control>
 					<control type="label">
-						<left>564</left>
+						<left>548</left>
 						<top>4</top>
 						<width>228</width>
 						<height>68</height>
@@ -406,7 +418,7 @@
 						<label>$INFO[ListItem.Label2]</label>
 					</control>
 					<control type="group">
-						<left>792</left>
+						<left>776</left>
 						<top>18</top>
 						<width>40</width>
 						<height>40</height>
@@ -430,9 +442,9 @@
 			</focusedlayout>
 		</control>
 		<control type="label" id="13">
-			<left>980</left>
-			<top>948</top>
-			<width>860</width>
+			<left>996</left>
+			<top>964</top>
+			<width>824</width>
 			<height>36</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>

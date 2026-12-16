@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings pages follow Lumen's own settings page (build_settings.py: SkinSettings.xml): categories as pills on the
 left, the rows on the right in the same 1300 px column, the focused setting's help under them.
 """
-from build_dialogs import (E, Comment, write, control, box, item_icon, include, use, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, Comment, write, control, box, card, item_icon, include, use, vis, label, image, pill, heading, nav,
                            dialog, button, pill_button, buttons_row, fitted, counts, rows, row_list, LITE,
                            SCREEN_W, SCREEN_H)
 
@@ -30,7 +30,7 @@ def row_look(width, height=ROW):
 	        E('texturenofocus')]
 
 
-def setting_templates(width):
+def setting_templates(width, caps=True):
 	"""The controls CGUIDialogSettingsBase (xbmc/settings/dialogs/GUIDialogSettingsBase.cpp) copies into grouplist 5,
 	one per setting: 7 button, 8 radiobutton, 9 spincontrolex, 11 separator, 12 edit, 13 sliderex (settings slider),
 	14 group title, 15 colorbutton. Kodi hides the templates and sets each copy's width to the grouplist's."""
@@ -57,8 +57,9 @@ def setting_templates(width):
 		        E('texturesliderbardisabled', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='lumen_disabled'),
 		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),
 		        E('textureslidernibfocus', 'lumen/osd_nib.png', colordiffuse='lumen_focus_text'), id=13),
-		control('label', E('width', width), E('height', 60), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
-		        E('aligny', 'bottom'), E('textoffsetx', 36), id=14),
+		# caps: small capitals, as a card's group titles (L_Caps)
+		control('label', E('width', width), E('height', 60), E('font', 'L_Caps' if caps else 'L_Meta'),
+		        E('textcolor', '80FFFFFF' if caps else 'lumen_text_dim'), E('aligny', 'bottom'), E('textoffsetx', 36), id=14),
 		control('colorbutton', *row_look(width), E('colorwidth', 40), E('colorheight', 40), E('colorposx', width - 36 - 40),
 		        E('colorposy', (ROW - 40) // 2), E('texturecolormask', 'lumen/swatch.png'),
 		        E('texturecolordisabledmask', 'lumen/swatch.png', colordiffuse='lumen_disabled'), id=15),
@@ -76,8 +77,15 @@ def category_template(width):
 	               E('texturenofocus'), id=10)
 
 
+SECTION_ICONS = (('systemsettings', 'chip'), ('servicesettings', 'network'), ('pvrsettings', 'tv'),
+                 ('playersettings', 'play'), ('mediasettings', 'folder'), ('interfacesettings', 'sliders'),
+                 ('gamesettings', 'gamepad'))
+
+
 def category_vars():
-	return [E('variable', E('value', 'lumen_focus', condition='ControlGroup(3).HasFocus()'), E('value', '3DFFFFFF'),
+	return [E('variable', *[E('value', 'lumen/set_%s.png' % icon, condition='Window.IsActive(%s)' % window)
+	                        for window, icon in SECTION_ICONS], name='L_SectionIcon'),
+	        E('variable', E('value', 'lumen_focus', condition='ControlGroup(3).HasFocus()'), E('value', '3DFFFFFF'),
 	          name='L_CategoryPill'),
 	        E('variable', E('value', 'lumen_focus_text', condition='ControlGroup(3).HasFocus()'), E('value', 'lumen_text'),
 	          name='L_CategoryText')]
@@ -87,9 +95,10 @@ def help_text(id, x, y, w, h):
 	return control('textbox', *box(x, y, w, h), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), id=id)
 
 
-def page(*controls, title=None, title_id=None, default=None, more=(), kind='window'):
-	"""A Lumen page: the dark background, the title at the top left, the clock at the top right."""
-	t = label(80, 52, 1200, 64, 'L_PageTitle', 'lumen_text', title, title_id)
+def page(*controls, title=None, title_id=None, default=None, more=(), kind='window', title_x=80):
+	"""A Lumen page: the background, the title at the top left (title_x: further right, after an icon), the clock at
+	the top right; its columns in cards (card())."""
+	t = label(title_x, 52, 1200, 64, 'L_PageTitle', 'lumen_text', title, title_id)
 	return E('window', E('defaultcontrol', default, always='true') if default is not None else None,
 	         E('include', 'L_PageOpen'), *more,
 	         E('controls', E('include', 'L_PageBackground'), t, E('include', 'L_PageClock'), *controls), type=kind)
@@ -149,16 +158,19 @@ def settings_category():
 	"""SettingsCategory.xml (Kodi's settings sections: System, Services, PVR, Player, Media, Interface, Games;
 	xbmc/settings/windows/GUIWindowSettingsCategory.cpp on CGUIDialogSettingsBase): 2 heading, grouplist 3 the
 	categories (template button 10), grouplist 5 the settings (templates 7-15), 6 description, 20 the settings level
-	button (Kodi sets its label). Lumen: laid out as Lumen's own settings page."""
+	button (Kodi sets its label). Lumen: the section's icon by the title; the categories, the settings and the focused
+	setting's help each in a card, over the pages' glow."""
 	return page(
-		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3), id=3),
-		button(20, 80, 960, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
-		control('grouplist', *box(540, 160, 1300, 720), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
+		image(80, 64, 40, 40, '$VAR[L_SectionIcon]', 'lumen_text'),
+		card(64, 150, 432, 780), card(528, 150, 1328, 652), card(528, 826, 1328, 104),
+		control('grouplist', *box(80, 166, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3), id=3),
+		button(20, 80, 850, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
+		control('grouplist', *box(542, 162, 1300, 628), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
-		use('L_ScrollBar', left='1868', top='160', height='720'),
-		help_text(6, 576, 912, 1228, 120),
+		use('L_ScrollBar', left='1872', top='166', height='620'),
+		help_text(6, 572, 846, 1240, 72),
 		category_template(400), *setting_templates(1300),
-		title_id=2)
+		title_id=2, title_x=136)
 
 
 # --- DialogSettings.xml: the settings dialogs ------------------------------------------------------------------------
@@ -216,6 +228,7 @@ def settings_profile():
 	profiles (label, label2 the last login, the picture; the last item adds one), 4 the login screen (Kodi selects it),
 	5 auto login (Kodi asks which). Lumen: the profiles as rows, the two options on the right."""
 	return page(
+		card(64, 144, 992, 816), card(1084, 144, 772, 184),
 		row_list(2, 80, 160, 960, 112, 7, 'detailed', E('onright', 9000)),
 		control('grouplist', *box(1100, 160, 740, 400), E('itemgap', 8), E('onleft', 2),
 		        side_toggle(4, '$LOCALIZE[20096]', width=740),
@@ -231,24 +244,25 @@ def settings_system_info():
 	privacy policy (textbox), group 102 the thank-you page (multiimage 103 left out), group 104 the usage bars (hidden
 	on the thank-you page), 52 Kodi's version, 53 its build date."""
 	sections = [(95, 20037), (94, 13277), (96, 13279), (97, 13280), (98, 13281), (99, 19191), (100, 12389), (101, 12396)]
-	lines = [label(540, 232 + i * 54, 1300, 54, 'L_Menu', 'lumen_text', None, 2 + i) for i in range(12)]
+	lines = [label(560, 232 + i * 54, 1280, 54, 'L_Menu', 'lumen_text', None, 2 + i) for i in range(12)]
 	return page(
+		card(64, 144, 432, 792), card(524, 144, 1332, 892),
 		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 60),
 		        *[side_button(i, '$LOCALIZE[%d]' % s) for i, s in sections], id=9000),
-		label(540, 160, 1300, 56, 'L_Header', 'lumen_text', None, 40),
+		label(560, 160, 1280, 56, 'L_Header', 'lumen_text', None, 40),
 		*lines,
-		control('textbox', *box(540, 232, 1260, 620), E('font', 'L_Meta'), E('textcolor', 'lumen_text'),
+		control('textbox', *box(560, 232, 1240, 620), E('font', 'L_Meta'), E('textcolor', 'lumen_text'),
 		        E('pagecontrol', 60), id=30),
-		control('group', label(540, 232, 1300, 56, 'L_Header', 'lumen_text', '$LOCALIZE[12398]'),
-		        control('textbox', *box(540, 300, 1100, 200), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+		control('group', label(560, 232, 1280, 56, 'L_Header', 'lumen_text', '$LOCALIZE[12398]'),
+		        control('textbox', *box(560, 300, 1100, 200), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 		                E('label', '$LOCALIZE[12397]')), id=102),
-		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', left='1840', top='232', height='620')),
-		control('group', *box(540, 900, 1300, 120),
-		        label(0, 0, 1300, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[158]: $INFO[System.FreeMemory]  ·  $INFO[System.Memory(used.percent)]'),
-		        control('progress', *box(0, 48, 1300, 10), E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
+		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', left='1832', top='232', height='620')),
+		control('group', *box(560, 900, 1280, 120),
+		        label(0, 0, 1280, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[158]: $INFO[System.FreeMemory]  ·  $INFO[System.Memory(used.percent)]'),
+		        control('progress', *box(0, 48, 1280, 10), E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
 		                E('midtexture', 'lumen/bar.png', border='5', colordiffuse='lumen_focus'),
 		                E('info', 'System.Memory(used.percent)')),
-		        label(0, 70, 1300, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[13271] $INFO[System.CPUUsage]'), id=104),
+		        label(0, 70, 1280, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[13271] $INFO[System.CPUUsage]'), id=104),
 		label(80, 960, 400, 36, 'L_Small', 'lumen_text_dim', None, 52),
 		label(80, 996, 400, 36, 'L_Small', 'lumen_text_dim', None, 53),
 		title='$LOCALIZE[10007]', default=95)
@@ -308,6 +322,7 @@ def event_log():
 	                   height=112, width=W), id=50)
 	# An empty log holds only Kodi's '..' item, which keeps the focus: it reads 'Empty list'
 	return page(
+		card(64, 144, 492, 816), card(564, 144, 1292, 816),
 		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(21, width=460), side_toggle(22, width=460), side_button(3, width=460), side_button(20, '$LOCALIZE[192]', width=460), id=9000),
 		events,
@@ -339,6 +354,7 @@ def addon_browser():
 	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	                   height=104, width=W), id=50)
 	return page(
+		card(64, 144, 492, 864), card(564, 144, 1292, 864),
 		label(80, 108, 1200, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Container.FolderName]'),
 		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(9, '$LOCALIZE[24034]', width=460), side_toggle(7, '$LOCALIZE[25001]', width=460), side_toggle(8, '$LOCALIZE[24999]', width=460),

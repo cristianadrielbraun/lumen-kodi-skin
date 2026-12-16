@@ -365,17 +365,22 @@ w('\t<onload>Skin.Reset(lumen_return_row)</onload>')
 w('\t<include>L_PageOpen</include>')
 w('\t<controls>')
 w('\t\t<include>L_PageBackground</include>')
-w('\t\t<include content="L_PageTitle"><param name="label" value="%s" /></include>' % loc('Lumen settings'))
 w('\t\t<include>L_PageClock</include>')
+# the page's icon and title, the categories, the rows and the focused row's help each in a card (as Kodi's settings
+# pages: build_pages.settings_category)
+w('\t\t<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>')
+w('\t\t<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>%s</label></control>' % loc('Lumen settings'))
+for c in ((64, 150, 432, 780), (528, 150, 1328, 652), (528, 826, 1328, 104)):
+    w('\t\t<include content="L_Card"><param name="left" value="%d" /><param name="top" value="%d" /><param name="width" value="%d" /><param name="height" value="%d" /></include>' % c)
 # categories: the focused one a white pill while the list has focus, a soft one while the rows do
-CAT = dict(left=80, top=160, width=400, row=80)
+CAT = dict(left=80, top=166, width=400, row=80)
 item = '<control type="label"><left>36</left><width>%d</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>%%s</textcolor><label>$INFO[ListItem.Label]</label>%%s</control>' % (CAT['width'] - 60)
 pill = '<control type="image"><top>4</top><width>%d</width><height>72</height><texture border="32" colordiffuse="%%s">lumen/list_pill.png</texture><visible>%%s</visible></control>' % CAT['width']
 w('''		<control type="list" id="9000">
 			<left>%(left)d</left>
 			<top>%(top)d</top>
 			<width>%(width)d</width>
-			<height>720</height>
+			<height>640</height>
 			<onright>10000</onright>
 			<onleft>10000</onleft>
 			<onup>9000</onup>
@@ -395,14 +400,14 @@ for cid, name, vis, _ in CATS:
     w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, loc(name), '<visible>%s</visible>' % escape(vis) if vis else ''))
 w('''			</content>
 		</control>''')
-ROWS = dict(left=540, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
+ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left>' % ROWS)
 helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>160</top><left>0</left><width>%(width)d</width><height>720</height><itemgap>4</itemgap>' % ROWS)
+    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>628</height><itemgap>4</itemgap>' % ROWS)
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     w('\t\t\t\t<include>L_SwapIn</include>')
@@ -474,12 +479,12 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
 w('\t\t</control>')
 w('''		<include content="L_HelpText">
 			<param name="left" value="%d" />
-			<param name="top" value="912" />
+			<param name="top" value="846" />
 			<param name="width" value="%d" />
-			<param name="height" value="120" />
+			<param name="height" value="72" />
 			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
-	</controls>''' % (ROWS['left'] + 36, ROWS['width'] - 72))
+	</controls>''' % (ROWS['left'] + 30, ROWS['width'] - 60))
 L.append('</window>')
 xml = '\n'.join(L)
 # label2 values and the help line are <variable>s, which live in an includes file

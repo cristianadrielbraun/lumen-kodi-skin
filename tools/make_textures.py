@@ -10,19 +10,21 @@ import io
 import os
 import subprocess
 
+import math
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import xbt
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
-SS = 4  # supersampling for smooth edges
+SS = 8  # supersampling for smooth edges: shapes are drawn SS times larger, then box-filtered down (each pixel takes
+# its exact coverage; Lanczos left ringing along small curves)
 GLASS = (686, 30, 634, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
 GLASS_WIDE = (110, 30, 1210, 84)  # same bar, grown left to hold the open search field
 
 
 SHAPES = ('round', 'soft', 'square')
 THEMES = {'soft': 'Soft', 'square': 'Square'}  # media/<name>.xbt: the value of Kodi's lookandfeel.skintheme
-SOFT = 8  # Soft's corner radius, in screen pixels (1080p)
+SOFT = 12  # Soft's corner radius, in screen pixels (1080p): the size of the drawn squircle (rrect)
 # drawn once by hand: Round keeps these files as they are; Soft and Square are made from them (season_pill) or
 # drawn alike (disc, skel_line)
 KEEP_ROUND = ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png', 'disc.png', 'skel_line.png')
@@ -38,6 +40,41 @@ def corner(r, scale=1.0):
 	if SHAPE == 'soft':
 		return min(r, SOFT * scale)
 	return r
+
+
+SQUIRCLE = 4  # Soft's corners: a squircle (superellipse of this exponent; a circle is 2). The curve eases out of the
+# straight edges instead of meeting them at a kink, so a small corner reads smooth
+
+
+def rrect(d, box, radius=0, fill=None, outline=None, width=1):
+	"""ImageDraw.rounded_rectangle for the shape being generated: Soft draws its corners as squircles (SQUIRCLE)."""
+	if SHAPE != 'soft' or radius <= 0:
+		return d.rounded_rectangle(box, radius, fill=fill, outline=outline, width=width)
+	x0, y0, x1, y1 = box
+	n = SQUIRCLE
+
+	def outline_of(x0, y0, x1, y1, r):
+		r = min(r, (x1 - x0) / 2, (y1 - y0) / 2)
+		if r <= 0:
+			return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+		pts = []
+		for cx, cy, a0 in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+			for i in range(65):
+				t = math.radians(a0 + 90 * i / 64)
+				c, s_ = math.cos(t), math.sin(t)
+				pts.append((cx + r * math.copysign(abs(c) ** (2 / n), c), cy + r * math.copysign(abs(s_) ** (2 / n), s_)))
+		return pts
+	r = radius
+	if fill is not None:
+		d.polygon(outline_of(x0, y0, x1, y1, r), fill=fill)
+	if outline is not None:
+		im = d._image
+		mask = Image.new('L', im.size, 0)
+		m = ImageDraw.Draw(mask)
+		m.polygon(outline_of(x0, y0, x1, y1, r), fill=255)
+		if x1 - x0 > 2 * width and y1 - y0 > 2 * width:
+			m.polygon(outline_of(x0 + width, y0 + width, x1 - width, y1 - width, max(r - width, 0)), fill=0)
+		im.paste(outline, mask=mask)
 
 
 def save(img, name):
@@ -65,10 +102,11 @@ def backdrop_masks(w=860, h=484, low=60, left=320, top=150, bottom=200):
 	return picture, mirror
 
 
-def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0):
+def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0, exact=False):
+	"""A filled rounded rectangle; exact: r is already the shape's radius (around())."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
-	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), corner(r, scale) * SS, fill=fill)
-	return big.resize((w, h), Image.LANCZOS)
+	rrect(ImageDraw.Draw(big), (0, 0, w * SS - 1, h * SS - 1), (r if exact else corner(r, scale)) * SS, fill=fill)
+	return big.resize((w, h), Image.BOX)
 
 
 def shadow(w, h, r, pad, blur, alpha):
@@ -100,12 +138,13 @@ def ring(w, h, r, width, exact=False):
 	shape's radius (around())."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	r = r if exact else corner(r)
-	ImageDraw.Draw(big).rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=width * SS)
-	return big.resize((w, h), Image.LANCZOS)
+	rrect(ImageDraw.Draw(big), (0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=width * SS)
+	return big.resize((w, h), Image.BOX)
 
 
 def around(card_r, gap):
-	"""The radius of a ring drawn gap px outside a card of radius card_r: concentric with it, square with it."""
+	"""The radius of a shape drawn gap px around one of radius card_r (a focus ring round a card, a bar round its
+	tabs, a panel round its rows): the inner corner plus the gap, so the two curves run parallel. Square: square."""
 	r = corner(card_r)
 	return r + gap if r else 0
 
@@ -120,8 +159,8 @@ def ring34():
 		d.ellipse((2 * S8, 2 * S8, (N - 2) * S8 - 1, (N - 2) * S8 - 1), fill=0)
 	else:
 		r = corner(17)
-		d.rounded_rectangle((0, 0, N * S8 - 1, N * S8 - 1), r * S8, fill=255)
-		d.rounded_rectangle((2 * S8, 2 * S8, (N - 2) * S8 - 1, (N - 2) * S8 - 1), max(r - 2, 0) * S8, fill=0)
+		rrect(d, (0, 0, N * S8 - 1, N * S8 - 1), r * S8, fill=255)
+		rrect(d, (2 * S8, 2 * S8, (N - 2) * S8 - 1, (N - 2) * S8 - 1), max(r - 2, 0) * S8, fill=0)
 	im = Image.new('RGBA', (N, N), (255, 255, 255, 0))
 	im.putalpha(big.reduce(S8))
 	return im
@@ -131,7 +170,7 @@ def subs_chip(w):
 	"""The posters' subtitles chip (white, the skin writes the code on it): w x 88, shown at a third (52 x 30)."""
 	S8 = 8
 	big = Image.new('L', (w * S8, 88 * S8), 0)
-	ImageDraw.Draw(big).rounded_rectangle((0, 3 * S8, w * S8 - 1, 85 * S8 - 1), radius=corner(41, 88 / 30) * S8, fill=255)
+	rrect(ImageDraw.Draw(big), (0, 3 * S8, w * S8 - 1, 85 * S8 - 1), radius=corner(41, 88 / 30) * S8, fill=255)
 	im = Image.new('RGBA', (w, 88), (245, 245, 247, 0))
 	im.putalpha(big.reduce(S8))
 	return im
@@ -146,8 +185,8 @@ def season_pill(name):
 	inner = 25 if SHAPE == 'round' else min(corner(25), max(SOFT - 2, 0))
 	mask = Image.new('L', (128, 64), 0)
 	big = Image.new('L', (50 * SS, 50 * SS), 0)
-	ImageDraw.Draw(big).rounded_rectangle((0, 0, 50 * SS - 1, 50 * SS - 1), inner * SS, fill=255)
-	mask.paste(big.resize((50, 50), Image.LANCZOS), (71, 7))
+	rrect(ImageDraw.Draw(big), (0, 0, 50 * SS - 1, 50 * SS - 1), inner * SS, fill=255)
+	mask.paste(big.resize((50, 50), Image.BOX), (71, 7))
 	out = Image.composite(Image.new('RGBA', (128, 64), disc_col), out, mask)
 	cx, cy = 95.5, 31.5  # the check mark: the original's pixels well inside its disc
 	px, sp = out.load(), src.load()
@@ -158,24 +197,46 @@ def season_pill(name):
 	return out
 
 
-def switch(on, w=144, h=80, scale=2.0):
+def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110):
 	"""Settings switch (Includes_LumenCore.xml: L_SettingToggle), drawn at twice its 72 x 40 on screen and tinted in the
-	skin. On: a filled track with the knob cut out on the right, so the row behind shows through it (dark knob on a white
-	track, white knob on a dark one when the row is focused). Off: an outline track with a filled knob on the left."""
+	skin (white; dark on a focused row). The knob is the same solid shape in both states, so it looks the same size in
+	both: a light shape on dark looks bigger than the same dark shape on light, so the knob never swaps for a hole. Off:
+	an outline track, the knob on the left. On: the track filled half see-through, the knob on the right. The knob's
+	corner and the track's run parallel (Soft): the knob's a small corner of its own, the track's that plus the gap."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	d = ImageDraw.Draw(big)
-	track_r = corner(h / 2, scale) * SS
-	inset = 10 * SS  # knob to track edge
-	k = h * SS - 2 * inset  # knob size
-	knob_rad = corner(k / 2 / SS, scale) * SS
-	if on:
-		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), track_r, fill=(255, 255, 255, 255))
-		x = w * SS - inset - k
-		d.rounded_rectangle((x, inset, x + k - 1, inset + k - 1), knob_rad, fill=(0, 0, 0, 0))
+	k = h - 2 * inset  # knob size
+	if SHAPE == 'round':
+		track_r, knob_r = h / 2, k / 2
+	elif SHAPE == 'soft':
+		knob_r = 5 * scale
+		track_r = knob_r + inset
 	else:
-		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), track_r, outline=(255, 255, 255, 255), width=int(4 * SS))
-		d.rounded_rectangle((inset, inset, inset + k - 1, inset + k - 1), knob_rad, fill=(255, 255, 255, 255))
-	return big.resize((w, h), Image.LANCZOS)
+		track_r = knob_r = 0
+	track = (0, 0, w * SS - 1, h * SS - 1)
+	if on:
+		rrect(d, track, track_r * SS, fill=(255, 255, 255, fill_alpha))
+	rrect(d, track, track_r * SS, outline=(255, 255, 255, 255), width=border * SS)
+	x = (w - inset - k if on else inset) * SS
+	rrect(d, (x, inset * SS, x + k * SS - 1, (inset + k) * SS - 1), knob_r * SS, fill=(255, 255, 255, 255))
+	return big.resize((w, h), Image.BOX)
+
+
+def glow(w=1920, h=1080, page=(11, 11, 15)):
+	"""The pages' background (L_PageBackground): lumen_page under two soft grey glows, top left and bottom right.
+	Worked out in floating point and dithered (a faint noise under one shade) into an opaque picture: an 8-bit
+	gradient this shallow (some 24 shades across a third of the screen) otherwise shows as bands."""
+	import numpy as np
+	y, x = np.mgrid[0:h, 0:w].astype(np.float64)
+	k = w / 1920
+	out = np.tile(np.array(page, np.float64), (h, w, 1))
+	for cx, cy, rx, ry, rgb, peak in ((0, 0, 840, 490, (120, 122, 140), 0.22), (1920, 1080, 700, 490, (90, 92, 110), 0.17)):
+		d = np.sqrt(((x - cx * k) / (rx * k)) ** 2 + ((y - cy * k) / (ry * k)) ** 2)
+		a = (peak * np.clip(1 - d, 0, 1) ** 2)[..., None]
+		out = out * (1 - a) + np.array(rgb, np.float64) * a
+	rng = np.random.default_rng(7)
+	out += rng.random((h, w, 1)) - rng.random((h, w, 1))  # triangular noise, +-1 shade, the same on R, G and B
+	return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8), 'RGB')
 
 
 def more_card(w, h):
@@ -190,7 +251,7 @@ def more_card(w, h):
 	d.line((cx - 16 * SS, cy, cx + 14 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
 	d.line((cx + 2 * SS, cy - 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
 	d.line((cx + 2 * SS, cy + 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
-	img.alpha_composite(big.resize((w, h), Image.LANCZOS))
+	img.alpha_composite(big.resize((w, h), Image.BOX))
 	d = ImageDraw.Draw(img)
 	d.text((w // 2, h // 2 + 52), 'See all', font=font, fill=(255, 255, 255, 230), anchor='mm')
 	return img
@@ -203,11 +264,11 @@ def progress_steps(w, h, folder):
 		big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 		d = ImageDraw.Draw(big)
 		r = h * SS // 2 if SHAPE == 'round' else corner(h / 2) * SS
-		d.rounded_rectangle((0, 0, w * SS - 1, h * SS - 1), r, fill=(255, 255, 255, 64))
+		rrect(d, (0, 0, w * SS - 1, h * SS - 1), r, fill=(255, 255, 255, 64))
 		fill = round(w * SS * pct / 100.0)
 		if fill >= h * SS:
-			d.rounded_rectangle((0, 0, fill - 1, h * SS - 1), r, fill=(59, 130, 246, 255))
-		save(big.resize((w, h), Image.LANCZOS), '%s/p%d.png' % (folder, pct))
+			rrect(d, (0, 0, fill - 1, h * SS - 1), r, fill=(59, 130, 246, 255))
+		save(big.resize((w, h), Image.BOX), '%s/p%d.png' % (folder, pct))
 
 
 def spinner(size, spokes=12):
@@ -224,7 +285,7 @@ def spinner(size, spokes=12):
 		d.line((x1, y1, x2, y2), fill=(255, 255, 255, alpha), width=int(w))
 		for x, y in ((x1, y1), (x2, y2)):
 			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=(255, 255, 255, alpha))
-	return big.resize((size, size), Image.LANCZOS)
+	return big.resize((size, size), Image.BOX)
 
 
 # Icons: tools/icons/<name>.svg, line drawings on a 24 unit grid (stroke 1.75, round ends), white; the skin tints them.
@@ -261,8 +322,8 @@ def on_disc(name, size, disc, glyph, box, stroke=None):
 	if SHAPE == 'round':
 		d.ellipse((0, 0, s - 1, s - 1), fill=disc)
 	else:
-		d.rounded_rectangle((0, 0, s - 1, s - 1), corner(size / 2) * SS, fill=disc)
-	out = big.resize((size, size), Image.LANCZOS)
+		rrect(d, (0, 0, s - 1, s - 1), corner(size / 2) * SS, fill=disc)
+	out = big.resize((size, size), Image.BOX)
 	out.alpha_composite(icon(name, size, glyph, stroke, box))
 	return out
 
@@ -274,7 +335,7 @@ def sym_key(kind, size=96):
 	big = Image.new('RGBA', (2 * s, s), (0, 0, 0, 0))
 	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-SemiBold.ttf'), round(s * 0.5))
 	ImageDraw.Draw(big).text((s, s / 2), '#+=' if kind == 'sym_off' else 'abc', font=font, fill=(255, 255, 255, 255), anchor='mm')
-	return big.resize((2 * size, size), Image.LANCZOS)
+	return big.resize((2 * size, size), Image.BOX)
 
 
 # Lumen's icon textures: file -> (drawing, size[, box]). size: twice the largest the skin shows it at; box: the drawing's
@@ -386,7 +447,7 @@ def calibration(kind, size=120):
 	if kind == 'sub':
 		img = Image.new('RGBA', (16 * SS, 16 * SS), (0, 0, 0, 0))
 		ImageDraw.Draw(img).rectangle((0, 7 * SS, 16 * SS, 9 * SS), fill=white)
-		return img.resize((16, 16), Image.LANCZOS)
+		return img.resize((16, 16), Image.BOX)
 	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
 	d = ImageDraw.Draw(big)
 	w = round(s * 0.05)
@@ -394,14 +455,14 @@ def calibration(kind, size=120):
 		d.ellipse((w, w, s - w, s - w), outline=white, width=w)
 		r = s * 0.03
 		d.ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=white)
-		return big.resize((size, size), Image.LANCZOS)
+		return big.resize((size, size), Image.BOX)
 	# top left: the corner's two edges, and an arrow from the middle into the corner
 	d.line([(0, s * 0.5), (0, 0), (s * 0.5, 0)], fill=white, width=2 * w)
 	d.line([(s * 0.62, s * 0.62), (s * 0.14, s * 0.14)], fill=white, width=w)
 	d.polygon([(s * 0.1, s * 0.1), (s * 0.36, s * 0.16), (s * 0.16, s * 0.36)], fill=white)
 	if kind == 'br':
 		big = big.rotate(180)
-	return big.resize((size, size), Image.LANCZOS)
+	return big.resize((size, size), Image.BOX)
 
 
 def pointer(size=48):
@@ -418,7 +479,7 @@ def pointer(size=48):
 	ImageDraw.Draw(inner).polygon(arrow, fill=255)
 	inner = inner.filter(ImageFilter.MinFilter(round(2 * u) * 2 + 1))
 	big.paste((255, 255, 255, 255), (0, 0), inner)
-	return big.resize((size, size), Image.LANCZOS)
+	return big.resize((size, size), Image.BOX)
 
 
 def slider_bar(w=48, h=40, bar=8):
@@ -483,9 +544,15 @@ def generate(shape):
 	# the same pill under other names, one per Corners section (corners.py): panels and dialogs, list and setting row
 	# highlights, the top bar's search circle. A section's own file is the only way its corners can differ from the
 	# buttons' (a theme swaps textures by name)
-	for name in ('panel.png', 'list_pill.png', 'tab_pill.png'):
+	for name in ('list_pill.png', 'tab_pill.png'):
 		save(rounded(64, 64, 32), name)
+	# panels and cards hold rows' pills 16 px in: Soft gives them the pills' corner plus that gap
+	panel_r = around(32, 16) if SHAPE == 'soft' else corner(32)
+	save(rounded(64, 64, panel_r, exact=True), 'panel.png')
 	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
+	# panels' and cards' faint edge, on panel.png's outline (L_Panel, L_Card: border="32")
+	save(ring(64, 64, panel_r, 1, exact=True), 'card_edge.png')
+	save(glow(), 'glow.png')  # the pages' background light (L_PageBackground)
 	# its two ends, for a card that grows with its label (the Skip intro pill: border="22,22,0,22" / "0,22,22,22")
 	save(rounded(64, 64, 22).crop((0, 0, 32, 64)), 'card22_l.png')
 	save(rounded(64, 64, 22).crop((32, 0, 64, 64)), 'card22_r.png')
@@ -511,19 +578,20 @@ def generate(shape):
 	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
 	gx, gy, gw, gh = GLASS
-	save(rounded(gw, gh, gh // 2), 'bar_mask.png')
+	bar_r = around(32, (gh - 64) // 2)  # round its tabs (pill_l / pill_r: 64 px pills, 10 px in): gh / 2 in Round
+	save(rounded(gw, gh, bar_r, exact=True), 'bar_mask.png')
 	# the same bar with 1 or 2 hidden tabs (Downloads / Surprise): cut from the left by one tab (76 px) each, on the
 	# full-size canvas so the blurred slice drawn through it stays aligned with the backdrop behind
 	for k in (1, 2):
 		cut = Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
-		cut.alpha_composite(rounded(gw - 76 * k, gh, gh // 2), (76 * k, 0))
+		cut.alpha_composite(rounded(gw - 76 * k, gh, bar_r, exact=True), (76 * k, 0))
 		save(cut, 'bar_mask%d.png' % k)
-	save(rounded(gh, gh, gh // 2), 'bar_pill.png')  # 9-slice, border = gh/2
-	save(rounded(gh, gh, gh // 2).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
-	save(rounded(gh, gh, gh // 2).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
+	save(rounded(gh, gh, bar_r, exact=True), 'bar_pill.png')  # 9-slice, border = gh/2
+	save(rounded(gh, gh, bar_r, exact=True).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
+	save(rounded(gh, gh, bar_r, exact=True).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
 	edge = Image.new('RGBA', (gh * SS, gh * SS), (0, 0, 0, 0))
-	ImageDraw.Draw(edge).rounded_rectangle((0, 0, gh * SS - 1, gh * SS - 1), corner(gh // 2) * SS, outline=(255, 255, 255, 255), width=2 * SS)
-	save(edge.resize((gh, gh), Image.LANCZOS), 'bar_edge.png')  # 9-slice, border = gh/2
+	rrect(ImageDraw.Draw(edge), (0, 0, gh * SS - 1, gh * SS - 1), bar_r * SS, outline=(255, 255, 255, 255), width=2 * SS)
+	save(edge.resize((gh, gh), Image.BOX), 'bar_edge.png')  # 9-slice, border = gh/2
 	# Search bar caps, so the expand animation never squashes the round ends.
 	pill = rounded(64, 64, 32)
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')

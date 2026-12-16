@@ -103,6 +103,7 @@ FONTS = [
 	('L_SrcQ', 'Bold', 25), ('L_SrcTag', 'SemiBold', 16), ('L_SrcL1', 'SemiBold', 26), ('L_SrcL2', 'Medium', 20),
 	('L_SrcChip', 'Bold', 18), ('L_SrcHead', 'SemiBold', 27), ('L_SrcTitle', 'Bold', 64), ('L_Rank', 'Bold', 110),
 	('L_SrcNum', 'Bold', 52), ('L_OSDTitle', 'Bold', 56), ('L_OSDTime', 'SemiBold', 25), ('L_PageTitle', 'Bold', 44),
+	('L_Caps', 'SemiBold', 20, 'uppercase'),  # a card's group titles
 ]
 MONO = ('L_Mono', 'NotoMono-Regular.ttf', 26)
 
@@ -110,8 +111,8 @@ MONO = ('L_Mono', 'NotoMono-Regular.ttf', 26)
 def fonts():
 	def font(name, filename, size, style=None):
 		return E('font', E('name', name), E('filename', filename), E('size', size), E('style', style) if style else None)
-	inter = [font(n, 'Inter-%s.ttf' % w, s) for n, w, s in FONTS]
-	arial = [font(n, 'arial.ttf', s, 'bold' if w in ('SemiBold', 'Bold') else None) for n, w, s in FONTS]
+	inter = [font(n, 'Inter-%s.ttf' % w, s, *more) for n, w, s, *more in FONTS]
+	arial = [font(n, 'arial.ttf', s, ' '.join(['bold'] * (w in ('SemiBold', 'Bold')) + more) or None) for n, w, s, *more in FONTS]
 	mono = font(*MONO)
 	return E('fonts',
 	         Comment('Inter (fonts/, OFL: inter_license.txt) and Noto Mono (noto_license.txt)'),

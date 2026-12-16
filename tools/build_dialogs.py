@@ -143,14 +143,17 @@ def components():
 
 	# Surfaces
 	c.append(Comment('Surfaces'))
-	c.append(include('L_PageBackground', control('image', *box(0, 0, 1920, 1080),
-	                                             E('texture', 'lumen/white.png', colordiffuse='lumen_page'))))
+	# a page: lumen_page under two soft grey glows (top left, bottom right), one dithered picture (make_textures.glow)
+	c.append(include('L_PageBackground', control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/glow.png'))))
 	c.append(include('L_Dim', control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/white.png', colordiffuse='lumen_dim'),
 	                                  E('animation', 'WindowOpen', effect='fade', start='0', end='100', time='160',
 	                                    condition='!' + LITE))))
-	c.append(include('L_Panel', control('image', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
-	                                    E('texture', 'lumen/panel.png', border='32', colordiffuse='lumen_panel')),
-	                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '400'}))
+	# A panel (dialogs) and a card (a page's columns, see-through): panel.png with a faint edge
+	for name, colour in (('L_Panel', 'lumen_panel'), ('L_Card', 'lumen_card')):
+		c.append(include(name, control('group', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
+		                               image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/panel.png', colour, '32'),
+		                               image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/card_edge.png', 'lumen_edge', '32')),
+		                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '400'}))
 
 	# Text
 	c.append(Comment('Text'))
@@ -265,6 +268,21 @@ def item_icon(x, y, w, h, on, cond=None):
 	"""An item's icon in a row. On the focused row (on: drawn on the white pill) Kodi's Default*.png line icons take
 	the label's dark colour (L_RowIcon); artwork (add-on icons, logos, covers) keeps its own colours."""
 	return image(x, y, w, h, '$INFO[ListItem.Icon]', '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
+
+
+def card(x, y, w, h, cond=None, fade=False):
+	"""A page's card: a see-through panel with a faint edge, behind a column of the page. fade: it fades in and out
+	with its condition."""
+	c = use('L_Card', left=str(x), top=str(y), width=str(w), height=str(h))
+	if not cond:
+		return c
+	return control('group', vis(cond), c, *fades() if fade else ())
+
+
+def fades(time=160):
+	"""Visible and Hidden fades (not in Lite)."""
+	return [E('animation', 'Visible', effect='fade', start='0', end='100', time=str(time), condition='!' + LITE),
+	        E('animation', 'Hidden', effect='fade', start='100', end='0', time=str(time), condition='!' + LITE)]
 
 
 def pill(x, y, w, h, colour, cond=None):

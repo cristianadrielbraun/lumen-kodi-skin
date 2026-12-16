@@ -47,25 +47,22 @@
 				<label>$LOCALIZE[208]</label>
 				<visible>Control.IsEnabled(23)</visible>
 			</control>
-			<control type="radiobutton" id="20">
-				<width>200</width>
+			<control type="togglebutton" id="20">
+				<width min="96">auto</width>
 				<height>52</height>
 				<font>L_Meta</font>
 				<textcolor>lumen_text</textcolor>
 				<focusedcolor>lumen_focus_text</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>26</textoffsetx>
 				<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
 				<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
-				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/tick.png</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="lumen_text">lumen/tick.png</textureradioonnofocus>
-				<textureradioofffocus />
-				<textureradiooffnofocus />
-				<radioposy>12</radioposy>
-				<radiowidth>28</radiowidth>
-				<radioheight>28</radioheight>
+				<alttexturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</alttexturefocus>
+				<alttexturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</alttexturenofocus>
 				<label>$LOCALIZE[191]</label>
+				<altlabel>$LOCALIZE[191]  ✓</altlabel>
 				<visible>Control.IsEnabled(20)</visible>
 			</control>
 			<control type="button" id="26">
@@ -143,6 +140,12 @@
 				<visible>Control.IsEnabled(22)</visible>
 			</control>
 		</control>
+		<include content="L_Card">
+			<param name="left" value="64" />
+			<param name="top" value="164" />
+			<param name="width" value="1272" />
+			<param name="height" value="868" />
+		</include>
 		<control type="list" id="50">
 			<left>80</left>
 			<top>180</top>
@@ -322,6 +325,12 @@
 			<left>1400</left>
 			<top>180</top>
 			<visible>Player.HasMedia</visible>
+			<include content="L_Card">
+				<param name="left" value="-16" />
+				<param name="top" value="-16" />
+				<param name="width" value="472" />
+				<param name="height" value="868" />
+			</include>
 			<control type="label">
 				<left>0</left>
 				<top>0</top>

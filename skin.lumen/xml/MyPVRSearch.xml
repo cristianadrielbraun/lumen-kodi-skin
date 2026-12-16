@@ -88,6 +88,26 @@
 				<visible>Control.IsEnabled(4)</visible>
 			</control>
 		</control>
+		<control type="group">
+			<visible>Control.IsVisible(50)</visible>
+			<include content="L_Card">
+				<param name="left" value="64" />
+				<param name="top" value="164" />
+				<param name="width" value="1032" />
+				<param name="height" value="868" />
+			</include>
+		</control>
+		<control type="group">
+			<visible>Control.IsVisible(50) + !Container(50).ListItem.IsParentFolder</visible>
+			<include content="L_Card">
+				<param name="left" value="1144" />
+				<param name="top" value="164" />
+				<param name="width" value="712" />
+				<param name="height" value="868" />
+			</include>
+			<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+		</control>
 		<control type="list" id="50">
 			<left>80</left>
 			<top>180</top>
@@ -253,6 +273,8 @@
 			<left>1160</left>
 			<top>180</top>
 			<visible>Control.IsVisible(50) + !Container(50).ListItem.IsParentFolder</visible>
+			<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
@@ -278,9 +300,9 @@
 				<visible>!!String.IsEmpty(Container(50).ListItem.Art(thumb))</visible>
 			</control>
 			<control type="label">
-				<left>0</left>
+				<left>12</left>
 				<top>404</top>
-				<width>680</width>
+				<width>656</width>
 				<height>52</height>
 				<font>L_Header</font>
 				<textcolor>lumen_text</textcolor>
@@ -289,9 +311,9 @@
 				<label>$INFO[Container(50).ListItem.Label]</label>
 			</control>
 			<control type="label">
-				<left>0</left>
+				<left>12</left>
 				<top>456</top>
-				<width>680</width>
+				<width>656</width>
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -300,9 +322,9 @@
 				<label>$VAR[L_GuideWhen]</label>
 			</control>
 			<control type="textbox">
-				<left>0</left>
+				<left>12</left>
 				<top>504</top>
-				<width>680</width>
+				<width>656</width>
 				<height>336</height>
 				<font>L_Plot</font>
 				<textcolor>lumen_text_dim</textcolor>

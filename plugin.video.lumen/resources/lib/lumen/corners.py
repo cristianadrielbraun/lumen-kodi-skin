@@ -130,8 +130,24 @@ def build(shapes, name):
 	_write(os.path.join(media, name + '.xbt'), picks)
 
 
+FONT_SETS = ('Default', 'Arial')  # skin.lumen/xml/Font.xml
+
+
+def _setting(name):
+	return (_rpc('Settings.GetSettingValue', setting=name) or {}).get('value')
+
+
 def _set_theme(value):
+	"""When the theme changes, Kodi gives the colours and font settings the theme's name too (a theme is meant to come
+	with a colour file and a font set of that name). Lumen's themes only hold textures, so both are put back: the
+	user's font set stays (Arial included), and Kodi never looks for a 'Soft' or 'Square' font set."""
+	font = _setting('lookandfeel.font')
+	font = font if font in FONT_SETS else 'Default'
 	_rpc('Settings.SetSettingValue', setting='lookandfeel.skintheme', value=value)
+	if _setting('lookandfeel.skincolors') != 'SKINDEFAULT':
+		_rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value='SKINDEFAULT')
+	if _setting('lookandfeel.font') != font:
+		_rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=font)
 
 
 def apply(change=None):

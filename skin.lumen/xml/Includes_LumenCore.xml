@@ -111,7 +111,7 @@
 			<top>0</top>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			<texture>lumen/glow.png</texture>
 		</control>
 	</include>
 	<include name="L_Dim">
@@ -130,12 +130,53 @@
 		<param name="width" default="1000" />
 		<param name="height" default="400" />
 		<definition>
-			<control type="image">
+			<control type="group">
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
-				<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_Card">
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="width" default="1000" />
+		<param name="height" default="400" />
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture border="32" colordiffuse="lumen_card">lumen/panel.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[width]</width>
+					<height>$PARAM[height]</height>
+					<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+				</control>
 			</control>
 		</definition>
 	</include>

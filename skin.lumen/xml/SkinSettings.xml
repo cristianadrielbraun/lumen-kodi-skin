@@ -10,13 +10,17 @@
 	<include>L_PageOpen</include>
 	<controls>
 		<include>L_PageBackground</include>
-		<include content="L_PageTitle"><param name="label" value="$LOCALIZE[31905]" /></include>
 		<include>L_PageClock</include>
+		<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>
+		<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>$LOCALIZE[31905]</label></control>
+		<include content="L_Card"><param name="left" value="64" /><param name="top" value="150" /><param name="width" value="432" /><param name="height" value="780" /></include>
+		<include content="L_Card"><param name="left" value="528" /><param name="top" value="150" /><param name="width" value="1328" /><param name="height" value="652" /></include>
+		<include content="L_Card"><param name="left" value="528" /><param name="top" value="826" /><param name="width" value="1328" /><param name="height" value="104" /></include>
 		<control type="list" id="9000">
 			<left>80</left>
-			<top>160</top>
+			<top>166</top>
 			<width>400</width>
-			<height>720</height>
+			<height>640</height>
 			<onright>10000</onright>
 			<onleft>10000</onleft>
 			<onup>9000</onup>
@@ -44,9 +48,9 @@
 			</content>
 		</control>
 		<control type="group" id="10000">
-			<left>540</left>
+			<left>542</left>
 			<control type="grouplist" id="710">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>710</onup><ondown>710</ondown>
 				<visible>Container(9000).HasFocus(1)</visible>
 				<include>L_SwapIn</include>
@@ -70,7 +74,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="770">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>770</onup><ondown>770</ondown>
 				<visible>Container(9000).HasFocus(7)</visible>
 				<include>L_SwapIn</include>
@@ -95,7 +99,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="780">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>780</onup><ondown>780</ondown>
 				<visible>Container(9000).HasFocus(8)</visible>
 				<include>L_SwapIn</include>
@@ -185,7 +189,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="720">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>720</onup><ondown>720</ondown>
 				<visible>Container(9000).HasFocus(2)</visible>
 				<include>L_SwapIn</include>
@@ -220,7 +224,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="730">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>730</onup><ondown>730</ondown>
 				<visible>Container(9000).HasFocus(3)</visible>
 				<include>L_SwapIn</include>
@@ -244,7 +248,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="740">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>740</onup><ondown>740</ondown>
 				<visible>Container(9000).HasFocus(4)</visible>
 				<include>L_SwapIn</include>
@@ -316,7 +320,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="790">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
 				<visible>Container(9000).HasFocus(9)</visible>
 				<include>L_SwapIn</include>
@@ -335,7 +339,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="760">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>760</onup><ondown>760</ondown>
 				<visible>Container(9000).HasFocus(6)</visible>
 				<include>L_SwapIn</include>
@@ -414,7 +418,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="750">
-				<top>160</top><left>0</left><width>1300</width><height>720</height><itemgap>4</itemgap>
+				<top>162</top><left>0</left><width>1300</width><height>628</height><itemgap>4</itemgap>
 				<onleft>9000</onleft><onright>9000</onright><onup>750</onup><ondown>750</ondown>
 				<visible>Container(9000).HasFocus(5)</visible>
 				<include>L_SwapIn</include>
@@ -497,10 +501,10 @@
 			</control>
 		</control>
 		<include content="L_HelpText">
-			<param name="left" value="576" />
-			<param name="top" value="912" />
-			<param name="width" value="1228" />
-			<param name="height" value="120" />
+			<param name="left" value="572" />
+			<param name="top" value="846" />
+			<param name="width" value="1240" />
+			<param name="height" value="72" />
 			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
 	</controls>

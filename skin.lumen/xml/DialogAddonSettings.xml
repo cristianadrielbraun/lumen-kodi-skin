@@ -200,8 +200,8 @@
 		<control type="label" id="14">
 			<width>1136</width>
 			<height>60</height>
-			<font>L_Meta</font>
-			<textcolor>lumen_text_dim</textcolor>
+			<font>L_Caps</font>
+			<textcolor>80FFFFFF</textcolor>
 			<aligny>bottom</aligny>
 			<textoffsetx>36</textoffsetx>
 		</control>

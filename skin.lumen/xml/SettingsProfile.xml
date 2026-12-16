@@ -17,6 +17,18 @@
 			<label>$LOCALIZE[13200]</label>
 		</control>
 		<include>L_PageClock</include>
+		<include content="L_Card">
+			<param name="left" value="64" />
+			<param name="top" value="144" />
+			<param name="width" value="992" />
+			<param name="height" value="816" />
+		</include>
+		<include content="L_Card">
+			<param name="left" value="1084" />
+			<param name="top" value="144" />
+			<param name="width" value="772" />
+			<param name="height" value="184" />
+		</include>
 		<control type="list" id="2">
 			<left>80</left>
 			<top>160</top>

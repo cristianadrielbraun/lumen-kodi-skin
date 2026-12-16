@@ -19,7 +19,7 @@ def badge(name, fill, glyph, outline=None, stroke=2.4):
 	d.ellipse((2 * K, 2 * K, S - 2 * K, S - 2 * K), fill=fill)
 	if outline:
 		d.ellipse((2 * K, 2 * K, S - 2 * K, S - 2 * K), outline=outline, width=6 * K)
-	im = im.resize((SIZE, SIZE), Image.LANCZOS)
+	im = im.resize((SIZE, SIZE), Image.BOX)
 	im.alpha_composite(icon(glyph, SIZE, WHITE, stroke, box=52))
 	im.save(os.path.join(OUT, name))
 

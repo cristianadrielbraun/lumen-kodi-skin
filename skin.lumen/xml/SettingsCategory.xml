@@ -5,7 +5,7 @@
 	<controls>
 		<include>L_PageBackground</include>
 		<control type="label" id="2">
-			<left>80</left>
+			<left>136</left>
 			<top>52</top>
 			<width>1200</width>
 			<height>64</height>
@@ -15,11 +15,36 @@
 			<aligny>center</aligny>
 		</control>
 		<include>L_PageClock</include>
+		<control type="image">
+			<left>80</left>
+			<top>64</top>
+			<width>40</width>
+			<height>40</height>
+			<texture colordiffuse="lumen_text">$VAR[L_SectionIcon]</texture>
+		</control>
+		<include content="L_Card">
+			<param name="left" value="64" />
+			<param name="top" value="150" />
+			<param name="width" value="432" />
+			<param name="height" value="780" />
+		</include>
+		<include content="L_Card">
+			<param name="left" value="528" />
+			<param name="top" value="150" />
+			<param name="width" value="1328" />
+			<param name="height" value="652" />
+		</include>
+		<include content="L_Card">
+			<param name="left" value="528" />
+			<param name="top" value="826" />
+			<param name="width" value="1328" />
+			<param name="height" value="104" />
+		</include>
 		<control type="grouplist" id="3">
 			<left>80</left>
-			<top>160</top>
+			<top>166</top>
 			<width>400</width>
-			<height>720</height>
+			<height>640</height>
 			<itemgap>8</itemgap>
 			<onright>5</onright>
 			<ondown>20</ondown>
@@ -27,7 +52,7 @@
 		</control>
 		<control type="button" id="20">
 			<left>80</left>
-			<top>960</top>
+			<top>850</top>
 			<width>400</width>
 			<height>64</height>
 			<font>L_MenuFocus</font>
@@ -43,10 +68,10 @@
 			<onright>5</onright>
 		</control>
 		<control type="grouplist" id="5">
-			<left>540</left>
-			<top>160</top>
+			<left>542</left>
+			<top>162</top>
 			<width>1300</width>
-			<height>720</height>
+			<height>628</height>
 			<itemgap>4</itemgap>
 			<pagecontrol>60</pagecontrol>
 			<onleft>3</onleft>
@@ -55,15 +80,15 @@
 			<ondown>5</ondown>
 		</control>
 		<include content="L_ScrollBar">
-			<param name="left" value="1868" />
-			<param name="top" value="160" />
-			<param name="height" value="720" />
+			<param name="left" value="1872" />
+			<param name="top" value="166" />
+			<param name="height" value="620" />
 		</include>
 		<control type="textbox" id="6">
-			<left>576</left>
-			<top>912</top>
-			<width>1228</width>
-			<height>120</height>
+			<left>572</left>
+			<top>846</top>
+			<width>1240</width>
+			<height>72</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
 		</control>
@@ -174,8 +199,8 @@
 		<control type="label" id="14">
 			<width>1300</width>
 			<height>60</height>
-			<font>L_Meta</font>
-			<textcolor>lumen_text_dim</textcolor>
+			<font>L_Caps</font>
+			<textcolor>80FFFFFF</textcolor>
 			<aligny>bottom</aligny>
 			<textoffsetx>36</textoffsetx>
 		</control>

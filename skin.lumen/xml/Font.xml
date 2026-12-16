@@ -124,6 +124,12 @@
 			<size>44</size>
 		</font>
 		<font>
+			<name>L_Caps</name>
+			<filename>Inter-SemiBold.ttf</filename>
+			<size>20</size>
+			<style>uppercase</style>
+		</font>
+		<font>
 			<name>L_Mono</name>
 			<filename>NotoMono-Regular.ttf</filename>
 			<size>26</size>
@@ -265,6 +271,12 @@
 			<filename>arial.ttf</filename>
 			<size>44</size>
 			<style>bold</style>
+		</font>
+		<font>
+			<name>L_Caps</name>
+			<filename>arial.ttf</filename>
+			<size>20</size>
+			<style>bold uppercase</style>
 		</font>
 		<font>
 			<name>L_Mono</name>

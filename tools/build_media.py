@@ -10,7 +10,7 @@ A media window: the folder's name as the page title, how many items under it, th
 (Up from the items), the items below in one of three views: a list with the focused item's details beside it,
 a poster wall and a wall of wide pictures. The cards are Home's (masks, ring, shadow and zoom of Includes_Lumen.xml).
 """
-from build_dialogs import (E, Comment, write, control, box, item_icon, include, use, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, Comment, write, control, box, card, fades, item_icon, include, use, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, rows, row_list, LITE, SCREEN_W, SCREEN_H)
 
 TOP = 180  # where the items start
@@ -30,17 +30,15 @@ def opt(id, text=None, cond=None, *more):
 
 
 def opt_toggle(id, text, cond=None, *more):
-	"""An option that Kodi marks on or off (SET_CONTROL_SELECTED): a pill with a tick when on."""
-	return control('radiobutton', E('width', 200), E('height', 52), E('font', 'L_Meta'),
+	"""An option that Kodi marks on or off (SET_CONTROL_SELECTED): a pill as wide as its text, with a tick after the
+	text when on. A togglebutton, not a radiobutton: Kodi sizes only buttons and togglebuttons to their text."""
+	pill = lambda tag, colour: E(tag, 'lumen/pill52.png', border='26', colordiffuse=colour)
+	return control('togglebutton', E('width', 'auto', min='96'), E('height', 52), E('font', 'L_Meta'),
 	               E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'), E('disabledcolor', 'lumen_disabled'),
-	               E('aligny', 'center'), E('textoffsetx', 26),
-	               E('texturefocus', 'lumen/pill52.png', border='26', colordiffuse='lumen_focus'),
-	               E('texturenofocus', 'lumen/pill52.png', border='26', colordiffuse='lumen_button'),
-	               E('textureradioonfocus', 'lumen/tick.png', colordiffuse='lumen_focus_text'),
-	               E('textureradioonnofocus', 'lumen/tick.png', colordiffuse='lumen_text'),
-	               E('textureradioofffocus'), E('textureradiooffnofocus'),
-	               E('radioposy', 12), E('radiowidth', 28), E('radioheight', 28),
-	               E('label', text), vis(cond), *more, id=id)
+	               E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 26),
+	               pill('texturefocus', 'lumen_focus'), pill('texturenofocus', 'lumen_button'),
+	               pill('alttexturefocus', 'lumen_focus'), pill('alttexturenofocus', 'lumen_button'),
+	               E('label', text), E('altlabel', text + '  ✓'), vis(cond), *more, id=id)
 
 
 def options(ids_and_buttons, *more, down=50):
@@ -148,15 +146,20 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None
 		                    E('aspectratio', 'scale', scalediffuse='false'), use('L_FadeTime', time='200'), vis(wide)),
 		            control('image', *box(0, 0, PW, 383), E('texture', '$INFO[%s.Icon]' % li, background='true'),
 		                    E('aspectratio', 'keep'), use('L_FadeTime', time='200'), vis('!' + wide))]
-	details = control('group', *box(X, T), vis('Control.IsVisible(%d) + !%s.IsParentFolder' % (id, li)),
+	spot = 'Control.IsVisible(%d) + !%s.IsParentFolder' % (id, li)
+	details = control('group', *box(X, T), vis(spot), *fades(),
 	                  *pictures,
-	                  label(0, 404, PW, 52, 'L_Header', 'lumen_text', '$INFO[%s.Label]' % li),
-	                  label(0, 456, PW, 36, 'L_Meta', 'lumen_text_dim', facts),
-	                  control('textbox', *box(0, 504, PW, 1080 - 60 - T - 504),
+	                  label(12, 404, PW - 24, 52, 'L_Header', 'lumen_text', '$INFO[%s.Label]' % li),
+	                  label(12, 456, PW - 24, 36, 'L_Meta', 'lumen_text_dim', facts),
+	                  control('textbox', *box(12, 504, PW - 24, 1080 - 60 - T - 504),
 	                          E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	                          E('label', plot or '$INFO[%s.Plot]' % li),
 	                          E('autoscroll', 'true', delay='8000', time='3000', repeat='8000')))
-	return [lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(T + 4), height=str(R * N - 8)),
+	# the rows in a card, and the focused item's spotlight (picture, title, details, plot) in another (none on '..')
+	bottom = max(T + R * N + 16, 1032)
+	return [card(64, T - 16, W + 32, bottom - T + 16, 'Control.IsVisible(%d)' % id),
+	        card(X - 16, T - 16, PW + 32, bottom - T + 16, spot, fade=True),
+	        lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(T + 4), height=str(R * N - 8)),
 	        details]
 
 
@@ -265,6 +268,7 @@ def my_playlist():
 	                height=R, width=W), id=50)
 	art = 'Player.Art(poster)'
 	now = control('group', *box(1400, TOP), vis('Player.HasMedia'),
+	              use('L_Card', left='-16', top='-16', width='472', height=str(R * N + 32)),
 	              label(0, 0, 440, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[13350]'),
 	              image(0, 48, 300, 450, '$INFO[Player.Art(thumb)]', None, None, None, E('aspectratio', 'keep', align='left'),
 	                    id=None),
@@ -276,7 +280,8 @@ def my_playlist():
 	                   opt(26, None, ENABLED % 26), opt(25, '$LOCALIZE[210]', 'Player.HasMedia + ' + ENABLED % 25),
 	                   opt(24, '$LOCALIZE[209]', 'Player.HasMedia + ' + ENABLED % 24),
 	                   opt(21, '$LOCALIZE[190]', ENABLED % 21), opt(22, '$LOCALIZE[192]', ENABLED % 22)],
-	                  [lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(TOP + 4), height=str(R * N - 8)), now],
+	                  [card(64, TOP - 16, W + 32, R * N + 32), lst,
+	                   use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(TOP + 4), height=str(R * N - 8)), now],
 	                  views_ids='50', backdrop=False)
 
 
@@ -284,13 +289,15 @@ def file_manager():
 	"""FileManager.xml: two folders side by side (WINDOW_FILES; GUIWindowFileManager.cpp): 20 and 21 the lists,
 	101 and 102 their paths, 12 and 13 their counts. Copying, moving and the rest come from the context menu; Kodi
 	marks the chosen items (ListItem.IsSelected: a tick)."""
-	W, R, N = 860, 76, 10  # rows of 76: the pill picture's ends need 64 px
+	W, R, N = 844, 76, 10  # rows of 76: the pill picture's ends need 64 px
+	T = 200
 	cols = []
-	for side, (x, lst, path, count, other) in enumerate(((80, 20, 101, 12, 21), (980, 21, 102, 13, 20))):
-		cols += [label(x, TOP - 52, W, 40, 'L_Meta', 'lumen_text_dim', '', path),
-		         row_list(lst, x, TOP, W, R, N, 'file', E('onleft' if side else 'onright', other),
+	for side, (x, lst, path, count, other) in enumerate(((80, 20, 101, 12, 21), (996, 21, 102, 13, 20))):
+		cols += [card(x - 16, T - 56, W + 32, R * N + 112),  # each folder in a card: its path, rows and count
+		         label(x + 20, T - 44, W - 40, 40, 'L_Meta', 'lumen_text_dim', '', path),
+		         row_list(lst, x, T, W, R, N, 'file', E('onleft' if side else 'onright', other),
 		                  E('onright' if side else 'onleft', 'noop'), E('pagecontrol', 60 + side)),
-		         label(x, TOP + R * N + 8, W, 36, 'L_Meta', 'lumen_text_dim', '', count, 'right')]
+		         label(x, T + R * N + 4, W - 20, 36, 'L_Meta', 'lumen_text_dim', '', count, 'right')]
 	return E('window', E('defaultcontrol', 20), E('include', 'L_PageOpen'),
 	         E('controls', E('include', 'L_PageBackground'), use('L_PageTitle', label='$LOCALIZE[7]'),
 	           E('include', 'L_PageClock'), *cols))
