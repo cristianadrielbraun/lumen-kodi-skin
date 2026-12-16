@@ -18,8 +18,9 @@ def tex(tag, name, colour=None, border=None):
 
 
 def text_look(font='L_Menu'):
+	"""Text colours, and no pulse: Kodi fades a focused control's focus texture in and out unless told not to."""
 	return [E('font', font), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'),
-	        E('disabledcolor', 'lumen_disabled')]
+	        E('disabledcolor', 'lumen_disabled'), E('pulseonselect', 'false')]
 
 
 def pill_look():
@@ -51,7 +52,8 @@ def arrows():
 
 
 def slider():
-	return [tex('texturesliderbar', 'slider_bar', 'FF6E6E76', '8,0,8,0'),
+	"""A slider is laid out vertically unless it says otherwise (its knob then scales to the width: a giant knob)."""
+	return [E('orientation', 'horizontal'), tex('texturesliderbar', 'slider_bar', 'FF6E6E76', '8,0,8,0'),
 	        tex('texturesliderbardisabled', 'slider_bar', 'lumen_disabled', '8,0,8,0'),
 	        tex('textureslidernib', 'osd_nib', 'lumen_text'), tex('textureslidernibfocus', 'osd_nib', 'lumen_focus')]
 
@@ -80,7 +82,7 @@ def defaults():
 	         d('spincontrol', *text_look(), E('aligny', 'center'), *arrows()),
 	         d('colorbutton', *row_look(), E('colorwidth', 40), E('colorheight', 40), tex('texturecolormask', 'swatch'),
 	           tex('texturecolordisabledmask', 'swatch', 'lumen_disabled')),
-	         d('slider', *slider()),
+	         d('slider', *slider(), E('pulseonselect', 'false')),
 	         d('sliderex', *row_look(), E('sliderwidth', 360), E('sliderheight', 40), *slider()),
 	         d('progress', tex('texturebg', 'bar', '33FFFFFF', '3'), tex('midtexture', 'bar', 'lumen_text', '3')),
 	         d('scrollbar', E('width', 8), tex('texturesliderbackground', 'bar', 'lumen_soft', '4'),
@@ -139,12 +141,12 @@ def timers():
 	stop = ' | '.join('[%s + %s]' % (chosen(t), elapsed % t) for t in TIMES)
 	return E('timers',
 	         Comment('Close the player controls after the chosen idle seconds; it counts only while they are up, playing, '
-	                 'and nothing is open over them, and starts again at every key press'),
+	                 'the setting is on and nothing is open over them, and starts again at every key press'),
 	         E('timer',
 	           E('name', name),
 	           E('description', 'Closes VideoOSD and MusicOSD after a few idle seconds (Lumen settings > Playback)'),
 	           E('start', '%s + Skin.HasSetting(OSDAutoClose)' % OSD, reset='true'),
-	           E('reset', '!System.IdleTime(1) | !%s | Player.Paused | %s' % (OSD, BUSY)),
+	           E('reset', '!System.IdleTime(1) | !%s | !Skin.HasSetting(OSDAutoClose) | Player.Paused | %s' % (OSD, BUSY)),
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')))

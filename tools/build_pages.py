@@ -50,7 +50,9 @@ def setting_templates(width):
 		control('spincontrolex', *row_look(width), *arrows, E('spinwidth', 40), E('spinheight', 40), E('spinposx', 24), id=9),
 		control('image', E('width', width), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), id=11),
 		control('edit', *row_look(width), id=12),
-		control('sliderex', *row_look(width), E('sliderwidth', 360), E('sliderheight', 40),
+		# the slider takes up to a third of the row; the label stops short of the value Kodi draws left of the slider
+		control('sliderex', *row_look(width), E('sliderwidth', min(360, width // 3)), E('sliderheight', 40),
+		        E('textwidth', width - 2 * 36 - min(360, width // 3) - 150),
 		        E('texturesliderbar', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='FF6E6E76'),
 		        E('texturesliderbardisabled', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='lumen_disabled'),
 		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),

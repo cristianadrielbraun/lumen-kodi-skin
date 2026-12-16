@@ -152,8 +152,9 @@
 			<textoffsetx>36</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 			<texturenofocus />
-			<sliderwidth>360</sliderwidth>
+			<sliderwidth>250</sliderwidth>
 			<sliderheight>40</sliderheight>
+			<textwidth>280</textwidth>
 			<texturesliderbar border="8,0,8,0" colordiffuse="FF6E6E76">lumen/slider_bar.png</texturesliderbar>
 			<texturesliderbardisabled border="8,0,8,0" colordiffuse="lumen_disabled">lumen/slider_bar.png</texturesliderbardisabled>
 			<textureslidernib colordiffuse="lumen_text">lumen/osd_nib.png</textureslidernib>

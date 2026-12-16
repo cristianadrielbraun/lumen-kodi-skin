@@ -165,6 +165,7 @@
 			<texturenofocus />
 			<sliderwidth>360</sliderwidth>
 			<sliderheight>40</sliderheight>
+			<textwidth>718</textwidth>
 			<texturesliderbar border="8,0,8,0" colordiffuse="FF6E6E76">lumen/slider_bar.png</texturesliderbar>
 			<texturesliderbardisabled border="8,0,8,0" colordiffuse="lumen_disabled">lumen/slider_bar.png</texturesliderbardisabled>
 			<textureslidernib colordiffuse="lumen_text">lumen/osd_nib.png</textureslidernib>
