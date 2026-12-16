@@ -14,8 +14,10 @@ it opened), contact_1.jpg, contact_2.jpg... (30 shots each). Window names are Ko
 the XML files are whatever Kodi reports loading (Window(...).Property(xmlfile)).
 
 Locally the rows of Home and Lumen's own pages stay empty: plugin.video.lumen fills them, and it is not installed here.
-PVR and game windows open without a PVR client or a game only as far as Kodi lets them. Kodi 22 crashes opening
-pvrgroupmanager without a PVR client, and peripherals here: both are left out; after any crash Kodi is started again.
+Live TV runs on pvr.iptvsimple when it is installed (Fedora: kodi-pvr-iptvsimple): eight TV and three radio channels
+whose streams are the test clip, a guide around now, and four media entries shown as recordings; the
+'live tv' group plays the first channel. Game windows open without a game only as far as Kodi lets them. Kodi 22
+crashes opening peripherals here: it is left out; after any crash Kodi is started again.
 """
 import argparse
 import glob
@@ -91,6 +93,12 @@ SHOTS = {
 		                                ('sleep', 1.5), b('Container.SetViewMode(51)'), b('SetFocus(9000)')]),
 		win('videoplaylist'),
 		win('music'),
+		('music (albums)', 'music', [b('ActivateWindow(music,plugin://plugin.video.lumenshots/?list=albums,return)'),
+		                             ('sleep', 1.5), b('Container.SetViewMode(50)'), b('Action(down)')]),
+		('music (albums, icons)', 'music', [b('ActivateWindow(music,plugin://plugin.video.lumenshots/?list=albums,return)'),
+		                                    ('sleep', 1.5), b('Container.SetViewMode(53)')]),
+		('music (songs)', 'music', [b('ActivateWindow(music,plugin://plugin.video.lumenshots/?list=songs,return)'),
+		                            ('sleep', 1.5), b('Container.SetViewMode(50)'), b('Action(down)')]),
 		win('musicplaylist'),
 		win('musicplaylisteditor'),
 		('pictures', 'pictures', [py('xbmc.executebuiltin("ActivateWindow(pictures,%s/,return)" % PICS)')]),
@@ -99,7 +107,15 @@ SHOTS = {
 		*[win(n) for n in ('tvchannels', 'tvguide', 'tvrecordings', 'tvtimers', 'tvtimerrules', 'tvsearch', 'tvproviders',
 		                   'radiochannels', 'radioguide', 'radiorecordings', 'radiotimers', 'radiotimerrules',
 		                   'radiosearch', 'radioproviders')],
-		# pvrgroupmanager is left out: with no PVR client Kodi 22 crashes opening it
+		win('pvrgroupmanager'),
+		('pvrguideinfo (guide)', 'pvrguideinfo', [b('ActivateWindow(tvguide)'), ('sleep', 2), b('Action(info)')]),
+		# the recordings are in folders (their channels' groups): into the first, then its first recording
+		('pvrrecordinginfo (recording)', 'pvrrecordinginfo', [b('ActivateWindow(tvrecordings)'), ('sleep', 2), b('Action(select)'),
+		                                                      ('sleep', 1.5), b('Action(down)'), b('Action(info)')]),
+		# from the search window's 'New search...', so Kodi fills the dialog
+		('pvrguidesearch (new search)', 'pvrguidesearch', [b('ActivateWindow(tvsearch)'), ('sleep', 2), b('Action(select)')]),
+		('pvrguidecontrols (guide)', 'pvrguidecontrols', [b('ActivateWindow(tvguide)'), ('sleep', 2), b('ActivateWindow(pvrguidecontrols)')]),
+		win('gameosd'),
 		*[win(n) for n in ('pvrguidecontrols', 'pvrchannelguide', 'pvrosdchannels', 'pvrchannelmanager', 'pvrguidesearch', 'pvrguideinfo', 'pvrrecordinginfo', 'pvrradiordsinfo',
 		                   'pvrtimersetting')],
 		# Dialogs
@@ -189,15 +205,23 @@ SHOTS = {
 		# the OSD's settings menu, as VideoOSD and GameOSD open it
 		*[('custom 1101 (%s)' % c, '1101', [b('SetProperty(lumen.menu,%s,home)' % c), b('ActivateWindow(1101)')])
 		  for c in ('osd', '3d')],
-		('custom 1101 (games)', '1101', [b('SetProperty(settingslist_content,games,home)'),
-		                                 b('SetProperty(settingslist_header,Settings,home)'), b('ActivateWindow(1101)')]),
+		('custom 1101 (games)', '1101', [b('SetProperty(lumen.menu,games,home)'), b('ActivateWindow(1101)')]),
 	],
 	'music player': [
 		win('visualisation'),
 		('musicosd', 'musicosd', [b('ActivateWindow(visualisation)'), ('sleep', 1), b('Action(osd)')]),
-		('songinformation', 'songinformation', [b('ActivateWindow(visualisation)'), ('sleep', 1), b('Action(info)')]),
-		('musicinformation', 'musicinformation', [py('xbmcgui.Dialog().info(album_item())')]),
-		win('custom 1105', '1105'),
+		('visualisation (info)', 'visualisation', [b('ActivateWindow(visualisation)'), ('sleep', 1), b('Action(info)')]),
+		# Kodi shows a song's page (songinformation, DialogMusicInfo.xml) for an item that is not in the library
+		('songinformation', 'songinformation', [py('xbmcgui.Dialog().info(album_item())')]),
+	],
+	'live tv': [
+		('fullscreenvideo (live tv)', 'fullscreenvideo', []),
+		('videoosd (live tv)', 'videoosd', [b('Action(osd)')]),
+		win('pvrosdchannels'),
+		win('pvrchannelguide'),
+		('pvrguideinfo (from the channel guide)', 'pvrguideinfo', [b('ActivateWindow(pvrchannelguide)'), ('sleep', 1.5),
+		                                                          b('Action(info)')]),
+		('seekbar (live tv)', 'seekbar', [b('Action(info)')]),
 	],
 	'pictures': [
 		('slideshow', 'slideshow', []),
@@ -273,6 +297,36 @@ def episode_items():
 	return out
 
 
+ALBUMS = (('Low Tide', 2020), ('Harbour Nights', 2018), ('Glass and Salt', 2021), ('North Wind', 2016),
+          ('Paper Boats', 2022), ('The Long Field', 2019))
+
+
+def album_items():
+	out = []
+	for i, (title, year) in enumerate(ALBUMS):
+		li = xbmcgui.ListItem(title, 'The Harbour Lights')
+		tag = li.getMusicInfoTag()
+		tag.setMediaType('album'); tag.setAlbum(title); tag.setArtist('The Harbour Lights'); tag.setYear(year)
+		tag.setGenres(['Ambient'])
+		li.setProperty('Album_Description', 'Ten slow songs recorded in one week by the sea. ' * 3)
+		li.setArt({'thumb': '%%s/cover%%d.png' %% (MEDIA, i %% 3), 'fanart': '%%s/fanart%%d.png' %% (MEDIA, i %% 3)})
+		out.append(li)
+	return out
+
+
+def song_items():
+	out = []
+	for i, title in enumerate(('Low Tide', 'Harbour Lights', 'Salt Glass', 'North Wind', 'Paper Boats', 'Slow Ferry',
+	                           'Night Shift', 'The Long Field')):
+		li = xbmcgui.ListItem(title)
+		tag = li.getMusicInfoTag()
+		tag.setMediaType('song'); tag.setTitle(title); tag.setAlbum('Low Tide'); tag.setArtist('The Harbour Lights')
+		tag.setTrack(i + 1); tag.setDuration(180 + i * 17); tag.setYear(2020); tag.setGenres(['Ambient'])
+		li.setArt({'thumb': MEDIA + '/cover0.png', 'fanart': MEDIA + '/fanart0.png'})
+		out.append(li)
+	return out
+
+
 def album_item():
 	li = xbmcgui.ListItem('Low Tide')
 	tag = li.getMusicInfoTag()
@@ -332,7 +386,7 @@ if __name__ == '__main__':  # the test plugin imports this file for its items
 PLUGIN_ADDON = '''<?xml version="1.0" encoding="UTF-8"?>
 <addon id="plugin.video.lumenshots" name="Lumen test items" version="1.0.0" provider-name="test">
 	<requires><import addon="xbmc.python" version="3.0.1"/><import addon="script.lumen.shots" version="1.0.0"/></requires>
-	<extension point="xbmc.python.pluginsource" library="default.py"><provides>video</provides></extension>
+	<extension point="xbmc.python.pluginsource" library="default.py"><provides>video audio</provides></extension>
 	<extension point="xbmc.addon.metadata"><summary lang="en_GB">Test items for window_shots.py</summary><platform>all</platform></extension>
 </addon>
 '''
@@ -348,6 +402,11 @@ if p.get('play'):
 	li = items.episode_items()[0]
 	li.setPath(items.MEDIA + '/clip.mp4')
 	xbmcplugin.setResolvedUrl(handle, True, li)
+elif p.get('list') in ('albums', 'songs'):
+	xbmcplugin.setContent(handle, p['list'])
+	for li in (items.album_items() if p['list'] == 'albums' else items.song_items()):
+		xbmcplugin.addDirectoryItem(handle, items.MEDIA + '/song.mp3', li, False)
+	xbmcplugin.endOfDirectory(handle)
 elif p.get('list') in ('movies', 'episodes'):
 	xbmcplugin.setContent(handle, p['list'])
 	lis = items.film_items() if p['list'] == 'movies' else items.episode_items()
@@ -388,8 +447,33 @@ GUISETTINGS = '''<settings version="2">
 	<setting id="general.addonnotifications">false</setting>
 	<setting id="screensaver.mode"></setting>
 	<setting id="lookandfeel.soundskin"></setting>
+	<setting id="musicplayer.visualisation">visualization.spectrum</setting>
 </settings>
 '''
+
+# Live TV: IPTV Simple (system package kodi-pvr-iptvsimple) on a generated channel list and guide (make_tv). Written as
+# the add-on's pre-instance settings, which it moves into its first instance when it starts.
+IPTV_SETTINGS = '''<settings version="2">
+	<setting id="m3uPathType">0</setting>
+	<setting id="m3uPath">%(m3u)s</setting>
+	<setting id="epgPathType">0</setting>
+	<setting id="epgPath">%(epg)s</setting>
+	<setting id="logoPathType">0</setting>
+	<setting id="logoPath">%(logos)s/</setting>
+	<setting id="mediaEnabled">true</setting>
+	<setting id="mediaVODAsRecordings">true</setting>
+</settings>
+'''
+TV_CHANNELS = (('Harbour One', 'News'), ('Northline', 'News'), ('Glass TV', 'Films'), ('Paper Moon', 'Films'),
+               ('Long Field', 'Documentaries'), ('Night Ferry', 'Kids'), ('Quiet Coast', 'Documentaries'),
+               ('Low Tide', 'Sport'))
+RADIO_CHANNELS = ('Tideline FM', 'Harbour Radio', 'Coast Jazz')
+SHOWS = (('Morning Harbour', 'News'), ('The Long Field', 'Documentary'), ('Glass Orchard', 'Movie / Drama'),
+         ('Night Ferry', 'Children'), ('Coastal Weather', 'News'), ('Paper Moons', 'Movie / Drama'),
+         ('Tide Tables', 'Sports'), ('North of Nowhere', 'Documentary'), ('Late Edition', 'News'),
+         ('Quiet Hours', 'Music'))
+RECORDINGS = (('The Long Field', 'Documentaries'), ('Glass Orchard', 'Films'), ('Night Ferry', 'Kids'),
+              ('Morning Harbour', 'News'))
 
 
 # --- Kodi control -----------------------------------------------------------------------------------------------
@@ -555,6 +639,10 @@ def make_media(media):
 				subprocess.run(['magick', '-size', size, 'gradient:%s-%s' % (a, c), '-gravity', 'center', '-fill',
 				                '#ffffff80', '-pointsize', str(int(size.split('x')[1]) // 12), '-annotate', '0', text,
 				                out], **q)
+		cover = os.path.join(media, 'cover%d.png' % i)
+		if not os.path.exists(cover):
+			subprocess.run(['magick', '-size', '600x600', 'gradient:%s-%s' % (a, c), '-gravity', 'center', '-fill',
+			                '#ffffff80', '-pointsize', '60', '-annotate', '0', 'Cover %d' % (i + 1), cover], **q)
 		pic = os.path.join(media, 'pics', 'picture%d.jpg' % (i + 1))
 		if not os.path.exists(pic):
 			subprocess.run(['magick', '-size', '1920x1280', 'plasma:%s-%s' % (a, c), '-seed', str(i), pic], **q)
@@ -562,6 +650,53 @@ def make_media(media):
 	if not os.path.exists(logo):
 		subprocess.run(['magick', '-size', '800x310', 'xc:none', '-gravity', 'center', '-fill', 'white', '-pointsize',
 		                '110', '-annotate', '0', 'NIGHT FERRY', logo], **q)
+
+
+def make_tv(media):
+	"""Channel list, logos, recordings (media entries) and a guide from three hours ago to a day ahead."""
+	import datetime
+	q = dict(stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+	logos = os.path.join(media, 'logos')
+	os.makedirs(logos, exist_ok=True)
+	tints = ('#457b9d', '#c06c84', '#95d5b2', '#e9c46a', '#8d99ae')
+	clip = os.path.join(media, 'clip.mp4')
+	m3u = ['#EXTM3U']
+	names = [(n, g, False) for n, g in TV_CHANNELS] + [(n, 'Radio', True) for n in RADIO_CHANNELS]
+	for i, (name, group, radio) in enumerate(names):
+		cid = 'ch%d' % (i + 1)
+		logo = os.path.join(logos, cid + '.png')
+		if not os.path.exists(logo):
+			initials = ''.join(w[0] for w in name.split())[:2]
+			subprocess.run(['magick', '-size', '256x256', 'xc:none', '-fill', tints[i % len(tints)], '-draw',
+			                'circle 128,128 128,8', '-gravity', 'center', '-fill', 'white', '-pointsize', '110',
+			                '-annotate', '0', initials, logo], **q)
+		m3u.append('#EXTINF:-1 tvg-id="%s" tvg-name="%s" tvg-chno="%d" tvg-logo="%s" group-title="%s"%s,%s'
+		           % (cid, name, i + 1, logo, group, ' radio="true"' if radio else '', name))
+		m3u.append(clip)
+	for title, folder in RECORDINGS:
+		m3u.append('#EXTINF:-1 media="true" media-dir="%s" tvg-logo="%s",%s'
+		           % (folder, os.path.join(media, 'thumb0.png'), title))
+		m3u.append(clip)
+	open(os.path.join(media, 'channels.m3u'), 'w', encoding='utf-8').write('\n'.join(m3u) + '\n')
+	now = datetime.datetime.now(datetime.timezone.utc).replace(minute=0, second=0, microsecond=0)
+	fmt = lambda t: t.strftime('%Y%m%d%H%M%S +0000')
+	xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<tv>']
+	for i, (name, _, _) in enumerate(names):
+		xml.append('<channel id="ch%d"><display-name>%s</display-name></channel>' % (i + 1, name))
+	for i in range(len(names)):
+		t, k = now - datetime.timedelta(hours=3), i
+		while t < now + datetime.timedelta(hours=24):
+			title, genre = SHOWS[k % len(SHOWS)]
+			length = datetime.timedelta(minutes=(30, 60, 90, 45)[(k + i) % 4])
+			xml.append('<programme start="%s" stop="%s" channel="ch%d"><title>%s</title><sub-title>Part %d</sub-title>'
+			           '<desc>%s, part %d: a quiet story told in short scenes, made for the Lumen test guide.</desc>'
+			           '<category>%s</category><episode-num system="xmltv_ns">%d.%d.</episode-num>'
+			           '<icon src="%s"/></programme>'
+			           % (fmt(t), fmt(t + length), i + 1, title, k % 6 + 1, title, k % 6 + 1, genre, k % 3, k % 6,
+			              os.path.join(media, 'thumb%d.png' % (k % 3))))
+			t, k = t + length, k + 1
+	xml.append('</tv>')
+	open(os.path.join(media, 'guide.xml'), 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
 
 
 def make_profile(work, port, media):
@@ -590,6 +725,11 @@ def make_profile(work, port, media):
 	os.makedirs(os.path.join(plugin, 'resources'))
 	open(os.path.join(plugin, 'addon.xml'), 'w').write(PLUGIN_ADDON)
 	open(os.path.join(plugin, 'resources', 'settings.xml'), 'w').write(PLUGIN_SETTINGS)
+	iptv = os.path.join(userdata, 'addon_data', 'pvr.iptvsimple')
+	os.makedirs(iptv)
+	open(os.path.join(iptv, 'settings.xml'), 'w').write(IPTV_SETTINGS % {
+		'm3u': os.path.join(media, 'channels.m3u'), 'epg': os.path.join(media, 'guide.xml'),
+		'logos': os.path.join(media, 'logos')})
 	open(os.path.join(plugin, 'default.py'), 'w').write(PLUGIN % {'helper_dir': script,
 	                                                               'items': os.path.join(script, 'default.py')})
 	return userdata
@@ -631,6 +771,15 @@ def base(k, group, media):
 		if not k.bools('Window.IsActive(home)').get('Window.IsActive(home)'):
 			k.builtin('ActivateWindow(home)')
 			k.wait_for('Window.IsActive(home)', 6)
+	elif group == 'live tv':
+		if not k.bools('Player.HasVideo').get('Player.HasVideo'):
+			channels = k.rpc('PVR.GetChannels', {'channelgroupid': 'alltv'}).get('channels', [])
+			k.rpc('Player.Open', {'item': {'channelid': channels[0]['channelid']}})
+			k.wait_for('Player.HasVideo', 20)
+			time.sleep(3)
+		if not k.bools('Window.IsActive(fullscreenvideo)').get('Window.IsActive(fullscreenvideo)'):
+			k.builtin('ActivateWindow(fullscreenvideo)')
+			k.wait_for('Window.IsActive(fullscreenvideo)', 6)
 	elif group == 'pictures':
 		if not k.bools('Window.IsActive(slideshow)').get('Window.IsActive(slideshow)'):
 			k.builtin('SlideShow(%s/pics,notrandom,pause)' % media)
@@ -641,7 +790,7 @@ def base(k, group, media):
 def end_group(k, group):
 	k.builtin('Dialog.Close(all,true)')
 	time.sleep(0.5)
-	if group in ('video player', 'music player'):
+	if group in ('video player', 'music player', 'live tv'):
 		try:
 			for p in k.rpc('Player.GetActivePlayers'):
 				k.rpc('Player.Stop', {'playerid': p['playerid']})
@@ -720,6 +869,7 @@ def main():
 	os.makedirs(media, exist_ok=True)
 	print('test media...', flush=True)
 	make_media(media)
+	make_tv(media)
 	port = free_port(a.port)
 	k = Kodi(work, port, free_display())
 	userdata = make_profile(work, port, media)
@@ -733,7 +883,8 @@ def main():
 		k.start_x()
 		print('first start: enabling the add-ons...', flush=True)
 		k.start()
-		for addon in ('skin.lumen', 'script.lumen.shots', 'plugin.video.lumenshots'):
+		for addon in ('skin.lumen', 'script.lumen.shots', 'plugin.video.lumenshots', 'pvr.iptvsimple',
+		              'visualization.spectrum'):
 			k.rpc('Addons.SetAddonEnabled', {'addonid': addon, 'enabled': True})
 		k.stop_kodi()
 		set_skin(userdata, port)
@@ -743,6 +894,7 @@ def main():
 			raise RuntimeError('Kodi did not load skin.lumen')
 		k.wait_for('Window.IsActive(home)', 30)
 		time.sleep(4)
+		k.wait_for('PVR.HasTVChannels', 40)  # IPTV Simple loads the channel list and the guide in the background
 		only = [w.strip().lower() for w in a.only.split(',')] if a.only else None
 		n = 0
 		for group, shots in SHOTS.items():

@@ -401,12 +401,10 @@ def dialog_addon_info():
 # --- Custom_1101_SettingsList.xml: the player's settings menu -------------------------------------------------------
 
 def settings_list():
-	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD (settingslist_content osd or 3d) and GameOSD
-	(games) with the heading in Window(Home).Property(settingslist_header). Each item closes the menu and opens Kodi's
-	window or runs Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp)."""
-	# VideoOSD sets lumen.menu (osd, 3d); GameOSD still sets settingslist_content and settingslist_header (games), until
-	# its own rewrite (phase 6)
-	is_ = lambda c: 'String.IsEqual(Window(Home).Property(%s),%s)' % ('settingslist_content' if c == 'games' else 'lumen.menu', c)
+	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD and GameOSD after setting
+	Window(Home).Property(lumen.menu): osd, 3d or games. Each item closes the menu and opens Kodi's window or runs
+	Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp)."""
+	is_ = lambda c: 'String.IsEqual(Window(Home).Property(lumen.menu),%s)' % c
 	stereo_on = 'Integer.IsGreater(System.StereoscopicMode,0)'
 	entries = [
 		('osd', 13396, 'ActivateWindow(osdaudiosettings)', None),
@@ -442,7 +440,8 @@ def settings_list():
 def settings_list_vars():
 	return [E('variable', E('value', '$LOCALIZE[5]', condition='String.IsEqual(Window(Home).Property(lumen.menu),osd)'),
 	          E('value', '$LOCALIZE[36501]', condition='String.IsEqual(Window(Home).Property(lumen.menu),3d)'),
-	          E('value', '$INFO[Window(Home).Property(settingslist_header)]'), name='L_MenuHeading')]
+	          E('value', '$LOCALIZE[15016]', condition='String.IsEqual(Window(Home).Property(lumen.menu),games)'),
+	          name='L_MenuHeading')]
 
 
 if __name__ == '__main__':

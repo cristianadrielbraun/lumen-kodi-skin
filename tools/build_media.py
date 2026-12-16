@@ -43,10 +43,10 @@ def opt_toggle(id, text, cond=None, *more):
 	               E('label', text), vis(cond), *more, id=id)
 
 
-def options(ids_and_buttons, *more):
+def options(ids_and_buttons, *more, down=50):
 	"""The options row: right-aligned in the title row, left of the clock."""
 	return control('grouplist', *box(460, 56, 1220, 56), E('orientation', 'horizontal'), E('align', 'right'),
-	               E('itemgap', 12), E('usecontrolcoords', 'true'), E('ondown', 50), *more, *ids_and_buttons, id=9000)
+	               E('itemgap', 12), E('usecontrolcoords', 'true'), E('ondown', down), *more, *ids_and_buttons, id=9000)
 
 
 def sort_options():
@@ -56,11 +56,12 @@ def sort_options():
 	        opt(4, '$VAR[L_SortOrder]', ENABLED % 4)]
 
 
-def media_page(title, sub_id, opts, views, *more, views_ids='50,51,52', backdrop=True):
-	"""A media window: background, the focused item's fanart faint behind, title, count, options, views."""
+def media_page(title, sub_id, opts, views, *more, views_ids='50,51,52', backdrop=True, sub_text=None, default=50):
+	"""A media window: background, the focused item's fanart faint behind, title, count (sub_id: the label Kodi
+	fills, or sub_text: a line of the window's own), options, views."""
 	fan = 'Container.ListItem.Art(fanart)'
 	return E('window',
-	         E('defaultcontrol', 50), E('menucontrol', 9000), E('views', views_ids), E('include', 'L_PageOpen'),
+	         E('defaultcontrol', default), E('menucontrol', 9000), E('views', views_ids), E('include', 'L_PageOpen'),
 	         E('controls',
 	           E('include', 'L_PageBackground'),
 	           control('image', *box(0, 0, 1920, 1080), E('texture', '$INFO[%s]' % fan, background='true'),
@@ -68,8 +69,9 @@ def media_page(title, sub_id, opts, views, *more, views_ids='50,51,52', backdrop
 	                   vis('!String.IsEmpty(%s) + !%s' % (fan, LITE))) if backdrop else None,
 	           use('L_PageTitle', label=title),
 	           label(80, 112, 900, 36, 'L_Meta', 'lumen_text_dim', '', sub_id) if sub_id else None,
+	           label(80, 112, 1000, 36, 'L_Meta', 'lumen_text_dim', sub_text) if sub_text else None,
 	           E('include', 'L_PageClock'),
-	           options(opts), *views, *more))
+	           options(opts, down=default), *views, *more))
 
 
 # --- Views ---------------------------------------------------------------------------------------------------------
@@ -91,21 +93,26 @@ def watched_marks(x, y, w, h):
 	                vis('Integer.IsGreater(ListItem.PercentPlayed,0)'))]
 
 
-def view_list(id=50):
-	"""List (Kodi 535): rows on the left, the focused item's picture, title, details and plot on the right."""
-	W, R, N = 1000, 76, 11
+def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None, rows_shown=11, row_extra=None):
+	"""List (Kodi 535): rows on the left, the focused item's picture, title, details and plot on the right.
+	art: 'wide' (fanart, landscape, an episode's still) or 'square' (album covers, game art, channel logos; the item's
+	thumb, else its icon). facts and plot: the lines under the title. row_extra(on): more controls in a row."""
+	T = top if top is not None else TOP
+	W, R, N = 1000, 76, rows_shown
 	has = 'Control.HasFocus(%d)' % id
 	ph = R - 8
 
 	def content(on):
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
+		if row_extra:
+			return row_extra(on, W, ph)
 		return [image(20, 4 + (ph - 44) // 2, 44, 44, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
 		        label(84, 4, W - 360, ph, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(W - 276, 4, 200, ph, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
 		        image(W - 64, 4 + (ph - 28) // 2, 28, 28, 'lumen/tick.png', text, None,
 		              'Integer.IsGreater(ListItem.PlayCount,0)')]
-	lst = control('list', *box(80, TOP, W, R * N), E('orientation', 'vertical'), E('onup', 9000), E('onright', 'noop'),
+	lst = control('list', *box(80, T, W, R * N), E('orientation', 'vertical'), E('onup', 9000), E('onright', 'noop'),
 	              E('pagecontrol', 60), E('scrolltime', 200, tween='cubic', easing='out'),
 	              E('viewtype', 'list', label='535'),
 	              E('itemlayout', *content(False), height=R, width=W),
@@ -115,18 +122,41 @@ def view_list(id=50):
 	X, PW = 1160, 680
 	li = 'Container(%d).ListItem' % id
 	wide = '[!String.IsEmpty({0}.Art(fanart)) | !String.IsEmpty({0}.Art(landscape)) | [!String.IsEmpty({0}.Art(thumb)) + [String.IsEqual({0}.DBType,episode) | String.IsEqual({0}.DBType,musicvideo)]]]'.format(li)
-	details = control('group', *box(X, TOP), vis('Control.IsVisible(%d) + !%s.IsParentFolder' % (id, li)),
-	                  control('image', *box(0, 0, PW, 383), E('texture', '$VAR[L_MediaWide]', background='true',
-	                                                         diffuse='lumen/mask_landscape.png'),
-	                          E('aspectratio', 'scale', scalediffuse='false'), use('L_FadeTime', time='200'), vis(wide)),
-	                  control('image', *box(0, 0, PW, 383), E('texture', '$INFO[%s.Icon]' % li, background='true'),
-	                          E('aspectratio', 'keep'), use('L_FadeTime', time='200'), vis('!' + wide)),
+	if art == 'square':
+		thumb = '!String.IsEmpty(%s.Art(thumb))' % li
+		pictures = [control('image', *box(0, 0, 383, 383), E('texture', '$INFO[%s.Art(thumb)]' % li, background='true',
+		                                                     diffuse='lumen/mask_square.png'),
+		                    E('aspectratio', 'scale', scalediffuse='false'), use('L_FadeTime', time='200'), vis(thumb)),
+		            control('image', *box(0, 0, 383, 383), E('texture', '$INFO[%s.Icon]' % li, background='true'),
+		                    E('aspectratio', 'keep'), use('L_FadeTime', time='200'), vis('!' + thumb))]
+	elif art == 'programme':
+		# a channel: what is on now, its picture, the channel's logo in the corner
+		event = '!String.IsEmpty(%s.EpgEventIcon)' % li
+		pictures = [control('image', *box(0, 0, PW, 383), E('texture', '$INFO[%s.EpgEventIcon]' % li, background='true',
+		                                                   diffuse='lumen/mask_landscape.png'),
+		                    E('aspectratio', 'scale', scalediffuse='false'), use('L_FadeTime', time='200'), vis(event)),
+		            control('image', *box(0, 0, PW, 383),
+		                    E('texture', 'lumen/white.png', diffuse='lumen/mask_landscape.png', colordiffuse='14FFFFFF'),
+		                    vis('!' + event)),
+		            control('image', *box(24, 24, 96, 96), E('texture', '$INFO[%s.Icon]' % li, background='true'),
+		                    E('aspectratio', 'keep'), vis(event)),
+		            control('image', *box((PW - 200) // 2, 92, 200, 200), E('texture', '$INFO[%s.Icon]' % li, background='true'),
+		                    E('aspectratio', 'keep'), vis('!' + event))]
+	else:
+		pictures = [control('image', *box(0, 0, PW, 383), E('texture', '$VAR[L_MediaWide]', background='true',
+		                                                   diffuse='lumen/mask_landscape.png'),
+		                    E('aspectratio', 'scale', scalediffuse='false'), use('L_FadeTime', time='200'), vis(wide)),
+		            control('image', *box(0, 0, PW, 383), E('texture', '$INFO[%s.Icon]' % li, background='true'),
+		                    E('aspectratio', 'keep'), use('L_FadeTime', time='200'), vis('!' + wide))]
+	details = control('group', *box(X, T), vis('Control.IsVisible(%d) + !%s.IsParentFolder' % (id, li)),
+	                  *pictures,
 	                  label(0, 404, PW, 52, 'L_Header', 'lumen_text', '$INFO[%s.Label]' % li),
-	                  label(0, 456, PW, 36, 'L_Meta', 'lumen_text_dim', '$VAR[L_MediaFacts]'),
-	                  control('textbox', *box(0, 504, PW, 320), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                          E('label', '$INFO[%s.Plot]' % li),
+	                  label(0, 456, PW, 36, 'L_Meta', 'lumen_text_dim', facts),
+	                  control('textbox', *box(0, 504, PW, 1080 - 60 - T - 504),
+	                          E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	                          E('label', plot or '$INFO[%s.Plot]' % li),
 	                          E('autoscroll', 'true', delay='8000', time='3000', repeat='8000')))
-	return [lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(TOP + 4), height=str(R * N - 8)),
+	return [lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(T + 4), height=str(R * N - 8)),
 	        details]
 
 

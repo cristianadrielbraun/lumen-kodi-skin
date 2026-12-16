@@ -106,6 +106,12 @@ def components():
 	                      effect('slide', '60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
 	                 anim('WindowClose', effect('fade', '100', '0', '180'),
 	                      effect('slide', '0,0', '60,0', '220', tween='cubic', easing='in'), reversible='false')))
+	c.append(include('L_WinSlideLeft', E('include', 'L_WinSlideLeft_Anim', condition='!' + LITE)))
+	c.append(include('L_WinSlideLeft_Anim',
+	                 anim('WindowOpen', effect('fade', '0', '100', '240'),
+	                      effect('slide', '-60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
+	                 anim('WindowClose', effect('fade', '100', '0', '180'),
+	                      effect('slide', '0,0', '-60,0', '220', tween='cubic', easing='in'), reversible='false')))
 	# A dialog: fades in growing from a little smaller; fades out
 	c.append(include('L_DialogOpen', E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
 	c.append(include('L_DialogOpen_Anim',

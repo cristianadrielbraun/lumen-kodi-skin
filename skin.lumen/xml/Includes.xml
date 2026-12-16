@@ -12,6 +12,7 @@
 	<include file="Includes_LumenPlayer.xml" />
 	<include file="Includes_LumenPlayerParts.xml" />
 	<include file="Includes_LumenMedia.xml" />
+	<include file="Includes_LumenLibrary.xml" />
 	<include file="Includes_LumenTracks.xml" />
 	<!-- Used by the windows not yet rewritten (and it lists the other files they use) -->
 	<include file="Includes_Legacy.xml" />

@@ -416,43 +416,43 @@
 						<label>$LOCALIZE[35225]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gamevideofilter)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35233]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gamestretchmode)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35227]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gamevideorotation)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[13376]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gamevolume)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35234]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gamecontrollers)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35110]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gameports)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35226]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(gameadvancedsettings)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),games)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),games)</visible>
 					</item>
 				</content>
 			</control>

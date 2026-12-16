@@ -9,12 +9,14 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 <includes>
 	<!-- Title: the show for an episode, else the title -->
 	<variable name="L_OSDTitle">
+		<value condition="Player.HasAudio">$INFO[MusicPlayer.Title]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
 		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.ChannelName]</value>
 		<value>$INFO[VideoPlayer.Title]</value>
 	</variable>
-	<!-- Under the title: S2 · E5  •  Episode name / year  •  genres / the programme on Live TV -->
+	<!-- Under the title: S2 · E5  •  Episode name / year  •  genres / the programme on Live TV / artist  •  album -->
 	<variable name="L_OSDSub">
+		<value condition="Player.HasAudio">$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album,  •  ]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Season)">$INFO[VideoPlayer.Season,S, · ]$INFO[VideoPlayer.Episode,E,  •  ]$INFO[VideoPlayer.Title]</value>
 		<value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Title]</value>
 		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
@@ -25,7 +27,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- The plot panel: the Info button, or Info on the remote during playback -->
 	<expression name="L_OSDInfo">Window.IsActive(fullscreeninfo) | Player.ShowInfo</expression>
 	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
-	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
+	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
 
 	<!-- When the player's parts show. On the picture: video or a visualisation -->
 	<expression name="L_PlayerOnScreen">Window.IsActive(visualisation) | Window.IsActive(fullscreenvideo)</expression>

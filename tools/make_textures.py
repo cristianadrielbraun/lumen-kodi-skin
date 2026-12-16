@@ -658,6 +658,36 @@ def osd_icon(kind, size=128):
 		d.ellipse((38 * u, 38 * u, 90 * u, 90 * u), outline=white, width=w)
 		d.ellipse((60.5 * u, 49 * u, 67.5 * u, 56 * u), fill=white)
 		d.rounded_rectangle((61 * u, 61 * u, 67 * u, 79 * u), 3 * u, fill=white)
+	elif kind == 'shuffle':
+		# two crossing lines, an arrow head at the right end of each, along the line
+		w = round(6.5 * u)
+		for (x0, y0), (x1, y1) in (((38, 46), (80, 80)), ((38, 82), (80, 48))):
+			d.line((x0 * u, y0 * u, x1 * u, y1 * u), fill=white, width=w)
+			r = w / 2
+			d.ellipse((x0 * u - r, y0 * u - r, x0 * u + r, y0 * u + r), fill=white)
+			dx, dy = x1 - x0, y1 - y0
+			n = math.hypot(dx, dy)
+			dx, dy = dx / n, dy / n
+			tip = (x1 + dx * 12, y1 + dy * 12)
+			side = (-dy * 10, dx * 10)
+			d.polygon([(tip[0] * u, tip[1] * u), ((x1 + side[0]) * u, (y1 + side[1]) * u),
+			           ((x1 - side[0]) * u, (y1 - side[1]) * u)], fill=white)
+	elif kind in ('repeat', 'repeat1'):
+		# a loop: a rounded rectangle open at the top right, an arrow head there
+		w = round(6 * u)
+		d.rounded_rectangle((38 * u, 46 * u, 90 * u, 84 * u), 14 * u, outline=white, width=w)
+		d.rectangle((66 * u, 40 * u, 80 * u, 52 * u), fill=(0, 0, 0, 0))
+		d.polygon([(64 * u, 37 * u), (64 * u, 55 * u), (76 * u, 46 * u)], fill=white)
+		if kind == 'repeat1':
+			from PIL import ImageFont
+			font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), round(24 * u))
+			d.text((64 * u, 66 * u), '1', font=font, fill=white, anchor='mm')
+	elif kind == 'lock':
+		w = round(6 * u)
+		d.arc((50 * u, 38 * u, 78 * u, 66 * u), 180, 360, fill=white, width=w)
+		d.line((50 * u + w / 2, 52 * u, 50 * u + w / 2, 60 * u), fill=white, width=w)
+		d.line((78 * u - w / 2, 52 * u, 78 * u - w / 2, 60 * u), fill=white, width=w)
+		d.rounded_rectangle((42 * u, 58 * u, 86 * u, 90 * u), 6 * u, fill=white)
 	elif kind == 'settings':
 		r_out, r_in, teeth, c = 27 * u, 20 * u, 8, 64 * u
 		pts = []
@@ -780,18 +810,27 @@ def generate(shape):
 	# Card masks match card sizes exactly so the corner radius is not stretched.
 	save(rounded(220, 330, 16), 'mask_poster.png')
 	save(rounded(400, 225, 16), 'mask_landscape.png')
+	save(rounded(240, 240, 16), 'mask_square.png')  # albums, games, channel logos (Icons view, phase 6)
 	save(rounded(800, 450, 16), 'mask_backdrop.png')
 	picture, mirror = backdrop_masks()
 	save(picture, 'bd_small_mask.png')
 	save(mirror, 'bd_small_top.png')  # Backdrop size: Card (Includes_Lumen.xml: L_Backdrop)
 	save(shadow(220, 330, 16, 40, 18, 170), 'shadow_poster.png')
 	save(shadow(400, 225, 16, 40, 18, 170), 'shadow_landscape.png')
+	save(shadow(240, 240, 16, 40, 18, 170), 'shadow_square.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
 	progress_steps(640, 10, 'prog')
 	save(badge_check(36), 'badge_check.png')
 	save(ring(240, 350, around(16, 10), 4, exact=True), 'ring_poster.png')
 	save(ring(420, 245, around(16, 10), 4, exact=True), 'ring_landscape.png')
+	save(ring(260, 260, around(16, 10), 4, exact=True), 'ring_square.png')
+	# the guide's progress indicator (epggrid progresstexture, border="0,0,8,0"): drawn from the grid's left edge to
+	# now; a faint tint over what has passed and a line at now
+	now = Image.new('RGBA', (32, 8), (255, 255, 255, 14))
+	now.paste((255, 255, 255, 255), (28, 0, 31, 8))
+	now.paste((0, 0, 0, 0), (31, 0, 32, 8))
+	save(now, 'epg_now.png')
 	# Kodi dialog buttons (9-slice, border="44"): a pill with 12 px of transparent padding all round, the room
 	# Estuary's dialogbutton textures had (dialog button lists stack them with negative gaps)
 	pad = Image.new('RGBA', (88, 88), (0, 0, 0, 0))
@@ -864,7 +903,8 @@ def generate(shape):
 	save(rounded(24, 8, 4), 'osd_track.png')
 	save(nib(40, 22, 150), 'osd_nib.png')
 	save(nib(40, 32, 170), 'osd_nib_big.png')
-	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs', 'subsdl', 'audio', 'info', 'settings', 'skip'):
+	for kind in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs', 'subsdl', 'audio', 'info', 'settings', 'skip',
+	             'shuffle', 'repeat', 'repeat1', 'lock'):
 		save(osd_icon(kind), 'osd_%s.png' % kind)
 	for level in (0, 1, 2, 'mute'):
 		save(volume_icon(level), 'vol_%s.png' % level)

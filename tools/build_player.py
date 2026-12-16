@@ -42,6 +42,43 @@ def chain(buttons):
 	return out
 
 
+def play_pause_disc(id=613):
+	"""The round play / pause button: the play icon while paused (or winding), pause while playing."""
+	return control('radiobutton', *box(None, None, 64, 64), E('label', ''), E('font', ''),
+	               E('texturefocus', 'lumen/disc.png', colordiffuse='FFFFFFFF'),
+	               E('texturenofocus', 'lumen/disc.png', colordiffuse='40FFFFFF'),
+	               *[E('textureradio%s%s' % (state, f), 'lumen/osd_%s.png' % icon,
+	                   colordiffuse='FF141418' if f == 'focus' else None)
+	                 for state, icon in (('on', 'play'), ('off', 'pause')) for f in ('focus', 'nofocus')],
+	               E('radioposx', 1), E('radioposy', 1), E('radiowidth', 62), E('radioheight', 62),
+	               E('selected', 'Player.Paused | Player.Forwarding | Player.Rewinding'),
+	               E('onclick', 'PlayerControl(Play)'), vis('Player.PauseEnabled'), id=id)
+
+
+def scrub_bar(down=610):
+	"""The seek bar as a control of the OSD: a button over DialogSeekBar's bar (691, nothing drawn) and a bigger dot
+	over its dot while it has the focus. Left and right skip, OK plays or pauses; down goes to control `down`."""
+	def scrub_dot(info, action, live):
+		# the same span as DialogSeekBar's dot (slider 401: x 80, 1760 wide, its top 872 - 16) so the two sit on one
+		# spot: Kodi centres a nib at left + share played x width (GUISliderControl.cpp), both nibs 40 x 40
+		return control('slider', *box(80, 856, 1760, 40),
+		               E('texturesliderbar', 'lumen/osd_nib_big.png', colordiffuse='00FFFFFF'),
+		               E('textureslidernib', 'lumen/osd_nib_big.png'), E('textureslidernibfocus', 'lumen/osd_nib_big.png'),
+		               E('info', info), E('action', action), E('onup', 'noop'), E('ondown', down),
+		               vis('Control.HasFocus(691) + %s%s' % ('' if live else '!', LIVE)))
+	scrub = control('group', vis('Player.SeekEnabled'),
+	                Comment('the bar as a button: nothing drawn, the dot above shows it has the focus'),
+	                control('button', *box(80, 856, 1760, 40), E('texturenofocus'), E('texturefocus'), E('label', ''),
+	                        E('onfocus', 'SetProperty(lumen.osd.scrub,1,home)'), E('onunfocus', 'ClearProperty(lumen.osd.scrub,home)'),
+	                        E('onclick', 'PlayerControl(Play)'),
+	                        E('onleft', 'StepBack'), E('ondown', down), E('onup', 'noop'),
+	                        Comment('paused, right steps one frame'),
+	                        *nav('onright', ('PlayerControl(FrameAdvance(1))', 'Player.Paused'), ('StepForward', '!Player.Paused')),
+	                        id=691),
+	                scrub_dot('Player.Seekbar', 'seek', False), scrub_dot('PVR.TimeShiftSeekbar', 'pvr.seek', True), id=690)
+	return scrub
+
+
 # --- VideoOSD.xml --------------------------------------------------------------------------------------------------
 
 def video_osd():
@@ -67,15 +104,7 @@ def video_osd():
 	# past the right end of the left row: the first button of the right row; past its right end: back to the start
 	into_right, into_left = chain(right)[0], chain(left)[0]
 	# past the left end of the left row: Settings (always there); of the right row: record, else stop
-	play_pause = control('radiobutton', *box(None, None, 64, 64), E('label', ''), E('font', ''),
-	                     E('texturefocus', 'lumen/disc.png', colordiffuse='FFFFFFFF'),
-	                     E('texturenofocus', 'lumen/disc.png', colordiffuse='40FFFFFF'),
-	                     *[E('textureradio%s%s' % (state, f), 'lumen/osd_%s.png' % icon,
-	                         colordiffuse='FF141418' if f == 'focus' else None)
-	                       for state, icon in (('on', 'play'), ('off', 'pause')) for f in ('focus', 'nofocus')],
-	                     E('radioposx', 1), E('radioposy', 1), E('radiowidth', 62), E('radioheight', 62),
-	                     E('selected', 'Player.Paused | Player.Forwarding | Player.Rewinding'),
-	                     E('onclick', 'PlayerControl(Play)'), vis('Player.PauseEnabled'), id=613)
+	play_pause = play_pause_disc()
 	record = control('radiobutton', *box(None, None, 64, 64), E('label', ''), E('font', ''),
 	                 E('texturefocus', 'lumen/disc.png', colordiffuse='FFFFFFFF'),
 	                 E('texturenofocus', 'lumen/disc.png', colordiffuse='40FFFFFF'),
@@ -122,24 +151,7 @@ def video_osd():
 	                 disc(634, 'osd_settings', *menu('osd')),
 	                 id=620)
 
-	def scrub_dot(info, action, live):
-		# the same span as DialogSeekBar's dot (slider 401: x 80, 1760 wide, its top 872 - 16) so the two sit on one
-		# spot: Kodi centres a nib at left + share played x width (GUISliderControl.cpp), both nibs 40 x 40
-		return control('slider', *box(80, 856, 1760, 40),
-		               E('texturesliderbar', 'lumen/osd_nib_big.png', colordiffuse='00FFFFFF'),
-		               E('textureslidernib', 'lumen/osd_nib_big.png'), E('textureslidernibfocus', 'lumen/osd_nib_big.png'),
-		               E('info', info), E('action', action), E('onup', 'noop'), E('ondown', 610),
-		               vis('Control.HasFocus(691) + %s%s' % ('' if live else '!', LIVE)))
-	scrub = control('group', vis('Player.SeekEnabled'),
-	                Comment('the bar as a button: nothing drawn, the dot above shows it has the focus'),
-	                control('button', *box(80, 856, 1760, 40), E('texturenofocus'), E('texturefocus'), E('label', ''),
-	                        E('onfocus', 'SetProperty(lumen.osd.scrub,1,home)'), E('onunfocus', 'ClearProperty(lumen.osd.scrub,home)'),
-	                        E('onclick', 'PlayerControl(Play)'),
-	                        E('onleft', 'StepBack'), E('ondown', 610), E('onup', 'noop'),
-	                        Comment('paused, right steps one frame'),
-	                        *nav('onright', ('PlayerControl(FrameAdvance(1))', 'Player.Paused'), ('StepForward', '!Player.Paused')),
-	                        id=691),
-	                scrub_dot('Player.Seekbar', 'seek', False), scrub_dot('PVR.TimeShiftSeekbar', 'pvr.seek', True), id=690)
+	scrub = scrub_bar()
 	return E('window',
 	         E('defaultcontrol', 613, always='true'),
 	         E('onload', 'SetFocus(616)', condition='!Player.PauseEnabled'),

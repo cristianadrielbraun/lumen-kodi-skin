@@ -303,7 +303,7 @@
 				<left>0</left>
 				<top>504</top>
 				<width>680</width>
-				<height>320</height>
+				<height>336</height>
 				<font>L_Plot</font>
 				<textcolor>lumen_text_dim</textcolor>
 				<label>$INFO[Container(50).ListItem.Plot]</label>

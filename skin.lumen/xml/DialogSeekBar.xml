@@ -35,7 +35,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 			</control>
 
 			<control type="group">
-				<animation effect="slide" start="0,0" end="0,96" time="300" tween="cubic" easing="out" condition="!Window.IsVisible(videoosd)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="0,96" time="300" tween="cubic" easing="out" condition="!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)">Conditional</animation>
 				<!-- Title, details and plot -->
 				<control type="group">
 					<left>80</left>
