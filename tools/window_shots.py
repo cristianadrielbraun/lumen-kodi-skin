@@ -147,7 +147,7 @@ SHOTS = {
 		win('libexportsettings'),
 		win('profilesettings'),
 		win('locksettings'),
-		*[win('custom %d' % i, str(i)) for i in (1100, 1101, 1102, 1104, 1107, 1109, 1150, 1151, 1153, 1154, 1155)],
+		*[win('custom %d' % i, str(i)) for i in (1102, 1104, 1109, 1150, 1151, 1153, 1154, 1155)],
 		*[('script %s' % x, x, [py('script_window("%s")' % x)]) for x in
 		  ('script-lumen-sources.xml', 'script-lumen-subtitles.xml', 'script-lumen-skip.xml', 'script-lumen-upnext.xml',
 		   'progress_media.xml')],
@@ -169,6 +169,9 @@ SHOTS = {
 		('sliderdialog', 'sliderdialog', [b('Action(audiodelay)')]),
 		('volumebar (playing)', 'volumebar', [b('Action(volumedown)'), ('sleep', 0.3), b('Action(volumeup)')]),
 		*[win('custom %d' % i, str(i)) for i in (1103, 1110, 1109)],
+		# the OSD's settings menu, as VideoOSD and GameOSD open it
+		*[('custom 1101 (%s)' % c, '1101', [b('SetProperty(settingslist_content,%s,home)' % c),
+		   b('SetProperty(settingslist_header,Settings,home)'), b('ActivateWindow(1101)')]) for c in ('osd', '3d', 'games')],
 	],
 	'music player': [
 		win('visualisation'),

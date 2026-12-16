@@ -4,6 +4,7 @@
 	<!-- Lumen -->
 	<include file="Includes_LumenCore.xml" />
 	<include file="Includes_LumenDialogs.xml" />
+	<include file="Includes_LumenPages.xml" />
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenSlots.xml" />
 	<include file="Includes_LumenSettings.xml" />

@@ -1,0 +1,453 @@
+"""Generates Kodi's settings and add-on windows (rewrite phase 3) from Lumen's components: the settings hub, the
+settings pages and dialogs, profiles, system information, screen calibration, the event log, the add-on browser and
+add-on information, and the player's settings menu (Custom_1101). Run: python3 tools/build_pages.py
+
+Like build_dialogs.py (whose helpers it uses), every window is written from Kodi's interface: its XML file name and
+the control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
+(github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; the ids are the same in both).
+
+The settings pages follow Lumen's own settings page (build_settings.py: SkinSettings.xml): categories as pills on the
+left, the rows on the right in the same 1300 px column, the focused setting's help under them.
+"""
+from build_dialogs import (E, Comment, write, control, box, include, use, vis, label, image, pill, heading, nav,
+                           dialog, button, pill_button, buttons_row, fitted, counts, rows, row_list, LITE,
+                           SCREEN_W, SCREEN_H)
+
+ROW = 76  # a setting's row (SkinSettings: the same)
+# An on/off row's label2: blank, as wide as the switch. Kodi draws a radiobutton's label across the whole row, over the
+# switch; a label2 makes it shorten the label where the two would meet (CGUIButtonControl::ProcessText).
+SWITCH_ROOM = '\u2003' * 3
+CAT_ROW = 72  # a category's pill, 8 px apart (SkinSettings: 80 per row)
+
+
+# --- Settings controls: the templates Kodi copies for each setting ------------------------------------------------
+
+def row_look(width, height=ROW):
+	"""A settings row: the label on the left, its value (label2) on the right, a white pill when focused."""
+	return [E('width', width), E('height', height), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
+	        E('focusedcolor', 'lumen_focus_text'), E('disabledcolor', 'lumen_disabled'), E('aligny', 'center'),
+	        E('textoffsetx', 36), E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus'),
+	        E('texturenofocus')]
+
+
+def setting_templates(width):
+	"""The controls CGUIDialogSettingsBase (xbmc/settings/dialogs/GUIDialogSettingsBase.cpp) copies into grouplist 5,
+	one per setting: 7 button, 8 radiobutton, 9 spincontrolex, 11 separator, 12 edit, 13 sliderex (settings slider),
+	14 group title, 15 colorbutton. Kodi hides the templates and sets each copy's width to the grouplist's."""
+	switch = []
+	for state in ('on', 'off'):
+		for when, colour in (('focus', 'lumen_focus_text'), ('nofocus', 'lumen_text'), ('disabled', 'lumen_disabled')):
+			switch.append(E('textureradio%s%s' % (state, when), 'lumen/switch_%s.png' % state, colordiffuse=colour))
+	arrows = []
+	for kind, name in (('up', 'spin_right'), ('down', 'spin_left')):
+		arrows += [E('texture%s' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_text_dim'),
+		           E('texture%sfocus' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_focus_text'),
+		           E('texture%sdisabled' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_disabled')]
+	return [
+		control('button', *row_look(width), id=7),
+		control('radiobutton', *row_look(width), *switch, E('radioposx', width - 36 - 72), E('radioposy', (ROW - 40) // 2),
+		        E('radiowidth', 72), E('radioheight', 40), E('label2', SWITCH_ROOM), id=8),
+		control('spincontrolex', *row_look(width), *arrows, E('spinwidth', 40), E('spinheight', 40), E('spinposx', 24), id=9),
+		control('image', E('width', width), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), id=11),
+		control('edit', *row_look(width), id=12),
+		control('sliderex', *row_look(width), E('sliderwidth', 360), E('sliderheight', 40),
+		        E('texturesliderbar', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='FF6E6E76'),
+		        E('texturesliderbardisabled', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='lumen_disabled'),
+		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),
+		        E('textureslidernibfocus', 'lumen/osd_nib.png', colordiffuse='lumen_focus_text'), id=13),
+		control('label', E('width', width), E('height', 60), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
+		        E('aligny', 'bottom'), E('textoffsetx', 36), id=14),
+		control('colorbutton', *row_look(width), E('colorwidth', 40), E('colorheight', 40), E('colorposx', width - 36 - 40),
+		        E('colorposy', (ROW - 40) // 2), E('texturecolormask', 'lumen/swatch.png'),
+		        E('texturecolordisabledmask', 'lumen/swatch.png', colordiffuse='lumen_disabled'), id=15),
+	]
+
+
+def category_template(width):
+	"""Button 10: Kodi copies it into grouplist 3, one per category (ids from -200). While the focus is on the rows,
+	Kodi keeps the current category's copy drawn as focused, at half alpha (CGUIDialogSettingsBase::DoProcess): the
+	colours below then make it a soft pill with light text, as on Lumen's settings page."""
+	return control('button', E('width', width), E('height', CAT_ROW), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
+	               E('focusedcolor', '$VAR[L_CategoryText]'), E('disabledcolor', 'lumen_disabled'), E('aligny', 'center'),
+	               E('textoffsetx', 36),
+	               E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='$VAR[L_CategoryPill]'),
+	               E('texturenofocus'), id=10)
+
+
+def category_vars():
+	return [E('variable', E('value', 'lumen_focus', condition='ControlGroup(3).HasFocus()'), E('value', '3DFFFFFF'),
+	          name='L_CategoryPill'),
+	        E('variable', E('value', 'lumen_focus_text', condition='ControlGroup(3).HasFocus()'), E('value', 'lumen_text'),
+	          name='L_CategoryText')]
+
+
+def help_text(id, x, y, w, h):
+	return control('textbox', *box(x, y, w, h), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), id=id)
+
+
+def page(*controls, title=None, title_id=None, default=None, more=(), kind='window'):
+	"""A Lumen page: the dark background, the title at the top left, the clock at the top right."""
+	t = label(80, 52, 1200, 64, 'L_PageTitle', 'lumen_text', title, title_id)
+	return E('window', E('defaultcontrol', default, always='true') if default is not None else None,
+	         E('include', 'L_PageOpen'), *more,
+	         E('controls', E('include', 'L_PageBackground'), t, E('include', 'L_PageClock'), *controls), type=kind)
+
+
+def side_button(id, text=None, *more, width=400):
+	"""A pill row in a page's left column (as SkinSettings' categories)."""
+	return control('button', *row_look(width, CAT_ROW), E('label', text) if text else None, *more, id=id)
+
+
+def side_toggle(id, text=None, *more, width=400, back=None, height=CAT_ROW):
+	switch = []
+	for state in ('on', 'off'):
+		for when, colour in (('focus', 'lumen_focus_text'), ('nofocus', 'lumen_text'), ('disabled', 'lumen_disabled')):
+			switch.append(E('textureradio%s%s' % (state, when), 'lumen/switch_%s.png' % state, colordiffuse=colour))
+	look = row_look(width, height)
+	if back:  # a pill also when not focused (beside pill buttons)
+		look = [E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse=back) if x.tag == 'texturenofocus' else
+		        E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus') if x.tag == 'texturefocus' else x
+		        for x in look]
+	return control('radiobutton', *look, *switch, E('radioposx', width - 36 - 72),
+	               E('radioposy', (height - 40) // 2), E('radiowidth', 72), E('radioheight', 40),
+	               E('label', text) if text else None, E('label2', SWITCH_ROOM), *more, id=id)
+
+
+# --- Settings.xml: the hub ----------------------------------------------------------------------------------------
+
+def settings_hub():
+	"""Settings.xml (WINDOW_SETTINGS_MENU, 10004): Kodi drives no control in it (xbmc/settings/windows/
+	GUIWindowSettings.cpp); the skin links to the settings sections and the windows next to them. Lumen: a grid of
+	tiles with line icons."""
+	tiles = [(14200, 'play', 'playersettings'), (14211, 'folder', 'mediasettings'), (14206, 'sliders', 'interfacesettings'),
+	         (13000, 'chip', 'systemsettings'), (14036, 'network', 'servicesettings'), (14204, 'tv', 'pvrsettings'),
+	         (15016, 'gamepad', 'gamesettings'), (13200, 'user', 'profiles'), (24001, 'box', 'addonbrowser'),
+	         (130, 'info', 'systeminfo'), (10050, 'log', 'eventlog', 'System.GetBool(eventlog.enabled)'),
+	         (744, 'files', 'filemanager'), (31905, 'sun', 'skinsettings')]
+	items = [E('item', E('label', '$LOCALIZE[%d]' % t[0]), E('icon', 'lumen/set_%s.png' % t[1]),
+	           E('onclick', 'ActivateWindow(%s)' % t[2]), vis(t[3] if len(t) > 3 else None)) for t in tiles]
+	TW, TH, GAP, COLS = 300, 210, 24, 5
+	x = (SCREEN_W - COLS * TW - (COLS - 1) * GAP) // 2
+
+	def tile(on):
+		return [image(0, 0, TW, TH, 'lumen/panel.png', 'lumen_focus' if on else 'lumen_panel', '32'),
+		        image((TW - 80) // 2, 40, 80, 80, '$INFO[ListItem.Icon]', 'lumen_focus_text' if on else 'DDFFFFFF'),
+		        label(16, 132, TW - 32, 64, 'L_MenuFocus' if on else 'L_Menu', 'lumen_focus_text' if on else 'lumen_text',
+		              '$INFO[ListItem.Label]', None, 'center')]
+
+	grid = control('panel', *box(x, 200, COLS * (TW + GAP), 3 * (TH + GAP)), E('orientation', 'vertical'),
+	               E('scrolltime', 200), E('itemlayout', *tile(False), width=TW + GAP, height=TH + GAP),
+	               E('focusedlayout', *tile(True), width=TW + GAP, height=TH + GAP), E('content', *items), id=9000)
+	return page(grid, title='$LOCALIZE[5]', default=9000)
+
+
+# --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
+
+def settings_category():
+	"""SettingsCategory.xml (Kodi's settings sections: System, Services, PVR, Player, Media, Interface, Games;
+	xbmc/settings/windows/GUIWindowSettingsCategory.cpp on CGUIDialogSettingsBase): 2 heading, grouplist 3 the
+	categories (template button 10), grouplist 5 the settings (templates 7-15), 6 description, 20 the settings level
+	button (Kodi sets its label). Lumen: laid out as Lumen's own settings page."""
+	return page(
+		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3), id=3),
+		button(20, 80, 960, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
+		control('grouplist', *box(540, 160, 1300, 720), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
+		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
+		use('L_ScrollBar', left='1868', top='160', height='720'),
+		help_text(6, 576, 912, 1228, 120),
+		category_template(400), *setting_templates(1300),
+		title_id=2)
+
+
+# --- DialogSettings.xml: the settings dialogs ------------------------------------------------------------------------
+
+SHEET_X, SHEET_W = 1096, 800
+
+
+def dialog_settings():
+	"""DialogSettings.xml: the settings dialogs Kodi builds on CGUIDialogSettingsBase (WindowIDs.dox: the player's
+	video, audio, subtitle and colour settings, content, profile, lock, library export, network, peripherals, PVR
+	timers and recordings, media filter, info providers). 2 heading, grouplist 5 (templates 7-15), 6 description, 28
+	OK, 29 Cancel, 30 a third button: Kodi labels or hides those three per dialog. Lumen: a sheet on the right, over the
+	video during playback (no dim then), the buttons at the foot."""
+	x, w = SHEET_X, SHEET_W
+	inner = w - 48
+	return E('window', E('include', 'L_WinSlideRight'),
+	         E('controls',
+	           control('group', vis('!Player.HasVideo'), E('include', 'L_Dim')),
+	           use('L_Panel', left=str(x), top='24', width=str(w), height='1032'),
+	           heading(x + 48, 64, w - 96, 2),
+	           control('grouplist', *box(x + 24, 132, inner, 720), E('itemgap', 4), E('pagecontrol', 60),
+	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5),
+	           use('L_ScrollBar', left=str(x + w - 20), top='136', height='712'),
+	           help_text(6, x + 60, 870, w - 120, 76),
+	           buttons_row(9001, x + 48, 960, w - 96, [28, 29, 30], E('onup', 5), E('ondown', 5)),
+	           *setting_templates(inner)),
+	         type='dialog')
+
+
+def dialog_addon_settings():
+	"""DialogAddonSettings.xml: an add-on's settings, and a game's advanced settings (WINDOW_DIALOG_ADDON_SETTINGS,
+	WINDOW_DIALOG_GAME_ADVANCED_SETTINGS; xbmc/addons/gui/GUIDialogAddonSettings.cpp): CGUIDialogSettingsBase's ids
+	with categories (grouplist 3, template 10), 20 the settings level, 28 OK, 29 Cancel, 30 Defaults (Kodi labels
+	them). Lumen: a large panel laid out as Lumen's settings page."""
+	X, Y, W, H = 120, 70, 1680, 940
+	return dialog(
+		use('L_Panel', left=str(X), top=str(Y), width=str(W), height=str(H)),
+		heading(X + 64, Y + 44, 620, 2),
+		buttons_row(9001, X + 700, Y + 34, W - 764, [28, 29, 30], E('ondown', 5), E('onleft', 3)),
+		control('grouplist', *box(X + 40, Y + 130, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20),
+		        E('onup', 9001), id=3),
+		button(20, X + 40, Y + H - 104, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
+		control('grouplist', *box(X + 480, Y + 130, W - 544, 640), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
+		        E('onright', 60), E('onup', 9001), E('ondown', 9001), id=5),
+		use('L_ScrollBar', left=str(X + W - 40), top=str(Y + 134), height='632'),
+		help_text(6, X + 516, Y + H - 140, W - 600, 100),
+		category_template(400), *setting_templates(W - 544),
+		opening='L_DialogOpen')
+
+
+# --- SettingsProfile.xml ---------------------------------------------------------------------------------------------
+
+def settings_profile():
+	"""SettingsProfile.xml (WINDOW_SETTINGS_PROFILES; xbmc/profiles/windows/GUIWindowSettingsProfile.cpp): list 2 the
+	profiles (label, label2 the last login, the picture; the last item adds one), 4 the login screen (Kodi selects it),
+	5 auto login (Kodi asks which). Lumen: the profiles as rows, the two options on the right."""
+	return page(
+		row_list(2, 80, 160, 960, 112, 7, 'detailed', E('onright', 9000)),
+		control('grouplist', *box(1100, 160, 740, 400), E('itemgap', 8), E('onleft', 2),
+		        side_toggle(4, '$LOCALIZE[20096]', width=740),
+		        side_button(5, '$LOCALIZE[33084]', E('label2', '$INFO[System.ProfileAutoLogin]'), width=740), id=9000),
+		title='$LOCALIZE[13200]', default=2)
+
+
+# --- SettingsSystemInfo.xml --------------------------------------------------------------------------------------------
+
+def settings_system_info():
+	"""SettingsSystemInfo.xml (WINDOW_SYSTEM_INFORMATION; xbmc/windows/GUIWindowSystemInfo.cpp): buttons 94-101 the
+	sections (Kodi switches on focus; 99 disabled without PVR), 40 the section's title, labels 2-13 its lines, 30 the
+	privacy policy (textbox), group 102 the thank-you page (multiimage 103 left out), group 104 the usage bars (hidden
+	on the thank-you page), 52 Kodi's version, 53 its build date."""
+	sections = [(95, 20037), (94, 13277), (96, 13279), (97, 13280), (98, 13281), (99, 19191), (100, 12389), (101, 12396)]
+	lines = [label(540, 232 + i * 54, 1300, 54, 'L_Menu', 'lumen_text', None, 2 + i) for i in range(12)]
+	return page(
+		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 60),
+		        *[side_button(i, '$LOCALIZE[%d]' % s) for i, s in sections], id=9000),
+		label(540, 160, 1300, 56, 'L_Header', 'lumen_text', None, 40),
+		*lines,
+		control('textbox', *box(540, 232, 1260, 620), E('font', 'L_Meta'), E('textcolor', 'lumen_text'),
+		        E('pagecontrol', 60), id=30),
+		control('group', label(540, 232, 1300, 56, 'L_Header', 'lumen_text', '$LOCALIZE[12398]'),
+		        control('textbox', *box(540, 300, 1100, 200), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+		                E('label', '$LOCALIZE[12397]')), id=102),
+		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', left='1840', top='232', height='620')),
+		control('group', *box(540, 900, 1300, 120),
+		        label(0, 0, 1300, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[158]: $INFO[System.FreeMemory]  ·  $INFO[System.Memory(used.percent)]'),
+		        control('progress', *box(0, 48, 1300, 10), E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
+		                E('midtexture', 'lumen/bar.png', border='5', colordiffuse='lumen_focus'),
+		                E('info', 'System.Memory(used.percent)')),
+		        label(0, 70, 1300, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[13271] $INFO[System.CPUUsage]'), id=104),
+		label(80, 960, 400, 36, 'L_Small', 'lumen_text_dim', None, 52),
+		label(80, 996, 400, 36, 'L_Small', 'lumen_text_dim', None, 53),
+		title='$LOCALIZE[10007]', default=95)
+
+
+# --- SettingsScreenCalibration.xml ---------------------------------------------------------------------------------------
+
+def screen_calibration():
+	"""SettingsScreenCalibration.xml (WINDOW_SCREEN_CALIBRATION; xbmc/settings/windows/
+	GUIWindowSettingsScreenCalibration.cpp): movers 8 (top left corner), 9 (bottom right), 10 (subtitle line), resize 11
+	(pixel ratio: a circle that should look round), mover 12 (reset; Kodi places it), video 20 (shown during
+	playback), labels 2 (resolution), 3 (what is being set), 4 (its value). Kodi moves the focus between them."""
+	def mover(id, x, y, w, h, tex, kind='mover'):
+		return control(kind, *box(x, y, w, h), E('texturefocus', 'lumen/%s' % tex, colordiffuse='lumen_focus'),
+		               E('texturenofocus', 'lumen/%s' % tex, colordiffuse='66FFFFFF'), id=id)
+	return E('window', E('defaultcontrol', 8),
+	         E('controls',
+	           image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000'),
+	           control('videowindow', *box(0, 0, SCREEN_W, SCREEN_H), id=20),
+	           control('group', *box(460, 96, 1000, 160),
+	                   label(0, 0, 1000, 56, 'L_Header', 'lumen_text', None, 3, 'center'),
+	                   label(0, 60, 1000, 44, 'L_Menu', 'lumen_text_dim', None, 4, 'center'),
+	                   label(0, 112, 1000, 40, 'L_Small', 'lumen_text_dim', None, 2, 'center')),
+	           mover(11, 810, 390, 300, 300, 'calib_ratio.png', 'resize'),
+	           mover(8, 0, 0, 120, 120, 'calib_tl.png'),
+	           mover(9, SCREEN_W - 120, SCREEN_H - 120, 120, 120, 'calib_br.png'),
+	           mover(10, 0, SCREEN_H - 120, SCREEN_W, 16, 'calib_sub.png'),
+	           mover(12, 140, 140, 64, 64, 'menu_reload.png')),
+	         type='window')
+
+
+# --- EventLog.xml ------------------------------------------------------------------------------------------------------
+
+def event_log():
+	"""EventLog.xml (WINDOW_EVENT_LOG, a media window; xbmc/events/windows/GUIWindowEventLog.cpp): 20 clear, 21 the
+	level (Kodi labels it), 22 show higher levels (Kodi labels and selects it), 3 sort by (CGUIMediaWindow), list 50;
+	items carry Property(Event.Level) and Property(Event.Description), label2 the date. Lumen: the options on the left,
+	the events as rows."""
+	W = 1260
+	has = 'Control.HasFocus(50)'
+
+	def content(on):
+		text = 'lumen_focus_text' if on else 'lumen_text'
+		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
+		return [control('group', vis('!ListItem.IsParentFolder'),
+		                image(20, 20, 72, 72, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		                label(116, 14, W - 460, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
+		                label(W - 340, 14, 312, 44, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
+		                label(116, 56, W - 144, 40, 'L_Meta', dim, '$INFO[ListItem.Property(Event.Description)]'))]
+	events = control('list', *box(580, 160, W, 112 * 7), E('orientation', 'vertical'), E('onleft', 9000),
+	                 E('scrolltime', 200, tween='cubic', easing='out'),
+	                 E('itemlayout', *content(False), height=112, width=W),
+	                 E('focusedlayout', pill(0, 4, W, 104, 'lumen_focus', has + ' + !ListItem.IsParentFolder'),
+	                   pill(0, 4, W, 104, 'lumen_soft', '!' + has + ' + !ListItem.IsParentFolder'),
+	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
+	                   label(0, 4, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center', vis('ListItem.IsParentFolder')),
+	                   height=112, width=W), id=50)
+	# An empty log holds only Kodi's '..' item, which keeps the focus: it reads 'Empty list'
+	return page(
+		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
+		        side_button(21, width=460), side_toggle(22, width=460), side_button(3, width=460), side_button(20, '$LOCALIZE[192]', width=460), id=9000),
+		events,
+		title='$LOCALIZE[10050]', default=50, more=(E('views', '50'),))
+
+
+# --- AddonBrowser.xml ---------------------------------------------------------------------------------------------------
+
+def addon_browser():
+	"""AddonBrowser.xml (WINDOW_ADDON_BROWSER, a media window; xbmc/addons/gui/GUIWindowAddonBrowser.cpp): 5 settings,
+	7 hide foreign, 8 hide incompatible (Kodi selects them), 9 check for updates, 3 sort by (CGUIMediaWindow), list 50
+	the folders and add-ons. Lumen: options on the left, rows with the add-on's icon, name, summary and version."""
+	W = 1260
+	has = 'Control.HasFocus(50)'
+
+	def content(on):
+		text = 'lumen_focus_text' if on else 'lumen_text'
+		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
+		one = 'String.IsEmpty(ListItem.AddonSummary)'
+		return [image(20, 16, 72, 72, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(one)),
+		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
+		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),
+		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right')]
+	addons = control('list', *box(580, 160, W, 104 * 8), E('orientation', 'vertical'), E('onleft', 9000),
+	                 E('scrolltime', 200, tween='cubic', easing='out'),
+	                 E('itemlayout', *content(False), height=104, width=W),
+	                 E('focusedlayout', pill(0, 4, W, 96, 'lumen_focus', has), pill(0, 4, W, 96, 'lumen_soft', '!' + has),
+	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
+	                   height=104, width=W), id=50)
+	return page(
+		label(80, 108, 1200, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Container.FolderName]'),
+		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
+		        side_button(9, '$LOCALIZE[24034]', width=460), side_toggle(7, '$LOCALIZE[25001]', width=460), side_toggle(8, '$LOCALIZE[24999]', width=460),
+		        side_button(3, width=460), side_button(5, '$LOCALIZE[5]', width=460), id=9000),
+		addons,
+		label(580, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
+		      vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')),
+		title='$LOCALIZE[24001]', default=50, more=(E('views', '50'),))
+
+
+# --- DialogAddonInfo.xml -------------------------------------------------------------------------------------------------
+
+def dialog_addon_info():
+	"""DialogAddonInfo.xml (WINDOW_DIALOG_ADDON_INFO; xbmc/addons/gui/GUIDialogAddonInfo.cpp): 6 install / update /
+	uninstall, 7 enable / disable, 12 open / run / use (Kodi labels those three), 8 update and 14 versions (Kodi shows
+	one), 9 configure, 10 dependencies, 13 auto-update (Kodi labels and selects it), list 50 the screenshots; the add-on
+	is ListItem.*. Lumen: the icon, name and text on a panel, details on the right, buttons at the foot."""
+	X, Y, W, H = 140, 80, 1640, 920
+	key = lambda text, info: control('group', *box(0, 0, 360, 84), vis('!String.IsEmpty(%s)' % info),
+	                                 label(0, 0, 360, 32, 'L_Small', 'lumen_text_dim', text),
+	                                 label(0, 32, 360, 40, 'L_Meta', 'lumen_text', '$INFO[%s]' % info))
+	details = control('grouplist', *box(X + W - 424, Y + 64, 360, 560), E('itemgap', 0), E('usecontrolcoords', 'true'),
+	                  key('$LOCALIZE[467]', 'ListItem.AddonType'),
+	                  key('$LOCALIZE[24011]', 'ListItem.AddonOrigin'),
+	                  key('$LOCALIZE[553]', 'ListItem.AddonSize'),
+	                  key('$LOCALIZE[35257]', 'ListItem.AddonInstallDate'),
+	                  key('$LOCALIZE[12014]', 'ListItem.AddonLastUpdated'),
+	                  key('$LOCALIZE[12012]', 'ListItem.AddonLastUsed'))
+	shots = control('fixedlist', *box(X + 64, Y + 560, W - 560, 162), E('orientation', 'horizontal'),
+	                E('focusposition', 0), E('movement', 3), E('onup', 9000), E('ondown', 9000),
+	                E('visible', 'Integer.IsGreater(Container(50).NumItems,0)'),
+	                E('itemlayout', image(0, 0, 288, 162, '$INFO[ListItem.Thumb]', None, None, None, E('aspectratio', 'scale')),
+	                  width=304, height=162),
+	                E('focusedlayout', image(0, 0, 288, 162, '$INFO[ListItem.Thumb]', None, None, None, E('aspectratio', 'scale')),
+	                  image(-6, -6, 300, 174, 'lumen/card30.png', 'lumen_focus', '30', 'Control.HasFocus(50)'),
+	                  width=304, height=162), id=50)
+	text_w = W - 424 - 64 - 64
+	buttons = control('grouplist', *box(X + 48, Y + H - 112, W - 96, 64), E('orientation', 'horizontal'),
+	                  E('itemgap', 16), E('usecontrolcoords', 'true'),
+	                  *nav('onup', (50, 'Control.IsVisible(50)'), 13),
+	                  use('L_PillButton', id='12'), pill_button(9, '$LOCALIZE[24020]'), use('L_PillButton', id='6'),
+	                  pill_button(8, '$LOCALIZE[24138]'), pill_button(14, '$LOCALIZE[24069]'), use('L_PillButton', id='7'),
+	                  pill_button(10, '$LOCALIZE[39024]'), id=9000)
+	auto_update = control('group', *box(X + W - 424, Y + H - 200, 360, 64),
+	                      side_toggle(13, None, E('ondown', 9000), E('onleft', 50), E('onup', 50), width=360,
+	                                  back='lumen_button', height=64))
+	return dialog(
+		use('L_Panel', left=str(X), top=str(Y), width=str(W), height=str(H)),
+		image(X + 64, Y + 64, 200, 200, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		label(X + 300, Y + 64, text_w - 236, 64, 'L_PageTitle', 'lumen_text', '$INFO[ListItem.AddonName]'),
+		label(X + 300, Y + 132, text_w - 236, 40, 'L_Meta', 'lumen_text_dim',
+		      '$INFO[ListItem.AddonVersion]$INFO[ListItem.AddonCreator,  ·  ]'),
+		control('textbox', *box(X + 300, Y + 184, text_w - 236, 80), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
+		        E('label', '$INFO[ListItem.AddonSummary]')),
+		control('textbox', *box(X + 64, Y + 296, text_w, 240), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
+		        E('autoscroll', 'true', delay='8000', time='3000', repeat='8000'),
+		        E('label', '$INFO[ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[ListItem.AddonDescription]')),
+		shots, details, buttons, auto_update,
+		default=9000)
+
+
+# --- Custom_1101_SettingsList.xml: the player's settings menu -------------------------------------------------------
+
+def settings_list():
+	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD (settingslist_content osd or 3d) and GameOSD
+	(games) with the heading in Window(Home).Property(settingslist_header). Each item closes the menu and opens Kodi's
+	window or runs Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp)."""
+	is_ = lambda c: 'String.IsEqual(Window(Home).Property(settingslist_content),%s)' % c
+	stereo_on = 'Integer.IsGreater(System.StereoscopicMode,0)'
+	entries = [
+		('osd', 13396, 'ActivateWindow(osdaudiosettings)', None),
+		('osd', 24133, 'ActivateWindow(osdsubtitlesettings)', None),
+		('osd', 13395, 'ActivateWindow(osdvideosettings)', None),
+		('osd', 36560, 'ActivateWindow(osdcmssettings)', 'System.HasCMS'),
+		('3d', 24022, 'Action(togglestereomode)', '!' + stereo_on),
+		('3d', 24021, 'Action(togglestereomode)', stereo_on),
+		('3d', 36528, 'Action(stereomode)', None),
+		('3d', 36509, 'Action(stereomodetomono)', None),
+		('games', 35225, 'ActivateWindow(gamevideofilter)', None),
+		('games', 35233, 'ActivateWindow(gamestretchmode)', None),
+		('games', 35227, 'ActivateWindow(gamevideorotation)', None),
+		('games', 13376, 'ActivateWindow(gamevolume)', None),
+		('games', 35234, 'ActivateWindow(gamecontrollers)', None),
+		('games', 35110, 'ActivateWindow(gameports)', None),
+		('games', 35226, 'ActivateWindow(gameadvancedsettings)', None)]
+	items = [E('item', E('label', '$LOCALIZE[%d]' % s), E('onclick', 'Dialog.Close(1101,true)'), E('onclick', action),
+	           vis(is_(c) + (' + ' + cond if cond else ''))) for c, s, action, cond in entries]
+	W, RW, R = 680, 632, 76
+	variants = [(cond, 40 + 44 + 20 + n * R + 24) for n, cond in counts(9000, 7, 1)]
+	lst = control('list', *box(24, 104, RW, 7 * R), E('orientation', 'vertical'), E('scrolltime', 200),
+	              *rows(9000, RW, R, 'plain'), E('content', *items), id=9000)
+	return E('window', E('defaultcontrol', 9000, always='true'), E('include', 'L_DialogOpen'),
+	         E('controls', E('include', 'L_Dim'),
+	           fitted((SCREEN_W - W) // 2, W, variants,
+	                  [heading(48, 40, W - 96, None, '$INFO[Window(Home).Property(settingslist_header)]'), lst])),
+	         type='dialog', id='1101')
+
+
+if __name__ == '__main__':
+	write('Includes_LumenPages.xml', E('includes', *category_vars()), 'variables of the settings pages')
+	for name, build, about in (
+			('Settings.xml', settings_hub, 'the settings hub'),
+			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),
+			('DialogSettings.xml', dialog_settings, 'the settings dialogs'),
+			('DialogAddonSettings.xml', dialog_addon_settings, "an add-on's settings"),
+			('SettingsProfile.xml', settings_profile, 'profiles'),
+			('SettingsSystemInfo.xml', settings_system_info, 'system information'),
+			('SettingsScreenCalibration.xml', screen_calibration, 'screen calibration'),
+			('EventLog.xml', event_log, 'the event log'),
+			('AddonBrowser.xml', addon_browser, 'the add-on browser'),
+			('DialogAddonInfo.xml', dialog_addon_info, "an add-on's information"),
+			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu")):
+		write(name, build(), about)
+	print('ok')

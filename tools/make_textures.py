@@ -479,6 +479,99 @@ def menu_icon(kind, size=72, color=(255, 255, 255, 255)):
 		r2, ox, oy = s * 0.27, s * 0.17, -s * 0.13
 		m.ellipse((c + ox - r2, c + oy - r2, c + ox + r2, c + oy + r2), fill=0)
 		big.paste(color, (0, 0), mask)  # filled: a w-wide outline of so thin a crescent fills it anyway
+	# Kodi's settings hub (build_pages.py): one per section
+	elif kind == 'play':  # Player: a rounded triangle in a ring
+		d.ellipse((c - R * 1.25, c - R * 1.25, c + R * 1.25, c + R * 1.25), outline=color, width=w)
+		line([P(0.43, 0.34), P(0.66, 0.5), P(0.43, 0.66), P(0.43, 0.34)])
+	elif kind in ('folder', 'files'):  # Media; File manager: a folder (with a line across for files)
+		line([P(0.16, 0.3), P(0.16, 0.78), P(0.84, 0.78), P(0.84, 0.38), P(0.5, 0.38), P(0.42, 0.26), P(0.16, 0.26), P(0.16, 0.3)])
+		if kind == 'files':
+			line([P(0.32, 0.58), P(0.68, 0.58)])
+	elif kind == 'sliders':  # Interface: three sliders with their knobs
+		for y, x in ((0.28, 0.36), (0.5, 0.64), (0.72, 0.44)):
+			line([P(0.16, y), P(0.84, y)])
+			r = s * 0.075
+			d.ellipse((s * x - r, s * y - r, s * x + r, s * y + r), fill=color)
+	elif kind == 'chip':  # System: a chip with pins
+		line([P(0.3, 0.3), P(0.7, 0.3), P(0.7, 0.7), P(0.3, 0.7), P(0.3, 0.3)])
+		for t in (0.42, 0.58):
+			line([P(t, 0.14), P(t, 0.24)]); line([P(t, 0.76), P(t, 0.86)])
+			line([P(0.14, t), P(0.24, t)]); line([P(0.76, t), P(0.86, t)])
+	elif kind == 'network':  # Services: three linked nodes
+		pts = (P(0.5, 0.22), P(0.24, 0.74), P(0.76, 0.74))
+		line([pts[0], pts[1]]); line([pts[0], pts[2]]); line([pts[1], pts[2]])
+		r = s * 0.09
+		for x, y in pts:
+			d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+	elif kind == 'tv':  # PVR & Live TV: a screen on a stand
+		line([P(0.16, 0.24), P(0.84, 0.24), P(0.84, 0.68), P(0.16, 0.68), P(0.16, 0.24)])
+		line([P(0.36, 0.82), P(0.64, 0.82)])
+	elif kind == 'gamepad':  # Games
+		d.rounded_rectangle((s * 0.1, s * 0.28, s * 0.9, s * 0.74), radius=s * 0.2, outline=color, width=w)
+		line([P(0.3, 0.42), P(0.3, 0.6)]); line([P(0.21, 0.51), P(0.39, 0.51)])
+		r = s * 0.05
+		for x, y in ((0.64, 0.46), (0.74, 0.56)):
+			d.ellipse((s * x - r, s * y - r, s * x + r, s * y + r), fill=color)
+	elif kind == 'user':  # Profiles: a head and shoulders
+		r = s * 0.14
+		d.ellipse((c - r, s * 0.34 - r, c + r, s * 0.34 + r), outline=color, width=w)
+		d.arc((s * 0.2, s * 0.6, s * 0.8, s * 1.12), 180, 360, fill=color, width=w)
+		dot(s * 0.2 + w / 2, s * 0.86); dot(s * 0.8 - w / 2, s * 0.86)
+	elif kind == 'box':  # Add-ons: an open-top box
+		line([P(0.2, 0.36), P(0.5, 0.22), P(0.8, 0.36), P(0.5, 0.5), P(0.2, 0.36)])
+		line([P(0.2, 0.36), P(0.2, 0.7), P(0.5, 0.84), P(0.8, 0.7), P(0.8, 0.36)])
+		line([P(0.5, 0.5), P(0.5, 0.84)])
+	elif kind == 'info':  # System information: an i in a ring
+		d.ellipse((c - R * 1.25, c - R * 1.25, c + R * 1.25, c + R * 1.25), outline=color, width=w)
+		line([P(0.5, 0.46), P(0.5, 0.68)])
+		r = w * 0.7
+		d.ellipse((c - r, s * 0.33 - r, c + r, s * 0.33 + r), fill=color)
+	elif kind == 'log':  # Event log: lines of a list, with bullets
+		for y in (0.3, 0.5, 0.7):
+			r = w * 0.7
+			d.ellipse((s * 0.2 - r, s * y - r, s * 0.2 + r, s * y + r), fill=color)
+			line([P(0.36, y), P(0.82, y)])
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def chevron(left, size=40):
+	"""A spin control's arrow (settings pages): a small chevron pointing left or right, white (tinted in the skin)."""
+	s = size * SS
+	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	w = round(s * 0.09)
+	a, b = (0.58, 0.42) if left else (0.42, 0.58)
+	pts = [(s * a, s * 0.3), (s * b, s * 0.5), (s * a, s * 0.7)]
+	d.line(pts, fill=(255, 255, 255, 255), width=w, joint='curve')
+	for x, y in (pts[0], pts[2]):
+		d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=(255, 255, 255, 255))
+	return big.resize((size, size), Image.LANCZOS)
+
+
+def calibration(kind, size=120):
+	"""Screen calibration markers (SettingsScreenCalibration.xml): a corner with an arrow into it (top left, bottom
+	right), the subtitle line, and a circle for the pixel ratio (it looks round when the ratio is right)."""
+	import math
+	s = size * SS
+	white = (255, 255, 255, 255)
+	if kind == 'sub':
+		img = Image.new('RGBA', (16 * SS, 16 * SS), (0, 0, 0, 0))
+		ImageDraw.Draw(img).rectangle((0, 7 * SS, 16 * SS, 9 * SS), fill=white)
+		return img.resize((16, 16), Image.LANCZOS)
+	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+	d = ImageDraw.Draw(big)
+	w = round(s * 0.05)
+	if kind == 'ratio':
+		d.ellipse((w, w, s - w, s - w), outline=white, width=w)
+		r = s * 0.03
+		d.ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=white)
+		return big.resize((size, size), Image.LANCZOS)
+	# top left: the corner's two edges, and an arrow from the middle into the corner
+	d.line([(0, s * 0.5), (0, 0), (s * 0.5, 0)], fill=white, width=2 * w)
+	d.line([(s * 0.62, s * 0.62), (s * 0.14, s * 0.14)], fill=white, width=w)
+	d.polygon([(s * 0.1, s * 0.1), (s * 0.36, s * 0.16), (s * 0.16, s * 0.36)], fill=white)
+	if kind == 'br':
+		big = big.rotate(180)
 	return big.resize((size, size), Image.LANCZOS)
 
 def osd_icon(kind, size=128):
@@ -784,6 +877,16 @@ def generate(shape):
 	save(ring(260, 260, around(32, 6), 4, exact=True), 'ring_avatar.png')
 	save(rounded(88, 88, 18), 'swatch.png')
 	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
+	# Phase 3 (build_pages.py): settings hub icons, spin arrows, the settings groups' separator, calibration markers
+	for kind in ('play', 'folder', 'files', 'sliders', 'chip', 'network', 'tv', 'gamepad', 'user', 'box', 'info', 'log', 'sun'):
+		save(menu_icon(kind, 96), 'set_%s.png' % kind)
+	save(chevron(True), 'spin_left.png')
+	save(chevron(False), 'spin_right.png')
+	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
+	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
+	save(sep, 'separator.png')
+	for kind in ('tl', 'br', 'sub', 'ratio'):
+		save(calibration(kind), 'calib_%s.png' % kind)
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')
