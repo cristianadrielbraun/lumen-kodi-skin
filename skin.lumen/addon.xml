@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.4.8" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.4.9" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.8.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.4.8: smoother corners; Soft draws them as squircles, and a shape holding another (a switch, the top bar, a card) rounds its corner by the gap between them. Gradients without bands. 0.4.7: a new look for the plain screens: a soft glow behind every page, settings, lists and dialogs in cards, the focused film or show in its own card beside the list. 0.4.4: clearer switches, the knob the same in both states; on/off pills fit their text. 0.4.2: every icon redrawn, sharp at 4K. 0.4.0: Lumen's own windows everywhere: dialogs, settings, player, library, music, pictures, live TV and games. MIT licence.</news>
+		<news>0.4.9: Lumen settings > Rows > MDBList account: shows whether you are signed in and opens POV's sign-in. 0.4.8: smoother corners; Soft draws them as squircles, and a shape holding another (a switch, the top bar, a card) rounds its corner by the gap between them. Gradients without bands. 0.4.7: a new look for the plain screens: a soft glow behind every page, settings, lists and dialogs in cards, the focused film or show in its own card beside the list. 0.4.4: clearer switches, the knob the same in both states; on/off pills fit their text. 0.4.2: every icon redrawn, sharp at 4K. 0.4.0: Lumen's own windows everywhere: dialogs, settings, player, library, music, pictures, live TV and games. MIT licence.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

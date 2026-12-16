@@ -193,6 +193,12 @@
 				<onleft>9000</onleft><onright>9000</onright><onup>720</onup><ondown>720</ondown>
 				<visible>Container(9000).HasFocus(2)</visible>
 				<include>L_SwapIn</include>
+				<control type="button" id="816">
+					<label>$LOCALIZE[31907]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mdblist)</onclick>
+					<label2>$VAR[LumenSetting816]</label2>
+				</control>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>
 					<include content="L_SettingRow"><param name="width" value="1300" /></include>

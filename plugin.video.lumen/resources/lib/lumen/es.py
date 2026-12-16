@@ -12,8 +12,10 @@ ES = {
 	'The server answered with error %d.': 'El servidor respondió con el error %d.',
 	"No connection. Try again in a moment.": 'Sin conexión. Vuelve a intentarlo en un momento.',
 	"Lumen couldn't load this page.": 'Lumen no pudo cargar esta página.',
-	"Most of Lumen's rows come from your MDBList account. Sign in to MDBList in POV's settings (My Lists > MDBList) and they fill in.":
-		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en MDBList en los ajustes de POV (My Lists > MDBList) y se llenan.',
+	"Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in.":
+		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en Ajustes de Lumen > Filas > Cuenta de MDBList y se llenan.',
+	'Signed in to MDBList. Fetching your rows': 'Sesión iniciada en MDBList. Cargando tus filas',
+	'Signed out of MDBList': 'Sesión de MDBList cerrada',
 	'My List': 'Mi lista',
 	'Top 10 Movies Today': 'Top 10 películas de hoy',
 	'Top 10 Shows Today': 'Top 10 series de hoy',

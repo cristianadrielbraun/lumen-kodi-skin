@@ -1101,3 +1101,23 @@ msgstr "La imagen detrás de la página de una película, serie o episodio. Pant
 msgctxt "#31785"
 msgid "Full screen"
 msgstr "Pantalla completa"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31907"
+msgid "MDBList account"
+msgstr "Cuenta de MDBList"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31908"
+msgid "Most rows come from your MDBList lists, through POV's sign-in. OK opens POV's My Services: choose MDBList there and enter the code it shows on mdblist.com."
+msgstr "Casi todas las filas salen de tus listas de MDBList, con la sesión de POV. OK abre My Services de POV: elige MDBList y escribe en mdblist.com el código que muestra."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31909"
+msgid "Signed in"
+msgstr "Sesión iniciada"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31960"
+msgid "Not signed in"
+msgstr "Sin iniciar sesión"

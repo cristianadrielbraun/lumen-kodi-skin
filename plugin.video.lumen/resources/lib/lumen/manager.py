@@ -193,6 +193,32 @@ def refresh_now():
 		notify(t('Lists are already up to date'))
 
 
+def mdblist_signin():
+	"""Lumen settings > Rows > MDBList account. Lumen uses POV's MDBList sign-in (refresh.tokens), and POV signs in
+	from its My Services list (plugin.video.pov modules/myservices.py: choose MDBList, enter the code shown on
+	mdblist.com). Opens that list, then watches POV's token for a while: once it changes, says so, updates the
+	status the settings row shows and, on a sign-in, fetches the rows at once instead of at the next refresh."""
+	before = refresh.tokens()[0]
+	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?mode=myservices)')
+	monitor = xbmc.Monitor()
+	for _ in range(300):  # 10 minutes: the device code POV shows lasts about that long
+		if monitor.waitForAbort(2):
+			return
+		token = refresh.tokens()[0]
+		if token != before:
+			break
+	else:
+		return
+	home = xbmcgui.Window(10000)
+	home.setProperty(refresh.MDBLIST, 'in' if token else 'out')
+	if not token:
+		home.setProperty(refresh.SETUP, t(refresh.NO_MDBLIST))
+		notify(t('Signed out of MDBList'))
+		return
+	notify(t('Signed in to MDBList. Fetching your rows'))
+	refresh_now()
+
+
 def send_history():
 	"""Send MDBList what POV recorded only locally (plays whose upload failed, older local history)."""
 	from lumen import tracking

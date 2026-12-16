@@ -162,7 +162,8 @@ def more_path(spec, more):
 
 TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
-NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in to MDBList in POV's settings (My Lists > MDBList) and they fill in."
+NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in."
+MDBLIST = 'lumen.mdblist'  # Home property: in (POV holds an MDBList sign-in), out; empty until known (Lumen settings > Rows)
 
 
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
@@ -176,6 +177,7 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 		f = fetcher(s.read_meta(), reserve)
 		from lumen import lang
 		xbmcgui.Window(10000).setProperty(SETUP, '' if f.mdblist_token else lang.t(NO_MDBLIST))
+		xbmcgui.Window(10000).setProperty(MDBLIST, 'in' if f.mdblist_token else 'out')
 		todo = list(defs) if keys is None else keys
 		if not f.mdblist_token:
 			todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]
