@@ -1311,10 +1311,10 @@
 				<aligny>center</aligny>
 				<label>$INFO[Window.Property(src.chip.$PARAM[id])]</label>
 				<altlabel>$INFO[Window.Property(src.chip.$PARAM[id])]</altlabel>
-				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
-				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill.png</alttexturenofocus>
+				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</texturefocus>
+				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill52.png</texturenofocus>
+				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</alttexturefocus>
+				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill52.png</alttexturenofocus>
 				<usealttexture>String.IsEqual(Window.Property(src.filter),$PARAM[id])</usealttexture>
 				<visible>!String.IsEmpty(Window.Property(src.chip.$PARAM[id]))</visible>
 			</control>

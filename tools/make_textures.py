@@ -803,6 +803,7 @@ def generate(shape):
 	row.alpha_composite(rounded(40, 40, 14), (4, 4))
 	save(row, 'row_focus.png')
 	save(rounded(64, 64, 32), 'pill.png')  # 9-slice with border="32"
+	save(rounded(52, 52, 26), 'pill52.png')  # the same for 52 px pills (border="26"): a 64 px one cut at 26 has pointy ends
 	# the same pill under other names, one per Corners section (corners.py): panels and dialogs, list and setting row
 	# highlights, the top bar's search circle. A section's own file is the only way its corners can differ from the
 	# buttons' (a theme swaps textures by name)

@@ -97,10 +97,10 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<aligny>center</aligny>
 				<label>○  $LOCALIZE[31837]</label>
 				<altlabel>●  $LOCALIZE[31837]</altlabel>
-				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
-				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill.png</alttexturenofocus>
+				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</texturefocus>
+				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill52.png</texturenofocus>
+				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</alttexturefocus>
+				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill52.png</alttexturenofocus>
 				<usealttexture>String.IsEqual(Window.Property(src.cached_only),1)</usealttexture>
 				<visible>String.IsEqual(Window.Property(src.has_uncached),1)</visible>
 			</control>

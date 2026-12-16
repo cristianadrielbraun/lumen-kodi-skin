@@ -33,10 +33,9 @@ import urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SKIN = os.path.join(ROOT, 'skin.lumen')
 KODI = shutil.which('kodi') or '/usr/bin/kodi'
-# Library views, each tried on the films list. Kodi falls back to another view where one isn't offered for films
-# (52 IconWall, 501 Banner and 503 NowPlaying today): the sheet shows the view it actually used.
+# Library views (MyVideoNav: 50 list, 51 poster, 52 wide; build_media.py), each tried on the films list.
 SHEET = 30  # shots per contact sheet
-VIEWS = (50, 51, 52, 53, 54, 55, 500, 501, 502, 503)
+VIEWS = (50, 51, 52)
 
 # --- Shots ---------------------------------------------------------------------------------------------------------
 # (name, window to wait for and report, steps). Steps: ('b', builtin) via the helper script, ('py', code) run in Kodi by
@@ -84,6 +83,12 @@ SHOTS = {
 		('videos (episodes, plugin)', 'videos', [b('ActivateWindow(videos,plugin://plugin.video.lumenshots/?list=episodes,return)')]),
 		*[('view %d (films)' % v, 'videos', [b('ActivateWindow(videos,plugin://plugin.video.lumenshots/?list=movies,return)'),
 		                                     ('sleep', 1.5), b('Container.SetViewMode(%d)' % v)]) for v in VIEWS],
+		('view 50 (films, a film)', 'videos', [b('ActivateWindow(videos,plugin://plugin.video.lumenshots/?list=movies,return)'),
+		                                       ('sleep', 1.5), b('Container.SetViewMode(50)'), b('Action(down)'), ('sleep', 1)]),
+		('view 52 (episodes)', 'videos', [b('ActivateWindow(videos,plugin://plugin.video.lumenshots/?list=episodes,return)'),
+		                                  ('sleep', 1.5), b('Container.SetViewMode(52)')]),
+		('videos (options)', 'videos', [b('ActivateWindow(videos,plugin://plugin.video.lumenshots/?list=movies,return)'),
+		                                ('sleep', 1.5), b('Container.SetViewMode(51)'), b('SetFocus(9000)')]),
 		win('videoplaylist'),
 		win('music'),
 		win('musicplaylist'),
@@ -91,7 +96,6 @@ SHOTS = {
 		('pictures', 'pictures', [py('xbmc.executebuiltin("ActivateWindow(pictures,%s/,return)" % PICS)')]),
 		win('games'),
 		win('gamecontrollers'),
-		win('weather'),
 		*[win(n) for n in ('tvchannels', 'tvguide', 'tvrecordings', 'tvtimers', 'tvtimerrules', 'tvsearch', 'tvproviders',
 		                   'radiochannels', 'radioguide', 'radiorecordings', 'radiotimers', 'radiotimerrules',
 		                   'radiosearch', 'radioproviders')],
@@ -147,7 +151,10 @@ SHOTS = {
 		win('libexportsettings'),
 		win('profilesettings'),
 		win('locksettings'),
-		*[win('custom %d' % i, str(i)) for i in (1102, 1104, 1109, 1150, 1151, 1153, 1154, 1155)],
+		('custom 1102', '1102', [b('SetProperty(lumen.text.title,The Quiet Harbour,home)'),
+		                         b('SetProperty(lumen.text,' + 'A quiet story about people who keep a harbour running through a long winter. ' * 12 + ',home)'),
+		                         b('ActivateWindow(1102)')]),
+		*[win('custom %d' % i, str(i)) for i in (1104, 1109, 1150, 1151, 1153, 1154, 1155)],
 		*[('script %s' % x, x, [py('script_window("%s")' % x)]) for x in
 		  ('script-lumen-sources.xml', 'script-lumen-subtitles.xml', 'script-lumen-skip.xml', 'script-lumen-upnext.xml',
 		   'progress_media.xml')],
@@ -420,10 +427,13 @@ class Kodi:
 		raise RuntimeError('Xvfb did not start')
 
 	def start(self):
-		env = dict(os.environ, HOME=self.home, DISPLAY=':%d' % self.display)
+		# Xvfb has no GPU: Mesa's llvmpipe draws every frame on the CPU, one thread per core by default. Four threads and
+		# a low priority keep the test Kodi from crowding out the rest of the machine.
+		env = dict(os.environ, HOME=self.home, DISPLAY=':%d' % self.display, LP_NUM_THREADS='4')
 		env.pop('WAYLAND_DISPLAY', None)
 		log = open(os.path.join(self.work, 'kodi.out'), 'ab')
-		k = subprocess.Popen([KODI, '--windowing=x11', '-fs'], env=env, stdout=log, stderr=log, start_new_session=True)
+		k = subprocess.Popen([KODI, '--windowing=x11', '-fs'], env=env, stdout=log, stderr=log, start_new_session=True,
+		                     preexec_fn=lambda: os.nice(10))
 		self.procs.append(k)
 		for _ in range(90):
 			if self.up():
