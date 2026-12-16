@@ -38,7 +38,7 @@ Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>0</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus colordiffuse="FFFFFFFF">lumen/white.png</texturefocus>
+				<texturefocus colordiffuse="lumen_focus">lumen/white.png</texturefocus>
 				<texturenofocus colordiffuse="E61C1C21">lumen/white.png</texturenofocus>
 				<label>$INFO[Window.Property(skip.label)]</label>
 				<onup>noop</onup>

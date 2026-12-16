@@ -138,7 +138,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>Dialog.Close(1155,true)</onclick>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
@@ -155,7 +155,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
 				<onclick>Dialog.Close(1155,true)</onclick>
@@ -171,7 +171,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
-					<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				</control>
@@ -184,7 +184,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
@@ -198,7 +198,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),queued)</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
@@ -212,7 +212,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
@@ -226,7 +226,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
@@ -241,7 +241,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>Dialog.Close(1155,true)</onclick>
 				<onclick>ActivateWindow(1150)</onclick>

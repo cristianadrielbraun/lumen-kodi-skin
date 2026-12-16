@@ -59,7 +59,7 @@ Ids: 1161 play, 1162 go to show.
 					<aligny>center</aligny>
 					<textcolor>FFFFFFFF</textcolor>
 					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
 					<onclick>Dialog.Close(1151)</onclick>
 					<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
@@ -73,7 +73,7 @@ Ids: 1161 play, 1162 go to show.
 					<aligny>center</aligny>
 					<textcolor>FFFFFFFF</textcolor>
 					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="FF2B2B30">lumen/pill.png</texturenofocus>
 					<onclick>Dialog.Close(1151)</onclick>
 					<onclick>ActivateWindow(1150)</onclick>

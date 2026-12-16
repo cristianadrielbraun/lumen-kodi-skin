@@ -10,7 +10,7 @@ A media window: the folder's name as the page title, how many items under it, th
 (Up from the items), the items below in one of three views: a list with the focused item's details beside it,
 a poster wall and a wall of wide pictures. The cards are Home's (masks, ring, shadow and zoom of Includes_Lumen.xml).
 """
-from build_dialogs import (E, Comment, write, control, box, include, use, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, Comment, write, control, box, item_icon, include, use, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, rows, row_list, LITE, SCREEN_W, SCREEN_H)
 
 TOP = 180  # where the items start
@@ -107,7 +107,7 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		if row_extra:
 			return row_extra(on, W, ph)
-		return [image(20, 4 + (ph - 44) // 2, 44, 44, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		return [item_icon(20, 4 + (ph - 44) // 2, 44, 44, on),
 		        label(84, 4, W - 360, ph, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(W - 276, 4, 200, ph, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
 		        image(W - 64, 4 + (ph - 28) // 2, 28, 28, 'lumen/tick.png', text, None,

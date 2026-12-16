@@ -213,7 +213,7 @@
 						<top>16</top>
 						<width>72</width>
 						<height>72</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">

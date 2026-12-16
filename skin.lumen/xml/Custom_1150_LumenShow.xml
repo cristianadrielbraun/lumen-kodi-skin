@@ -151,7 +151,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">ClearProperty(lumen.dl.mode,home)</onclick>
 				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
@@ -166,7 +166,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
@@ -182,7 +182,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
 				<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
@@ -230,7 +230,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint0]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(0).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1400,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -246,7 +246,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(0).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1402,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -262,7 +262,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(0).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1402,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -278,7 +278,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint1]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(1).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1403,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -294,7 +294,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(1).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1405,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -310,7 +310,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(1).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1405,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -326,7 +326,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint2]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(2).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1406,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -342,7 +342,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(2).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1408,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -358,7 +358,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(2).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1408,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -374,7 +374,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint3]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(3).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1409,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -390,7 +390,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(3).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1411,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -406,7 +406,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(3).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1411,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -422,7 +422,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint4]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(4).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1412,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -438,7 +438,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(4).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1414,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -454,7 +454,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(4).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1414,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -470,7 +470,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint5]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(5).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1415,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -486,7 +486,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(5).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1417,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -502,7 +502,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(5).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1417,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -518,7 +518,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint6]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(6).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1418,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -534,7 +534,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(6).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1420,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -550,7 +550,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(6).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1420,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -566,7 +566,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint7]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(7).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1421,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -582,7 +582,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(7).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1423,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -598,7 +598,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(7).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1423,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -614,7 +614,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint8]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(8).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1424,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -630,7 +630,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(8).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1426,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -646,7 +646,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(8).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1426,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -662,7 +662,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint9]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(9).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1427,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -678,7 +678,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(9).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1429,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -694,7 +694,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(9).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1429,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -710,7 +710,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint10]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(10).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1430,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -726,7 +726,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(10).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1432,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -742,7 +742,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(10).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1432,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -758,7 +758,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint11]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(11).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1433,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -774,7 +774,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(11).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1435,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -790,7 +790,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(11).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1435,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -806,7 +806,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint12]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(12).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1436,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -822,7 +822,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(12).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1438,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -838,7 +838,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(12).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1438,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -854,7 +854,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint13]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(13).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1439,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -870,7 +870,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(13).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1441,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -886,7 +886,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(13).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1441,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -902,7 +902,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint14]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(14).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1442,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -918,7 +918,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(14).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1444,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -934,7 +934,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(14).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1444,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -950,7 +950,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint15]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(15).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1445,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -966,7 +966,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(15).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1447,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -982,7 +982,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(15).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1447,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -998,7 +998,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint16]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(16).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1448,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1014,7 +1014,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(16).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1450,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1030,7 +1030,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(16).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1450,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1046,7 +1046,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint17]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(17).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1451,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1062,7 +1062,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(17).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1453,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1078,7 +1078,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(17).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1453,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1094,7 +1094,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint18]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(18).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1454,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1110,7 +1110,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(18).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1456,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1126,7 +1126,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(18).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1456,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1142,7 +1142,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint19]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(19).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1457,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1158,7 +1158,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(19).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1459,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1174,7 +1174,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(19).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1459,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1190,7 +1190,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint20]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(20).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1460,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1206,7 +1206,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(20).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1462,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1222,7 +1222,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(20).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1462,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1238,7 +1238,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint21]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(21).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1463,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1254,7 +1254,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(21).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1465,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1270,7 +1270,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(21).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1465,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1286,7 +1286,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint22]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(22).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1466,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1302,7 +1302,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(22).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1468,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1318,7 +1318,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(22).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1468,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1334,7 +1334,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint23]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(23).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1469,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1350,7 +1350,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(23).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1471,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1366,7 +1366,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(23).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1471,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1382,7 +1382,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint24]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(24).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1472,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1398,7 +1398,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(24).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1474,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1414,7 +1414,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(24).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1474,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1430,7 +1430,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint25]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(25).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1475,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1446,7 +1446,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(25).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1477,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1462,7 +1462,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(25).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1477,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1478,7 +1478,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint26]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(26).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1478,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1494,7 +1494,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(26).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1480,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1510,7 +1510,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(26).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1480,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1526,7 +1526,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint27]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(27).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1481,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1542,7 +1542,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(27).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1483,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1558,7 +1558,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(27).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1483,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1574,7 +1574,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint28]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(28).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1484,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1590,7 +1590,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(28).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1486,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1606,7 +1606,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(28).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1486,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1622,7 +1622,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint29]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(29).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1487,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1638,7 +1638,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(29).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1489,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1654,7 +1654,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(29).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1489,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1670,7 +1670,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint30]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(30).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1490,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1686,7 +1686,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(30).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1492,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1702,7 +1702,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(30).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1492,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1718,7 +1718,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint31]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(31).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1493,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1734,7 +1734,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(31).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1495,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1750,7 +1750,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(31).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1495,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1766,7 +1766,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint32]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(32).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1496,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1782,7 +1782,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(32).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1498,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1798,7 +1798,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(32).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1498,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1814,7 +1814,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint33]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(33).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1499,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1830,7 +1830,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(33).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1501,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1846,7 +1846,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(33).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1501,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1862,7 +1862,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint34]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(34).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1502,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1878,7 +1878,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(34).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1504,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1894,7 +1894,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(34).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1504,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1910,7 +1910,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint35]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(35).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1505,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1926,7 +1926,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(35).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1507,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1942,7 +1942,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(35).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1507,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1958,7 +1958,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint36]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(36).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1508,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1974,7 +1974,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(36).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1510,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -1990,7 +1990,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(36).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1510,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2006,7 +2006,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint37]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(37).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1511,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2022,7 +2022,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(37).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1513,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2038,7 +2038,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(37).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1513,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2054,7 +2054,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint38]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(38).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1514,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2070,7 +2070,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(38).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1516,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2086,7 +2086,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(38).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1516,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2102,7 +2102,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32" colordiffuse="$VAR[LumenSeasonTint39]">lumen/pill.png</texturenofocus>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(39).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1517,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2118,7 +2118,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_nf.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(39).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1519,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>
@@ -2134,7 +2134,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
 				<texturenofocus border="32,0,64,0">lumen/pill_check_sel.png</texturenofocus>
-				<texturefocus border="32,0,64,0">lumen/pill_check_fo.png</texturefocus>
+				<texturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</texturefocus>
 				<onfocus>SetProperty(lumen.show.season,$INFO[Container(1151).ListItemAbsolute(39).Property(season)],home)</onfocus>
 				<onfocus>SetProperty(lumen.show.season_btn,1519,home)</onfocus>
 				<onclick>SetFocus(1152)</onclick>

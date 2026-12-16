@@ -6,7 +6,7 @@ As in build_dialogs.py and build_media.py, every window is written from Kodi's i
 control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
 (github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; where only one of them has an id it says so).
 """
-from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, heading, button, pill_button,
+from build_dialogs import (E, Comment, write, control, box, item_icon, use, vis, label, image, pill, heading, button, pill_button,
                            buttons_row, rows, row_list, dialog, LITE, SCREEN_W, SCREEN_H)
 from build_media import media_page, opt, opt_toggle, sort_options, view_list, card_focus, watched_marks, TOP, ENABLED
 from build_pages import row_look, ROW, SHEET_X, SHEET_W, side_toggle, page
@@ -119,7 +119,7 @@ def channel_row(on, W, ph):
 	text = 'lumen_focus_text' if on else 'lumen_text'
 	dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 	return [label(16, 4, 56, ph, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'),
-	        image(88, 4 + (ph - 52) // 2, 52, 52, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+	        item_icon(88, 4 + (ph - 52) // 2, 52, 52, on),
 	        label(160, 4, 300, ph, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.ChannelName]'),
 	        label(480, 4, 220, ph // 2 + 6, 'L_Meta', text, '$INFO[ListItem.Title]', None, None),
 	        control('progress', *box(480, 4 + ph // 2 + 8, 220, 6), E('info', 'ListItem.Progress'),
@@ -160,7 +160,7 @@ def my_pvr_timers():
 	def timer_row(on, W, ph):
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
-		return [image(24, 4 + (ph - 40) // 2, 40, 40, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		return [item_icon(24, 4 + (ph - 40) // 2, 40, 40, on),
 		        label(84, 4, W - 480, ph, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(W - 400, 4, 372, ph // 2 + 4, 'L_Meta', text, '$INFO[ListItem.ChannelName]', None, 'right'),
 		        label(W - 400, 4 + ph // 2 - 4, 372, ph // 2, 'L_Meta', dim,
@@ -415,7 +415,7 @@ def dialog_pvr_channels_osd():
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		return [label(12, 4, 56, RH - 8, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'),
-		        image(84, (RH - 64) // 2, 64, 64, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		        item_icon(84, (RH - 64) // 2, 64, 64, on),
 		        label(168, 14, W - 168 - 64, 40, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.ChannelName]'),
 		        label(168, 52, W - 168 - 64, 30, 'L_Meta', dim, '$INFO[ListItem.Title]'),
 		        control('progress', *box(168, RH - 18, W - 168 - 64, 4), E('info', 'ListItem.Progress'),
@@ -594,7 +594,7 @@ def dialog_pvr_group_manager():
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		return [label(12, 4, 56, RH - 8, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'),
-		        image(84, (RH - 44) // 2, 44, 44, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		        item_icon(84, (RH - 44) // 2, 44, 44, on),
 		        label(144, 4, CW - 168, RH - 8, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]')]
 
 	def group_row(on):

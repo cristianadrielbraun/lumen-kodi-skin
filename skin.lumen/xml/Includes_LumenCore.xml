@@ -284,6 +284,10 @@
 			</control>
 		</definition>
 	</include>
+	<variable name="L_RowIcon">
+		<value condition="String.StartsWith(ListItem.Icon,default)">lumen_focus_text</value>
+		<value>FFFFFFFF</value>
+	</variable>
 	<include name="L_ProgressBar">
 		<param name="id" default="0" />
 		<param name="left" default="0" />

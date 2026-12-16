@@ -201,6 +201,9 @@ def components():
 	                                        E('texturesliderbarfocus', 'lumen/bar.png', border='4', colordiffuse='lumen_focus'),
 	                                        E('orientation', 'vertical'), E('showonepage', 'false'),
 	                                        id='$PARAM[id]'), params={'id': '60', 'left': '0', 'top': '0', 'height': '600'}))
+	# Row icons on the focused (white) row: Kodi's Default*.png are Lumen's white line icons, drawn dark like the label
+	c.append(E('variable', E('value', 'lumen_focus_text', condition='String.StartsWith(ListItem.Icon,default)'),
+	           E('value', 'FFFFFFFF'), name='L_RowIcon'))
 	# Progress
 	c.append(include('L_ProgressBar', control('progress', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', 10),
 	                                          E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
@@ -256,6 +259,12 @@ def label(x, y, w, h, font, colour, text=None, id=None, align=None, *more):
 
 def image(x, y, w, h, texture, colour=None, border=None, cond=None, *more, id=None):
 	return control('image', *box(x, y, w, h), E('texture', texture, border=border, colordiffuse=colour), vis(cond), *more, id=id)
+
+
+def item_icon(x, y, w, h, on, cond=None):
+	"""An item's icon in a row. On the focused row (on: drawn on the white pill) Kodi's Default*.png line icons take
+	the label's dark colour (L_RowIcon); artwork (add-on icons, logos, covers) keeps its own colours."""
+	return image(x, y, w, h, '$INFO[ListItem.Icon]', '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
 
 
 def pill(x, y, w, h, colour, cond=None):
@@ -374,13 +383,12 @@ def rows(list_id, width, row, kind):
 				d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
 				out.append(label(80, 4, width - 108, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis(d)))
 		elif kind == 'file':
-			out.append(image(20, 4 + (ph - 44) // 2, 44, 44, '$INFO[ListItem.Icon]', 'lumen_focus_text' if on else None, None, None,
-			                 E('aspectratio', 'keep')))
+			out.append(item_icon(20, 4 + (ph - 44) // 2, 44, 44, on))
 			out.append(label(84, 4, width - 380, ph, font, text, '$INFO[ListItem.Label]'))
 			out.append(label(width - 296, 4, 228, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
 		elif kind == 'detailed':
 			icon = '!String.IsEmpty(ListItem.Icon)'
-			out.append(image(16, 4 + (ph - 72) // 2, 72, 72, '$INFO[ListItem.Icon]', None, None, icon, E('aspectratio', 'keep')))
+			out.append(item_icon(16, 4 + (ph - 72) // 2, 72, 72, on, icon))
 			for x, cond in ((112, icon), (28, '!' + icon)):
 				for undim, colour in ((True, text), (False, 'lumen_disabled')):
 					d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')

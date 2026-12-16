@@ -395,7 +395,7 @@ def tab_highlight():
 	for name, hidden, color in (
 		# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
 		# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
-		('focused', '!ControlGroup(9000).HasFocus()', 'FFFFFFFF'),
+		('focused', '!ControlGroup(9000).HasFocus()', 'lumen_focus'),
 		('current page', 'ControlGroup(9000).HasFocus() | %s | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
 	):
 		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)

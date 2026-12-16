@@ -677,7 +677,7 @@
 					<aligny>center</aligny>
 					<textcolor>80FFFFFF</textcolor>
 					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="30" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturefocus border="30" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus />
 					<onfocus>SetProperty(lumen.rnd.media,movie,home)</onfocus>
 					<onleft>noop</onleft>
@@ -714,7 +714,7 @@
 					<aligny>center</aligny>
 					<textcolor>80FFFFFF</textcolor>
 					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="30" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+					<texturefocus border="30" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus />
 					<onfocus>SetProperty(lumen.rnd.media,tv,home)</onfocus>
 					<onleft>1721</onleft>
@@ -776,7 +776,7 @@
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onback>SetFocus(9005)</onback>
 				<include content="L_RowClick"><param name="id" value="1710" /></include>
@@ -790,7 +790,7 @@
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onback>SetFocus(9005)</onback>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onclick>
@@ -1007,7 +1007,7 @@
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.dl.page.paused))</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
@@ -1021,7 +1021,7 @@
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.paused),true)</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
@@ -1311,9 +1311,9 @@
 				<aligny>center</aligny>
 				<label>$INFO[Window.Property(src.chip.$PARAM[id])]</label>
 				<altlabel>$INFO[Window.Property(src.chip.$PARAM[id])]</altlabel>
-				<texturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</texturefocus>
+				<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
 				<texturenofocus border="26" colordiffuse="14FFFFFF">lumen/pill52.png</texturenofocus>
-				<alttexturefocus border="26" colordiffuse="FFFFFFFF">lumen/pill52.png</alttexturefocus>
+				<alttexturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</alttexturefocus>
 				<alttexturenofocus border="26" colordiffuse="38FFFFFF">lumen/pill52.png</alttexturenofocus>
 				<usealttexture>String.IsEqual(Window.Property(src.filter),$PARAM[id])</usealttexture>
 				<visible>!String.IsEmpty(Window.Property(src.chip.$PARAM[id]))</visible>
@@ -1554,7 +1554,7 @@
 		<focusedcolor>FF141416</focusedcolor>
 		<textoffsetx>30</textoffsetx>
 		<aligny>center</aligny>
-		<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+		<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texturenofocus>
 	</include>
 	<include name="L_SrcButton">

@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings pages follow Lumen's own settings page (build_settings.py: SkinSettings.xml): categories as pills on the
 left, the rows on the right in the same 1300 px column, the focused setting's help under them.
 """
-from build_dialogs import (E, Comment, write, control, box, include, use, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, Comment, write, control, box, item_icon, include, use, vis, label, image, pill, heading, nav,
                            dialog, button, pill_button, buttons_row, fitted, counts, rows, row_list, LITE,
                            SCREEN_W, SCREEN_H)
 
@@ -294,7 +294,7 @@ def event_log():
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		return [control('group', vis('!ListItem.IsParentFolder'),
-		                image(20, 20, 72, 72, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		                item_icon(20, 20, 72, 72, on),
 		                label(116, 14, W - 460, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		                label(W - 340, 14, 312, 44, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
 		                label(116, 56, W - 144, 40, 'L_Meta', dim, '$INFO[ListItem.Property(Event.Description)]'))]
@@ -327,7 +327,7 @@ def addon_browser():
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		one = 'String.IsEmpty(ListItem.AddonSummary)'
-		return [image(20, 16, 72, 72, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
+		return [item_icon(20, 16, 72, 72, on),
 		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(one)),
 		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
 		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),

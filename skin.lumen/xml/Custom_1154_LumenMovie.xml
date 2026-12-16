@@ -152,7 +152,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
@@ -168,7 +168,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
@@ -183,7 +183,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
 			</control>
@@ -197,7 +197,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 			</control>
@@ -210,7 +210,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
@@ -224,7 +224,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),queued)</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
@@ -238,7 +238,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
@@ -252,7 +252,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
 				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>

@@ -597,7 +597,7 @@
 							<top>16</top>
 							<width>72</width>
 							<height>72</height>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
 							<visible>!String.IsEmpty(ListItem.Icon)</visible>
 							<aspectratio>keep</aspectratio>
 						</control>
@@ -1352,7 +1352,7 @@
 							<top>16</top>
 							<width>72</width>
 							<height>72</height>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
 							<visible>!String.IsEmpty(ListItem.Icon)</visible>
 							<aspectratio>keep</aspectratio>
 						</control>

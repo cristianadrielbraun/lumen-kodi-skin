@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-	<!-- Lumen's colours. Focus: a white pill with dark text (lumen_focus, lumen_focus_text). -->
-	<color name="lumen_focus">FFFFFFFF</color>
+	<!-- Lumen's colours. Focus: a light pill with dark text (lumen_focus, lumen_focus_text). -->
+	<color name="lumen_focus">FFDDDDE2</color>
 	<color name="lumen_focus_text">FF141418</color>
 	<color name="lumen_panel">FF1C1C21</color>
 	<color name="lumen_soft">1FFFFFFF</color>

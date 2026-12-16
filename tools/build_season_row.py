@@ -42,11 +42,11 @@ def slot(i):
 	for cid, visible, text, nofocus, focus, btn in (
 		(a, '%s + !%s' % (has, complete), label,
 		 'border="32" colordiffuse="$VAR[LumenSeasonTint%d]">lumen/pill.png' % i,
-		 'border="32" colordiffuse="FFFFFFFF">lumen/pill.png', a),
+		 'border="32" colordiffuse="lumen_focus">lumen/pill.png', a),
 		(b, '%s + %s + [!%s | Control.HasFocus(%d)]' % (has, complete, selected, b), padded,
-		 'border="32,0,64,0">lumen/pill_check_nf.png', 'border="32,0,64,0">lumen/pill_check_fo.png', c),
+		 'border="32,0,64,0">lumen/pill_check_nf.png', 'border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png', c),
 		(c, '%s + %s + %s + !Control.HasFocus(%d)' % (has, complete, selected, b), padded,
-		 'border="32,0,64,0">lumen/pill_check_sel.png', 'border="32,0,64,0">lumen/pill_check_fo.png', c)):
+		 'border="32,0,64,0">lumen/pill_check_sel.png', 'border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png', c)):
 		out.append('''			<control type="button" id="%d">
 				<width>auto</width>
 				<height>64</height>

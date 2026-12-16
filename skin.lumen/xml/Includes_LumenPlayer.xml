@@ -181,7 +181,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 			<height>64</height>
 			<label></label>
 			<font></font>
-			<texturefocus colordiffuse="FFFFFFFF">lumen/disc.png</texturefocus>
+			<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
 			<texturenofocus colordiffuse="40FFFFFF">lumen/disc.png</texturenofocus>
 			<textureradioonfocus colordiffuse="FF141418">$PARAM[icon]</textureradioonfocus>
 			<textureradioofffocus colordiffuse="FF141418">$PARAM[icon]</textureradioofffocus>
@@ -204,7 +204,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 		<focusedcolor>FF141418</focusedcolor>
 		<textoffsetx>36</textoffsetx>
 		<aligny>center</aligny>
-		<texturefocus border="32" colordiffuse="FFFFFFFF">lumen/pill.png</texturefocus>
+		<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 	</include>
 
