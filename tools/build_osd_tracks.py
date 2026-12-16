@@ -26,8 +26,8 @@ BOTTOM = 940  # the card's bottom edge (the icons start at 960)
 
 KINDS = {
 	# kind: (icon id, group id, list id, scrollbar id, title)
-	'subs': (70046, 7400, 7401, 7402, '$LOCALIZE[31958]'),
-	'audio': (70049, 7500, 7501, 7502, '$LOCALIZE[31959]'),
+	'subs': (630, 7400, 7401, 7402, '$LOCALIZE[31958]'),
+	'audio': (631, 7500, 7501, 7502, '$LOCALIZE[31959]'),
 }
 
 

@@ -9,4 +9,9 @@
 		<value condition="ControlGroup(3).HasFocus()">lumen_focus_text</value>
 		<value>lumen_text</value>
 	</variable>
+	<variable name="L_MenuHeading">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),osd)">$LOCALIZE[5]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),3d)">$LOCALIZE[36501]</value>
+		<value>$INFO[Window(Home).Property(settingslist_header)]</value>
+	</variable>
 </includes>

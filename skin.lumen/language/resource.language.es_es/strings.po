@@ -1516,6 +1516,46 @@ msgctxt "#31990"
 msgid "Turn off or exit"
 msgstr "Apagar o salir"
 
+#: xml/DialogPlayerProcessInfo.xml (video and audio decoder)
+msgctxt "#31991"
+msgid "Decoder"
+msgstr "Decodificador"
+
+#: xml/DialogPlayerProcessInfo.xml
+msgctxt "#31992"
+msgid "Frame rate"
+msgstr "Fotogramas por segundo"
+
+#: xml/DialogPlayerProcessInfo.xml
+msgctxt "#31993"
+msgid "Pixels"
+msgstr "Píxeles"
+
+#: xml/DialogPlayerProcessInfo.xml (CPU speed and temperature)
+msgctxt "#31994"
+msgid "Processor"
+msgstr "Procesador"
+
+#: xml/DialogPlayerProcessInfo.xml (CPU usage per core)
+msgctxt "#31995"
+msgid "Load"
+msgstr "Carga"
+
+#: xml/DialogSubtitles.xml (a subtitle made for this exact file)
+msgctxt "#31996"
+msgid "Synced"
+msgstr "Sincronizado"
+
+#: xml/DialogSubtitles.xml
+msgctxt "#31997"
+msgid "This video already has subtitles"
+msgstr "Este vídeo ya tiene subtítulos"
+
+#: xml/VideoOSDBookmarks.xml
+msgctxt "#31998"
+msgid "No bookmarks yet"
+msgstr "Todavía no hay marcadores"
+
 msgctxt "#31702"
 msgid "Size"
 msgstr "Tamaño"

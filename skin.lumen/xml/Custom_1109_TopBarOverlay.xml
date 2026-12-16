@@ -4,14 +4,13 @@ Lumen player, top left: the clock, with a mute mark beside it (the top right is 
 part of the player (DialogSeekBar) whenever the title is up: controls, Info panel or pause; not for a plain seek.
 -->
 <window type="dialog" id="1109">
-	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
-	<visible>Window.IsActive(seekbar) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide)</visible>
 	<depth>DepthOSD</depth>
-	<include>Animation_TopSlide</include>
 	<zorder>0</zorder>
+	<visible>$EXP[L_TopBarShown]</visible>
+	<include>L_OSDTopIn</include>
 	<controls>
 		<control type="group">
-			<visible>$EXP[L_OSDShowTitle] | Window.IsActive(musicosd) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
+			<visible>[$EXP[L_OSDShowTitle] | Window.IsActive(musicosd) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | !String.IsEmpty(PVR.ChannelNumberInput)] + !Window.IsVisible(playerprocessinfo)</visible>
 			<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<width>1920</width>

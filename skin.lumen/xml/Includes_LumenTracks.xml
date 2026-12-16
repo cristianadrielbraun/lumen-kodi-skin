@@ -6,7 +6,7 @@
 			<right>80</right>
 			<top>940</top>
 			<width>600</width>
-			<visible>[Control.HasFocus(70046) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))</visible>
+			<visible>[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))</visible>
 			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),2)">Conditional</animation>
@@ -48,7 +48,7 @@
 				<orientation>vertical</orientation><pagecontrol>7402</pagecontrol>
 				<scrolltime tween="cubic" easing="out">160</scrolltime>
 				<onup>noop</onup><onleft>noop</onleft><onright>noop</onright>
-				<ondown>70046</ondown>
+				<ondown>630</ondown>
 				<itemlayout height="60" width="572">
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
@@ -66,280 +66,280 @@
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.1)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.1.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.1.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.1))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.2)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.2.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.2.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.2))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.3)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.3.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.3.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.3))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.4)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.4.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.4.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.4))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.5)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.5.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.5.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.5))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.6)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.6.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.6.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.6))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.7)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.7.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.7.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.7))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.8)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.8.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.8.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.8))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.9)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.9.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.9.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.9))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.10)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.10.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.10.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.10))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.11)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.11.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.11.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.11))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.12)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.12.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.12.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.12))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.13)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.13.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.13.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.13))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.14)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.14.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.14.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.14))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.15)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.15.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.15.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.15))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.16)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.16.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.16.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.16))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.17)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.17.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.17.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.17))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.18)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.18.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.18.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.18))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.19)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.19.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.19.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.19))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.20)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.20.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.20.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.20))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.21)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.21.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.21.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.21))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.22)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.22.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.22.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.22))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.23)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.23.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.23.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.23))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.24)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.24.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.24.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.24))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.25)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.25.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.25.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.25))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.26)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.26.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.26.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.26))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.27)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.27.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.27.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.27))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.28)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.28.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.28.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.28))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.29)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.29.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.29.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.29))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.30)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.30.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.30.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.30))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.31)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.31.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.31.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.31))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.32)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.32.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.32.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.32))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.33)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.33.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.33.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.33))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.34)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.34.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.34.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.34))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.35)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.35.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.35.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.35))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.36)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.36.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.36.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.36))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.37)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.37.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.37.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.37))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.38)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.38.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.38.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.38))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.39)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.39.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.39.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.39))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.subs.40)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.subs.40.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,subs:$INFO[Window(Home).Property(lumen.osd.subs.40.id)],home)</onclick>
-						<onclick>SetFocus(70046)</onclick>
+						<onclick>SetFocus(630)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.subs.40))</visible>
 					</item>
 				</content>
@@ -351,7 +351,7 @@
 				<texturesliderbar colordiffuse="80FFFFFF">lumen/white.png</texturesliderbar>
 				<texturesliderbarfocus colordiffuse="80FFFFFF">lumen/white.png</texturesliderbarfocus>
 				<orientation>vertical</orientation><showonepage>false</showonepage>
-				<onleft>7401</onleft><onright>noop</onright><ondown>70046</ondown>
+				<onleft>7401</onleft><onright>noop</onright><ondown>630</ondown>
 			</control>
 		</control>
 	</include>
@@ -363,7 +363,7 @@
 			<right>80</right>
 			<top>940</top>
 			<width>600</width>
-			<visible>[Control.HasFocus(70049) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))</visible>
+			<visible>[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))</visible>
 			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),2)">Conditional</animation>
@@ -405,7 +405,7 @@
 				<orientation>vertical</orientation><pagecontrol>7502</pagecontrol>
 				<scrolltime tween="cubic" easing="out">160</scrolltime>
 				<onup>noop</onup><onleft>noop</onleft><onright>noop</onright>
-				<ondown>70049</ondown>
+				<ondown>631</ondown>
 				<itemlayout height="60" width="572">
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
@@ -423,280 +423,280 @@
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.1)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.1.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.1.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.1))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.2)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.2.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.2.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.2))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.3)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.3.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.3.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.3))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.4)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.4.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.4.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.4))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.5)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.5.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.5.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.5))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.6)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.6.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.6.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.6))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.7)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.7.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.7.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.7))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.8)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.8.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.8.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.8))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.9)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.9.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.9.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.9))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.10)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.10.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.10.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.10))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.11)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.11.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.11.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.11))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.12)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.12.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.12.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.12))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.13)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.13.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.13.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.13))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.14)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.14.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.14.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.14))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.15)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.15.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.15.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.15))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.16)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.16.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.16.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.16))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.17)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.17.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.17.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.17))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.18)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.18.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.18.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.18))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.19)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.19.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.19.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.19))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.20)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.20.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.20.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.20))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.21)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.21.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.21.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.21))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.22)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.22.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.22.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.22))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.23)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.23.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.23.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.23))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.24)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.24.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.24.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.24))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.25)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.25.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.25.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.25))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.26)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.26.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.26.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.26))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.27)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.27.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.27.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.27))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.28)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.28.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.28.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.28))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.29)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.29.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.29.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.29))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.30)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.30.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.30.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.30))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.31)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.31.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.31.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.31))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.32)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.32.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.32.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.32))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.33)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.33.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.33.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.33))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.34)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.34.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.34.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.34))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.35)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.35.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.35.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.35))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.36)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.36.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.36.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.36))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.37)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.37.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.37.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.37))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.38)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.38.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.38.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.38))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.39)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.39.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.39.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.39))</visible>
 					</item>
 					<item>
 						<label>$INFO[Window(Home).Property(lumen.osd.audio.40)]</label>
 						<label2>$INFO[Window(Home).Property(lumen.osd.audio.40.on)]</label2>
 						<onclick>SetProperty(lumen.osd.pick,audio:$INFO[Window(Home).Property(lumen.osd.audio.40.id)],home)</onclick>
-						<onclick>SetFocus(70049)</onclick>
+						<onclick>SetFocus(631)</onclick>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.osd.audio.40))</visible>
 					</item>
 				</content>
@@ -708,7 +708,7 @@
 				<texturesliderbar colordiffuse="80FFFFFF">lumen/white.png</texturesliderbar>
 				<texturesliderbarfocus colordiffuse="80FFFFFF">lumen/white.png</texturesliderbarfocus>
 				<orientation>vertical</orientation><showonepage>false</showonepage>
-				<onleft>7501</onleft><onright>noop</onright><ondown>70049</ondown>
+				<onleft>7501</onleft><onright>noop</onright><ondown>631</ondown>
 			</control>
 		</control>
 	</include>

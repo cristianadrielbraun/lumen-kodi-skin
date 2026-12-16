@@ -158,20 +158,32 @@ SHOTS = {
 		('videoosd', 'videoosd', [b('Action(osd)')]),
 		('fullscreeninfo', 'fullscreeninfo', [b('Action(info)')]),
 		('seekbar', 'seekbar', [b('Action(stepforward)')]),
-		win('playercontrols'),
+		# the small player, as over Kodi's menus: the video goes on behind Home
+		('playercontrols', 'playercontrols', [b('ActivateWindow(home)'), ('sleep', 1), b('ActivateWindow(playercontrols)')]),
 		('playerprocessinfo', 'playerprocessinfo', [b('Action(playerprocessinfo)')]),
 		win('osdvideosettings'),
 		win('osdaudiosettings'),
 		win('osdsubtitlesettings'),
 		win('osdcmssettings'),
 		win('videobookmarks'),
+		# one bookmark in the test profile (Create bookmark: control 2)
+		('videobookmarks (one)', 'videobookmarks', [b('ActivateWindow(videobookmarks)'), ('sleep', 1), b('SendClick(2)'),
+		                                            ('sleep', 1.5), b('SetFocus(11)')]),
 		win('subtitlesearch'),
 		('sliderdialog', 'sliderdialog', [b('Action(audiodelay)')]),
 		('volumebar (playing)', 'volumebar', [b('Action(volumedown)'), ('sleep', 0.3), b('Action(volumeup)')]),
-		*[win('custom %d' % i, str(i)) for i in (1103, 1110, 1109)],
+		win('custom 1109', '1109'),
+		('videoosd (seek)', 'videoosd', [b('Action(osd)'), ('sleep', 0.5), b('Action(up)')]),
+		# the big dot on the bar's own dot, mid-way and near the end
+		*[('videoosd (seek %s)' % w, 'videoosd', [b('Seek(%d)' % t), ('sleep', 1.5), b('Action(osd)'), ('sleep', 0.5), b('Action(up)')])
+		  for w, t in (('middle', 140), ('end', 120))],
+		('videoosd (subtitles list)', 'videoosd', [b('Action(osd)'), ('sleep', 0.5), b('Action(right)'), b('Action(right)'),
+		                                           b('Action(right)'), b('Action(right)'), ('sleep', 0.5)]),
 		# the OSD's settings menu, as VideoOSD and GameOSD open it
-		*[('custom 1101 (%s)' % c, '1101', [b('SetProperty(settingslist_content,%s,home)' % c),
-		   b('SetProperty(settingslist_header,Settings,home)'), b('ActivateWindow(1101)')]) for c in ('osd', '3d', 'games')],
+		*[('custom 1101 (%s)' % c, '1101', [b('SetProperty(lumen.menu,%s,home)' % c), b('ActivateWindow(1101)')])
+		  for c in ('osd', '3d')],
+		('custom 1101 (games)', '1101', [b('SetProperty(settingslist_content,games,home)'),
+		                                 b('SetProperty(settingslist_header,Settings,home)'), b('ActivateWindow(1101)')]),
 	],
 	'music player': [
 		win('visualisation'),

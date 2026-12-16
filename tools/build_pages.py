@@ -404,13 +404,17 @@ def settings_list():
 	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD (settingslist_content osd or 3d) and GameOSD
 	(games) with the heading in Window(Home).Property(settingslist_header). Each item closes the menu and opens Kodi's
 	window or runs Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp)."""
-	is_ = lambda c: 'String.IsEqual(Window(Home).Property(settingslist_content),%s)' % c
+	# VideoOSD sets lumen.menu (osd, 3d); GameOSD still sets settingslist_content and settingslist_header (games), until
+	# its own rewrite (phase 6)
+	is_ = lambda c: 'String.IsEqual(Window(Home).Property(%s),%s)' % ('settingslist_content' if c == 'games' else 'lumen.menu', c)
 	stereo_on = 'Integer.IsGreater(System.StereoscopicMode,0)'
 	entries = [
 		('osd', 13396, 'ActivateWindow(osdaudiosettings)', None),
 		('osd', 24133, 'ActivateWindow(osdsubtitlesettings)', None),
 		('osd', 13395, 'ActivateWindow(osdvideosettings)', None),
 		('osd', 36560, 'ActivateWindow(osdcmssettings)', 'System.HasCMS'),
+		('osd', 298, 'ActivateWindow(videobookmarks)', None),
+		('osd', 10116, 'ActivateWindow(playerprocessinfo)', None),
 		('3d', 24022, 'Action(togglestereomode)', '!' + stereo_on),
 		('3d', 24021, 'Action(togglestereomode)', stereo_on),
 		('3d', 36528, 'Action(stereomode)', None),
@@ -429,14 +433,20 @@ def settings_list():
 	lst = control('list', *box(24, 104, RW, 7 * R), E('orientation', 'vertical'), E('scrolltime', 200),
 	              *rows(9000, RW, R, 'plain'), E('content', *items), id=9000)
 	return E('window', E('defaultcontrol', 9000, always='true'), E('include', 'L_DialogOpen'),
+	         E('onunload', 'ClearProperty(lumen.menu,home)'),
 	         E('controls', E('include', 'L_Dim'),
-	           fitted((SCREEN_W - W) // 2, W, variants,
-	                  [heading(48, 40, W - 96, None, '$INFO[Window(Home).Property(settingslist_header)]'), lst])),
+	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 40, W - 96, None, '$VAR[L_MenuHeading]'), lst])),
 	         type='dialog', id='1101')
 
 
+def settings_list_vars():
+	return [E('variable', E('value', '$LOCALIZE[5]', condition='String.IsEqual(Window(Home).Property(lumen.menu),osd)'),
+	          E('value', '$LOCALIZE[36501]', condition='String.IsEqual(Window(Home).Property(lumen.menu),3d)'),
+	          E('value', '$INFO[Window(Home).Property(settingslist_header)]'), name='L_MenuHeading')]
+
+
 if __name__ == '__main__':
-	write('Includes_LumenPages.xml', E('includes', *category_vars()), 'variables of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars()), 'variables of the settings pages')
 	for name, build, about in (
 			('Settings.xml', settings_hub, 'the settings hub'),
 			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),

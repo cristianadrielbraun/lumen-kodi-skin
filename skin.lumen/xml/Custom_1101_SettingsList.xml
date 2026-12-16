@@ -3,6 +3,7 @@
 <window type="dialog" id="1101">
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<include>L_DialogOpen</include>
+	<onunload>ClearProperty(lumen.menu,home)</onunload>
 	<controls>
 		<include>L_Dim</include>
 		<control type="group">
@@ -72,7 +73,7 @@
 				<textcolor>lumen_text</textcolor>
 				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
-				<label>$INFO[Window(Home).Property(settingslist_header)]</label>
+				<label>$VAR[L_MenuHeading]</label>
 			</control>
 			<control type="list" id="9000">
 				<left>24</left>
@@ -355,49 +356,61 @@
 						<label>$LOCALIZE[13396]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(osdaudiosettings)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),osd)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[24133]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),osd)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[13395]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(osdvideosettings)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),osd)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[36560]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(osdcmssettings)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),osd) + System.HasCMS</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd) + System.HasCMS</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[298]</label>
+						<onclick>Dialog.Close(1101,true)</onclick>
+						<onclick>ActivateWindow(videobookmarks)</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[10116]</label>
+						<onclick>Dialog.Close(1101,true)</onclick>
+						<onclick>ActivateWindow(playerprocessinfo)</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[24022]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>Action(togglestereomode)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),3d) + !Integer.IsGreater(System.StereoscopicMode,0)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),3d) + !Integer.IsGreater(System.StereoscopicMode,0)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[24021]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>Action(togglestereomode)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),3d) + Integer.IsGreater(System.StereoscopicMode,0)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),3d) + Integer.IsGreater(System.StereoscopicMode,0)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[36528]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>Action(stereomode)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),3d)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),3d)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[36509]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>Action(stereomodetomono)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(settingslist_content),3d)</visible>
+						<visible>String.IsEqual(Window(Home).Property(lumen.menu),3d)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[35225]</label>

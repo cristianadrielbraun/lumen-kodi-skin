@@ -27,6 +27,86 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
 	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
 
+	<!-- When the player's parts show. On the picture: video or a visualisation -->
+	<expression name="L_PlayerOnScreen">Window.IsActive(visualisation) | Window.IsActive(fullscreenvideo)</expression>
+	<!-- a dialog that takes the bottom of the screen for itself -->
+	<expression name="L_PlayerTakenOver">Window.IsActive(pvrguideinfo) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(sliderdialog)</expression>
+	<!-- the bottom (DialogSeekBar): with the controls, the plot, process information, a seek, a pause, a speed, a typed time or channel -->
+	<expression name="L_SeekBarWanted">Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(fullscreeninfo) | Window.IsActive(playerprocessinfo) | Player.ShowInfo | Player.ShowTime | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | [Player.Paused + !Player.Caching] | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</expression>
+	<expression name="L_SeekBarShown">$EXP[L_PlayerOnScreen] + !$EXP[L_PlayerTakenOver] + $EXP[L_SeekBarWanted]</expression>
+	<!-- the clock at the top (Custom_1109): with the bottom, and with the channel list and guide -->
+	<expression name="L_TopBarShown">$EXP[L_PlayerOnScreen] + [Window.IsActive(seekbar) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]</expression>
+	<!-- the controls (VideoOSD) step aside for the dialogs opened from them -->
+	<expression name="L_OSDCovered">Window.IsVisible(videobookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide)</expression>
+
+	<!-- How they come and go: the bottom parts rise a little into place, the top one drops; none in Lite mode -->
+	<include name="L_OSDBottomIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDBottomIn_Anim</include>
+	</include>
+	<include name="L_OSDBottomIn_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200" />
+			<effect type="slide" start="0,48" end="0,0" time="280" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="180" />
+			<effect type="slide" start="0,0" end="0,48" time="200" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<include name="L_OSDTopIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDTopIn_Anim</include>
+	</include>
+	<include name="L_OSDTopIn_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200" />
+			<effect type="slide" start="0,-48" end="0,0" time="280" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="180" />
+			<effect type="slide" start="0,0" end="0,-48" time="200" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<!-- the controls: like the bottom, as a group inside VideoOSD -->
+	<include name="L_OSDControlsIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDBottomIn_Anim</include>
+	</include>
+
+	<!-- The show's logo, else the film's -->
+	<variable name="L_OSDLogo">
+		<value condition="!String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+		<value>$INFO[Player.Art(clearlogo)]</value>
+	</variable>
+
+	<!-- A channel number being typed on Live TV: a card at the top right -->
+	<include name="L_ChannelNumber">
+		<control type="group">
+			<right>80</right>
+			<top>48</top>
+			<width>260</width>
+			<height>132</height>
+			<visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
+			<control type="image">
+				<texture border="32" colordiffuse="E61C1C21">lumen/panel.png</texture>
+			</control>
+			<control type="label">
+				<top>16</top>
+				<height>36</height>
+				<align>center</align>
+				<font>L_Meta</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<label>$LOCALIZE[19029]</label>
+			</control>
+			<control type="label">
+				<top>52</top>
+				<height>64</height>
+				<align>center</align>
+				<font>L_OSDTitle</font>
+				<textcolor>lumen_text</textcolor>
+				<label>$INFO[PVR.ChannelNumberInput]</label>
+			</control>
+		</control>
+	</include>
+
 	<!-- Picture and sound, right of the details line: 4K  •  Dolby Vision  •  Dolby Atmos -->
 	<variable name="L_OSDRes">
 		<value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>

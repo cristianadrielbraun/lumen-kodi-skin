@@ -8,14 +8,12 @@ Kodi drives control 401 (the dot follows the seek position) and 403 (Live TV tim
 Layout and shared variables: Includes_LumenPlayer.xml.
 -->
 <window>
-	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
-	<visible>![Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrguideinfo) | Window.IsActive(1110)]</visible>
-	<visible>Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
-	<include>Animation_BottomSlide</include>
 	<depth>DepthOSD</depth>
 	<zorder>0</zorder>
+	<visible>$EXP[L_SeekBarShown]</visible>
+	<include>L_OSDBottomIn</include>
 	<controls>
-		<include>PVRChannelNumberInput</include>
+		<include>L_ChannelNumber</include>
 		<control type="group">
 			<visible>!Player.HasGame</visible>
 			<!-- shade: deeper with the title and plot, lighter for a plain seek -->
@@ -51,7 +49,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 							<height>140</height>
 							<aspectratio align="left" aligny="bottom">keep</aspectratio>
 							<fadetime>200</fadetime>
-							<texture background="true">$VAR[PlayerClearLogoVar]</texture>
+							<texture background="true">$VAR[L_OSDLogo]</texture>
 							<visible>$EXP[L_OSDHasLogo]</visible>
 						</control>
 						<control type="label">
