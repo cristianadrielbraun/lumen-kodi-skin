@@ -93,10 +93,15 @@ Several skin files are generated. Edit the generator, then run it:
 | The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |
 | Music, pictures, live TV and games (`MyMusicNav.xml`, `MyPVR*.xml`, `MusicOSD.xml`...) and `Includes_LumenLibrary.xml` | `tools/build_library.py` |
 | `media/lumen/*.png`, the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) and Kodi's Default*.png icons (`media/Textures.xbt`) | `tools/make_textures.py` |
+| The download badges on the cards (`media/lumen/dl_*.png`) | `tools/make_badges.py` |
+| `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
 
 The first line of each generated file names its generator. `tools/estuary_check.py` checks that nothing in the skin
 comes from Estuary and that every texture the windows name exists.
-| `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
+
+The icons are drawn as SVG in `tools/icons/` (a 24 unit grid, one line width) and `make_textures.py` renders each one
+at twice the size the skin shows it, so they stay sharp at 4K. Kodi only draws bitmaps. Rendering needs ImageMagick
+with librsvg (`magick`) and Pillow.
 
 To deploy to a box over SSH:
 1. Write the box's address to `tools/box.env` as `KODI_HOST=root@<box ip>`. Git ignores that file.
