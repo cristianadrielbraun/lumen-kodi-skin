@@ -399,7 +399,7 @@ def dialog_pvr_radio_rds_info():
 def side_sheet(title, *controls, default=11, W=760):
 	"""A sheet on the left over the video (Live TV's channel list and channel guide; the top bar shows the clock)."""
 	return E('window', E('defaultcontrol', default, always='true'), E('include', 'L_WinSlideLeft'),
-	         E('depth', 'DepthOSD'),
+	         E('depth', 'L_Depth'),
 	         E('controls', use('L_Panel', left='24', top='24', width=str(W), height='1032'),
 	           heading(72, 64, W - 96, None, title), *controls),
 	         type='dialog')
@@ -673,7 +673,7 @@ def music_osd():
 	return E('window',
 	         E('defaultcontrol', 613, always='true'),
 	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'),
-	         E('depth', 'DepthOSD'),
+	         E('depth', 'L_Depth'),
 	         E('controls',
 	           control('group', vis('!$EXP[L_OSDCovered]'), E('include', 'L_OSDControlsIn'),
 	                   control('group', transport, repeat_icon, extras, id=600),
@@ -747,7 +747,7 @@ def game_osd():
 	                  E('focusedlayout', image(0, 4, 64, 64, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
 	                    label(76, 4, 104, 64, 'L_Meta', 'lumen_text', '$INFO[ListItem.Label]'), height=72, width=200),
 	                  id=1200)
-	return E('window', E('defaultcontrol', 611, always='true'), E('depth', 'DepthOSD'),
+	return E('window', E('defaultcontrol', 611, always='true'), E('depth', 'L_Depth'),
 	         E('controls',
 	           control('group', E('include', 'L_OSDControlsIn'),
 	                   image(0, 0, 1920, 300, 'lumen/grad_top.png'),

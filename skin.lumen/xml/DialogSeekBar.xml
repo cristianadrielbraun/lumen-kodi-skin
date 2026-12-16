@@ -8,7 +8,7 @@ Kodi drives control 401 (the dot follows the seek position) and 403 (Live TV tim
 Layout and shared variables: Includes_LumenPlayer.xml.
 -->
 <window>
-	<depth>DepthOSD</depth>
+	<depth>L_Depth</depth>
 	<zorder>0</zorder>
 	<visible>$EXP[L_SeekBarShown]</visible>
 	<include>L_OSDBottomIn</include>

@@ -3,7 +3,8 @@
 Corners (Lumen settings > Appearance > Corners) are Kodi skin themes: media/Soft.xbt and media/Square.xbt hold the
 textures whose corners differ from the round ones (Round is the skin's own media), and Kodi takes a theme's texture
 over the skin's wherever it is used, buttons and masks included. Every radius goes through corner(): Round keeps it,
-Soft caps it at SOFT px on screen, Square makes it 0. The themes are written by xbt.py (the format Kodi 21 reads)."""
+Soft caps it at SOFT px on screen, Square makes it 0. The themes are written by xbt.py (the format Kodi 21 reads).
+media/Textures.xbt holds Kodi's Default*.png icons (DEFAULT_ICONS), the ones it gives items without art."""
 import os
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -23,9 +24,6 @@ SOFT = 8  # Soft's corner radius, in screen pixels (1080p)
 # drawn alike (disc, skel_line)
 KEEP_ROUND = ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png', 'disc.png', 'skel_line.png')
 SHAPE = 'round'
-# Estuary's textures (the skin's Textures.xbt) still drawn on Lumen's screens: toggles, sliders, round buttons. Saved
-# under '/' (relative to media/, not media/lumen/): only their Soft and Square versions are written, into the themes
-ESTUARY = {}
 DONE = {}  # name -> image, for the shape being generated
 
 
@@ -155,80 +153,6 @@ def season_pill(name):
 			if (x - cx) ** 2 + (y - cy) ** 2 <= 21 ** 2:
 				px[x, y] = sp[x, y]
 	return out
-
-
-def estuary(name):
-	if not ESTUARY:
-		ESTUARY['data'], ESTUARY['entries'] = xbt.entries(os.path.join(OUT, '..', 'Textures.xbt'))
-	return xbt.image(ESTUARY['data'], ESTUARY['entries'][name][0])
-
-
-def knob_r(r):
-	"""A knob inside an outline: round, a little rounder than its outline (Soft), square."""
-	return r if SHAPE == 'round' else min(r, max(SOFT - 3, 0)) if SHAPE == 'soft' else 0
-
-
-def outline(size, box, r, width):
-	"""A white outline of the given width (px) around box, at the shape's radius."""
-	big = Image.new('RGBA', (size[0] * SS, size[1] * SS), (0, 0, 0, 0))
-	x0, y0, x1, y1 = box
-	ImageDraw.Draw(big).rounded_rectangle((x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1), corner(r) * SS,
-	                                      outline=(255, 255, 255, 255), width=round(width * SS))
-	return big.resize(size, Image.LANCZOS)
-
-
-def blob(size, box, r, colour):
-	"""A filled shape (a knob, a disc) in box, at radius r."""
-	big = Image.new('RGBA', (size[0] * SS, size[1] * SS), (0, 0, 0, 0))
-	x0, y0, x1, y1 = box
-	ImageDraw.Draw(big).rounded_rectangle((x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1), r * SS, fill=colour)
-	return big.resize(size, Image.LANCZOS)
-
-
-def estuary_toggle(name):
-	"""Estuary's switch (120 x 75, shown 1:1): an outline and a knob, kept where they are, in the shape."""
-	src = estuary(name)
-	if SHAPE == 'round':
-		return src
-	box = src.getchannel('A').getbbox()
-	img = outline(src.size, box, (box[3] - box[1]) / 2, 2.5)
-	# the knob: the run of pixels on the middle row between the outline's two sides, then its height on its middle column
-	alpha = src.getchannel('A')
-	mid = (box[1] + box[3]) // 2
-	runs, x = [], box[0]
-	while x < box[2]:
-		if alpha.getpixel((x, mid)) > 40:
-			start = x
-			while x < box[2] and alpha.getpixel((x, mid)) > 40:
-				x += 1
-			runs.append((start, x))
-		x += 1
-	knob = [r for r in runs if r[0] > box[0] and r[1] < box[2]]
-	if knob:
-		x0, x1 = knob[0]
-		cx = (x0 + x1) // 2
-		ys = [y for y in range(box[1] + 3, box[3] - 3) if alpha.getpixel((cx, y)) > 40]
-		k = (x0, ys[0], x1, ys[-1] + 1)
-		colour = src.getpixel((cx, mid))
-		img.alpha_composite(blob(src.size, k, knob_r((k[3] - k[1]) / 2), colour))
-	return img
-
-
-def estuary_disc(name, knob=False):
-	"""One of Estuary's discs (a round button's focus, the slider's dot), in the shape, same place and colour."""
-	src = estuary(name)
-	if SHAPE == 'round':
-		return src
-	box = src.getchannel('A').getbbox()
-	colour = src.getpixel(((box[0] + box[2]) // 2, (box[1] + box[3]) // 2))
-	r = (box[3] - box[1]) / 2
-	return blob(src.size, box, knob_r(r) if knob else corner(r), colour)
-
-
-def estuary_track(name):
-	"""Estuary's slider track (150 x 28, border="10"): an outline at the very edge."""
-	src = estuary(name)
-	return src if SHAPE == 'round' else outline(src.size, (0, 0) + src.size, src.size[1] / 2, 2.5)
 
 
 def switch(on, w=144, h=80, scale=2.0):
@@ -531,7 +455,231 @@ def menu_icon(kind, size=72, color=(255, 255, 255, 255)):
 			r = w * 0.7
 			d.ellipse((s * 0.2 - r, s * y - r, s * 0.2 + r, s * y + r), fill=color)
 			line([P(0.36, y), P(0.82, y)])
+	else:
+		kodi_glyph(kind, d, s, w, color, P, dot, line, arc)
 	return big.resize((size, size), Image.LANCZOS)
+
+
+def kodi_glyph(kind, d, s, w, color, P, dot, line, arc):
+	"""The drawings behind Kodi's Default*.png icons (DEFAULT_ICONS), on menu_icon's canvas and stroke."""
+	import math
+	c = s / 2
+
+	def rect(x0, y0, x1, y1, r=0.06):
+		d.rounded_rectangle((s * x0, s * y0, s * x1, s * y1), radius=s * r, outline=color, width=w)
+
+	def ring(x, y, r):
+		d.ellipse((s * (x - r), s * (y - r), s * (x + r), s * (y + r)), outline=color, width=w)
+
+	def spot(x, y, r):
+		d.ellipse((s * (x - r), s * (y - r), s * (x + r), s * (y + r)), fill=color)
+
+	def bar(x0, y0, x1, y1):  # a straight line without round ends, for lines meeting a frame
+		d.line([P(x0, y0), P(x1, y1)], fill=color, width=w)
+
+	if kind == 'back':  # the '..' item: up and back
+		line([P(0.74, 0.8), P(0.74, 0.5), P(0.3, 0.5)])
+		line([P(0.44, 0.35), P(0.28, 0.5), P(0.44, 0.65)])
+	elif kind == 'file':  # a page with its corner folded
+		line([P(0.6, 0.14), P(0.24, 0.14), P(0.24, 0.86), P(0.76, 0.86), P(0.76, 0.3), P(0.6, 0.14)])
+		line([P(0.6, 0.14), P(0.6, 0.3), P(0.76, 0.3)])
+	elif kind == 'film':  # a strip of film
+		rect(0.14, 0.2, 0.86, 0.8)
+		for x in (0.32, 0.68):
+			bar(x, 0.2, x, 0.8)
+		for x0, x1 in ((0.14, 0.32), (0.68, 0.86)):
+			for y in (0.4, 0.6):
+				bar(x0, y, x1, y)
+	elif kind == 'note':  # a quaver
+		spot(0.42, 0.7, 0.13)
+		line([P(0.53, 0.7), P(0.53, 0.16), P(0.78, 0.3)])
+	elif kind == 'disc':
+		ring(0.5, 0.5, 0.36)
+		ring(0.5, 0.5, 0.09)
+	elif kind == 'mic':
+		d.rounded_rectangle((s * 0.38, s * 0.14, s * 0.62, s * 0.56), radius=s * 0.12, outline=color, width=w)
+		d.arc((s * 0.25, s * 0.22, s * 0.75, s * 0.68), 10, 170, fill=color, width=w)
+		line([P(0.5, 0.68), P(0.5, 0.84)])
+		line([P(0.36, 0.84), P(0.64, 0.84)])
+	elif kind == 'tag':  # a label with a hole: genres, tags
+		line([P(0.18, 0.18), P(0.5, 0.18), P(0.84, 0.52), P(0.52, 0.84), P(0.18, 0.5), P(0.18, 0.18)])
+		spot(0.34, 0.34, 0.05)
+	elif kind == 'calendar':
+		rect(0.16, 0.24, 0.84, 0.84)
+		bar(0.16, 0.42, 0.84, 0.42)
+		for x in (0.36, 0.64):
+			line([P(x, 0.14), P(x, 0.3)])
+		for x, y in ((0.36, 0.58), (0.5, 0.58), (0.64, 0.58), (0.36, 0.71), (0.5, 0.71)):
+			spot(x, y, 0.035)
+	elif kind == 'building':  # studios
+		line([P(0.22, 0.84), P(0.22, 0.28), P(0.56, 0.16), P(0.56, 0.84)])
+		line([P(0.56, 0.42), P(0.8, 0.5), P(0.8, 0.84)])
+		line([P(0.14, 0.84), P(0.86, 0.84)])
+		for y in (0.38, 0.54, 0.7):
+			spot(0.39, y, 0.035)
+	elif kind == 'globe':  # countries, languages
+		ring(0.5, 0.5, 0.36)
+		d.ellipse((s * 0.34, s * 0.14, s * 0.66, s * 0.86), outline=color, width=w)
+		bar(0.15, 0.5, 0.85, 0.5)
+	elif kind == 'stack':  # sets, versions: cards one behind the other
+		rect(0.14, 0.38, 0.66, 0.86)
+		line([P(0.26, 0.26), P(0.78, 0.26), P(0.78, 0.74)])
+		line([P(0.38, 0.14), P(0.9, 0.14), P(0.9, 0.62)])
+	elif kind == 'playlist':  # lines, and a play arrow
+		for y, x1 in ((0.26, 0.84), (0.44, 0.84), (0.62, 0.46), (0.8, 0.46)):
+			line([P(0.16, y), P(x1, y)])
+		d.polygon([P(0.6, 0.58), P(0.88, 0.72), P(0.6, 0.86)], fill=color)
+	elif kind == 'picture':  # hills and a sun in a frame
+		rect(0.14, 0.2, 0.86, 0.8)
+		line([P(0.26, 0.68), P(0.42, 0.48), P(0.56, 0.62), P(0.66, 0.52), P(0.76, 0.64)])
+		ring(0.66, 0.36, 0.055)
+	elif kind == 'apps':  # programs: four tiles
+		for x, y in ((0.16, 0.16), (0.56, 0.16), (0.16, 0.56), (0.56, 0.56)):
+			rect(x, y, x + 0.28, y + 0.28)
+	elif kind == 'code':  # scripts, helpers, services
+		line([P(0.34, 0.3), P(0.15, 0.5), P(0.34, 0.7)])
+		line([P(0.66, 0.3), P(0.85, 0.5), P(0.66, 0.7)])
+		line([P(0.56, 0.22), P(0.44, 0.78)])
+	elif kind == 'repo':  # repositories: two server shelves
+		for y in (0.14, 0.56):
+			rect(0.16, y, 0.84, y + 0.3)
+			spot(0.34, y + 0.15, 0.035)
+	elif kind == 'zip':  # a packed file: a zip down the middle
+		line([P(0.6, 0.14), P(0.24, 0.14), P(0.24, 0.86), P(0.76, 0.86), P(0.76, 0.3), P(0.6, 0.14)])
+		for i, y in enumerate((0.18, 0.26, 0.34, 0.42)):
+			x = 0.43 if i % 2 == 0 else 0.5
+			d.rectangle((s * x, s * y, s * (x + 0.07), s * (y + 0.07)), fill=color)
+		d.rounded_rectangle((s * 0.42, s * 0.52, s * 0.58, s * 0.7), radius=s * 0.03, fill=color)
+	elif kind == 'plus':  # add a source
+		ring(0.5, 0.5, 0.39)
+		line([P(0.5, 0.32), P(0.5, 0.68)])
+		line([P(0.32, 0.5), P(0.68, 0.5)])
+	elif kind == 'star':  # favourites
+		pts = []
+		for i in range(10):
+			a = math.radians(-90 + 36 * i)
+			r = 0.38 if i % 2 == 0 else 0.17
+			pts.append((c + s * r * math.cos(a), s * 0.53 + s * r * math.sin(a)))
+		line(pts + [pts[0]])
+	elif kind == 'drive':  # a hard disk
+		rect(0.14, 0.3, 0.86, 0.7, 0.08)
+		line([P(0.28, 0.5), P(0.5, 0.5)])
+		spot(0.7, 0.5, 0.045)
+	elif kind == 'usb':  # a removable disk
+		rect(0.3, 0.36, 0.7, 0.86)
+		rect(0.38, 0.14, 0.62, 0.36, 0.02)
+	elif kind == 'warning':
+		line([P(0.5, 0.16), P(0.86, 0.8), P(0.14, 0.8), P(0.5, 0.16)])
+		line([P(0.5, 0.4), P(0.5, 0.58)])
+		spot(0.5, 0.69, 0.04)
+	elif kind == 'error':
+		ring(0.5, 0.5, 0.39)
+		line([P(0.37, 0.37), P(0.63, 0.63)])
+		line([P(0.63, 0.37), P(0.37, 0.63)])
+	elif kind == 'chart':  # top 100: rising bars
+		for x, y in ((0.26, 0.58), (0.5, 0.38), (0.74, 0.18)):
+			line([P(x, 0.82), P(x, y)])
+	elif kind == 'clock':  # timers
+		ring(0.5, 0.5, 0.38)
+		line([P(0.5, 0.28), P(0.5, 0.5), P(0.65, 0.6)])
+	elif kind == 'guide':  # the TV guide: a grid of programmes
+		rect(0.14, 0.2, 0.86, 0.8)
+		for y in (0.4, 0.6):
+			bar(0.14, y, 0.86, y)
+		for x, y0, y1 in ((0.42, 0.2, 0.4), (0.62, 0.4, 0.6), (0.34, 0.6, 0.8)):
+			bar(x, y0, x, y1)
+	elif kind == 'record':  # recordings
+		ring(0.5, 0.5, 0.39)
+		spot(0.5, 0.5, 0.16)
+	elif kind == 'trash':  # deleted recordings
+		line([P(0.18, 0.26), P(0.82, 0.26)])
+		line([P(0.4, 0.26), P(0.42, 0.15), P(0.58, 0.15), P(0.6, 0.26)])
+		line([P(0.26, 0.26), P(0.31, 0.85), P(0.69, 0.85), P(0.74, 0.26)])
+		for x in (0.43, 0.57):
+			line([P(x, 0.42), P(x, 0.7)])
+	elif kind == 'font':  # an A and an a
+		line([P(0.12, 0.8), P(0.34, 0.2), P(0.56, 0.8)])
+		bar(0.21, 0.58, 0.47, 0.58)
+		ring(0.72, 0.67, 0.13)
+		bar(0.805, 0.6, 0.805, 0.8)
+	elif kind == 'bars':  # visualisations: a spectrum
+		for x, y in ((0.2, 0.56), (0.35, 0.3), (0.5, 0.44), (0.65, 0.22), (0.8, 0.5)):
+			line([P(x, 0.8), P(x, y)])
+	elif kind == 'speaker':  # sounds, audio encoders and decoders
+		line([P(0.14, 0.4), P(0.3, 0.4), P(0.5, 0.22), P(0.5, 0.78), P(0.3, 0.6), P(0.14, 0.6), P(0.14, 0.4)])
+		for r in (0.16, 0.3):
+			d.arc((s * (0.52 - r), s * (0.5 - r), s * (0.52 + r), s * (0.5 + r)), -45, 45, fill=color, width=w)
+	elif kind == 'subs':  # subtitles: two lines of text in a frame
+		rect(0.12, 0.2, 0.88, 0.8, 0.08)
+		line([P(0.29, 0.44), P(0.5, 0.44)]); line([P(0.62, 0.44), P(0.71, 0.44)])
+		line([P(0.29, 0.62), P(0.38, 0.62)]); line([P(0.5, 0.62), P(0.71, 0.62)])
+	elif kind == 'search':
+		ring(0.44, 0.44, 0.25)
+		line([P(0.63, 0.63), P(0.82, 0.82)])
+	else:
+		raise ValueError('no drawing for %r' % kind)
+
+
+# Kodi's Default*.png: the icon Kodi gives an item without art (the names are Kodi's: xbmc/ in its source, and its
+# library nodes in system/library). Lumen draws them all as line icons: name -> menu_icon kind.
+DEFAULT_ICONS = {
+	'film': 'Movies MovieTitle Video VideoCover VideoExtras RecentlyAddedMovies MusicVideos MusicVideoTitle '
+	        'RecentlyAddedMusicVideos AddonVideo',
+	'tv': 'TVShows TVShowTitle RecentlyAddedEpisodes InProgressShows PVRChannels PVRProvider PVRProviders AddonPVRClient',
+	'note': 'Audio MusicSongs MusicTop100Songs MusicRecentlyAdded MusicRecentlyPlayed PartyMode AddonMusic AddonLyrics',
+	'disc': 'AlbumCover MusicAlbums MusicTop100Albums MusicCompilations DVDEmpty DVDFull DVDRom Bluray CDDA VCD',
+	'mic': 'Artist MusicArtists',
+	'user': 'Actor Director User MusicRoles',
+	'tag': 'Genre MusicGenres Tags',
+	'calendar': 'Year MusicYears',
+	'building': 'Studios',
+	'globe': 'Country AddonLanguage',
+	'stack': 'Sets VideoVersions',
+	'playlist': 'Playlist MusicPlaylists VideoPlaylists',
+	'chart': 'MusicTop100',
+	'folder': 'Folder MusicSources',
+	'back': 'FolderBack',
+	'file': 'File MimetypeInfo',
+	'picture': 'Picture AddonPicture AddonImages AddonImageDecoder',
+	'apps': 'Program AddonProgram',
+	'code': 'Script AddonHelper AddonService AddonContextItem AddonLibrary AddonInfoLibrary AddonVfs AddonInputstream',
+	'info': 'IconInfo ExtensionInfo AddonInfoProvider AddonMovieInfo AddonTvInfo AddonMusicVideoInfo AddonAlbumInfo '
+	        'AddonArtistInfo',
+	'warning': 'IconWarning',
+	'error': 'IconError',
+	'box': 'Addon AddonNone AddonsInstalled',
+	'gamepad': 'AddonGame AddonPeripheral',
+	'repo': 'AddonRepository AddonsRepo',
+	'search': 'AddonsSearch PVRSearch',
+	'refresh': 'AddonsUpdates AddonsRecentlyUpdated',
+	'zip': 'AddonsZip',
+	'font': 'AddonFont',
+	'sliders': 'AddonSkin AddonLookAndFeel AddonWebSkin',
+	'moon': 'AddonScreensaver',
+	'bars': 'AddonVisualization',
+	'speaker': 'AddonUISounds AddonAudioDecoder AddonAudioEncoder',
+	'subs': 'AddonSubtitles',
+	'sun': 'AddonWeather',
+	'plus': 'AddSource',
+	'star': 'Favourites',
+	'drive': 'HardDisk',
+	'usb': 'RemovableDisk',
+	'network': 'Network',
+	'guide': 'PVRGuide',
+	'record': 'PVRRecordings',
+	'clock': 'PVRTimers PVRTimerRules',
+	'trash': 'VideoDeleted',
+}
+
+
+def default_icons(size=256):
+	"""{'/DefaultFolder.png': image, ...}: one drawing per kind, shared by its names."""
+	out = {}
+	for kind, names in DEFAULT_ICONS.items():
+		img = menu_icon(kind, size)
+		for name in names.split():
+			out['/Default%s.png' % name] = img
+	return out
 
 
 def chevron(left, size=40):
@@ -939,13 +1087,6 @@ def generate(shape):
 	save(rounded(32, 32, 5), 'skel_line.png')
 	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
 		save(season_pill(name), name)
-	# Estuary's, from Textures.xbt (themes only): switches, slider, round button focus
-	for name in ('buttons/radio-button-on.png', 'buttons/radio-button-off.png'):
-		save(estuary_toggle(name), '/' + name)
-	save(estuary_track('buttons/slider-back.png'), '/buttons/slider-back.png')
-	save(estuary_disc('buttons/slider-nib.png', knob=True), '/buttons/slider-nib.png')
-	save(estuary_disc('buttons/roundbutton-fo.png'), '/buttons/roundbutton-fo.png')
-	save(estuary_disc('osd/fullscreen/buttons/button-fo.png'), '/osd/fullscreen/buttons/button-fo.png')
 	return DONE
 
 
@@ -972,3 +1113,6 @@ if __name__ == '__main__':
 		changed = {p: img for p, img in sets[shape].items() if not same(img, sets['round'][p])}
 		pack(changed, name)
 		print('%s.xbt: %d textures' % (name, len(changed)))
+	icons = default_icons()
+	pack(icons, 'Textures')
+	print('Textures.xbt: %d Default*.png icons' % len(icons))

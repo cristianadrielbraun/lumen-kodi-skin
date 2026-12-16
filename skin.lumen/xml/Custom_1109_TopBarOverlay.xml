@@ -4,7 +4,7 @@ Lumen player, top left: the clock, with a mute mark beside it (the top right is 
 part of the player (DialogSeekBar) whenever the title is up: controls, Info panel or pause; not for a plain seek.
 -->
 <window type="dialog" id="1109">
-	<depth>DepthOSD</depth>
+	<depth>L_Depth</depth>
 	<zorder>0</zorder>
 	<visible>$EXP[L_TopBarShown]</visible>
 	<include>L_OSDTopIn</include>

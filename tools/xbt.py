@@ -1,7 +1,7 @@
 """Reads Kodi .xbt texture bundles (version 2, as kodi-TexturePacker writes them): entries() lists them, image() gives
 one frame as a PIL image (ARGB, LZO1X-compressed or raw). write() makes one (version 2, LZO1X-compressed ARGB: the
-version Kodi 21 reads; Kodi 22's TexturePacker writes version 3). make_textures.py reads Estuary's textures from the
-skin's Textures.xbt with it, and writes the corner themes."""
+version Kodi 21 reads; Kodi 22's TexturePacker writes version 3). make_textures.py writes the corner themes and the
+skin's Textures.xbt (Kodi's Default*.png icons) with it."""
 import struct
 import sys
 from PIL import Image
@@ -167,21 +167,26 @@ def lzo1x_pack(src):
 
 def write(path, images):
 	"""A version 2 bundle from {name under media/ ('lumen/pill.png'): PIL image}, one ARGB frame each, LZO1X-compressed
-	(checked by unpacking it again)."""
+	(checked by unpacking it again). Names with the same pixels share one copy of the data (each entry gives the
+	offset and size Kodi reads its frame from)."""
 	names = sorted(images)
 	head = len(b'XBTF2') + 4 + len(names) * (256 + 8 + 12 + 16 + 4 + 8)
-	blobs, entries, offset = [], [], head
+	blobs, entries, offset, stored = [], [], head, {}
 	for name in names:
 		im = images[name].convert('RGBA')
 		raw = im.tobytes('raw', 'BGRA')
-		packed = lzo1x_pack(raw)
-		assert lzo1x(packed, len(raw)) == raw, name
+		key = (im.size, raw)
+		if key not in stored:
+			packed = lzo1x_pack(raw)
+			assert lzo1x(packed, len(raw)) == raw, name
+			stored[key] = (offset, len(packed))
+			blobs.append(packed)
+			offset += len(packed)
+		at, size = stored[key]
 		path_bytes = name.lower().encode('utf-8')
 		assert len(path_bytes) < 256, name
 		entries.append(path_bytes.ljust(256, b'\0') + struct.pack('<II', 0, 1)
-		               + struct.pack('<III', im.size[0], im.size[1], 16) + struct.pack('<QQ', len(packed), len(raw))
-		               + struct.pack('<I', 0) + struct.pack('<Q', offset))
-		blobs.append(packed)
-		offset += len(packed)
+		               + struct.pack('<III', im.size[0], im.size[1], 16) + struct.pack('<QQ', size, len(raw))
+		               + struct.pack('<I', 0) + struct.pack('<Q', at))
 	with open(path, 'wb') as f:
 		f.write(b'XBTF2' + struct.pack('<I', len(names)) + b''.join(entries) + b''.join(blobs))

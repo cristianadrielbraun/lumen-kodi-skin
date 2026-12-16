@@ -156,7 +156,7 @@ def video_osd():
 	         E('defaultcontrol', 613, always='true'),
 	         E('onload', 'SetFocus(616)', condition='!Player.PauseEnabled'),
 	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'),
-	         E('depth', 'DepthOSD'),
+	         E('depth', 'L_Depth'),
 	         E('controls',
 	           control('group', vis('!$EXP[L_OSDCovered]'), E('include', 'L_OSDControlsIn'),
 	                   E('animation', 'VisibleChange', effect='fade', time='200', condition='!' + LITE),
@@ -176,7 +176,7 @@ def video_full_screen():
 	view = control('group', *box(80, 64),
 	               image(0, 0, 1100, 160, 'lumen/panel.png', 'E61C1C21', '32', 'Control.IsVisible(10)'),
 	               control('group', rowl(10, 20), rowl(11, 60), rowl(12, 100), id=0))
-	busy = control('group', E('depth', 'DepthOSD+'), *box(894, 474, 132, 132),
+	busy = control('group', E('depth', 'L_DepthFront'), *box(894, 474, 132, 132),
 	               vis('Player.Caching + Integer.IsGreater(Player.CacheLevel,0)'),
 	               Comment('only when it lasts: in after 0.4 s, out at once'),
 	               E('animation', 'Hidden', effect='fade', start='100', end='0', time='120'),
@@ -196,7 +196,7 @@ def full_screen_info():
 	"""DialogFullScreenInfo.xml: the Info key during playback (WINDOW_DIALOG_FULLSCREEN_INFO; CGUIDialogFullScreenInfo
 	only closes on Info again). It draws nothing itself: while it is open DialogSeekBar shows the plot over the bar
 	(L_OSDInfo in Includes_LumenPlayer.xml)."""
-	return E('window', E('depth', 'DepthOSD'), E('controls'), type='dialog')
+	return E('window', E('depth', 'L_Depth'), E('controls'), type='dialog')
 
 
 # --- PlayerControls.xml --------------------------------------------------------------------------------------------
@@ -290,7 +290,7 @@ def player_process_info():
 	col = lambda x, items: control('grouplist', *box(x, 12, 800, 520), E('orientation', 'vertical'), E('itemgap', 0),
 	                               E('usecontrolcoords', 'true'), *items)
 	W, H = 1760, 10 * 40 + 56 + 48  # the video column at its longest
-	return E('window', E('depth', 'DepthOSD'), E('include', 'L_NoticeOpen'),
+	return E('window', E('depth', 'L_Depth'), E('include', 'L_NoticeOpen'),
 	         E('controls',
 	           control('group', *box(80, 48, W, H),
 	                   image(0, 0, W, H, 'lumen/panel.png', 'E61C1C21', '32'),

@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<includes>
-	<include file="Defaults.xml"/>
-	<constant name="DepthOSD">0.40</constant>
-	<constant name="DepthOSD+">0.44</constant>
-</includes>

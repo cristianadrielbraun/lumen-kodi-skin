@@ -396,7 +396,28 @@ def main():
 		print('  note: %d names Kodi asks for (Default*.png and the like) also exist in Estuary; only their pixels count'
 		      % len(iface))
 	failed |= bool(by_name or by_pixels or ref_names)
-	summary['textures'] = {'images': len(lumen_imgs), 'estuary_names': len(by_name), 'identical_pixels': len(by_pixels),
+	# every texture the windows name, by a fixed path, has to exist in Lumen's media (files or bundles); an include's
+	# parameter may hold a name its include puts under lumen/
+	have = {i[1] for i in lumen_imgs if i[1]}
+	missing = defaultdict(list)
+	for p in paths:
+		if not rel(p, SKIN).startswith('xml/'):
+			continue
+		with open(p, encoding='utf-8', errors='replace') as f:
+			text = re.sub(r'<!--.*?-->', lambda c: '\n' * c.group(0).count('\n'), f.read(), flags=re.S)  # comments
+			for i, line in enumerate(text.split('\n'), 1):
+				for m in TEXTURE_REF.finditer(line):
+					name = m.group(1).lower()
+					if '$' in m.group(0) or name.startswith(('special:', 'http')) or name in have:
+						continue
+					if '<param' in line and 'lumen/' + name in have:
+						continue
+					missing[name.lower()].append('%s:%d' % (rel(p, SKIN), i))
+	print('  %d textures named in the XML are missing from media/' % len(missing))
+	for n in sorted(missing)[:top]:
+		print('    %-50s %3d x, e.g. %s' % (n, len(missing[n]), missing[n][0]))
+	failed |= bool(missing)
+	summary['textures'] = {'missing': len(missing),'images': len(lumen_imgs), 'estuary_names': len(by_name), 'identical_pixels': len(by_pixels),
 	                       'estuary_names_in_xml': len(ref_names), 'interface_names': len(iface)}
 
 	# Strings

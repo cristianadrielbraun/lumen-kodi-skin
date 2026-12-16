@@ -2,7 +2,7 @@
 
 A calm, poster-first Kodi skin for films and series, and the add-on that runs it.
 
-- **skin.lumen** is the skin. It has home rows, show, film and episode pages, a source list and player controls. The system dialogs are adapted from Estuary.
+- **skin.lumen** is the skin. It has home rows, show, film and episode pages, a source list and player controls, and its own take on every Kodi window: dialogs, settings, the library, music, pictures, live TV and games.
 - **plugin.video.lumen** is its companion add-on:
   - It builds the rows in the background from MDBList and TMDb.
   - It shows POV's sources in Lumen's list and moves to the next similar source when one fails.
@@ -86,7 +86,16 @@ Several skin files are generated. Edit the generator, then run it:
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |
 | The season row | `tools/build_season_row.py` |
-| `media/lumen/*.png`, and the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) | `tools/make_textures.py` |
+| `Defaults.xml`, `Font.xml`, `Timers.xml` | `tools/build_foundation.py` |
+| The dialogs (`Dialog*.xml`, `FileBrowser.xml`, `Pointer.xml`...) and `Includes_LumenCore.xml`, `Includes_LumenDialogs.xml` | `tools/build_dialogs.py` |
+| Kodi's settings and add-on windows (`Settings*.xml`, `AddonBrowser.xml`...) and `Includes_LumenPages.xml` | `tools/build_pages.py` |
+| The player windows (`VideoOSD.xml`, `VideoFullScreen.xml`, `PlayerControls.xml`...) | `tools/build_player.py` |
+| The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |
+| Music, pictures, live TV and games (`MyMusicNav.xml`, `MyPVR*.xml`, `MusicOSD.xml`...) and `Includes_LumenLibrary.xml` | `tools/build_library.py` |
+| `media/lumen/*.png`, the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) and Kodi's Default*.png icons (`media/Textures.xbt`) | `tools/make_textures.py` |
+
+The first line of each generated file names its generator. `tools/estuary_check.py` checks that nothing in the skin
+comes from Estuary and that every texture the windows name exists.
 | `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
 
 To deploy to a box over SSH:
@@ -100,8 +109,7 @@ registers (it switches the add-on off and on).
 ## Licences
 
 - **skin.lumen:**
-  - Artwork: CC BY-SA 4.0
-  - XML: GPL-2.0, like Estuary, which it is based on (see `skin.lumen/LICENSE.txt`)
+  - MIT, XML and artwork (see `skin.lumen/LICENSE.txt`)
   - Fonts: Inter and Noto Mono, under the SIL Open Font License
 - **plugin.video.lumen:** MIT (see `plugin.video.lumen/LICENSE.txt`)
   - The subtitle sites' API calls (`subsites.py`) follow a4kSubtitles' provider code, MIT, (c) 2020 newt-sc.
