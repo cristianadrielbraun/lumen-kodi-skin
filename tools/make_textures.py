@@ -361,6 +361,8 @@ ICON_FILES = {
 	'kb_caps_on.png': ('caps_fill', 96), 'kb_back.png': ('backspace', 96), 'kb_left.png': ('left', 96),
 	'kb_right.png': ('right', 96),
 	'spin_left.png': ('left', 80, 70), 'spin_right.png': ('right', 80, 70), 'tick.png': ('check', 80, 70),
+	# the source list: a row's pill lanes (26) and the panel's section titles (24)
+	'src_subs.png': ('subs', 56), 'src_audio.png': ('speaker', 56), 'src_file.png': ('file', 56),
 }
 
 

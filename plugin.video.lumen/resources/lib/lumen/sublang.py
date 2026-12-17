@@ -18,7 +18,7 @@ on the title, so Lumen has to know which one: the video playing (Window(Home).Pr
 piece of work is about (title(): the source list, a download's subtitles). With none, there is no language.
 
 The source list looks inside files for its own languages, up to three (look_langs(): Lumen settings > Sources >
-Subtitles to look for), which by default is this one.
+Built-in subtitle languages), which by default is this one.
 
 Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'zh-Hans', 'zh-Hant', 'kodi', or a Kodi
 language name ('French', 'Portuguese (Brazil)'). The older bool lumen_subs_spain (Preferred Spanish: Spain) still counts while it is unset.
@@ -519,7 +519,7 @@ def look_label():
 
 
 def pick_look():
-	"""action=subs_look (Lumen settings > Sources > Subtitles to look for, and the source list's More menu): up to
+	"""action=subs_look (Lumen settings > Sources > Built-in subtitle languages, and the source list's More menu): up to
 	LOOK_MAX languages. True when it changed."""
 	import xbmcgui
 	from lumen.lang import t
@@ -528,7 +528,7 @@ def pick_look():
 	opts += [o for o in options() if o[0] != KODI]
 	keys = [k for k, _ in opts]
 	before = look_keys()
-	chosen = xbmcgui.Dialog().multiselect(t('Subtitles to look for (up to %d)') % LOOK_MAX, [l for _, l in opts],
+	chosen = xbmcgui.Dialog().multiselect(t('Built-in subtitle languages (up to %d)') % LOOK_MAX, [l for _, l in opts],
 	                                      preselect=[keys.index(k) for k in before if k in keys])
 	if chosen is None:
 		return False
@@ -552,9 +552,91 @@ def pick_look():
 
 
 def publish_look():
-	text = look_label()
-	if xbmc.getInfoLabel('Skin.String(%s)' % LOOK_LABEL) != text:
-		_set(LOOK_LABEL, text)
+	for name, text in ((LOOK_LABEL, look_label()), (AUDIO_LABEL, audio_label())):
+		if xbmc.getInfoLabel('Skin.String(%s)' % name) != text:
+			_set(name, text)
+
+
+# ---- the languages the source list looks for among a file's audio tracks -------------------------------------------
+
+AUDIO_SETTING = 'lumen_audio_look'  # skin string: setting values joined by '|'; ORIGINAL = the title's own (the default)
+AUDIO_LABEL = 'lumen_audio_look_label'  # what the settings page shows ('' = the default)
+
+
+def _audio_pairs(keys):
+	"""[(setting value, language)] as _look_pairs, ORIGINAL being the title's original language (left out when it is
+	not known: no title in use, or TMDb has none)."""
+	out, seen = [], set()
+	for key in keys:
+		if key == ORIGINAL:
+			which = _title['now'] or _playing()
+			value = original_value(*which) if which else None
+			lang = _made(value) if value else None
+		else:
+			lang = _made(key)
+		ident = lang and (lang['family'] or lang['name'])
+		if lang and ident not in seen:
+			seen.add(ident)
+			out.append((key, lang))
+	return out
+
+
+def audio_keys():
+	value = xbmc.getInfoLabel('Skin.String(%s)' % AUDIO_SETTING)
+	return [k for k in value.split('|') if k] or [ORIGINAL]
+
+
+def audio_langs():
+	"""The languages the source list looks for among the audio tracks inside a file (up to LOOK_MAX): a pill for each."""
+	return [lang for _, lang in _audio_pairs(audio_keys())][:LOOK_MAX]
+
+
+def audio_label():
+	from lumen.lang import t
+	keys = audio_keys()
+	if keys == [ORIGINAL]:
+		return ''
+	names, seen = [], set()
+	for key in keys:
+		lang = None if key == ORIGINAL else _made(key)
+		ident = lang['family'] or lang['name'] if lang else ORIGINAL
+		if ident not in seen:
+			seen.add(ident)
+			names.append(shown(lang) if lang else t('Original language'))
+	return ', '.join(names[:LOOK_MAX])
+
+
+def pick_audio():
+	"""action=audio_look (Lumen settings > Sources > Audio languages, and the source list's More menu): up to LOOK_MAX
+	languages. True when it changed."""
+	import xbmcgui
+	from lumen.lang import t
+	opts = [(ORIGINAL, t("Each title's original language"))] + [o for o in options() if o[0] != KODI]
+	keys = [k for k, _ in opts]
+	before = audio_keys()
+	chosen = xbmcgui.Dialog().multiselect(t('Audio languages (up to %d)') % LOOK_MAX, [l for _, l in opts],
+	                                      preselect=[keys.index(k) for k in before if k in keys])
+	if chosen is None:
+		return False
+	picked, seen = [], set()
+	for key in [keys[i] for i in sorted(chosen)] or [ORIGINAL]:
+		if key != ORIGINAL:
+			lang = _made(key)
+			ident = lang['family'] or lang['name']
+			if ident in seen:
+				continue  # another of a family already chosen
+			seen.add(ident)
+		picked.append(key)
+	if len(picked) > LOOK_MAX:
+		picked = picked[:LOOK_MAX]
+		xbmcgui.Dialog().notification(t('Up to %d languages') % LOOK_MAX, ', '.join(
+			t('Original language') if k == ORIGINAL else shown(_made(k)) for k in picked), xbmcgui.NOTIFICATION_INFO, 5000)
+	if picked == before:
+		return False
+	_set(AUDIO_SETTING, '|'.join(picked))
+	xbmc.sleep(100)
+	publish_look()
+	return True
 
 
 def publish():

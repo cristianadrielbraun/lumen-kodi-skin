@@ -1320,28 +1320,6 @@
 			</control>
 		</definition>
 	</include>
-	<include name="L_SrcLangChip">
-		<!-- one subtitle language's chip in a source list row (L_SrcRow) -->
-		<definition>
-			<control type="group">
-				<left>$PARAM[left]</left>
-				<top>33</top>
-				<visible>String.IsEqual(Window(Home).Property(lumen.src.layout),$PARAM[layout]) + !String.IsEmpty(ListItem.Property(ls$PARAM[i]))</visible>
-				<control type="group">
-					<visible>String.IsEqual(ListItem.Property(ls$PARAM[i]),yes)</visible>
-					<control type="image"><width>$PARAM[w]</width><height>34</height><texture border="17" colordiffuse="$PARAM[chip]">lumen/disc34.png</texture></control>
-					<control type="label"><width>$PARAM[w]</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[ListItem.Property(lc$PARAM[i])]</label></control>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(ListItem.Property(ls$PARAM[i]),yes)</visible>
-					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual(ListItem.Property(ls$PARAM[i]),checking)">Conditional</animation>
-					<control type="image"><width>$PARAM[w]</width><height>34</height><texture border="17" colordiffuse="$PARAM[ring]">lumen/ring34.png</texture></control>
-					<control type="label"><width>$PARAM[w]</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[ring]</textcolor><label>$INFO[Window(Home).Property(lumen.src.lc$PARAM[i])]</label></control>
-					<control type="image"><left>$PARAM[sl]</left><top>16</top><width>$PARAM[sw]</width><height>2</height><texture colordiffuse="$PARAM[ring]">lumen/white.png</texture><visible>!String.IsEqual(ListItem.Property(ls$PARAM[i]),checking)</visible></control>
-				</control>
-			</control>
-		</definition>
-	</include>
 	<include name="L_SrcRow">
 		<definition>
 			<control type="image">
@@ -1386,30 +1364,30 @@
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(tile_sub)]</label>
 			</control>
-			<!-- with more than one subtitle language to look for (lumen.src.lc2 set), the size and provider column moves left
-			     to make room for their chips -->
+			<!-- first line: what it is, and its size; second line: the release name, or, once the file is read (or being
+			     read), the pills of the languages looked for inside (Includes_LumenSrcPills.xml); under the size, the
+			     release group -->
 			<control type="label">
 				<left>150</left>
 				<top>16</top>
-				<width>600</width>
+				<width>690</width>
 				<height>38</height>
 				<font>L_SrcL1</font>
 				<textcolor>$PARAM[text]</textcolor>
 				<label>$INFO[ListItem.Property(l1)]</label>
-				<visible>!!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
 			</control>
 			<control type="label">
 				<left>150</left>
 				<top>56</top>
-				<width>600</width>
+				<width>640</width>
 				<height>28</height>
 				<font>L_SrcL2</font>
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(l2)]</label>
-				<visible>!!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
+				<visible>String.IsEmpty(ListItem.Property(ls1)) + String.IsEmpty(ListItem.Property(as1))</visible>
 			</control>
 			<control type="label">
-				<left>744</left>
+				<left>834</left>
 				<top>16</top>
 				<width>150</width>
 				<height>38</height>
@@ -1417,87 +1395,18 @@
 				<font>L_SrcL1</font>
 				<textcolor>$PARAM[text]</textcolor>
 				<label>$INFO[ListItem.Property(size)]</label>
-				<visible>!!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
 			</control>
 			<control type="label">
-				<left>724</left>
+				<left>804</left>
 				<top>56</top>
-				<width>170</width>
+				<width>180</width>
 				<height>28</height>
 				<align>right</align>
 				<font>L_SrcL2</font>
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(prov)]</label>
-				<visible>!!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
 			</control>
-			<control type="label">
-				<left>150</left>
-				<top>16</top>
-				<width>464</width>
-				<height>38</height>
-				<font>L_SrcL1</font>
-				<textcolor>$PARAM[text]</textcolor>
-				<label>$INFO[ListItem.Property(l1)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
-			</control>
-			<control type="label">
-				<left>150</left>
-				<top>56</top>
-				<width>464</width>
-				<height>28</height>
-				<font>L_SrcL2</font>
-				<textcolor>$PARAM[dim]</textcolor>
-				<label>$INFO[ListItem.Property(l2)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
-			</control>
-			<control type="label">
-				<left>624</left>
-				<top>16</top>
-				<width>150</width>
-				<height>38</height>
-				<align>right</align>
-				<font>L_SrcL1</font>
-				<textcolor>$PARAM[text]</textcolor>
-				<label>$INFO[ListItem.Property(size)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
-			</control>
-			<control type="label">
-				<left>604</left>
-				<top>56</top>
-				<width>170</width>
-				<height>28</height>
-				<align>right</align>
-				<font>L_SrcL2</font>
-				<textcolor>$PARAM[dim]</textcolor>
-				<label>$INFO[ListItem.Property(prov)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.src.lc2))</visible>
-			</control>
-			<!-- a chip per subtitle language looked for inside (lumen/sourcelist.py, Lumen settings > Sources > Subtitles to look
-			     for; up to 3), the last one ending where the single chip did: solid = full subtitles in it inside, with which
-			     variant (LATAM / ESP / ES, BR / PT, SC / TC) or its code (EN...); struck = none, or only forced; pulsing outline =
-			     checking. Row: lc<n> (the code found), ls<n> (yes | no | forced | checking | empty: not checked). Window(Home):
-			     lumen.src.lc<n> (the language's own code) and lumen.src.layout, n<count>w<the wide one, 0: none> (Spanish:
-			     LATAM is wider), which places them (a grouplist in a list row does not get the row's properties) -->
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n1w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="898" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n1w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="878" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n2w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n2w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="842" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n2w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n2w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="842" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n2w2" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="898" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n2w2" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="822" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="878" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="3" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w0" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="786" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n3w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="878" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="3" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w1" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="786" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w2" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="842" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n3w2" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="3" /><param name="left" value="934" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w2" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="1" /><param name="left" value="786" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w3" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="2" /><param name="left" value="842" /><param name="w" value="50" /><param name="sl" value="12" /><param name="sw" value="26" /><param name="layout" value="n3w3" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
-			<include content="L_SrcLangChip"><param name="i" value="3" /><param name="left" value="898" /><param name="w" value="86" /><param name="sl" value="13" /><param name="sw" value="60" /><param name="layout" value="n3w3" /><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
+			<include content="L_SrcRowPills"><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /><param name="dim" value="$PARAM[dim]" /></include>
 			<!-- cached on the debrid service -->
 			<control type="group">
 				<left>1000</left>

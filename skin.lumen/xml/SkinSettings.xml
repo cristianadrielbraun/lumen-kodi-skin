@@ -344,11 +344,31 @@
 				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
 				<visible>Container(9000).HasFocus(9)</visible>
 				<include>L_SwapIn</include>
+				<control type="radiobutton" id="819">
+					<label>$LOCALIZE[31856]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<selected>!Skin.HasSetting(lumen_srcsubs_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_srcsubs_off)</onclick>
+				</control>
 				<control type="button" id="818">
 					<label>$LOCALIZE[31853]</label>
 					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_look)</onclick>
 					<label2>$VAR[LumenSetting818]</label2>
+					<enable>!Skin.HasSetting(lumen_srcsubs_off)</enable>
+				</control>
+				<control type="radiobutton" id="823">
+					<label>$LOCALIZE[31786]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<selected>!Skin.HasSetting(lumen_srcaudio_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_srcaudio_off)</onclick>
+				</control>
+				<control type="button" id="824">
+					<label>$LOCALIZE[31788]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=audio_look)</onclick>
+					<label2>$VAR[LumenSetting824]</label2>
+					<enable>!Skin.HasSetting(lumen_srcaudio_off)</enable>
 				</control>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
@@ -356,6 +376,7 @@
 					<selected>[!Skin.HasSetting(lumen_precheck_off)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
+					<enable>!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)</enable>
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>

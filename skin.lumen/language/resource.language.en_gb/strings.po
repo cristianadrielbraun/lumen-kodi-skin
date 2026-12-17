@@ -1181,15 +1181,55 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31853"
-msgid "Subtitles to look for"
+msgid "Built-in subtitle languages"
 msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31854"
-msgid "The languages the source list looks for in the subtitles inside each file, up to three: every source gets a chip for each, solid when the file has them. Separate from Subtitle language, the one Lumen turns on and downloads."
+msgid "The languages checked among the subtitles inside each file, up to three: every source gets a pill for each, solid when the file has them. Separate from Subtitle language, the one Lumen turns on and downloads."
 msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31855"
 msgid "Same as Subtitle language"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31856"
+msgid "Check built-in subtitles"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31857"
+msgid "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31786"
+msgid "Check audio tracks"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31787"
+msgid "The audio tracks inside the file: a pill in each source for each of the audio languages below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown."
+msgstr ""
+
+msgctxt "#31788"
+msgid "Audio languages"
+msgstr ""
+
+msgctxt "#31789"
+msgid "The languages checked among the audio tracks inside each file, up to three: every source gets a pill for each, solid when the file has it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed."
+msgstr ""
+
+msgctxt "#31790"
+msgid "Original language"
+msgstr ""
+
+msgctxt "#31791"
+msgid "BUILT-IN SUBTITLES"
+msgstr ""
+
+msgctxt "#31792"
+msgid "AUDIO TRACKS"
 msgstr ""

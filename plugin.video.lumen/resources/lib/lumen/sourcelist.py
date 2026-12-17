@@ -13,10 +13,11 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - the top sources may already be checked: precheck(), while Up Next gets the next episode ready or a title's
     page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
-    (probe.py): the panel and the row's chips (LATAM, EN...) show the subtitles inside in the languages looked for,
-    up to three (sublang.look_langs(): Lumen settings > Sources > Subtitles to look for; by default the subtitle
-    language). A check keeps the file's subtitle tracks, so changing those languages needs no new checks. The
-    resolved link is kept,
+    (probe.py): the row's second line becomes pills, one per language looked for among the subtitles inside (up to
+    three, sublang.look_langs(): Lumen settings > Sources > Built-in subtitle languages; by default the subtitle
+    language), then one per audio language (sublang.audio_langs(): Audio languages; by default the title's original
+    language), and the panel has a section for each. A check keeps the file's tracks, so changing those languages
+    needs no new checks. The resolved link is kept,
     so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
     honoured when the source is actually played). Results are kept in CACHE, so badges stay next time.
 """
@@ -33,6 +34,8 @@ from lumen import paths
 from lumen.lang import t
 
 CHECK_AFTER = 1.0
+SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Sources > Check built-in subtitles off: no chips
+AUDIO_OFF = 'lumen_srcaudio_off'  # Lumen settings > Sources > Check audio tracks off: no "Audio:" line. Both off: no checks
 CACHE = os.path.join(paths.STATE, 'srccheck.json')
 CACHE_MAX = 3000
 XML = 'script-lumen-sources.xml'
@@ -43,6 +46,8 @@ CHECK_THREAD = 'lumen-check'
 DEBRIDS = {'realdebrid': 'Real-Debrid', 'alldebrid': 'AllDebrid', 'premiumize': 'Premiumize', 'torbox': 'TorBox',
            'offcloud': 'Offcloud'}
 CHECKABLE = ('cached', 'cloud', 'unchecked')
+BLANK = dict({'%s%d' % (k, i): '' for k in ('lc', 'ls', 'ac', 'as') for i in (1, 2, 3)},
+             in_mode='', in_head='', in_text='', s_state='', s_head='', s_text='', a_state='', a_head='', a_text='')
 
 PROVIDERS = {'torrentio': 'Torrentio', 'comet': 'Comet', 'bitmagnet': 'Bitmagnet', 'dmm': 'DMM', 'piratebay': 'Pirate Bay',
              'bitsearch': 'BitSearch', 'torz': 'Torz', 'mediafusion': 'MediaFusion', 'zilean': 'Zilean', 'knaben': 'Knaben',
@@ -175,7 +180,7 @@ def describe(item, meta):
 	return {
 		'quality': quality, 'bucket': bucket, 'tile_q': {'4K': '4K'}.get(quality, quality if quality in ('1080p', '720p') else quality.upper()),
 		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or t('Video')), 'l2': ' · '.join(p for p in (group, short) if p),
-		'group': group,
+		'group': group, 'short': short,
 		'size': size_label, 'size_gb': size, 'from': t('%s, by %s') % (where, group) if group else where,
 		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': t('%s, multi-language') % (audio_full or '—') if multi else (audio_full or '—'),
 		'pack': pack}
@@ -319,7 +324,10 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.prescrape = kwargs.get('prescrape')
 		self.dl_mode = xbmcgui.Window(10000).getProperty('lumen.dl.mode')
 		from lumen import sublang
-		self.look = sublang.look_langs()
+		self.subs_on, self.audio_on = not config_off(SUBS_OFF), not config_off(AUDIO_OFF)
+		self.inside = self.subs_on or self.audio_on  # look inside files at all
+		self.look = sublang.look_langs() if self.subs_on else []
+		self.alook = sublang.audio_langs() if self.audio_on else []
 		self.cache = _load_cache()
 		self.rows = ordered_rows(kwargs['results'], self.meta, self.cache)
 		self.selected = (None, '')
@@ -340,20 +348,26 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
 
 	def _look_props(self):
-		"""The row chips' places and codes (L_SrcRow, L_SrcLangChip): one per language looked for."""
+		"""The pills' places and codes (Includes_LumenSrcPills.xml): one per language looked for, subtitles then audio.
+		lumen.src.layout / alayout: n<count>w<the wide one, 0: none> (Spanish: LATAM is wider); lumen.src.aclass:
+		s<subtitle pills>, where the audio pills start in a row."""
 		from lumen import sublang
 		home = xbmcgui.Window(10000)
-		wide = next((i + 1 for i, lg in enumerate(self.look) if sublang.wide(lg)), 0)
-		home.setProperty('lumen.src.layout', 'n%dw%d' % (len(self.look), wide) if self.look else '')
-		for i in range(sublang.LOOK_MAX):
-			home.setProperty('lumen.src.lc%d' % (i + 1), sublang.chip(lang=self.look[i]) if i < len(self.look) else '')
+		for prefix, langs, layout in (('lc', self.look, 'layout'), ('ac', self.alook, 'alayout')):
+			wide = next((i + 1 for i, lg in enumerate(langs) if sublang.wide(lg)), 0)
+			home.setProperty('lumen.src.' + layout, 'n%dw%d' % (len(langs), wide) if langs else '')
+			for i in range(sublang.LOOK_MAX):
+				home.setProperty('lumen.src.%s%d' % (prefix, i + 1), sublang.chip(lang=langs[i]) if i < len(langs) else '')
+		home.setProperty('lumen.src.aclass', 's%d' % len(self.look))
 
 	def _header(self):
 		m = self.meta
 		episode = m.get('mediatype') == 'episode'
 		self.setProperty('src.fanart', m.get('fanart') or '')
-		self.setProperty('src.show', (m.get('title') or '') if episode else str(m.get('year') or ''))
+		# one line: the show (dim), the episode, "Season 4, Episode 3" (dim); a movie: its title and year
+		self.setProperty('src.show', (m.get('title') or '') if episode and m.get('ep_name') else '')
 		self.setProperty('src.title', (m.get('ep_name') or m.get('title') or '') if episode else (m.get('title') or ''))
+		self.setProperty('src.se', (t('Season %s, Episode %s') % (m.get('season'), m.get('episode'))) if episode else str(m.get('year') or ''))
 		parts = [t('1 source') if len(self.rows) == 1 else t('%d sources') % len(self.rows)]
 		per = {}  # cached rows per debrid service, in POV's priority order (its first rows come first)
 		for r in self.rows:
@@ -369,8 +383,6 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			parts.append(t('found in %.1f s') % float(m.get('scrape_time')))
 		except (TypeError, ValueError):
 			pass
-		lead = t('Season %s · Episode %s') % (m.get('season'), m.get('episode')) if episode else ''
-		self.setProperty('src.lead', lead)
 		self.setProperty('src.meta', '   ·   '.join(parts))
 		self.setProperty('src.mode', t('Choose a source to download') if self.dl_mode else '')
 		label = {'season': t('Download season'), '': '▶  ' + t('Play')}.get(self.dl_mode, t('Download'))
@@ -418,49 +430,67 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		n = len(row['providers'])
 		cached = row['state'] in ('cached', 'cloud')
 		section = {'cached': t('cached'), 'cloud': t('in your cloud'), 'unchecked': t('not checked yet'), 'uncached': t('not cached')}
+		# second line: the release name, or the pills once the file is checked (L_SrcRow); under the size, the release
+		# group (the provider when there is none), after a word when it didn't work or is last episode's release
+		where = row['group'] or DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else '')
+		note = t('Didn\'t work') if row.get('dead') else t('Same release') if row.get('same') else ''
 		return {
 			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'size': row['size'],
-			'l2': ' · '.join(p for p in (t('Didn\'t work a moment ago'), row['l2']) if p) if row.get('dead') else row['l2'],
-			'prov': DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else ''),
+			'l2': row['short'] or row['l2'], 'prov': ' · '.join(p for p in (note, where) if p),
 			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], t('direct'))),
 			'fname': row['item'].get('name') or '', 'f_size': row['size'] or '—', 'f_from': row['from'],
 			'f_video': row['video'], 'f_audio': row['audio'],
 			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''),
-			'f_status': t('Didn\'t work a moment ago') if row.get('dead') else row['status']}
+			'f_status': t('Didn\'t work a moment ago') if row.get('dead') else t('Same release as last episode') if row.get('same') and row['state'] in ('cached', 'cloud') else row['status']}
 
 	def _show_check(self, row):
+		"""The row's pills and the panel's lower part (script-lumen-sources.xml): one block (in_mode one: in_head,
+		in_text) when there is nothing to look inside, or a section each for the subtitles and the audio (in_mode two:
+		s_state / a_state off | reading | done, s_head, s_text, a_head, a_text)."""
 		li = row.get('li')
 		if li is None or row.get('full'):
 			return
+		props = dict(BLANK)
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
-		n = len(self.look)
-		chips = lambda state: {k: v for i in range(3) for k, v in (('lc%d' % (i + 1), ''), ('ls%d' % (i + 1), state if i < n else ''))}
-		if res and res.get('subs') is not None and res['state'] in ('yes', 'no', 'forced') and self.look:
-			from lumen import probe
-			li.setProperties(probe.panel(res, self.look))
-			return
-		if row['state'] not in CHECKABLE:
-			props = {'es': '', 'es_code': '', 'chk': 'uncached', 'chk_head': t('Not cached') if row['state'] == 'uncached' else t('Nothing to check'),
-			         'chk_l1': t('There is no file to look inside until it is.') if row['state'] == 'uncached' else '', 'chk_l2': ''}
-		elif row.get('checking'):
-			props = {'es': 'checking', 'es_code': '', 'chk': 'checking', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
-		elif res:
-			state = res['state']
-			if state in ('yes', 'no', 'forced'):
-				from lumen import sublang  # LATAM / ESP / ES (checks saved before chips said which: from their kinds)
-				code = (res.get('code') or sublang.chip(res.get('kinds'))) if state == 'yes' else ''
-				props = {'es': 'yes' if state == 'yes' else 'no', 'es_code': code, 'chk': state, 'chk_head': res['heading'],
-				         'chk_code': code or sublang.chip(),  # the heading's chip: struck, the preferred code
-				         'chk_l1': (t('Also: %s') % res['other']) if res.get('other') and res['other'] not in ('No subtitles inside', t('No subtitles inside')) else res.get('other', ''),
-				         'chk_l2': (t('Audio: %s') % res['audio']) if res.get('audio') else ''}
-				props.update(chips(''), lc1=code, ls1='yes' if state == 'yes' else 'no')  # an older check: one language
-			else:
-				props = {'es': '', 'es_code': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
+		if not self.inside:
+			props.update(in_mode='one', in_head=t('Not checked'),
+			             in_text=t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Sources.'))
+		elif row['state'] not in CHECKABLE:
+			uncached = row['state'] == 'uncached'
+			props.update(in_mode='one', in_head=t('Not cached') if uncached else t('Nothing to check'),
+			             in_text=t('There is no file to look inside until it is.') if uncached else '')
+		elif res and not row.get('checking') and res['state'] not in ('yes', 'no', 'forced'):
+			props.update(in_mode='one', in_head=res['heading'], in_text=res.get('detail', ''))
 		else:
-			props = {'es': '', 'es_code': '', 'chk': 'waiting', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
-		if 'ls1' not in props:
-			props.update(chips('checking' if props['chk'] == 'checking' else ''))
+			props['in_mode'] = 'two'
+			reading = row.get('checking') or not res
+			for on, p, pill, langs in ((self.subs_on, 's', 'ls', self.look), (self.audio_on, 'a', 'as', self.alook)):
+				if not on:
+					props.update({p + '_state': 'off', p + '_head': t('Off: Lumen settings > Sources > %s') % (
+						t('Check built-in subtitles') if p == 's' else t('Check audio tracks'))})
+				elif reading:
+					props.update({p + '_state': 'reading', p + '_head': t('Reading the file…')})
+					if row.get('checking'):
+						props.update({'%s%d' % (pill, i + 1): 'checking' for i in range(len(langs))})
+			if not reading:
+				if self.subs_on:
+					props.update(self._subs_props(res), s_state='done')
+				if self.audio_on:
+					from lumen import probe
+					props.update(probe.audio_panel(res, self.alook), a_state='done')
 		li.setProperties(props)
+
+	def _subs_props(self, res):
+		"""The subtitle pills and the panel's subtitle section for a check."""
+		from lumen import probe, sublang
+		if res.get('subs') is not None:
+			got = probe.panel(res, self.look)
+			return dict({k: v for k, v in got.items() if k[:2] in ('lc', 'ls')}, s_head=got['chk_head'], s_text=got['chk_l1'])
+		state = res['state']  # an older check: the subtitle language's answer only
+		code = (res.get('code') or sublang.chip(res.get('kinds'))) if state == 'yes' else ''
+		other = res.get('other', '')
+		return {'lc1': code, 'ls1': 'yes' if state == 'yes' else 'no', 's_head': res['heading'],
+		        's_text': (t('Also: %s') % other) if other and other not in ('No subtitles inside', t('No subtitles inside')) else other}
 
 	# the 1-second check
 	def _watch(self):
@@ -474,7 +504,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if pos != last:
 				last, since = pos, time.time()
 				continue
-			if pos < 0 or pos >= len(self.view) or time.time() - since < CHECK_AFTER:
+			if pos < 0 or pos >= len(self.view) or time.time() - since < CHECK_AFTER or not self.inside:
 				continue
 			row = self.view[pos]
 			if row.get('full') or row['state'] not in CHECKABLE or row.get('check') or row.get('checking') \
@@ -556,8 +586,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			return
 		episode = self.meta.get('mediatype') == 'episode'
 		options = []
-		if row['state'] in CHECKABLE:
-			options.append((t('Check subtitles again'), 'check'))
+		if row['state'] in CHECKABLE and self.inside:
+			options.append((t('Check subtitles again') if self.subs_on else t('Check the file again'), 'check'))
 		downloads_on = bool(xbmcgui.Window(10000).getProperty('lumen.dl.enabled'))  # gear menu: Downloads on/off
 		if row['state'] in ('cached', 'cloud', 'unchecked', 'direct') and not self.dl_mode and downloads_on:
 			options.append((t('Download'), 'download'))
@@ -567,7 +597,12 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			options.append((t('Choose a file from the pack'), 'browse'))
 		if str(row['item'].get('url', '')).startswith('magnet'):
 			options.append((t('Add to your debrid cloud'), 'cloud'))
-		options.append((t('Subtitles to look for'), 'look'))
+		if self.subs_on:
+			options.append((t('Built-in subtitle languages'), 'look'))
+		if self.audio_on:
+			options.append((t('Audio languages'), 'alook'))
+		if not options:
+			return
 		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])
 		if choice < 0:
 			return
@@ -577,8 +612,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			row.pop('failed', None)
 			self.cache.pop(check_key(row, self.meta), None)
 			threading.Thread(target=self._check, args=(row, True), name=CHECK_THREAD, daemon=True).start()
-		elif action == 'look':
-			self._change_look()
+		elif action in ('look', 'alook'):
+			self._change_look(audio=action == 'alook')
 		elif action == 'download':
 			self._choose(row, '1')
 		elif action == 'season':
@@ -593,10 +628,18 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			from modules.debrid import Source
 			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
 
-	def _change_look(self):
-		"""More > Subtitles to look for: the same setting as Lumen settings'; the rows show it at once from what their
-		checks kept (older checks, which kept one language's answer, are checked again when rested on)."""
+	def _change_look(self, audio=False):
+		"""More > Built-in subtitle languages / Audio languages: the same settings as Lumen settings'; the rows show them
+		at once from what their checks kept (older checks, which kept one language's answer, are checked again when
+		rested on)."""
 		from lumen import sublang
+		if audio:
+			if sublang.pick_audio():
+				self.alook = sublang.audio_langs()
+				self._look_props()
+				for row in self.view:
+					self._show_check(row)
+			return
 		if not sublang.pick_look():
 			return
 		self.look = sublang.look_langs()
@@ -734,7 +777,7 @@ def precheck(results, meta):
 	the top PRECHECK_TOP sources of the list now, so the list opens with what they have inside, and the automatic
 	pick and the swaps (fallback.py) know it. Called in POV's process; returns when done."""
 	from lumen import fallback, sublang
-	if config_off('lumen_precheck_off') or config_off('lumen_lite'):  # Lite turns Check sources ahead off
+	if config_off('lumen_precheck_off') or config_off('lumen_lite') or (config_off(SUBS_OFF) and config_off(AUDIO_OFF)):
 		return
 	key = fallback.title_key(meta)
 	home = xbmcgui.Window(10000)
@@ -852,7 +895,6 @@ def ordered_rows(results, meta, cache):
 			row['dead'] = True
 		if releases.same_release(last, row):
 			row['same'] = True
-			row['l2'] = ' · '.join(p for p in (t('Same release as last episode'), row['l2']) if p)
 	order = {'cached': 0, 'cloud': 0, 'unchecked': 1, 'direct': 1, 'uncached': 2}
 	rows.sort(key=lambda r: (bool(r.get('dead')), not (r.get('same') and r['state'] in ('cached', 'cloud')),
 	                         QUALITY_RANK.get(r['bucket'], 3), order.get(r['state'], 1)))

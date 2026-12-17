@@ -407,10 +407,13 @@ def facts(all_tracks):
 	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds, 'code': sublang.chip(kinds, lg),
 	        'other': _short_list(others) if others else ('' if subs else lang.t('No subtitles inside')),
 	        'audio': _short_list([_audio_label(t) for t in audio], 5), 'alangs': audio_codes(audio),
-	        'subs': [[t['ietf'] or '', t['lang'] or '', t['name'] or '', 1 if t['forced'] else 0] for t in subs[:SUBS_KEPT]]}
+	        'subs': [[t['ietf'] or '', t['lang'] or '', t['name'] or '', 1 if t['forced'] else 0] for t in subs[:SUBS_KEPT]],
+	        'aud': [[t['ietf'] or '', t['lang'] or '', t['name'] or '', t.get('channels') or 0] for t in audio[:AUDIO_KEPT]]}
 
 
 SUBS_KEPT = 60  # the subtitle tracks a check keeps (look()), so any language can be read from it later
+AUDIO_KEPT = 24  # the audio tracks, likewise (audio_panel())
+COMMENTARY = re.compile(r'comment|comentario|kommentar|commento', re.I)
 
 
 def _kept(subs):
@@ -448,6 +451,11 @@ def panel(res, langs):
 	found = [(lg, f) for lg, f in zip(langs, looks) if f['state'] == 'yes']
 	forced = [(lg, f) for lg, f in zip(langs, looks) if f['state'] == 'forced']
 	missing = [(lg, f) for lg, f in zip(langs, looks) if f['state'] != 'yes']
+	tracks = _kept(res['subs'])
+	if not langs:  # no subtitle language: what there is
+		props.update({'chk': 'no', 'chk_head': _short_list([_label(t) for t in tracks], 4) if tracks else lang.t('No subtitles inside'),
+		              'chk_code': '', 'chk_l1': ''})
+		return props
 	if len(langs) == 1 and found:  # as before: "Subtitles in Spanish: Latino"
 		head = lang.t('Subtitles in %s') % _name(langs[0])
 		kinds = found[0][1]['kinds']
@@ -460,7 +468,6 @@ def panel(res, langs):
 		head = (lang.t('Only forced subtitles in %s') if forced else lang.t('No subtitles in %s')) % _name(langs[0])
 	else:
 		head = lang.t('Only forced subtitles') if forced else lang.t('No subtitles in your languages')
-	tracks = _kept(res['subs'])
 	others = [_label(t) for t in tracks if not any(in_language(t, lg) for lg in langs)]
 	l1 = []
 	if forced and (found or len(langs) > 1):
@@ -474,7 +481,59 @@ def panel(res, langs):
 		l1.append(lang.t('No subtitles inside'))
 	props.update({'chk': 'yes' if found else 'forced' if forced else 'no', 'chk_head': head,
 	              'chk_code': found[0][1]['code'] if found else sublang.chip(lang=langs[0]) if langs else '',
-	              'chk_l1': ' · '.join(l1), 'chk_l2': (lang.t('Audio: %s') % res['audio']) if res.get('audio') else ''})
+	              'chk_l1': ' · '.join(l1)})
+	return props
+
+
+def _audio_tracks(res):
+	"""A check's audio tracks as track dicts, or None: an older check, which kept their languages only ('alangs', and
+	none when one was unknown)."""
+	if res.get('aud') is not None:
+		return [{'type': 2, 'ietf': c[0], 'lang': c[1], 'name': c[2], 'forced': 0, 'channels': c[3]} for c in res['aud']]
+	codes = [c for c in res.get('alangs') or [] if len(c) == 3]
+	return [{'type': 2, 'ietf': '', 'lang': c, 'name': '', 'forced': 0, 'channels': 0} for c in codes] if codes else None
+
+
+def audio_look(tracks, lg):
+	"""What audio tracks hold in a language: {state: yes | no, kinds, code}. Commentary tracks don't count."""
+	mine = [t for t in tracks if in_language(t, lg) and not COMMENTARY.search(t['name'] or '')]
+	kinds = []
+	for t in mine:
+		if track_kind(t, lg) not in kinds:
+			kinds.append(track_kind(t, lg))
+	return {'state': 'yes' if mine else 'no', 'kinds': kinds, 'code': sublang.chip(kinds, lg) if mine else ''}
+
+
+def audio_panel(res, langs):
+	"""The source list's audio pills and the panel's audio section for a check and the audio languages looked for:
+	{ac<n>, as<n>, a_head, a_text}."""
+	props = {'%s%d' % (k, i + 1): '' for k in ('ac', 'as') for i in range(sublang.LOOK_MAX)}
+	tracks = _audio_tracks(res)
+	if tracks is None:
+		props.update(a_head=res.get('audio') or lang.t('No audio tracks listed'), a_text='')
+		return props
+	if not tracks:
+		props.update(a_head=lang.t('No audio tracks listed'), a_text='')
+		return props
+	old = res.get('aud') is None  # labels without names or channels: the check's own list says it better
+	looks = [audio_look(tracks, lg) for lg in langs]
+	for i, got in enumerate(looks):
+		props['ac%d' % (i + 1)], props['as%d' % (i + 1)] = got['code'], got['state']
+	mine = [t for t in tracks if any(in_language(t, lg) for lg in langs) and not COMMENTARY.search(t['name'] or '')]
+	others = [t for t in tracks if t not in mine]
+	text = []
+	if not langs or old:
+		head = res.get('audio') if old and res.get('audio') else _short_list([_audio_label(t) for t in tracks], 4)
+	elif mine:
+		head = _short_list([_audio_label(t) for t in mine], 3)
+		none = [lg for lg, got in zip(langs, looks) if got['state'] == 'no']
+		if none:
+			text.append(lang.t('No audio in %s') % ', '.join(_name(lg) for lg in none))
+	else:
+		head = (lang.t('No audio in %s') % _name(langs[0])) if len(langs) == 1 else lang.t('No audio in your languages')
+	if others and langs and not old:
+		text.append(lang.t('Also: %s') % _short_list([_audio_label(t) for t in others], 4))
+	props.update(a_head=head, a_text=' · '.join(text))
 	return props
 
 

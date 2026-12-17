@@ -6,7 +6,8 @@ The page: a movie's (Custom_1154_LumenMovie.xml, action=cast), an episode's (Cus
 action=episode_cast), a show's (Custom_1150_LumenShow.xml, action=seasons: the episode its Play button offers).
 Up Next does the same for the next episode while the current one plays (upnext.prepare).
 Not while a video plays, not for a downloaded title, not again for the same title within AGAIN seconds.
-Setting: Sources > Check sources ahead (lumen_precheck_off).
+Setting: Sources > Check sources ahead (lumen_precheck_off); off as well with Sources > Check built-in subtitles and
+Check audio tracks off (lumen_srcsubs_off, lumen_srcaudio_off), when the list looks inside no file.
 """
 import json
 import time
@@ -25,7 +26,9 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	return not config.skin_bool('lumen_precheck_off') and not config.lite() and config.lumen_skin() and \
+	return not config.skin_bool('lumen_precheck_off') and not (config.skin_bool('lumen_srcsubs_off') and config.skin_bool('lumen_srcaudio_off')) \
+		and not config.lite() \
+		and config.lumen_skin() and \
 		xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.pov)')
 
 
