@@ -288,16 +288,31 @@ def my_playlist():
 def file_manager():
 	"""FileManager.xml: two folders side by side (WINDOW_FILES; GUIWindowFileManager.cpp): 20 and 21 the lists,
 	101 and 102 their paths, 12 and 13 their counts. Copying, moving and the rest come from the context menu; Kodi
-	marks the chosen items (ListItem.IsSelected: a tick)."""
+	marks the chosen items (ListItem.IsSelected: a tick). Kodi copies and moves into the folder open in the other
+	list, and not while that one shows the sources (its path label then reads 'Root', string 20108). Lumen: the list
+	without the focus fades back, and under the focused one a line names where a copy or move goes."""
 	W, R, N = 844, 76, 10  # rows of 76: the pill picture's ends need 64 px
 	T = 200
 	cols = []
-	for side, (x, lst, path, count, other) in enumerate(((80, 20, 101, 12, 21), (996, 21, 102, 13, 20))):
+	panes = ((80, 20, 101, 12, 21, 102), (996, 21, 102, 13, 20, 101))
+	for side, (x, lst, path, count, other, other_path) in enumerate(panes):
+		root = 'String.IsEqual(Control.GetLabel(%d),$LOCALIZE[20108])' % other_path
+		dim = 'Control.HasFocus(%d)' % other
 		cols += [card(x - 16, T - 56, W + 32, R * N + 112),  # each folder in a card: its path, rows and count
-		         label(x + 20, T - 44, W - 40, 40, 'L_Meta', 'lumen_text_dim', '', path),
-		         row_list(lst, x, T, W, R, N, 'file', E('onleft' if side else 'onright', other),
-		                  E('onright' if side else 'onleft', 'noop'), E('pagecontrol', 60 + side)),
-		         label(x, T + R * N + 4, W - 20, 36, 'L_Meta', 'lumen_text_dim', '', count, 'right')]
+		         control('group',
+		                 E('animation', 'Conditional', effect='fade', start='100', end='40', time='160', condition=dim + ' + !' + LITE),
+		                 E('animation', 'Conditional', effect='fade', start='100', end='40', time='0', condition=dim + ' + ' + LITE),
+		                 label(x + 20, T - 44, W - 40, 40, 'L_Meta', 'lumen_text_dim', '', path),
+		                 row_list(lst, x, T, W, R, N, 'file', E('onleft' if side else 'onright', other),
+		                          E('onright' if side else 'onleft', 'noop'), E('pagecontrol', 60 + side)),
+		                 use('L_ScrollBar', id=str(60 + side), of=str(lst), left=str(x + W + 4), top=str(T + 4), height=str(R * N - 8)),
+		                 label(x, T + R * N + 4, W - 20, 36, 'L_Meta', 'lumen_text_dim', '', count, 'right')),
+		         # where a copy or move from this list goes: the other list's folder
+		         label(x + 20, T + R * N + 4, W - 180, 36, 'L_Meta', 'lumen_text',
+		               '$LOCALIZE[31699]  $INFO[Control.GetLabel(%d)]' % other_path, None, None,
+		               vis('Control.HasFocus(%d) + !%s' % (lst, root))),
+		         label(x + 20, T + R * N + 4, W - 180, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31700]', None, None,
+		               vis('Control.HasFocus(%d) + %s' % (lst, root)))]
 	return E('window', E('defaultcontrol', 20), E('include', 'L_PageOpen'),
 	         E('controls', E('include', 'L_PageBackground'), use('L_PageTitle', label='$LOCALIZE[7]'),
 	           E('include', 'L_PageClock'), *cols))
