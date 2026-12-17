@@ -320,6 +320,9 @@ def run(argv):
 	if action == 'subs_lang':  # Settings > Subtitles > Subtitle language
 		from lumen import sublang
 		return sublang.pick()
+	if action == 'subs_look':  # Settings > Sources > Subtitles to look for
+		from lumen import sublang
+		return sublang.pick_look()
 	if action == 'stream_subs':
 		from lumen import streamsubs
 		return streamsubs.auto(params)

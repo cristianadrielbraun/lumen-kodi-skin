@@ -17,6 +17,9 @@ title's own (TMDb, tracks.original_language): English subtitles for Slow Horses,
 on the title, so Lumen has to know which one: the video playing (Window(Home).Property(lumen.playing)), or the one a
 piece of work is about (title(): the source list, a download's subtitles). With none, there is no language.
 
+The source list looks inside files for its own languages, up to three (look_langs(): Lumen settings > Sources >
+Subtitles to look for), which by default is this one.
+
 Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'zh-Hans', 'zh-Hant', 'kodi', or a Kodi
 language name ('French', 'Portuguese (Brazil)'). The older bool lumen_subs_spain (Preferred Spanish: Spain) still counts while it is unset.
 """
@@ -460,8 +463,103 @@ def _set(name, value):
 	xbmc.executebuiltin('Skin.SetString(%s,"%s")' % (name, value.replace('"', "'")))
 
 
+# ---- the languages the source list looks for inside a file --------------------------------------------------------
+
+LOOK_SETTING = 'lumen_subs_look'  # skin string: setting values joined by '|'; SUBS = the subtitle language (the default)
+LOOK_LABEL = 'lumen_subs_look_label'  # what the settings page shows ('' = the default)
+SUBS = 'subs'
+LOOK_MAX = 3  # the chips a source list row has room for
+
+
+def _made(key):
+	if key not in _cache['made']:
+		_cache['made'][key] = make(key)
+	return _cache['made'][key]
+
+
+def _look_pairs(keys):
+	"""[(setting value, language)] for these values, in order: SUBS is the subtitle language (left out when there is
+	none); two of one family (both Spanishes) are one, the first one's variant first."""
+	out, seen = [], set()
+	for key in keys:
+		lang = current() if key == SUBS else _made(key)
+		ident = lang and (lang['family'] or lang['name'])
+		if lang and ident not in seen:
+			seen.add(ident)
+			out.append((key, lang))
+	return out
+
+
+def _look(keys):
+	return [lang for _, lang in _look_pairs(keys)]
+
+
+def look_keys():
+	value = xbmc.getInfoLabel('Skin.String(%s)' % LOOK_SETTING)
+	return [k for k in value.split('|') if k] or [SUBS]
+
+
+def look_langs():
+	"""The languages the source list looks for in the subtitles inside a file (up to LOOK_MAX): a chip for each."""
+	return _look(look_keys())[:LOOK_MAX]
+
+
+def wide(lang):
+	"""Does the language's chip need the wide pill (a family with LATAM among its codes)?"""
+	fam = family(lang)
+	return bool(fam) and max(len(c) for c in fam['chip'].values()) > 3
+
+
+def look_label():
+	from lumen.lang import t
+	keys = look_keys()
+	if keys == [SUBS]:
+		return ''
+	return ', '.join(t('Subtitle language') if key == SUBS else shown(lang) for key, lang in _look_pairs(keys)[:LOOK_MAX])
+
+
+def pick_look():
+	"""action=subs_look (Lumen settings > Sources > Subtitles to look for, and the source list's More menu): up to
+	LOOK_MAX languages. True when it changed."""
+	import xbmcgui
+	from lumen.lang import t
+	now = current()
+	opts = [(SUBS, '%s (%s)' % (t('Same as Subtitle language'), shown(now) if now else t('None')))]
+	opts += [o for o in options() if o[0] != KODI]
+	keys = [k for k, _ in opts]
+	before = look_keys()
+	chosen = xbmcgui.Dialog().multiselect(t('Subtitles to look for (up to %d)') % LOOK_MAX, [l for _, l in opts],
+	                                      preselect=[keys.index(k) for k in before if k in keys])
+	if chosen is None:
+		return False
+	picked, langs = [], []
+	for key in [keys[i] for i in sorted(chosen)] or [SUBS]:
+		got = _look([key])
+		if got and any(got[0] is l or (got[0]['family'] or got[0]['name']) == (l['family'] or l['name']) for l in langs):
+			continue  # another of a family already chosen
+		picked.append(key)
+		langs += got
+	if len(langs) > LOOK_MAX:
+		picked, langs = picked[:LOOK_MAX], langs[:LOOK_MAX]
+		xbmcgui.Dialog().notification(t('Up to %d languages') % LOOK_MAX, ', '.join(shown(l) for l in langs),
+		                              xbmcgui.NOTIFICATION_INFO, 5000)
+	if picked == before:
+		return False
+	_set(LOOK_SETTING, '|'.join(picked))
+	xbmc.sleep(100)
+	publish_look()
+	return True
+
+
+def publish_look():
+	text = look_label()
+	if xbmc.getInfoLabel('Skin.String(%s)' % LOOK_LABEL) != text:
+		_set(LOOK_LABEL, text)
+
+
 def publish():
-	"""The settings page's label, and the chips' code (ES, EN...), as skin and window values."""
+	"""The settings page's labels, and the chips' code (ES, EN...), as skin and window values."""
+	publish_look()
 	lang = current()
 	text = label()
 	if xbmc.getInfoLabel('Skin.String(%s)' % LABEL_SETTING) != text:

@@ -344,6 +344,12 @@
 				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
 				<visible>Container(9000).HasFocus(9)</visible>
 				<include>L_SwapIn</include>
+				<control type="button" id="818">
+					<label>$LOCALIZE[31853]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_look)</onclick>
+					<label2>$VAR[LumenSetting818]</label2>
+				</control>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
 					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>

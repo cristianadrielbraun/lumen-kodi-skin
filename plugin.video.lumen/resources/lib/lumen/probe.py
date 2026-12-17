@@ -406,7 +406,76 @@ def facts(all_tracks):
 	others = [_label(t) for t in subs if t not in mine]
 	return {'state': state, 'heading': heading, 'count': len(full), 'kinds': kinds, 'code': sublang.chip(kinds, lg),
 	        'other': _short_list(others) if others else ('' if subs else lang.t('No subtitles inside')),
-	        'audio': _short_list([_audio_label(t) for t in audio], 5), 'alangs': audio_codes(audio)}
+	        'audio': _short_list([_audio_label(t) for t in audio], 5), 'alangs': audio_codes(audio),
+	        'subs': [[t['ietf'] or '', t['lang'] or '', t['name'] or '', 1 if t['forced'] else 0] for t in subs[:SUBS_KEPT]]}
+
+
+SUBS_KEPT = 60  # the subtitle tracks a check keeps (look()), so any language can be read from it later
+
+
+def _kept(subs):
+	return [{'type': 17, 'ietf': c[0], 'lang': c[1], 'name': c[2], 'forced': c[3]} for c in subs]
+
+
+def look(subs, lg):
+	"""What a check's kept subtitle tracks ('subs') hold in a language: {state: yes | forced | no, kinds, code}."""
+	tracks = [t for t in _kept(subs) if in_language(t, lg)]
+	full = [t for t in tracks if not is_forced(t)]
+	kinds = []
+	for t in full:
+		if track_kind(t, lg) not in kinds:
+			kinds.append(track_kind(t, lg))
+	return {'state': 'yes' if full else 'forced' if tracks else 'no', 'kinds': kinds,
+	        'code': sublang.chip(kinds, lg) if full else ''}
+
+
+def _named(lg, found):
+	"""The language in a list, short: its variants found by name (Latino, Castellano), else its name."""
+	kinds = [sublang.WORD_KIND.get(k, k) for k in found.get('kinds') or []]
+	if lg.get('family') and kinds and kinds != ['unknown']:
+		return ', '.join(sublang.kind_name(k, lg) for k in kinds)
+	return sublang.in_sentence(lg)
+
+
+def panel(res, langs):
+	"""The source list's row chips and panel for a check (with its kept tracks) and the languages looked for:
+	{lc<n>, ls<n>, chk, chk_head, chk_code, chk_l1, chk_l2}."""
+	looks = [look(res['subs'], lg) for lg in langs]
+	props = {}
+	for i in range(sublang.LOOK_MAX):
+		got = looks[i] if i < len(looks) else {}
+		props['lc%d' % (i + 1)], props['ls%d' % (i + 1)] = got.get('code', ''), got.get('state', '')
+	found = [(lg, f) for lg, f in zip(langs, looks) if f['state'] == 'yes']
+	forced = [(lg, f) for lg, f in zip(langs, looks) if f['state'] == 'forced']
+	missing = [(lg, f) for lg, f in zip(langs, looks) if f['state'] != 'yes']
+	if len(langs) == 1 and found:  # as before: "Subtitles in Spanish: Latino"
+		head = lang.t('Subtitles in %s') % _name(langs[0])
+		kinds = found[0][1]['kinds']
+		if langs[0].get('family') and kinds != [sublang.kind_word('unknown', langs[0])]:
+			head = '%s: %s' % (head, ', '.join(lang.t(k) for k in kinds))
+	elif found:  # several: the panel's title and chip already say subtitles inside
+		head = ', '.join(_named(lg, f) for lg, f in found)
+		head = head[:1].upper() + head[1:]
+	elif len(langs) == 1:
+		head = (lang.t('Only forced subtitles in %s') if forced else lang.t('No subtitles in %s')) % _name(langs[0])
+	else:
+		head = lang.t('Only forced subtitles') if forced else lang.t('No subtitles in your languages')
+	tracks = _kept(res['subs'])
+	others = [_label(t) for t in tracks if not any(in_language(t, lg) for lg in langs)]
+	l1 = []
+	if forced and (found or len(langs) > 1):
+		l1.append(lang.t('Only forced subtitles in %s') % ', '.join(_name(lg) for lg, _ in forced))
+	none = [lg for lg, f in missing if f['state'] == 'no']
+	if (found or forced) and none:
+		l1.append(lang.t('No subtitles in %s') % ', '.join(_name(lg) for lg in none))
+	if others:
+		l1.append(lang.t('Also: %s') % _short_list(others, 4 if l1 else 6))
+	elif not tracks:
+		l1.append(lang.t('No subtitles inside'))
+	props.update({'chk': 'yes' if found else 'forced' if forced else 'no', 'chk_head': head,
+	              'chk_code': found[0][1]['code'] if found else sublang.chip(lang=langs[0]) if langs else '',
+	              'chk_l1': ' · '.join(l1), 'chk_l2': (lang.t('Audio: %s') % res['audio']) if res.get('audio') else ''})
+	return props
 
 
 def audio_codes(audio):

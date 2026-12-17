@@ -13,8 +13,10 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - the top sources may already be checked: precheck(), while Up Next gets the next episode ready or a title's
     page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
-    (probe.py): the panel and the row's language chip (ES, EN...) show the subtitles inside in the subtitle language
-    (sublang.py). The resolved link is kept,
+    (probe.py): the panel and the row's chips (LATAM, EN...) show the subtitles inside in the languages looked for,
+    up to three (sublang.look_langs(): Lumen settings > Sources > Subtitles to look for; by default the subtitle
+    language). A check keeps the file's subtitle tracks, so changing those languages needs no new checks. The
+    resolved link is kept,
     so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
     honoured when the source is actually played). Results are kept in CACHE, so badges stay next time.
 """
@@ -259,12 +261,25 @@ def _load_cache():
 			cache = json.load(f)
 	except (OSError, ValueError):
 		return {}
-	# MP4s were unreadable before probe.py learnt them (2026-12): check those again; and checks made for another
-	# subtitle language (Settings > Subtitles > Subtitle language: before it, always Spanish)
-	from lumen import sublang
-	now = (sublang.current() or {}).get('name')
-	return {k: v for k, v in cache.items() if not (v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''))
-	        and not (v.get('state') in ('yes', 'no', 'forced') and v.get('lang', 'Spanish') != now)}
+	# MP4s were unreadable before probe.py learnt them (2026-12): check those again. A check keeps the file's subtitle
+	# tracks ('subs'): what they hold in the subtitle language (for the automatic pick and the swaps, fallback.py) is
+	# read again here. Older checks kept only the answer for one language: valid while that is the only one asked.
+	from lumen import probe, sublang
+	lang = sublang.current()
+	now = (lang or {}).get('name')
+	only_subs = [l['name'] for l in sublang.look_langs()] == ([now] if now else [])
+	out = {}
+	for k, v in cache.items():
+		if v.get('state') == 'na' and 'MP4' in (v.get('detail') or ''):
+			continue
+		if v.get('state') in ('yes', 'no', 'forced'):
+			if v.get('subs') is not None:
+				if lang and v.get('lang') != now:
+					v = dict(v, lang=now, **probe.look(v['subs'], lang))
+			elif v.get('lang', 'Spanish') != now or not only_subs:
+				continue
+		out[k] = v
+	return out
 
 
 def _save_cache(new):
@@ -303,6 +318,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.meta = kwargs['meta']
 		self.prescrape = kwargs.get('prescrape')
 		self.dl_mode = xbmcgui.Window(10000).getProperty('lumen.dl.mode')
+		from lumen import sublang
+		self.look = sublang.look_langs()
 		self.cache = _load_cache()
 		self.rows = ordered_rows(kwargs['results'], self.meta, self.cache)
 		self.selected = (None, '')
@@ -317,9 +334,19 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	# building
 	def onInit(self):
 		self.list = self.getControl(LIST)
+		self._look_props()
 		self._header()
 		self._fill(focus_list=True)
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
+
+	def _look_props(self):
+		"""The row chips' places and codes (L_SrcRow, L_SrcLangChip): one per language looked for."""
+		from lumen import sublang
+		home = xbmcgui.Window(10000)
+		wide = next((i + 1 for i, lg in enumerate(self.look) if sublang.wide(lg)), 0)
+		home.setProperty('lumen.src.layout', 'n%dw%d' % (len(self.look), wide) if self.look else '')
+		for i in range(sublang.LOOK_MAX):
+			home.setProperty('lumen.src.lc%d' % (i + 1), sublang.chip(lang=self.look[i]) if i < len(self.look) else '')
 
 	def _header(self):
 		m = self.meta
@@ -406,6 +433,12 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		if li is None or row.get('full'):
 			return
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
+		n = len(self.look)
+		chips = lambda state: {k: v for i in range(3) for k, v in (('lc%d' % (i + 1), ''), ('ls%d' % (i + 1), state if i < n else ''))}
+		if res and res.get('subs') is not None and res['state'] in ('yes', 'no', 'forced') and self.look:
+			from lumen import probe
+			li.setProperties(probe.panel(res, self.look))
+			return
 		if row['state'] not in CHECKABLE:
 			props = {'es': '', 'es_code': '', 'chk': 'uncached', 'chk_head': t('Not cached') if row['state'] == 'uncached' else t('Nothing to check'),
 			         'chk_l1': t('There is no file to look inside until it is.') if row['state'] == 'uncached' else '', 'chk_l2': ''}
@@ -420,10 +453,13 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				         'chk_code': code or sublang.chip(),  # the heading's chip: struck, the preferred code
 				         'chk_l1': (t('Also: %s') % res['other']) if res.get('other') and res['other'] not in ('No subtitles inside', t('No subtitles inside')) else res.get('other', ''),
 				         'chk_l2': (t('Audio: %s') % res['audio']) if res.get('audio') else ''}
+				props.update(chips(''), lc1=code, ls1='yes' if state == 'yes' else 'no')  # an older check: one language
 			else:
 				props = {'es': '', 'es_code': '', 'chk': state, 'chk_head': res['heading'], 'chk_l1': res.get('detail', ''), 'chk_l2': ''}
 		else:
 			props = {'es': '', 'es_code': '', 'chk': 'waiting', 'chk_head': t('Checking subtitles…'), 'chk_l1': '', 'chk_l2': ''}
+		if 'ls1' not in props:
+			props.update(chips('checking' if props['chk'] == 'checking' else ''))
 		li.setProperties(props)
 
 	# the 1-second check
@@ -531,8 +567,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			options.append((t('Choose a file from the pack'), 'browse'))
 		if str(row['item'].get('url', '')).startswith('magnet'):
 			options.append((t('Add to your debrid cloud'), 'cloud'))
-		if not options:
-			return
+		options.append((t('Subtitles to look for'), 'look'))
 		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])
 		if choice < 0:
 			return
@@ -542,6 +577,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			row.pop('failed', None)
 			self.cache.pop(check_key(row, self.meta), None)
 			threading.Thread(target=self._check, args=(row, True), name=CHECK_THREAD, daemon=True).start()
+		elif action == 'look':
+			self._change_look()
 		elif action == 'download':
 			self._choose(row, '1')
 		elif action == 'season':
@@ -555,6 +592,21 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		elif action == 'cloud':
 			from modules.debrid import Source
 			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
+
+	def _change_look(self):
+		"""More > Subtitles to look for: the same setting as Lumen settings'; the rows show it at once from what their
+		checks kept (older checks, which kept one language's answer, are checked again when rested on)."""
+		from lumen import sublang
+		if not sublang.pick_look():
+			return
+		self.look = sublang.look_langs()
+		self.cache = _load_cache()
+		for row in self.rows:
+			if row.get('check') and row['check'].get('subs') is None and row['check'].get('state') in ('yes', 'no', 'forced'):
+				row.pop('check')
+		self._look_props()
+		for row in self.view:
+			self._show_check(row)
 
 	def onClick(self, cid):
 		if self.starting:

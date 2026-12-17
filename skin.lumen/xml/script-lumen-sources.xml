@@ -4,8 +4,8 @@ Lumen's source list (plugin.video.lumen lumen/sourcelist.py), opened by POV in p
 Window properties: src.fanart / show / title / lead / meta / mode, src.chip.<id> (chip label, empty = hidden),
 src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, src.empty; while Play tries sources:
 src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
-Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2, size, prov, cached, es
-('' | checking | yes | no), section, fname, f_size / f_from / f_video / f_audio / f_found / f_status, and the check:
+Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2, size, prov, cached, the chip of each
+subtitle language looked for, up to 3: lc<n> (the code found) and ls<n> ('' | checking | yes | no | forced), section, fname, f_size / f_from / f_video / f_audio / f_found / f_status, and the check:
 chk ('' | waiting | checking | yes | no | forced | na | error | uncached), chk_head, chk_code (the heading chip's code), chk_l1, chk_l2.
 Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Download), 3202 Download, 3203 More.
 -->
