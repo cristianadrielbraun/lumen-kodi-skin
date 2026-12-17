@@ -1177,6 +1177,50 @@ msgctxt "#31857"
 msgid "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead."
 msgstr "Los subtítulos que vienen dentro del archivo, no los de los sitios de subtítulos. Al detenerte en una fuente en caché de la lista de fuentes, Lumen abre el archivo y lee sus pistas: una etiqueta por cada idioma que revisas. Con esto y Revisar pistas de audio desactivados, la lista no mira dentro de los archivos, ni revisa fuentes por adelantado."
 
+msgctxt "#31858"
+msgid "Check sources"
+msgstr "Revisar fuentes"
+
+msgctxt "#31859"
+msgid "The one I stop on"
+msgstr "La que selecciono"
+
+msgctxt "#31860"
+msgid "Automatically"
+msgstr "Automáticamente"
+
+msgctxt "#31861"
+msgid "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below)."
+msgstr "La que selecciono: Lumen mira dentro de una fuente cuando te detienes en ella en la lista de fuentes. Automáticamente: mientras la lista está abierta, también revisa por sí solo las fuentes en caché, desde arriba. Cada revisión le pide a tu servicio debrid el enlace del archivo, como al reproducir, y lee alrededor de 1 MB. Lumen espacia las revisiones dentro de los límites de tu servicio (las filas de abajo)."
+
+msgctxt "#31862"
+msgid "Check several at once"
+msgstr "Revisar varias a la vez"
+
+msgctxt "#31863"
+msgid "Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included."
+msgstr "Revisa más de una fuente a la vez donde el servicio lo permite: TorBox y las transmisiones que traen su enlace. Real-Debrid siempre recibe una revisión cada 20 segundos, y los demás servicios, una a la vez. Desactivado: una revisión a la vez en todo, también las de por adelantado."
+
+msgctxt "#31864"
+msgid "Checks at once"
+msgstr "Revisiones a la vez"
+
+msgctxt "#31865"
+msgid "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgstr "Cuántas fuentes revisa Lumen al mismo tiempo en TorBox. Más llena la lista más rápido, pero hace más llamadas de golpe. Subirlo puede agotar antes los límites de tu servicio debrid: consúltalos con tu proveedor y tu plan."
+
+msgctxt "#31866"
+msgid "Checks per 5 minutes"
+msgstr "Revisiones cada 5 minutos"
+
+msgctxt "#31867"
+msgid "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgstr "Lo máximo que Lumen revisa en cada servicio debrid en 5 minutos, contando las revisiones por adelantado; pasado eso, espera. Cada revisión usa uno de los enlaces de descarga del servicio: TorBox da unos 100 cada 5 minutos, y reproducir también los necesita. Subirlo puede agotar antes los límites de tu servicio debrid: consúltalos con tu proveedor y tu plan."
+
+msgctxt "#31868"
+msgid "This can use up your debrid service's limits sooner. Check your plan."
+msgstr "Esto puede agotar antes los límites de tu servicio debrid. Revisa tu plan."
+
 #: /xml/SkinSettings.xml
 msgctxt "#31786"
 msgid "Check audio tracks"

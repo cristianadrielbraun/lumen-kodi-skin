@@ -619,4 +619,11 @@ ES = {
 	'Show if files have audio in (up to %d)': 'Mostrar si los archivos tienen audio en (hasta %d)',
 	'No audio in %s': 'Sin audio en %s',
 	'No audio in your languages': 'Sin audio en tus idiomas',
+	# ---- source checks paced by checkgate (sourcelist.py) ----------------------------------------------------------
+	'Waiting to check': 'Esperando para revisar',
+	'Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. It checks this one as soon as it can.':
+		'Lumen ya hizo en %s todas las revisiones que permite Ajustes de Lumen > Fuentes en los últimos 5 minutos. Revisa esta en cuanto pueda.',
+	'%s gave no link several times in a row, so Lumen waits a few minutes before checking there again.':
+		'%s no dio enlace varias veces seguidas, así que Lumen espera unos minutos antes de volver a revisar ahí.',
+	'It starts when the checks running now end.': 'Empieza cuando terminen las revisiones en curso.',
 }

@@ -145,6 +145,17 @@ STRINGS = {
     'Subtitle sites': 31724,
     'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.': 31725,
     'Check sources ahead': 31722,
+    'Check sources': 31858,
+    'The one I stop on': 31859,
+    'Automatically': 31860,
+    "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below).": 31861,
+    'Check several at once': 31862,
+    'Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included.': 31863,
+    'Checks at once': 31864,
+    "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan.": 31865,
+    'Checks per 5 minutes': 31866,
+    "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan.": 31867,
+    "This can use up your debrid service's limits sooner. Check your plan.": 31868,
     'Show if files have subtitles in': 31853,
     'Check built-in subtitles': 31856,
     'Check audio tracks': 31786,
@@ -193,6 +204,20 @@ def corners_row(key):
 
 
 LITE = 'Skin.HasSetting(lumen_lite)'  # Lumen settings > Performance: Lite
+CHECKS_ON = '[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)]'  # the source list looks inside files
+
+
+def warn_when(spec):
+    """A cycle's warn condition: the step goes to one of spec['warn'] (raised past the default). Kodi tests a click's
+    conditions before it runs its actions, so this reads the value the step starts from."""
+    name, values = spec['name'], spec['values']
+    parts = []
+    for v in spec['warn']:
+        prev = values[values.index(v) - 1]
+        parts.append('String.IsEqual(Skin.String(%s),%s)' % (name, prev))
+        if prev == spec['default']:
+            parts.append('String.IsEmpty(Skin.String(%s))' % name)
+    return '[%s]' % ' | '.join(parts)
 
 
 def loc(text):
@@ -325,8 +350,19 @@ CATS = [
   (824, 'action', 'Show if files have audio in', "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed.",
      dict(onclick=PLUGIN % 'audio_look', enable='!Skin.HasSetting(lumen_srcaudio_off)', label2=[('String.IsEmpty(Skin.String(lumen_audio_look_label))', loc("Each title's original language")),
                                                 ('!String.IsEmpty(Skin.String(lumen_audio_look_label))', '$INFO[Skin.String(lumen_audio_look_label)]')])),
+  (825, 'cycle', 'Check sources', "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below).",
+     dict(name='lumen_check_mode', values=['focus', 'auto'], default='focus', fmt=lambda v: loc({'focus': 'The one I stop on', 'auto': 'Automatically'}[v]),
+          enable=CHECKS_ON)),
   (856, 'toggle', 'Check sources ahead', "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down.",
      dict(name='lumen_precheck_off', invert=True, lite=True, enable='!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)')),
+  (826, 'toggle', 'Check several at once', 'Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included.',
+     dict(name='lumen_check_one', invert=True, enable=CHECKS_ON)),
+  (827, 'cycle', 'Checks at once', "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan.",
+     dict(name='lumen_check_at_once', values=['2', '3', '4', '5'], default='3', fmt=lambda v: v, warn=['4', '5'],
+          enable=CHECKS_ON + ' + !Skin.HasSetting(lumen_check_one)')),
+  (828, 'cycle', 'Checks per 5 minutes', "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan.",
+     dict(name='lumen_check_budget', values=['20', '40', '60', '80'], default='40', fmt=lambda v: v, warn=['60', '80'],
+          enable=CHECKS_ON)),
   (854, 'toggle', 'Offer another source when buffering', "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.",
      dict(name='lumen_buffer_off', invert=True)),
  ]),
@@ -507,6 +543,8 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
                         w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_cat,%d)</onclick>' % (only, pos))
                         w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_row,%d)</onclick>' % (only, iid))
                     w('\t\t\t\t\t<onclick%s>%s</onclick>' % (only, spec['also']))
+                if spec.get('warn'):  # a step that raises it past the default: say what it can cost
+                    w('\t\t\t\t\t<onclick condition="%s">Notification(Lumen,%s,10000)</onclick>' % (escape(warn_when(spec)), loc("This can use up your debrid service's limits sooner. Check your plan.")))
                 spec['next'] = cycle_next(spec['name'], spec['values'], spec['default'])
                 spec['label2'] = label2(spec['name'], spec['values'], spec['default'], spec['fmt'])
                 if spec.get('lite_values'):  # Lite steps through these only; another value shows (and counts) as the first

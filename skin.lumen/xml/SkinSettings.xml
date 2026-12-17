@@ -381,6 +381,13 @@
 					<label2>$VAR[LumenSetting824]</label2>
 					<enable>!Skin.HasSetting(lumen_srcaudio_off)</enable>
 				</control>
+				<control type="button" id="825">
+					<label>$LOCALIZE[31858]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_check_mode,$VAR[LumenNext825])</onclick>
+					<label2>$VAR[LumenSetting825]</label2>
+					<enable>[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)]</enable>
+				</control>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31722]</label>
 					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
@@ -388,6 +395,29 @@
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
 					<enable>!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)</enable>
+				</control>
+				<control type="radiobutton" id="826">
+					<label>$LOCALIZE[31862]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<selected>!Skin.HasSetting(lumen_check_one)</selected>
+					<onclick>Skin.ToggleSetting(lumen_check_one)</onclick>
+					<enable>[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)]</enable>
+				</control>
+				<control type="button" id="827">
+					<label>$LOCALIZE[31864]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_check_at_once,$VAR[LumenNext827])</onclick>
+					<onclick condition="[String.IsEqual(Skin.String(lumen_check_at_once),3) | String.IsEmpty(Skin.String(lumen_check_at_once)) | String.IsEqual(Skin.String(lumen_check_at_once),4)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
+					<label2>$VAR[LumenSetting827]</label2>
+					<enable>[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)] + !Skin.HasSetting(lumen_check_one)</enable>
+				</control>
+				<control type="button" id="828">
+					<label>$LOCALIZE[31866]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_check_budget,$VAR[LumenNext828])</onclick>
+					<onclick condition="[String.IsEqual(Skin.String(lumen_check_budget),40) | String.IsEmpty(Skin.String(lumen_check_budget)) | String.IsEqual(Skin.String(lumen_check_budget),60)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
+					<label2>$VAR[LumenSetting828]</label2>
+					<enable>[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)]</enable>
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>

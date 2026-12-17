@@ -1204,6 +1204,50 @@ msgctxt "#31857"
 msgid "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead."
 msgstr ""
 
+msgctxt "#31858"
+msgid "Check sources"
+msgstr ""
+
+msgctxt "#31859"
+msgid "The one I stop on"
+msgstr ""
+
+msgctxt "#31860"
+msgid "Automatically"
+msgstr ""
+
+msgctxt "#31861"
+msgid "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below)."
+msgstr ""
+
+msgctxt "#31862"
+msgid "Check several at once"
+msgstr ""
+
+msgctxt "#31863"
+msgid "Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included."
+msgstr ""
+
+msgctxt "#31864"
+msgid "Checks at once"
+msgstr ""
+
+msgctxt "#31865"
+msgid "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgstr ""
+
+msgctxt "#31866"
+msgid "Checks per 5 minutes"
+msgstr ""
+
+msgctxt "#31867"
+msgid "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgstr ""
+
+msgctxt "#31868"
+msgid "This can use up your debrid service's limits sooner. Check your plan."
+msgstr ""
+
 #: /xml/SkinSettings.xml
 msgctxt "#31786"
 msgid "Check audio tracks"
