@@ -21,7 +21,7 @@
 		<include content="L_Card">
 			<param name="left" value="64" />
 			<param name="top" value="144" />
-			<param name="width" value="492" />
+			<param name="width" value="468" />
 			<param name="height" value="864" />
 		</include>
 		<include content="L_Card">
@@ -44,12 +44,12 @@
 		<control type="grouplist" id="9000">
 			<left>80</left>
 			<top>160</top>
-			<width>460</width>
+			<width>436</width>
 			<height>720</height>
 			<itemgap>8</itemgap>
 			<onright>50</onright>
 			<control type="button" id="9">
-				<width>460</width>
+				<width>436</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
@@ -62,7 +62,7 @@
 				<label>$LOCALIZE[24034]</label>
 			</control>
 			<control type="radiobutton" id="7">
-				<width>460</width>
+				<width>436</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
@@ -78,7 +78,7 @@
 				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
-				<radioposx>352</radioposx>
+				<radioposx>328</radioposx>
 				<radioposy>16</radioposy>
 				<radiowidth>72</radiowidth>
 				<radioheight>40</radioheight>
@@ -86,7 +86,7 @@
 				<label2>   </label2>
 			</control>
 			<control type="radiobutton" id="8">
-				<width>460</width>
+				<width>436</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
@@ -102,7 +102,7 @@
 				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
-				<radioposx>352</radioposx>
+				<radioposx>328</radioposx>
 				<radioposy>16</radioposy>
 				<radiowidth>72</radiowidth>
 				<radioheight>40</radioheight>
@@ -110,7 +110,7 @@
 				<label2>   </label2>
 			</control>
 			<control type="button" id="3">
-				<width>460</width>
+				<width>436</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
@@ -122,7 +122,7 @@
 				<texturenofocus />
 			</control>
 			<control type="button" id="5">
-				<width>460</width>
+				<width>436</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>

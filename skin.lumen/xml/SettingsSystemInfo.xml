@@ -24,9 +24,9 @@
 			<param name="height" value="792" />
 		</include>
 		<include content="L_Card">
-			<param name="left" value="524" />
+			<param name="left" value="528" />
 			<param name="top" value="144" />
-			<param name="width" value="1332" />
+			<param name="width" value="1328" />
 			<param name="height" value="892" />
 		</include>
 		<control type="grouplist" id="9000">

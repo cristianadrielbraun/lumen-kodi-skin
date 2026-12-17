@@ -24,9 +24,9 @@
 			<param name="height" value="816" />
 		</include>
 		<include content="L_Card">
-			<param name="left" value="1084" />
+			<param name="left" value="1088" />
 			<param name="top" value="144" />
-			<param name="width" value="772" />
+			<param name="width" value="768" />
 			<param name="height" value="184" />
 		</include>
 		<control type="list" id="2">
@@ -378,14 +378,14 @@
 			<param name="height" value="776" />
 		</include>
 		<control type="grouplist" id="9000">
-			<left>1100</left>
+			<left>1104</left>
 			<top>160</top>
-			<width>740</width>
+			<width>736</width>
 			<height>400</height>
 			<itemgap>8</itemgap>
 			<onleft>2</onleft>
 			<control type="radiobutton" id="4">
-				<width>740</width>
+				<width>736</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
@@ -401,7 +401,7 @@
 				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
-				<radioposx>632</radioposx>
+				<radioposx>628</radioposx>
 				<radioposy>16</radioposy>
 				<radiowidth>72</radiowidth>
 				<radioheight>40</radioheight>
@@ -409,7 +409,7 @@
 				<label2>   </label2>
 			</control>
 			<control type="button" id="5">
-				<width>740</width>
+				<width>736</width>
 				<height>72</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>

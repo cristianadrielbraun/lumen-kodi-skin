@@ -231,12 +231,12 @@ def settings_profile():
 	profiles (label, label2 the last login, the picture; the last item adds one), 4 the login screen (Kodi selects it),
 	5 auto login (Kodi asks which). Lumen: the profiles as rows, the two options on the right."""
 	return page(
-		card(64, 144, 992, 816), card(1084, 144, 772, 184),
+		card(64, 144, 992, 816), card(1088, 144, 768, 184),
 		row_list(2, 80, 160, 960, 112, 7, 'detailed', E('onright', 9000), E('pagecontrol', 60)),
 		use('L_ScrollBar', of='2', left='1066', top='164', height=str(112 * 7 - 8)),
-		control('grouplist', *box(1100, 160, 740, 400), E('itemgap', 8), E('onleft', 2),
-		        side_toggle(4, '$LOCALIZE[20096]', width=740),
-		        side_button(5, '$LOCALIZE[33084]', E('label2', '$INFO[System.ProfileAutoLogin]'), width=740), id=9000),
+		control('grouplist', *box(1104, 160, 736, 400), E('itemgap', 8), E('onleft', 2),
+		        side_toggle(4, '$LOCALIZE[20096]', width=736),
+		        side_button(5, '$LOCALIZE[33084]', E('label2', '$INFO[System.ProfileAutoLogin]'), width=736), id=9000),
 		title='$LOCALIZE[13200]', default=2)
 
 
@@ -250,7 +250,7 @@ def settings_system_info():
 	sections = [(95, 20037), (94, 13277), (96, 13279), (97, 13280), (98, 13281), (99, 19191), (100, 12389), (101, 12396)]
 	lines = [label(560, 232 + i * 54, 1280, 54, 'L_Menu', 'lumen_text', None, 2 + i) for i in range(12)]
 	return page(
-		card(64, 144, 432, 792), card(524, 144, 1332, 892),
+		card(64, 144, 432, 792), card(528, 144, 1328, 892),
 		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 60),
 		        *[side_button(i, '$LOCALIZE[%d]' % s) for i, s in sections], id=9000),
 		label(560, 160, 1280, 56, 'L_Header', 'lumen_text', None, 40),
@@ -326,9 +326,9 @@ def event_log():
 	                   height=112, width=W), id=50)
 	# An empty log holds only Kodi's '..' item, which keeps the focus: it reads 'Empty list'
 	return page(
-		card(64, 144, 492, 816), card(564, 144, 1292, 816),
-		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
-		        side_button(21, width=460), side_toggle(22, width=460), side_button(3, width=460), side_button(20, '$LOCALIZE[192]', width=460), id=9000),
+		card(64, 144, 468, 816), card(564, 144, 1292, 816),  # 32 px apart, as the settings pages
+		control('grouplist', *box(80, 160, 436, 720), E('itemgap', 8), E('onright', 50),
+		        side_button(21, width=436), side_toggle(22, width=436), side_button(3, width=436), side_button(20, '$LOCALIZE[192]', width=436), id=9000),
 		events, use('L_ScrollBar', of='50', left='1872', top='164', height=str(112 * 7 - 8)),
 		title='$LOCALIZE[10050]', default=50, more=(E('views', '50'),))
 
@@ -358,11 +358,11 @@ def addon_browser():
 	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	                   height=104, width=W), id=50)
 	return page(
-		card(64, 144, 492, 864), card(564, 144, 1292, 864),
+		card(64, 144, 468, 864), card(564, 144, 1292, 864),  # 32 px apart, as the settings pages
 		label(80, 108, 1200, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Container.FolderName]'),
-		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
-		        side_button(9, '$LOCALIZE[24034]', width=460), side_toggle(7, '$LOCALIZE[25001]', width=460), side_toggle(8, '$LOCALIZE[24999]', width=460),
-		        side_button(3, width=460), side_button(5, '$LOCALIZE[5]', width=460), id=9000),
+		control('grouplist', *box(80, 160, 436, 720), E('itemgap', 8), E('onright', 50),
+		        side_button(9, '$LOCALIZE[24034]', width=436), side_toggle(7, '$LOCALIZE[25001]', width=436), side_toggle(8, '$LOCALIZE[24999]', width=436),
+		        side_button(3, width=436), side_button(5, '$LOCALIZE[5]', width=436), id=9000),
 		addons, use('L_ScrollBar', of='50', left='1872', top='164', height=str(104 * 8 - 8)),
 		label(580, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
 		      vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')),
