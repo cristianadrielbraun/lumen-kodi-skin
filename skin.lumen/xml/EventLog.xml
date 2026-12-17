@@ -22,13 +22,13 @@
 			<param name="left" value="64" />
 			<param name="top" value="144" />
 			<param name="width" value="468" />
-			<param name="height" value="816" />
+			<param name="height" value="872" />
 		</include>
 		<include content="L_Card">
 			<param name="left" value="564" />
 			<param name="top" value="144" />
 			<param name="width" value="1292" />
-			<param name="height" value="816" />
+			<param name="height" value="872" />
 		</include>
 		<control type="grouplist" id="9000">
 			<left>80</left>
@@ -102,13 +102,15 @@
 			<left>580</left>
 			<top>160</top>
 			<width>1260</width>
-			<height>784</height>
+			<height>840</height>
 			<orientation>vertical</orientation>
 			<onleft>9000</onleft>
 			<pagecontrol>60</pagecontrol>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
-			<itemlayout height="112" width="1260">
+			<itemlayout height="120" width="1260">
 				<control type="group">
+					<left>0</left>
+					<top>4</top>
 					<visible>!ListItem.IsParentFolder</visible>
 					<control type="image">
 						<left>20</left>
@@ -154,12 +156,12 @@
 					</control>
 				</control>
 			</itemlayout>
-			<focusedlayout height="112" width="1260">
+			<focusedlayout height="120" width="1260">
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
 					<width>1260</width>
-					<height>104</height>
+					<height>112</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<visible>Control.HasFocus(50) + !ListItem.IsParentFolder</visible>
 				</control>
@@ -167,13 +169,15 @@
 					<left>0</left>
 					<top>4</top>
 					<width>1260</width>
-					<height>104</height>
+					<height>112</height>
 					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 					<visible>!Control.HasFocus(50) + !ListItem.IsParentFolder</visible>
 				</control>
 				<control type="group">
 					<visible>Control.HasFocus(50)</visible>
 					<control type="group">
+						<left>0</left>
+						<top>4</top>
 						<visible>!ListItem.IsParentFolder</visible>
 						<control type="image">
 							<left>20</left>
@@ -222,6 +226,8 @@
 				<control type="group">
 					<visible>!Control.HasFocus(50)</visible>
 					<control type="group">
+						<left>0</left>
+						<top>4</top>
 						<visible>!ListItem.IsParentFolder</visible>
 						<control type="image">
 							<left>20</left>
@@ -286,7 +292,7 @@
 			<param name="of" value="50" />
 			<param name="left" value="1872" />
 			<param name="top" value="164" />
-			<param name="height" value="776" />
+			<param name="height" value="832" />
 		</include>
 	</controls>
 </window>

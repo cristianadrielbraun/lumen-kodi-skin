@@ -21,7 +21,7 @@
 			<param name="left" value="64" />
 			<param name="top" value="144" />
 			<param name="width" value="992" />
-			<param name="height" value="816" />
+			<param name="height" value="872" />
 		</include>
 		<include content="L_Card">
 			<param name="left" value="1088" />
@@ -33,15 +33,15 @@
 			<left>80</left>
 			<top>160</top>
 			<width>960</width>
-			<height>784</height>
+			<height>840</height>
 			<orientation>vertical</orientation>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<onright>9000</onright>
 			<pagecontrol>60</pagecontrol>
-			<itemlayout height="112" width="960">
+			<itemlayout height="120" width="960">
 				<control type="image">
 					<left>16</left>
-					<top>20</top>
+					<top>24</top>
 					<width>72</width>
 					<height>72</height>
 					<texture>$INFO[ListItem.Icon]</texture>
@@ -50,7 +50,7 @@
 				</control>
 				<control type="label">
 					<left>112</left>
-					<top>12</top>
+					<top>16</top>
 					<width>764</width>
 					<height>40</height>
 					<font>L_Menu</font>
@@ -62,7 +62,7 @@
 				</control>
 				<control type="label">
 					<left>112</left>
-					<top>12</top>
+					<top>16</top>
 					<width>764</width>
 					<height>40</height>
 					<font>L_Menu</font>
@@ -74,7 +74,7 @@
 				</control>
 				<control type="label">
 					<left>112</left>
-					<top>52</top>
+					<top>56</top>
 					<width>764</width>
 					<height>34</height>
 					<font>L_Meta</font>
@@ -86,7 +86,7 @@
 				</control>
 				<control type="label">
 					<left>28</left>
-					<top>12</top>
+					<top>16</top>
 					<width>848</width>
 					<height>40</height>
 					<font>L_Menu</font>
@@ -98,7 +98,7 @@
 				</control>
 				<control type="label">
 					<left>28</left>
-					<top>12</top>
+					<top>16</top>
 					<width>848</width>
 					<height>40</height>
 					<font>L_Menu</font>
@@ -110,7 +110,7 @@
 				</control>
 				<control type="label">
 					<left>28</left>
-					<top>52</top>
+					<top>56</top>
 					<width>848</width>
 					<height>34</height>
 					<font>L_Meta</font>
@@ -122,7 +122,7 @@
 				</control>
 				<control type="group">
 					<left>892</left>
-					<top>36</top>
+					<top>40</top>
 					<width>40</width>
 					<height>40</height>
 					<visible>ListItem.IsSelected</visible>
@@ -142,12 +142,12 @@
 					</control>
 				</control>
 			</itemlayout>
-			<focusedlayout height="112" width="960">
+			<focusedlayout height="120" width="960">
 				<control type="image">
 					<left>0</left>
 					<top>4</top>
 					<width>960</width>
-					<height>104</height>
+					<height>112</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<visible>Control.HasFocus(2)</visible>
 				</control>
@@ -155,7 +155,7 @@
 					<left>0</left>
 					<top>4</top>
 					<width>960</width>
-					<height>104</height>
+					<height>112</height>
 					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 					<visible>!Control.HasFocus(2)</visible>
 				</control>
@@ -163,7 +163,7 @@
 					<visible>Control.HasFocus(2)</visible>
 					<control type="image">
 						<left>16</left>
-						<top>20</top>
+						<top>24</top>
 						<width>72</width>
 						<height>72</height>
 						<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
@@ -172,7 +172,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>12</top>
+						<top>16</top>
 						<width>764</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
@@ -184,7 +184,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>12</top>
+						<top>16</top>
 						<width>764</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
@@ -196,7 +196,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>52</top>
+						<top>56</top>
 						<width>764</width>
 						<height>34</height>
 						<font>L_Meta</font>
@@ -208,7 +208,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>12</top>
+						<top>16</top>
 						<width>848</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
@@ -220,7 +220,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>12</top>
+						<top>16</top>
 						<width>848</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
@@ -232,7 +232,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>52</top>
+						<top>56</top>
 						<width>848</width>
 						<height>34</height>
 						<font>L_Meta</font>
@@ -244,7 +244,7 @@
 					</control>
 					<control type="group">
 						<left>892</left>
-						<top>36</top>
+						<top>40</top>
 						<width>40</width>
 						<height>40</height>
 						<visible>ListItem.IsSelected</visible>
@@ -268,7 +268,7 @@
 					<visible>!Control.HasFocus(2)</visible>
 					<control type="image">
 						<left>16</left>
-						<top>20</top>
+						<top>24</top>
 						<width>72</width>
 						<height>72</height>
 						<texture>$INFO[ListItem.Icon]</texture>
@@ -277,7 +277,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>12</top>
+						<top>16</top>
 						<width>764</width>
 						<height>40</height>
 						<font>L_Menu</font>
@@ -289,7 +289,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>12</top>
+						<top>16</top>
 						<width>764</width>
 						<height>40</height>
 						<font>L_Menu</font>
@@ -301,7 +301,7 @@
 					</control>
 					<control type="label">
 						<left>112</left>
-						<top>52</top>
+						<top>56</top>
 						<width>764</width>
 						<height>34</height>
 						<font>L_Meta</font>
@@ -313,7 +313,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>12</top>
+						<top>16</top>
 						<width>848</width>
 						<height>40</height>
 						<font>L_Menu</font>
@@ -325,7 +325,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>12</top>
+						<top>16</top>
 						<width>848</width>
 						<height>40</height>
 						<font>L_Menu</font>
@@ -337,7 +337,7 @@
 					</control>
 					<control type="label">
 						<left>28</left>
-						<top>52</top>
+						<top>56</top>
 						<width>848</width>
 						<height>34</height>
 						<font>L_Meta</font>
@@ -349,7 +349,7 @@
 					</control>
 					<control type="group">
 						<left>892</left>
-						<top>36</top>
+						<top>40</top>
 						<width>40</width>
 						<height>40</height>
 						<visible>ListItem.IsSelected</visible>
@@ -375,7 +375,7 @@
 			<param name="of" value="2" />
 			<param name="left" value="1066" />
 			<param name="top" value="164" />
-			<param name="height" value="776" />
+			<param name="height" value="832" />
 		</include>
 		<control type="grouplist" id="9000">
 			<left>1104</left>

@@ -410,17 +410,17 @@ w('\t\t<include>L_PageClock</include>')
 # pages: build_pages.settings_category)
 w('\t\t<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>')
 w('\t\t<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>%s</label></control>' % loc('Lumen settings'))
-for c in ((64, 150, 432, 780), (528, 150, 1328, 616), (528, 790, 1328, 140)):  # the help: three lines
+for c in ((64, 144, 432, 872), (528, 144, 1328, 708), (528, 876, 1328, 140)):  # down to 64 px from the bottom, as the sides; the help: three lines
     w('\t\t<include content="L_Card"><param name="left" value="%d" /><param name="top" value="%d" /><param name="width" value="%d" /><param name="height" value="%d" /></include>' % c)
 # categories: the focused one a white pill while the list has focus, a soft one while the rows do
-CAT = dict(left=80, top=166, width=400, row=80)
+CAT = dict(left=80, top=160, width=400, row=80)
 item = '<control type="label"><left>36</left><width>%d</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>%%s</textcolor><label>$INFO[ListItem.Label]</label>%%s</control>' % (CAT['width'] - 60)
 pill = '<control type="image"><top>4</top><width>%d</width><height>72</height><texture border="32" colordiffuse="%%s">lumen/list_pill.png</texture><visible>%%s</visible></control>' % CAT['width']
 w('''		<control type="list" id="9000">
 			<left>%(left)d</left>
 			<top>%(top)d</top>
 			<width>%(width)d</width>
-			<height>720</height>
+			<height>800</height>
 			<pagecontrol>61</pagecontrol>
 			<onright>10000</onright>
 			<onleft>10000</onleft>
@@ -445,9 +445,9 @@ w('''			</content>
 # gap between the cards; each page's own (a shared one keeps the last page's length), right of their card, where
 # Kodi's settings pages have theirs
 BAR = '\t\t<include content="L_ScrollBar"><param name="id" value="%d" /><param name="of" value="%d" /><param name="left" value="%d" /><param name="top" value="%d" /><param name="height" value="%d" /></include>'
-w(BAR % (61, 9000, 508, 170, 712))
+w(BAR % (61, 9000, 508, 164, 792))
 for cid, _, _, _ in CATS:
-    w(BAR % (700 + cid * 10 + 9, 700 + cid * 10, 1872, 166, 584))
+    w(BAR % (700 + cid * 10 + 9, 700 + cid * 10, 1872, 160, 676))
 ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left>' % ROWS)
@@ -455,7 +455,7 @@ helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, bar=gid + 9))
+    w('\t\t\t\t<top>156</top><left>0</left><width>%(width)d</width><height>684</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, bar=gid + 9))
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     w('\t\t\t\t<include>L_SwapIn</include>')
@@ -527,9 +527,9 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
 w('\t\t</control>')
 w('''		<include content="L_HelpText">
 			<param name="left" value="%d" />
-			<param name="top" value="806" />
+			<param name="top" value="895" />
 			<param name="width" value="%d" />
-			<param name="height" value="108" />
+			<param name="height" value="96" />
 			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
 	</controls>''' % (ROWS['left'] + 30, ROWS['width'] - 60))

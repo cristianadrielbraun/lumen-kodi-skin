@@ -22,13 +22,13 @@
 			<param name="left" value="64" />
 			<param name="top" value="144" />
 			<param name="width" value="468" />
-			<param name="height" value="864" />
+			<param name="height" value="872" />
 		</include>
 		<include content="L_Card">
 			<param name="left" value="564" />
 			<param name="top" value="144" />
 			<param name="width" value="1292" />
-			<param name="height" value="864" />
+			<param name="height" value="872" />
 		</include>
 		<control type="label">
 			<left>80</left>
@@ -137,7 +137,7 @@
 		</control>
 		<control type="list" id="50">
 			<left>580</left>
-			<top>160</top>
+			<top>164</top>
 			<width>1260</width>
 			<height>832</height>
 			<orientation>vertical</orientation>
@@ -342,12 +342,12 @@
 		<include content="L_ScrollBar">
 			<param name="of" value="50" />
 			<param name="left" value="1872" />
-			<param name="top" value="164" />
+			<param name="top" value="168" />
 			<param name="height" value="824" />
 		</include>
 		<control type="label">
 			<left>580</left>
-			<top>160</top>
+			<top>164</top>
 			<width>1260</width>
 			<height>80</height>
 			<font>L_Menu</font>

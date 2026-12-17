@@ -21,13 +21,13 @@
 			<param name="left" value="64" />
 			<param name="top" value="144" />
 			<param name="width" value="432" />
-			<param name="height" value="792" />
+			<param name="height" value="872" />
 		</include>
 		<include content="L_Card">
 			<param name="left" value="528" />
 			<param name="top" value="144" />
 			<param name="width" value="1328" />
-			<param name="height" value="892" />
+			<param name="height" value="872" />
 		</include>
 		<control type="grouplist" id="9000">
 			<left>80</left>
@@ -313,7 +313,7 @@
 		</control>
 		<control type="group" id="104">
 			<left>560</left>
-			<top>900</top>
+			<top>884</top>
 			<width>1280</width>
 			<height>120</height>
 			<control type="label">
@@ -349,9 +349,9 @@
 			</control>
 		</control>
 		<control type="label" id="52">
-			<left>80</left>
-			<top>960</top>
-			<width>400</width>
+			<left>100</left>
+			<top>928</top>
+			<width>380</width>
 			<height>36</height>
 			<font>L_Small</font>
 			<textcolor>lumen_text_dim</textcolor>
@@ -359,9 +359,9 @@
 			<aligny>center</aligny>
 		</control>
 		<control type="label" id="53">
-			<left>80</left>
-			<top>996</top>
-			<width>400</width>
+			<left>100</left>
+			<top>964</top>
+			<width>380</width>
 			<height>36</height>
 			<font>L_Small</font>
 			<textcolor>lumen_text_dim</textcolor>

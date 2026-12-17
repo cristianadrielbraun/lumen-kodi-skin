@@ -92,7 +92,10 @@ def category_vars():
 
 
 def help_text(id, x, y, w, h):
-	return control('textbox', *box(x, y, w, h), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), id=id)
+	"""The focused setting's help: L_Meta lines 30 apart, the ink of each from 9 to 32 px below its top, so h is
+	whole lines plus 6 (no part of a next line shows while it scrolls). Longer text scrolls up a line at a time."""
+	return control('textbox', *box(x, y, w, h), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
+	               E('autoscroll', 'true', delay='4000', time='1500', repeat='6000'), id=id)
 
 
 def page(*controls, title=None, title_id=None, default=None, more=(), kind='window', title_x=80):
@@ -162,15 +165,16 @@ def settings_category():
 	setting's help each in a card, over the pages' glow."""
 	return page(
 		image(80, 64, 40, 40, '$VAR[L_SectionIcon]', 'lumen_text'),
-		card(64, 150, 432, 780), card(528, 150, 1328, 616), card(528, 790, 1328, 140),  # the help: three lines
-		control('grouplist', *box(80, 166, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3),
+		# down to 64 px from the bottom, as the sides; the help: three lines
+		card(64, 144, 432, 872), card(528, 144, 1328, 708), card(528, 876, 1328, 140),
+		control('grouplist', *box(80, 160, 400, 760), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3),
 		        E('pagecontrol', 61), id=3),
-		use('L_ScrollBar', of='3', id='61', left='508', top='170', height='632'),  # more categories than fit: in the cards' gap
-		button(20, 80, 850, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
-		control('grouplist', *box(542, 162, 1300, 592), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
+		use('L_ScrollBar', of='3', id='61', left='508', top='164', height='752'),  # more categories than fit: in the cards' gap
+		button(20, 80, 936, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
+		control('grouplist', *box(542, 156, 1300, 684), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
-		use('L_ScrollBar', of='5', left='1872', top='166', height='584'),
-		help_text(6, 572, 806, 1240, 108),
+		use('L_ScrollBar', of='5', left='1872', top='160', height='676'),
+		help_text(6, 572, 895, 1240, 96),  # three lines: 28 px of card above and below their ink
 		category_template(400), *setting_templates(1300),
 		title_id=2, title_x=136)
 
@@ -196,7 +200,7 @@ def dialog_settings():
 	           control('grouplist', *box(x + 24, 132, inner, 720), E('itemgap', 4), E('pagecontrol', 60),
 	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5),
 	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='136', height='712'),
-	           help_text(6, x + 60, 870, w - 120, 76),
+	           help_text(6, x + 60, 870, w - 120, 66),
 	           buttons_row(9001, x + 48, 960, w - 96, [28, 29, 30], E('onup', 5), E('ondown', 5)),
 	           *setting_templates(inner)),
 	         type='dialog')
@@ -219,7 +223,7 @@ def dialog_addon_settings():
 		control('grouplist', *box(X + 480, Y + 130, W - 544, 640), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 9001), E('ondown', 9001), id=5),
 		use('L_ScrollBar', of='5', left=str(X + W - 40), top=str(Y + 134), height='632'),
-		help_text(6, X + 516, Y + H - 140, W - 600, 100),
+		help_text(6, X + 516, Y + H - 140, W - 600, 96),
 		category_template(400), *setting_templates(W - 544),
 		opening='L_DialogOpen')
 
@@ -231,9 +235,9 @@ def settings_profile():
 	profiles (label, label2 the last login, the picture; the last item adds one), 4 the login screen (Kodi selects it),
 	5 auto login (Kodi asks which). Lumen: the profiles as rows, the two options on the right."""
 	return page(
-		card(64, 144, 992, 816), card(1088, 144, 768, 184),
-		row_list(2, 80, 160, 960, 112, 7, 'detailed', E('onright', 9000), E('pagecontrol', 60)),
-		use('L_ScrollBar', of='2', left='1066', top='164', height=str(112 * 7 - 8)),
+		card(64, 144, 992, 872), card(1088, 144, 768, 184),  # 64 px from the bottom, as the sides
+		row_list(2, 80, 160, 960, 120, 7, 'detailed', E('onright', 9000), E('pagecontrol', 60)),
+		use('L_ScrollBar', of='2', left='1066', top='164', height=str(120 * 7 - 8)),
 		control('grouplist', *box(1104, 160, 736, 400), E('itemgap', 8), E('onleft', 2),
 		        side_toggle(4, '$LOCALIZE[20096]', width=736),
 		        side_button(5, '$LOCALIZE[33084]', E('label2', '$INFO[System.ProfileAutoLogin]'), width=736), id=9000),
@@ -250,7 +254,7 @@ def settings_system_info():
 	sections = [(95, 20037), (94, 13277), (96, 13279), (97, 13280), (98, 13281), (99, 19191), (100, 12389), (101, 12396)]
 	lines = [label(560, 232 + i * 54, 1280, 54, 'L_Menu', 'lumen_text', None, 2 + i) for i in range(12)]
 	return page(
-		card(64, 144, 432, 792), card(528, 144, 1328, 892),
+		card(64, 144, 432, 872), card(528, 144, 1328, 872),  # 64 px from the bottom, as the sides
 		control('grouplist', *box(80, 160, 400, 720), E('itemgap', 8), E('onright', 60),
 		        *[side_button(i, '$LOCALIZE[%d]' % s) for i, s in sections], id=9000),
 		label(560, 160, 1280, 56, 'L_Header', 'lumen_text', None, 40),
@@ -261,14 +265,14 @@ def settings_system_info():
 		        control('textbox', *box(560, 300, 1100, 200), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 		                E('label', '$LOCALIZE[12397]')), id=102),
 		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', of='30', left='1832', top='232', height='620')),
-		control('group', *box(560, 900, 1280, 120),
+		control('group', *box(560, 884, 1280, 120),
 		        label(0, 0, 1280, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[158]: $INFO[System.FreeMemory]  ·  $INFO[System.Memory(used.percent)]'),
 		        control('progress', *box(0, 48, 1280, 10), E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
 		                E('midtexture', 'lumen/bar.png', border='5', colordiffuse='lumen_focus'),
 		                E('info', 'System.Memory(used.percent)')),
 		        label(0, 70, 1280, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[13271] $INFO[System.CPUUsage]'), id=104),
-		label(80, 960, 400, 36, 'L_Small', 'lumen_text_dim', None, 52),
-		label(80, 996, 400, 36, 'L_Small', 'lumen_text_dim', None, 53),
+		label(100, 928, 380, 36, 'L_Small', 'lumen_text_dim', None, 52),  # Kodi's version and build date, in the card
+		label(100, 964, 380, 36, 'L_Small', 'lumen_text_dim', None, 53),
 		title='$LOCALIZE[10007]', default=95)
 
 
@@ -306,30 +310,31 @@ def event_log():
 	items carry Property(Event.Level) and Property(Event.Description), label2 the date. Lumen: the options on the left,
 	the events as rows."""
 	W = 1260
+	R = 120  # seven rows fill the card
 	has = 'Control.HasFocus(50)'
 
 	def content(on):
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
-		return [control('group', vis('!ListItem.IsParentFolder'),
+		return [control('group', *box(0, (R - 112) // 2), vis('!ListItem.IsParentFolder'),
 		                item_icon(20, 20, 72, 72, on),
 		                label(116, 14, W - 460, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		                label(W - 340, 14, 312, 44, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
 		                label(116, 56, W - 144, 40, 'L_Meta', dim, '$INFO[ListItem.Property(Event.Description)]'))]
-	events = control('list', *box(580, 160, W, 112 * 7), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
+	events = control('list', *box(580, 160, W, R * 7), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
 	                 E('scrolltime', 200, tween='cubic', easing='out'),
-	                 E('itemlayout', *content(False), height=112, width=W),
-	                 E('focusedlayout', pill(0, 4, W, 104, 'lumen_focus', has + ' + !ListItem.IsParentFolder'),
-	                   pill(0, 4, W, 104, 'lumen_soft', '!' + has + ' + !ListItem.IsParentFolder'),
+	                 E('itemlayout', *content(False), height=R, width=W),
+	                 E('focusedlayout', pill(0, 4, W, R - 8, 'lumen_focus', has + ' + !ListItem.IsParentFolder'),
+	                   pill(0, 4, W, R - 8, 'lumen_soft', '!' + has + ' + !ListItem.IsParentFolder'),
 	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	                   label(0, 4, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center', vis('ListItem.IsParentFolder')),
-	                   height=112, width=W), id=50)
+	                   height=R, width=W), id=50)
 	# An empty log holds only Kodi's '..' item, which keeps the focus: it reads 'Empty list'
 	return page(
-		card(64, 144, 468, 816), card(564, 144, 1292, 816),  # 32 px apart, as the settings pages
+		card(64, 144, 468, 872), card(564, 144, 1292, 872),  # 32 px apart, as the settings pages; 64 px from the bottom
 		control('grouplist', *box(80, 160, 436, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(21, width=436), side_toggle(22, width=436), side_button(3, width=436), side_button(20, '$LOCALIZE[192]', width=436), id=9000),
-		events, use('L_ScrollBar', of='50', left='1872', top='164', height=str(112 * 7 - 8)),
+		events, use('L_ScrollBar', of='50', left='1872', top='164', height=str(R * 7 - 8)),
 		title='$LOCALIZE[10050]', default=50, more=(E('views', '50'),))
 
 
@@ -351,20 +356,20 @@ def addon_browser():
 		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
 		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),
 		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right')]
-	addons = control('list', *box(580, 160, W, 104 * 8), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
+	addons = control('list', *box(580, 164, W, 104 * 8), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
 	                 E('scrolltime', 200, tween='cubic', easing='out'),
 	                 E('itemlayout', *content(False), height=104, width=W),
 	                 E('focusedlayout', pill(0, 4, W, 96, 'lumen_focus', has), pill(0, 4, W, 96, 'lumen_soft', '!' + has),
 	                   control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	                   height=104, width=W), id=50)
 	return page(
-		card(64, 144, 468, 864), card(564, 144, 1292, 864),  # 32 px apart, as the settings pages
+		card(64, 144, 468, 872), card(564, 144, 1292, 872),  # 32 px apart, as the settings pages; 64 px from the bottom
 		label(80, 108, 1200, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Container.FolderName]'),
 		control('grouplist', *box(80, 160, 436, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(9, '$LOCALIZE[24034]', width=436), side_toggle(7, '$LOCALIZE[25001]', width=436), side_toggle(8, '$LOCALIZE[24999]', width=436),
 		        side_button(3, width=436), side_button(5, '$LOCALIZE[5]', width=436), id=9000),
-		addons, use('L_ScrollBar', of='50', left='1872', top='164', height=str(104 * 8 - 8)),
-		label(580, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
+		addons, use('L_ScrollBar', of='50', left='1872', top='168', height=str(104 * 8 - 8)),
+		label(580, 164, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
 		      vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')),
 		title='$LOCALIZE[24001]', default=50, more=(E('views', '50'),))
 

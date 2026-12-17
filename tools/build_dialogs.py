@@ -163,7 +163,8 @@ def components():
 	                                        E('aligny', 'center'), E('textcolor', 'lumen_text_dim'),
 	                                        E('label', '$INFO[System.Time]'), E('visible', '!Skin.HasSetting(lumen_no_clock)'))))
 	c.append(include('L_HelpText', control('textbox', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
-	                                       E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', '$PARAM[label]')),
+	                                       E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', '$PARAM[label]'),
+	                                       E('autoscroll', 'true', delay='4000', time='1500', repeat='6000')),  # as build_pages.help_text
 	                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '100', 'label': ''}))
 
 	# Buttons
@@ -412,13 +413,14 @@ def rows(list_id, width, row, kind):
 			out.append(label(width - 296, 4, 228, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
 		elif kind == 'detailed':
 			icon = '!String.IsEmpty(ListItem.Icon)'
+			dy = max(0, (ph - 104) // 2)  # the two lines sit in the middle of rows taller than 112
 			out.append(item_icon(16, 4 + (ph - 72) // 2, 72, 72, on, icon))
 			for x, cond in ((112, icon), (28, '!' + icon)):
 				for undim, colour in ((True, text), (False, 'lumen_disabled')):
 					d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
-					out.append(label(x, 4 + 8, width - x - 84, 40, font, colour, '$INFO[ListItem.Label]', None, None,
+					out.append(label(x, 4 + dy + 8, width - x - 84, 40, font, colour, '$INFO[ListItem.Label]', None, None,
 					                 vis('%s + %s' % (cond, d))))
-				out.append(label(x, 4 + 48, width - x - 84, 34, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, None, vis(cond)))
+				out.append(label(x, 4 + dy + 48, width - x - 84, 34, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, None, vis(cond)))
 		else:
 			for undim, colour in ((True, text), (False, 'lumen_disabled')):
 				d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
