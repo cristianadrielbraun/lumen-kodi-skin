@@ -60,6 +60,15 @@ class NoAccount(Exception):
 	"""No MDBList account in POV: nothing to ask MDBList with."""
 
 
+def quota_text(remaining, reset):
+	"""Why MDBList was not asked (the text of RateLimited, under the heading of what did not happen): none left, or
+	only what Lumen leaves for POV."""
+	at = time.strftime('%H:%M', time.localtime(reset))
+	if not remaining:
+		return lang.t('No MDBList calls left until %s.') % at
+	return lang.t('Only %s MDBList calls left, kept for POV, until %s.') % (remaining, at)
+
+
 def _next_utc_midnight():
 	return (int(time.time()) // 86400 + 1) * 86400
 
@@ -101,8 +110,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 		raise NoAccount(lang.t('Sign in to MDBList in Lumen settings > Rows to see this list.'))
 	state = rate_state()
 	if state['remaining'] is not None and state['remaining'] <= reserve:
-		raise RateLimited(lang.t('MDBList quota: %s left, keeping %d for POV (resets %s)') % (
-			state['remaining'], reserve, time.strftime('%H:%M', time.localtime(state['reset']))))
+		raise RateLimited(quota_text(state['remaining'], state['reset']))
 	data = json.dumps(body).encode() if body is not None else None
 	req = urllib.request.Request(MDBLIST + path, data=data, method='POST' if body is not None else 'GET', headers={
 		'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json'})
@@ -116,7 +124,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 		if e.code == 429:
 			reset = _int(e.headers.get('x-ratelimit-reset')) or _next_utc_midnight()
 			_save_rate(0, _int(e.headers.get('x-ratelimit-limit')), reset)
-			raise RateLimited(lang.t('MDBList quota used up until %s') % time.strftime('%H:%M', time.localtime(reset)))
+			raise RateLimited(quota_text(0, reset))
 		raise
 
 

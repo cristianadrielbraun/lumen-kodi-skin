@@ -25,6 +25,11 @@ def notify(msg):
 	dialog.notification('Lumen', msg, xbmcgui.NOTIFICATION_INFO, 2500)
 
 
+def warn(heading, msg):
+	"""Something did not happen (the heading), and why: long enough to read."""
+	dialog.notification(heading, msg, xbmcgui.NOTIFICATION_WARNING, 6000)
+
+
 def main_menu():
 	mode = t('Lite') if config.lite() else t('Standard')
 	# (label, icon: media/lumen/menu_<icon>.png from tools/make_textures.py, action); Manage rows and Downloads are in
@@ -178,7 +183,8 @@ def refresh_now():
 		changed = refresh.refresh()
 	except RateLimited as e:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-		notify(t('Not now: %s') % e)
+		refresh.told_quota()
+		warn(t('Lists not updated'), str(e))
 		return
 	except Exception as e:
 		changed = None
@@ -251,7 +257,7 @@ def tmdb_key():
 
 def send_history():
 	"""Send MDBList what POV recorded only locally (plays whose upload failed, older local history)."""
-	from lumen import tracking
+	from lumen import sources, tracking
 	token = refresh.tokens()[0]
 	if not token:
 		notify(t('MDBList is not available (log in to MDBList in POV)'))
@@ -260,6 +266,11 @@ def send_history():
 	try:
 		watched, progress = tracking.backfill(token, refresh.log)
 		refresh.refresh(refresh.personal_keys())
+	except sources.RateLimited as e:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+		refresh.told_quota()
+		warn(t('Not synced'), str(e))
+		return
 	except Exception as e:
 		import traceback
 		refresh.log('backfill failed: %s\n%s' % (e, traceback.format_exc()), xbmc.LOGWARNING)

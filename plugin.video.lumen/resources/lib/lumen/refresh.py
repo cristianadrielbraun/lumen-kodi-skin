@@ -199,7 +199,7 @@ QUOTA_FRESH = 10 * 60  # older than this, opening Lumen settings asks MDBList ag
 
 def publish_quota():
 	"""Today's MDBList calls (Lumen's and POV's: the account's daily quota is shared) as of MDBList's last answer to
-	Lumen, from its rate-limit headers (sources.rate_state), for the settings row: '16 of 1,000 used', and when the
+	Lumen, from its rate-limit headers (sources.rate_state), for the settings row: '16 of 1,000 calls today', and when the
 	quota starts again."""
 	from lumen import lang
 	state, home = sources.rate_state(), xbmcgui.Window(10000)
@@ -209,8 +209,39 @@ def publish_quota():
 		home.clearProperty(QUOTA_RESET)
 		return
 	number = lambda n: ('{:,}'.format(n)).replace(',', '.' if lang.ui_chain() else ',')
-	home.setProperty(QUOTA, lang.t('%s of %s used') % (number(max(limit - remaining, 0)), number(limit)))
+	home.setProperty(QUOTA, lang.t('%s of %s calls today') % (number(max(limit - remaining, 0)), number(limit)))
 	home.setProperty(QUOTA_RESET, lang.t('It starts again at %s.') % time.strftime('%H:%M', time.localtime(state['reset'])))
+
+
+QUOTA_TOLD = 'lumen.mdblist.told'  # Home: the quota period already told about (once a day)
+
+
+def quota_out():
+	"""The quota state when no more than the last calls Lumen leaves for what the user does (or POV) are left: Lumen
+	will not ask MDBList again today. Else None."""
+	state = sources.rate_state()
+	remaining = state.get('remaining')
+	return state if remaining is not None and remaining <= sources.RESERVE_USER else None
+
+
+def told_quota():
+	"""The user has just been told why (a button they pressed): the service does not repeat it."""
+	state = quota_out()
+	if state:
+		xbmcgui.Window(10000).setProperty(QUOTA_TOLD, str(state['reset']))
+
+
+def tell_quota(playing):
+	"""The service, every tick: once a day, a notification when the day's MDBList calls have run out, wherever the user
+	is (rows stop updating until the reset). Not over a video: it waits until playback stops."""
+	state = quota_out()
+	if not state or playing or xbmcgui.Window(10000).getProperty(QUOTA_TOLD) == str(state['reset']):
+		return
+	told_quota()
+	from lumen import lang
+	at, left = time.strftime('%H:%M', time.localtime(state['reset'])), state['remaining']
+	text = lang.t('Only %s MDBList calls left, kept for POV.') % left if left else lang.t('No MDBList calls left today.')
+	xbmcgui.Dialog().notification(lang.t('Lists paused until %s') % at, text, xbmcgui.NOTIFICATION_WARNING, 8000)
 
 
 def check_quota(force=False):

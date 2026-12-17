@@ -430,6 +430,10 @@ class Service(xbmc.Monitor):
 			except Exception as e:
 				refresh.log('download settings: %s' % e, xbmc.LOGWARNING)
 			self.downloader(dl_on)
+			try:
+				refresh.tell_quota(self.player.isPlaying())  # MDBList's calls for today ran out: once, wherever the user is
+			except Exception as e:
+				refresh.log('quota notice: %s' % e, xbmc.LOGWARNING)
 			if xbmcgui.Window(10000).getProperty('lumen.dl.available') != dl_here:
 				xbmc.executebuiltin('SetProperty(lumen.dl.available,%s,home)' % dl_here)  # Lumen settings: Downloads section
 			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
