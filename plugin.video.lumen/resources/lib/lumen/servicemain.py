@@ -331,8 +331,24 @@ class Service(xbmc.Monitor):
 		except OSError:
 			pass
 
+	def dl_flags(self):
+		"""Home properties lumen.dl.available (Lumen settings shows its Downloads page) and lumen.dl.enabled (the
+		Downloads tab and buttons): cheap, so published first thing and at the top of every pass, before the row
+		refreshes that can keep a pass busy for a while (once, Lumen settings opened without its Downloads page)."""
+		from lumen import downloads
+		dl_on = downloads.enabled()
+		home = xbmcgui.Window(10000)
+		for prop, value in (('lumen.dl.available', '1' if downloads.available() else ''), ('lumen.dl.enabled', '1' if dl_on else '')):
+			if home.getProperty(prop) != value:
+				xbmc.executebuiltin('SetProperty(%s,%s,home)' % (prop, value))
+		return dl_on
+
 	def run(self):
 		refresh.log('service started')
+		try:
+			self.dl_flags()
+		except Exception as e:
+			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
 		try:  # Corners: Kodi's theme set in Kodi's settings, or a Custom theme a skin update removed
 			from lumen import corners
@@ -348,6 +364,10 @@ class Service(xbmc.Monitor):
 				refresh.log('new code: restarting the service')
 				self.stop()
 				return 'restart'
+			try:
+				self.dl_flags()
+			except Exception as e:
+				refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 			try:  # Back stops the video: the keymap follows the setting (lumen/backstop.py)
 				from lumen import backstop
 				backstop.sync()
@@ -418,7 +438,6 @@ class Service(xbmc.Monitor):
 				self.dl_signature = signature
 			from lumen import downloads
 			dl_on = downloads.enabled()
-			dl_here = '1' if downloads.available() else ''
 			try:  # Lumen settings > Downloads: to the downloader's config, the folder rows; finished / watched downloads
 				downloads.sync_config()
 				downloads.publish_folders()
@@ -434,10 +453,7 @@ class Service(xbmc.Monitor):
 				refresh.tell_quota(self.player.isPlaying())  # MDBList's calls for today ran out: once, wherever the user is
 			except Exception as e:
 				refresh.log('quota notice: %s' % e, xbmc.LOGWARNING)
-			if xbmcgui.Window(10000).getProperty('lumen.dl.available') != dl_here:
-				xbmc.executebuiltin('SetProperty(lumen.dl.available,%s,home)' % dl_here)  # Lumen settings: Downloads section
-			if xbmcgui.Window(10000).getProperty('lumen.dl.enabled') != ('1' if dl_on else ''):
-				xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if dl_on else ''))  # the skin shows the Downloads tab and buttons
+			self.dl_flags()  # again after this pass's slow part: a setting changed meanwhile shows now
 			if dl_on and not self.player.isPlaying():
 				try:
 					downloads.request_relinks()

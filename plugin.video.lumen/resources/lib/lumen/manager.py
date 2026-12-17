@@ -30,54 +30,6 @@ def warn(heading, msg):
 	dialog.notification(heading, msg, xbmcgui.NOTIFICATION_WARNING, 6000)
 
 
-def main_menu():
-	mode = t('Lite') if config.lite() else t('Standard')
-	# (label, icon: media/lumen/menu_<icon>.png from tools/make_textures.py, action); Manage rows and Downloads are in
-	# Lumen settings
-	actions = [(t('Refresh lists now'), 'refresh', refresh_now), (t('Sync watch history to MDBList'), 'upload', send_history),
-	           (t('Performance: %s') % mode, 'gauge', display_mode),
-	           (t('Lumen settings'), 'sun', lambda: xbmc.executebuiltin('ActivateWindow(SkinSettings)')),
-	           (t('Kodi settings'), 'gear', lambda: xbmc.executebuiltin('ActivateWindow(Settings)')),
-	           (t('Reload Lumen'), 'reload', lambda: xbmc.executebuiltin('ReloadSkin()'))]
-	actions += power_actions()
-	items = []
-	for label, icon, _ in actions:
-		item = xbmcgui.ListItem(label)
-		item.setProperty('lumen.icon', 'lumen/menu_%s.png' % icon)
-		items.append(item)
-	home = xbmcgui.Window(10000)
-	home.setProperty('lumen.menu', 'gear')  # DialogSelect.xml: the narrow layout with icons
-	try:
-		choice = dialog.select('Lumen', items)
-	finally:
-		home.clearProperty('lumen.menu')
-	if choice >= 0:
-		actions[choice][2]()
-
-
-def coreelec():
-	try:
-		with open('/etc/os-release') as f:
-			return any(line.strip() in ('ID=coreelec', 'ID="coreelec"') for line in f)
-	except OSError:
-		return False
-
-
-def power_actions():
-	"""The gear menu's last entries: leaving Kodi, and on CoreELEC the device's own (each only where Kodi can).
-	CoreELEC starts Kodi again when it quits, so there quitting is a restart."""
-	box = coreelec()
-	run = lambda builtin: (lambda: xbmc.executebuiltin(builtin))
-	out = [(t('Restart Kodi') if box else t('Exit Kodi'), 'exit', run('Quit()'))]
-	if box:
-		for label, icon, cond, builtin in (('Restart CoreELEC', 'restart', 'System.CanReboot', 'Reboot()'),
-		                                   ('Suspend', 'moon', 'System.CanSuspend', 'Suspend()'),
-		                                   ('Power off', 'power', 'System.CanPowerDown', 'Powerdown()')):
-			if xbmc.getCondVisibility(cond):
-				out.append((t(label), icon, run(builtin)))
-	return out
-
-
 def toggle_downloads():
 	"""Off hides the Downloads tab, the Download buttons and the source list's download options. What is
 	already downloaded stays."""

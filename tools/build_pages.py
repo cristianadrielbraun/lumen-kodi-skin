@@ -459,6 +459,44 @@ def settings_list():
 	         type='dialog', id='1101')
 
 
+# --- Custom_1103_LumenMenu.xml: the gear menu ----------------------------------------------------------------------
+
+def gear_menu():
+	"""Custom_1103_LumenMenu.xml: the gear menu (Home's top bar, top right), the skin's own so it opens at once: run
+	by the plugin it waited for a Python start, seconds on the box while Lumen's service refreshed rows. Lumen's own
+	actions still run plugin.video.lumen, after the choice. CoreELEC (it ships service.coreelec.settings) starts Kodi
+	again when it quits, so there quitting is a restart, and the device's own entries follow (each only where Kodi
+	can). An item closes the menu at once (force) before its action: ReloadSkin under an open custom dialog once
+	crashed Kodi."""
+	box_ = 'System.HasAddon(service.coreelec.settings)'
+	lite = 'Skin.HasSetting(lumen_lite)'
+	plugin = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
+	entries = [('$LOCALIZE[31690]', 'refresh', plugin % 'refresh_now', None),
+	           ('$LOCALIZE[31691]', 'upload', plugin % 'send_history', None),
+	           ('$LOCALIZE[31914]: $LOCALIZE[31916]', 'gauge', plugin % 'display_mode', lite),
+	           ('$LOCALIZE[31914]: $LOCALIZE[31917]', 'gauge', plugin % 'display_mode', '!' + lite),
+	           ('$LOCALIZE[31905]', 'sun', 'ActivateWindow(SkinSettings)', None),
+	           ('$LOCALIZE[31692]', 'gear', 'ActivateWindow(Settings)', None),
+	           ('$LOCALIZE[31693]', 'reload', 'ReloadSkin()', None),
+	           ('$LOCALIZE[31695]', 'exit', 'Quit()', box_),
+	           ('$LOCALIZE[31694]', 'exit', 'Quit()', '!' + box_),
+	           ('$LOCALIZE[31696]', 'restart', 'Reboot()', box_ + ' + System.CanReboot'),
+	           ('$LOCALIZE[31697]', 'moon', 'Suspend()', box_ + ' + System.CanSuspend'),
+	           ('$LOCALIZE[31698]', 'power', 'Powerdown()', box_ + ' + System.CanPowerDown')]
+	items = [E('item', E('label', text), E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'),
+	           E('onclick', 'Dialog.Close(1103,true)'), E('onclick', action), *([vis(cond)] if cond else []))
+	         for text, icon, action, cond in entries]
+	W, top, R, N = 680, 116, 76, 10
+	variants = [(cond, top + n * R + 40) for n, cond in counts(3, N, least=1)]
+	lst = control('list', *box(28, top, W - 56, N * R), E('orientation', 'vertical'), E('onup', 3), E('ondown', 3),
+	              E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W - 56, R, 'menu'), E('content', *items), id=3)
+	return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'),
+	         E('onload', 'SetFocus(3,0,absolute)'),  # from the top each time, as a select dialog does
+	         E('controls', E('include', 'L_Dim'),
+	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 44, W - 96, None, 'Lumen'), lst])),
+	         type='dialog', id='1103')
+
+
 def settings_list_vars():
 	return [E('variable', E('value', '$LOCALIZE[5]', condition='String.IsEqual(Window(Home).Property(lumen.menu),osd)'),
 	          E('value', '$LOCALIZE[36501]', condition='String.IsEqual(Window(Home).Property(lumen.menu),3d)'),
@@ -479,6 +517,7 @@ if __name__ == '__main__':
 			('EventLog.xml', event_log, 'the event log'),
 			('AddonBrowser.xml', addon_browser, 'the add-on browser'),
 			('DialogAddonInfo.xml', dialog_addon_info, "an add-on's information"),
-			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu")):
+			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu"),
+			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu')):
 		write(name, build(), about)
 	print('ok')

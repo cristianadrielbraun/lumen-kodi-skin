@@ -390,7 +390,7 @@ def rows(list_id, width, row, kind):
 	"""itemlayout and focusedlayout for a list of rows. kind:
 	- 'plain': the label, and label2 on the right;
 	- 'detailed': the item's icon (when it has one), the label, label2 under it;
-	- 'menu': an icon from ListItem property lumen.icon (the gear menu), the label.
+	- 'menu': an icon from ListItem property lumen.icon (the gear menu, Custom_1103), the label.
 	A row with ListItem property lumen.dim is greyed (it can't be chosen now); a selected row (multi-select) shows a
 	tick. The focused row is a white pill while the list has the focus, a soft one while it doesn't."""
 	has = 'Control.HasFocus(%d)' % list_id
@@ -452,16 +452,13 @@ def dialog_select():
 	one of the two and binds the items to it), 5 and 8 extra buttons (5 is OK in a multi-select; Kodi hides them when
 	unused), 7 cancel. Lumen: the buttons sit right of the heading; Cancel shows only beside another button or when
 	there is nothing to pick; the panel fits the rows. Variants, chosen when the dialog opens (Includes_LumenDialogs):
-	- the gear menu (plugin.video.lumen manager.main_menu sets Window(Home).Property(lumen.menu) = gear): narrow, an
-	  icon on each row;
 	- the game video dialogs (filter, stretch mode, rotation: xbmc/games/dialogs/osd/DialogGameVideoSelect.cpp, ids in
 	  xbmc/games/dialogs/DialogGameDefines.h): 10810 heading, 10811 a row of pictures, 10812 the focused one's text;
 	- the game saves (DialogGameSaves.cpp): 10820 heading, 3 the list, 10822 description, 10823 emulator name,
 	  10824 emulator icon, 10825 new save, 10826 cancel, 10827 the item count (Kodi labels neither button)."""
-	gear = 'String.IsEqual(Window(Home).Property(lumen.menu),gear)'
 	game_video = 'Window.IsActive(gamevideofilter) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)'
 	game_saves = 'Window.IsActive(gamesaves) | Window.IsActive(ingamesaves)'
-	plain = '!%s + ![%s] + ![%s]' % (gear, game_video, game_saves)
+	plain = '![%s] + ![%s]' % (game_video, game_saves)
 	top = 116  # the lists' top, under the heading
 
 	# plain: 1040 wide; rows 72 (8 shown), or 104 with details (6 shown)
@@ -485,14 +482,6 @@ def dialog_select():
 		# more rows than fit: a bar in the panel's right margin (L_ScrollBar hides while all fit)
 		control('group', vis('Control.IsVisible(3)'), use('L_ScrollBar', of='3', id='60', left=str(W - 34), top=str(top + 4), height=str(8 * 72 - 8))),
 		control('group', vis('Control.IsVisible(6)'), use('L_ScrollBar', of='6', id='61', left=str(W - 34), top=str(top + 4), height=str(6 * 104 - 8))),
-	])
-
-	# the gear menu: 680 wide, rows 76 with an icon, 10 shown
-	GW = 680
-	gear_group = fitted((SCREEN_W - GW) // 2, GW, [(c, top + n * 76 + 40) for n, c in counts(3, 10, least=1)], [
-		label(48, 44, GW - 96, 44, 'L_Header', 'lumen_text', None, 1),
-		row_list(3, 28, top, GW - 56, 76, 10, 'menu', E('onup', 3), E('ondown', 3), E('pagecontrol', 60)),
-		use('L_ScrollBar', of='3', id='60', left=str(GW - 22), top=str(top + 4), height=str(10 * 76 - 8)),
 	])
 
 	# game video dialogs: a row of pictures (Kodi renders each choice into the item's art)
@@ -528,11 +517,11 @@ def dialog_select():
 
 	window = E('window', E('defaultcontrol', 3), E('include', 'L_DialogOpen'),
 	           E('controls', E('include', 'L_Dim'),
-	             E('include', 'L_SelectPlain', condition=plain), E('include', 'L_SelectGear', condition=gear),
+	             E('include', 'L_SelectPlain', condition=plain),
 	             E('include', 'L_SelectGameVideo', condition=game_video), E('include', 'L_SelectGameSaves', condition=game_saves)),
 	           type='dialog')
 	parts = [Comment('DialogSelect.xml: its variants (tools/build_dialogs.py dialog_select)'),
-	         include('L_SelectPlain', plain_group), include('L_SelectGear', gear_group),
+	         include('L_SelectPlain', plain_group),
 	         include('L_SelectGameVideo', video_group), include('L_SelectGameSaves', saves_group)]
 	return window, parts
 
