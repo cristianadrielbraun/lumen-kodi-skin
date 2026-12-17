@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.12" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.13" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -19,7 +19,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea con a4kSubtitles, con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.8.12: Named Lumen Companion, so Kodi's add-on lists tell it from the Lumen skin.
+		<news>0.8.13: A new logo: the Lumen mark reversed on warm light, so it tells apart from the skin. New icon and fanart.
+0.8.12: Named Lumen Companion, so Kodi's add-on lists tell it from the Lumen skin.
 0.8.11: The gear menu is now the skin's own (skin 0.4.18); its Lumen actions still run here.
 0.8.10: Right after Kodi starts, Lumen settings shows its Downloads page and Home its Downloads tab straight away, not once the first row refresh is done.
 0.8.9: the source list's language pickers say what they do: Show if files have subtitles in / audio in; the subtitle language is called Preferred language.
