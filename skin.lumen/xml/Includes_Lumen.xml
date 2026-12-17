@@ -1389,7 +1389,23 @@
 				<font>L_SrcL2</font>
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(l2)]</label>
-				<visible>String.IsEmpty(ListItem.Property(ls1)) + String.IsEmpty(ListItem.Property(as1))</visible>
+				<visible>String.IsEmpty(ListItem.Property(ls1)) + String.IsEmpty(ListItem.Property(as1)) + String.IsEmpty(ListItem.Property(nochk))</visible>
+			</control>
+			<!-- looking inside failed (plugin.video.lumen sourcelist.py): where the pills would be, the subtitle icon and why -->
+			<control type="group">
+				<left>150</left>
+				<top>56</top>
+				<visible>!String.IsEmpty(ListItem.Property(nochk))</visible>
+				<control type="image"><top>4</top><width>26</width><height>26</height><texture colordiffuse="$PARAM[dim]">lumen/src_subs.png</texture></control>
+				<control type="label">
+					<left>36</left>
+					<width>604</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>L_SrcL2</font>
+					<textcolor>$PARAM[dim]</textcolor>
+					<label>$INFO[ListItem.Property(nochk)]</label>
+				</control>
 			</control>
 			<control type="label">
 				<left>834</left>

@@ -142,8 +142,8 @@ msgstr "Reanudar descargas"
 #: /xml/Includes_Lumen.xml
 #. Downloads page
 msgctxt "#31822"
-msgid "No downloads yet. Use Download on a movie or episode page, or the season button on a show page."
-msgstr "Aún no hay descargas. Usa Descargar en la página de una película o episodio, o el botón de temporada en la de una serie."
+msgid "No downloads yet. Use Download on a movie's or episode's info page, or the season button on a show's info page."
+msgstr "Aún no hay descargas. Usa Descargar en la página de información de una película o episodio, o el botón de temporada en la de una serie."
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 #. before the director
@@ -354,8 +354,8 @@ msgstr "Rendimiento"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31915"
-msgid "Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off."
-msgstr "Estándar: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero, para equipos poco potentes: imágenes más livianas, sin animaciones, desplazamiento más rápido, y sin Zoom al enfocar, Animaciones deslizantes ni Revisar fuentes por adelantado."
+msgid "Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Find sources ahead off."
+msgstr "Estándar: imágenes nítidas, barra superior de vidrio esmerilado, 40 títulos por fila. Ligero, para equipos poco potentes: imágenes más livianas, sin animaciones, desplazamiento más rápido, y sin Zoom al enfocar, Animaciones deslizantes ni Buscar fuentes por adelantado."
 
 #: /xml/Includes_LumenSettings.xml
 #. performance
@@ -847,12 +847,12 @@ msgid "When a source has no audio track in the title's original language (a dubb
 msgstr "Cuando una fuente no tiene audio en el idioma original del título (solo doblada), avisarlo al empezar. Para las fuentes reproducidas desde la lista de fuentes de Lumen, un botón en el lugar de Saltar intro ofrece otra fuente, primero las del idioma original."
 
 msgctxt "#31722"
-msgid "Check sources ahead"
-msgstr "Revisar fuentes por adelantado"
+msgid "Look inside ahead, on the info page"
+msgstr "Mirar dentro por adelantado, en la página de información"
 
 msgctxt "#31723"
-msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down."
-msgstr "Al abrir la página de un título, y mientras se reproduce un episodio para el siguiente, POV busca en segundo plano y Lumen revisa las mejores fuentes: la lista de fuentes se abre sabiendo sus subtítulos e idiomas de audio. Desactivado en el modo Ligero: las búsquedas harían más lento un equipo poco potente."
+msgid "Once Find sources ahead has the list, Lumen also looks inside its top sources, one at a time: the source list opens knowing their subtitles and audio, and the line under Play says what it found. Also for the next episode, which Lumen finds while one plays. Each asks your debrid service for the file's link, as Play does, and reads about 1 MB. Nothing: only the search."
+msgstr "Cuando Buscar fuentes por adelantado tiene la lista, Lumen además mira dentro de sus primeras fuentes, una a la vez: la lista de fuentes se abre sabiendo sus subtítulos y audio, y la línea bajo Reproducir dice qué encontró. También para el siguiente episodio, que Lumen busca mientras se reproduce uno. Cada una le pide a tu servicio debrid el enlace del archivo, como al reproducir, y lee alrededor de 1 MB. Nada: solo la búsqueda."
 
 msgctxt "#31724"
 msgid "Subtitle sites"
@@ -1095,8 +1095,8 @@ msgid "Info page backdrop"
 msgstr "Fondo de las fichas"
 
 msgctxt "#31784"
-msgid "The picture behind a movie's, show's or episode's page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
-msgstr "La imagen detrás de la página de una película, serie o episodio. Pantalla completa: detrás de toda la página. Grande, Pequeño y Tarjeta: como en la página de inicio. El modo Ligero solo ofrece Pequeño y Tarjeta: sus imágenes tienen menos resolución y se verían borrosas más grandes. Kodi recarga la apariencia para cambiarlo."
+msgid "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
+msgstr "La imagen detrás de la página de información de una película, serie o episodio. Pantalla completa: detrás de toda la página. Grande, Pequeño y Tarjeta: como en la página de inicio. El modo Ligero solo ofrece Pequeño y Tarjeta: sus imágenes tienen menos resolución y se verían borrosas más grandes. Kodi recarga la apariencia para cambiarlo."
 
 msgctxt "#31785"
 msgid "Full screen"
@@ -1159,8 +1159,8 @@ msgstr "Mostrar si los archivos tienen subtítulos en"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31854"
-msgid "Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads."
-msgstr "Hasta tres idiomas a confirmar entre los subtítulos que vienen dentro de cada archivo. No se descarga nada: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene subtítulos en él. Por defecto, el Idioma preferido de la sección Subtítulos, el que Lumen activa y descarga."
+msgid "Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it, and the line under Play on the info page counts the files with the first one. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads."
+msgstr "Hasta tres idiomas a confirmar entre los subtítulos que vienen dentro de cada archivo. No se descarga nada: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene subtítulos en él, y la línea bajo Reproducir en la página de información cuenta los archivos con el primero. Por defecto, el Idioma preferido de la sección Subtítulos, el que Lumen activa y descarga."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31855"
@@ -1174,48 +1174,48 @@ msgstr "Revisar subtítulos incluidos"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31857"
-msgid "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead."
-msgstr "Los subtítulos que vienen dentro del archivo, no los de los sitios de subtítulos. Al detenerte en una fuente en caché de la lista de fuentes, Lumen abre el archivo y lee sus pistas: una etiqueta por cada idioma que revisas. Con esto y Revisar pistas de audio desactivados, la lista no mira dentro de los archivos, ni revisa fuentes por adelantado."
+msgid "The subtitles that come inside the file, not the ones from subtitle sites. Whenever Lumen looks inside a source, in the source list or from a title's info page (the two look inside rows below say when), it reads the file's subtitle tracks: a pill for each language you check. With this and Check audio tracks off, Lumen never looks inside files, in either place."
+msgstr "Los subtítulos que vienen dentro del archivo, no los de los sitios de subtítulos. Cada vez que Lumen mira dentro de una fuente, en la lista de fuentes o desde la página de información de un título (las dos filas de mirar dentro de abajo dicen cuándo), lee las pistas de subtítulos del archivo: una etiqueta por cada idioma que revisas. Con esto y Revisar pistas de audio desactivados, Lumen nunca mira dentro de los archivos, en ningún lado."
 
 msgctxt "#31858"
-msgid "Check sources"
-msgstr "Revisar fuentes"
+msgid "Look inside in the source list"
+msgstr "Mirar dentro en la lista de fuentes"
 
 msgctxt "#31859"
-msgid "The one I stop on"
-msgstr "La que selecciono"
+msgid "Only the one I stop on"
+msgstr "Solo la que selecciono"
 
 msgctxt "#31860"
-msgid "Automatically"
-msgstr "Automáticamente"
+msgid "The one I stop on and the top"
+msgstr "La que selecciono y las primeras"
 
 msgctxt "#31861"
-msgid "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below)."
-msgstr "La que selecciono: Lumen mira dentro de una fuente cuando te detienes en ella en la lista de fuentes. Automáticamente: mientras la lista está abierta, también revisa por sí solo las fuentes en caché, desde arriba. Cada revisión le pide a tu servicio debrid el enlace del archivo, como al reproducir, y lee alrededor de 1 MB. Lumen espacia las revisiones dentro de los límites de tu servicio (las filas de abajo)."
+msgid "When Lumen reads a source's subtitles and audio tracks (the rows above say which): it asks your debrid service for the file's link, as Play does, and reads about 1 MB. Only the one I stop on: the row you rest on in the source list. The one I stop on and the top 3 to 10: also that many sources from the top of the list as it shows them, one at a time, the one you are on first. For a Real-Debrid source it also finds out whether Real-Debrid has it."
+msgstr "Cuándo lee Lumen los subtítulos y las pistas de audio de una fuente (las filas de arriba dicen cuáles): le pide a tu servicio debrid el enlace del archivo, como al reproducir, y lee alrededor de 1 MB. Solo la que selecciono: la fila en la que te detienes en la lista de fuentes. La que selecciono y las primeras 3 a 10: también esa cantidad de fuentes desde arriba de la lista tal como la muestra, una a la vez, primero la que tienes seleccionada. Con una fuente de Real-Debrid además sabe si Real-Debrid la tiene."
 
 msgctxt "#31862"
-msgid "Check several at once"
-msgstr "Revisar varias a la vez"
+msgid "Nothing"
+msgstr "Nada"
 
 msgctxt "#31863"
-msgid "Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included."
-msgstr "Revisa más de una fuente a la vez donde el servicio lo permite: TorBox y las transmisiones que traen su enlace. Real-Debrid siempre recibe una revisión cada 20 segundos, y los demás servicios, una a la vez. Desactivado: una revisión a la vez en todo, también las de por adelantado."
+msgid "The top"
+msgstr "Las primeras"
 
 msgctxt "#31864"
-msgid "Checks at once"
-msgstr "Revisiones a la vez"
+msgid "Find sources ahead, on the info page"
+msgstr "Buscar fuentes por adelantado, en la página de información"
 
 msgctxt "#31865"
-msgid "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
-msgstr "Cuántas fuentes revisa Lumen al mismo tiempo en TorBox. Más llena la lista más rápido, pero hace más llamadas de golpe. Subirlo puede agotar antes los límites de tu servicio debrid: consúltalos con tu proveedor y tu plan."
+msgid "When a title's info page opens, POV searches for its sources in the background and keeps them: pressing Play opens the source list straight away, and a line under Play says how many it found. Off in Lite mode: the searches would slow a weak device down."
+msgstr "Al abrir la página de información de un título, POV busca sus fuentes en segundo plano y las guarda: al presionar Reproducir la lista de fuentes se abre enseguida, y una línea bajo Reproducir dice cuántas encontró. Desactivado en el modo Ligero: las búsquedas harían más lento un equipo poco potente."
 
 msgctxt "#31866"
 msgid "Checks per 5 minutes"
 msgstr "Revisiones cada 5 minutos"
 
 msgctxt "#31867"
-msgid "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
-msgstr "Lo máximo que Lumen revisa en cada servicio debrid en 5 minutos, contando las revisiones por adelantado; pasado eso, espera. Cada revisión usa uno de los enlaces de descarga del servicio: TorBox da unos 100 cada 5 minutos, y reproducir también los necesita. Subirlo puede agotar antes los límites de tu servicio debrid: consúltalos con tu proveedor y tu plan."
+msgid "The most checks Lumen makes on each debrid service in any 5 minutes, in the source list and from the info page together; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgstr "Lo máximo que Lumen revisa en cada servicio debrid en 5 minutos, en la lista de fuentes y desde la página de información juntas; pasado eso, espera. Cada revisión usa uno de los enlaces de descarga del servicio: TorBox da unos 100 cada 5 minutos, y reproducir también los necesita. Subirlo puede agotar antes los límites de tu servicio debrid: consúltalos con tu proveedor y tu plan."
 
 msgctxt "#31868"
 msgid "This can use up your debrid service's limits sooner. Check your plan."
@@ -1236,8 +1236,8 @@ msgid "Show if files have audio in"
 msgstr "Mostrar si los archivos tienen audio en"
 
 msgctxt "#31789"
-msgid "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed."
-msgstr "Hasta tres idiomas a confirmar entre las pistas de audio de cada archivo. Solo se muestra, no cambia lo que se reproduce: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene audio en él. Por defecto, el idioma original de cada título (según TMDb): ves de un vistazo qué archivos conservan el audio original y cuáles están doblados."
+msgid "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed. With Check built-in subtitles off, the line under Play on the info page counts the files with the first one."
+msgstr "Hasta tres idiomas a confirmar entre las pistas de audio de cada archivo. Solo se muestra, no cambia lo que se reproduce: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene audio en él. Por defecto, el idioma original de cada título (según TMDb): ves de un vistazo qué archivos conservan el audio original y cuáles están doblados. Con Revisar subtítulos incluidos desactivado, la línea bajo Reproducir en la página de información cuenta los archivos con el primero."
 
 msgctxt "#31790"
 msgid "Each title's original language"

@@ -108,7 +108,7 @@ def remember_place():
 
 def lite():
 	"""Lite mode, for weak devices: smaller artwork, no blurred glass, shorter rows, no animations, quicker scrolling;
-	it also turns off Zoom on focus, Slide animations and Check sources ahead (their rows show Off)."""
+	it also turns off Zoom on focus, Slide animations and On the info page, look inside (their rows show Off / Nothing)."""
 	import xbmc
 	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % LITE_SETTING)
 

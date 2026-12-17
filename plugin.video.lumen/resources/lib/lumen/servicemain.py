@@ -350,6 +350,11 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		try:
+			from lumen import checkgate
+			checkgate.migrate()
+		except Exception as e:
+			refresh.log('check settings: %s' % e, xbmc.LOGWARNING)
 		try:  # Corners: Kodi's theme set in Kodi's settings, or a Custom theme a skin update removed
 			from lumen import corners
 			corners.check()

@@ -155,25 +155,34 @@
 		<value condition="String.IsEmpty(Skin.String(lumen_audio_look_label))">$LOCALIZE[31790]</value>
 		<value condition="!String.IsEmpty(Skin.String(lumen_audio_look_label))">$INFO[Skin.String(lumen_audio_look_label)]</value>
 	</variable>
+	<variable name="LumenSetting826">
+		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31862]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),0)">$LOCALIZE[31862]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),3)">$LOCALIZE[31863] 3</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_ahead_look),6) | String.IsEmpty(Skin.String(lumen_ahead_look))]">$LOCALIZE[31863] 6</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),8)">$LOCALIZE[31863] 8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),10)">$LOCALIZE[31863] 10</value>
+	</variable>
+	<variable name="LumenNext826">
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),0)">3</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),3)">6</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_ahead_look),6) | String.IsEmpty(Skin.String(lumen_ahead_look))]">8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),8)">10</value>
+		<value condition="String.IsEqual(Skin.String(lumen_ahead_look),10)">0</value>
+	</variable>
 	<variable name="LumenSetting825">
-		<value condition="[String.IsEqual(Skin.String(lumen_check_mode),focus) | String.IsEmpty(Skin.String(lumen_check_mode))]">$LOCALIZE[31859]</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_mode),auto)">$LOCALIZE[31860]</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_list_look),0) | String.IsEmpty(Skin.String(lumen_list_look))]">$LOCALIZE[31859]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),3)">$LOCALIZE[31860] 3</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),6)">$LOCALIZE[31860] 6</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),8)">$LOCALIZE[31860] 8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),10)">$LOCALIZE[31860] 10</value>
 	</variable>
 	<variable name="LumenNext825">
-		<value condition="[String.IsEqual(Skin.String(lumen_check_mode),focus) | String.IsEmpty(Skin.String(lumen_check_mode))]">auto</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_mode),auto)">focus</value>
-	</variable>
-	<variable name="LumenSetting827">
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),2)">2</value>
-		<value condition="[String.IsEqual(Skin.String(lumen_check_at_once),3) | String.IsEmpty(Skin.String(lumen_check_at_once))]">3</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),4)">4</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),5)">5</value>
-	</variable>
-	<variable name="LumenNext827">
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),2)">3</value>
-		<value condition="[String.IsEqual(Skin.String(lumen_check_at_once),3) | String.IsEmpty(Skin.String(lumen_check_at_once))]">4</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),4)">5</value>
-		<value condition="String.IsEqual(Skin.String(lumen_check_at_once),5)">2</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_list_look),0) | String.IsEmpty(Skin.String(lumen_list_look))]">3</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),3)">6</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),6)">8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),8)">10</value>
+		<value condition="String.IsEqual(Skin.String(lumen_list_look),10)">0</value>
 	</variable>
 	<variable name="LumenSetting828">
 		<value condition="String.IsEqual(Skin.String(lumen_check_budget),20)">20</value>
@@ -306,10 +315,9 @@
 		<value condition="Control.HasFocus(818)">$LOCALIZE[31854]</value>
 		<value condition="Control.HasFocus(823)">$LOCALIZE[31787]</value>
 		<value condition="Control.HasFocus(824)">$LOCALIZE[31789]</value>
+		<value condition="Control.HasFocus(856)">$LOCALIZE[31865]</value>
+		<value condition="Control.HasFocus(826)">$LOCALIZE[31723]</value>
 		<value condition="Control.HasFocus(825)">$LOCALIZE[31861]</value>
-		<value condition="Control.HasFocus(856)">$LOCALIZE[31723]</value>
-		<value condition="Control.HasFocus(826)">$LOCALIZE[31863]</value>
-		<value condition="Control.HasFocus(827)">$LOCALIZE[31865]</value>
 		<value condition="Control.HasFocus(828)">$LOCALIZE[31867]</value>
 		<value condition="Control.HasFocus(854)">$LOCALIZE[31719]</value>
 		<value condition="Control.HasFocus(843)">$LOCALIZE[31953]</value>

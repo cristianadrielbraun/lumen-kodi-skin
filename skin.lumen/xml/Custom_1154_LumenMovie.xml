@@ -8,6 +8,8 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 -->
 <window type="window" id="1154">
 	<defaultcontrol always="true">1180</defaultcontrol>
+	<onload>ClearProperty(lumen.ahead.label,home)</onload>
+	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
 	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
@@ -272,6 +274,17 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 			<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.movie.subs_label))</visible>
 		</control>
 
+		<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
+		<control type="label">
+			<left>44</left>
+			<top>662</top>
+			<width>1500</width>
+			<height>28</height>
+			<font>L_Small</font>
+			<textcolor>B3FFFFFF</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+		</control>
 		<!-- Cast -->
 		<control type="label">
 			<left>40</left>

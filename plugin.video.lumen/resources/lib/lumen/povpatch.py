@@ -395,10 +395,35 @@ PATCHES[0][1].append((
 				lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
 				if lib not in sys.path: sys.path.append(lib)
 				from lumen import sourcelist
-				if results: sourcelist.precheck(results, self.meta)
+				if results and not self.prescrape: sourcelist.keep_results(results, getattr(self, 'orig_results', None), self.meta)
+				sourcelist.precheck(results or [], self.meta)
 			except Exception:
 				from traceback import format_exc
 				kodi_utils.logger('lumen', 'Lumen check ahead failed: %s' % format_exc())
+""", True))
+
+PATCHES[0][1].append((
+	"""		self.progress_dialog = DialogProgress(getattr(self, 'full_screen', False))
+		if self.prescrape and any(x in self.active_internal_scrapers for x in default_internal_scrapers):
+""",
+	"""		self.progress_dialog = DialogProgress(getattr(self, 'full_screen', False))
+		kept = None
+		if not self.background and self.prescrape:
+			try:  # LUMEN-PATCH: the list the search ahead found a moment ago (lumen/sourcelist.py, kept_results): no search screen
+				import sys
+				lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
+				if lib not in sys.path: sys.path.append(lib)
+				from lumen import sourcelist
+				kept = sourcelist.kept_results(self.meta)
+			except Exception:
+				from traceback import format_exc
+				kodi_utils.logger('lumen', 'Lumen kept sources failed: %s' % format_exc())
+		if kept:
+			results, self.orig_results = kept
+			self.prescrape = False
+			self.meta.update({'scrape_time': 0})
+			return results
+		if self.prescrape and any(x in self.active_internal_scrapers for x in default_internal_scrapers):
 """, True))
 
 PATCHES.append(('modules/player.py', [
@@ -425,7 +450,7 @@ class POVPlayer(MediaPlayer):
 OPTIONAL = {'modules/player.py'}  # patched on their own: the others call each other, so they go in together
 
 
-VERSION = 15  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 17  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
 _state = {'missing': None}

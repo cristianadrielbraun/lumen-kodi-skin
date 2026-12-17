@@ -7,6 +7,8 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 -->
 <window type="window" id="1150">
 	<defaultcontrol always="true">1160</defaultcontrol>
+	<onload>ClearProperty(lumen.ahead.label,home)</onload>
+	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
 	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
@@ -203,13 +205,24 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<focusedlayout width="1" height="1" />
 			<content target="videos">plugin://plugin.video.lumen/?action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
 		</control>
+		<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
+		<control type="label">
+			<left>44</left>
+			<top>584</top>
+			<width>1500</width>
+			<height>28</height>
+			<font>L_Small</font>
+			<textcolor>B3FFFFFF</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+		</control>
 		<!-- Season buttons: auto width; fully watched seasons use a pill whose fixed right end holds the check badge
 		     (concentric with the end), and get invisible padding so the label clears it. Plain buttons, three ids per
 		     season (see tools/build_season_row.py); the plugin sets lumen.show.season (selected) and
 		     lumen.show.season_btn (button to focus). -->
 		<control type="grouplist" id="1170">
 			<left>40</left>
-			<top>604</top>
+			<top>624</top>
 			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
@@ -2147,7 +2160,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<control type="list" id="1152">
 			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpisodesLoaded]" /></include>
 			<left>20</left>
-			<top>690</top>
+			<top>710</top>
 			<width>1900</width>
 			<height>310</height>
 			<orientation>horizontal</orientation>

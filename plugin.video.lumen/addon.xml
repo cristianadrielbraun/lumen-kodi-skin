@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.14" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.19" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -19,7 +19,12 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea con a4kSubtitles, con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.8.14: Source checks paced within each debrid service's limits: several at once on TorBox, Real-Debrid one every 20 seconds, at most the checks per 5 minutes set, and a pause after repeated failures. Check sources: Automatically checks the cached sources by itself. Checks ahead skip sources of unknown cache state.
+		<news>0.8.19: Play right after the search ahead (within 30 minutes) opens the source list straight away, with the list that search found, instead of searching again.
+0.8.18: A source Lumen couldn't look inside says Couldn't check on its row, with why: a Blu-ray disc copy, no playable file, a format it can't read. Find sources ahead searches on its own when an info page opens; Look inside ahead and Look inside in the source list each have their own number of sources; the old settings carry over.
+0.8.17: Source checks go down the list as it shows them, Real-Debrid sources included (20 seconds apart, TorBox ones in between); Check sources: Automatically stops at Sources to look inside, like the checks ahead. The same file on two services is looked inside once and both rows show it. Checks saved by the checks ahead show in a list already open.
+0.8.16: Source checks one at a time, in the source list and ahead; Check sources: Automatically goes from the top, the source you are on first. AIOStreams sources count against the debrid service behind them. The checks ahead look inside as many top sources as Sources to look inside ahead says, and report under Play: Finding sources, looking inside 2 of 6, then how many have subtitles in your language. A title already looked inside lately is not searched again.
+0.8.15: Source checks no longer pause a service after files it can't play (Blu-ray disc copies looked like refused calls). Once the source list opens, the checks ahead leave the rest to it, so the source you are on goes first. A Real-Debrid source waiting its 20 seconds says so.
+0.8.14: Source checks paced within each debrid service's limits: several at once on TorBox, Real-Debrid one every 20 seconds, at most the checks per 5 minutes set, and a pause after repeated failures. Check sources: Automatically checks the cached sources by itself. Checks ahead skip sources of unknown cache state.
 0.8.13: A new logo: the Lumen mark reversed on warm light, so it tells apart from the skin. New icon and fanart.
 0.8.12: Named Lumen Companion, so Kodi's add-on lists tell it from the Lumen skin.
 0.8.11: The gear menu is now the skin's own (skin 0.4.18); its Lumen actions still run here.

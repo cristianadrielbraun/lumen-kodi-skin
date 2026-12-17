@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.4.24" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.4.28" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.8.0"/>
@@ -16,7 +16,11 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.4.24: Lumen settings > Sources: Check sources (the one I stop on, or automatically), Check several at once, Checks at once and Checks per 5 minutes, with a warning when a limit is raised.
+		<news>0.4.28: Lumen settings > Sources: Find sources ahead, on the info page and Look inside ahead, on the info page.
+0.4.27: Source list: a source Lumen couldn't look inside says so on its second line, with why, instead of the release name. Lumen settings > Sources, after the subtitle and audio rows: Find sources ahead (the search when an info page opens), Look inside ahead (nothing, or the top 3 to 10) and Look inside in the source list (only the one I stop on, or it and the top 3 to 10), replacing Check sources, Check sources ahead and Sources to look inside.
+0.4.26: The movie, show and episode pages are called info pages in settings help and messages. Sources to look inside (Top 3 to Top 10) now limits Check sources: Automatically as well as the checks ahead.
+0.4.25: Lumen settings > Sources: Check several at once and Checks at once removed; sources are checked one at a time. New: Sources to look inside ahead (3 to 10, default 6). A line under Play on the film, episode and show pages says how the checks ahead go.
+0.4.24: Lumen settings > Sources: Check sources (the one I stop on, or automatically), Check several at once, Checks at once and Checks per 5 minutes, with a warning when a limit is raised.
 0.4.23: Settings: the help text sits in the middle of its card, and help longer than three lines scrolls by itself. The settings pages, Event log, Add-ons, Profiles and System information use the screen down to the same margin as the sides.
 0.4.22: File manager: the side without the focus fades back, a line names the folder a copy or move goes to, and both lists have scroll bars.
 0.4.21: Home's background no longer shows bands while the skin loads, nor do the show, list, film and episode pages before their picture comes in.

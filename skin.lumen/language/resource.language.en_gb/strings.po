@@ -169,7 +169,7 @@ msgstr ""
 #: /xml/Includes_Lumen.xml
 #. Downloads page
 msgctxt "#31822"
-msgid "No downloads yet. Use Download on a movie or episode page, or the season button on a show page."
+msgid "No downloads yet. Use Download on a movie's or episode's info page, or the season button on a show's info page."
 msgstr ""
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
@@ -381,7 +381,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31915"
-msgid "Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Check sources ahead off."
+msgid "Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Find sources ahead off."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -874,11 +874,11 @@ msgid "When a source has no audio track in the title's original language (a dubb
 msgstr ""
 
 msgctxt "#31722"
-msgid "Check sources ahead"
+msgid "Look inside ahead, on the info page"
 msgstr ""
 
 msgctxt "#31723"
-msgid "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down."
+msgid "Once Find sources ahead has the list, Lumen also looks inside its top sources, one at a time: the source list opens knowing their subtitles and audio, and the line under Play says what it found. Also for the next episode, which Lumen finds while one plays. Each asks your debrid service for the file's link, as Play does, and reads about 1 MB. Nothing: only the search."
 msgstr ""
 
 msgctxt "#31724"
@@ -1122,7 +1122,7 @@ msgid "Info page backdrop"
 msgstr ""
 
 msgctxt "#31784"
-msgid "The picture behind a movie's, show's or episode's page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
+msgid "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it."
 msgstr ""
 
 msgctxt "#31785"
@@ -1186,7 +1186,7 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31854"
-msgid "Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads."
+msgid "Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it, and the line under Play on the info page counts the files with the first one. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -1201,39 +1201,39 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31857"
-msgid "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead."
+msgid "The subtitles that come inside the file, not the ones from subtitle sites. Whenever Lumen looks inside a source, in the source list or from a title's info page (the two look inside rows below say when), it reads the file's subtitle tracks: a pill for each language you check. With this and Check audio tracks off, Lumen never looks inside files, in either place."
 msgstr ""
 
 msgctxt "#31858"
-msgid "Check sources"
+msgid "Look inside in the source list"
 msgstr ""
 
 msgctxt "#31859"
-msgid "The one I stop on"
+msgid "Only the one I stop on"
 msgstr ""
 
 msgctxt "#31860"
-msgid "Automatically"
+msgid "The one I stop on and the top"
 msgstr ""
 
 msgctxt "#31861"
-msgid "The one I stop on: Lumen looks inside a source when you rest on it in the source list. Automatically: while the list is open, it also checks the cached sources by itself, from the top. Each check asks your debrid service for the file's link, as Play does, and reads about 1 MB of it. Lumen paces the checks within your service's limits (the rows below)."
+msgid "When Lumen reads a source's subtitles and audio tracks (the rows above say which): it asks your debrid service for the file's link, as Play does, and reads about 1 MB. Only the one I stop on: the row you rest on in the source list. The one I stop on and the top 3 to 10: also that many sources from the top of the list as it shows them, one at a time, the one you are on first. For a Real-Debrid source it also finds out whether Real-Debrid has it."
 msgstr ""
 
 msgctxt "#31862"
-msgid "Check several at once"
+msgid "Nothing"
 msgstr ""
 
 msgctxt "#31863"
-msgid "Check more than one source at a time where the service allows it: TorBox, and streams that come with their link. Real-Debrid always gets one check every 20 seconds, and other services one at a time. Off: one check at a time everywhere, the checks ahead included."
+msgid "The top"
 msgstr ""
 
 msgctxt "#31864"
-msgid "Checks at once"
+msgid "Find sources ahead, on the info page"
 msgstr ""
 
 msgctxt "#31865"
-msgid "How many sources Lumen checks at the same time on TorBox. More fills the list faster but makes more calls in a burst. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgid "When a title's info page opens, POV searches for its sources in the background and keeps them: pressing Play opens the source list straight away, and a line under Play says how many it found. Off in Lite mode: the searches would slow a weak device down."
 msgstr ""
 
 msgctxt "#31866"
@@ -1241,7 +1241,7 @@ msgid "Checks per 5 minutes"
 msgstr ""
 
 msgctxt "#31867"
-msgid "The most checks Lumen makes on each debrid service in any 5 minutes, the checks ahead included; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
+msgid "The most checks Lumen makes on each debrid service in any 5 minutes, in the source list and from the info page together; past that it waits. Each check uses one of the service's download links: TorBox gives about 100 every 5 minutes, and Play needs them too. Raising it can use up your debrid service's limits sooner: check them with your provider and plan."
 msgstr ""
 
 msgctxt "#31868"
@@ -1263,7 +1263,7 @@ msgid "Show if files have audio in"
 msgstr ""
 
 msgctxt "#31789"
-msgid "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed."
+msgid "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed. With Check built-in subtitles off, the line under Play on the info page counts the files with the first one."
 msgstr ""
 
 msgctxt "#31790"

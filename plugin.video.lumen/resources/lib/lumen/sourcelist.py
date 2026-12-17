@@ -13,7 +13,7 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - the top sources may already be checked: precheck(), while Up Next gets the next episode ready or a title's
     page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
-    (with Lumen settings > Sources > Check sources: Automatically, the cached sources are also checked by themselves,
+    (with Lumen settings > Sources > In the source list, look inside: the one I stop on and the top N, those are also checked by themselves,
     from the top; checkgate.py paces every check, here and ahead, within each debrid service's limits)
     (probe.py): the row's second line becomes pills, one per language looked for among the subtitles inside (up to
     three, sublang.look_langs(): Lumen settings > Sources > Show if files have subtitles in; by default the subtitle
@@ -48,7 +48,7 @@ CHECK_THREAD = 'lumen-check'
 DEBRIDS = {'realdebrid': 'Real-Debrid', 'alldebrid': 'AllDebrid', 'premiumize': 'Premiumize', 'torbox': 'TorBox',
            'offcloud': 'Offcloud'}
 CHECKABLE = ('cached', 'cloud', 'unchecked')
-BLANK = dict({'%s%d' % (k, i): '' for k in ('lc', 'ls', 'ac', 'as') for i in (1, 2, 3)},
+BLANK = dict({'%s%d' % (k, i): '' for k in ('lc', 'ls', 'ac', 'as') for i in (1, 2, 3)}, nochk='',
              in_mode='', in_head='', in_text='', s_state='', s_head='', s_text='', a_state='', a_head='', a_text='')
 
 PROVIDERS = {'torrentio': 'Torrentio', 'comet': 'Comet', 'bitmagnet': 'Bitmagnet', 'dmm': 'DMM', 'piratebay': 'Pirate Bay',
@@ -289,6 +289,13 @@ def _load_cache():
 	return out
 
 
+def _cache_mtime():
+	try:
+		return os.path.getmtime(CACHE)
+	except OSError:
+		return 0
+
+
 def _save_cache(new):
 	"""Add these checks to the saved ones (others may have been saved meanwhile: a check ahead, the list)."""
 	try:
@@ -330,7 +337,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.inside = self.subs_on or self.audio_on  # look inside files at all
 		self.look = sublang.look_langs() if self.subs_on else []
 		self.alook = sublang.audio_langs() if self.audio_on else []
+		self.cache_mtime = _cache_mtime()
 		self.cache = _load_cache()
+		self.checking_keys = set()  # files being looked inside now: a twin row (the same file on another service) waits
 		self.rows = ordered_rows(kwargs['results'], self.meta, self.cache)
 		self.selected = (None, '')
 		self.filter = None
@@ -340,10 +349,12 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.busy_key = None
 		self.lock = threading.Lock()
 		self.starting = self.cancelled = False
-		self.auto = checkgate.automatic()  # Check sources: Automatically
+		self.top = checkgate.list_top()  # In the source list, look inside: the one I stop on and the top N
+		self.auto = self.top > 0
 
 	# building
 	def onInit(self):
+		_list_open()  # the checks ahead leave the rest to the list (precheck)
 		self.list = self.getControl(LIST)
 		self._look_props()
 		self._header()
@@ -463,14 +474,18 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			props.update(in_mode='one', in_head=t('Waiting to check'), in_text={
 				'budget': t('Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. '
 				            'It checks this one as soon as it can.') % name,
-				'pause': t('%s gave no link several times in a row, so Lumen waits a few minutes before checking '
-				           'there again.') % name}.get(row['waiting'], t('It starts when the checks running now end.')))
+				'gap': t('%s takes one check every 20 seconds, so this one starts in a moment.') % name,
+				}.get(row['waiting'], t('It starts when the checks running now end.')))
 		elif row['state'] not in CHECKABLE:
 			uncached = row['state'] == 'uncached'
 			props.update(in_mode='one', in_head=t('Not cached') if uncached else t('Nothing to check'),
 			             in_text=t('There is no file to look inside until it is.') if uncached else '')
 		elif res and not row.get('checking') and res['state'] not in ('yes', 'no', 'forced'):
 			props.update(in_mode='one', in_head=res['heading'], in_text=res.get('detail', ''))
+			if res['state'] in ('error', 'na'):  # the row's second line says so, where the pills would be
+				why = {'disc': t('Blu-ray disc copy'), 'nofile': t('no playable file')}.get(res.get('why')) or \
+				      (t('a format it can\'t read') if res['state'] == 'na' else t('the file didn\'t load') if res['heading'] == t('Couldn\'t read this file') else '')
+				props['nochk'] = t('Couldn\'t check') + ('  ·  ' + why if why else '')
 		else:
 			props['in_mode'] = 'two'
 			reading = row.get('checking') or not res
@@ -504,11 +519,14 @@ class SourceList(xbmcgui.WindowXMLDialog):
 
 	# the 1-second check
 	def _watch(self):
-		"""Starts the checks: the row rested on for CHECK_AFTER seconds, then (Check sources: Automatically) the
-		cached rows from the top, as many at a time as checkgate lets each service have."""
-		last, since = None, 0
+		"""Starts the checks, one at a time (checkgate): the row rested on for CHECK_AFTER seconds, then (Check
+		sources: Automatically) the cached rows from the top, as the list shows them."""
+		last, since, beat = None, 0, 0
 		while not self.closing and not xbmc.Monitor().abortRequested():
 			time.sleep(0.15)
+			if time.time() - beat > 2:
+				beat = _list_open()
+				self._reload_saved()
 			try:
 				pos = self.list.getSelectedPosition() if self.getFocusId() in (LIST, PRIMARY, DOWNLOAD, MORE) else -1
 			except Exception:
@@ -517,12 +535,13 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				last, since = pos, time.time()
 			if not self.inside:
 				continue
-			# the row rested on goes first; with Automatically every cached row is checked anyway, so at once
+			# one check at a time (checkgate): the row rested on first; with Automatically every cached row is checked
+			# anyway, so it needn't rest
 			rest = 0 if self.auto else CHECK_AFTER
 			focused = self.view[pos] if 0 <= pos < len(self.view) and time.time() - since >= rest else None
 			todo = [focused] if focused is not None and self._wants(focused, True) else []
-			if self.auto:
-				todo += [r for r in self.view if r is not focused and self._wants(r, False)]
+			if self.auto:  # the top N rows (In the source list, look inside) of the list as it shows them (filters too)
+				todo += [r for r in self._top() if r is not focused and self._wants(r, False)]
 			waiting = set()  # services with no room this pass
 			for row in todo:
 				svc = checkgate.service(row['item'])
@@ -537,24 +556,46 @@ class SourceList(xbmcgui.WindowXMLDialog):
 					continue
 				row.pop('waiting', None)
 				row['checking'] = True
+				self.checking_keys.add(check_key(row, self.meta))
 				threading.Thread(target=self._check_paced, args=(row, svc, token), name=CHECK_THREAD, daemon=True).start()
 
 	def _wants(self, row, focused):
-		"""A row with nothing known of its inside yet. Not rested on: cached or in the cloud only (a source of unknown
-		state could be uncached, and adding one counts against TorBox's 60 uncached adds an hour)."""
+		"""A row with nothing known of its inside yet: not looked inside before (the saved checks, by file: a twin row,
+		the same file on another service, counts) and not being looked inside now. Rows not checked on their service
+		yet (Real-Debrid and AllDebrid can't say what they have cached: POV marks all their results so) are looked
+		inside too, in their turn: the check also says whether the service has the file. TorBox says what it has, so
+		it never adds an uncached torrent here (60 uncached adds an hour)."""
 		if row.get('full') or row['state'] not in CHECKABLE or row.get('check') or row.get('checking') or row.get('failed'):
 			return False
-		if not focused and row['state'] == 'unchecked':
-			return False
-		if 'known' not in row:  # checked before (the cache): worked out once, not on every pass
-			row['known'] = bool(self.cache.get(check_key(row, self.meta)))
-		return not row['known']
+		key = check_key(row, self.meta)
+		return key not in self.checking_keys and not self.cache.get(key)
+
+	def _top(self):
+		"""The first rows of the list as shown that could be looked inside, as many as Lumen settings > Sources >
+		In the source list, look inside says (the one I stop on and the top N)."""
+		rows = [r for r in self.view if not r.get('full') and r['state'] in CHECKABLE and not r.get('dead')]
+		return rows[:self.top]
+
+	def _reload_saved(self):
+		"""Checks saved since the list opened (the checks ahead, still finishing): shown, and not made again."""
+		mtime = _cache_mtime()
+		if mtime == self.cache_mtime:
+			return
+		self.cache_mtime = mtime
+		saved = _load_cache()
+		with self.lock:
+			new = {k: v for k, v in saved.items() if k not in self.cache}
+			self.cache.update(new)
+		for row in self.rows:
+			if new and not row.get('check') and check_key(row, self.meta) in new:
+				self._show_check(row)
 
 	def _check_paced(self, row, svc, token):
 		try:
 			self._check(row)
 		finally:
-			checkgate.release(svc, token, not row.get('no_link'))
+			self.checking_keys.discard(check_key(row, self.meta))
+			checkgate.release(svc, token)
 
 	def _check(self, row, again=False):
 		row['checking'] = True
@@ -562,10 +603,15 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		res = check_row(row, self.meta)
 		if row.get('li') is not None:
 			row['li'].setProperties(self._row_props(row))
+		key = check_key(row, self.meta)
 		if res['state'] not in ('error', 'uncached'):
 			with self.lock:
-				self.cache[check_key(row, self.meta)] = res
+				self.cache[key] = res
 				_save_cache(self.cache)
+			self.cache_mtime = _cache_mtime()
+			for twin in self.rows:  # the same file on another service: the same inside
+				if twin is not row and not twin.get('full') and not twin.get('check') and check_key(twin, self.meta) == key:
+					self._show_check(twin)
 		self._show_check(row)
 
 	def _resolve(self, row):
@@ -687,7 +733,6 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.look = sublang.look_langs()
 		self.cache = _load_cache()
 		for row in self.rows:
-			row.pop('known', None)  # worked out again from the reloaded cache (_wants)
 			if row.get('check') and row['check'].get('subs') is None and row['check'].get('state') in ('yes', 'no', 'forced'):
 				row.pop('check')
 		self._look_props()
@@ -725,6 +770,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 
 	def close(self):
 		self.closing = True
+		xbmcgui.Window(10000).clearProperty(LIST_OPEN)
 		super().close()
 
 
@@ -785,9 +831,8 @@ def check_row(row, meta):
 		if not link and row['state'] == 'unchecked':
 			res = {'state': 'uncached', 'heading': t('Not cached'), 'detail': t('%s doesn\'t have this file ready.') % DEBRIDS.get(row['item'].get('debrid'), t('The debrid service'))}
 		elif not link:
-			row['no_link'] = row['state'] in ('cached', 'cloud')
 			disc = re.search(r'(?i)blu-?ray[ ._-]?disc|\bbdmv\b|\bm2ts\b|\bbd(?:25|50|66|100)\b|\biso\b|complete[ ._-]bluray', row['item'].get('name') or '')
-			res = {'state': 'error', 'heading': t('Can\'t be played'),
+			res = {'state': 'error', 'heading': t('Can\'t be played'), 'why': 'disc' if disc else 'nofile',
 			       'detail': t('It is a Blu-ray disc copy, which POV can\'t play.') if disc else t('POV couldn\'t get a playable file from it.')}
 		else:
 			from lumen import probe, sublang
@@ -810,38 +855,138 @@ def check_row(row, meta):
 	return res
 
 
-PRECHECK_TOP = 6  # sources checked ahead, from the top of the list
+LIST_OPEN = 'lumen.sources.open'  # Home window property: when the open source list last said so (every 2 s)
+
+
+def _list_open():
+	now = time.time()
+	xbmcgui.Window(10000).setProperty(LIST_OPEN, str(now))
+	return now
+
+
+def list_is_open():
+	try:
+		return time.time() - float(xbmcgui.Window(10000).getProperty(LIST_OPEN) or 0) < 5
+	except ValueError:
+		return False
+
 PRECHECK_WAIT = 90  # seconds the checks ahead wait for room on a service (checkgate) before leaving the rest
 PRECHECKED = 'lumen.prechecked'  # Home window property: {title key: time} of the titles checked ahead lately
 PRECHECK_AGAIN = 30 * 60
 
 
+KEPT = os.path.join(paths.STATE, 'kept_sources.json')  # the lists the searches ahead found, for Play (povpatch)
+KEPT_TITLES = 6
+
+
+def keep_results(results, orig, meta):
+	"""A search ahead finished (POV's process): keep its list, so Play within PRECHECK_AGAIN opens the source list
+	without searching again. Only a full search's: one that stopped at your cloud and local files (prescrape) needs
+	Search all providers to work as usual."""
+	from lumen import fallback
+	try:
+		with open(KEPT) as f:
+			kept = json.load(f)
+	except (OSError, ValueError):
+		kept = {}
+	now = time.time()
+	kept = {k: v for k, v in kept.items() if now - v.get('t', 0) < PRECHECK_AGAIN}
+	kept[fallback.title_key(meta)] = {'t': now, 'results': results, 'orig': orig or results}
+	for k in sorted(kept, key=lambda k: kept[k]['t'])[:-KEPT_TITLES]:
+		del kept[k]
+	try:
+		os.makedirs(paths.STATE, exist_ok=True)
+		tmp = KEPT + '.tmp'
+		with open(tmp, 'w') as f:
+			json.dump(kept, f)
+		os.replace(tmp, KEPT)
+	except (OSError, TypeError, ValueError) as e:
+		log('could not keep the sources found: %s' % e, xbmc.LOGWARNING)
+
+
+def kept_results(meta):
+	"""(results, all results before POV's filters) the search ahead found for this title lately, or None."""
+	from lumen import fallback
+	try:
+		with open(KEPT) as f:
+			entry = json.load(f).get(fallback.title_key(meta))
+	except (OSError, ValueError):
+		return None
+	if not entry or time.time() - entry.get('t', 0) >= PRECHECK_AGAIN or not entry.get('results'):
+		return None
+	log('using the %d sources found ahead %d s ago: no search' % (len(entry['results']), time.time() - entry['t']))
+	return entry['results'], entry.get('orig') or entry['results']
+
+
+def prechecked():
+	"""{title key: time} of the titles checked ahead in the last PRECHECK_AGAIN seconds."""
+	try:
+		done = json.loads(xbmcgui.Window(10000).getProperty(PRECHECKED) or '{}')
+	except ValueError:
+		return {}
+	now = time.time()
+	return {k: v for k, v in done.items() if now - v < PRECHECK_AGAIN}
+
+
+def _ahead_line(total, rows, meta, results, left):
+	"""The finished line under Play: '18 sources · looked inside 6: 3 with Spanish subtitles'."""
+	from lumen import probe, sublang
+	parts = [(t('%d source') if total == 1 else t('%d sources')) % total]
+	if not rows:
+		parts.append(t('none cached on your debrid service'))
+		return ' · '.join(parts)
+	got = [r for r in (results.get(check_key(row, meta)) for row in rows) if r and r.get('state') not in ('error', 'na', 'uncached')]
+	seen = len(rows) - left
+	head = (t('looked inside %d') % seen) if not left else (t('looked inside %d of %d') % (seen, len(rows)))
+	look = sublang.look_langs() if not config_off(SUBS_OFF) else []
+	alook = sublang.audio_langs() if not look and not config_off(AUDIO_OFF) else []
+	if look:
+		n = sum(1 for r in got if probe.look(r.get('subs') or [], look[0])['state'] == 'yes')
+		head += ': ' + t('%d with %s subtitles') % (n, sublang.in_sentence(look[0]))
+	elif alook:
+		n = sum(1 for r in got if probe.audio_look(probe._audio_tracks(r) or [], alook[0])['state'] == 'yes')
+		head += ': ' + t('%d with audio in %s') % (n, sublang.in_sentence(alook[0]))
+	parts.append(head)
+	return ' · '.join(parts)
+
+
 def precheck(results, meta):
-	"""POV searched out of sight (Up Next getting the next episode ready, or a title's page opened: ahead.py): check
-	the top PRECHECK_TOP cached sources of the list now (paced by checkgate), so the list opens with what they have inside, and the automatic
-	pick and the swaps (fallback.py) know it. Called in POV's process; returns when done."""
-	from lumen import fallback, sublang
-	if config_off('lumen_precheck_off') or config_off('lumen_lite') or (config_off(SUBS_OFF) and config_off(AUDIO_OFF)):
+	"""POV searched out of sight (Up Next getting the next episode ready, or a title's info page opened with Find
+	sources ahead: ahead.py), which also keeps the results for the source list. The line under Play gets the count;
+	with Look inside ahead, the top checkgate.ahead_top() sources of the list are looked inside now (paced by
+	checkgate), so the list opens with what they have inside, and the automatic pick and the swaps (fallback.py) know
+	it. Called in POV's process; returns when done."""
+	from lumen import ahead, fallback, sublang
+	if config_off('lumen_lite'):
 		return
 	key = fallback.title_key(meta)
 	home = xbmcgui.Window(10000)
-	try:
-		done = json.loads(home.getProperty(PRECHECKED) or '{}')
-	except ValueError:
-		done = {}
-	now = time.time()
-	done = {k: v for k, v in done.items() if now - v < PRECHECK_AGAIN}
+	done = prechecked()
 	if key in done:
 		log('checked ahead already: %s' % key)
+		ahead.status(key, 'done', ahead.done_line(key))  # a search started anyway: no "Finding sources…" left behind
 		return
-	done[key] = now
+	done[key] = time.time()
 	home.setProperty(PRECHECKED, json.dumps(done))
+	if not results:
+		ahead.status(key, 'done', t('No sources found'))
+		return
 	sublang.use(meta)
 	_no_store_during_checks()
 	cache = _load_cache()
-	rows = [r for r in ordered_rows(results, meta, cache) if r['state'] in ('cached', 'cloud') and not r.get('dead')][:PRECHECK_TOP]
-	todo = [r for r in rows if not cache.get(check_key(r, meta))]
+	listed = ordered_rows(results, meta, cache)
+	if not checkgate.ahead_top() or (config_off(SUBS_OFF) and config_off(AUDIO_OFF)):  # Look inside ahead: Nothing
+		ahead.status(key, 'done', (t('%d source') if len(listed) == 1 else t('%d sources')) % len(listed))
+		return
+	rows = [r for r in listed if r['state'] in CHECKABLE and not r.get('dead')][:checkgate.ahead_top()]  # as the list shows them
+	todo, keys = [], set()
+	for r in rows:  # a twin row (the same file on another service) is looked inside once
+		k = check_key(r, meta)
+		if not cache.get(k) and k not in keys:
+			keys.add(k)
+			todo.append(r)
 	log('checking ahead: %s, %d of the top %d sources' % (key, len(todo), len(rows)))
+	total, count = len(listed), len(todo)
 	found, lock = {}, threading.Lock()
 	give_up = time.time() + PRECHECK_WAIT
 
@@ -861,28 +1006,30 @@ def precheck(results, meta):
 			with lock:
 				if not todo:
 					return
+			if list_is_open():  # the list checks the row you are on first, then from the top: its turn
+				return
 			row, svc, token = take()
 			if row is None:
 				if time.time() > give_up:
 					return
 				time.sleep(1)
 				continue
+			ahead.status(key, 'looking', t('%d sources · looking inside %d of %d…') % (total, count - len(todo), count))
 			try:
 				res = check_row(row, meta)
 			finally:
-				checkgate.release(svc, token, not row.get('no_link'))
+				checkgate.release(svc, token)
 			if res['state'] not in ('error', 'uncached'):
 				with lock:
 					found[check_key(row, meta)] = res
-	threads = [threading.Thread(target=work, name=CHECK_THREAD, daemon=True) for _ in range(checkgate.at_once())]
-	for th in threads:
-		th.start()
-	for th in threads:
-		th.join(PRECHECK_WAIT + 60)
+	th = threading.Thread(target=work, name=CHECK_THREAD, daemon=True)  # one at a time (checkgate)
+	th.start()
+	th.join(PRECHECK_WAIT + 120)
 	if todo:
 		log('checked ahead: %d left for the source list (their services had no room)' % len(todo))
 	if found:
 		_save_cache(found)
+	ahead.status(key, 'done', _ahead_line(total, rows, meta, {**cache, **found}, len(todo)))
 	log('checked ahead: %s, %d saved' % (key, len(found)))
 
 

@@ -623,7 +623,21 @@ ES = {
 	'Waiting to check': 'Esperando para revisar',
 	'Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. It checks this one as soon as it can.':
 		'Lumen ya hizo en %s todas las revisiones que permite Ajustes de Lumen > Fuentes en los últimos 5 minutos. Revisa esta en cuanto pueda.',
-	'%s gave no link several times in a row, so Lumen waits a few minutes before checking there again.':
-		'%s no dio enlace varias veces seguidas, así que Lumen espera unos minutos antes de volver a revisar ahí.',
+	'%s takes one check every 20 seconds, so this one starts in a moment.':
+		'%s acepta una revisión cada 20 segundos, así que esta empieza en un momento.',
 	'It starts when the checks running now end.': 'Empieza cuando terminen las revisiones en curso.',
+	'Finding sources…': 'Buscando fuentes…',
+	'%d sources · looking inside %d of %d…': '%d fuentes · mirando por dentro la %d de %d…',
+	'%d source': '%d fuente',
+	'none cached on your debrid service': 'ninguna en caché en tu servicio debrid',
+	'looked inside %d': '%d miradas por dentro',
+	'looked inside %d of %d': '%d de %d miradas por dentro',
+	'%d with %s subtitles': '%d con subtítulos en %s',
+	'%d with audio in %s': '%d con audio en %s',
+	'No sources found': 'No se encontraron fuentes',
+	"Couldn't check": 'No se pudo revisar',
+	'Blu-ray disc copy': 'copia de disco Blu-ray',
+	'no playable file': 'sin archivo reproducible',
+	"a format it can't read": 'un formato que no puede leer',
+	"the file didn't load": 'el archivo no cargó',
 }
