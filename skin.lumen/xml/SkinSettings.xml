@@ -3,6 +3,7 @@
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<onload>RunPlugin(plugin://plugin.video.lumen/?action=subs_style&amp;row=show)</onload>
+	<onload>RunPlugin(plugin://plugin.video.lumen/?action=mdblist_quota)</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(9000,$INFO[Skin.String(lumen_return_cat)],absolute)</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>
 	<onload>Skin.Reset(lumen_return_cat)</onload>
@@ -204,6 +205,13 @@
 					<include content="L_SettingRow"><param name="width" value="1300" /></include>
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mdblist)</onclick>
 					<label2>$VAR[LumenSetting816]</label2>
+				</control>
+				<control type="button" id="817">
+					<label>$LOCALIZE[31851]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mdblist_quota&amp;force=1)</onclick>
+					<label2>$INFO[Window(Home).Property(lumen.mdblist.quota)]</label2>
+					<visible>String.IsEqual(Window(Home).Property(lumen.mdblist),in)</visible>
 				</control>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>

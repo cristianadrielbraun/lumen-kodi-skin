@@ -193,7 +193,51 @@ NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lu
 MDBLIST = 'lumen.mdblist'  # Home property: in (POV holds an MDBList sign-in), out; empty until known (Lumen settings > Rows)
 
 
+QUOTA, QUOTA_RESET = 'lumen.mdblist.quota', 'lumen.mdblist.reset'  # Home properties: Lumen settings > Rows > MDBList usage
+QUOTA_FRESH = 10 * 60  # older than this, opening Lumen settings asks MDBList again (one call)
+
+
+def publish_quota():
+	"""Today's MDBList calls (Lumen's and POV's: the account's daily quota is shared) as of MDBList's last answer to
+	Lumen, from its rate-limit headers (sources.rate_state), for the settings row: '16 of 1,000 used', and when the
+	quota starts again."""
+	from lumen import lang
+	state, home = sources.rate_state(), xbmcgui.Window(10000)
+	limit, remaining = state.get('limit'), state.get('remaining')
+	if not limit or remaining is None:
+		home.clearProperty(QUOTA)
+		home.clearProperty(QUOTA_RESET)
+		return
+	number = lambda n: ('{:,}'.format(n)).replace(',', '.' if lang.ui_chain() else ',')
+	home.setProperty(QUOTA, lang.t('%s of %s used') % (number(max(limit - remaining, 0)), number(limit)))
+	home.setProperty(QUOTA_RESET, lang.t('It starts again at %s.') % time.strftime('%H:%M', time.localtime(state['reset'])))
+
+
+def check_quota(force=False):
+	"""Bring the usage up to date: unless MDBList answered Lumen in the last QUOTA_FRESH seconds (or force), one small
+	call (the first item of the watchlist) for its headers. Not signed in: nothing to show."""
+	token = tokens()[0]
+	if not token:
+		publish_quota()
+		return
+	state = sources.rate_state()
+	if force or state.get('remaining') is None or time.time() - state.get('at', 0) > QUOTA_FRESH:
+		try:
+			sources.mdblist_call(token, '/watchlist/items?limit=1')
+		except Exception as e:  # used up, offline: show what is known
+			log('MDBList usage check: %s' % e, xbmc.LOGINFO)
+	publish_quota()
+
+
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
+	"""_refresh, then the MDBList usage it leaves (Lumen settings > Rows) is published."""
+	try:
+		return _refresh(keys, reserve, max_age)
+	finally:
+		publish_quota()
+
+
+def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	"""Refresh the given widgets (default: all). Skips those checked less than max_age seconds ago (a Kodi
 	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable (the rows that
 	need only TMDb are refreshed anyway, and the home page says how to sign in). Raises RateLimited when the

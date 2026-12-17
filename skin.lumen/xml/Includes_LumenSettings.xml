@@ -243,6 +243,7 @@
 		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>
 		<value condition="Control.HasFocus(804)">$LOCALIZE[31927]</value>
 		<value condition="Control.HasFocus(816)">$LOCALIZE[31908]</value>
+		<value condition="Control.HasFocus(817)">$LOCALIZE[31852] $INFO[Window(Home).Property(lumen.mdblist.reset)]</value>
 		<value condition="Control.HasFocus(811)">$LOCALIZE[31929]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>

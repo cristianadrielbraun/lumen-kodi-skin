@@ -1141,3 +1141,13 @@ msgstr "Compartida de POV"
 msgctxt "#31850"
 msgid "Your own key"
 msgstr "Tu propia clave"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31851"
+msgid "MDBList usage"
+msgstr "Uso de MDBList"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31852"
+msgid "Calls to MDBList today, Lumen's and POV's together: your account's daily allowance is shared by every app that uses it (1,000 on the free plan), and Lumen leaves part of it for POV. OK checks again now."
+msgstr "Llamadas a MDBList hoy, de Lumen y de POV juntas: el cupo diario de tu cuenta lo comparten todas las apps que la usan (1.000 en el plan gratuito), y Lumen deja una parte para POV. OK vuelve a consultarlo."

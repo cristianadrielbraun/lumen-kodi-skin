@@ -8,7 +8,7 @@ the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb
 ES = {
 	# ---- row titles (config.BUILTIN, Continue Watching, resources/widgets.json, sources.because_widget) ----------
 	'Continue Watching': 'Seguir viendo',
-	"Sign in to MDBList in POV's settings to see this list.": 'Inicia sesión en MDBList en los ajustes de POV para ver esta lista.',
+	'Sign in to MDBList in Lumen settings > Rows to see this list.': 'Inicia sesión en MDBList en Ajustes de Lumen > Filas para ver esta lista.',
 	'The server answered with error %d.': 'El servidor respondió con el error %d.',
 	"No connection. Try again in a moment.": 'Sin conexión. Vuelve a intentarlo en un momento.',
 	"Lumen couldn't load this page.": 'Lumen no pudo cargar esta página.',
@@ -27,6 +27,8 @@ ES = {
 	'Could not reach TMDb. Nothing changed': 'No se pudo conectar con TMDb. Sin cambios',
 	'TMDb did not accept that key. Nothing changed': 'TMDb no aceptó esa clave. Sin cambios',
 	'Lumen now uses your TMDb key': 'Lumen ya usa tu clave de TMDb',
+	'%s of %s used': '%s de %s usadas',
+	'It starts again at %s.': 'Vuelve a empezar a las %s.',
 	'My List': 'Mi lista',
 	'Top 10 Movies Today': 'Top 10 películas de hoy',
 	'Top 10 Shows Today': 'Top 10 series de hoy',
