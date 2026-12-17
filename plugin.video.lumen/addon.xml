@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen" version="0.8.11" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.12" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -19,7 +19,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea con a4kSubtitles, con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.8.11: The gear menu is now the skin's own (skin 0.4.18); its Lumen actions still run here.
+		<news>0.8.12: Named Lumen Companion, so Kodi's add-on lists tell it from the Lumen skin.
+0.8.11: The gear menu is now the skin's own (skin 0.4.18); its Lumen actions still run here.
 0.8.10: Right after Kodi starts, Lumen settings shows its Downloads page and Home its Downloads tab straight away, not once the first row refresh is done.
 0.8.9: the source list's language pickers say what they do: Show if files have subtitles in / audio in; the subtitle language is called Preferred language.
 0.8.8: the source list's subtitle checks are called "built-in subtitles" (the ones inside the file, not from subtitle sites); Check audio tracks, a switch of its own, and Audio languages (by default each title's original): a pill per language in every source. The source list's header is one line, its panel runs the full height, with a Built-in subtitles and an Audio tracks section, and says why when there is nothing to look inside. 0.8.7: Lumen settings > Sources > Check built-in subtitles: off, the source list doesn't look inside files (no chips, no checks ahead). 0.8.6: the source list looks for up to three subtitle languages inside each file, a chip for each (Lumen settings > Sources > Built-in subtitle languages, or More in the list), apart from the subtitle language; changing them needs no new checks. 0.8.5: when the day's MDBList calls run out, a notice says so once, wherever you are (not over a video), and Refresh lists now / Sync watch history say why they could not; MDBList usage reads "16 of 1,000 calls today". 0.8.4: MDBList usage for Lumen settings > Rows (today's calls, Lumen's and POV's, of your daily allowance); the sign-in hint points to Lumen settings. 0.8.3: optional own TMDb key (checked with TMDb before it is saved); POV's shared key otherwise. 0.8.2: MDBList sign-in from Lumen settings: opens POV's My Services, then fetches your rows as soon as you are signed in. 0.8.1: changing Corners keeps your font set (Arial stays Arial). 0.8.0: falls back to the next source when one fails; works with any skin installed alongside, acting only under Lumen's; rows that need no MDBList account; fixes for Windows and Trakt users.</news>
