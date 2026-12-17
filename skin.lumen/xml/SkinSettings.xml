@@ -49,12 +49,20 @@
 					<item id="5"><label>$LOCALIZE[31904]</label><onclick>SetFocus(10000)</onclick><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible></item>
 			</content>
 		</control>
-		<include content="L_ScrollBar"><param name="id" value="61" /><param name="left" value="508" /><param name="top" value="170" /><param name="height" value="712" /></include>
-		<include content="L_ScrollBar"><param name="id" value="60" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="61" /><param name="of" value="9000" /><param name="left" value="508" /><param name="top" value="170" /><param name="height" value="712" /></include>
+		<include content="L_ScrollBar"><param name="id" value="719" /><param name="of" value="710" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="779" /><param name="of" value="770" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="789" /><param name="of" value="780" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="729" /><param name="of" value="720" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="739" /><param name="of" value="730" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="749" /><param name="of" value="740" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="799" /><param name="of" value="790" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="769" /><param name="of" value="760" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
+		<include content="L_ScrollBar"><param name="id" value="759" /><param name="of" value="750" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>
 		<control type="group" id="10000">
 			<left>542</left>
 			<control type="grouplist" id="710">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>710</onup><ondown>710</ondown>
 				<visible>Container(9000).HasFocus(1)</visible>
 				<include>L_SwapIn</include>
@@ -78,7 +86,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="770">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>770</onup><ondown>770</ondown>
 				<visible>Container(9000).HasFocus(7)</visible>
 				<include>L_SwapIn</include>
@@ -109,7 +117,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="780">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>789</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>780</onup><ondown>780</ondown>
 				<visible>Container(9000).HasFocus(8)</visible>
 				<include>L_SwapIn</include>
@@ -199,7 +207,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="720">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>720</onup><ondown>720</ondown>
 				<visible>Container(9000).HasFocus(2)</visible>
 				<include>L_SwapIn</include>
@@ -247,7 +255,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="730">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>730</onup><ondown>730</ondown>
 				<visible>Container(9000).HasFocus(3)</visible>
 				<include>L_SwapIn</include>
@@ -271,7 +279,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="740">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>740</onup><ondown>740</ondown>
 				<visible>Container(9000).HasFocus(4)</visible>
 				<include>L_SwapIn</include>
@@ -343,7 +351,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="790">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>799</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
 				<visible>Container(9000).HasFocus(9)</visible>
 				<include>L_SwapIn</include>
@@ -389,7 +397,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="760">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>760</onup><ondown>760</ondown>
 				<visible>Container(9000).HasFocus(6)</visible>
 				<include>L_SwapIn</include>
@@ -468,7 +476,7 @@
 				</control>
 			</control>
 			<control type="grouplist" id="750">
-				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>
+				<top>162</top><left>0</left><width>1300</width><height>592</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
 				<onleft>9000</onleft><onright>9000</onright><onup>750</onup><ondown>750</ondown>
 				<visible>Container(9000).HasFocus(5)</visible>
 				<include>L_SwapIn</include>

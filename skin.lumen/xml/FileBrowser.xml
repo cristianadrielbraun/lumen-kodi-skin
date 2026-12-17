@@ -349,6 +349,7 @@
 			<control type="group">
 				<visible>Control.IsVisible(450)</visible>
 				<include content="L_ScrollBar">
+					<param name="of" value="450" />
 					<param name="id" value="60" />
 					<param name="left" value="1054" />
 					<param name="top" value="176" />
@@ -358,6 +359,7 @@
 			<control type="group">
 				<visible>Control.IsVisible(451)</visible>
 				<include content="L_ScrollBar">
+					<param name="of" value="451" />
 					<param name="id" value="61" />
 					<param name="left" value="1054" />
 					<param name="top" value="176" />

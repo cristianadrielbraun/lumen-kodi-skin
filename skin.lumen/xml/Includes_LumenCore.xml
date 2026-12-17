@@ -308,6 +308,7 @@
 	</include>
 	<include name="L_ScrollBar">
 		<param name="id" default="60" />
+		<param name="of" default="0" />
 		<param name="left" default="0" />
 		<param name="top" default="0" />
 		<param name="height" default="600" />
@@ -322,6 +323,7 @@
 				<texturesliderbarfocus border="0,4,0,4" colordiffuse="lumen_focus">lumen/scrollbar.png</texturesliderbarfocus>
 				<orientation>vertical</orientation>
 				<showonepage>false</showonepage>
+				<visible>Control.IsVisible($PARAM[of]) + [Integer.IsGreater(Container($PARAM[of]).NumPages,1) | Container($PARAM[of]).HasNext | Container($PARAM[of]).HasPrevious]</visible>
 			</control>
 		</definition>
 	</include>

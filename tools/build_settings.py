@@ -442,9 +442,12 @@ for cid, name, vis, _ in CATS:
 w('''			</content>
 		</control>''')
 # a bar beside a list that has more than it shows (L_ScrollBar: hidden while all of it fits): the categories', in the
-# gap between the cards; the rows' (one for every page), right of their card, where Kodi's settings pages have theirs
-w('\t\t<include content="L_ScrollBar"><param name="id" value="61" /><param name="left" value="508" /><param name="top" value="170" /><param name="height" value="712" /></include>')
-w('\t\t<include content="L_ScrollBar"><param name="id" value="60" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>')
+# gap between the cards; each page's own (a shared one keeps the last page's length), right of their card, where
+# Kodi's settings pages have theirs
+BAR = '\t\t<include content="L_ScrollBar"><param name="id" value="%d" /><param name="of" value="%d" /><param name="left" value="%d" /><param name="top" value="%d" /><param name="height" value="%d" /></include>'
+w(BAR % (61, 9000, 508, 170, 712))
+for cid, _, _, _ in CATS:
+    w(BAR % (700 + cid * 10 + 9, 700 + cid * 10, 1872, 166, 584))
 ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left>' % ROWS)
@@ -452,7 +455,7 @@ helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>' % ROWS)
+    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, bar=gid + 9))
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     w('\t\t\t\t<include>L_SwapIn</include>')

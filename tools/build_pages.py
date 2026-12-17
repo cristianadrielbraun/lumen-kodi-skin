@@ -165,11 +165,11 @@ def settings_category():
 		card(64, 150, 432, 780), card(528, 150, 1328, 616), card(528, 790, 1328, 140),  # the help: three lines
 		control('grouplist', *box(80, 166, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3),
 		        E('pagecontrol', 61), id=3),
-		use('L_ScrollBar', id='61', left='508', top='170', height='632'),  # more categories than fit: in the cards' gap
+		use('L_ScrollBar', of='3', id='61', left='508', top='170', height='632'),  # more categories than fit: in the cards' gap
 		button(20, 80, 850, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
 		control('grouplist', *box(542, 162, 1300, 592), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
-		use('L_ScrollBar', left='1872', top='166', height='584'),
+		use('L_ScrollBar', of='5', left='1872', top='166', height='584'),
 		help_text(6, 572, 806, 1240, 108),
 		category_template(400), *setting_templates(1300),
 		title_id=2, title_x=136)
@@ -195,7 +195,7 @@ def dialog_settings():
 	           heading(x + 48, 64, w - 96, 2),
 	           control('grouplist', *box(x + 24, 132, inner, 720), E('itemgap', 4), E('pagecontrol', 60),
 	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5),
-	           use('L_ScrollBar', left=str(x + w - 20), top='136', height='712'),
+	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='136', height='712'),
 	           help_text(6, x + 60, 870, w - 120, 76),
 	           buttons_row(9001, x + 48, 960, w - 96, [28, 29, 30], E('onup', 5), E('ondown', 5)),
 	           *setting_templates(inner)),
@@ -214,11 +214,11 @@ def dialog_addon_settings():
 		buttons_row(9001, X + 700, Y + 34, W - 764, [28, 29, 30], E('ondown', 5), E('onleft', 3)),
 		control('grouplist', *box(X + 40, Y + 130, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20),
 		        E('onup', 9001), E('pagecontrol', 61), id=3),
-		use('L_ScrollBar', id='61', left=str(X + 454), top=str(Y + 134), height='632'),  # POV has more categories than fit
+		use('L_ScrollBar', of='3', id='61', left=str(X + 454), top=str(Y + 134), height='632'),  # POV has more categories than fit
 		button(20, X + 40, Y + H - 104, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
 		control('grouplist', *box(X + 480, Y + 130, W - 544, 640), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 9001), E('ondown', 9001), id=5),
-		use('L_ScrollBar', left=str(X + W - 40), top=str(Y + 134), height='632'),
+		use('L_ScrollBar', of='5', left=str(X + W - 40), top=str(Y + 134), height='632'),
 		help_text(6, X + 516, Y + H - 140, W - 600, 100),
 		category_template(400), *setting_templates(W - 544),
 		opening='L_DialogOpen')
@@ -233,7 +233,7 @@ def settings_profile():
 	return page(
 		card(64, 144, 992, 816), card(1084, 144, 772, 184),
 		row_list(2, 80, 160, 960, 112, 7, 'detailed', E('onright', 9000), E('pagecontrol', 60)),
-		use('L_ScrollBar', left='1066', top='164', height=str(112 * 7 - 8)),
+		use('L_ScrollBar', of='2', left='1066', top='164', height=str(112 * 7 - 8)),
 		control('grouplist', *box(1100, 160, 740, 400), E('itemgap', 8), E('onleft', 2),
 		        side_toggle(4, '$LOCALIZE[20096]', width=740),
 		        side_button(5, '$LOCALIZE[33084]', E('label2', '$INFO[System.ProfileAutoLogin]'), width=740), id=9000),
@@ -260,7 +260,7 @@ def settings_system_info():
 		control('group', label(560, 232, 1280, 56, 'L_Header', 'lumen_text', '$LOCALIZE[12398]'),
 		        control('textbox', *box(560, 300, 1100, 200), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 		                E('label', '$LOCALIZE[12397]')), id=102),
-		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', left='1832', top='232', height='620')),
+		control('group', vis('Control.IsVisible(30)'), use('L_ScrollBar', of='30', left='1832', top='232', height='620')),
 		control('group', *box(560, 900, 1280, 120),
 		        label(0, 0, 1280, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[158]: $INFO[System.FreeMemory]  ·  $INFO[System.Memory(used.percent)]'),
 		        control('progress', *box(0, 48, 1280, 10), E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
@@ -329,7 +329,7 @@ def event_log():
 		card(64, 144, 492, 816), card(564, 144, 1292, 816),
 		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(21, width=460), side_toggle(22, width=460), side_button(3, width=460), side_button(20, '$LOCALIZE[192]', width=460), id=9000),
-		events, use('L_ScrollBar', left='1872', top='164', height=str(112 * 7 - 8)),
+		events, use('L_ScrollBar', of='50', left='1872', top='164', height=str(112 * 7 - 8)),
 		title='$LOCALIZE[10050]', default=50, more=(E('views', '50'),))
 
 
@@ -363,7 +363,7 @@ def addon_browser():
 		control('grouplist', *box(80, 160, 460, 720), E('itemgap', 8), E('onright', 50),
 		        side_button(9, '$LOCALIZE[24034]', width=460), side_toggle(7, '$LOCALIZE[25001]', width=460), side_toggle(8, '$LOCALIZE[24999]', width=460),
 		        side_button(3, width=460), side_button(5, '$LOCALIZE[5]', width=460), id=9000),
-		addons, use('L_ScrollBar', left='1872', top='164', height=str(104 * 8 - 8)),
+		addons, use('L_ScrollBar', of='50', left='1872', top='164', height=str(104 * 8 - 8)),
 		label(580, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
 		      vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')),
 		title='$LOCALIZE[24001]', default=50, more=(E('views', '50'),))

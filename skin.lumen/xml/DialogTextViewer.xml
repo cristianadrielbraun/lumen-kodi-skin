@@ -35,6 +35,7 @@
 				<pagecontrol>60</pagecontrol>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="5" />
 				<param name="id" value="60" />
 				<param name="left" value="1336" />
 				<param name="top" value="116" />

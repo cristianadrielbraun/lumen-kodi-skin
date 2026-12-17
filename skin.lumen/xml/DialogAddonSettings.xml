@@ -53,6 +53,7 @@
 			<pagecontrol>61</pagecontrol>
 		</control>
 		<include content="L_ScrollBar">
+			<param name="of" value="3" />
 			<param name="id" value="61" />
 			<param name="left" value="574" />
 			<param name="top" value="204" />
@@ -88,6 +89,7 @@
 			<ondown>9001</ondown>
 		</control>
 		<include content="L_ScrollBar">
+			<param name="of" value="5" />
 			<param name="left" value="1760" />
 			<param name="top" value="204" />
 			<param name="height" value="632" />

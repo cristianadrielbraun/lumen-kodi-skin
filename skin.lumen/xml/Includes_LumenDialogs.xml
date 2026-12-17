@@ -807,6 +807,7 @@
 			<control type="group">
 				<visible>Control.IsVisible(3)</visible>
 				<include content="L_ScrollBar">
+					<param name="of" value="3" />
 					<param name="id" value="60" />
 					<param name="left" value="1006" />
 					<param name="top" value="120" />
@@ -816,6 +817,7 @@
 			<control type="group">
 				<visible>Control.IsVisible(6)</visible>
 				<include content="L_ScrollBar">
+					<param name="of" value="6" />
 					<param name="id" value="61" />
 					<param name="left" value="1006" />
 					<param name="top" value="120" />
@@ -1111,6 +1113,7 @@
 				</focusedlayout>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="3" />
 				<param name="id" value="60" />
 				<param name="left" value="658" />
 				<param name="top" value="120" />
@@ -1586,6 +1589,7 @@
 				</focusedlayout>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="3" />
 				<param name="id" value="60" />
 				<param name="left" value="920" />
 				<param name="top" value="120" />

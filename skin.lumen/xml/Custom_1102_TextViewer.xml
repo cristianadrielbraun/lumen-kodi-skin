@@ -27,7 +27,7 @@
 				<aligny>center</aligny>
 				<label>$VAR[L_TextTitle]</label>
 			</control>
-			<control type="textbox">
+			<control type="textbox" id="600">
 				<left>56</left>
 				<top>120</top>
 				<width>1264</width>
@@ -38,6 +38,7 @@
 				<label>$VAR[L_TextBody]</label>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="600" />
 				<param name="id" value="61" />
 				<param name="left" value="1344" />
 				<param name="top" value="124" />

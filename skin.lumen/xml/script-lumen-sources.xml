@@ -156,7 +156,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 		</control>
 
 		<!-- more sources than fit: a bar between the list and the panel -->
-		<include content="L_ScrollBar"><param name="id" value="60" /><param name="left" value="1191" /><param name="top" value="294" /><param name="height" value="760" /></include>
+		<include content="L_ScrollBar"><param name="id" value="60" /><param name="of" value="3100" /><param name="left" value="1191" /><param name="top" value="294" /><param name="height" value="760" /></include>
 		<control type="list" id="3100">
 			<left>110</left>
 			<top>290</top>

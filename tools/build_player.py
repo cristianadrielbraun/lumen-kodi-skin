@@ -346,7 +346,7 @@ def dialog_subtitles():
 	                   label(SX, 130, SW, 112 * 6, 'L_Menu', 'lumen_text_dim', '$INFO[Control.GetLabel(140)]', None, 'center',
 	                         vis('Integer.IsEqual(Container(120).NumItems,0)')),
 	                   services, subs,
-	                   use('L_ScrollBar', left=str(SX + SW + 16), top='134', height=str(112 * 6 - 8)),
+	                   use('L_ScrollBar', of='120', left=str(SX + SW + 16), top='134', height=str(112 * 6 - 8)),
 	                   button(160, 40, H - 104, LW, 64, '$LOCALIZE[24120]', E('onup', 150), E('onright', 120)),
 	                   control('group', *box(SX, H - 104, SW, 64), id=130,
 	                           *[image(0, 12, 40, 40, 'lumen/set_info.png', 'lumen_text_dim'),

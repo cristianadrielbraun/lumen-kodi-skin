@@ -167,6 +167,7 @@
 			</control>
 		</control>
 		<include content="L_ScrollBar">
+			<param name="of" value="11" />
 			<param name="left" value="764" />
 			<param name="top" value="144" />
 			<param name="height" value="600" />

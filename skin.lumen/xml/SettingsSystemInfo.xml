@@ -305,6 +305,7 @@
 		<control type="group">
 			<visible>Control.IsVisible(30)</visible>
 			<include content="L_ScrollBar">
+				<param name="of" value="30" />
 				<param name="left" value="1832" />
 				<param name="top" value="232" />
 				<param name="height" value="620" />

@@ -1042,8 +1042,8 @@
 
 		<!-- Left: show seasons and Movies -->
 		<!-- more than fits: a bar beside each list (L_ScrollBar hides while all of it fits) -->
-		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
-		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="of" value="1160" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="of" value="1162" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
 		<control type="list" id="1160">
 			<left>60</left>
 			<top>280</top>

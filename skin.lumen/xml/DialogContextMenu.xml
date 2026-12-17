@@ -24,6 +24,7 @@
 			<pagecontrol>60</pagecontrol>
 		</control>
 		<include content="L_ScrollBar">
+			<param name="of" value="996" />
 			<param name="id" value="60" />
 			<param name="left" value="588" />
 			<param name="top" value="20" />

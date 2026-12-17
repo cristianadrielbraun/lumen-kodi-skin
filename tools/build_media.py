@@ -159,7 +159,7 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None
 	bottom = max(T + R * N + 16, 1032)
 	return [card(64, T - 16, W + 32, bottom - T + 16, 'Control.IsVisible(%d)' % id),
 	        card(X - 16, T - 16, PW + 32, bottom - T + 16, spot, fade=True),
-	        lst, use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(T + 4), height=str(R * N - 8)),
+	        lst, use('L_ScrollBar', of=str(id), id='60', left=str(80 + W + 24), top=str(T + 4), height=str(R * N - 8)),
 	        details]
 
 
@@ -281,7 +281,7 @@ def my_playlist():
 	                   opt(24, '$LOCALIZE[209]', 'Player.HasMedia + ' + ENABLED % 24),
 	                   opt(21, '$LOCALIZE[190]', ENABLED % 21), opt(22, '$LOCALIZE[192]', ENABLED % 22)],
 	                  [card(64, TOP - 16, W + 32, R * N + 32), lst,
-	                   use('L_ScrollBar', id='60', left=str(80 + W + 24), top=str(TOP + 4), height=str(R * N - 8)), now],
+	                   use('L_ScrollBar', of='50', id='60', left=str(80 + W + 24), top=str(TOP + 4), height=str(R * N - 8)), now],
 	                  views_ids='50', backdrop=False)
 
 
@@ -331,7 +331,7 @@ def smart_playlist_editor():
 	           control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                   heading(48, 40, W - 96, 2),
 	                   label(RX, 72, RW, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[21422]'),
-	                   settings, rules, rule_buttons, use('L_ScrollBar', id='60', left=str(RX + RW + 12), top='114', height=str(76 * 7 - 8)),
+	                   settings, rules, rule_buttons, use('L_ScrollBar', of='10', id='60', left=str(RX + RW + 12), top='114', height=str(76 * 7 - 8)),
 	                   buttons_row(9001, 40, H - 104, W - 80, [pill_button(20, '$LOCALIZE[186]'), pill_button(21, '$LOCALIZE[222]')],
 	                               E('onup', 9000)))),
 	         type='dialog')
@@ -449,7 +449,7 @@ def dialog_video_manager():
 	           control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                   heading(48, 40, W - 96, 2),
 	                   row_list(50, 40, 110, LW, 112, 6, 'detailed', E('onright', 9000), E('pagecontrol', 60)), col,
-	                   use('L_ScrollBar', id='60', left=str(40 + LW + 16), top='114', height=str(6 * 112 - 8)))),
+	                   use('L_ScrollBar', of='50', id='60', left=str(40 + LW + 16), top='114', height=str(6 * 112 - 8)))),
 	         type='dialog')
 
 
@@ -465,8 +465,8 @@ def text_window():
 	           control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                   heading(56, 44, W - 112, None, '$VAR[L_TextTitle]'),
 	                   control('textbox', *box(56, 120, W - 136, H - 176), E('font', 'L_Plot'), E('textcolor', 'lumen_text'),
-	                           E('pagecontrol', 61), E('label', '$VAR[L_TextBody]')),
-	                   use('L_ScrollBar', id='61', left=str(W - 56), top='124', height=str(H - 184)))),
+	                           E('pagecontrol', 61), E('label', '$VAR[L_TextBody]'), id=600),
+	                   use('L_ScrollBar', of='600', id='61', left=str(W - 56), top='124', height=str(H - 184)))),
 	         type='dialog', id='1102')
 
 

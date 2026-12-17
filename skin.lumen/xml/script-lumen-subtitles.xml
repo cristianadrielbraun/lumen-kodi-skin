@@ -69,7 +69,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 				<animation effect="fade" start="100" end="35" time="600" pulse="true" condition="true">Conditional</animation>
 			</control>
 			<!-- more rows than fit: a bar in the panel's right margin -->
-			<include content="L_ScrollBar"><param name="id" value="60" /><param name="left" value="762" /><param name="top" value="178" /><param name="height" value="608" /></include>
+			<include content="L_ScrollBar"><param name="id" value="60" /><param name="of" value="3500" /><param name="left" value="762" /><param name="top" value="178" /><param name="height" value="608" /></include>
 			<control type="list" id="3500">
 				<left>24</left>
 				<top>174</top>

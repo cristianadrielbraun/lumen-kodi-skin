@@ -76,6 +76,7 @@
 				</focusedlayout>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="6" />
 				<param name="id" value="60" />
 				<param name="left" value="1272" />
 				<param name="top" value="120" />

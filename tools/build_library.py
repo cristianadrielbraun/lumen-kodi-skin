@@ -315,7 +315,7 @@ def dialog_picture_info():
 	           heading(x + 48, 64, w - 96, None, '$LOCALIZE[13406]'),
 	           label(x + 48, 112, w - 96, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Slideshow.Filename]'),
 	           row_list(5, x + 24, 172, w - 48, 72, 12, 'plain', E('pagecontrol', 60), E('onright', 60)),
-	           use('L_ScrollBar', left=str(x + w - 20), top='176', height='856')),
+	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='176', height='856')),
 	         type='dialog')
 
 
@@ -426,7 +426,7 @@ def dialog_pvr_channels_osd():
 	channels = control('list', *box(48, 140, W, RH * 8), E('orientation', 'vertical'), E('pagecontrol', 60),
 	                   E('onright', 60), E('scrolltime', 200, tween='cubic', easing='out'),
 	                   *focus_rows(11, W, RH, row), id=11)
-	return side_sheet('$LOCALIZE[19019]', channels, use('L_ScrollBar', left=str(24 + 760 - 20), top='144', height=str(RH * 8 - 8)))
+	return side_sheet('$LOCALIZE[19019]', channels, use('L_ScrollBar', of='11', left=str(24 + 760 - 20), top='144', height=str(RH * 8 - 8)))
 
 
 def dialog_pvr_channel_guide():
@@ -449,7 +449,7 @@ def dialog_pvr_channel_guide():
 	                control('textbox', *box(0, 44, 664, 1056 - 140 - RH * 8 - 64 - 44), E('font', 'L_Meta'),
 	                        E('textcolor', 'lumen_text_dim'), E('label', '$INFO[%s.Plot]' % li)))
 	return side_sheet('$VAR[L_PlayingChannel]', guide, about,
-	                  use('L_ScrollBar', left=str(24 + 760 - 20), top='144', height=str(RH * 8 - 8)))
+	                  use('L_ScrollBar', of='11', left=str(24 + 760 - 20), top='144', height=str(RH * 8 - 8)))
 
 
 # --- The guide's controls and its search ---------------------------------------------------------------------------
@@ -526,7 +526,7 @@ def dialog_pvr_guide_search():
 	           heading(x + 48, 64, w - 96, None, '$LOCALIZE[19142]'),
 	           control('grouplist', *box(x + 24, 132, inner, 800), E('itemgap', 4), E('pagecontrol', 60),
 	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), *rows_, id=5),
-	           use('L_ScrollBar', left=str(x + w - 20), top='136', height='792'),
+	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='136', height='792'),
 	           buttons_row(9001, x + 24, 960, w - 48, [pill_button(26, '$LOCALIZE[137]'), pill_button(29, '$LOCALIZE[190]'),
 	                                                   pill_button(28, '$LOCALIZE[409]'), pill_button(25, '$LOCALIZE[222]')],
 	                       E('onup', 5), E('ondown', 5))),
@@ -579,7 +579,7 @@ def dialog_pvr_channel_manager():
 	                                        pill_button(34, '$VAR[L_PVROtherKind]'),
 	                                        pill_button(4, '$LOCALIZE[186]'), pill_button(5, '$LOCALIZE[14070]', ENABLED % 5),
 	                                        pill_button(6, '$LOCALIZE[222]')], E('onup', 20), align='left')
-	return page(channels, use('L_ScrollBar', id='60', left=str(80 + LW + 20), top='184', height=str(RH * 9 - 8)), logo, settings, foot, title='$LOCALIZE[19199]  ·  $VAR[L_PVRKind]', default=20, kind='dialog')
+	return page(channels, use('L_ScrollBar', of='20', id='60', left=str(80 + LW + 20), top='184', height=str(RH * 9 - 8)), logo, settings, foot, title='$LOCALIZE[19199]  ·  $VAR[L_PVRKind]', default=20, kind='dialog')
 
 
 def dialog_pvr_group_manager():
@@ -614,7 +614,7 @@ def dialog_pvr_group_manager():
 	                                        pill_button(27, '$LOCALIZE[118]'), pill_button(28, '$LOCALIZE[117]', ENABLED % 28),
 	                                        pill_button(35, '$LOCALIZE[20019]'), pill_button(34, '$VAR[L_PVROtherKind]'),
 	                                        pill_button(29, '$LOCALIZE[186]')], E('onup', 13), align='left')
-	bars = [use('L_ScrollBar', id=str(47 + lid), left=str(x + CW + 22), top='256', height=str(RH * 9 - 8))
+	bars = [use('L_ScrollBar', of=str(lid), id=str(47 + lid), left=str(x + CW + 22), top='256', height=str(RH * 9 - 8))
 	        for lid, x in ((13, cols[0]), (12, cols[1]), (11, cols[2]))]
 	return page(column(13, cols[0], group_row, 11, 12), column(12, cols[1], row, 13, 11), column(11, cols[2], row, 12, 13),
 	            *bars, *titles, foot, title='$LOCALIZE[19048]  ·  $VAR[L_PVRKind]', default=13, kind='dialog')
@@ -777,7 +777,7 @@ def dialog_game_controllers():
 	                    E('textcolor', 'lumen_text_dim'), E('align', 'center'), id=32),
 	            control('grouplist', *box(FX, 180, FW, 760), E('itemgap', 4), E('onleft', 3), E('ondown', 9001),
 	                    E('pagecontrol', 60), id=5),
-	            use('L_ScrollBar', left=str(1840 + 16), top='184', height='752'),
+	            use('L_ScrollBar', of='5', left=str(1840 + 16), top='184', height='752'),
 	            control('button', *row_look(CW, 72), id=10),
 	            control('button', *row_look(FW), id=7),
 	            control('label', E('width', FW), E('height', 60), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),

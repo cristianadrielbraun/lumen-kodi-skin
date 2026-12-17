@@ -424,6 +424,7 @@
 				</control>
 			</control>
 			<include content="L_ScrollBar">
+				<param name="of" value="10" />
 				<param name="id" value="60" />
 				<param name="left" value="1452" />
 				<param name="top" value="114" />
