@@ -164,7 +164,8 @@ def build():
 		w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s))">SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onload>' % (media, media))
 	w('\t<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->')
 	w('\t<controls>')
-	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="FF0B0B0F">lumen/white.png</texture></control>')
+	# lumen_page, dithered so that the fades below (grad_left, grad_bottom, grad_top) leave no bands: make_textures.py
+	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture>lumen/shade_base.png</texture></control>')
 
 	w('\t\t<!-- Backdrops -->')
 	for p in ps:
@@ -474,7 +475,7 @@ def top_bar():
 	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > Appearance > Show clock
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
-	  '<onclick>RunPlugin(plugin://plugin.video.lumen/?action=menu)</onclick><onleft>%d</onleft>' % TABS[-1][0])
+	  '<onclick>ActivateWindow(1103)</onclick><onleft>%d</onleft>' % TABS[-1][0])
 	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('downloads', 1160), ('search', 1300)):
 		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
 		if page == 'surprise':  # land on the selected Movies / TV Shows tab

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.4.20" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.4.21" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.8.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.4.20: Event log, Add-ons, Profiles and System information keep the same space between their two cards as the settings pages.
+		<news>0.4.21: Home's background no longer shows bands while the skin loads, nor do the show, list, film and episode pages before their picture comes in.
+0.4.20: Event log, Add-ons, Profiles and System information keep the same space between their two cards as the settings pages.
 0.4.19: A new logo: a poster lit from behind. New icon and fanart.
 0.4.18: The gear menu opens at once: the skin draws it, instead of waiting for a Python start (seconds on the box while rows refreshed).
 0.4.17: Scroll bars show and hide with their own list: a settings page no longer keeps the last page's bar, and a bar appears as soon as a list holds more than it shows.

@@ -239,6 +239,39 @@ def glow(w=1920, h=1080, page=(11, 11, 15)):
 	return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8), 'RGB')
 
 
+def shade_base(page=(11, 11, 15)):
+	"""The bottom layer of Home and Lumen's show, list, film and episode pages (under their backdrop), in place of a
+	flat lumen_page. Over it the backdrop's three darkening fades (grad_left, grad_bottom, grad_top) take that
+	near-black down to black in about 11 shades. Kodi blends each fade into an 8-bit picture, rounding three times,
+	so a flat base comes out as wide bands and blocks while no backdrop covers it (as the skin loads). Here each
+	pixel's value is the one whose three roundings land on the smooth result plus a shade of noise: no bands. The
+	base averages lumen_page everywhere; its noise grows where the fades are dark, so the fades bring it back to
+	about one shade (backdrops fading in and out over it included)."""
+	import numpy as np
+	h, w = 1080, 1920
+	alpha = lambda img: np.asarray(img.getchannel('A'), np.float64) / 255
+	left = np.zeros(w); left[:1400] = alpha(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]))[0]
+	bottom = np.zeros(h); bottom[380:] = alpha(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]))[:, 0]
+	top = np.zeros(h); top[:260] = alpha(gradient(8, 260, False, [(0, 170), (1, 0)]))[:, 0]
+	fades = ((1 - left)[None, :], (1 - bottom)[:, None], (1 - top)[:, None])  # in Kodi's drawing order
+	keep = fades[0] * fades[1] * fades[2]
+	rng = np.random.default_rng(11)
+	noise = rng.random((h, w)) - rng.random((h, w))  # triangular, +-1 shade, the same on R, G and B
+	out = np.zeros((h, w, 3), np.uint8)
+	for c, v in enumerate(page):
+		want = np.clip(np.round(v * keep + noise), 0, 255)  # the screen: smooth, dithered
+		best, score = np.full((h, w), v, np.float64), np.full((h, w), np.inf)
+		for b in range(256):
+			x = np.full((h, w), float(b))
+			for f in fades:
+				x = np.round(x * f)
+			sc = np.abs(x - want) * 1000 + abs(b - v)  # on target first, then nearest lumen_page
+			better = sc < score
+			best[better], score[better] = b, sc[better]
+		out[..., c] = best
+	return Image.fromarray(out, 'RGB')
+
+
 def more_card(w, h):
 	"""'See all' poster: dark card, circled arrow, label. Drawn by the plugin as a normal poster."""
 	from PIL import ImageFont
@@ -574,6 +607,7 @@ def generate(shape):
 	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
 	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(8, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
+	save(shade_base(), 'shade_base.png')  # under those three fades (Home and Lumen's pages): no bands
 	# Home backdrop (top right, 1440x810): its left and bottom edges fade into the page colour (tinted in the skin)
 	white = lambda img: Image.merge('RGBA', (*(Image.new('L', img.size, 255),) * 3, img.getchannel('A')))
 	save(white(gradient(420, 8, True, [(0, 255), (1, 0)])), 'fade_edge_l.png')

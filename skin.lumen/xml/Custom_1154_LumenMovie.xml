@@ -13,7 +13,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
+			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
 		</control>
 		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include>
 		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>

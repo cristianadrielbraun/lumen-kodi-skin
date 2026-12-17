@@ -15,7 +15,7 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.tv))">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->
 	<controls>
-		<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="FF0B0B0F">lumen/white.png</texture></control>
+		<control type="image"><width>1920</width><height>1080</height><texture>lumen/shade_base.png</texture></control>
 		<!-- Backdrops -->
 		<include content="L_Backdrop"><param name="id" value="1101" /><param name="visible" value="Control.HasFocus(1101) | [ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + String.IsEqual(Window(Home).Property(lumen.movie.featured),1) + Integer.IsGreater(Container(1101).NumItems,0)] | [ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + String.IsEmpty(Window(Home).Property(lumen.movie.featured)) + Integer.IsGreater(Container(1101).NumItems,0)]" /></include>
 		<include content="L_Backdrop"><param name="id" value="1102" /><param name="visible" value="Control.HasFocus(1102) | [ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + String.IsEqual(Window(Home).Property(lumen.movie.featured),2) + Integer.IsGreater(Container(1102).NumItems,0)] | [ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + String.IsEmpty(Window(Home).Property(lumen.movie.featured)) + !Integer.IsGreater(Container(1101).NumItems,0)]" /></include>

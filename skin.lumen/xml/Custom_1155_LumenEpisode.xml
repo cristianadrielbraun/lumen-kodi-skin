@@ -14,7 +14,7 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
+			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
 		</control>
 		<control type="group">
 			<visible>String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
