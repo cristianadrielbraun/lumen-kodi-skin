@@ -197,11 +197,12 @@ def components():
 	                                     E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text_dim'),
 	                                     E('textureslidernibfocus', 'lumen/osd_nib.png'),
 	                                     id='$PARAM[id]'), params={'id': '0', 'left': '0', 'top': '0', 'width': '800'}))
-	# Scroll bar (the text viewer; long lists later): a thin rounded bar, white when it has the focus
+	# Scroll bar, beside a list or text that holds more than it shows (hidden while all of it fits): a thin bar whose
+	# ends follow the corners setting (scrollbar.png: 8 wide, only its ends sliced), white when it has the focus
 	c.append(include('L_ScrollBar', control('scrollbar', *box('$PARAM[left]', '$PARAM[top]', 8, '$PARAM[height]'),
-	                                        E('texturesliderbackground', 'lumen/bar.png', border='4', colordiffuse='lumen_soft'),
-	                                        E('texturesliderbar', 'lumen/bar.png', border='4', colordiffuse='lumen_disabled'),
-	                                        E('texturesliderbarfocus', 'lumen/bar.png', border='4', colordiffuse='lumen_focus'),
+	                                        E('texturesliderbackground', 'lumen/scrollbar.png', border='0,4,0,4', colordiffuse='lumen_soft'),
+	                                        E('texturesliderbar', 'lumen/scrollbar.png', border='0,4,0,4', colordiffuse='lumen_disabled'),
+	                                        E('texturesliderbarfocus', 'lumen/scrollbar.png', border='0,4,0,4', colordiffuse='lumen_focus'),
 	                                        E('orientation', 'vertical'), E('showonepage', 'false'),
 	                                        id='$PARAM[id]'), params={'id': '60', 'left': '0', 'top': '0', 'height': '600'}))
 	# Row icons on the focused (white) row: Kodi's Default*.png are Lumen's white line icons, drawn dark like the label
@@ -474,15 +475,19 @@ def dialog_select():
 	plain_group = fitted((SCREEN_W - W) // 2, W, variants, [
 		label(48, 44, inner, 44, 'L_Header', 'lumen_text', None, 1),
 		buttons,
-		row_list(3, 48, top, inner, 72, 8, 'plain', *list_nav(3)),
-		row_list(6, 48, top, inner, 104, 6, 'detailed', *list_nav(6)),
+		row_list(3, 48, top, inner, 72, 8, 'plain', *list_nav(3), E('pagecontrol', 60)),
+		row_list(6, 48, top, inner, 104, 6, 'detailed', *list_nav(6), E('pagecontrol', 61)),
+		# more rows than fit: a bar in the panel's right margin (L_ScrollBar hides while all fit)
+		control('group', vis('Control.IsVisible(3)'), use('L_ScrollBar', id='60', left=str(W - 34), top=str(top + 4), height=str(8 * 72 - 8))),
+		control('group', vis('Control.IsVisible(6)'), use('L_ScrollBar', id='61', left=str(W - 34), top=str(top + 4), height=str(6 * 104 - 8))),
 	])
 
 	# the gear menu: 680 wide, rows 76 with an icon, 10 shown
 	GW = 680
 	gear_group = fitted((SCREEN_W - GW) // 2, GW, [(c, top + n * 76 + 40) for n, c in counts(3, 10, least=1)], [
 		label(48, 44, GW - 96, 44, 'L_Header', 'lumen_text', None, 1),
-		row_list(3, 28, top, GW - 56, 76, 10, 'menu', E('onup', 3), E('ondown', 3)),
+		row_list(3, 28, top, GW - 56, 76, 10, 'menu', E('onup', 3), E('ondown', 3), E('pagecontrol', 60)),
+		use('L_ScrollBar', id='60', left=str(GW - 22), top=str(top + 4), height=str(10 * 76 - 8)),
 	])
 
 	# game video dialogs: a row of pictures (Kodi renders each choice into the item's art)
@@ -506,7 +511,8 @@ def dialog_select():
 	                      use('L_Panel', width=str(SW), height=str(SH)),
 	                      heading(48, 44, 860, '10820'),
 	                      label(SW - 448, 44, 400, 44, 'L_Meta', 'lumen_text_dim', None, '10827', 'right'),
-	                      row_list(3, 48, 116, 860, 104, 6, 'detailed', E('onright', 9002), E('onleft', 9002), E('onup', 3), E('ondown', 3)),
+	                      row_list(3, 48, 116, 860, 104, 6, 'detailed', E('onright', 9002), E('onleft', 9002), E('onup', 3), E('ondown', 3), E('pagecontrol', 60)),
+	                      use('L_ScrollBar', id='60', left='920', top='120', height=str(6 * 104 - 8)),
 	                      image(960, 120, 64, 64, '', None, None, None, E('aspectratio', 'keep'), id='10824'),
 	                      label(1044, 120, SW - 1092, 64, 'L_MenuFocus', 'lumen_text', None, '10823'),
 	                      control('textbox', *box(960, 210, SW - 1008, 400), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
@@ -538,7 +544,8 @@ def dialog_context_menu():
 	         E('include', E('param', name='open', value='160'), E('param', name='close', value='120'), content='L_WinFade'),
 	         E('controls',
 	           image(0, 0, CW, GL + 2 * P, 'lumen/panel.png', 'lumen_panel', '32', None, id='999'),
-	           control('grouplist', *box(P, P, CW - 2 * P, GL), E('itemgap', 4), E('onup', 996), E('ondown', 996), id='996'),
+	           control('grouplist', *box(P, P, CW - 2 * P, GL), E('itemgap', 4), E('onup', 996), E('ondown', 996), E('pagecontrol', 60), id='996'),
+	           use('L_ScrollBar', id='60', left=str(CW - 12), top=str(P + 4), height=str(GL - 8)),  # add-ons can add more than fit
 	           control('button', *box(P, P, CW - 2 * P, 64), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
 	                   E('focusedcolor', 'lumen_focus_text'), E('disabledcolor', 'lumen_disabled'), E('aligny', 'center'),
 	                   E('textoffsetx', 28), E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus'),
@@ -831,7 +838,7 @@ def dialog_color_picker():
 	H = 116 + ROWS * CELL + 100
 	swatch = lambda: image(16, 16, 88, 88, 'lumen/swatch.png', '$INFO[ListItem.Label2]')
 	grid = control('panel', *box(pad, 116, COLS * CELL, ROWS * CELL), E('orientation', 'vertical'),
-	               E('scrolltime', 200, tween='cubic', easing='out'), E('onup', 9001), E('ondown', 9001),
+	               E('scrolltime', 200, tween='cubic', easing='out'), E('onup', 9001), E('ondown', 9001), E('pagecontrol', 60),
 	               E('itemlayout', swatch(), height=str(CELL), width=str(CELL)),
 	               E('focusedlayout', image(4, 4, 112, 112, 'lumen/ring_swatch.png', 'lumen_focus'), swatch(),
 	                 height=str(CELL), width=str(CELL)), id='6')
@@ -839,7 +846,7 @@ def dialog_color_picker():
 	                      use('L_Panel', width=str(W), height=str(H)),
 	                      heading(pad, 44, W - 2 * pad - 300, '1'),
 	                      buttons_row(9001, W - pad - 300, 34, 300, [7], E('ondown', 6), E('onup', 6)),
-	                      grid,
+	                      grid, use('L_ScrollBar', id='60', left=str(pad + COLS * CELL + 16), top='120', height=str(ROWS * CELL - 8)),
 	                      label(pad, H - 84, W - 2 * pad - 300, 44, 'L_MenuFocus', 'lumen_text', '$INFO[Container(6).ListItem.Label]'),
 	                      label(W - pad - 300, H - 84, 300, 44, 'L_Meta', 'lumen_text_dim', None, '2', 'right')),
 	              default=6)
@@ -883,11 +890,11 @@ def file_browser():
 	W, H, pad = 1400, 900, 56
 	lw = W - 2 * pad - 300
 	visible_rows = 8
-	files = row_list(450, pad, 172, lw, 76, visible_rows, 'file', E('onright', 9001), E('onleft', 9001))
+	files = row_list(450, pad, 172, lw, 76, visible_rows, 'file', E('onright', 9001), E('onleft', 9001), E('pagecontrol', 60))
 	cell_w, cell_h = lw // 4, 240
 	thumb = lambda: image(12, 12, cell_w - 24, 160, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep'))
 	pictures = control('panel', *box(pad, 172, lw, 2 * cell_h + 120), E('orientation', 'vertical'),
-	                   E('scrolltime', 200, tween='cubic', easing='out'), E('onright', 9001), E('onleft', 9001),
+	                   E('scrolltime', 200, tween='cubic', easing='out'), E('onright', 9001), E('onleft', 9001), E('pagecontrol', 61),
 	                   E('itemlayout', thumb(), label(12, 180, cell_w - 24, 40, 'L_Small', 'lumen_text_dim', '$INFO[ListItem.Label]', None, 'center'),
 	                     height=str(cell_h), width=str(cell_w)),
 	                   E('focusedlayout', image(4, 4, cell_w - 8, 176, 'lumen/card14.png', 'lumen_focus', '14'), thumb(),
@@ -899,7 +906,9 @@ def file_browser():
 	                      use('L_Panel', width=str(W), height=str(H)),
 	                      heading(pad, 44, W - 2 * pad, '411'),
 	                      label(pad, 100, W - 2 * pad, 50, 'L_Meta', 'lumen_text_dim', None, '412'),
-	                      files, pictures, side),
+	                      files, pictures, side,
+	                      control('group', vis('Control.IsVisible(450)'), use('L_ScrollBar', id='60', left=str(pad + lw + 10), top='176', height=str(visible_rows * 76 - 8))),
+	                      control('group', vis('Control.IsVisible(451)'), use('L_ScrollBar', id='61', left=str(pad + lw + 10), top='176', height=str(2 * cell_h + 112)))),
 	              default=450)
 
 
@@ -914,7 +923,8 @@ def my_favourites():
 	return E('window', E('defaultcontrol', 50, always='true'), E('views', 50), E('include', 'L_PageOpen'),
 	         E('controls', E('include', 'L_PageBackground'),
 	           use('L_PageTitle', label='$LOCALIZE[1036]'), E('include', 'L_PageClock'),
-	           row_list(50, x, 160, W, 112, 8, 'detailed', vis('Integer.IsGreater(Container(50).NumItems,0)')),
+	           row_list(50, x, 160, W, 112, 8, 'detailed', vis('Integer.IsGreater(Container(50).NumItems,0)'), E('pagecontrol', 60)),
+	           use('L_ScrollBar', id='60', left=str(x + W + 16), top='164', height=str(8 * 112 - 8)),
 	           label(x, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
 	                 vis('Integer.IsEqual(Container(50).NumItems,0)'))),
 	         type='window')

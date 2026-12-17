@@ -26,6 +26,7 @@
 			<onright>7</onright>
 			<ondown>9001</ondown>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<pagecontrol>60</pagecontrol>
 			<itemlayout height="88" width="960">
 				<control type="label">
 					<left>12</left>
@@ -234,6 +235,12 @@
 				</control>
 			</focusedlayout>
 		</control>
+		<include content="L_ScrollBar">
+			<param name="id" value="60" />
+			<param name="left" value="1060" />
+			<param name="top" value="184" />
+			<param name="height" value="784" />
+		</include>
 		<control type="group">
 			<left>1104</left>
 			<top>180</top>

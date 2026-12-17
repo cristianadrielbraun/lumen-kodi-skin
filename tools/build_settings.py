@@ -100,7 +100,7 @@ STRINGS = {
     'Off hides the Downloads tab and every download option. Files already downloaded stay.': 31949,
     'Subtitles': 31950,
     'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.': 31951,
-    'Subtitle language': 31952,
+    'Preferred language': 31952,
     "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
     'Spain': 31954, 'Latin American': 31955,
     'Keep free space': 31956,
@@ -145,16 +145,16 @@ STRINGS = {
     'Subtitle sites': 31724,
     'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.': 31725,
     'Check sources ahead': 31722,
-    'Built-in subtitle languages': 31853,
+    'Show if files have subtitles in': 31853,
     'Check built-in subtitles': 31856,
     'Check audio tracks': 31786,
-    "The audio tracks inside the file: a pill in each source for each of the audio languages below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown.": 31787,
+    "The audio tracks inside the file: a pill in each source for each language chosen below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown.": 31787,
     "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead.": 31857,
-    'The languages checked among the subtitles inside each file, up to three: every source gets a pill for each, solid when the file has them. Separate from Subtitle language, the one Lumen turns on and downloads.': 31854,
-    'Same as Subtitle language': 31855,
-    'Audio languages': 31788,
-    "The languages checked among the audio tracks inside each file, up to three: every source gets a pill for each, solid when the file has it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed.": 31789,
-    'Original language': 31790,
+    'Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads.': 31854,
+    'Same as Subtitles > Preferred language': 31855,
+    'Show if files have audio in': 31788,
+    "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed.": 31789,
+    "Each title's original language": 31790,
     "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down.": 31723,
     'Warn when the original audio is missing': 31720,
     "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.": 31721,
@@ -317,13 +317,13 @@ CATS = [
  (9, 'Sources', None, [
   (819, 'toggle', 'Check built-in subtitles', "The subtitles that come inside the file, not the ones from subtitle sites. When you rest on a cached source in the source list, Lumen opens the file and reads its tracks: a pill for each language you check. With this and Check audio tracks off, the list doesn't look inside files, nor check sources ahead.",
      dict(name='lumen_srcsubs_off', invert=True)),
-  (818, 'action', 'Built-in subtitle languages', 'The languages checked among the subtitles inside each file, up to three: every source gets a pill for each, solid when the file has them. Separate from Subtitle language, the one Lumen turns on and downloads.',
-     dict(onclick=PLUGIN % 'subs_look', enable='!Skin.HasSetting(lumen_srcsubs_off)', label2=[('String.IsEmpty(Skin.String(lumen_subs_look_label))', loc('Same as Subtitle language')),
+  (818, 'action', 'Show if files have subtitles in', 'Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads.',
+     dict(onclick=PLUGIN % 'subs_look', enable='!Skin.HasSetting(lumen_srcsubs_off)', label2=[('String.IsEmpty(Skin.String(lumen_subs_look_label))', loc('Same as Subtitles > Preferred language')),
                                                  ('!String.IsEmpty(Skin.String(lumen_subs_look_label))', '$INFO[Skin.String(lumen_subs_look_label)]')])),
-  (823, 'toggle', 'Check audio tracks', "The audio tracks inside the file: a pill in each source for each of the audio languages below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown.",
+  (823, 'toggle', 'Check audio tracks', "The audio tracks inside the file: a pill in each source for each language chosen below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown.",
      dict(name='lumen_srcaudio_off', invert=True)),
-  (824, 'action', 'Audio languages', "The languages checked among the audio tracks inside each file, up to three: every source gets a pill for each, solid when the file has it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed.",
-     dict(onclick=PLUGIN % 'audio_look', enable='!Skin.HasSetting(lumen_srcaudio_off)', label2=[('String.IsEmpty(Skin.String(lumen_audio_look_label))', loc('Original language')),
+  (824, 'action', 'Show if files have audio in', "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed.",
+     dict(onclick=PLUGIN % 'audio_look', enable='!Skin.HasSetting(lumen_srcaudio_off)', label2=[('String.IsEmpty(Skin.String(lumen_audio_look_label))', loc("Each title's original language")),
                                                 ('!String.IsEmpty(Skin.String(lumen_audio_look_label))', '$INFO[Skin.String(lumen_audio_look_label)]')])),
   (856, 'toggle', 'Check sources ahead', "When a title's page opens, and while an episode plays for the next one, POV searches out of sight and Lumen checks the top sources: the source list opens knowing their subtitles and audio languages. Off in Lite mode: the searches would slow a weak device down.",
      dict(name='lumen_precheck_off', invert=True, lite=True, enable='!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)')),
@@ -331,7 +331,7 @@ CATS = [
      dict(name='lumen_buffer_off', invert=True)),
  ]),
  (6, 'Subtitles', None, [
-  (843, 'action', 'Subtitle language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
+  (843, 'action', 'Preferred language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
   (857, 'action', 'Subtitle sites', 'Where Lumen looks for subtitles online: OpenSubtitles (without an account, or with yours plus an app key you register for Lumen), SubDL and Subsource with your API keys. The first time, the keys set in a4kSubtitles are copied.',
@@ -420,7 +420,8 @@ w('''		<control type="list" id="9000">
 			<left>%(left)d</left>
 			<top>%(top)d</top>
 			<width>%(width)d</width>
-			<height>640</height>
+			<height>720</height>
+			<pagecontrol>61</pagecontrol>
 			<onright>10000</onright>
 			<onleft>10000</onleft>
 			<onup>9000</onup>
@@ -440,6 +441,10 @@ for cid, name, vis, _ in CATS:
     w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, loc(name), '<visible>%s</visible>' % escape(vis) if vis else ''))
 w('''			</content>
 		</control>''')
+# a bar beside a list that has more than it shows (L_ScrollBar: hidden while all of it fits): the categories', in the
+# gap between the cards; the rows' (one for every page), right of their card, where Kodi's settings pages have theirs
+w('\t\t<include content="L_ScrollBar"><param name="id" value="61" /><param name="left" value="508" /><param name="top" value="170" /><param name="height" value="712" /></include>')
+w('\t\t<include content="L_ScrollBar"><param name="id" value="60" /><param name="left" value="1872" /><param name="top" value="166" /><param name="height" value="584" /></include>')
 ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left>' % ROWS)
@@ -447,7 +452,7 @@ helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap>' % ROWS)
+    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap><pagecontrol>60</pagecontrol>' % ROWS)
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     w('\t\t\t\t<include>L_SwapIn</include>')

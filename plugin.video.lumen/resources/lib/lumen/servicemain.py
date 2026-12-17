@@ -379,7 +379,7 @@ class Service(xbmc.Monitor):
 					upnext.pov_skip_sync()
 				except Exception as e:
 					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
-			try:  # the settings page's Subtitle language, and the language chips' code (ES, EN...)
+			try:  # the settings page's Preferred language, and the language chips' code (ES, EN...)
 				from lumen import sublang
 				sublang.publish()
 				if xbmc.getCondVisibility('Window.IsActive(skinsettings)'):  # Settings > Subtitles > Subtitle sites

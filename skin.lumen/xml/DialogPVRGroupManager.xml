@@ -27,6 +27,7 @@
 			<onright>12</onright>
 			<ondown>9001</ondown>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<pagecontrol>60</pagecontrol>
 			<itemlayout height="76" width="552">
 				<control type="label">
 					<left>28</left>
@@ -89,6 +90,7 @@
 			<onright>11</onright>
 			<ondown>9001</ondown>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<pagecontrol>59</pagecontrol>
 			<itemlayout height="76" width="552">
 				<control type="label">
 					<left>12</left>
@@ -211,6 +213,7 @@
 			<onright>13</onright>
 			<ondown>9001</ondown>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<pagecontrol>58</pagecontrol>
 			<itemlayout height="76" width="552">
 				<control type="label">
 					<left>12</left>
@@ -323,6 +326,24 @@
 				</control>
 			</focusedlayout>
 		</control>
+		<include content="L_ScrollBar">
+			<param name="id" value="60" />
+			<param name="left" value="654" />
+			<param name="top" value="256" />
+			<param name="height" value="676" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="59" />
+			<param name="left" value="1258" />
+			<param name="top" value="256" />
+			<param name="height" value="676" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="58" />
+			<param name="left" value="1862" />
+			<param name="top" value="256" />
+			<param name="height" value="676" />
+		</include>
 		<control type="label">
 			<left>108</left>
 			<top>188</top>

@@ -105,6 +105,7 @@
 			<height>784</height>
 			<orientation>vertical</orientation>
 			<onleft>9000</onleft>
+			<pagecontrol>60</pagecontrol>
 			<scrolltime tween="cubic" easing="out">200</scrolltime>
 			<itemlayout height="112" width="1260">
 				<control type="group">
@@ -281,5 +282,10 @@
 				</control>
 			</focusedlayout>
 		</control>
+		<include content="L_ScrollBar">
+			<param name="left" value="1872" />
+			<param name="top" value="164" />
+			<param name="height" value="776" />
+		</include>
 	</controls>
 </window>

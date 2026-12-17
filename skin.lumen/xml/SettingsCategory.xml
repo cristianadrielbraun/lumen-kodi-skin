@@ -49,7 +49,14 @@
 			<onright>5</onright>
 			<ondown>20</ondown>
 			<onup>3</onup>
+			<pagecontrol>61</pagecontrol>
 		</control>
+		<include content="L_ScrollBar">
+			<param name="id" value="61" />
+			<param name="left" value="508" />
+			<param name="top" value="170" />
+			<param name="height" value="632" />
+		</include>
 		<control type="button" id="20">
 			<left>80</left>
 			<top>850</top>

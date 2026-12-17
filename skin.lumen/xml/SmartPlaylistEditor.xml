@@ -109,6 +109,7 @@
 				<onleft>9000</onleft>
 				<ondown>9002</ondown>
 				<scrolltime>200</scrolltime>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="76" width="700">
 					<control type="label">
 						<left>28</left>
@@ -422,6 +423,12 @@
 					<visible>Control.IsEnabled(14)</visible>
 				</control>
 			</control>
+			<include content="L_ScrollBar">
+				<param name="id" value="60" />
+				<param name="left" value="1452" />
+				<param name="top" value="114" />
+				<param name="height" value="524" />
+			</include>
 			<control type="grouplist" id="9001">
 				<left>40</left>
 				<top>756</top>

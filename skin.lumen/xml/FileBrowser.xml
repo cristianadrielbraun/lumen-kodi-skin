@@ -43,6 +43,7 @@
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onright>9001</onright>
 				<onleft>9001</onleft>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="76" width="988">
 					<control type="image">
 						<left>20</left>
@@ -235,6 +236,7 @@
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onright>9001</onright>
 				<onleft>9001</onleft>
+				<pagecontrol>61</pagecontrol>
 				<itemlayout height="240" width="247">
 					<control type="image">
 						<left>12</left>
@@ -343,6 +345,24 @@
 					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[119]</label>
 				</control>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(450)</visible>
+				<include content="L_ScrollBar">
+					<param name="id" value="60" />
+					<param name="left" value="1054" />
+					<param name="top" value="176" />
+					<param name="height" value="600" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(451)</visible>
+				<include content="L_ScrollBar">
+					<param name="id" value="61" />
+					<param name="left" value="1054" />
+					<param name="top" value="176" />
+					<param name="height" value="592" />
+				</include>
 			</control>
 		</control>
 	</controls>

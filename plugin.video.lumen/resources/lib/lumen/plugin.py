@@ -317,13 +317,13 @@ def run(argv):
 	if action == 'subsites':  # Settings > Subtitles > Subtitle sites
 		from lumen import subsites
 		return subsites.settings()
-	if action == 'subs_lang':  # Settings > Subtitles > Subtitle language
+	if action == 'subs_lang':  # Settings > Subtitles > Preferred language
 		from lumen import sublang
 		return sublang.pick()
-	if action == 'subs_look':  # Settings > Sources > Built-in subtitle languages
+	if action == 'subs_look':  # Settings > Sources > Show if files have subtitles in
 		from lumen import sublang
 		return sublang.pick_look()
-	if action == 'audio_look':  # Settings > Sources > Audio languages
+	if action == 'audio_look':  # Settings > Sources > Show if files have audio in
 		from lumen import sublang
 		return sublang.pick_audio()
 	if action == 'stream_subs':

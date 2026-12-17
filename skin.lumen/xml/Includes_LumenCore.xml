@@ -317,9 +317,9 @@
 				<top>$PARAM[top]</top>
 				<width>8</width>
 				<height>$PARAM[height]</height>
-				<texturesliderbackground border="4" colordiffuse="lumen_soft">lumen/bar.png</texturesliderbackground>
-				<texturesliderbar border="4" colordiffuse="lumen_disabled">lumen/bar.png</texturesliderbar>
-				<texturesliderbarfocus border="4" colordiffuse="lumen_focus">lumen/bar.png</texturesliderbarfocus>
+				<texturesliderbackground border="0,4,0,4" colordiffuse="lumen_soft">lumen/scrollbar.png</texturesliderbackground>
+				<texturesliderbar border="0,4,0,4" colordiffuse="lumen_disabled">lumen/scrollbar.png</texturesliderbar>
+				<texturesliderbarfocus border="0,4,0,4" colordiffuse="lumen_focus">lumen/scrollbar.png</texturesliderbarfocus>
 				<orientation>vertical</orientation>
 				<showonepage>false</showonepage>
 			</control>

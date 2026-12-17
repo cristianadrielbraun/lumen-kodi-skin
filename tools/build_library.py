@@ -560,7 +560,8 @@ def dialog_pvr_channel_manager():
 		                 'String.IsEqual(ListItem.Property(ParentalLocked),true)'))
 		return out
 	channels = control('list', *box(80, 180, LW, RH * 9), E('orientation', 'vertical'), E('onright', 7),
-	                   E('ondown', 9001), E('scrolltime', 200, tween='cubic', easing='out'), *focus_rows(20, LW, RH, row), id=20)
+	                   E('ondown', 9001), E('scrolltime', 200, tween='cubic', easing='out'), E('pagecontrol', 60),
+	                   *focus_rows(20, LW, RH, row), id=20)
 	RX, RWD = 80 + LW + 64, 1840 - (80 + LW + 64)
 	logo = control('group', *box(RX, 180, RWD, 200),
 	               image(0, 0, 200, 200, 'lumen/card14.png', '14FFFFFF', '14'),
@@ -578,7 +579,7 @@ def dialog_pvr_channel_manager():
 	                                        pill_button(34, '$VAR[L_PVROtherKind]'),
 	                                        pill_button(4, '$LOCALIZE[186]'), pill_button(5, '$LOCALIZE[14070]', ENABLED % 5),
 	                                        pill_button(6, '$LOCALIZE[222]')], E('onup', 20), align='left')
-	return page(channels, logo, settings, foot, title='$LOCALIZE[19199]  ·  $VAR[L_PVRKind]', default=20, kind='dialog')
+	return page(channels, use('L_ScrollBar', id='60', left=str(80 + LW + 20), top='184', height=str(RH * 9 - 8)), logo, settings, foot, title='$LOCALIZE[19199]  ·  $VAR[L_PVRKind]', default=20, kind='dialog')
 
 
 def dialog_pvr_group_manager():
@@ -603,7 +604,7 @@ def dialog_pvr_group_manager():
 
 	def column(list_id, x, content, left, right):
 		return control('list', *box(x, 252, CW, RH * 9), E('orientation', 'vertical'), E('onleft', left), E('onright', right),
-		               E('ondown', 9001), E('scrolltime', 200, tween='cubic', easing='out'),
+		               E('ondown', 9001), E('scrolltime', 200, tween='cubic', easing='out'), E('pagecontrol', 47 + list_id),
 		               *focus_rows(list_id, CW, RH, content), id=list_id)
 	titles = [label(cols[0] + 28, 188, CW - 28, 48, 'L_Meta', 'lumen_text_dim', '$VAR[L_PVRGroupsTitle]'),
 	          label(cols[1] + 28, 188, CW - 28, 48, 'L_Meta', 'lumen_text_dim', None, 22),
@@ -613,8 +614,10 @@ def dialog_pvr_group_manager():
 	                                        pill_button(27, '$LOCALIZE[118]'), pill_button(28, '$LOCALIZE[117]', ENABLED % 28),
 	                                        pill_button(35, '$LOCALIZE[20019]'), pill_button(34, '$VAR[L_PVROtherKind]'),
 	                                        pill_button(29, '$LOCALIZE[186]')], E('onup', 13), align='left')
+	bars = [use('L_ScrollBar', id=str(47 + lid), left=str(x + CW + 22), top='256', height=str(RH * 9 - 8))
+	        for lid, x in ((13, cols[0]), (12, cols[1]), (11, cols[2]))]
 	return page(column(13, cols[0], group_row, 11, 12), column(12, cols[1], row, 13, 11), column(11, cols[2], row, 12, 13),
-	            *titles, foot, title='$LOCALIZE[19048]  ·  $VAR[L_PVRKind]', default=13, kind='dialog')
+	            *bars, *titles, foot, title='$LOCALIZE[19048]  ·  $VAR[L_PVRKind]', default=13, kind='dialog')
 
 
 def toggle_row_pill(id, text):

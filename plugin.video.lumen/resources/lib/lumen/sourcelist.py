@@ -14,8 +14,8 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
     page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
     (probe.py): the row's second line becomes pills, one per language looked for among the subtitles inside (up to
-    three, sublang.look_langs(): Lumen settings > Sources > Built-in subtitle languages; by default the subtitle
-    language), then one per audio language (sublang.audio_langs(): Audio languages; by default the title's original
+    three, sublang.look_langs(): Lumen settings > Sources > Show if files have subtitles in; by default the subtitle
+    language), then one per audio language (sublang.audio_langs(): Show if files have audio in; by default the title's original
     language), and the panel has a section for each. A check keeps the file's tracks, so changing those languages
     needs no new checks. The resolved link is kept,
     so Play starts at once. Checks never store the torrent in the debrid cloud (POV's "store torrent" setting is
@@ -598,9 +598,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		if str(row['item'].get('url', '')).startswith('magnet'):
 			options.append((t('Add to your debrid cloud'), 'cloud'))
 		if self.subs_on:
-			options.append((t('Built-in subtitle languages'), 'look'))
+			options.append((t('Show if files have subtitles in…'), 'look'))
 		if self.audio_on:
-			options.append((t('Audio languages'), 'alook'))
+			options.append((t('Show if files have audio in…'), 'alook'))
 		if not options:
 			return
 		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])
@@ -629,7 +629,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
 
 	def _change_look(self, audio=False):
-		"""More > Built-in subtitle languages / Audio languages: the same settings as Lumen settings'; the rows show them
+		"""More > Show if files have subtitles in / audio in: the same settings as Lumen settings'; the rows show them
 		at once from what their checks kept (older checks, which kept one language's answer, are checked again when
 		rested on)."""
 		from lumen import sublang

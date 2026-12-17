@@ -387,7 +387,7 @@ ES = {
 	'Basque': 'Euskera',
 	'Galician': 'Gallego',
 	'Unknown': 'Desconocido',
-	# the rest of Kodi's languages (Settings > Subtitles > Subtitle language)
+	# the rest of Kodi's languages (Settings > Subtitles > Preferred language)
 	'Spanish (Latin America)': 'Español (Latinoamérica)', 'Spanish (Spain)': 'Español (España)',
 	'Spanish (Mexico)': 'Español (México)', 'Portuguese (Brazil)': 'Portugués (Brasil)',
 	'Chinese (Simplified)': 'Chino (simplificado)', 'Chinese (Traditional)': 'Chino (tradicional)',
@@ -483,9 +483,9 @@ ES = {
 	'Only %s MDBList calls left, kept for POV, until %s.': 'Quedan %s llamadas a MDBList, para POV, hasta las %s.',
 	'Lists not updated': 'Listas sin actualizar',
 	'Not synced': 'Sin sincronizar',
-	'Same as Subtitle language': 'Igual que Idioma de subtítulos',
-	'Built-in subtitle languages (up to %d)': 'Idiomas de subtítulos incluidos (hasta %d)',
-	'Built-in subtitle languages': 'Idiomas de subtítulos incluidos',
+	'Subtitles > Preferred language: %s': 'Subtítulos > Idioma preferido: %s',
+	'Show if files have subtitles in (up to %d)': 'Mostrar si los archivos tienen subtítulos en (hasta %d)',
+	'Show if files have subtitles in…': 'Mostrar si los archivos tienen subtítulos en…',
 	'Up to %d languages': 'Hasta %d idiomas',
 	'Only forced subtitles': 'Solo subtítulos forzados',
 	'No subtitles in your languages': 'Sin subtítulos en tus idiomas',
@@ -551,8 +551,9 @@ ES = {
 	'Didn\'t work a moment ago': 'No funcionó hace un momento',
 	'the debrid service': 'el servicio de debrid',
 
-	# ---- sublang.py: Settings > Subtitles > Subtitle language -------------------------------------------------------
+	# ---- sublang.py: Settings > Subtitles > Preferred language -------------------------------------------------------
 	'Subtitle language': 'Idioma de subtítulos',
+	'Preferred language': 'Idioma preferido',
 	"Follow Kodi's setting": 'Seguir el ajuste de Kodi',
 	"Kodi's setting": 'Ajuste de Kodi',
 	'None': 'Ninguno',
@@ -613,9 +614,9 @@ ES = {
 	'Reading the file…': 'Leyendo el archivo…',
 	"Didn't work": 'No funcionó',
 	'Same release': 'Misma versión',
-	'Audio languages': 'Idiomas de audio',
+	'Show if files have audio in…': 'Mostrar si los archivos tienen audio en…',
 	"Each title's original language": 'El idioma original de cada título',
-	'Audio languages (up to %d)': 'Idiomas de audio (hasta %d)',
+	'Show if files have audio in (up to %d)': 'Mostrar si los archivos tienen audio en (hasta %d)',
 	'No audio in %s': 'Sin audio en %s',
 	'No audio in your languages': 'Sin audio en tus idiomas',
 }

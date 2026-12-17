@@ -1,4 +1,4 @@
-"""The language of Lumen's subtitles (Settings > Subtitles > Subtitle language).
+"""The language of Lumen's subtitles (Settings > Subtitles > Preferred language).
 
 One language for everything Lumen does with subtitles: the track it turns on at the start of playback (tracks.py), the
 search online for streams (streamsubs.py), the subtitles fetched for downloads (subs.py), the source list's check of
@@ -515,20 +515,20 @@ def look_label():
 	keys = look_keys()
 	if keys == [SUBS]:
 		return ''
-	return ', '.join(t('Subtitle language') if key == SUBS else shown(lang) for key, lang in _look_pairs(keys)[:LOOK_MAX])
+	return ', '.join(t('Preferred language') if key == SUBS else shown(lang) for key, lang in _look_pairs(keys)[:LOOK_MAX])
 
 
 def pick_look():
-	"""action=subs_look (Lumen settings > Sources > Built-in subtitle languages, and the source list's More menu): up to
+	"""action=subs_look (Lumen settings > Sources > Show if files have subtitles in, and the source list's More menu): up to
 	LOOK_MAX languages. True when it changed."""
 	import xbmcgui
 	from lumen.lang import t
 	now = current()
-	opts = [(SUBS, '%s (%s)' % (t('Same as Subtitle language'), shown(now) if now else t('None')))]
+	opts = [(SUBS, t('Subtitles > Preferred language: %s') % (shown(now) if now else t('None')))]
 	opts += [o for o in options() if o[0] != KODI]
 	keys = [k for k, _ in opts]
 	before = look_keys()
-	chosen = xbmcgui.Dialog().multiselect(t('Built-in subtitle languages (up to %d)') % LOOK_MAX, [l for _, l in opts],
+	chosen = xbmcgui.Dialog().multiselect(t('Show if files have subtitles in (up to %d)') % LOOK_MAX, [l for _, l in opts],
 	                                      preselect=[keys.index(k) for k in before if k in keys])
 	if chosen is None:
 		return False
@@ -607,14 +607,14 @@ def audio_label():
 
 
 def pick_audio():
-	"""action=audio_look (Lumen settings > Sources > Audio languages, and the source list's More menu): up to LOOK_MAX
+	"""action=audio_look (Lumen settings > Sources > Show if files have audio in, and the source list's More menu): up to LOOK_MAX
 	languages. True when it changed."""
 	import xbmcgui
 	from lumen.lang import t
 	opts = [(ORIGINAL, t("Each title's original language"))] + [o for o in options() if o[0] != KODI]
 	keys = [k for k, _ in opts]
 	before = audio_keys()
-	chosen = xbmcgui.Dialog().multiselect(t('Audio languages (up to %d)') % LOOK_MAX, [l for _, l in opts],
+	chosen = xbmcgui.Dialog().multiselect(t('Show if files have audio in (up to %d)') % LOOK_MAX, [l for _, l in opts],
 	                                      preselect=[keys.index(k) for k in before if k in keys])
 	if chosen is None:
 		return False
@@ -662,13 +662,13 @@ def show_code():
 
 
 def pick():
-	"""action=subs_lang: the settings page's Subtitle language row."""
+	"""action=subs_lang: the settings page's Preferred language row."""
 	import xbmcgui
 	from lumen.lang import t
 	opts = options()
 	value = setting()
 	keys = [k for k, _ in opts]
-	chosen = xbmcgui.Dialog().select(t('Subtitle language'), [l for _, l in opts], preselect=keys.index(value) if value in keys else 1)
+	chosen = xbmcgui.Dialog().select(t('Preferred language'), [l for _, l in opts], preselect=keys.index(value) if value in keys else 1)
 	if chosen < 0:
 		return
 	_set(SETTING, keys[chosen])

@@ -1,5 +1,5 @@
 """Subtitles for downloaded files, fetched once the file is on disk (action=subs&id=<job id>), in the subtitle language
-(sublang.py: Settings > Subtitles > Subtitle language).
+(sublang.py: Settings > Subtitles > Preferred language).
 
 Searches Lumen's subtitle sites (subsites.py: OpenSubtitles, SubDL, Subsource) by the file's IMDb id, season and
 episode, and OpenSubtitles' hash of the file (exact-file matches). OpenSubtitles with your account goes through

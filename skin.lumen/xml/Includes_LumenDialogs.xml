@@ -188,6 +188,7 @@
 				<onup>3</onup>
 				<ondown condition="Control.IsVisible(5) | Control.IsVisible(8) | [Integer.IsEqual(Container(3).NumItems,0) + Integer.IsEqual(Container(6).NumItems,0)]">9001</ondown>
 				<ondown>3</ondown>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="72" width="944">
 					<control type="label">
 						<left>28</left>
@@ -469,6 +470,7 @@
 				<onup>6</onup>
 				<ondown condition="Control.IsVisible(5) | Control.IsVisible(8) | [Integer.IsEqual(Container(3).NumItems,0) + Integer.IsEqual(Container(6).NumItems,0)]">9001</ondown>
 				<ondown>6</ondown>
+				<pagecontrol>61</pagecontrol>
 				<itemlayout height="104" width="944">
 					<control type="image">
 						<left>16</left>
@@ -802,6 +804,24 @@
 					</control>
 				</focusedlayout>
 			</control>
+			<control type="group">
+				<visible>Control.IsVisible(3)</visible>
+				<include content="L_ScrollBar">
+					<param name="id" value="60" />
+					<param name="left" value="1006" />
+					<param name="top" value="120" />
+					<param name="height" value="568" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(6)</visible>
+				<include content="L_ScrollBar">
+					<param name="id" value="61" />
+					<param name="left" value="1006" />
+					<param name="top" value="120" />
+					<param name="height" value="616" />
+				</include>
+			</control>
 		</control>
 	</include>
 	<include name="L_SelectGear">
@@ -906,6 +926,7 @@
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onup>3</onup>
 				<ondown>3</ondown>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="76" width="624">
 					<control type="image">
 						<left>22</left>
@@ -1089,6 +1110,12 @@
 					</control>
 				</focusedlayout>
 			</control>
+			<include content="L_ScrollBar">
+				<param name="id" value="60" />
+				<param name="left" value="658" />
+				<param name="top" value="120" />
+				<param name="height" value="752" />
+			</include>
 		</control>
 	</include>
 	<include name="L_SelectGameVideo">
@@ -1224,6 +1251,7 @@
 				<onleft>9002</onleft>
 				<onup>3</onup>
 				<ondown>3</ondown>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="104" width="860">
 					<control type="image">
 						<left>16</left>
@@ -1557,6 +1585,12 @@
 					</control>
 				</focusedlayout>
 			</control>
+			<include content="L_ScrollBar">
+				<param name="id" value="60" />
+				<param name="left" value="920" />
+				<param name="top" value="120" />
+				<param name="height" value="616" />
+			</include>
 			<control type="image" id="10824">
 				<left>960</left>
 				<top>120</top>

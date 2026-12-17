@@ -48,6 +48,7 @@
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onup>9001</onup>
 				<ondown>9001</ondown>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="120" width="120">
 					<control type="image">
 						<left>16</left>
@@ -74,6 +75,12 @@
 					</control>
 				</focusedlayout>
 			</control>
+			<include content="L_ScrollBar">
+				<param name="id" value="60" />
+				<param name="left" value="1272" />
+				<param name="top" value="120" />
+				<param name="height" value="592" />
+			</include>
 			<control type="label">
 				<left>56</left>
 				<top>732</top>

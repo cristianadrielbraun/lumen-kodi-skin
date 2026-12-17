@@ -560,8 +560,8 @@ msgstr "Buscar subtítulos en tu idioma de subtítulos cuando termina una descar
 
 #: /xml/SkinSettings.xml
 msgctxt "#31952"
-msgid "Subtitle language"
-msgstr "Idioma de subtítulos"
+msgid "Preferred language"
+msgstr "Idioma preferido"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
@@ -1154,18 +1154,18 @@ msgstr "Llamadas a MDBList hoy, de Lumen y de POV juntas: el cupo diario de tu c
 
 #: /xml/SkinSettings.xml
 msgctxt "#31853"
-msgid "Built-in subtitle languages"
-msgstr "Idiomas de subtítulos incluidos"
+msgid "Show if files have subtitles in"
+msgstr "Mostrar si los archivos tienen subtítulos en"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31854"
-msgid "The languages checked among the subtitles inside each file, up to three: every source gets a pill for each, solid when the file has them. Separate from Subtitle language, the one Lumen turns on and downloads."
-msgstr "Los idiomas que se revisan entre los subtítulos que trae cada archivo, hasta tres: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo los tiene. Aparte de Idioma de subtítulos, el que Lumen activa y descarga."
+msgid "Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads."
+msgstr "Hasta tres idiomas a confirmar entre los subtítulos que vienen dentro de cada archivo. No se descarga nada: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene subtítulos en él. Por defecto, el Idioma preferido de la sección Subtítulos, el que Lumen activa y descarga."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31855"
-msgid "Same as Subtitle language"
-msgstr "Igual que Idioma de subtítulos"
+msgid "Same as Subtitles > Preferred language"
+msgstr "Igual que Subtítulos > Idioma preferido"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31856"
@@ -1184,20 +1184,20 @@ msgstr "Revisar pistas de audio"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31787"
-msgid "The audio tracks inside the file: a pill in each source for each of the audio languages below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown."
-msgstr "Las pistas de audio que trae el archivo: una etiqueta en cada fuente por cada idioma de audio de abajo, y las pistas del archivo en el panel (inglés 5.1, español (latino) 2.0...). Se leen en la misma revisión del archivo que los subtítulos incluidos. Desactivado: no se muestran."
+msgid "The audio tracks inside the file: a pill in each source for each language chosen below, and the file's tracks in the panel (English 5.1, Spanish (Latino) 2.0...). Read in the same look inside the file as the built-in subtitles. Off: not shown."
+msgstr "Las pistas de audio que trae el archivo: una etiqueta en cada fuente por cada idioma elegido abajo, y las pistas del archivo en el panel (inglés 5.1, español (latino) 2.0...). Se leen en la misma revisión del archivo que los subtítulos incluidos. Desactivado: no se muestran."
 
 msgctxt "#31788"
-msgid "Audio languages"
-msgstr "Idiomas de audio"
+msgid "Show if files have audio in"
+msgstr "Mostrar si los archivos tienen audio en"
 
 msgctxt "#31789"
-msgid "The languages checked among the audio tracks inside each file, up to three: every source gets a pill for each, solid when the file has it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed."
-msgstr "Los idiomas que se buscan entre las pistas de audio de cada archivo, hasta tres: cada fuente lleva una etiqueta por cada uno, rellena cuando el archivo lo tiene. Por defecto, el idioma original de cada título (según TMDb): ves de un vistazo qué archivos conservan el audio original y cuáles están doblados."
+msgid "Up to three languages to confirm among the audio tracks inside each file. It only shows, it doesn't change what plays: every source gets a pill per language, solid when the file has audio in it. By default each title's original language (from TMDb): you see at once which files keep the original audio and which are dubbed."
+msgstr "Hasta tres idiomas a confirmar entre las pistas de audio de cada archivo. Solo se muestra, no cambia lo que se reproduce: cada fuente lleva una etiqueta por idioma, rellena cuando el archivo tiene audio en él. Por defecto, el idioma original de cada título (según TMDb): ves de un vistazo qué archivos conservan el audio original y cuáles están doblados."
 
 msgctxt "#31790"
-msgid "Original language"
-msgstr "Idioma original"
+msgid "Each title's original language"
+msgstr "El idioma original de cada título"
 
 msgctxt "#31791"
 msgid "BUILT-IN SUBTITLES"

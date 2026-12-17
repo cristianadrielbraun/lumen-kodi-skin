@@ -322,7 +322,7 @@ def smart_playlist_editor():
 	                   row(25, '$LOCALIZE[16102]', vis('!String.IsEmpty(Control.GetLabel(25).index(1))')), id=9000)
 	RX, RW = 40 + LW + 40, W - LW - 120
 	rules = control('list', *box(RX, 110, RW, 76 * 7), E('orientation', 'vertical'), E('onleft', 9000),
-	                E('ondown', 9002), E('scrolltime', 200), *rows(10, RW, 76, 'plain'), id=10)
+	                E('ondown', 9002), E('scrolltime', 200), E('pagecontrol', 60), *rows(10, RW, 76, 'plain'), id=10)
 	rule_buttons = buttons_row(9002, RX, 110 + 76 * 7 + 16, RW, [pill_button(15, '$LOCALIZE[21435]', ENABLED % 15),
 	                                                              pill_button(14, '$LOCALIZE[1210]', ENABLED % 14)],
 	                           E('onup', 10), E('onleft', 9000), E('ondown', 9001), align='left')
@@ -331,7 +331,7 @@ def smart_playlist_editor():
 	           control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                   heading(48, 40, W - 96, 2),
 	                   label(RX, 72, RW, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[21422]'),
-	                   settings, rules, rule_buttons,
+	                   settings, rules, rule_buttons, use('L_ScrollBar', id='60', left=str(RX + RW + 12), top='114', height=str(76 * 7 - 8)),
 	                   buttons_row(9001, 40, H - 104, W - 80, [pill_button(20, '$LOCALIZE[186]'), pill_button(21, '$LOCALIZE[222]')],
 	                               E('onup', 9000)))),
 	         type='dialog')
@@ -448,7 +448,8 @@ def dialog_video_manager():
 	         E('controls', E('include', 'L_Dim'),
 	           control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                   heading(48, 40, W - 96, 2),
-	                   row_list(50, 40, 110, LW, 112, 6, 'detailed', E('onright', 9000)), col)),
+	                   row_list(50, 40, 110, LW, 112, 6, 'detailed', E('onright', 9000), E('pagecontrol', 60)), col,
+	                   use('L_ScrollBar', id='60', left=str(40 + LW + 16), top='114', height=str(6 * 112 - 8)))),
 	         type='dialog')
 
 

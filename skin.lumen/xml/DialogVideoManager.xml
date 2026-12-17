@@ -32,6 +32,7 @@
 				<orientation>vertical</orientation>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
 				<onright>9000</onright>
+				<pagecontrol>60</pagecontrol>
 				<itemlayout height="112" width="980">
 					<control type="image">
 						<left>16</left>
@@ -514,6 +515,12 @@
 					<onleft>50</onleft>
 				</control>
 			</control>
+			<include content="L_ScrollBar">
+				<param name="id" value="60" />
+				<param name="left" value="1036" />
+				<param name="top" value="114" />
+				<param name="height" value="664" />
+			</include>
 		</control>
 	</controls>
 </window>

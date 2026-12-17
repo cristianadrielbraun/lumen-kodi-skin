@@ -1041,12 +1041,16 @@
 		</control>
 
 		<!-- Left: show seasons and Movies -->
+		<!-- more than fits: a bar beside each list (L_ScrollBar hides while all of it fits) -->
+		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
 		<control type="list" id="1160">
 			<left>60</left>
 			<top>280</top>
 			<width>660</width>
 			<height>780</height>
 			<orientation>vertical</orientation>
+			<pagecontrol>1168</pagecontrol>
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onright>1162</onright>
 			<onback>SetFocus(9004)</onback>
@@ -1170,6 +1174,7 @@
 			<width>1140</width>
 			<height>780</height>
 			<orientation>vertical</orientation>
+			<pagecontrol>1169</pagecontrol>
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onleft>1160</onleft>
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>

@@ -570,6 +570,7 @@ def generate(shape):
 	save(spinner(160), 'spinner.png')  # DialogBusy
 	save(rounded(132, 132, 66), 'disc132.png')  # DialogBusy backing
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
+	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
 	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
 	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(8, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')

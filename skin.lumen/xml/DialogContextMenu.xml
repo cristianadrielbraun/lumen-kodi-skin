@@ -21,7 +21,14 @@
 			<itemgap>4</itemgap>
 			<onup>996</onup>
 			<ondown>996</ondown>
+			<pagecontrol>60</pagecontrol>
 		</control>
+		<include content="L_ScrollBar">
+			<param name="id" value="60" />
+			<param name="left" value="588" />
+			<param name="top" value="20" />
+			<param name="height" value="752" />
+		</include>
 		<control type="button" id="1000">
 			<left>16</left>
 			<top>16</top>
