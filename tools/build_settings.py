@@ -78,6 +78,10 @@ STRINGS = {
     'hours': 31937,
     'Sync watch history to MDBList': 31938,
     'MDBList account': 31907,
+    'TMDb key': 31961,
+    "Optional. Lumen gets titles, plots and pictures from TMDb with POV's shared key, and keeps working with it if you leave this alone. Add your own free key only if the shared one is ever busy or stops working: themoviedb.org > Settings > API, the API key.": 31999,
+    "POV's shared key": 31849,
+    'Your own key': 31850,
     "Most rows come from your MDBList lists, through POV's sign-in. OK opens POV's My Services: choose MDBList there and enter the code it shows on mdblist.com.": 31908,
     'Signed in': 31909,
     'Not signed in': 31960,
@@ -226,6 +230,9 @@ CATS = [
      dict(name='lumen_original_titles')),
   (865, 'toggle', 'Translated title below', "With original titles on: the title in the metadata language too, in smaller text under the title logo, when it reads differently (Le Fabuleux Destin d'Amélie Poulain, then Amélie).",
      dict(name='lumen_translated_titles', visible='Skin.HasSetting(lumen_original_titles)')),
+  (874, 'action', 'TMDb key', "Optional. Lumen gets titles, plots and pictures from TMDb with POV's shared key, and keeps working with it if you leave this alone. Add your own free key only if the shared one is ever busy or stops working: themoviedb.org > Settings > API, the API key.",
+     dict(onclick=PLUGIN % 'tmdb_key', label2=[('Skin.HasSetting(lumen_tmdb_own)', loc('Your own key')),
+                                                ('!Skin.HasSetting(lumen_tmdb_own)', loc("POV's shared key"))])),
  ]),
  (8, 'Appearance', None, [
   (808, 'action', 'Corners', 'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.',
@@ -377,7 +384,7 @@ w('\t\t<include>L_PageClock</include>')
 # pages: build_pages.settings_category)
 w('\t\t<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>')
 w('\t\t<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>%s</label></control>' % loc('Lumen settings'))
-for c in ((64, 150, 432, 780), (528, 150, 1328, 652), (528, 826, 1328, 104)):
+for c in ((64, 150, 432, 780), (528, 150, 1328, 616), (528, 790, 1328, 140)):  # the help: three lines
     w('\t\t<include content="L_Card"><param name="left" value="%d" /><param name="top" value="%d" /><param name="width" value="%d" /><param name="height" value="%d" /></include>' % c)
 # categories: the focused one a white pill while the list has focus, a soft one while the rows do
 CAT = dict(left=80, top=166, width=400, row=80)
@@ -414,7 +421,7 @@ helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = 700 + cid * 10
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>628</height><itemgap>4</itemgap>' % ROWS)
+    w('\t\t\t\t<top>162</top><left>0</left><width>%(width)d</width><height>592</height><itemgap>4</itemgap>' % ROWS)
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
     w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
     w('\t\t\t\t<include>L_SwapIn</include>')
@@ -486,9 +493,9 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
 w('\t\t</control>')
 w('''		<include content="L_HelpText">
 			<param name="left" value="%d" />
-			<param name="top" value="846" />
+			<param name="top" value="806" />
 			<param name="width" value="%d" />
-			<param name="height" value="72" />
+			<param name="height" value="108" />
 			<param name="label" value="$VAR[LumenSettingHelp]" />
 		</include>
 	</controls>''' % (ROWS['left'] + 30, ROWS['width'] - 60))

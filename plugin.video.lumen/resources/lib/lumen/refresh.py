@@ -111,15 +111,42 @@ def prune():
 			os.remove(os.path.join(folder, name))
 
 
+TMDB_KEY = os.path.join(PROFILE, 'tmdb.json')  # your own TMDb key (Lumen settings > Metadata > TMDb key), optional
+
+
+def own_tmdb_key():
+	try:
+		with open(TMDB_KEY, encoding='utf-8') as f:
+			return (json.load(f).get('key') or '').strip()
+	except (OSError, ValueError):
+		return ''
+
+
+def set_own_tmdb_key(key):
+	"""Save your own TMDb key (readable only by Kodi's user), or remove it (key empty): back to POV's shared one."""
+	if not key:
+		try:
+			os.remove(TMDB_KEY)
+		except OSError:
+			pass
+		return
+	os.makedirs(PROFILE, exist_ok=True)
+	with open(TMDB_KEY + '.tmp', 'w', encoding='utf-8') as f:
+		json.dump({'key': key}, f)
+	os.chmod(TMDB_KEY + '.tmp', 0o600)
+	os.replace(TMDB_KEY + '.tmp', TMDB_KEY)
+
+
 def tokens():
-	"""Borrow POV's credentials. Read-only: POV owns the MDBList OAuth refresh cycle."""
+	"""Borrow POV's credentials. Read-only: POV owns the MDBList OAuth refresh cycle. TMDb: your own key when you set
+	one, else POV's shared read token."""
 	pov = xbmcaddon.Addon('plugin.video.pov')
 	mdb = pov.getSetting('mdblist.token')
 	expires = int(pov.getSetting('mdblist.expires') or 0)
 	if expires and expires < time.time():
 		log('POV MDBList token expired; waiting for POV to refresh it', xbmc.LOGWARNING)
 		mdb = ''
-	return mdb, pov.getSetting('tmdb_read_token')
+	return mdb, own_tmdb_key() or pov.getSetting('tmdb_read_token')
 
 
 def fetcher(meta=None, reserve=sources.RESERVE_USER):

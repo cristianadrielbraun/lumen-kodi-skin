@@ -11,6 +11,28 @@ from lumen import lang
 
 MDBLIST = 'https://api.mdblist.com'
 TMDB = 'https://api.themoviedb.org/3'
+
+
+def is_tmdb_api_key(key):
+	"""TMDb's short API key (32 hex characters, themoviedb.org > Settings > API), as opposed to a read access token
+	(a long JWT, sent as a Bearer header): the former goes in the query string."""
+	return bool(key) and len(key) == 32 and all(c in '0123456789abcdef' for c in key.lower())
+
+
+def tmdb_check(key):
+	"""Does TMDb accept this key (an API key or a read access token)? True, False, or None when TMDb can't be reached."""
+	url, headers = TMDB + '/configuration', {'User-Agent': UA, 'Accept': 'application/json'}
+	if is_tmdb_api_key(key):
+		url += '?api_key=' + urllib.parse.quote(key)
+	else:
+		headers['Authorization'] = 'Bearer ' + key
+	try:
+		with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as r:
+			return r.status == 200
+	except urllib.error.HTTPError as e:
+		return False if e.code in (401, 403) else None
+	except (urllib.error.URLError, OSError, ValueError):
+		return None
 IMG = 'https://image.tmdb.org/t/p/'
 POSTER, FANART, LOGO, STILL = 'w500', 'w1280', 'w500', 'w780'
 LIST_LIMIT = 40  # titles per home row; longer lists get a 'See all' card
@@ -113,7 +135,10 @@ class Fetcher:
 	# ---- http ----------------------------------------------------------
 
 	def _get(self, url, token):
-		req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Accept': 'application/json'})
+		headers = {'User-Agent': UA, 'Accept': 'application/json'}
+		if token:
+			headers['Authorization'] = 'Bearer ' + token
+		req = urllib.request.Request(url, headers=headers)
 		with urllib.request.urlopen(req, timeout=15) as r:
 			return json.load(r)
 
@@ -121,8 +146,11 @@ class Fetcher:
 		return mdblist_call(self.mdblist_token, path, reserve=self.reserve if reserve is None else reserve)
 
 	def tmdb(self, path, **params):
+		token = self.tmdb_token
+		if is_tmdb_api_key(token):  # your own key (Lumen settings > Metadata > TMDb key): sent as api_key
+			params, token = dict(params, api_key=token), None
 		url = TMDB + path + ('?' + urllib.parse.urlencode(params) if params else '')
-		return self._get(url, self.tmdb_token)
+		return self._get(url, token)
 
 	# ---- metadata ------------------------------------------------------
 

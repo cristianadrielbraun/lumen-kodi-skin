@@ -162,13 +162,13 @@ def settings_category():
 	setting's help each in a card, over the pages' glow."""
 	return page(
 		image(80, 64, 40, 40, '$VAR[L_SectionIcon]', 'lumen_text'),
-		card(64, 150, 432, 780), card(528, 150, 1328, 652), card(528, 826, 1328, 104),
+		card(64, 150, 432, 780), card(528, 150, 1328, 616), card(528, 790, 1328, 140),  # the help: three lines
 		control('grouplist', *box(80, 166, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3), id=3),
 		button(20, 80, 850, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
-		control('grouplist', *box(542, 162, 1300, 628), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
+		control('grouplist', *box(542, 162, 1300, 592), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
-		use('L_ScrollBar', left='1872', top='166', height='620'),
-		help_text(6, 572, 846, 1240, 72),
+		use('L_ScrollBar', left='1872', top='166', height='584'),
+		help_text(6, 572, 806, 1240, 108),
 		category_template(400), *setting_templates(1300),
 		title_id=2, title_x=136)
 

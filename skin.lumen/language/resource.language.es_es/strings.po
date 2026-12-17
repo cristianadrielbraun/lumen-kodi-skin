@@ -1121,3 +1121,23 @@ msgstr "Sesión iniciada"
 msgctxt "#31960"
 msgid "Not signed in"
 msgstr "Sin iniciar sesión"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31961"
+msgid "TMDb key"
+msgstr "Clave de TMDb"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31999"
+msgid "Optional. Lumen gets titles, plots and pictures from TMDb with POV's shared key, and keeps working with it if you leave this alone. Add your own free key only if the shared one is ever busy or stops working: themoviedb.org > Settings > API, the API key."
+msgstr "Opcional. Lumen obtiene títulos, sinopsis e imágenes de TMDb con la clave compartida de POV, y sigue funcionando con ella si no tocas esto. Agrega tu propia clave gratuita solo si la compartida se satura o deja de funcionar: themoviedb.org > Settings > API, la API key."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31849"
+msgid "POV's shared key"
+msgstr "Compartida de POV"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31850"
+msgid "Your own key"
+msgstr "Tu propia clave"

@@ -219,6 +219,36 @@ def mdblist_signin():
 	refresh_now()
 
 
+def tmdb_key():
+	"""Lumen settings > Metadata > TMDb key. Optional: Lumen reads TMDb with POV's shared key and keeps doing so unless
+	you add your own (free, themoviedb.org > Settings > API). A key is checked with TMDb before it is saved; removing it
+	goes back to POV's. Skin.HasSetting(lumen_tmdb_own) tells the settings row which one is in use."""
+	from lumen import sources
+	own = refresh.own_tmdb_key()
+	if own:
+		choice = dialog.select(t('TMDb key'), [t('Change your key'), t("Go back to POV's shared key")])
+		if choice < 0:
+			return
+		if choice == 1:
+			refresh.set_own_tmdb_key('')
+			xbmc.executebuiltin('Skin.Reset(lumen_tmdb_own)')
+			notify(t("Using POV's shared TMDb key again"))
+			return
+	key = dialog.input(t('Your TMDb API key (optional)')).strip()
+	if not key:
+		notify(t("Nothing changed: still using %s") % (t('your TMDb key') if own else t("POV's shared TMDb key")))
+		return
+	ok = sources.tmdb_check(key)
+	if ok is None:
+		notify(t('Could not reach TMDb. Nothing changed'))
+	elif not ok:
+		notify(t('TMDb did not accept that key. Nothing changed'))
+	else:
+		refresh.set_own_tmdb_key(key)
+		xbmc.executebuiltin('Skin.SetBool(lumen_tmdb_own)')
+		notify(t('Lumen now uses your TMDb key'))
+
+
 def send_history():
 	"""Send MDBList what POV recorded only locally (plays whose upload failed, older local history)."""
 	from lumen import tracking

@@ -362,10 +362,10 @@ def run(argv):
 			return corners.pick_section(params.get('section'))
 		return corners.pick() if action == 'corners' else corners.toggle_custom()
 	if action in ('menu', 'manage', 'send_history', 'refresh_now', 'display_mode', 'toggle_downloads', 'language',
-	              'meta_language', 'mdblist'):
+	              'meta_language', 'mdblist', 'tmdb_key'):
 		from lumen import manager  # the gear menu, and the buttons of the skin's settings page
 		return {'menu': manager.main_menu, 'manage': manager.manage, 'send_history': manager.send_history,
-		        'mdblist': manager.mdblist_signin,
+		        'mdblist': manager.mdblist_signin, 'tmdb_key': manager.tmdb_key,
 		        'refresh_now': manager.refresh_now, 'display_mode': manager.display_mode,
 		        'toggle_downloads': manager.toggle_downloads, 'language': manager.language,
 		        'meta_language': manager.meta_language}[action]()

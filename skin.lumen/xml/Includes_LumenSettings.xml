@@ -19,6 +19,10 @@
 		<value condition="String.IsEqual(Skin.String(lumen_meta_lang),es-ES)">Español (España)</value>
 		<value condition="String.IsEmpty(Skin.String(lumen_meta_lang))">$LOCALIZE[31744]</value>
 	</variable>
+	<variable name="LumenSetting874">
+		<value condition="Skin.HasSetting(lumen_tmdb_own)">$LOCALIZE[31850]</value>
+		<value condition="!Skin.HasSetting(lumen_tmdb_own)">$LOCALIZE[31849]</value>
+	</variable>
 	<variable name="LumenSetting808">
 		<value condition="String.IsEqual(Skin.String(lumen_corners),soft)">$LOCALIZE[31729]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_corners),square)">$LOCALIZE[31730]</value>
@@ -225,6 +229,7 @@
 		<value condition="Control.HasFocus(863)">$LOCALIZE[31743]</value>
 		<value condition="Control.HasFocus(864)">$LOCALIZE[31746]</value>
 		<value condition="Control.HasFocus(865)">$LOCALIZE[31748]</value>
+		<value condition="Control.HasFocus(874)">$LOCALIZE[31999]</value>
 		<value condition="Control.HasFocus(808)">$LOCALIZE[31727]</value>
 		<value condition="Control.HasFocus(858)">$LOCALIZE[31732]</value>
 		<value condition="Control.HasFocus(859)">$LOCALIZE[31734]</value>

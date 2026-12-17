@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen" version="0.8.2" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen" version="0.8.3" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -19,7 +19,7 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea con a4kSubtitles, con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.8.2: MDBList sign-in from Lumen settings: opens POV's My Services, then fetches your rows as soon as you are signed in. 0.8.1: changing Corners keeps your font set (Arial stays Arial). 0.8.0: falls back to the next source when one fails; works with any skin installed alongside, acting only under Lumen's; rows that need no MDBList account; fixes for Windows and Trakt users.</news>
+		<news>0.8.3: optional own TMDb key (checked with TMDb before it is saved); POV's shared key otherwise. 0.8.2: MDBList sign-in from Lumen settings: opens POV's My Services, then fetches your rows as soon as you are signed in. 0.8.1: changing Corners keeps your font set (Arial stays Arial). 0.8.0: falls back to the next source when one fails; works with any skin installed alongside, acting only under Lumen's; rows that need no MDBList account; fixes for Windows and Trakt users.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
