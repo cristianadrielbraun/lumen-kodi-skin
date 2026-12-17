@@ -35,8 +35,9 @@ for ADDON in "$@"; do
 			\$RPC Addons.SetAddonEnabled '{\"addonid\":\"$ADDON\",\"enabled\":true}' | grep -q '\"OK\"' && echo \"$ADDON: deployed + enabled\" || \$RPC Addons.GetAddonDetails '{\"addonid\":\"$ADDON\",\"properties\":[\"enabled\",\"version\"]}'"
 	elif [ "$ADDON" = plugin.video.lumen ]; then  # its service restarts itself on the new code: wait for it
 		ssh_ "L=\$(cat /tmp/.lumen-deploy-line); for i in \$(seq 40); do
-				tail -n +\$L ~/.kodi/temp/kodi.log | grep -q '\[lumen\] service started' && { echo '$ADDON: deployed, service restarted'; exit 0; }
+				tail -n +\$L ~/.kodi/temp/kodi.log | grep -q '\[lumen\] service started' && { kodi-send -a UpdateLocalAddons >/dev/null; echo '$ADDON: deployed, service restarted'; exit 0; }
 				sleep 0.5; done
+			kodi-send -a UpdateLocalAddons >/dev/null  # Kodi's add-on list: the new name and version
 			if tail -n +\$L ~/.kodi/temp/kodi.log | grep -q 'new code: restarting'; then echo '$ADDON: deployed, service restart not seen yet'
 			else echo '$ADDON: deployed; the service restarts once playback stops (or: --reinstall)'; fi"
 	else
