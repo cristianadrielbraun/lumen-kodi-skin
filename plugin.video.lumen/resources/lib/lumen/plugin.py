@@ -47,8 +47,8 @@ LITE = False
 def tile(it):
 	"""A genre tile: the genre's name over a dimmed poster; opens the full-list page."""
 	li = xbmcgui.ListItem(it['label'], offscreen=True)
-	from lumen.config import shrink
-	li.setArt({'poster': shrink(it['poster'], LITE), 'fanart': shrink(it['fanart'], LITE)})
+	from lumen.config import card_art
+	li.setArt(card_art({'poster': it['poster'], 'fanart': it['fanart']}, LITE))
 	li.getVideoInfoTag().setPlot(t('Browse %s') % it['label'])
 	li.setProperties({'more': 'true', 'tile': '1'})
 	return it['path'], li, True
@@ -78,11 +78,8 @@ def listitem(it):
 		tag.setEpisode(it['episode'])
 	if it.get('resume'):
 		tag.setResumePoint(*it['resume'])
-	if LITE:  # smaller images, and no blurred glass behind the top bar
-		from lumen.config import shrink
-		li.setArt({k: shrink(v, True) for k, v in it['art'].items() if k != 'bar'})
-	else:
-		li.setArt(it['art'])
+	from lumen.config import card_art  # smaller images in lite mode, and no blurred glass behind the top bar
+	li.setArt(card_art({k: v for k, v in it['art'].items() if k != 'bar'} if LITE else it['art'], LITE))
 	li.setProperties({'tmdb_id': str(m['tmdb_id']), 'media': m['media']})
 	if m.get('translated'):
 		li.setProperty('translated', m['translated'])  # original title shown: the translated one, under the logo

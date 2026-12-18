@@ -4,7 +4,11 @@ Corners (Lumen settings > Appearance > Corners) are Kodi skin themes: media/Soft
 textures whose corners differ from the round ones (Round is the skin's own media), and Kodi takes a theme's texture
 over the skin's wherever it is used, buttons and masks included. Every radius goes through corner(): Round keeps it,
 Soft caps it at SOFT px on screen, Square makes it 0. The themes are written by xbt.py (the format Kodi 21 reads).
-media/Textures.xbt holds Kodi's Default*.png icons (DEFAULT_ICONS), the ones it gives items without art.
+media/Textures.xbt holds every texture under media/lumen/ but LOOSE, and Kodi's Default*.png icons (DEFAULT_ICONS), the
+ones it gives items without art. Kodi reads a texture from the bundle before a file of the same name (a theme's bundle
+first of all), and unpacking a bundle's raw pixels is quicker than decoding a PNG, much so on the box's ARM cores. The
+PNGs stay in the repository as the bundle's sources (hand-drawn ones included: KEEP_ROUND); build_repo.py and
+deploy.sh leave the packed ones out of the skin.
 Icons are drawn as SVG in tools/icons/ and rendered by ImageMagick (librsvg): see icon()."""
 import io
 import os
@@ -666,6 +670,23 @@ def generate(shape):
 	return DONE
 
 
+# Kept out of the bundle, as files: glow and shade_base are full screen and dithered against bands, and their noise
+# barely compresses in a bundle (about 6 MB each); more_poster is a file Lumen's add-on names (special://skin/media/...),
+# which Kodi reads from disk, never from a bundle.
+LOOSE = ('glow.png', 'shade_base.png', 'more_poster.png')
+
+
+def packed():
+	"""The textures Textures.xbt holds, by their path under media/lumen/: the files on disk, all but LOOSE."""
+	out = {}
+	for folder, _, files in os.walk(OUT):
+		for name in sorted(files):
+			path = os.path.relpath(os.path.join(folder, name), OUT).replace(os.sep, '/')
+			if name.endswith('.png') and path not in LOOSE:
+				out[path] = Image.open(os.path.join(folder, name))
+	return out
+
+
 def pack(images, name):
 	"""media/<name>.xbt from {path under media/lumen/ ('/' + path: under media/): image}."""
 	bundle = {(path[1:] if path.startswith('/') else 'lumen/' + path): img for path, img in images.items()}
@@ -690,5 +711,6 @@ if __name__ == '__main__':
 		pack(changed, name)
 		print('%s.xbt: %d textures' % (name, len(changed)))
 	defaults = default_icons()
-	pack(defaults, 'Textures')
-	print('Textures.xbt: %d Default*.png icons' % len(defaults))
+	skin = packed()
+	pack({**skin, **defaults}, 'Textures')
+	print('Textures.xbt: %d textures and %d Default*.png icons' % (len(skin), len(defaults)))

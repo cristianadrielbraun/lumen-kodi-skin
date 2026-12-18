@@ -37,7 +37,7 @@ def widgets():
 	return config.flat(rows())
 
 
-ITEM_VERSION = 3  # bump when listitem() output changes, so Kodi reloads rows it already holds
+ITEM_VERSION = 4  # bump when listitem() output changes, so Kodi reloads rows it already holds
 
 
 def downloads_signature():

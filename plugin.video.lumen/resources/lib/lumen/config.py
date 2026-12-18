@@ -113,6 +113,30 @@ def lite():
 	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % LITE_SETTING)
 
 
+SMALL_GUI = 1440  # Kodi's interface at most this tall (1080p; CoreELEC draws it at 1080 even on a 4K screen)
+_gui = {}
+CARD_ART = ('poster', 'thumb', 'landscape')  # the cards' pictures: posters up to 347 px tall, landscape 420 wide
+
+
+def small_gui():
+	"""Kodi draws its interface at most SMALL_GUI lines tall: the cards' pictures need no more than lite mode's
+	sizes (a 4K interface keeps the larger ones)."""
+	if 'small' not in _gui:  # once per plugin call (default.py starts Lumen's modules afresh on each)
+		try:
+			import xbmcgui
+			_gui['small'] = 0 < xbmcgui.getScreenHeight() <= SMALL_GUI
+		except Exception:
+			_gui['small'] = False
+	return _gui['small']
+
+
+def card_art(art, lite_on):
+	"""A row item's art at the sizes it is shown at: lite mode shrinks every picture; otherwise, on an interface up
+	to SMALL_GUI tall, only the cards' (the backdrop behind the page keeps its size)."""
+	small = not lite_on and small_gui()
+	return {k: shrink(v, True) if lite_on or (small and k in CARD_ART) else v for k, v in art.items()}
+
+
 def shrink(url, on=None):
 	"""The lite-mode size of a TMDb image URL (unchanged in regular mode)."""
 	if not url or not (lite() if on is None else on) or 'image.tmdb.org' not in url or url.endswith('.png'):

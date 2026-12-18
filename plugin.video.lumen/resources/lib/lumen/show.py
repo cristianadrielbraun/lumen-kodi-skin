@@ -196,7 +196,7 @@ def seasons(profile, tmdb_id):
 		li.setProperty('complete', 'true' if complete else '')  # the skin draws a check badge
 		li.setProperty('tmdb_id', str(tmdb_id))  # lets the skin hide another show's seasons
 		if s.get('poster_path'):
-			li.setArt({'poster': config.shrink(IMG + POSTER + s['poster_path'], lite)})
+			li.setArt({'poster': config.shrink(IMG + POSTER + s['poster_path'], lite or config.small_gui())})
 		items.append(('', li, False))
 		if str(s['season_number']) == current:
 			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 3 * index + (2 if complete else 0)))

@@ -11,6 +11,11 @@ Row (or focused row) properties: ls<n> / as<n> = yes | no | forced | checking | 
 found (LATAM, ESP, EN...); Window(Home) lumen.src.lc<n> / ac<n> = the language's own code, for the empty pills.
 Solid: the file has it. Outline, struck: it hasn't (or only forced subtitles). Pulsing outline: being read.
 
+Each pill is written once per place it can take, not once per layout: a list row draws all of its controls on every
+frame, for every row on screen. Pill i starts after i-1 narrow pills; it is wide when it is the wide one (w<i> in the
+layout), and a narrow pill moves right by the difference when the wide one is before it. A row's audio lane is one
+group, slid right after the subtitle pills by aclass.
+
 Run after changing the geometry below: python3 tools/build_srcpills.py
 """
 import os
@@ -20,7 +25,7 @@ NARROW, WIDE, GAP, H = 50, 86, 6, 34
 ICON, ICON_GAP, LANE_GAP = 26, 10, 30
 ROW_LEFT, ROW_TOP = 150, 56
 CARD_LEFT, CARD_SUBS_TOP, CARD_AUDIO_TOP = 40, 422, 630
-LAYOUTS = [(n, w) for n in (1, 2, 3) for w in range(n + 1)]
+LOOK_MAX = 3  # pills per lane: plugin.video.lumen sublang.LOOK_MAX
 HOME = 'Window(Home).Property(lumen.src.%s)'
 
 
@@ -61,14 +66,27 @@ def pill(src, kind, i, left, top, w, cond, chip, chiptext, ring):
 '''
 
 
+def has(layout, n):
+	"""The lane holds at least n pills (layout: n<count>w<wide>)."""
+	return ' | '.join('String.StartsWith(%s,n%d)' % (layout, c) for c in range(n, LOOK_MAX + 1))
+
+
 def lane_pills(src, kind, left, top, cond, colors):
+	"""One lane's pills, for every layout: pill i narrow (unmoved, or moved right by a wide pill before it) or wide."""
 	out = ''
-	layout = 'layout' if kind == 's' else 'alayout'
-	for n, w in LAYOUTS:
-		x = left
-		for i, width in enumerate(widths(n, w)):
-			out += pill(src, kind, i + 1, x, top, width, '%s + String.IsEqual(%s,n%dw%d)' % (cond, HOME % layout, n, w), *colors)
-			x += width + GAP
+	layout = HOME % ('layout' if kind == 's' else 'alayout')
+	shift = WIDE - NARROW
+	for i in range(1, LOOK_MAX + 1):
+		x = left + (i - 1) * (NARROW + GAP)
+		wide_before = ['String.EndsWith(%s,w%d)' % (layout, w) for w in range(1, i)]
+		narrow = '[%s] + !String.EndsWith(%s,w%d)' % (has(layout, i), layout, i)
+		if wide_before:
+			before = ' | '.join(wide_before)
+			out += pill(src, kind, i, x, top, NARROW, '%s + %s + ![%s]' % (cond, narrow, before), *colors)
+			out += pill(src, kind, i, x + shift, top, NARROW, '%s + %s + [%s]' % (cond, narrow, before), *colors)
+		else:
+			out += pill(src, kind, i, x, top, NARROW, '%s + %s' % (cond, narrow), *colors)
+		out += pill(src, kind, i, x, top, WIDE, '%s + String.EndsWith(%s,w%d)' % (cond, layout, i), *colors)
 	return out
 
 
@@ -89,12 +107,23 @@ def row():
 	out = '			<!-- subtitles: an icon, then a pill per language -->\n'
 	out += icon('lumen/src_subs.png', ROW_LEFT, ROW_TOP, '!String.IsEmpty(%s) + !String.IsEmpty(ListItem.Property(ls1))' % (HOME % 'layout'), '$PARAM[dim]')
 	out += lane_pills('ListItem', 's', ROW_LEFT + ICON + ICON_GAP, ROW_TOP, 'true', colors)
-	for subs in range(4):
-		cls = 'String.IsEqual(%s,s%d)' % (HOME % 'aclass', subs)
-		out += '			<!-- audio, after %d subtitle pill(s) -->\n' % subs
-		out += icon('lumen/src_audio.png', audio_left(subs), ROW_TOP, '%s + !String.IsEmpty(%s) + !String.IsEmpty(ListItem.Property(as1))' % (cls, HOME % 'alayout'), '$PARAM[dim]')
-		out += lane_pills('ListItem', 'a', audio_left(subs) + ICON + ICON_GAP, ROW_TOP, cls, colors)
+	base = audio_left(0)
+	slides = ''.join('\n				<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
+		audio_left(subs) - base, HOME % 'aclass', subs) for subs in range(1, LOOK_MAX + 1))
+	lane = icon('lumen/src_audio.png', 0, 0, '!String.IsEmpty(%s) + !String.IsEmpty(ListItem.Property(as1))' % (HOME % 'alayout'), '$PARAM[dim]')
+	lane += lane_pills('ListItem', 'a', ICON + ICON_GAP, 0, 'true', colors)
+	out += f'''			<!-- audio: after the subtitle pills (aclass s<their count>) -->
+			<control type="group">
+				<left>{base}</left>
+				<top>{ROW_TOP}</top>
+				<visible>String.StartsWith({HOME % 'aclass'},s)</visible>{slides}
+{indent(lane)}			</control>
+'''
 	return out.replace('true + ', '')
+
+
+def indent(xml):
+	return ''.join('\t' + line if line.strip() else line for line in xml.splitlines(True))
 
 
 def card():

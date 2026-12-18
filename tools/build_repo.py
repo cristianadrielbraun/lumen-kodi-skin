@@ -49,8 +49,13 @@ def version(xml):
 
 
 def zip_addon(src, addon_id, dest):
-	"""The add-on folder as Kodi installs it: one top folder named after the id, no caches or hidden files."""
+	"""The add-on folder as Kodi installs it: one top folder named after the id, no caches or hidden files, and for the
+	skin none of the PNGs its Textures.xbt holds (packed.py)."""
 	count = 0
+	skip = set()
+	if addon_id == 'skin.lumen':
+		from packed import packed_files
+		skip = packed_files()
 	with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
 		for here, dirs, files in os.walk(src):
 			dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
@@ -58,6 +63,8 @@ def zip_addon(src, addon_id, dest):
 				if SKIP_FILES.search(name):
 					continue
 				path = os.path.join(here, name)
+				if os.path.relpath(path, src).replace(os.sep, '/') in skip:
+					continue
 				z.write(path, os.path.join(addon_id, os.path.relpath(path, src)).replace(os.sep, '/'))
 				count += 1
 	return count

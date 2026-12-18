@@ -20,7 +20,10 @@ for ADDON in "$@"; do
 	# Unpack beside the live copy, then swap (two renames: the add-on is missing only between them), then touch
 	# addon.xml: the Lumen service restarts on new code when addon.xml changes, so it must only see the change once
 	# every file is in place.
-	tar --exclude=__pycache__ -czf - "$ADDON" | ssh_ "set -e; A=/storage/.kodi/addons; L=\$(wc -l < ~/.kodi/temp/kodi.log)
+	# the skin's PNGs that its Textures.xbt holds stay behind: Kodi reads them from the bundle (tools/packed.py)
+	SKIP=()
+	[ "$ADDON" = skin.lumen ] && while read -r P; do SKIP+=(--exclude="skin.lumen/$P"); done < <(python3 tools/packed.py)
+	tar --exclude=__pycache__ "${SKIP[@]}" -czf - "$ADDON" | ssh_ "set -e; A=/storage/.kodi/addons; L=\$(wc -l < ~/.kodi/temp/kodi.log)
 		rm -rf \$A/.$ADDON.new \$A/.$ADDON.old; mkdir \$A/.$ADDON.new; tar -xzf - -C \$A/.$ADDON.new
 		[ -d \$A/$ADDON ] && mv \$A/$ADDON \$A/.$ADDON.old; mv \$A/.$ADDON.new/$ADDON \$A/$ADDON
 		rm -rf \$A/.$ADDON.new \$A/.$ADDON.old; touch \$A/$ADDON/addon.xml; echo \$L > /tmp/.lumen-deploy-line"
