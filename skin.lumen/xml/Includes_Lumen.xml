@@ -391,7 +391,13 @@
 		<include content="L_CardFocusOn" condition="!Skin.HasSetting(lumen_lite)"><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /><param name="id" value="$PARAM[id]" /></include>
 	</include>
 	<include name="L_CardFocusOn">
-		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>  <!-- Lumen settings: no zoom -->
+		<!-- Focus/Unfocus, not Conditional on Control.HasFocus(row): Kodi keeps each item's focused layout once built and
+		     the row keeps focus while moving along it, so a Conditional zoom played only the first time an item was reached.
+		     Kodi unfocuses and refocuses the layout each time an item gets the focus, and when the row gets or loses it.
+		     The shrink plays only when the row loses the focus: while an Unfocus animation runs Kodi draws the card it
+		     left in its focused layout (ring, shadow, no spotlight dim), so within the row that card goes straight back. -->
+		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_no_zoom)">Focus</animation>  <!-- Lumen settings: no zoom -->
+		<animation effect="zoom" start="$PARAM[zoom]" end="100" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_no_zoom)">Unfocus</animation>
 	</include>
 
 	<!-- Spotlight: dims the other cards of the focused row. -->

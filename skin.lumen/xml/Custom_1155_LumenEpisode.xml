@@ -341,7 +341,8 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 					<control type="group">
 					<top>24</top>
 					<control type="group">
-						<animation effect="zoom" start="100" end="106" center="95,112" time="180" tween="cubic" easing="out" condition="Control.HasFocus(1192)">Conditional</animation>
+						<animation effect="zoom" start="100" end="106" center="95,112" time="180" tween="cubic" easing="out">Focus</animation>  <!-- not Conditional: see L_CardFocusOn -->
+						<animation effect="zoom" start="106" end="100" center="95,112" time="180" tween="cubic" easing="out" condition="!Control.HasFocus(1192)">Unfocus</animation>
 						<control type="image">
 							<left>20</left>
 							<width>150</width>
