@@ -48,6 +48,7 @@ UA = 'Lumen/0.1 (Kodi)'
 # After a 429 nothing is sent until MDBList's reset time.
 RESERVE_LISTS = 450  # scheduled list refreshes: nice to have
 RESERVE_CONTINUE = 200  # Continue Watching / renewing resume points
+RESERVE_SCORES = 250  # the scores on the movie and show pages (scores.py): nice to have, never Continue Watching's
 RESERVE_USER = 50  # something the user is waiting for (See all, browse lists, tracking after playback)
 RATE_FILE = None  # set by the Kodi side (profile folder) so the service and the plugin share the state
 

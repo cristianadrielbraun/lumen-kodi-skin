@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.19" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.8.21" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -19,7 +19,9 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea con a4kSubtitles, con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.8.19: Play right after the search ahead (within 30 minutes) opens the source list straight away, with the list that search found, instead of searching again.
+		<news>0.8.21: Scores from MDBList for the movie and show pages (cached a week per title, keeping 250 of the daily MDBList calls for the rows); the show page's next episode line.
+0.8.20: Subtitles found by themselves while playing say so: Subtitles downloaded, Latino from SubDL (or downloaded earlier, for this title), and with OpenSubtitles how many downloads are left today.
+0.8.19: Play right after the search ahead (within 30 minutes) opens the source list straight away, with the list that search found, instead of searching again.
 0.8.18: A source Lumen couldn't look inside says Couldn't check on its row, with why: a Blu-ray disc copy, no playable file, a format it can't read. Find sources ahead searches on its own when an info page opens; Look inside ahead and Look inside in the source list each have their own number of sources; the old settings carry over.
 0.8.17: Source checks go down the list as it shows them, Real-Debrid sources included (20 seconds apart, TorBox ones in between); Check sources: Automatically stops at Sources to look inside, like the checks ahead. The same file on two services is looked inside once and both rows show it. Checks saved by the checks ahead show in a list already open.
 0.8.16: Source checks one at a time, in the source list and ahead; Check sources: Automatically goes from the top, the source you are on first. AIOStreams sources count against the debrid service behind them. The checks ahead look inside as many top sources as Sources to look inside ahead says, and report under Play: Finding sources, looking inside 2 of 6, then how many have subtitles in your language. A title already looked inside lately is not searched again.

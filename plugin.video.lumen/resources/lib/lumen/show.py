@@ -169,8 +169,12 @@ def seasons(profile, tmdb_id):
 		from lumen import ahead
 		ahead.request('episode', tmdb_id, *offered)
 	home.setProperty('lumen.show.seasons', t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered))
-	from lumen import mylist
+	head, text = airing(data)
+	home.setProperty('lumen.show.air_head', head)
+	home.setProperty('lumen.show.air_text', text)
+	from lumen import mylist, scores
 	mylist.publish('tv', tmdb_id)
+	scores.publish(profile, 'tv', tmdb_id)
 
 	# Season row (skin: auto-width buttons, ids SEASON_BUTTONS + 3*index, +2 for a fully watched season's selected
 	# look; tools/build_season_row.py).
@@ -197,6 +201,43 @@ def seasons(profile, tmdb_id):
 		if str(s['season_number']) == current:
 			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 3 * index + (2 if complete else 0)))
 	return items
+
+
+LATEST_DAYS = 21  # an episode aired this recently is "Latest episode" (the New Episodes row uses the same 3 weeks)
+
+
+def airing(data, today=None):
+	"""(head, text) for the line under the show's details: "Next episode" "Thu 24 Dec · S4 E7", "New episode" "today ·
+	S4 E7", "Latest episode" "Sat 12 Dec · S4 E6", "Ended in" "2019"... ('', '') when TMDb says nothing useful. From
+	the show's TMDb record (cached a day), so "today" / "tomorrow" are worked out now, not when it was fetched."""
+	from lumen.sources import _days, _short_date
+	today = today or time.strftime('%Y-%m-%d')
+
+	def when(date):
+		days = -_days(date, today)  # days until it airs; negative: aired that many days ago
+		return t('today') if days == 0 else t('tomorrow') if days == 1 else _short_date(date)
+
+	def number(e):
+		return t('S%d E%d') % (e.get('season_number') or 0, e.get('episode_number') or 0)
+
+	nxt, last = data.get('next_episode_to_air') or {}, data.get('last_episode_to_air') or {}
+	if nxt.get('air_date') and nxt['air_date'] < today:  # aired since TMDb's record was fetched
+		nxt, last = {}, nxt
+	if nxt.get('air_date'):
+		return (t('New episode') if nxt['air_date'] == today else t('Next episode')), '%s · %s' % (when(nxt['air_date']), number(nxt))
+	if last.get('air_date') and _days(last['air_date'], today) <= LATEST_DAYS:
+		return t('Latest episode'), '%s · %s' % (when(last['air_date']), number(last))
+	status = data.get('status') or ''
+	year = (data.get('last_air_date') or last.get('air_date') or '')[:4]
+	if status == 'Ended':
+		return (t('Ended in'), year) if year else (t('Ended'), '')
+	if status == 'Canceled':
+		return (t('Canceled in'), year) if year else (t('Canceled'), '')
+	if status == 'Returning Series':
+		return t('New episodes'), t('no date yet')
+	if status in ('In Production', 'Planned', 'Pilot'):
+		return t('In production'), ''
+	return '', ''
 
 
 def season_data(profile, tmdb_id, season):

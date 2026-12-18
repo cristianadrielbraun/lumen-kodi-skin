@@ -43,6 +43,9 @@ from lumen import paths
 
 CONFIG = os.path.join(paths.PROFILE, 'subsites.json')
 TOKENS = os.path.join(paths.PROFILE, 'subsites-token.json')
+# downloads left today, as the site said at its last download in this run: {site: {left, of, t}}. Only OpenSubtitles
+# says it (its download answer: requests, remaining); SubDL says nothing, Subsource only its API's request limits.
+QUOTA = {}
 A4K = 'service.subtitles.a4ksubtitles'
 A4K_SETTINGS = 'special://profile/addon_data/%s/settings.xml' % A4K
 UA = 'Lumen v0.8'
@@ -364,6 +367,9 @@ class OpenSubtitles:
 		token, base = self.token()
 		res = _http('https://%s/api/v1/download' % base, headers=self._headers(token), data={'file_id': row['file_id']},
 		            method='POST')
+		if isinstance(res.get('remaining'), int) and isinstance(res.get('requests'), int):
+			QUOTA['opensubtitles'] = {'left': max(res['remaining'], 0), 'of': res['requests'] + max(res['remaining'], 0),
+			                          't': time.time()}
 		if not res.get('link'):
 			raise RuntimeError('OpenSubtitles: no downloads left today' if res.get('remaining') == 0 else 'no link')
 		return res['link']

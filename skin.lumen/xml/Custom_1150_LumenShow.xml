@@ -72,11 +72,23 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<control type="label">
 				<top>332</top>
-				<width>1300</width>
+				<width>1700</width>
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.show.year),,  •  ]$INFO[Window(Home).Property(lumen.show.seasons),,  •  ]$INFO[Window(Home).Property(lumen.show.genre),,  •  ]$INFO[Window(Home).Property(lumen.show.rating),TMDb ,]</label>
+				<label>$INFO[Window(Home).Property(lumen.show.year),,  •  ]$INFO[Window(Home).Property(lumen.show.seasons),,  •  ]$INFO[Window(Home).Property(lumen.show.genre),,  •  ]$VAR[L_ShowScore]</label>
+			</control>
+			<!-- When the next episode airs (or the latest did, or that the show ended): plugin.video.lumen show.airing.
+			     With it, the plot moves down and keeps 2 lines, clear of the buttons -->
+			<control type="label">
+				<top>372</top>
+				<width>1700</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>E6FFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.show.air_head),[COLOR 99FFFFFF],[/COLOR]]$INFO[Window(Home).Property(lumen.show.air_text),  ,]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
+				<include>L_FadeVisible</include>
 			</control>
 			<control type="textbox">
 				<top>380</top>
@@ -86,6 +98,17 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
 				<textcolor>B3FFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
+			</control>
+			<control type="textbox">
+				<top>418</top>
+				<width>900</width>
+				<height>66</height>
+				<font>L_Plot</font>
+				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
 			</control>
 		</control>
 

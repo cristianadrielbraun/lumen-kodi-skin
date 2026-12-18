@@ -192,7 +192,9 @@ def reload(play):
 	log('%s: %d saved subtitles back in the list' % (_key(play), len(missing)))
 
 
-def turn_on(entry, quiet=False):
+def turn_on(entry, quiet=False, earlier=False):
+	"""Turn on a saved subtitle and say so: downloaded just now (with the downloads left today, where the site says),
+	or downloaded earlier for this title."""
 	player = xbmc.Player()
 	index = _loaded(entry, _tracks()[0])
 	if index is None:
@@ -200,10 +202,23 @@ def turn_on(entry, quiet=False):
 	else:  # already in the list (reload()): no second copy
 		player.setSubtitleStream(index)
 	player.showSubtitles(True)
-	label = '%s · %s' % (kind_label(entry['kind']), SERVICES.get(entry['service'], entry['service']))
 	log('turned on %s (%s)' % (os.path.basename(entry['file']), entry.get('name') or ''))
 	if not quiet:
-		xbmcgui.Dialog().notification(t('Subtitles'), label, xbmcgui.NOTIFICATION_INFO, 3500, False)
+		heading, line = notice(entry, earlier)
+		xbmcgui.Dialog().notification(heading, line, xbmcgui.NOTIFICATION_INFO, 5000, False)
+
+
+def notice(entry, earlier=False):
+	"""(heading, line) for the notification: "Subtitles downloaded" / "Latino from OpenSubtitles · 17 left today"
+	(one line, DialogNotification.xml: a longer one scrolls)."""
+	from lumen import subsites
+	line = t('%s from %s') % (kind_label(entry['kind']), SERVICES.get(entry['service'], entry['service']))
+	if earlier:
+		return t('Subtitles downloaded earlier'), line
+	quota = subsites.QUOTA.get(entry['service'])
+	if quota and time.time() - quota['t'] < 600:
+		line += ' · ' + t('%d left today') % quota['left']
+	return t('Subtitles downloaded'), line
 
 
 def auto(params):
@@ -219,6 +234,7 @@ def auto(params):
 	tag = _key(play)
 	_prune()
 	found = known(play)
+	earlier = bool(found)
 	if found:
 		log('%s: using the %d found earlier' % (tag, len(found)))
 	else:
@@ -236,7 +252,7 @@ def auto(params):
 		return
 	if _playing() != playing:  # the user moved on while we searched
 		return
-	turn_on(found[0])
+	turn_on(found[0], earlier=earlier)
 
 
 # ---- the panel ----------------------------------------------------------------------------------------------------

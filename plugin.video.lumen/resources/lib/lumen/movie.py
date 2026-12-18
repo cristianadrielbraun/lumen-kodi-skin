@@ -82,8 +82,9 @@ def cast(profile, tmdb_id):
 	home.setProperty('lumen.movie.writer', _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')))
 	home.setProperty('lumen.movie.cert', _certification(data))
 	home.setProperty('lumen.movie.watched', '1' if is_watched(tmdb_id) else '')
-	from lumen import mylist
+	from lumen import mylist, scores
 	mylist.publish('movie', tmdb_id)
+	scores.publish(profile, 'movie', tmdb_id)
 	from lumen import downloads
 	downloads.publish_state('lumen.movie', 'movie', tmdb_id)
 	owner = {'tmdb_id': str(tmdb_id)}

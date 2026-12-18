@@ -22,6 +22,15 @@
 	<!-- Shared left edge for text and cards: 40 (TV is set to Screen Fit, no overscan, no GUI calibration).
 	     Lists start 20 earlier because cards carry 20px focus padding. -->
 
+	<!-- Scores on the movie and show pages: IMDb, Rotten Tomatoes, Metacritic from MDBList (plugin.video.lumen scores.py), else TMDb's -->
+	<variable name="L_MovieScore">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.scores))">$INFO[Window(Home).Property(lumen.movie.scores)]</value>
+		<value>$INFO[Window(Home).Property(lumen.movie.rating),TMDb ,]</value>
+	</variable>
+	<variable name="L_ShowScore">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.scores))">$INFO[Window(Home).Property(lumen.show.scores)]</value>
+		<value>$INFO[Window(Home).Property(lumen.show.rating),TMDb ,]</value>
+	</variable>
 	<variable name="L_SearchLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.query_raw))">$INFO[Window(Home).Property(lumen.query_raw)]</value>
 		<value>$LOCALIZE[31802]</value>
@@ -70,6 +79,9 @@
 		     (the same title keeps its data: Kodi does not reload an unchanged list). Must run before the ids change. -->
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_label,home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_path,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.scores,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_head,home)</onclick>
+		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_text,home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.seasons,home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.loaded,home)</onclick>
 		<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.eps_id,home)</onclick>
@@ -93,6 +105,7 @@
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.tagline,home)</onclick>
+		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.scores,home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_state,home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_label,home)</onclick>
 		<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_label,home)</onclick>

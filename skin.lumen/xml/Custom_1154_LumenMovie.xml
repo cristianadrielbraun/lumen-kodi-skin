@@ -69,7 +69,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 				<label>$INFO[Window(Home).Property(lumen.movie.translated)]</label>
 				<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))</visible>
 			</control>
-			<!-- Year • genres • runtime • age rating • score -->
+			<!-- Year • genres • runtime • age rating • scores (IMDb, Rotten Tomatoes, Metacritic; else TMDb) -->
 			<!-- Details line, then a "Watched" tag when POV has it as watched -->
 			<control type="grouplist">
 				<top>290</top>
@@ -83,7 +83,7 @@ Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew.
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.movie.year),,  •  ]$INFO[Window(Home).Property(lumen.movie.genre),,  •  ]$INFO[Window(Home).Property(lumen.movie.runtime),, $LOCALIZE[31810]  •  ]$INFO[Window(Home).Property(lumen.movie.cert),,  •  ]$INFO[Window(Home).Property(lumen.movie.rating),TMDb ,]</label>
+					<label>$INFO[Window(Home).Property(lumen.movie.year),,  •  ]$INFO[Window(Home).Property(lumen.movie.genre),,  •  ]$INFO[Window(Home).Property(lumen.movie.runtime),, $LOCALIZE[31810]  •  ]$INFO[Window(Home).Property(lumen.movie.cert),,  •  ]$VAR[L_MovieScore]</label>
 				</control>
 				<control type="group">
 					<width>30</width>

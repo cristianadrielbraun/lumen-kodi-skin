@@ -6,6 +6,10 @@ the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb
 """
 
 ES = {
+	'Subtitles downloaded': 'Subtítulos descargados',
+	'Subtitles downloaded earlier': 'Subtítulos descargados antes',
+	'%s from %s': '%s de %s',
+	'%d left today': 'quedan %d hoy',
 	# ---- row titles (config.BUILTIN, Continue Watching, resources/widgets.json, sources.because_widget) ----------
 	'Continue Watching': 'Seguir viendo',
 	'Sign in to MDBList in Lumen settings > Rows to see this list.': 'Inicia sesión en MDBList en Ajustes de Lumen > Filas para ver esta lista.',
@@ -145,6 +149,17 @@ ES = {
 	'S%d · E%d  %s': 'T%d · E%d  %s',
 	'New · S%d E%d': 'Nuevo · T%d E%d',
 	'%s · S%d E%d': '%s · T%d E%d',
+	'S%d E%d': 'T%d E%d',
+	'today': 'hoy',
+	'New episode': 'Nuevo episodio',
+	'Latest episode': 'Último episodio',
+	'Ended in': 'Terminó en',
+	'Ended': 'Terminada',
+	'Canceled in': 'Cancelada en',
+	'Canceled': 'Cancelada',
+	'New episodes': 'Nuevos episodios',
+	'no date yet': 'sin fecha aún',
+	'In production': 'En producción',
 
 	# ---- plugin.py ---------------------------------------------------------------------------------------------------
 	'Browse %s': 'Explorar %s',
