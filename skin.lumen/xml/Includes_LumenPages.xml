@@ -23,4 +23,17 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),3d)">$LOCALIZE[36501]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),games)">$LOCALIZE[15016]</value>
 	</variable>
+	<variable name="L_CardMenuTitle">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$INFO[Window(Home).Property(lumen.movie.title)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),episode)">$INFO[Window(Home).Property(lumen.show.title)]$INFO[Window(Home).Property(lumen.ep.code),  [COLOR lumen_text_dim],[/COLOR]]</value>
+		<value>$INFO[Window(Home).Property(lumen.show.title)]</value>
+	</variable>
+	<variable name="L_CardTmdb">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$INFO[Window(Home).Property(lumen.movie.id)]</value>
+		<value>$INFO[Window(Home).Property(lumen.show.id)]</value>
+	</variable>
+	<variable name="L_CardSimilarTitle">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.movie.title)]</value>
+		<value>$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.show.title)]</value>
+	</variable>
 </includes>

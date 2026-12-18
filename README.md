@@ -49,6 +49,7 @@ While it is installed, Lumen's service:
   - POV keeps its originals next to the patched files (`*.lumen-orig`). Reinstalling POV removes the patches.
 - **Turns off POV's own Skip Intro** while Lumen's is on, and turns it back on when you leave the skin.
 - **Writes a keymap** (`userdata/keymaps/lumen_back.xml`) so that Back stops the video. It is removed when you turn the setting off or switch to another skin.
+- **Writes a keymap** (`userdata/keymaps/lumen_longpress.xml`) so that a long OK press on a card does what Lumen settings > General > Long press a title says, on Home and the full-list page; Kodi's own menu everywhere else. It is removed when you set that to Kodi's menu or switch to another skin.
 
 To uninstall cleanly:
 1. Switch to another skin first, and wait about 10 seconds.

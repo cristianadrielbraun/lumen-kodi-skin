@@ -242,11 +242,14 @@ class Fetcher:
 				if tmdb_id and ep.get('season'):
 					entries.append((row.get('last_watched_at') or '', tmdb_id, ep['season'], ep['episode'], ep.get('title') or '', 0, ep.get('runtime') or 0))
 		entries.sort(key=lambda e: e[0], reverse=True)
+		from lumen import cardmenu  # titles removed from the row (card menu), until played again
+		hidden = cardmenu.hidden()
 		picked, seen = [], set()
 		for e in entries:
 			if e[1] not in seen:  # one entry per title: its most recent activity
 				seen.add(e[1])
-				picked.append(e)
+				if not cardmenu.is_hidden(hidden, media, e[1], e[0]):
+					picked.append(e)
 		metas = self.details_many([(media, e[1]) for e in picked])
 		items = []
 		for (_, tmdb_id, season, episode, ep_title, progress, runtime), meta in zip(picked, metas):
@@ -352,6 +355,16 @@ class Fetcher:
 		owner = self.details(media, tmdb_id)
 		self.row_title = lang.t('Because you watched %s') % ((owner or {}).get('title') or title)  # translated here: publish() can't
 		return self._items(media, [i for i in recs or [] if i not in seen], limit=30, min_votes=50)
+
+	def similar_widget(self, media, tmdb_id, limit=60):
+		"""More like this (the card menu): TMDb's recommendations for the title, else its similar titles."""
+		def ids(kind, pages):
+			return [r['id'] for page in pages for r in
+			        self.tmdb('/%s/%s/%s' % (media, tmdb_id, kind), language='en-US', page=page).get('results') or []]
+		found = self._cached('similar:%s:%s' % (media, tmdb_id), 7 * 86400,
+		                     lambda: ids('recommendations', (1, 2)) + ids('similar', (1,)))
+		unique = list(dict.fromkeys(i for i in found or [] if str(i) != str(tmdb_id)))
+		return self._items(media, unique, limit=limit, min_votes=20)
 
 	def saga_widget(self):
 		"""Continue the saga: for each collection you watched a movie of, the released part right after the

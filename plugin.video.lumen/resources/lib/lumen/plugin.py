@@ -125,6 +125,17 @@ def discover_list(profile, params):
 	return show.cached(profile, name.replace('.', '').replace('|', '-'), 86400, fetch)
 
 
+def similar_list(profile, media, tmdb_id):
+	"""TMDb's recommendations for a title (its similar titles when it has none), cached on disk for a day."""
+	from lumen import refresh, show
+	def fetch():
+		f = refresh.fetcher()
+		items = f.similar_widget(media, tmdb_id)
+		refresh.store().write_meta(f.meta)
+		return items
+	return show.cached(profile, 'similar_%s_%s' % (media, tmdb_id), 86400, fetch)
+
+
 def full_list(profile, list_id, media):
 	"""Up to FULL_LIMIT titles of one MDBList list, cached on disk for 30 minutes."""
 	from lumen import refresh, show
@@ -200,6 +211,9 @@ def _directory(action, params):
 		limit = config.row_limit()
 		cut = bool(limit) and len(rows) > limit
 		items = [listitem(i) for i in rows[:limit]]
+		if params['key'] in config.CONTINUE.values():  # the card menu offers Remove from Continue Watching
+			for _, li, _ in items:
+				li.setProperty('continue', '1')
 		more = data.get('more_path') or (data.get('list_id') and 'plugin://plugin.video.lumen/?' + urlencode(
 			{'action': 'list', 'list_id': data['list_id'], 'media': data.get('media')}))
 		if (data.get('more') or cut) and more:
@@ -219,6 +233,10 @@ def _directory(action, params):
 	elif action == 'discover':
 		media = params.get('media', 'movie')
 		items = [listitem(i) for i in discover_list(PROFILE, params)]
+		content = CONTENT.get(media, 'videos')
+	elif action == 'similar':  # the card menu's More like this
+		media = params.get('media', 'movie')
+		items = [listitem(i) for i in similar_list(PROFILE, media, params['tmdb_id'])]
 		content = CONTENT.get(media, 'videos')
 	elif action == 'surprise':
 		media = params.get('media')
@@ -308,6 +326,9 @@ def run(argv):
 	if action == 'backstop':  # the setting was clicked: the keymap follows it at once
 		from lumen import backstop
 		return backstop.sync()
+	if action == 'longpress':  # General > Long press a title was changed: the keymap follows it at once
+		from lumen import longpress
+		return longpress.sync()
 	if action == 'subs_style':  # Settings > Subtitles: size, colour, background...
 		from lumen import subsstyle
 		return subsstyle.press(params)
@@ -359,6 +380,10 @@ def run(argv):
 	if action == 'mark':
 		from lumen import movie
 		return movie.mark(params)
+	if action in ('card_state', 'play_show', 'play_start', 'cw_hide'):
+		from lumen import cardmenu  # a card's click / long press, and its menu (Custom_1156)
+		return {'card_state': cardmenu.state, 'play_show': cardmenu.play_show, 'play_start': cardmenu.play_start,
+		        'cw_hide': cardmenu.hide}[action](params)
 	if action in ('corners', 'corners_custom', 'corners_section'):
 		from lumen import corners  # Lumen settings > Appearance: Corners, and per section
 		if action == 'corners_section':

@@ -378,6 +378,11 @@ class Service(xbmc.Monitor):
 				backstop.sync()
 			except Exception as e:
 				refresh.log('back keymap: %s' % e, xbmc.LOGWARNING)
+			try:  # a long OK press on a card: the keymap follows the setting (lumen/longpress.py)
+				from lumen import longpress
+				longpress.sync()
+			except Exception as e:
+				refresh.log('long press keymap: %s' % e, xbmc.LOGWARNING)
 			language = lang.signature()  # metadata language, Kodi's, original titles
 			if self.language is None:  # what the rows on disk were built in (en-US before languages existed)
 				try:

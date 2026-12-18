@@ -1221,6 +1221,82 @@ msgctxt "#31868"
 msgid "This can use up your debrid service's limits sooner. Check your plan."
 msgstr "Esto puede agotar antes los límites de tu servicio debrid. Revisa tu plan."
 
+msgctxt "#31869"
+msgid "Click a title"
+msgstr "Al elegir un título"
+
+msgctxt "#31870"
+msgid "What OK does on a movie, show or episode in the rows and lists. Info page: opens its page. Play: starts playing it. Menu: Play, its info page, My List, Download and more, in one menu."
+msgstr "Qué hace OK en una película, serie o episodio de las filas y listas. Página de información: abre su página. Reproducir: lo reproduce. Menú: Reproducir, su página, Mi lista, Descargar y más, en un menú."
+
+msgctxt "#31871"
+msgid "Long press a title"
+msgstr "Al mantener pulsado"
+
+msgctxt "#31872"
+msgid "What holding OK down does on a title. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't."
+msgstr "Qué hace mantener pulsado OK en un título. Menú de Kodi: el menú contextual de Kodi. Necesita un mando que envíe el botón sostenido: los del equipo lo hacen, muchos mandos de TV por HDMI-CEC no."
+
+msgctxt "#31873"
+msgid "Info page"
+msgstr "Página de información"
+
+msgctxt "#31874"
+msgid "Menu"
+msgstr "Menú"
+
+msgctxt "#31875"
+msgid "Kodi's menu"
+msgstr "Menú de Kodi"
+
+msgctxt "#31876"
+msgid "Play on a show"
+msgstr "Reproducir en una serie"
+
+msgctxt "#31877"
+msgid "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead."
+msgstr "Cuando elegir o mantener pulsado está en Reproducir, qué hace en una serie. Siguiente episodio: el que ofrece Reproducir en su página (donde te quedaste, o el primero). Página de la serie: abre su página."
+
+msgctxt "#31878"
+msgid "Next episode"
+msgstr "Siguiente episodio"
+
+msgctxt "#31879"
+msgid "Show page"
+msgstr "Página de la serie"
+
+msgctxt "#31880"
+msgid "Play from the beginning"
+msgstr "Reproducir desde el principio"
+
+msgctxt "#31881"
+msgid "Info"
+msgstr "Información"
+
+msgctxt "#31882"
+msgid "Episode info"
+msgstr "Información del episodio"
+
+msgctxt "#31883"
+msgid "Add to My List"
+msgstr "Añadir a Mi lista"
+
+msgctxt "#31884"
+msgid "Remove from My List"
+msgstr "Quitar de Mi lista"
+
+msgctxt "#31885"
+msgid "Cancel download"
+msgstr "Cancelar descarga"
+
+msgctxt "#31886"
+msgid "More like this"
+msgstr "Más como esto"
+
+msgctxt "#31887"
+msgid "Remove from Continue Watching"
+msgstr "Quitar de Seguir viendo"
+
 #: /xml/SkinSettings.xml
 msgctxt "#31786"
 msgid "Check audio tracks"

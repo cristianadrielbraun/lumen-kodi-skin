@@ -502,6 +502,126 @@ def gear_menu():
 	         type='dialog', id='1103')
 
 
+# --- Custom_1156_LumenCardMenu.xml: a card's menu ---------------------------------------------------------------
+
+def card_menu():
+	"""Custom_1156_LumenCardMenu.xml: a movie's, show's or episode's menu, opened by a card's click or long press when
+	Lumen settings > General say Menu (Includes_Lumen.xml: L_RowClick). The card's click filled the info pages'
+	Home properties (lumen.movie.* / lumen.show.* / lumen.ep.*) and lumen.card.* (key, media, cw, dl, percent); on
+	load plugin.video.lumen (lumen/cardmenu.py, action=card_state) reads what the card doesn't carry (My List,
+	watched, download, a show's next episode) and sets lumen.card.loaded to the key: the rows that need it show
+	then. The actions are the info pages' own. Every item closes the menu first (force, as the gear menu does)."""
+	home = 'Window(Home).Property(%s)'.__mod__
+	prop = lambda name: '$INFO[Window(Home).Property(%s)]' % name
+	is_ = lambda name, value: 'String.IsEqual(%s,%s)' % (home(name), value)
+	empty = lambda name: 'String.IsEmpty(%s)' % home(name)
+	mv, tv, ep = is_('lumen.card.media', 'movie'), is_('lumen.card.media', 'tvshow'), is_('lumen.card.media', 'episode')
+	loaded = 'String.IsEqual(%s,%s)' % (home('lumen.card.loaded'), home('lumen.card.key'))
+	plugin = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
+	dl_on = '!' + empty('lumen.dl.enabled')
+	done = is_('lumen.card.dl', 'done')  # the card's badge: known before the state is read
+	ep_args = 'tmdb_id=%s&season=%s&episode=%s' % (prop('lumen.show.id'), prop('lumen.ep.season'), prop('lumen.ep.number'))
+	ep_dl_id = 'episode:%s:%s:%s' % (prop('lumen.show.id'), prop('lumen.ep.season'), prop('lumen.ep.number'))
+	per = {  # what differs between a movie and an episode: (prefix of its properties, media for the plugin, its args, card condition)
+		'movie': ('lumen.movie', 'movie', 'tmdb_id=%s' % prop('lumen.movie.id'), mv),
+		'episode': ('lumen.ep', 'episode', ep_args, ep)}
+	entries = []  # (label, icon, [(condition or None, action)], visible)
+
+	# Play / Resume, as the info pages' Play: a downloaded title plays its file
+	entries.append(('$VAR[L_MovieVerb]%s' % '$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]', 'play',
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
+	                 (done, plugin % ('dl_play&id=movie:%s&percent=%s' % (prop('lumen.movie.id'), prop('lumen.movie.percent')))),
+	                 ('!' + done, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])')], mv))
+	entries.append(('$VAR[L_EpVerb] %s' % prop('lumen.ep.code'), 'play',
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
+	                 (done, plugin % ('dl_play&id=%s&percent=' % ep_dl_id)),
+	                 ('!' + done, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])')], ep))
+	# a show: the episode its page's Play offers, once lumen/cardmenu.py knows it ("Play" until then, so the rows
+	# don't move under the cursor; chosen before, the plugin finds the episode itself)
+	entries.append(('$VAR[L_ShowPlayLabel]', 'play',
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
+	                 ('!' + empty('lumen.show.next_path'), 'PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])'),
+	                 (empty('lumen.show.next_path'), plugin % ('play_show&tmdb_id=%s' % prop('lumen.show.id')))], tv))
+	# Play from the beginning: past POV's "Resume from…?" question (lumen/cardmenu.py play_start)
+	for kind, (pre, media, args, cond) in per.items():
+		dl_id = 'movie:%s' % prop('lumen.movie.id') if kind == 'movie' else ep_dl_id
+		entries.append(('$LOCALIZE[31880]', 'reload',
+		                [(done, plugin % ('play_start&media=%s&%s&dl_id=%s' % (media, args, dl_id))),
+		                 ('!' + done, plugin % ('play_start&media=%s&%s' % (media, args)))],
+		                cond + ' + Integer.IsGreater(%s,0)' % home('lumen.card.percent')))
+	# the info pages; an episode's own page, and its show's
+	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1154)')], mv))
+	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1150)')], tv))
+	entries.append(('$LOCALIZE[31882]', 'info', [(None, 'ActivateWindow(1155)')], ep))
+	entries.append(('$LOCALIZE[31830]', 'tv', [(None, 'ActivateWindow(1150)')], ep))
+	# My List: the movie, or the show (an episode's too)
+	for inlist, cond, media, tmdb in (('lumen.movie.inlist', mv, 'movie', prop('lumen.movie.id')),
+	                                  ('lumen.show.inlist', '[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
+		action = [(None, plugin % ('mylist&media=%s&tmdb_id=%s' % (media, tmdb)))]
+		entries.append(('$LOCALIZE[31883]', 'plus', action, '%s + %s + %s' % (cond, loaded, empty(inlist))))
+		entries.append(('$LOCALIZE[31884]', 'check', action, '%s + %s + !%s' % (cond, loaded, empty(inlist))))
+	# watched
+	entries.append(('$VAR[L_MovieWatchedLabel]', 'check',
+	                [(None, plugin % ('mark&media=movie&tmdb_id=%s&year=%s' % (prop('lumen.movie.id'), prop('lumen.movie.year'))))],
+	                '%s + %s' % (mv, loaded)))
+	entries.append(('$VAR[L_EpisodeWatchedLabel]', 'check', [(None, plugin % ('mark&media=episode&' + ep_args))],
+	                '%s + %s' % (ep, loaded)))
+	# downloads, as the info pages offer them (lumen/downloads.py publish_state)
+	for kind, (pre, media, args, cond) in per.items():
+		state = pre + '.dl_state'
+		dl_id = prop(pre + '.dl_id')
+		at = '%s + %s' % (cond, loaded)
+		entries.append(('$LOCALIZE[31826]', 'download', [(None, plugin % ('dl_start&media=%s&%s' % (media, args)))],
+		                '%s + %s + [%s | %s]' % (at, dl_on, empty(state), is_(state, 'failed'))))
+		entries.append(('$LOCALIZE[31885]', 'stop', [(None, plugin % ('dl_cancel&id=' + dl_id))],
+		                '%s + [%s | %s]' % (at, is_(state, 'downloading'), is_(state, 'queued'))))
+		entries.append(('$LOCALIZE[31825]', 'search', [(None, 'ClearProperty(lumen.dl.mode,home)'),
+		                                                (None, 'PlayMedia($ESCINFO[Window(Home).Property(%s.path)])' % pre)],
+		                '%s + %s' % (at, is_(state, 'done'))))
+		entries.append(('$LOCALIZE[31828]', 'subs', [(None, plugin % ('subs_retry&id=' + dl_id))],
+		                '%s + %s + [%s | %s]' % (at, is_(state, 'done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
+		entries.append(('$LOCALIZE[31827]', 'trash', [(None, plugin % ('dl_cancel&id=' + dl_id))],
+		                '%s + %s' % (at, is_(state, 'done'))))
+	# More like this: the full-list page (Custom_1153) on TMDb's recommendations
+	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
+		entries.append(('$LOCALIZE[31886]', 'stack',
+		                [(None, 'SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)'),
+		                 (None, 'SetProperty(lumen.list.path,plugin://plugin.video.lumen/?action=similar&media=%s&tmdb_id=%s,home)' % (media, tmdb)),
+		                 (None, 'ActivateWindow(1153)')], cond))
+	# Remove from Continue Watching (a card of that row)
+	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
+		entries.append(('$LOCALIZE[31887]', 'clock', [(None, plugin % ('cw_hide&media=%s&tmdb_id=%s' % (media, tmdb)))],
+		                '%s + !%s' % (cond, empty('lumen.card.cw'))))
+
+	items = [E('item', E('label', text), E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'),
+	           E('onclick', 'Dialog.Close(1156,true)'),
+	           *[E('onclick', action, condition=c) if c else E('onclick', action) for c, action in actions], vis(cond))
+	         for text, icon, actions, cond in entries]
+	W, top, R, N = 760, 116, 76, 10
+	variants = [(cond, top + n * R + 40) for n, cond in counts(3, N, least=1)]
+	lst = control('list', *box(28, top, W - 56, N * R), E('orientation', 'vertical'), E('onup', 3), E('ondown', 3),
+	              E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W - 56, R, 'menu'), E('content', *items), id=3)
+	load = plugin % ('card_state&media=%s&tmdb_id=%s&season=%s&episode=%s&key=%s' % (
+		prop('lumen.card.media'), '$VAR[L_CardTmdb]', prop('lumen.ep.season'), prop('lumen.ep.number'), prop('lumen.card.key')))
+	return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'),
+	         E('onload', 'SetFocus(3,0,absolute)'), E('onload', load),
+	         E('controls', E('include', 'L_Dim'),
+	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 44, W - 96, None, '$VAR[L_CardMenuTitle]'), lst])),
+	         type='dialog', id='1156')
+
+
+def card_menu_vars():
+	card = lambda media: 'String.IsEqual(Window(Home).Property(lumen.card.media),%s)' % media
+	show = '$INFO[Window(Home).Property(lumen.show.title)]'
+	return [E('variable', E('value', '$INFO[Window(Home).Property(lumen.movie.title)]', condition=card('movie')),
+	          E('value', show + '$INFO[Window(Home).Property(lumen.ep.code),  [COLOR lumen_text_dim],[/COLOR]]', condition=card('episode')),
+	          E('value', show), name='L_CardMenuTitle'),
+	        E('variable', E('value', '$INFO[Window(Home).Property(lumen.movie.id)]', condition=card('movie')),
+	          E('value', '$INFO[Window(Home).Property(lumen.show.id)]'), name='L_CardTmdb'),
+	        E('variable', E('value', '$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.movie.title)]', condition=card('movie')),
+	          E('value', '$LOCALIZE[31886]: ' + show), name='L_CardSimilarTitle')]
+
+
 def settings_list_vars():
 	return [E('variable', E('value', '$LOCALIZE[5]', condition='String.IsEqual(Window(Home).Property(lumen.menu),osd)'),
 	          E('value', '$LOCALIZE[36501]', condition='String.IsEqual(Window(Home).Property(lumen.menu),3d)'),
@@ -510,7 +630,7 @@ def settings_list_vars():
 
 
 if __name__ == '__main__':
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars()), 'variables of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars(), *card_menu_vars()), 'variables of the settings pages')
 	for name, build, about in (
 			('Settings.xml', settings_hub, 'the settings hub'),
 			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),
@@ -523,6 +643,7 @@ if __name__ == '__main__':
 			('AddonBrowser.xml', addon_browser, 'the add-on browser'),
 			('DialogAddonInfo.xml', dialog_addon_info, "an add-on's information"),
 			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu"),
-			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu')):
+			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu'),
+			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu")):
 		write(name, build(), about)
 	print('ok')

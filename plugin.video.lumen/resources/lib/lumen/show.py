@@ -137,34 +137,50 @@ def _after(numbered, last):
 	return (later[0], 1) if later else None
 
 
+def show_data(profile, tmdb_id):
+	return cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'))
+
+
+def next_up(profile, tmdb_id, data=None):
+	"""The episode a show's Play offers: resume / next episode from Continue Watching, else the episode after the
+	last one watched, else the very first episode. {label, path, season, episode, pov (POV plays it: its sources can
+	be checked ahead), entry, following}, or None for a show without episodes."""
+	if data is None:
+		data = show_data(profile, tmdb_id)
+	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
+	entry = _continue_entry(profile, tmdb_id)
+	watched, _ = _history(tmdb_id)
+	following = _after(numbered, max(watched)) if watched else None
+	if entry:
+		label = t('Resume S%d · E%d') if entry.get('resume') else t('Play S%d · E%d')
+		season, episode, path = entry['season'], entry['episode'], entry['path']
+	elif following or numbered:
+		season, episode = following or (numbered[0]['season_number'], 1)
+		label = t('Play S%d · E%d')
+		path = _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=episode)
+	else:
+		return None
+	return {'label': label % (season, episode), 'path': path, 'season': season, 'episode': episode,
+	        'pov': 'plugin.video.pov' in path, 'entry': entry, 'following': following, 'watched': watched}
+
+
 def seasons(profile, tmdb_id):
-	data = cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'))
+	data = show_data(profile, tmdb_id)
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
 	lite = config.lite()
 	specials = [s for s in data.get('seasons') or [] if s.get('season_number') == 0]
 
-	# Play button: resume / next episode from Continue Watching, else the episode after the last one watched,
-	# else the very first episode.
+	# Play button (next_up)
 	home = xbmcgui.Window(10000)
-	entry = _continue_entry(profile, tmdb_id)
-	watched, _ = _history(tmdb_id)
-	following = _after(numbered, max(watched)) if watched else None
+	up = next_up(profile, tmdb_id, data)
+	entry, following = (up or {}).get('entry'), (up or {}).get('following')
+	watched = up['watched'] if up else _history(tmdb_id)[0]
 	offered = None  # the episode the Play button offers, from POV: its sources are checked ahead (ahead.py)
-	if entry:
-		label = t('Resume S%d · E%d') if entry.get('resume') else t('Play S%d · E%d')
-		home.setProperty('lumen.show.next_label', label % (entry['season'], entry['episode']))
-		home.setProperty('lumen.show.next_path', entry['path'])
-		if 'plugin.video.pov' in entry['path']:
-			offered = (entry['season'], entry['episode'])
-	elif following:
-		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % following)
-		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=following[0], episode=following[1]))
-		offered = following
-	elif numbered:
-		first = numbered[0]['season_number']
-		home.setProperty('lumen.show.next_label', t('Play S%d · E%d') % (first, 1))
-		home.setProperty('lumen.show.next_path', _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=first, episode=1))
-		offered = (first, 1)
+	if up:
+		home.setProperty('lumen.show.next_label', up['label'])
+		home.setProperty('lumen.show.next_path', up['path'])
+		if up['pov']:
+			offered = (up['season'], up['episode'])
 	if offered:
 		from lumen import ahead
 		ahead.request('episode', tmdb_id, *offered)

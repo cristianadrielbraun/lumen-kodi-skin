@@ -11,4 +11,14 @@
 		<onstop>Dialog.Close(videoosd)</onstop>
 		<onstop>Dialog.Close(musicosd)</onstop>
 	</timer>
+	<!-- A long OK press: a Lumen card does what Lumen settings > General > Long press a title says; anything else opens Kodi's menu -->
+	<timer>
+		<name>lumen_longpress</name>
+		<description>Runs a card's long press (keymap from plugin.video.lumen lumen/longpress.py)</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.longpress))</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.longpress))</stop>
+		<onstart condition="!String.IsEmpty(ListItem.Property(tmdb_id)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]">Action(Select)</onstart>
+		<onstart condition="![!String.IsEmpty(ListItem.Property(tmdb_id)) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]]">Action(ContextMenu)</onstart>
+		<onstart>ClearProperty(lumen.longpress,home)</onstart>
+	</timer>
 </timers>

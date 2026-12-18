@@ -1,6 +1,6 @@
 """Generates the skin's foundation files (rewrite phase 7): Defaults.xml (what a control looks like when its window
 does not say), Font.xml (Lumen's fonts, in two font sets) and Timers.xml (closing the player controls after a few
-idle seconds). Run: python3 tools/build_foundation.py
+idle seconds, and a card's long OK press). Run: python3 tools/build_foundation.py
 
 Written from Kodi's interface: the control types and their tags (xbmc/guilib/GUIControlFactory.cpp), font sets
 (GUIFontManager.cpp: a font set is picked in Settings > Interface > Skin > Fonts; font13 is the name Kodi falls back
@@ -150,7 +150,29 @@ def timers():
 	           E('reset', '!System.IdleTime(1) | !%s | !Skin.HasSetting(OSDAutoClose) | Player.Paused | %s' % (OSD, BUSY)),
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
-	           E('onstop', 'Dialog.Close(musicosd)')))
+	           E('onstop', 'Dialog.Close(musicosd)')),
+	         *longpress_timer())
+
+
+def longpress_timer():
+	"""A long OK press on a card (Lumen settings > General > Long press a title). Lumen's keymap (plugin.video.lumen
+	lumen/longpress.py) turns it into Window(Home).Property(lumen.longpress) on Home and the full-list page; the next
+	frame this sends Select to a Lumen card, whose click (Includes_Lumen.xml: L_RowClick) runs the long-press choice
+	since the property is set, or opens Kodi's menu anywhere else, as a long press did before. Kodi runs an action's
+	Select before the next one, so the property is still set while the card's click reads it."""
+	on = 'Window(Home).Property(lumen.longpress)'
+	card = ('!String.IsEmpty(ListItem.Property(tmdb_id)) + [String.IsEqual(ListItem.DBType,movie) | '
+	        'String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]')
+	return [Comment('A long OK press: a Lumen card does what Lumen settings > General > Long press a title says; '
+	                "anything else opens Kodi's menu"),
+	        E('timer',
+	          E('name', 'lumen_longpress'),
+	          E('description', "Runs a card's long press (keymap from plugin.video.lumen lumen/longpress.py)"),
+	          E('start', '!String.IsEmpty(%s)' % on, reset='true'),
+	          E('stop', 'String.IsEmpty(%s)' % on),
+	          E('onstart', 'Action(Select)', condition=card),
+	          E('onstart', 'Action(ContextMenu)', condition='![%s]' % card),
+	          E('onstart', 'ClearProperty(lumen.longpress,home)'))]
 
 
 if __name__ == '__main__':

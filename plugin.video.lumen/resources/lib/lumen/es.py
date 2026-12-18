@@ -131,6 +131,10 @@ ES = {
 	'POV did not confirm the change': 'POV no confirmó el cambio',
 	'Marked as watched': 'Marcado como visto',
 	'Marked as unwatched': 'Marcado como no visto',
+
+	# ---- cardmenu.py: a card's click, long press and menu --------------------------------------------------------------
+	'No episode to play yet': 'Todavía no hay episodios para reproducir',
+	'Removed from Continue Watching': 'Quitado de Seguir viendo',
 	'Director': 'Dirección',
 	'Writer': 'Guion',
 

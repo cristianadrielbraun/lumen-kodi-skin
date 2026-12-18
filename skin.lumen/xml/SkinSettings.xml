@@ -84,6 +84,26 @@
 					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
 				</control>
+				<control type="button" id="875">
+					<label>$LOCALIZE[31869]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_click,$VAR[LumenNext875])</onclick>
+					<label2>$VAR[LumenSetting875]</label2>
+				</control>
+				<control type="button" id="876">
+					<label>$LOCALIZE[31871]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_longpress,$VAR[LumenNext876])</onclick>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=longpress)</onclick>
+					<label2>$VAR[LumenSetting876]</label2>
+				</control>
+				<control type="button" id="877">
+					<label>$LOCALIZE[31876]</label>
+					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<onclick>Skin.SetString(lumen_show_play,$VAR[LumenNext877])</onclick>
+					<label2>$VAR[LumenSetting877]</label2>
+					<enable>String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)</enable>
+				</control>
 			</control>
 			<control type="grouplist" id="770">
 				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>

@@ -171,6 +171,19 @@ SHOTS = {
 		                         b('SetProperty(lumen.text,' + 'A quiet story about people who keep a harbour running through a long winter. ' * 12 + ',home)'),
 		                         b('ActivateWindow(1102)')]),
 		*[win('custom %d' % i, str(i)) for i in (1104, 1109, 1150, 1151, 1153, 1154, 1155)],
+		# the card menu, with what a card's click and plugin.video.lumen (action=card_state) would set: a movie part
+		# watched in Continue Watching, not downloaded; an episode downloaded with subtitles missing
+		('custom 1156 (movie)', '1156', [b('SetProperty(%s,home)' % kv) for kv in (
+			'lumen.card.media,movie', 'lumen.card.key,movie_1_', 'lumen.card.loaded,movie_1_', 'lumen.card.cw,1',
+			'lumen.card.percent,42', 'lumen.card.dl,', 'lumen.movie.id,1', 'lumen.movie.title,The Quiet Harbour',
+			'lumen.movie.verb,Resume', 'lumen.movie.percent,42', 'lumen.movie.inlist,', 'lumen.movie.watched,',
+			'lumen.movie.dl_state,', 'lumen.dl.enabled,1')] + [b('ActivateWindow(1156)')]),
+		('custom 1156 (episode)', '1156', [b('SetProperty(%s,home)' % kv) for kv in (
+			'lumen.card.media,episode', 'lumen.card.key,episode_2_1_3', 'lumen.card.loaded,episode_2_1_3', 'lumen.card.cw,',
+			'lumen.card.percent,', 'lumen.card.dl,done', 'lumen.show.id,2', 'lumen.show.title,Slow Harbour',
+			'lumen.ep.code,S1 · E3', 'lumen.ep.season,1', 'lumen.ep.number,3', 'lumen.ep.verb,Play', 'lumen.show.inlist,1',
+			'lumen.ep.watched,1', 'lumen.ep.dl_state,done', 'lumen.ep.subs_state,none', 'lumen.dl.enabled,1')]
+		 + [b('ActivateWindow(1156)')]),
 		*[('script %s' % x, x, [py('script_window("%s")' % x)]) for x in
 		  ('script-lumen-sources.xml', 'script-lumen-subtitles.xml', 'script-lumen-skip.xml', 'script-lumen-upnext.xml',
 		   'progress_media.xml')],

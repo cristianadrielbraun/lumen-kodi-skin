@@ -729,7 +729,9 @@ def play(params):
 	except ValueError:
 		percent = 0
 	seconds = 0
-	if not percent:
+	if params.get('start') == '1':  # the card menu's Play from the beginning: no question
+		percent = 0
+	elif not percent:
 		percent, seconds = resume_point(job)
 	if 0 < percent < 95:  # ask, like Kodi does
 		where = _clock(seconds) if seconds else '%d%%' % percent

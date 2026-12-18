@@ -381,7 +381,10 @@ ICON_FILES = {
 	# Home's top bar (36) and the gear menu's rows (manager.main_menu: 36; menu_reload also marks calibration: 64)
 	'icon_search.png': ('search', 72, 64), 'icon_download.png': ('download', 72, 64), 'icon_dice.png': ('dice', 72, 64),
 	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sun', 'gear', 'reload', 'exit', 'restart',
-	                                         'moon', 'power')},
+	                                         'moon', 'power',
+	                                         # the card menu (Custom_1156)
+	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
+	                                         'search', 'stack', 'clock')},
 	# the settings page's tiles (80); the names are the tiles' old drawings
 	**{'set_%s.png' % k: (v, 160) for k, v in (('play', 'player'), ('folder', 'media'), ('files', 'folder'),
 	                                           ('sliders', 'sliders'), ('chip', 'chip'), ('network', 'services'),
