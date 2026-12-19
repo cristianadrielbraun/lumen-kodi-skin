@@ -6,6 +6,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 -->
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
+	<onload>ClearProperty(lumen.nav,home)</onload>  <!-- the info pages were left: their history goes (plugin.video.lumen lumen/nav.py) -->
 	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
@@ -35,6 +36,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 				<param name="path" value="$INFO[Window(Home).Property(lumen.list.path)]" />
 				<param name="active" value="true" />
 				<param name="always" value="true" />
+				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
 		</control>
 	</controls>

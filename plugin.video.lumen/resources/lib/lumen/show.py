@@ -48,9 +48,11 @@ def cached(profile, name, ttl, fetch):
 		raise
 	try:
 		os.makedirs(os.path.dirname(path), exist_ok=True)
-		with open(path + '.tmp', 'w', encoding='utf-8') as f:
+		from lumen.store import tmp_name
+		tmp = tmp_name(path)
+		with open(tmp, 'w', encoding='utf-8') as f:
 			json.dump(data, f)
-		os.replace(path + '.tmp', path)
+		os.replace(tmp, path)
 	except OSError:  # a full disk: the page still shows, uncached
 		pass
 	return data
@@ -285,6 +287,10 @@ def episodes(profile, tmdb_id, season):
 	subs_es = subs.with_subtitles()
 	aired = sum(1 for e in data.get('episodes') or [] if e.get('air_date') and e['air_date'] <= today)
 	downloads.publish_season(tmdb_id, season, aired)
+	from lumen import spoilers
+	guard = spoilers.on()  # unwatched episodes: blurred still, no plot (Lumen settings > General)
+	blurred = spoilers.blurred([e['still_path'] for e in data.get('episodes') or []
+	                            if e.get('still_path') and (int(season), e.get('episode_number')) not in watched]) if guard else {}
 	items = []
 	for e in data.get('episodes') or []:
 		num, air = e.get('episode_number'), e.get('air_date') or ''
@@ -298,7 +304,8 @@ def episodes(profile, tmdb_id, season):
 		tag.setTitle(e.get('name') or '')
 		tag.setSeason(int(season))
 		tag.setEpisode(num)
-		tag.setPlot(e.get('overview') or '')
+		hide = guard and (int(season), num) not in watched
+		tag.setPlot('' if hide else e.get('overview') or '')
 		tag.setPremiered(air)
 		tag.setRating(round(float(e.get('vote_average') or 0), 1), int(e.get('vote_count') or 0), 'tmdb', True)
 		if runtime:
@@ -309,7 +316,11 @@ def episodes(profile, tmdb_id, season):
 			tag.setResumePoint(runtime * 60 * progress[(int(season), num)] / 100, runtime * 60)
 		elif entry.get('resume') and entry.get('season') == int(season) and entry.get('episode') == num:
 			tag.setResumePoint(*entry['resume'])
-		still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
+		if hide:
+			still = blurred.get(e.get('still_path'), '')
+			li.setProperty('spoiler', '1')  # the skin says the plot is hidden
+		else:
+			still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
 		li.setArt({'thumb': still, 'fanart': still, 'landscape': still})
 		li.setProperty('tmdb_id', str(tmdb_id))
 		li.setProperty('season', str(season))  # lets the skin hide another season's episodes

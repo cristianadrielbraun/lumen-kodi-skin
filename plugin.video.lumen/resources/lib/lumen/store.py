@@ -3,6 +3,12 @@ import json
 import os
 
 
+def tmp_name(path):
+	"""A temporary file beside path that no other write uses: plugin calls run at once in Kodi's one process (the movie
+	page's rows), and a shared name let one call's os.replace take the file away from another's."""
+	return '%s.%x.tmp' % (path, int.from_bytes(os.urandom(6), 'big'))
+
+
 class Store:
 	def __init__(self, base):
 		self.base = base
@@ -16,7 +22,7 @@ class Store:
 			return default
 
 	def _write(self, path, data):
-		tmp = path + '.tmp'
+		tmp = tmp_name(path)
 		with open(tmp, 'w', encoding='utf-8') as f:
 			json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 		os.replace(tmp, path)

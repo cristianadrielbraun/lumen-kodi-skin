@@ -170,7 +170,7 @@ SHOTS = {
 		('custom 1102', '1102', [b('SetProperty(lumen.text.title,The Quiet Harbour,home)'),
 		                         b('SetProperty(lumen.text,' + 'A quiet story about people who keep a harbour running through a long winter. ' * 12 + ',home)'),
 		                         b('ActivateWindow(1102)')]),
-		*[win('custom %d' % i, str(i)) for i in (1104, 1109, 1150, 1151, 1153, 1154, 1155)],
+		*[win('custom %d' % i, str(i)) for i in (1104, 1109, 1150, 1151, 1153, 1154, 1155, 1157)],
 		# the card menu, with what a card's click and plugin.video.lumen (action=card_state) would set: a movie part
 		# watched in Continue Watching, not downloaded; an episode downloaded with subtitles missing
 		('custom 1156 (movie)', '1156', [b('SetProperty(%s,home)' % kv) for kv in (

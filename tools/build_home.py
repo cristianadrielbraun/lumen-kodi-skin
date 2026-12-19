@@ -160,6 +160,8 @@ def build():
 	w('\t<onload condition="%s">SetFocus(9004)</onload>' % escape(first + ' + ' + PAGE % 'downloads'))
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'downloads'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
+	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
+	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
 	for media in ('movie', 'tv'):  # Surprise: a fresh roll per Kodi session, kept until Roll again
 		w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s))">SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onload>' % (media, media))
 	w('\t<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->')

@@ -121,9 +121,12 @@ def next_episode(tmdb_id, season, episode):
 	air = ep.get('air_date') or ''
 	if not air or air > time.strftime('%Y-%m-%d'):
 		return None
+	still = IMG + STILL + ep['still_path'] if ep.get('still_path') else ''
+	from lumen import spoilers
+	if still and spoilers.on() and tuple(following) not in show._history(tmdb_id)[0]:  # Hide episode spoilers
+		still = spoilers.one(ep['still_path'], log)  # '' (the show's fanart) if it can't be made
 	nxt = {'tmdb': str(tmdb_id), 'season': following[0], 'episode': following[1], 'name': ep.get('name') or '',
-	       'runtime': ep.get('runtime') or 0, 'still': IMG + STILL + ep['still_path'] if ep.get('still_path') else '',
-	       'download': None}
+	       'runtime': ep.get('runtime') or 0, 'still': still, 'download': None}
 	from lumen import downloads
 	if downloads.enabled():
 		job = downloads.index().get(downloads.job_id('episode', tmdb_id, following[0], following[1]))

@@ -855,14 +855,13 @@ def _cached_meta(media, tmdb_id):
 
 
 def _episodes(tmdb_id, season):
-	"""{episode number: (name, still url)} from the show page's season cache (fetched if missing)."""
-	from lumen import show, sources
+	"""{episode number: (name, TMDb still_path)} from the show page's season cache (fetched if missing)."""
+	from lumen import show
 	try:
 		data = show.season_data(PROFILE, tmdb_id, season)
 	except Exception:
 		return {}
-	return {e['episode_number']: (e.get('name') or '', sources._img(sources.STILL, e.get('still_path')) if e.get('still_path') else '')
-	        for e in data.get('episodes', [])}
+	return {e['episode_number']: (e.get('name') or '', e.get('still_path') or '') for e in data.get('episodes', [])}
 
 
 def item_label(job, hold=None, seen=False):
@@ -924,18 +923,28 @@ def page_items(key):
 	es = subs.with_subtitles()
 	hold = paused()
 	seen = watched()
-	episodes = {}
+	episodes, guard, blurred = {}, False, {}
 	if key.startswith('tv:'):
 		_, tmdb_id, season = key.split(':')
 		episodes = _episodes(tmdb_id, season)
 		jobs.sort(key=lambda j: int(j['episode']))
+		from lumen import spoilers
+		guard = spoilers.on()  # Hide episode spoilers: the episodes not watched yet get a blurred still
+		if guard:
+			stills = (episodes.get(int(j['episode']), ('', ''))[1] for j in jobs if j['id'] not in seen)
+			blurred = spoilers.blurred([sp for sp in stills if sp])
 	else:
 		jobs = _order(jobs)
 	items = []
 	for j in jobs:
 		if j['media'] == 'episode':
-			name, still = episodes.get(int(j['episode']), ('', ''))
+			name, still_path = episodes.get(int(j['episode']), ('', ''))
 			label = 'E%d  ·  %s' % (int(j['episode']), name) if name else t('Episode %d') % int(j['episode'])
+			if guard and j['id'] not in seen:  # '' when it can't be made: the show's fanart
+				still = blurred.get(still_path, '')
+			else:
+				from lumen import sources
+				still = sources._img(sources.STILL, still_path)
 			art = {'thumb': still or _cached_meta('tv', j['tmdb_id']).get('fanart') or ''}
 		else:
 			m = _cached_meta('movie', j['tmdb_id'])

@@ -104,6 +104,12 @@
 					<label2>$VAR[LumenSetting877]</label2>
 					<enable>String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)</enable>
 				</control>
+				<control type="radiobutton" id="878">
+					<label>$LOCALIZE[31891]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<selected>Skin.HasSetting(lumen_spoilers)</selected>
+					<onclick>Skin.ToggleSetting(lumen_spoilers)</onclick>
+				</control>
 			</control>
 			<control type="grouplist" id="770">
 				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>

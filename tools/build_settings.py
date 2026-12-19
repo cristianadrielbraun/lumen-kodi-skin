@@ -12,7 +12,9 @@ PLUGIN = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
 STRINGS = {
     'Movies': 31800, 'TV Shows': 31801,
     'General': 31900, 'Rows': 31901, 'Surprise': 31902, 'Playback': 31903, 'Downloads': 31904,
-    'Metadata': 31749, 'Appearance': 31750, 'Sources': 31751,
+    'Metadata': 31749,
+    'Hide episode spoilers': 31891,
+    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual.": 31892, 'Appearance': 31750, 'Sources': 31751,
     'Download folder': 31752,
     'Where new downloads go: a folder on this device. Downloads already done stay where they are.': 31753,
     'Enable downloads': 31754,
@@ -273,6 +275,9 @@ CATS = [
   (877, 'cycle', 'Play on a show', "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead.",
      dict(name='lumen_show_play', values=['next', 'page'], default='next', fmt=lambda v: loc({'next': 'Next episode', 'page': 'Show page'}[v]),
           enable='String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)')),
+  # plugin.video.lumen lumen/spoilers.py: show.py's episode list, movie.py's episode page, upnext.py's card, downloads.py's list
+  (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual.",
+     dict(name='lumen_spoilers')),
  ]),
  (7, 'Metadata', None, [
   (863, 'action', 'Metadata language', "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise.",

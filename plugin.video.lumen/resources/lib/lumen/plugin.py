@@ -264,6 +264,13 @@ def _directory(action, params):
 		items = movie.episode(PROFILE, params['tmdb_id'], params.get('season') or 0, params.get('episode') or 0)
 		from lumen import ahead
 		ahead.request('episode', params['tmdb_id'], params.get('season'), params.get('episode'))
+	elif action == 'movie_more':  # the movie page's rows under the cast: More like this, the director's, the genres'
+		from lumen import movie
+		items = movie.more(PROFILE, params['tmdb_id'], params.get('kind'))
+		content = 'movies'
+	elif action == 'person':  # the person page: their details, and the titles they are known for
+		from lumen import person
+		items = person.page(PROFILE, params['tmdb_id'])
 	elif action == 'search':
 		query = params.get('query') or ''
 		if query:
@@ -315,6 +322,9 @@ def run(argv):
 	handle = int(argv[1])
 	params = dict(parse_qsl(argv[2].lstrip('?')))
 	action = params.get('action', 'root')
+	if action in ('nav_push', 'nav_back', 'nav_snap'):  # the info pages' own history (person page and back)
+		from lumen import nav
+		return {'nav_push': nav.push, 'nav_back': lambda _: nav.back(), 'nav_snap': nav.snap}[action](params)
 	if action == 'prompt':
 		return prompt()
 	if action == 'publish':  # re-set the skin's row paths (e.g. after an update)
@@ -407,7 +417,8 @@ def run(argv):
 	# Tell the skin this page's data is in (it shows skeletons until the marker matches what is open).
 	done = {'seasons': ('lumen.show.loaded', params.get('tmdb_id')),
 	        'cast': ('lumen.movie.loaded', params.get('tmdb_id')),
-	        'episode_cast': ('lumen.ep.loaded', '%s_%s_%s' % (params.get('tmdb_id'), params.get('season'), params.get('episode')))}
+	        'episode_cast': ('lumen.ep.loaded', '%s_%s_%s' % (params.get('tmdb_id'), params.get('season'), params.get('episode'))),
+	        'person': ('lumen.person.loaded', params.get('tmdb_id'))}
 	home = xbmcgui.Window(10000)
 	if action in done:
 		home.setProperty(*done[action])
@@ -417,3 +428,9 @@ def run(argv):
 	xbmcplugin.setContent(handle, content)
 	xbmcplugin.addDirectoryItems(handle, items, len(items))
 	xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)
+	if action == 'movie_more':
+		# the row's call is done, even empty or failed: the skin stops keeping its place (after the cards, which Kodi
+		# has now, or the row would close for a moment). Then save the titles' details it fetched.
+		home.setProperty('lumen.movie.more_%s' % params.get('kind'), params.get('tmdb_id', ''))
+		from lumen import movie
+		movie.flush()

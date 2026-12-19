@@ -138,6 +138,32 @@ ES = {
 	'Director': 'Dirección',
 	'Writer': 'Guion',
 
+	# ---- person.py: the person page (TMDb's departments, birth and death, their role in a title) --------------------
+	'Acting': 'Actuación',
+	'Directing': 'Dirección',
+	'Writing': 'Guion',
+	'Production': 'Producción',
+	'Sound': 'Sonido',
+	'Camera': 'Fotografía',
+	'Editing': 'Edición',
+	'Art': 'Dirección de arte',
+	'Costume & Make-Up': 'Vestuario y maquillaje',
+	'Visual Effects': 'Efectos visuales',
+	'Crew': 'Equipo técnico',
+	'Lighting': 'Iluminación',
+	'Creator': 'Creación',
+	'Born %s (age %d)': 'Nació el %s (%d años)',
+	'Born %s': 'Nació el %s',
+	'Died %s': 'Murió el %s',
+	'%s – %s (age %d)': '%s – %s (%d años)',
+	'as %s': 'como %s',
+
+	# ---- movie.py: the rows under the movie page's cast ---------------------------------------------------------------
+	'More like this': 'Más como esto',
+	'More from %s': 'Más de %s',
+	'More %s': 'Más %s',
+	'%s & %s': '%s y %s',
+
 	# ---- show.py: the show page -------------------------------------------------------------------------------------
 	'Resume S%d · E%d': 'Continuar T%d · E%d',
 	'Play S%d · E%d': 'Reproducir T%d · E%d',

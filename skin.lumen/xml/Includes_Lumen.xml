@@ -57,6 +57,12 @@
 		<value condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">$INFO[Container(1152).ListItem.PercentPlayed]% $LOCALIZE[31808]  •  </value>
 	</variable>
 
+	<!-- Episode hero on the show page: the plot, or a line saying Hide episode spoilers hid it (show.py) -->
+	<variable name="L_EpisodePlot">
+		<value condition="!String.IsEmpty(Container(1152).ListItem.Property(spoiler))">[COLOR 80FFFFFF]$LOCALIZE[31890][/COLOR]</value>
+		<value>$INFO[Container(1152).ListItem.Plot]</value>
+	</variable>
+
 	<!-- lumen.movie.verb / lumen.ep.verb hold a keyword (Play / Resume); the label is translated here -->
 	<variable name="L_MovieVerb">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.movie.verb),Resume)">$LOCALIZE[31848]</value>
@@ -102,6 +108,7 @@
 			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.inlist,home)</onclick>
 			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.plot,home)</onclick>
 			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.still,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.spoiler,home)</onclick>
 			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
 			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
 			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
@@ -191,6 +198,37 @@
 			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">ClearProperty(lumen.dl.mode,home)</onclick>
 			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
 			<onclick>ClearProperty(lumen.longpress,home)</onclick>
+		</definition>
+	</include>
+
+	<!-- Back on the movie, show and person pages while Lumen's page history holds something (a person's page was opened
+	     from one of them, or a title from a person's page): the page before comes back as it was (plugin.video.lumen
+	     lumen/nav.py). In every focusable control of those pages. The move to $PARAM[sink], a group around the page's
+	     controls, tells Kodi the Back was handled (a control's onback runs its actions, and Kodi goes back as well unless
+	     it also moves the focus somewhere); the group hands the focus back to the control that had it. -->
+	<include name="L_NavBack">
+		<definition>
+			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">RunPlugin(plugin://plugin.video.lumen/?action=nav_back)</onback>
+			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">$PARAM[sink]</onback>
+		</definition>
+	</include>
+	<!-- A cast card in row $PARAM[id] opens the person page (Custom_1157): the person's id, name and small photo, so the
+	     page shows them at once; another person's details wiped. After the page's own nav_push (lumen/nav.py), which
+	     reads the card's position before anything changes. $PARAM[dialog]: true on the episode page, a dialog, closed first (its
+	     row's info is read before it closes) -->
+	<include name="L_PersonOpen">
+		<param name="dialog">false</param>
+		<definition>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.photo,home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.meta,home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.bio,home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.fanart,home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.loaded,home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.id,$INFO[Container($PARAM[id]).ListItem.Property(person)],home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.name,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.thumb,$ESCINFO[Container($PARAM[id]).ListItem.Art(thumb)],home)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + $PARAM[dialog]">Dialog.Close(1155,true)</onclick>
+			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">ActivateWindow(1157)</onclick>
 		</definition>
 	</include>
 
@@ -483,6 +521,61 @@
 		<control type="textbox"><left>36</left><top>20</top><width>188</width><height>330</height><align>center</align><aligny>center</aligny><font>L_Header</font><textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEqual(ListItem.Property(tile),1)</visible></control>
 	</include>
 
+	<!-- A poster row's cards (L_PosterRow, the person page's Known for): poster, Top 10 number, badges, download
+	     badge; focused: zoom, shadow, ring. $PARAM[id]: the row -->
+	<include name="L_PosterLayouts">
+		<definition>
+			<itemlayout width="248" height="370">
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>220</width>
+					<height>330</height>
+					<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>220</width>
+					<height>330</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<include>L_PosterExtras</include>
+				<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
+				<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+			</itemlayout>
+			<focusedlayout width="248" height="370">
+				<control type="group">
+					<include content="L_CardFocus">
+						<param name="id" value="$PARAM[id]" />
+						<param name="zoom" value="105" />
+						<param name="center" value="130,100" />  <!-- grows mostly downward: ring stays under the row title -->
+					</include>
+					<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="300" /><param name="h" value="410" /><param name="texture" value="shadow_poster.png" /></include>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					</control>
+					<include>L_PosterExtras</include>
+					<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+					<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
+					</control>
+			</focusedlayout>
+		</definition>
+	</include>
+
 	<include name="L_PosterRow">
 		<param name="up">noop</param>
 		<param name="down">noop</param>
@@ -518,54 +611,7 @@
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
-					<itemlayout width="248" height="370">
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
-						</control>
-						<include>L_PosterExtras</include>
-						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
-						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
-					</itemlayout>
-					<focusedlayout width="248" height="370">
-						<control type="group">
-							<include content="L_CardFocus">
-								<param name="id" value="$PARAM[id]" />
-								<param name="zoom" value="105" />
-								<param name="center" value="130,100" />  <!-- grows mostly downward: ring stays under the row title -->
-							</include>
-							<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="300" /><param name="h" value="410" /><param name="texture" value="shadow_poster.png" /></include>
-							<control type="image">
-								<left>20</left>
-								<top>20</top>
-								<width>220</width>
-								<height>330</height>
-								<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-							</control>
-							<control type="image">
-								<left>20</left>
-								<top>20</top>
-								<width>220</width>
-								<height>330</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
-							</control>
-							<include>L_PosterExtras</include>
-							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
-							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
-							</control>
-					</focusedlayout>
+					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
 					<content target="videos">$PARAM[path]</content>
 				</control>
 			</control>
@@ -884,9 +930,120 @@
 	<!-- Loading states: the plugin sets a "loaded" marker (tagged with the title) once a page's data is in. -->
 	<expression name="L_MovieLoaded">String.IsEqual(Window(Home).Property(lumen.movie.loaded),Window(Home).Property(lumen.movie.id))</expression>
 	<expression name="L_EpLoaded">String.IsEqual(Window(Home).Property(lumen.ep.loaded),Window(Home).Property(lumen.ep.key))</expression>
+	<expression name="L_PersonLoaded">String.IsEqual(Window(Home).Property(lumen.person.loaded),Window(Home).Property(lumen.person.id))</expression>
+	<!-- the person page's row holds this person's cards (it keeps the last person's until it reloads) -->
+	<expression name="L_PersonCards">String.IsEqual(Container(1171).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.person.id))</expression>
 	<expression name="L_ShowLoaded">String.IsEqual(Window(Home).Property(lumen.show.loaded),Window(Home).Property(lumen.show.id))</expression>
 	<expression name="L_EpisodesLoaded">String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))</expression>
 	<!-- Skeletons shown while loading, gently pulsing; content fades in over them when loaded. -->
+	<!-- The movie page's rows under the cast (Custom_1154: 1191 More like this, 1193 More from the director, 1195 the
+	     genres; plugin.video.lumen movie.py more). A row counts once its cards are this movie's -->
+	<expression name="L_MvRow1">String.IsEqual(Container(1191).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.movie.id))</expression>
+	<expression name="L_MvRow2">String.IsEqual(Container(1193).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.movie.id))</expression>
+	<expression name="L_MvRow3">String.IsEqual(Container(1195).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.movie.id))</expression>
+	<!-- a row's place is kept while its call runs (skeleton posters); one that came back empty gives its place up -->
+	<expression name="L_MvSlot1">$EXP[L_MvRow1] | !String.IsEqual(Window(Home).Property(lumen.movie.more_similar),Window(Home).Property(lumen.movie.id))</expression>
+	<expression name="L_MvSlot2">$EXP[L_MvRow2] | !String.IsEqual(Window(Home).Property(lumen.movie.more_director),Window(Home).Property(lumen.movie.id))</expression>
+	<expression name="L_MvSlot3">$EXP[L_MvRow3] | !String.IsEqual(Window(Home).Property(lumen.movie.more_genre),Window(Home).Property(lumen.movie.id))</expression>
+	<expression name="L_MvInRows">Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)</expression>
+	<!-- the rows load once the cast has (one call at a time on the box) -->
+	<variable name="L_MvMorePathsimilar"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathgenre"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<!-- The page slides up to the focused row: 960 to the first row, 480 more for each row above it that keeps its
+	     place (the slides add up) -->
+	<include name="L_MvScroll">
+		<animation effect="slide" end="0,-960" time="300" tween="cubic" easing="out" condition="$EXP[L_MvInRows]">Conditional</animation>
+		<animation effect="slide" end="0,-480" time="300" tween="cubic" easing="out" condition="[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]">Conditional</animation>
+		<animation effect="slide" end="0,-480" time="300" tween="cubic" easing="out" condition="Control.HasFocus(1195) + $EXP[L_MvSlot2]">Conditional</animation>
+	</include>
+	<!-- One row: its name (from its first card), the posters, the focused title under them. Kept drawn while it loads
+	     or is empty (an invisible list never loads), only faded out, with skeletons while it loads ($PARAM[slot]); a
+	     row that came back empty lets the rows under it move up ($PARAM[gap1] / $PARAM[gap2]: the rows above it that did) -->
+	<include name="L_MvMoreRow">
+		<param name="gap1">false</param>
+		<param name="gap2">false</param>
+		<param name="up1_if">false</param><param name="up1">noop</param>
+		<param name="up2_if">false</param><param name="up2">noop</param>
+		<param name="up3_if">false</param><param name="up3">noop</param>
+		<param name="down1_if">false</param><param name="down1">noop</param>
+		<param name="down2_if">false</param><param name="down2">noop</param>
+		<definition>
+			<control type="group">
+				<top>$PARAM[top]</top>
+				<animation effect="slide" end="0,-480" time="0" condition="$PARAM[gap1]">Conditional</animation>
+				<animation effect="slide" end="0,-480" time="0" condition="$PARAM[gap2]">Conditional</animation>
+				<control type="label">
+					<animation effect="fade" start="100" end="0" time="0" condition="!$PARAM[mine]">Conditional</animation>
+					<left>40</left>
+					<width>1400</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$INFO[Container($PARAM[id]).ListItemAbsolute(0).Property(row_title)]</label>
+				</control>
+				<!-- while its call runs: a pulsing name and posters -->
+				<control type="group">
+					<visible>!$PARAM[mine] + $PARAM[slot]</visible>
+					<include>L_SkelPulse</include>
+					<control type="image"><left>40</left><top>8</top><width>360</width><height>24</height><texture border="5" colordiffuse="1FFFFFFF">lumen/skel_line.png</texture></control>
+					<control type="grouplist">
+						<left>40</left>
+						<top>60</top>
+						<width>1880</width>
+						<height>330</height>
+						<orientation>horizontal</orientation>
+						<itemgap>28</itemgap>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+						<control type="image"><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="14FFFFFF">lumen/white.png</texture></control>
+					</control>
+				</control>
+				<control type="list" id="$PARAM[id]">
+					<animation effect="fade" start="100" end="0" time="0" condition="!$PARAM[mine]">Conditional</animation>
+					<left>20</left>
+					<top>40</top>
+					<width>1900</width>
+					<height>370</height>
+					<orientation>horizontal</orientation>
+					<!-- up and down: the nearest row that has cards, else the cast (the conditions exclude each other) -->
+					<onup condition="$PARAM[up1_if]">$PARAM[up1]</onup>
+					<onup condition="$PARAM[up2_if]">$PARAM[up2]</onup>
+					<onup condition="$PARAM[up3_if]">$PARAM[up3]</onup>
+					<ondown condition="$PARAM[down1_if]">$PARAM[down1]</ondown>
+					<ondown condition="$PARAM[down2_if]">$PARAM[down2]</ondown>
+					<include content="L_NavBack"><param name="sink" value="1199" /></include>
+					<!-- this page saved for Back as the focus comes in (a click here replaces it before nav_push could read it: lumen/nav.py) -->
+					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">SetProperty(lumen.nav.snapping,1,home)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">RunPlugin(plugin://plugin.video.lumen/?action=nav_snap&amp;page=1154)</onfocus>
+					<onfocus>SetProperty(lumen.nav.snap_id,$INFO[Window(Home).Property(lumen.movie.id)],home)</onfocus>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1154&amp;focus=$PARAM[id]&amp;pos=$INFO[Container($PARAM[id]).CurrentItem]&amp;snap=1)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ClearProperty(lumen.ahead.label,home)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ClearProperty(lumen.ahead.key,home)</onclick>
+					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /></include>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetFocus(1180)</onclick>
+					<include content="L_Scroll"><param name="time" value="300" /></include>
+					<preloaditems>2</preloaditems>
+					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
+					<content target="videos">$VAR[L_MvMorePath$PARAM[kind]]</content>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>412</top>
+					<width>1840</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>[COLOR FFFFFFFF]$INFO[Container($PARAM[id]).ListItem.Label][/COLOR]$INFO[Container($PARAM[id]).ListItem.Year, (,)]</label>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
 	<include name="L_SkelPulse">
 		<animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
 	</include>

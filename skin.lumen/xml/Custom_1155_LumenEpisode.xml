@@ -5,7 +5,8 @@ Watching: the onclick copies show details (lumen.show.*) and the episode's path 
 (lumen.ep.*) into Home properties. The cast row comes from plugin.video.lumen (action=episode_cast), which
 also sets the episode's plot, air date, runtime, score, director and writers from TMDb.
 A dialog, so the show page underneath keeps its focus and scroll position for Back.
-Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from the show page), 1192 cast.
+Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from the show page), 1192 cast (a card opens
+the person page, Custom_1157).
 -->
 <window type="dialog" id="1155">
 	<defaultcontrol always="true">1190</defaultcontrol>
@@ -104,10 +105,19 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.plot))</visible>
 				<include>L_FadeVisible</include>
 			</control>
+			<control type="label">  <!-- Hide episode spoilers: the plot of an episode not watched yet -->
+				<top>372</top>
+				<width>900</width>
+				<height>42</height>
+				<font>L_Plot</font>
+				<textcolor>80FFFFFF</textcolor>
+				<label>$LOCALIZE[31890]</label>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + String.IsEmpty(Window(Home).Property(lumen.ep.plot))</visible>
+			</control>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="464" /><param name="width" value="560" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
+			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="464" /><param name="width" value="560" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
 			<!-- Credits -->
 			<control type="label">
@@ -295,7 +305,13 @@ Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from 
 			<orientation>horizontal</orientation>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<onup>1189</onup>
-			<onclick>SetFocus(1190)</onclick>
+			<!-- a person: their page (Custom_1157), this page remembered for Back with the window under it (lumen/nav.py):
+			     the show page, the full list or Home -->
+			<onclick condition="!String.IsEmpty(Container(1192).ListItem.Property(person)) + Window.IsActive(1150)">RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1155&amp;base=1150&amp;focus=1192&amp;pos=$INFO[Container(1192).CurrentItem])</onclick>
+			<onclick condition="!String.IsEmpty(Container(1192).ListItem.Property(person)) + !Window.IsActive(1150) + Window.IsActive(1153)">RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1155&amp;base=1153&amp;focus=1192&amp;pos=$INFO[Container(1192).CurrentItem])</onclick>
+			<onclick condition="!String.IsEmpty(Container(1192).ListItem.Property(person)) + !Window.IsActive(1150) + !Window.IsActive(1153)">RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1155&amp;base=10000&amp;focus=1192&amp;pos=$INFO[Container(1192).CurrentItem])</onclick>
+			<include content="L_PersonOpen"><param name="id" value="1192" /><param name="dialog" value="true" /></include>
+			<onclick condition="String.IsEmpty(Container(1192).ListItem.Property(person))">SetFocus(1190)</onclick>
 			<itemlayout width="176" height="344">
 				<control type="group">
 					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>

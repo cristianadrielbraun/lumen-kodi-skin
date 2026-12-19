@@ -1297,6 +1297,29 @@ msgctxt "#31887"
 msgid "Remove from Continue Watching"
 msgstr "Quitar de Seguir viendo"
 
+msgctxt "#31888"
+msgid "Known for"
+msgstr "Conocido por"
+
+msgctxt "#31889"
+msgid "Biography"
+msgstr "Biografía"
+
+#: /xml/Custom_1150_LumenShow.xml, /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#31890"
+msgid "Description hidden until you watch it"
+msgstr "Descripción oculta hasta que lo veas"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31891"
+msgid "Hide episode spoilers"
+msgstr "Ocultar spoilers de episodios"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31892"
+msgid "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual."
+msgstr "Los episodios que aún no viste muestran una imagen borrosa y ninguna descripción: en la página de la serie, en la del episodio, en la tarjeta del siguiente episodio y en Descargas. Los episodios vistos se ven como siempre."
+
 #: /xml/SkinSettings.xml
 msgctxt "#31786"
 msgid "Check audio tracks"

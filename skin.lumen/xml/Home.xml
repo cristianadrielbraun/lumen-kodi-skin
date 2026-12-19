@@ -11,6 +11,7 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started)) + String.IsEqual(Window(Home).Property(lumen.page),downloads)">SetFocus(9004)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
 	<onload>SetProperty(lumen.started,1,home)</onload>
+	<onload>ClearProperty(lumen.nav,home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.movie))">SetProperty(lumen.rnd.movie,$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.tv))">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onload>
 	<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->
