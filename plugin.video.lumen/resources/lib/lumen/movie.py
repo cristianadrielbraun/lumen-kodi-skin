@@ -116,10 +116,14 @@ def episode(profile, tmdb_id, season, number):
 	home.setProperty('lumen.ep.watched', '1' if watched else '')
 	from lumen import downloads
 	downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
+	still = config.shrink(IMG + 'w1280' + data['still_path']) if data.get('still_path') else ''
+	# what the page's Show anyway button puts back (Custom_1155_LumenEpisode.xml), and mark() once it is watched
+	home.setProperty('lumen.ep.plot_full', (data.get('overview') or '') if hide else '')
+	home.setProperty('lumen.ep.still_full', still if hide else '')
 	if hide:
 		home.setProperty('lumen.ep.still', spoilers.one(data.get('still_path')))
-	elif data.get('still_path'):
-		home.setProperty('lumen.ep.still', config.shrink(IMG + 'w1280' + data['still_path']))
+	elif still:
+		home.setProperty('lumen.ep.still', still)
 	aired = data.get('air_date') or ''
 	if aired:
 		import time
@@ -285,6 +289,14 @@ def is_watched(tmdb_id, season=None, episode=None):
 	return key in show.watched_all()
 
 
+def reveal(home):
+	"""The episode page's plot and still as Hide episode spoilers kept them (lumen.ep.plot_full / still_full)."""
+	home.setProperty('lumen.ep.plot', home.getProperty('lumen.ep.plot_full'))
+	if home.getProperty('lumen.ep.still_full'):
+		home.setProperty('lumen.ep.still', home.getProperty('lumen.ep.still_full'))
+	home.clearProperty('lumen.ep.spoiler')
+
+
 def mark(params):
 	"""Toggle watched for a movie (media=movie) or an episode (media=episode, season, episode) via POV."""
 	import time
@@ -313,6 +325,8 @@ def mark(params):
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	if media == 'episode':  # show page reloads its seasons / episodes / Play button
 		home.setProperty('lumen.show.rev', str(int(time.time())))
+		if now and home.getProperty('lumen.ep.spoiler') and home.getProperty('lumen.ep.key') == '%s_%s_%s' % (tmdb_id, season, number):
+			reveal(home)  # watched now: its open page shows what Hide episode spoilers hid
 	from lumen import refresh, sources
 	try:
 		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)

@@ -47,6 +47,7 @@
 					<item id="9"><label>$LOCALIZE[31751]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="6"><label>$LOCALIZE[31950]</label><onclick>SetFocus(10000)</onclick></item>
 					<item id="5"><label>$LOCALIZE[31904]</label><onclick>SetFocus(10000)</onclick><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible></item>
+					<item id="10"><label>$LOCALIZE[31894]</label><onclick>SetFocus(10000)</onclick></item>
 			</content>
 		</control>
 		<include content="L_ScrollBar"><param name="id" value="61" /><param name="of" value="9000" /><param name="left" value="508" /><param name="top" value="164" /><param name="height" value="792" /></include>
@@ -59,6 +60,7 @@
 		<include content="L_ScrollBar"><param name="id" value="799" /><param name="of" value="790" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
 		<include content="L_ScrollBar"><param name="id" value="769" /><param name="of" value="760" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
 		<include content="L_ScrollBar"><param name="id" value="759" /><param name="of" value="750" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
+		<include content="L_ScrollBar"><param name="id" value="609" /><param name="of" value="600" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
 		<control type="group" id="10000">
 			<left>542</left>
 			<control type="grouplist" id="710">
@@ -605,6 +607,27 @@
 					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
 					<label2>$VAR[LumenSetting844]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+			</control>
+			<control type="grouplist" id="600">
+				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
+				<onleft>9000</onleft><onright>9000</onright><onup>600</onup><ondown>600</ondown>
+				<visible>Container(9000).HasFocus(10)</visible>
+				<include>L_SwapIn</include>
+				<control type="radiobutton" id="879">
+					<label>$LOCALIZE[31895]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<selected>!Skin.HasSetting(lumen_blur_builtin)</selected>
+					<onclick>Skin.ToggleSetting(lumen_blur_builtin)</onclick>
+					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=glass)</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.pillow))</visible>
+				</control>
+				<control type="radiobutton" id="880">
+					<label>$LOCALIZE[31895]</label>
+					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>
+					<selected>false</selected>
+					<onclick>Notification(Lumen,$LOCALIZE[31897],4000)</onclick>
+					<visible>String.IsEmpty(Window(Home).Property(lumen.pillow))</visible>
 				</control>
 			</control>
 		</control>

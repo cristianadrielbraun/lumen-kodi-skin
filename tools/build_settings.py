@@ -14,7 +14,11 @@ STRINGS = {
     'General': 31900, 'Rows': 31901, 'Surprise': 31902, 'Playback': 31903, 'Downloads': 31904,
     'Metadata': 31749,
     'Hide episode spoilers': 31891,
-    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual.": 31892, 'Appearance': 31750, 'Sources': 31751,
+    'Advanced': 31894,
+    'Blur with Pillow': 31895,
+    "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.": 31896,
+    'Pillow is not installed on this device': 31897,
+    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.": 31892, 'Appearance': 31750, 'Sources': 31751,
     'Download folder': 31752,
     'Where new downloads go: a folder on this device. Downloads already done stay where they are.': 31753,
     'Enable downloads': 31754,
@@ -214,6 +218,7 @@ def corners_row(key):
 
 
 LITE = 'Skin.HasSetting(lumen_lite)'  # Lumen settings > Performance: Lite
+NO_PILLOW = 'String.IsEmpty(Window(Home).Property(lumen.pillow))'  # set by the service (plugin.video.lumen lumen/blur.py)
 CHECKS_ON = '[!Skin.HasSetting(lumen_srcsubs_off) | !Skin.HasSetting(lumen_srcaudio_off)]'  # the source list looks inside files
 
 
@@ -276,7 +281,7 @@ CATS = [
      dict(name='lumen_show_play', values=['next', 'page'], default='next', fmt=lambda v: loc({'next': 'Next episode', 'page': 'Show page'}[v]),
           enable='String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)')),
   # plugin.video.lumen lumen/spoilers.py: show.py's episode list, movie.py's episode page, upnext.py's card, downloads.py's list
-  (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual.",
+  (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.",
      dict(name='lumen_spoilers')),
  ]),
  (7, 'Metadata', None, [
@@ -443,7 +448,19 @@ CATS = [
      dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
           enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
  ]),
+ (10, 'Advanced', None, [
+  # plugin.video.lumen lumen/blur.py: the top bar's glass (bar.py) and the spoiler stills (spoilers.py); glass: made
+  # again the other way
+  (879, 'toggle', 'Blur with Pillow', "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.",
+     dict(name='lumen_blur_builtin', invert=True, also=PLUGIN % 'glass', held=(NO_PILLOW, 'Pillow is not installed on this device', 880))),
+ ]),
 ]
+
+
+def group_id(cid):
+    """A page's grouplist (its scroll bar: + 9): 700 + 10 x its id, below the rows' 800s; from 10 on, 600 up."""
+    return 700 + cid * 10 if cid < 10 else 600 + (cid - 10) * 10
+
 
 L = []
 w = L.append
@@ -503,13 +520,13 @@ w('''			</content>
 BAR = '\t\t<include content="L_ScrollBar"><param name="id" value="%d" /><param name="of" value="%d" /><param name="left" value="%d" /><param name="top" value="%d" /><param name="height" value="%d" /></include>'
 w(BAR % (61, 9000, 508, 164, 792))
 for cid, _, _, _ in CATS:
-    w(BAR % (700 + cid * 10 + 9, 700 + cid * 10, 1872, 160, 676))
+    w(BAR % (group_id(cid) + 9, group_id(cid), 1872, 160, 676))
 ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left>' % ROWS)
 helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
-    gid = 700 + cid * 10
+    gid = group_id(cid)
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>156</top><left>0</left><width>%(width)d</width><height>684</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, bar=gid + 9))
     w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
@@ -537,6 +554,8 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
             w('\t\t\t\t\t<onclick>Skin.ToggleSetting(%s)</onclick>' % spec['name'])
             if spec.get('also'):
                 w('\t\t\t\t\t<onclick>%s</onclick>' % spec['also'])
+            if spec.get('held'):
+                w('\t\t\t\t\t<visible>!%s</visible>' % escape(spec['held'][0]))
         elif kind == 'action_toggle':
             w('\t\t\t\t\t<selected>%s</selected>' % escape(spec['selected']))
             w('\t\t\t\t\t<onclick>%s</onclick>' % spec['onclick'])
@@ -582,6 +601,19 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
         if spec.get('visible'):
             w('\t\t\t\t\t<visible>%s</visible>' % escape(spec['visible']))
         w('\t\t\t\t</control>')
+        if kind == 'toggle' and spec.get('held'):
+            # held: a copy in place of the row that looks greyed out (Kodi can't focus a disabled control, so it
+            # couldn't say why), shows Off, and OK says why instead of changing it
+            when, note, hid = spec['held']
+            helps.append((hid, loc(help_)))
+            w('\t\t\t\t<control type="radiobutton" id="%d">' % hid)
+            w('\t\t\t\t\t<label>%s</label>' % loc(label))
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>'
+              % (ROWS['width'], ROWS['width'] - 36 - 72))
+            w('\t\t\t\t\t<selected>false</selected>')
+            w('\t\t\t\t\t<onclick>Notification(Lumen,%s,4000)</onclick>' % loc(note))
+            w('\t\t\t\t\t<visible>%s</visible>' % escape(when))
+            w('\t\t\t\t</control>')
     w('\t\t\t</control>')
 w('\t\t</control>')
 w('''		<include content="L_HelpText">

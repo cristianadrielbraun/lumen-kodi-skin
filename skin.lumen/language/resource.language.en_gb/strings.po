@@ -1344,7 +1344,32 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31892"
-msgid "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual."
+msgid "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31894"
+msgid "Advanced"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31895"
+msgid "Blur with Pillow"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31896"
+msgid "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31897"
+msgid "Pillow is not installed on this device"
+msgstr ""
+
+#: /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#31893"
+msgid "Show anyway"
 msgstr ""
 
 #: /xml/SkinSettings.xml

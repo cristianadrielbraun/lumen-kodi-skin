@@ -1317,8 +1317,33 @@ msgstr "Ocultar spoilers de episodios"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31892"
-msgid "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Watched episodes look as usual."
-msgstr "Los episodios que aún no has visto muestran una imagen borrosa y ninguna descripción: en la página de la serie, en la del episodio, en la tarjeta del siguiente episodio y en Descargas. Los episodios vistos se ven como siempre."
+msgid "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual."
+msgstr "Los episodios que aún no has visto muestran una imagen borrosa y ninguna descripción: en la página de la serie, en la del episodio, en la tarjeta del siguiente episodio y en Descargas. Mostrar de todos modos, en la página del episodio, los muestra esa vez. Los episodios vistos se ven como siempre."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31894"
+msgid "Advanced"
+msgstr "Avanzado"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31895"
+msgid "Blur with Pillow"
+msgstr "Desenfocar con Pillow"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31896"
+msgid "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed."
+msgstr "Método para desenfocar imágenes, como la barra superior o episodios no vistos. Activado: Pillow, una biblioteca que traen algunos Kodi. Desactivado: código propio de Lumen, que funciona en todo equipo. Tardan casi lo mismo, pero Pillow desenfoca un poco mejor: si está instalado, se recomienda."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31897"
+msgid "Pillow is not installed on this device"
+msgstr "Pillow no está instalado en este equipo"
+
+#: /xml/Custom_1155_LumenEpisode.xml
+msgctxt "#31893"
+msgid "Show anyway"
+msgstr "Mostrar de todos modos"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31786"

@@ -380,9 +380,10 @@ def run(argv):
 	if action == 'povpatch':
 		from lumen import povpatch
 		return povpatch.apply()
-	if action == 'glass':  # rebuild the top bar's blurred glass for every row (after its size changed)
-		from lumen import refresh
-		refresh.add_glass()
+	if action == 'glass':  # rebuild the top bar's blurred glass for every row (after its size changed, or Lumen settings >
+		from lumen import config, refresh  # Advanced > Blur with Pillow was switched); Lite mode has none
+		if not config.lite():
+			refresh.add_glass()
 		return refresh.publish()
 	if action == 'mylist':
 		from lumen import mylist

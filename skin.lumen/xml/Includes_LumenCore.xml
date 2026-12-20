@@ -267,22 +267,24 @@
 	<include name="L_SettingToggle">
 		<param name="width" default="1300" />
 		<param name="switchx" default="1192" />
+		<param name="textcolor" default="lumen_text" />
+		<param name="focusedcolor" default="lumen_focus_text" />
 		<definition>
 			<width>$PARAM[width]</width>
 			<height>76</height>
 			<font>L_Menu</font>
-			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<textcolor>$PARAM[textcolor]</textcolor>
+			<focusedcolor>$PARAM[focusedcolor]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 			<texturenofocus />
-			<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
-			<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
+			<textureradioonfocus colordiffuse="$PARAM[focusedcolor]">lumen/switch_on.png</textureradioonfocus>
+			<textureradioonnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_on.png</textureradioonnofocus>
 			<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-			<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
-			<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
+			<textureradioofffocus colordiffuse="$PARAM[focusedcolor]">lumen/switch_off.png</textureradioofffocus>
+			<textureradiooffnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_off.png</textureradiooffnofocus>
 			<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 			<radioposx>$PARAM[switchx]</radioposx>
 			<radioposy>18</radioposy>

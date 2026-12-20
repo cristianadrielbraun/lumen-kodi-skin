@@ -184,12 +184,16 @@ def components():
 	       E('textoffsetx', 36), E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus'),
 	       E('texturenofocus')]
 	c.append(include('L_SettingRow', *row, params={'width': '1300'}))
+	# textcolor and focusedcolor: lumen_disabled and lumen_focus_disabled for a row that looks greyed out but still
+	# takes OK, to say why (a disabled control can't be focused)
+	toggle_row = [E(r.tag, '$PARAM[%s]' % r.tag) if r.tag in ('textcolor', 'focusedcolor') else r for r in row]
 	switch = []
 	for state in ('on', 'off'):
-		for when, colour in (('focus', 'lumen_focus_text'), ('nofocus', 'lumen_text'), ('disabled', 'lumen_disabled')):
+		for when, colour in (('focus', '$PARAM[focusedcolor]'), ('nofocus', '$PARAM[textcolor]'), ('disabled', 'lumen_disabled')):
 			switch.append(E('textureradio%s%s' % (state, when), 'lumen/switch_%s.png' % state, colordiffuse=colour))
-	c.append(include('L_SettingToggle', *row, *switch, E('radioposx', '$PARAM[switchx]'), E('radioposy', 18),
-	                 E('radiowidth', 72), E('radioheight', 40), params={'width': '1300', 'switchx': '1192'}))
+	c.append(include('L_SettingToggle', *toggle_row, *switch, E('radioposx', '$PARAM[switchx]'), E('radioposy', 18),
+	                 E('radiowidth', 72), E('radioheight', 40), params={'width': '1300', 'switchx': '1192', 'textcolor': 'lumen_text',
+	                                                         'focusedcolor': 'lumen_focus_text'}))
 
 	# Slider (DialogSlider; Kodi's settings pages later): a thin track and the player's seek dot, both drawn at the
 	# control's height (40)

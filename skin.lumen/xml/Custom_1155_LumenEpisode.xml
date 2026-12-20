@@ -114,6 +114,26 @@ the person page, Custom_1157).
 				<label>$LOCALIZE[31890]</label>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + String.IsEmpty(Window(Home).Property(lumen.ep.plot))</visible>
 			</control>
+			<!-- Show anyway: this time only (movie.py keeps the hidden plot and still in lumen.ep.plot_full / still_full) -->
+			<control type="button" id="1188">
+				<top>428</top>
+				<width>auto</width>
+				<height>52</height>
+				<label>$LOCALIZE[31893]</label>
+				<font>L_Meta</font>
+				<textcolor>DDFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>28</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="26" colordiffuse="26FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + $EXP[L_EpLoaded] + [!String.IsEmpty(Window(Home).Property(lumen.ep.plot_full)) | !String.IsEmpty(Window(Home).Property(lumen.ep.still_full))]</visible>
+				<ondown>1189</ondown>
+				<onclick>SetFocus(1190)</onclick>  <!-- before this button hides -->
+				<onclick>SetProperty(lumen.ep.plot,$ESCINFO[Window(Home).Property(lumen.ep.plot_full)],home)</onclick>
+				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.ep.still_full))">SetProperty(lumen.ep.still,$ESCINFO[Window(Home).Property(lumen.ep.still_full)],home)</onclick>
+				<onclick>ClearProperty(lumen.ep.spoiler,home)</onclick>
+			</control>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
@@ -140,6 +160,7 @@ the person page, Custom_1157).
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
+			<onup>1188</onup>  <!-- Show anyway, when Hide episode spoilers hid this episode -->
 			<ondown>1192</ondown>
 			<control type="button" id="1190">
 				<width>auto</width>

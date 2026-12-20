@@ -350,6 +350,11 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		try:  # Lumen settings > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
+			from lumen import blur
+			xbmc.executebuiltin('SetProperty(%s,%s,home)' % (blur.PROPERTY, '1' if blur.installed() else ''))
+		except Exception as e:
+			refresh.log('pillow check: %s' % e, xbmc.LOGWARNING)
 		try:
 			from lumen import checkgate
 			checkgate.migrate()
