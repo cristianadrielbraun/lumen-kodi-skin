@@ -10,8 +10,9 @@ Writes dist/repo/, a folder to upload as it is (GitHub Pages, any web server, or
   repository.lumen.zip                             the one to "Install from zip" (always the latest version)
   index.html                                       a page listing the zips, for Kodi's file manager to browse
 
-repository.lumen points Kodi at this repository, and at POV's (kodifitzwell) and a4kSubtitles' own repositories,
-so installing the skin pulls in everything it needs. Versions come from each add-on's addon.xml: bump them there
+repository.lumen points Kodi at this repository and at POV's own (kodifitzwell), so installing the skin pulls in
+everything it needs. Kodi reports the whole repository as unreachable when any one address fails: list only what
+Lumen requires. Versions come from each add-on's addon.xml: bump them there
 before building, or Kodi will not see an update.
 """
 import hashlib
@@ -25,14 +26,11 @@ from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'repo')
 ADDONS = ('plugin.video.lumen', 'skin.lumen')
-REPO_ID, REPO_VERSION = 'repository.lumen', '1.0.0'
+REPO_ID, REPO_VERSION = 'repository.lumen', '1.0.1'
 # Where Lumen's dependencies come from (their own repositories, as their authors publish them)
 OTHERS = (
 	('https://kodifitzwell.github.io/repo/packages/addons.xml', 'https://kodifitzwell.github.io/repo/packages/addons.xml.md5',
 	 'https://kodifitzwell.github.io/repo/'),  # POV (kodifitzwell)
-	('https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml',
-	 'https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml.crc',
-	 'https://github.com/newt-sc/a4kSubtitles/archive'),  # a4kSubtitles
 )
 SKIP_DIRS = {'__pycache__'}
 SKIP_FILES = re.compile(r'(\.pyc|\.pyo|\.lumen-orig|\.lumen-tmp|~)$|^\.|^Thumbs\.db$')
@@ -84,9 +82,9 @@ def repository_addon(url, folder):
 %s
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Lumen: the skin and its add-on, with POV and a4kSubtitles from their own repositories</summary>
-		<summary lang="es_ES">Lumen: el skin y su complemento, con POV y a4kSubtitles desde sus propios repositorios</summary>
-		<summary lang="es_MX">Lumen: el skin y su complemento, con POV y a4kSubtitles desde sus propios repositorios</summary>
+		<summary lang="en_GB">Lumen: the skin and its add-on, with POV from its own repository</summary>
+		<summary lang="es_ES">Lumen: el skin y su complemento, con POV desde su propio repositorio</summary>
+		<summary lang="es_MX">Lumen: el skin y su complemento, con POV desde su propio repositorio</summary>
 		<platform>all</platform>
 		<license>MIT</license>
 		<assets>
