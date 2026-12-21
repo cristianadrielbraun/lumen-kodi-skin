@@ -627,6 +627,18 @@ ES = {
 	'Switched off': 'Desactivado',
 	'Ready': 'Listo',
 	'Needs a key': 'Sin clave',
+	'Connected': 'Conectado',
+	'Key refused': 'Clave rechazada',
+	'Sign-in refused': 'Acceso rechazado',
+	'App key refused': 'Clave de app rechazada',
+	"Couldn't check it with %s now. It is saved, and the next subtitle search will use it.":
+		'No se pudo comprobar con %s ahora. Queda guardado y se usará en la próxima búsqueda de subtítulos.',
+	'%s does not accept this API key. Check that it is complete and still active in your account.':
+		'%s no acepta esta clave de API. Comprueba que esté completa y siga activa en tu cuenta.',
+	'%s does not accept this username and password. Check both and enter them again.':
+		'%s no acepta este usuario y contraseña. Revisa ambos e ingrésalos de nuevo.',
+	"%s does not accept your app key. Check it, or leave it empty to use Lumen's.":
+		'%s no acepta tu clave de app. Revísala, o déjala vacía para usar la de Lumen.',
 	'No account': 'Sin cuenta',
 	'OpenSubtitles (no account)': 'OpenSubtitles (sin cuenta)',
 	'Switch on': 'Activar',

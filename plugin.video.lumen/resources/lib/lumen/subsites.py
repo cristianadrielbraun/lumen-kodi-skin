@@ -15,13 +15,15 @@ The sites (SITES), each searched by IMDb id (season and episode for an episode):
 Podnapisi (its site no longer answers) and BSPlayer (its API wants the client to say it is BSPlayer) are left out.
 
 The keys and the account live in CONFIG (Lumen's profile folder), set from Settings > Subtitles > Subtitle sites
-(action=subsites).
+(action=subsites). A key or an account is checked with its site when you enter it; the ones a site refuses, there or in
+a later search, are kept in REFUSED until the site takes them or you change them, and the settings say so.
 
 A season pack (one zip, every episode) gives the episode's file. Code that follows a4kSubtitles' provider code (MIT
 licence, (c) 2020 newt-sc): the sites' API calls and fields.
 """
 import difflib
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -42,6 +44,7 @@ from lumen import paths
 
 CONFIG = os.path.join(paths.PROFILE, 'subsites.json')
 TOKENS = os.path.join(paths.PROFILE, 'subsites-token.json')
+REFUSED = os.path.join(paths.PROFILE, 'subsites-refused.json')  # {site: {what, of}}: see verdict()
 # downloads left today, as the site said at its last download in this run: {site: {left, of, t}}. Only OpenSubtitles
 # says it (its download answer: requests, remaining); SubDL says nothing, Subsource only its API's request limits.
 QUOTA = {}
@@ -144,6 +147,79 @@ def available():
 		return False
 
 
+# ---- what the sites refused -----------------------------------------------------------------------------------------
+
+_refused_lock = threading.Lock()
+
+
+class Refused(RuntimeError):
+	"""The site doesn't take what you entered: what is 'key', 'account' or 'app_key'."""
+
+	def __init__(self, what, message):
+		super().__init__(message)
+		self.what = what
+
+
+def _print_of(cfg, site):
+	"""A fingerprint of the site's key or account: a refusal only counts for what was refused."""
+	entry = cfg.get(site) or {}
+	fields = ('username', 'password', 'app_key') if site == 'opensubtitles' else ('key',)
+	return hashlib.sha256(json.dumps([entry.get(f) or '' for f in fields]).encode()).hexdigest()[:16]
+
+
+def _refusals():
+	try:
+		with open(REFUSED, encoding='utf-8') as f:
+			data = json.load(f)
+		return data if isinstance(data, dict) else {}
+	except (OSError, ValueError):
+		return {}
+
+
+def refused(cfg, site):
+	"""What the site refused of the key or account set now ('key', 'account', 'app_key'), or None."""
+	entry = _refusals().get(site) or {}
+	return entry.get('what') if entry.get('of') == _print_of(cfg, site) else None
+
+
+def verdict(cfg, site, error=None):
+	"""Keep how the site answered: taken (no error) or refused. Any other error (no network, the site down) says nothing
+	about the key. -> what was refused, or None."""
+	what = error.what if isinstance(error, Refused) else None
+	if site == 'opensubtitles_quick' or (error and not what):
+		return None
+	try:
+		with _refused_lock:
+			data = _refusals()
+			new = {'what': what, 'of': _print_of(cfg, site)} if what else None
+			if data.get(site) != new:
+				data.pop(site, None)
+				if new:
+					data[site] = new
+				with open(REFUSED + '.tmp', 'w', encoding='utf-8') as f:
+					json.dump(data, f)
+				os.replace(REFUSED + '.tmp', REFUSED)
+	except OSError as e:
+		log('refusals not saved: %s' % e, xbmc.LOGWARNING)
+	return what
+
+
+def check(cfg, site):
+	"""Ask the site whether it takes the key or account: 'ok', what it refused, or 'unknown' (it couldn't be asked)."""
+	try:
+		if site == 'opensubtitles':
+			OpenSubtitles(cfg).token()
+		elif site == 'subdl':
+			_subdl(cfg, {'imdb_id': 'tt0133093', 'type': 'movie', 'languages': 'EN'})
+		else:
+			_subsource(cfg, '/movies/search', {'searchType': 'imdb', 'imdb': 'tt0133093'})
+	except Exception as e:
+		log('%s check: %s' % (site, str(e)[:160]), xbmc.LOGWARNING)
+		return verdict(cfg, site, e) or 'unknown'
+	verdict(cfg, site)
+	return 'ok'
+
+
 # ---- HTTP ----------------------------------------------------------------------------------------------------------
 
 def _http(url, params=None, headers=None, data=None, method=None, raw=False, timeout=TIMEOUT):
@@ -206,8 +282,32 @@ def search_quick(meta, lang, cfg):
 	return rows
 
 
+def _keyed(name, *args):
+	"""_http() with an API key: a 401 is the site refusing the key."""
+	try:
+		return _http(*args)
+	except HTTPError as e:
+		if e.code == 401:
+			raise Refused('key', '%s refused the API key' % name)
+		raise
+
+
+def _subdl(cfg, params):
+	data = _keyed('SubDL', 'https://api.subdl.com/api/v2/subtitles/search', params,
+	              {'Authorization': 'Bearer %s' % (cfg.get('subdl') or {}).get('key')})
+	if data.get('error') or data.get('status') is False:
+		raise RuntimeError(str(data.get('error') or data.get('message') or 'error')[:120])
+	return data
+
+
+SUBSOURCE_API = 'https://api.subsource.net/api/v1'
+
+
+def _subsource(cfg, path, params):
+	return _keyed('Subsource', SUBSOURCE_API + path, params, {'X-API-Key': (cfg.get('subsource') or {}).get('key')})
+
+
 def search_subdl(meta, lang, cfg):
-	key = (cfg.get('subdl') or {}).get('key')
 	codes = _codes_for(lang, 'subdl')
 	params = {'languages': ','.join(codes) if codes else _iso1(lang).upper(),
 	          'imdb_id': meta['imdb_id'], 'type': 'tv' if meta['episode'] else 'movie'}
@@ -215,9 +315,7 @@ def search_subdl(meta, lang, cfg):
 		params.update(season=meta['season'], episode=meta['episode'])
 	elif meta['year']:
 		params['year'] = meta['year']
-	data = _http('https://api.subdl.com/api/v2/subtitles/search', params, {'Authorization': 'Bearer %s' % key})
-	if data.get('error') or data.get('status') is False:
-		raise RuntimeError(str(data.get('error') or data.get('message') or 'error')[:120])
+	data = _subdl(cfg, params)
 	rows = []
 	for s in data.get('subtitles') or []:
 		if meta['episode'] and s.get('episode') not in (None, '', 0) and str(s.get('episode')) != str(meta['episode']):
@@ -230,10 +328,7 @@ def search_subdl(meta, lang, cfg):
 
 
 def search_subsource(meta, lang, cfg):
-	key = (cfg.get('subsource') or {}).get('key')
-	h = {'X-API-Key': key}
-	api = 'https://api.subsource.net/api/v1'
-	found = _http(api + '/movies/search', {'searchType': 'imdb', 'imdb': meta['imdb_id']}, h).get('data') or []
+	found = _subsource(cfg, '/movies/search', {'searchType': 'imdb', 'imdb': meta['imdb_id']}).get('data') or []
 	movie = None
 	for m in found:
 		if meta['episode'] and str(m.get('season')) != str(meta['season']):
@@ -244,7 +339,7 @@ def search_subsource(meta, lang, cfg):
 		return []
 	codes = _codes_for(lang, 'subsource') or {}
 	names = tuple(codes) or SUBSOURCE_LANGS.get(_iso1(lang), (re.split(r'[,;(]', lang['name'])[0].strip().lower().replace(' ', '_'),))
-	data = _http(api + '/subtitles', {'movieId': movie, 'language': ','.join(names)}, h).get('data') or []
+	data = _subsource(cfg, '/subtitles', {'movieId': movie, 'language': ','.join(names)}).get('data') or []
 	rows = []
 	for s in data:
 		if s.get('language') not in names:
@@ -252,7 +347,8 @@ def search_subsource(meta, lang, cfg):
 		release = (s.get('releaseInfo') or [''])[0]
 		rows.append(_row('subsource', release, lang, impaired=bool(s.get('hearingImpaired')),
 		                 variant=codes.get(s.get('language')),
-		                 url='%s/subtitles/%s/download' % (api, s['subtitleId']), headers=h,
+		                 url='%s/subtitles/%s/download' % (SUBSOURCE_API, s['subtitleId']),
+		                 headers={'X-API-Key': cfg['subsource']['key']},
 		                 pack=(s.get('files') or 1) > 1, rating=(s.get('rating') or {}).get('total') or 0))
 	return rows
 
@@ -284,7 +380,7 @@ class OpenSubtitles:
 				saved = json.load(f)
 			if saved.get('user') == self.account['username'] and saved.get('until', 0) > time.time():
 				if saved.get('refused'):  # don't ask again with the same password: the site blocks who insists
-					raise RuntimeError('OpenSubtitles refused the username or password')
+					raise Refused('account', 'OpenSubtitles refused the username or password')
 				return saved['token'], saved.get('base') or 'api.opensubtitles.com'
 		except (OSError, ValueError):
 			pass
@@ -294,7 +390,9 @@ class OpenSubtitles:
 		except HTTPError as e:
 			if e.code == 401:
 				self._remember(refused=True, until=time.time() + 6 * 3600)
-				raise RuntimeError('OpenSubtitles refused the username or password')
+				raise Refused('account', 'OpenSubtitles refused the username or password')
+			if e.code == 403 and self.account.get('app_key') and b'cannot consume' in e.read():
+				raise Refused('app_key', 'OpenSubtitles refused your app key')
 			raise
 		token, base = res.get('token'), res.get('base_url') or 'api.opensubtitles.com'
 		if not token:
@@ -434,9 +532,11 @@ class Engine:
 			try:
 				rows = SEARCH[site](meta, lang, self.cfg)
 				results[site] = rows
+				verdict(self.cfg, site)
 				log('%s: %d (%.1f s)' % (site, len(rows), time.time() - started))
 			except Exception as e:
 				failed.append(site)
+				verdict(self.cfg, site, e)
 				log('%s failed: %s' % (site, str(e)[:160]), xbmc.LOGWARNING)
 		threads = [threading.Thread(target=ask, args=(s,), daemon=True) for s in self.sites()]
 		for th in threads:
@@ -581,14 +681,17 @@ def settings():
 		def state(site, needs=None):
 			if site in off:
 				return t('Switched off')
-			return t('Ready') if not needs or needs() else t('Needs a key')
+			if needs and not needs():
+				return t('Needs a key')
+			return t(REFUSED_SAYS[refused(cfg, site)][0]) if refused(cfg, site) else t('Ready')
 
 		def os_state():
 			if 'opensubtitles' in off:
 				return t('Switched off')
 			if not (os_acc.get('username') and os_acc.get('password')):
 				return t('No account')
-			return t('Ready')
+			what = refused(cfg, 'opensubtitles')
+			return t(REFUSED_SAYS[what][0]) if what else t('Ready')
 		lines = [('opensubtitles', 'OpenSubtitles', os_state()),
 		         ('opensubtitles_quick', t('OpenSubtitles (no account)'), state('opensubtitles_quick')),
 		         ('subdl', 'SubDL', state('subdl', lambda: (cfg.get('subdl') or {}).get('key'))),
@@ -638,10 +741,42 @@ def _site_menu(dialog, cfg, site):
 	hidden = xbmcgui.ALPHANUM_HIDE_INPUT if field == 'password' else 0
 	value = dialog.input(label, '' if field == 'password' else entry.get(field, ''), type=xbmcgui.INPUT_ALPHANUM,
 	                     option=hidden)
-	if value or dialog.yesno(label, t('Leave it empty?')):
-		entry[field] = value.strip()
-		if site == 'opensubtitles':
-			forget_token()
+	if not value and not dialog.yesno(label, t('Leave it empty?')):
+		return
+	entry[field] = value.strip()
+	if field == 'username' and entry['username']:  # the two go together: nothing entered keeps the password there was
+		value = dialog.input(t('Password'), type=xbmcgui.INPUT_ALPHANUM, option=xbmcgui.ALPHANUM_HIDE_INPUT)
+		entry['password'] = value.strip() or entry.get('password', '')
+	if site == 'opensubtitles':
+		forget_token()
+	save(cfg)
+	if entry.get('key') or (entry.get('username') and entry.get('password')):
+		_say_check(dialog, cfg, site)
+
+
+def _say_check(dialog, cfg, site):
+	"""Check what was just entered with the site, and say how it went."""
+	import xbmcgui
+	from lumen.lang import t
+	name = NAMES[site]
+	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+	try:
+		result = check(cfg, site)
+	finally:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	if result == 'ok':
+		dialog.notification(name, t('Connected'), xbmcgui.NOTIFICATION_INFO, 3000, False)
+	elif result == 'unknown':
+		dialog.ok(name, t("Couldn't check it with %s now. It is saved, and the next subtitle search will use it.") % name)
+	else:
+		dialog.ok(t(REFUSED_SAYS[result][0]), t(REFUSED_SAYS[result][1]) % name)
+
+
+REFUSED_SAYS = {  # what was refused: the site's state in the list, and what the check says
+	'key': ('Key refused', '%s does not accept this API key. Check that it is complete and still active in your account.'),
+	'account': ('Sign-in refused', '%s does not accept this username and password. Check both and enter them again.'),
+	'app_key': ('App key refused', "%s does not accept your app key. Check it, or leave it empty to use Lumen's."),
+}
 
 
 KEY_HELP = {  # where each site gives your API key, shown before asking for it the first time
