@@ -8,7 +8,7 @@ Writes dist/repo/, a folder to upload as it is (GitHub Pages, any web server, or
   addons.xml, addons.xml.md5                       Kodi reads these to see what's new
   <id>/<id>-<version>.zip, icon.png, fanart.jpg     one per add-on: skin.lumen, plugin.video.lumen, repository.lumen
   repository.lumen.zip                             the one to "Install from zip" (always the latest version)
-  index.html                                       a page listing the zips, for Kodi's file manager to browse
+  index.html                                       a page listing the files, for Kodi's file manager to browse
 
 repository.lumen points Kodi at this repository and at POV's own (kodifitzwell), so installing the skin pulls in
 everything it needs. Kodi reports the whole repository as unreachable when any one address fails: list only what
@@ -125,7 +125,9 @@ def main():
 		links.append('%s/%s' % (addon_id, name))
 		print('%-22s %-8s %4d files' % (addon_id, ver, n))
 	shutil.copy(os.path.join(OUT, REPO_ID, '%s-%s.zip' % (REPO_ID, REPO_VERSION)), os.path.join(OUT, REPO_ID + '.zip'))
-	links.append(REPO_ID + '.zip')
+	# Kodi remembers this page's listing once the source has been browsed, and takes any file missing from it in the
+	# same folder as not there, without asking the server: unlisted, addons.xml fails with "could not connect"
+	links += [REPO_ID + '.zip', 'addons.xml', 'addons.xml.md5']
 	text = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n%s\n</addons>\n' % '\n'.join(entries)
 	with open(os.path.join(OUT, 'addons.xml'), 'w', encoding='utf-8') as f:
 		f.write(text)
