@@ -6,7 +6,8 @@ Run:  python3 tools/build_repo.py https://<where the repository will be served>/
 
 Writes dist/repo/, a folder to upload as it is (GitHub Pages, any web server, or a LAN folder):
   addons.xml, addons.xml.md5                       Kodi reads these to see what's new
-  <id>/<id>-<version>.zip, icon.png, fanart.jpg     one per add-on: skin.lumen, plugin.video.lumen, repository.lumen
+  <id>/<id>-<version>.zip                          one per add-on: skin.lumen, plugin.video.lumen, repository.lumen,
+                                                   with its icon and fanart at the paths its addon.xml gives
   repository.lumen.zip                             the one to "Install from zip" (always the latest version)
   index.html                                       a page listing the files, for Kodi's file manager to browse
 
@@ -118,9 +119,10 @@ def main():
 		os.makedirs(folder)
 		name = '%s-%s.zip' % (addon_id, ver)
 		n = zip_addon(src, addon_id, os.path.join(folder, name))
-		for art in ('resources/icon.png', 'resources/fanart.jpg', 'icon.png'):
-			if os.path.exists(os.path.join(src, art)):
-				shutil.copy(os.path.join(src, art), os.path.join(folder, os.path.basename(art)))
+		# Kodi asks for the pictures at the paths addon.xml declares, inside the add-on's folder here
+		for art in re.findall(r'<(?:icon|fanart|banner|clearlogo|screenshot)>([^<]+)</', xml):
+			os.makedirs(os.path.dirname(os.path.join(folder, art)), exist_ok=True)
+			shutil.copy(os.path.join(src, art), os.path.join(folder, art))
 		entries.append(xml)
 		links.append('%s/%s' % (addon_id, name))
 		print('%-22s %-8s %4d files' % (addon_id, ver, n))
