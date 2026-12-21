@@ -35,8 +35,8 @@ The zips don't update themselves; the repository does.
 - **Accounts:** a debrid service, such as Real-Debrid, signed in from POV's My Services. This is how POV finds and plays sources.
 - **MDBList: sign in** from Lumen settings > Rows > MDBList account, which opens POV's My Services (choose MDBList, then enter the code it shows on mdblist.com). Lumen uses POV's sign-in. Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
 - **TMDb (titles, plots, pictures): nothing to do.** Lumen uses POV's shared TMDb key. Your own free key (themoviedb.org > Settings > API) is optional, in Lumen settings > Metadata > TMDb key, for when the shared one is busy or stops working.
-- **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites. If a4kSubtitles is installed, Lumen copies the keys and the OpenSubtitles account set there the first time.
-  - OpenSubtitles with your account needs an app key registered for Lumen (opensubtitles.com, API consumers), entered in the same place. Until then, Lumen searches your account through a4kSubtitles, if it is installed.
+- **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites.
+  - Your OpenSubtitles account (free) raises how many subtitles you can download a day: enter it in the same place.
 
 Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interface > Skin > Configure skin.
 
@@ -123,4 +123,4 @@ registers (it switches the add-on off and on).
 - **plugin.video.lumen:** MIT (see `plugin.video.lumen/LICENSE.txt`)
   - The subtitle sites' API calls (`subsites.py`) follow a4kSubtitles' provider code, MIT, (c) 2020 newt-sc.
 
-POV, a4kSubtitles, MDBList and TMDb belong to their authors. Lumen uses them and does not include them.
+POV, MDBList and TMDb belong to their authors. Lumen uses them and does not include them.

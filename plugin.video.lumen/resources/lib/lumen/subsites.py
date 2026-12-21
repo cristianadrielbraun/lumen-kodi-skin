@@ -1,6 +1,6 @@
 """Lumen's own subtitle search: the sites, asked at the same time, their results in one list, best first.
 
-Replaces a4kSubtitles as the engine of subs.py (downloads) and streamsubs.py (streams): Engine has the two calls they
+The engine of subs.py (downloads) and streamsubs.py (streams): Engine has the two calls they
 use, search(lang) -> rows and download(row) -> a file. Rows: {service_name, name, lang, sync ('true' | 'false'),
 impaired, variant, tagged, ...}. For Spanish, variant ('latam' | 'spain' | None) is what the site's own data says
 (OpenSubtitles' and Subsource's language): a fact, the panel's ✓ pill; tagged is what a language code in the file name
@@ -10,14 +10,12 @@ The sites (SITES), each searched by IMDb id (season and episode for an episode):
   opensubtitles_quick  OpenSubtitles without an account: a public read-only mirror (opensubtitles-v3.strem.io).
   subdl                SubDL, with your API key (subdl.com, account page). Its file names may say es-419.
   subsource            Subsource, with your API key. It tells Latin American Spanish from the rest.
-  opensubtitles        OpenSubtitles with your account: needs an app key, registered for Lumen at opensubtitles.com
-                       (API consumers). Until there is one, through a4kSubtitles' own code and key, if it is
-                       installed (a4k_bridge()); the native code below (OpenSubtitles class) is for when there is.
+  opensubtitles        OpenSubtitles with your account (api.opensubtitles.com), under Lumen's own app key (APP_KEY).
+                       Downloads count against each user's account; your own app key in the settings replaces Lumen's.
 Podnapisi (its site no longer answers) and BSPlayer (its API wants the client to say it is BSPlayer) are left out.
 
 The keys and the account live in CONFIG (Lumen's profile folder), set from Settings > Subtitles > Subtitle sites
-(action=subsites). The first time, they are copied from a4kSubtitles' settings when it has them (import_a4k): they
-are your own keys, so Lumen keeps them and no longer needs a4k for them.
+(action=subsites).
 
 A season pack (one zip, every episode) gives the episode's file. Code that follows a4kSubtitles' provider code (MIT
 licence, (c) 2020 newt-sc): the sites' API calls and fields.
@@ -33,6 +31,7 @@ import tempfile
 import threading
 import time
 import zipfile
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
@@ -46,9 +45,9 @@ TOKENS = os.path.join(paths.PROFILE, 'subsites-token.json')
 # downloads left today, as the site said at its last download in this run: {site: {left, of, t}}. Only OpenSubtitles
 # says it (its download answer: requests, remaining); SubDL says nothing, Subsource only its API's request limits.
 QUOTA = {}
-A4K = 'service.subtitles.a4ksubtitles'
-A4K_SETTINGS = 'special://profile/addon_data/%s/settings.xml' % A4K
-UA = 'Lumen v0.8'
+UA = 'Lumen v0.9'
+# Lumen's app key at OpenSubtitles (its consumer there is named Lumen). Public on purpose: it only names the app
+APP_KEY = 'q67EqjzmMYqQzZVO3WDgBbGaFua6UaHO'
 TIMEOUT = 15
 SUB_EXTS = ('.srt', '.ass', '.ssa', '.sub', '.vtt', '.smi')
 NAMES = {'opensubtitles': 'OpenSubtitles', 'opensubtitles_quick': 'OpenSubtitles', 'subdl': 'SubDL',
@@ -98,20 +97,14 @@ def log(msg, level=xbmc.LOGINFO):
 # ---- the keys ------------------------------------------------------------------------------------------------------
 
 def config():
-	"""{subdl: {key}, subsource: {key}, opensubtitles: {app_key, username, password}, off: [site]}. The first time,
-	what a4kSubtitles has (your keys), copied."""
+	"""{subdl: {key}, subsource: {key}, opensubtitles: {app_key, username, password}, off: [site]}
+	(app_key: only when you set your own)."""
 	try:
 		with open(CONFIG, encoding='utf-8') as f:
 			return json.load(f)
 	except (OSError, ValueError):
 		pass
-	data = {'off': []}
-	found = a4k_settings()
-	if found:
-		data.update(found)
-		log('keys copied from a4kSubtitles: %s' % ', '.join(sorted(found)))
-	save(data)
-	return data
+	return {'off': []}
 
 
 def save(data):
@@ -123,45 +116,6 @@ def save(data):
 		os.chmod(CONFIG, 0o600)
 	except OSError:
 		pass
-
-
-def a4k_settings():
-	"""Your keys and account as set in a4kSubtitles: {subdl: {key}, subsource: {key}, opensubtitles: {username,
-	password}} (only those it has)."""
-	try:
-		f = xbmcvfs.File(A4K_SETTINGS)
-		text = f.read()
-		f.close()
-	except Exception:
-		return {}
-
-	def value(name):
-		m = re.search(r'id="%s"[^>]*>([^<]*)<' % re.escape(name), text or '')
-		if not m:
-			return ''
-		import html
-		return html.unescape(m.group(1)).strip()
-	out = {}
-	for site in ('subdl', 'subsource'):
-		if value(site + '.apikey'):
-			out[site] = {'key': value(site + '.apikey')}
-	if value('opensubtitles.username') and value('opensubtitles.password'):
-		out['opensubtitles'] = {'username': value('opensubtitles.username'), 'password': value('opensubtitles.password')}
-	return out
-
-
-def import_a4k():
-	"""Copy a4kSubtitles' keys over Lumen's (Settings > Subtitles > Subtitle sites). Returns the sites copied."""
-	data = config()
-	found = a4k_settings()
-	for site, values in found.items():
-		data[site] = dict(data.get(site) or {}, **values)
-	save(data)
-	return sorted(found)
-
-
-def a4k_installed():
-	return xbmc.getCondVisibility('System.AddonIsEnabled(%s)' % A4K)
 
 
 def usable(cfg=None):
@@ -177,8 +131,6 @@ def usable(cfg=None):
 		if site == 'opensubtitles':
 			account = cfg.get(site) or {}
 			if not (account.get('username') and account.get('password')):
-				continue
-			if not account.get('app_key') and not a4k_installed():
 				continue
 		out.append(site)
 	return out
@@ -305,8 +257,15 @@ def search_subsource(meta, lang, cfg):
 	return rows
 
 
+def forget_token():
+	try:
+		os.remove(TOKENS)
+	except OSError:
+		pass
+
+
 class OpenSubtitles:
-	"""OpenSubtitles with your account and Lumen's own app key (api.opensubtitles.com). Searches are free; downloads
+	"""OpenSubtitles with your account and Lumen's app key, or yours (api.opensubtitles.com). Searches are free; downloads
 	count against the account's daily allowance."""
 	API = 'https://api.opensubtitles.com/api/v1'
 
@@ -314,7 +273,7 @@ class OpenSubtitles:
 		self.account = cfg.get('opensubtitles') or {}
 
 	def _headers(self, token=None):
-		h = {'Api-Key': self.account['app_key'], 'User-Agent': UA}
+		h = {'Api-Key': self.account.get('app_key') or APP_KEY, 'User-Agent': UA}
 		if token:
 			h['Authorization'] = 'Bearer %s' % token
 		return h
@@ -324,21 +283,47 @@ class OpenSubtitles:
 			with open(TOKENS, encoding='utf-8') as f:
 				saved = json.load(f)
 			if saved.get('user') == self.account['username'] and saved.get('until', 0) > time.time():
+				if saved.get('refused'):  # don't ask again with the same password: the site blocks who insists
+					raise RuntimeError('OpenSubtitles refused the username or password')
 				return saved['token'], saved.get('base') or 'api.opensubtitles.com'
 		except (OSError, ValueError):
 			pass
-		res = _http(self.API + '/login', headers=self._headers(),
-		            data={'username': self.account['username'], 'password': self.account['password']}, method='POST')
+		try:
+			res = _http(self.API + '/login', headers=self._headers(),
+			            data={'username': self.account['username'], 'password': self.account['password']}, method='POST')
+		except HTTPError as e:
+			if e.code == 401:
+				self._remember(refused=True, until=time.time() + 6 * 3600)
+				raise RuntimeError('OpenSubtitles refused the username or password')
+			raise
 		token, base = res.get('token'), res.get('base_url') or 'api.opensubtitles.com'
 		if not token:
 			raise RuntimeError('OpenSubtitles login refused')
-		with open(TOKENS + '.tmp', 'w', encoding='utf-8') as f:
-			json.dump({'user': self.account['username'], 'token': token, 'base': base, 'until': time.time() + 20 * 3600}, f)
-		os.replace(TOKENS + '.tmp', TOKENS)
+		self._remember(token=token, base=base, until=time.time() + 20 * 3600)
 		return token, base
 
+	def _remember(self, **values):
+		"""The sign-in's outcome, kept until `until` (or until the account changes in the settings)."""
+		with open(TOKENS + '.tmp', 'w', encoding='utf-8') as f:
+			json.dump(dict(values, user=self.account['username']), f)
+		os.replace(TOKENS + '.tmp', TOKENS)
+		try:
+			os.chmod(TOKENS, 0o600)
+		except OSError:
+			pass
+
+	def _call(self, path, params=None, **kw):
+		"""A call signed in with your account; signs in again once if the site no longer takes the token."""
+		for again in (True, False):
+			token, base = self.token()
+			try:
+				return _http('https://%s/api/v1%s' % (base, path), params, self._headers(token), **kw)
+			except HTTPError as e:
+				if e.code != 401 or not again:
+					raise
+				forget_token()
+
 	def search(self, meta, lang):
-		token, base = self.token()
 		# its own codes (infos/languages): Spanish is es (unsaid), sp (Spain) and ea (Latin America)...
 		codes = _codes_for(lang, 'opensubtitles') or {}
 		params = {'languages': ','.join(codes) or _iso1(lang)}
@@ -349,7 +334,7 @@ class OpenSubtitles:
 			params['imdb_id'] = imdb
 		if meta.get('filehash'):
 			params['moviehash'] = meta['filehash']
-		data = _http('https://%s/api/v1/subtitles' % base, params, self._headers(token)).get('data') or []
+		data = self._call('/subtitles', params).get('data') or []
 		rows = []
 		for item in data:
 			a = item.get('attributes') or {}
@@ -364,9 +349,7 @@ class OpenSubtitles:
 		return rows
 
 	def link(self, row):
-		token, base = self.token()
-		res = _http('https://%s/api/v1/download' % base, headers=self._headers(token), data={'file_id': row['file_id']},
-		            method='POST')
+		res = self._call('/download', data={'file_id': row['file_id']}, method='POST')
 		if isinstance(res.get('remaining'), int) and isinstance(res.get('requests'), int):
 			QUOTA['opensubtitles'] = {'left': max(res['remaining'], 0), 'of': res['requests'] + max(res['remaining'], 0),
 			                          't': time.time()}
@@ -433,8 +416,6 @@ class Engine:
 		self.video, self.meta = video, meta
 		self.lumen_meta = meta  # what subs.language_rows reads the episode from
 		self.cfg = config()
-		self.bridge = None  # a4kSubtitles' API, for OpenSubtitles with your account until Lumen has an app key
-		self.lock = threading.Lock()
 
 	def sites(self):
 		return usable(self.cfg)
@@ -451,10 +432,7 @@ class Engine:
 		def ask(site):
 			started = time.time()
 			try:
-				if site == 'opensubtitles' and not (self.cfg.get('opensubtitles') or {}).get('app_key'):
-					rows = self._bridge_search(lang)
-				else:
-					rows = SEARCH[site](meta, lang, self.cfg)
+				rows = SEARCH[site](meta, lang, self.cfg)
 				results[site] = rows
 				log('%s: %d (%.1f s)' % (site, len(rows), time.time() - started))
 			except Exception as e:
@@ -480,30 +458,8 @@ class Engine:
 		self.failed = failed
 		return rank(rows, meta)
 
-	# a4kSubtitles, for OpenSubtitles with your account (until Lumen has its own app key)
-	def _bridge_search(self, lang):
-		if not a4k_installed():
-			return []
-		from lumen import subs
-		api = subs.a4k_api(self.video, self.meta, only=('opensubtitles',))
-		with self.lock:
-			self.bridge = api
-		name = subs.a4k_name(lang)
-		rows = api.search({'languages': name, 'preferredlanguage': name}) or []
-		out = []
-		for r in rows:
-			if r.get('service_name') != 'opensubtitles':
-				continue
-			r = dict(r, via='a4k', variant=None, tagged=_name_variant(r.get('name')))
-			if r.get('dedup_key'):  # 'opensubtitles:<id>', the same id as the mirror's rows: one copy
-				r['id'] = r['dedup_key']
-			out.append(r)
-		return out
-
 	def download(self, row):
 		"""The subtitle file (extracted from its zip: the episode's file from a season pack), in a temporary folder."""
-		if row.get('via') == 'a4k':
-			return self.bridge.download(row)
 		work = _workdir()
 		if row['service_name'] == 'opensubtitles':
 			url, headers = OpenSubtitles(self.cfg).link(row), {}
@@ -632,34 +588,16 @@ def settings():
 				return t('Switched off')
 			if not (os_acc.get('username') and os_acc.get('password')):
 				return t('No account')
-			if not os_acc.get('app_key'):
-				return t('Via a4kSubtitles') if a4k_installed() else t('Needs an app key')
 			return t('Ready')
 		lines = [('opensubtitles', 'OpenSubtitles', os_state()),
 		         ('opensubtitles_quick', t('OpenSubtitles (no account)'), state('opensubtitles_quick')),
 		         ('subdl', 'SubDL', state('subdl', lambda: (cfg.get('subdl') or {}).get('key'))),
 		         ('subsource', 'Subsource', state('subsource', lambda: (cfg.get('subsource') or {}).get('key')))]
-		has_a4k = a4k_installed()
-		lines.append(('import', t('Copy the keys from a4kSubtitles'), '' if has_a4k else t('Not installed')))
-		items = []
-		for site, label, label2 in lines:
-			li = xbmcgui.ListItem(label, label2, offscreen=True)
-			if site == 'import' and not has_a4k:
-				li.setProperty('lumen.dim', '1')  # greyed out (DialogSelect): there is nothing to copy from
-			items.append(li)
+		items = [xbmcgui.ListItem(label, label2, offscreen=True) for _, label, label2 in lines]
 		choice = dialog.select(t('Subtitle sites'), items)
 		if choice < 0:
 			break
 		site = lines[choice][0]
-		if site == 'import' and not has_a4k:
-			dialog.notification(t('Subtitle sites'), t('If you use a4kSubtitles, its keys can be copied from here'), xbmcgui.NOTIFICATION_INFO,
-			                    3000, False)
-			continue
-		if site == 'import':
-			got = import_a4k()
-			dialog.notification(t('Subtitle sites'), (t('Copied: %s') % ', '.join(NAMES[s] for s in got)) if got else t('a4kSubtitles has no keys'),
-			                    xbmcgui.NOTIFICATION_INFO, 3000, False)
-			continue
 		_site_menu(dialog, cfg, site)
 		save(cfg)
 	publish()
@@ -679,7 +617,7 @@ def _site_menu(dialog, cfg, site):
 	elif site == 'opensubtitles':
 		rows = [('username', t('Username'), entry.get('username') or t('Not set')),
 		        ('password', t('Password'), is_set('password')),
-		        ('app_key', t('App key'), is_set('app_key')), toggle]
+		        ('app_key', t('App key'), t('Your own') if entry.get('app_key') else t("Lumen's")), toggle]
 	else:
 		rows = [('key', t('API key'), is_set('key')), toggle]
 	title = NAMES.get(site, site) if site != 'opensubtitles_quick' else t('OpenSubtitles (no account)')
@@ -703,10 +641,7 @@ def _site_menu(dialog, cfg, site):
 	if value or dialog.yesno(label, t('Leave it empty?')):
 		entry[field] = value.strip()
 		if site == 'opensubtitles':
-			try:
-				os.remove(TOKENS)
-			except OSError:
-				pass
+			forget_token()
 
 
 KEY_HELP = {  # where each site gives your API key, shown before asking for it the first time
@@ -715,6 +650,5 @@ KEY_HELP = {  # where each site gives your API key, shown before asking for it t
 	'subsource': "Subsource gives each account its own API key. Sign in at subsource.net, create a key in the API tab "
 	             "of your account dashboard (free keys are available) and enter it here.",
 }
-APP_KEY_HELP = ("OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in "
-                "at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key "
-                "here. Your downloads per day stay those of your account.")
+APP_KEY_HELP = ("Lumen has its own app key for OpenSubtitles, so you can leave this empty. To use yours instead, add a "
+                "consumer at opensubtitles.com/consumers and enter its key here. Your downloads per day stay those of your account.")

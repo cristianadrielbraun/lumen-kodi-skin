@@ -120,7 +120,7 @@ def _rpc(method, **params):
 
 
 def kodi_names():
-	"""Kodi's language names, as its own subtitle-language setting lists them (English names: a4k searches by them)."""
+	"""Kodi's language names, as its own subtitle-language setting lists them (English names)."""
 	if _cache['names'] is None:
 		res = _rpc('Settings.GetSettings', level='expert', filter={'section': 'player', 'category': 'language'}) or {}
 		setting = next((s for s in res.get('settings') or [] if s.get('id') == 'locale.subtitlelanguage'), {})
@@ -318,11 +318,6 @@ def current():
 	if value not in _cache['made']:
 		_cache['made'][value] = make(value)
 	return _cache['made'][value]
-
-
-def a4k():
-	"""Is a4kSubtitles there to search with (the online search and the subtitles for downloads)?"""
-	return xbmc.getCondVisibility('System.AddonIsEnabled(service.subtitles.a4ksubtitles)')
 
 
 def forget():

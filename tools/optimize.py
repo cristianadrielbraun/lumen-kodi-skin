@@ -15,7 +15,7 @@ import urllib.request
 
 UNDO = '/storage/.lumen/optimize-undo.json'
 
-# Addons to disable. Kept on purpose: POV + its modules, Lumen, a4kSubtitles, Up Next, inputstreams,
+# Addons to disable. Kept on purpose: POV + its modules, Lumen, Up Next, inputstreams,
 # CoreELEC settings/driver tools, the Nimbus and Estuary skins (fallback).
 ADDONS = [
 	# background services of helpers for other skins / unused features

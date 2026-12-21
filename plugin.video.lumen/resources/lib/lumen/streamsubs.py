@@ -46,7 +46,7 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	"""Settings > Playback: find subtitles online (on unless switched off, with a language set and a4kSubtitles)."""
+	"""Settings > Playback: find subtitles online (on unless switched off, with a language set and a site to search)."""
 	from lumen import config
 	from lumen import subsites
 	return sublang.active() and not config.skin_bool('lumen_streamsubs_off') and subsites.available()

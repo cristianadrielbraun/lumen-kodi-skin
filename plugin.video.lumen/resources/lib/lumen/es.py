@@ -2,7 +2,7 @@
 
 Keys are the exact English strings in the code (placeholders included): change one there, change it here too.
 Format after translating, so the placeholders here must match the English ones (same count, order and type):
-the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb, POV, IMDb, a4kSubtitles, Top 10).
+the check script verifies it. Brand names stay as they are (Lumen, MDBList, TMDb, POV, IMDb, Top 10).
 """
 
 ES = {
@@ -628,25 +628,20 @@ ES = {
 	'Ready': 'Listo',
 	'Needs a key': 'Sin clave',
 	'No account': 'Sin cuenta',
-	'Via a4kSubtitles': 'Vía a4kSubtitles',
-	'Needs an app key': 'Sin clave de app',
 	'OpenSubtitles (no account)': 'OpenSubtitles (sin cuenta)',
-	'Copy the keys from a4kSubtitles': 'Copiar las claves de a4kSubtitles',
-	'Copied: %s': 'Copiadas: %s',
-	'a4kSubtitles has no keys': 'a4kSubtitles no tiene claves',
 	'Switch on': 'Activar',
 	'Switch off': 'Desactivar',
 	'Username': 'Usuario',
 	'Password': 'Contraseña',
 	'App key': 'Clave de app',
+	"Lumen's": 'La de Lumen',
+	'Your own': 'La tuya',
 	'API key': 'Clave de API',
 	'Leave it empty?': '¿Dejarlo vacío?',
-	'Not installed': 'No instalado',
-	'If you use a4kSubtitles, its keys can be copied from here': 'Si usas a4kSubtitles, sus claves se pueden copiar desde aquí',
 	'Set': 'Configurada',
 	'Not set': 'Sin configurar',
-	"OpenSubtitles asks every app for its own key, besides your account. Register Lumen once, free: sign in at opensubtitles.com, open opensubtitles.com/consumers, add a consumer named Lumen and enter its key here. Your downloads per day stay those of your account.":
-		'OpenSubtitles pide una clave propia para cada app, además de tu cuenta. Registra Lumen una vez, gratis: inicia sesión en opensubtitles.com, abre opensubtitles.com/consumers, agrega un consumidor llamado Lumen e ingresa su clave aquí. Tus descargas por día siguen siendo las de tu cuenta.',
+	"Lumen has its own app key for OpenSubtitles, so you can leave this empty. To use yours instead, add a consumer at opensubtitles.com/consumers and enter its key here. Your downloads per day stay those of your account.":
+		'Lumen tiene su propia clave de app para OpenSubtitles, así que puedes dejar esto vacío. Para usar la tuya, agrega un consumidor en opensubtitles.com/consumers e ingresa su clave aquí. Tus descargas por día siguen siendo las de tu cuenta.',
 	"SubDL gives each account its own API key. Sign up at subdl.com and copy the key from your account panel, then enter it here.":
 		'SubDL da a cada cuenta su propia clave de API. Regístrate en subdl.com, copia la clave desde el panel de tu cuenta e ingrésala aquí.',
 	"Subsource gives each account its own API key. Sign in at subsource.net, create a key in the API tab of your account dashboard (free keys are available) and enter it here.":

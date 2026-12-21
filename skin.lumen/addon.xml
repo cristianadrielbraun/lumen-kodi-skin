@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.5.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.5.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.9.0"/>
+		<import addon="plugin.video.lumen" version="0.9.2"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.5.0: Person pages: a cast or crew card opens the actor's or director's page. The movie page gets More like this, More from the director and its genres' rows. Lumen settings > General: what clicking a title and a long press do, with a card menu, and Hide episode spoilers. Lumen settings > Advanced > Blur with Pillow. Cards zoom every time they get the focus.
+		<news>0.5.1: Lumen settings > Subtitles > Subtitle sites: OpenSubtitles needs only your account, no app key.
+0.5.0: Person pages: a cast or crew card opens the actor's or director's page. The movie page gets More like this, More from the director and its genres' rows. Lumen settings > General: what clicking a title and a long press do, with a card menu, and Hide episode spoilers. Lumen settings > Advanced > Blur with Pillow. Cards zoom every time they get the focus.
 0.4.30: Quicker: the source list draws about a sixth of the controls it did for the same pills, and the skin's pictures load from one packed bundle instead of separate files.
 0.4.29: Movie and show pages: IMDb, Rotten Tomatoes and Metacritic scores (TMDb's while they load or when MDBList has none); the show page says when the next episode airs, the latest one aired, or when the show ended.
 0.4.28: Lumen settings > Sources: Find sources ahead, on the info page and Look inside ahead, on the info page.
