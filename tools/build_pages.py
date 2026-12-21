@@ -353,7 +353,11 @@ def addon_browser():
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		one = 'String.IsEmpty(ListItem.AddonSummary)'
 		alone = '[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]'
-		return [item_icon(20, 16, 72, 72, on),
+		# POV's repository gives no icon (Kodi's box): the installed POV's own, when there is one
+		pov = ('String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + '
+		       'System.AddonIsEnabled(plugin.video.pov)')
+		return [item_icon(20, 16, 72, 72, on, '![%s]' % pov),
+		        image(20, 16, 72, 72, '$INFO[System.AddonIcon(plugin.video.pov)]', None, None, pov, E('aspectratio', 'keep')),
 		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(one)),
 		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
 		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),

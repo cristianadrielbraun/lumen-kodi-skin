@@ -151,6 +151,16 @@
 					<width>72</width>
 					<height>72</height>
 					<texture>$INFO[ListItem.Icon]</texture>
+					<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>16</top>
+					<width>72</width>
+					<height>72</height>
+					<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
+					<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
 					<aspectratio>keep</aspectratio>
 				</control>
 				<control type="label">
@@ -254,6 +264,16 @@
 						<width>72</width>
 						<height>72</height>
 						<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
+						<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>16</top>
+						<width>72</width>
+						<height>72</height>
+						<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
+						<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -340,6 +360,16 @@
 						<width>72</width>
 						<height>72</height>
 						<texture>$INFO[ListItem.Icon]</texture>
+						<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>16</top>
+						<width>72</width>
+						<height>72</height>
+						<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
+						<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
