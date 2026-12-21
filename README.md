@@ -17,7 +17,7 @@ Needs Kodi 21 (Omega) or newer, on any platform: Android TV, CoreELEC/LibreELEC,
 
 1. In Kodi, go to Settings > System > Add-ons and turn on **Unknown sources**.
 2. Go to Settings > File manager > Add source, and enter the repository's address:
-   `https://<your-user>.github.io/<repo>/`
+   `https://cristianadrielbraun.github.io/lumen-kodi-skin/`
 3. Go to Add-ons > Install from zip file. Pick that source, then `repository.lumen.zip`.
 4. Go to Add-ons > Install from repository > Lumen repository > Look and feel > Skin > **Lumen**.
    Kodi installs the Lumen add-on and POV with it. POV comes from its author's repository, which the Lumen repository points to.
@@ -67,7 +67,7 @@ Lumen can download films and episodes, and whole seasons, to a folder on the dev
 ## Building the repository
 
 ```sh
-python3 tools/build_repo.py https://<your-user>.github.io/<repo>/
+python3 tools/build_repo.py https://cristianadrielbraun.github.io/lumen-kodi-skin/
 ```
 
 This writes `dist/repo/`. Upload that folder as it is: GitHub Pages, any web server, or a folder on your network. It contains:
@@ -76,7 +76,9 @@ This writes `dist/repo/`. Upload that folder as it is: GitHub Pages, any web ser
 - `repository.lumen.zip`
 - an `index.html` for Kodi's file manager
 
-Bump `version` in an add-on's `addon.xml` before building, or Kodi won't offer the update.
+Every push to `main` builds it and publishes it to GitHub Pages (`.github/workflows/repository.yml`).
+
+To release an update, bump `version` in the add-on's `addon.xml` and push to `main`. Without a new version, Kodi won't offer the update.
 
 ## Development
 

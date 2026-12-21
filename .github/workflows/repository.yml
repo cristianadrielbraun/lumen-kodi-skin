@@ -1,0 +1,32 @@
+# Builds the Kodi repository and publishes it to GitHub Pages
+name: Kodi repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install pillow  # tools/xbt.py reads the skin's texture bundle with it
+      - run: python3 tools/build_repo.py https://cristianadrielbraun.github.io/lumen-kodi-skin/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/repo
+      - id: deploy
+        uses: actions/deploy-pages@v5
