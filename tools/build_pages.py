@@ -343,7 +343,8 @@ def event_log():
 def addon_browser():
 	"""AddonBrowser.xml (WINDOW_ADDON_BROWSER, a media window; xbmc/addons/gui/GUIWindowAddonBrowser.cpp): 5 settings,
 	7 hide foreign, 8 hide incompatible (Kodi selects them), 9 check for updates, 3 sort by (CGUIMediaWindow), list 50
-	the folders and add-ons. Lumen: options on the left, rows with the add-on's icon, name, summary and version."""
+	the folders and add-ons. Lumen: options on the left, rows with the add-on's icon, name, summary, version
+	and status."""
 	W = 1260
 	has = 'Control.HasFocus(50)'
 
@@ -351,11 +352,15 @@ def addon_browser():
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
 		one = 'String.IsEmpty(ListItem.AddonSummary)'
+		alone = '[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]'
 		return [item_icon(20, 16, 72, 72, on),
 		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(one)),
 		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
 		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),
-		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right')]
+		        # right: the version, and under it Kodi's status (installed, disabled...); one alone sits in the middle
+		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]', None, 'right', vis(alone)),
+		        label(W - 300, 12, 272, 44, 'L_Meta', dim, '$INFO[ListItem.AddonVersion]', None, 'right', vis('!' + alone)),
+		        label(W - 300, 52, 272, 40, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', vis('!' + alone))]
 	addons = control('list', *box(580, 164, W, 104 * 8), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
 	                 E('scrolltime', 200, tween='cubic', easing='out'),
 	                 E('itemlayout', *content(False), height=104, width=W),

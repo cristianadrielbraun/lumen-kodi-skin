@@ -199,7 +199,34 @@
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<align>right</align>
 					<aligny>center</aligny>
+					<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
+					<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+				</control>
+				<control type="label">
+					<left>960</left>
+					<top>12</top>
+					<width>272</width>
+					<height>44</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.AddonVersion]</label>
+					<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+				</control>
+				<control type="label">
+					<left>960</left>
+					<top>52</top>
+					<width>272</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>right</align>
+					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label2]</label>
+					<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
 				</control>
 			</itemlayout>
 			<focusedlayout height="104" width="1260">
@@ -275,7 +302,34 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
+						<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
+						<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					</control>
+					<control type="label">
+						<left>960</left>
+						<top>12</top>
+						<width>272</width>
+						<height>44</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_focus_text</textcolor>
+						<selectedcolor>lumen_focus_text</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.AddonVersion]</label>
+						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					</control>
+					<control type="label">
+						<left>960</left>
+						<top>52</top>
+						<width>272</width>
+						<height>40</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_focus_text</textcolor>
+						<selectedcolor>lumen_focus_text</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
+						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
 					</control>
 				</control>
 				<control type="group">
@@ -334,7 +388,34 @@
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
+						<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
+						<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					</control>
+					<control type="label">
+						<left>960</left>
+						<top>12</top>
+						<width>272</width>
+						<height>44</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.AddonVersion]</label>
+						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					</control>
+					<control type="label">
+						<left>960</left>
+						<top>52</top>
+						<width>272</width>
+						<height>40</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
+						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
 					</control>
 				</control>
 			</focusedlayout>
