@@ -60,7 +60,7 @@ def media_page(title, sub_id, opts, views, *more, views_ids='50,51,52', backdrop
 	fan = 'Container.ListItem.Art(fanart)'
 	return E('window',
 	         E('defaultcontrol', default), E('menucontrol', 9000), E('views', views_ids), E('include', 'L_PageOpen'),
-	         E('controls',
+	         E('controls', control('group', use('L_Covered', by='$EXP[L_OverPage]'),  # Kodi's info page over it
 	           E('include', 'L_PageBackground'),
 	           control('image', *box(0, 0, 1920, 1080), E('texture', '$INFO[%s]' % fan, background='true'),
 	                   E('colordiffuse', '26FFFFFF'), E('aspectratio', 'scale'), use('L_FadeTime', time='400'),
@@ -69,7 +69,7 @@ def media_page(title, sub_id, opts, views, *more, views_ids='50,51,52', backdrop
 	           label(80, 112, 900, 36, 'L_Meta', 'lumen_text_dim', '', sub_id) if sub_id else None,
 	           label(80, 112, 1000, 36, 'L_Meta', 'lumen_text_dim', sub_text) if sub_text else None,
 	           E('include', 'L_PageClock'),
-	           options(opts, down=default), *views, *more))
+	           options(opts, down=default), *views, *more)))
 
 
 # --- Views ---------------------------------------------------------------------------------------------------------
@@ -89,6 +89,13 @@ def watched_marks(x, y, w, h):
 	                E('texturebg', 'lumen/bar.png', border='3', colordiffuse='80000000'),
 	                E('midtexture', 'lumen/bar.png', border='3', colordiffuse='FFFFFFFF'),
 	                vis('Integer.IsGreater(ListItem.PercentPlayed,0)'))]
+
+
+def still(id, *controls):
+	"""controls, away while list `id` keeps scrolling (a held key). For long texts of the focused item: Kodi breaks them
+	into lines again for every item passed, which takes longer than a frame on a slow box, and nobody can read them."""
+	return control('group', vis('!Container(%d).Scrolling' % id),
+	               E('animation', 'Visible', effect='fade', start='0', end='100', time='160', condition='!' + LITE), *controls)
 
 
 def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None, rows_shown=11, row_extra=None):
@@ -151,10 +158,10 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None
 	                  *pictures,
 	                  label(12, 404, PW - 24, 52, 'L_Header', 'lumen_text', '$INFO[%s.Label]' % li),
 	                  label(12, 456, PW - 24, 36, 'L_Meta', 'lumen_text_dim', facts),
-	                  control('textbox', *box(12, 504, PW - 24, 1080 - 60 - T - 504),
-	                          E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                          E('label', plot or '$INFO[%s.Plot]' % li),
-	                          E('autoscroll', 'true', delay='8000', time='3000', repeat='8000')))
+	                  still(id, control('textbox', *box(12, 504, PW - 24, 1080 - 60 - T - 504),
+	                                    E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	                                    E('label', plot or '$INFO[%s.Plot]' % li),
+	                                    E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'))))
 	# the rows in a card, and the focused item's spotlight (picture, title, details, plot) in another (none on '..')
 	bottom = max(T + R * N + 16, 1032)
 	return [card(64, T - 16, W + 32, bottom - T + 16, 'Control.IsVisible(%d)' % id),
@@ -164,20 +171,19 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, top=None
 
 
 def view_posters(id=51):
-	"""Poster (Kodi 20021): seven to a row, the title under each; folders and add-ons show their icon instead."""
+	"""Poster (Kodi 20021): seven to a row, the title under each; folders and add-ons show their icon instead: of the two
+	pictures one has no name and draws nothing (a condition on them would be asked for every card in every frame)."""
 	CW, CH = 220, 330
 	IW, IH = 248, 418
-	has = 'Control.HasFocus(%d)' % id
-	poster = '!String.IsEmpty(ListItem.Art(poster))'
 
 	def card(on):
 		return [control('image', *box(20, 20, CW, CH),
 		                E('texture', 'lumen/white.png', diffuse='lumen/mask_poster.png', colordiffuse='1FFFFFFF')),
 		        control('image', *box(20, 20, CW, CH), E('texture', '$INFO[ListItem.Art(poster)]', background='true',
 		                                                diffuse='lumen/mask_poster.png'),
-		                E('aspectratio', 'scale', scalediffuse='false'), vis(poster)),
-		        control('image', *box(50, 95, CW - 60, CH - 150), E('texture', '$INFO[ListItem.Icon]', background='true'),
-		                E('aspectratio', 'keep'), vis('!' + poster)),
+		                E('aspectratio', 'scale', scalediffuse='false')),
+		        control('image', *box(50, 95, CW - 60, CH - 150), E('texture', '$VAR[L_IconNoPoster]', background='true'),
+		                E('aspectratio', 'keep')),
 		        *watched_marks(20, 20, CW, CH),
 		        label(20, 360, CW, 40, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', '$INFO[ListItem.Label]', None,
 		              'center', E('scroll', 'true') if on else None)]
@@ -193,18 +199,15 @@ def view_wide(id=52):
 	"""Wide (Kodi 539): four to a row, wide pictures (episodes' stills, films' fanart), the title under each."""
 	CW, CH = 400, 225
 	IW, IH = 440, 290
-	has = 'Control.HasFocus(%d)' % id
-	art = ('[!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | '
-	       '[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))]]')
 
 	def card(on):
 		return [control('image', *box(20, 20, CW, CH),
 		                E('texture', 'lumen/white.png', diffuse='lumen/mask_landscape.png', colordiffuse='1FFFFFFF')),
 		        control('image', *box(20, 20, CW, CH), E('texture', '$VAR[L_MediaWideItem]', background='true',
 		                                                diffuse='lumen/mask_landscape.png'),
-		                E('aspectratio', 'scale', scalediffuse='false'), vis(art)),
-		        control('image', *box(150, 52, CW - 260, CH - 64), E('texture', '$INFO[ListItem.Icon]', background='true'),
-		                E('aspectratio', 'keep'), vis('!' + art)),
+		                E('aspectratio', 'scale', scalediffuse='false')),
+		        control('image', *box(150, 52, CW - 260, CH - 64), E('texture', '$VAR[L_IconNoWide]', background='true'),
+		                E('aspectratio', 'keep')),
 		        *watched_marks(20, 20, CW, CH),
 		        label(20, 250, CW, 36, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', '$INFO[ListItem.Label]', None,
 		              'center', E('scroll', 'true') if on else None)]
@@ -301,7 +304,7 @@ def file_manager():
 		cols += [card(x - 16, T - 56, W + 32, R * N + 112),  # each folder in a card: its path, rows and count
 		         control('group',
 		                 E('animation', 'Conditional', effect='fade', start='100', end='40', time='160', condition=dim + ' + !' + LITE),
-		                 E('animation', 'Conditional', effect='fade', start='100', end='40', time='0', condition=dim + ' + ' + LITE),
+		                 E('animation', 'Conditional', effect='fade', start='100', end='40', time='1', condition=dim + ' + ' + LITE),
 		                 label(x + 20, T - 44, W - 40, 40, 'L_Meta', 'lumen_text_dim', '', path),
 		                 row_list(lst, x, T, W, R, N, 'file', E('onleft' if side else 'onright', other),
 		                          E('onright' if side else 'onleft', 'noop'), E('pagecontrol', 60 + side)),
@@ -388,12 +391,8 @@ def dialog_video_info():
 	and facts on the left, the plot, the buttons, then the people."""
 	li = 'ListItem'
 	logo = '!String.IsEmpty(ListItem.Art(clearlogo))'
-	# Lumen's film page backdrop (Custom_1154): the fanart full screen, darkened to the left, the bottom and the top
-	back = control('group',
-	               use('L_InfoBackdrop', art='$INFO[ListItem.Art(fanart)]'),
-	               image(0, 0, 1400, 1080, 'lumen/grad_left.png'),
-	               image(0, 380, 1920, 700, 'lumen/grad_bottom.png'),
-	               image(0, 0, 1920, 260, 'lumen/grad_top.png'))
+	# Lumen's film page background and backdrop (Custom_1154)
+	back = [E('include', 'L_ShadedPage'), use('L_InfoBackdrop', art='$INFO[ListItem.Art(fanart)]')]
 	head = [control('image', *box(80, 80, 640, 200), E('texture', '$INFO[ListItem.Art(clearlogo)]', background='true'),
 	                E('aspectratio', 'keep', align='left', aligny='bottom'), vis(logo)),
 	        control('textbox', *box(80, 120, 1000, 160), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'),
@@ -401,7 +400,7 @@ def dialog_video_info():
 	        label(80, 296, 1100, 40, 'L_Meta', 'lumen_text', '$VAR[L_InfoFacts]'),
 	        label(80, 336, 1100, 40, 'L_Meta', 'lumen_text_dim', '$INFO[ListItem.Genre]$INFO[ListItem.Director,  •  ]'),
 	        control('textbox', *box(80, 392, 1000, 172), E('font', 'L_Plot'), E('textcolor', 'lumen_text'),
-	                E('autoscroll', 'true', delay='10000', time='3000', repeat='10000'), id=4)]
+	                E('autoscroll', '!System.IdleTime(60)', delay='10000', time='3000', repeat='10000'), id=4)]
 	# hidden from sight: Kodi sets the thumbnail here (3) and reads it back when the art changes
 	thumb = control('image', *box(0, 0, 1, 1), E('texture', ''), vis('false'), id=3)
 
@@ -436,8 +435,8 @@ def dialog_video_info():
 	                 E('focusedlayout', *person(True),
 	                   control('image', *box(6, 6, CW + 20, CH + 20), E('texture', 'lumen/ring_poster.png'), vis(has)),
 	                   height=CH + 100, width=CW + 24), id=50)
-	return E('window', E('defaultcontrol', 8, always='true'), E('include', 'L_PageOpen'),
-	         E('controls', E('include', 'L_PageBackground'), back, *head, thumb, buttons, people,
+	return E('window', E('defaultcontrol', 8, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
+	         E('controls', *back, *head, thumb, buttons, people,
 	           E('include', 'L_PageClock')),
 	         type='dialog')
 
@@ -489,7 +488,7 @@ def fanart_window():
 	"""Custom_1104_Fanart.xml: the picture alone, full screen (Window(Home).Property(lumen.fanart), else the current
 	item's fanart). OK or Back closes it."""
 	return E('window', E('defaultcontrol', 1105, always='true'), E('include', 'L_WinFade'),
-	         E('onunload', 'ClearProperty(lumen.fanart,home)'),
+	         E('onunload', 'ClearProperty(lumen.fanart,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         E('controls',
 	           control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/white.png', colordiffuse='FF000000')),
 	           control('image', *box(0, 0, 1920, 1080), E('texture', '$VAR[L_FanartPicture]', background='true'),
@@ -525,6 +524,12 @@ def variables():
 	           *[E('value', '$INFO[ListItem.Art(%s)]' % a, condition='!String.IsEmpty(ListItem.Art(%s))' % a)
 	             for a in ('landscape', 'fanart')],
 	           name='L_MediaWideItem'))
+	# the icon of a card without the view's picture (posters, wide, square)
+	for name, art in (('L_IconNoPoster', '!String.IsEmpty(ListItem.Art(poster))'),
+	                  ('L_IconNoThumb', '!String.IsEmpty(ListItem.Art(thumb))'),
+	                  ('L_IconNoWide', '!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | '
+	                                   '[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))]')):
+		v.append(E('variable', E('value', '$INFO[ListItem.Icon]', condition='![%s]' % art), name=name))
 	# the details line under the focused item: 2021  •  1 h 40 min  •  PG-13  •  7.4
 	v.append(E('variable', E('value', '$INFO[%s.Year]  •  $VAR[L_RunTimeFocused] min'
 	                                  '$INFO[%s.Mpaa,  •  ]$INFO[%s.Rating,  •  ★ ]' % ((li,) * 3),

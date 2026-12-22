@@ -4,11 +4,14 @@ The card's onclick copies what the row already knows (title, art, plot, year, ge
 Window(Home).Property(lumen.movie.*) so the page renders instantly. The page's cast row then calls
 action=cast, which also publishes the details only TMDb's full record has: tagline, director(s), writers,
 age rating. One TMDb call per movie, cached on disk for a week.
+
+The lists' cards are cards.Card, for whoever asked (pages.py). A page's properties are worked out first and set together: each
+one set makes the screen wait a little.
 """
 import xbmcgui
 
-from lumen.show import cached, _fetcher
-from lumen import config
+from lumen.show import cached, publish, _fetcher
+from lumen import cards, config, nav, wrap
 from lumen.lang import t
 from lumen.sources import IMG
 
@@ -18,7 +21,7 @@ PROFILE_SIZE = 'w185'
 CERT_COUNTRIES = ('US', 'GB', 'CZ')  # first one TMDb has a rating for
 
 
-def _details(profile, tmdb_id):
+def details(profile, tmdb_id):
 	from lumen import lang
 	extra = ',translations' if lang.spanish() else ''
 	return cached(profile, lang.key('movie_%s' % tmdb_id), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
@@ -43,14 +46,10 @@ def _names(people, jobs, limit=3):
 
 
 def _person(p, role, owner):
-	li = xbmcgui.ListItem(p.get('name') or '', role or '', offscreen=True)
-	li.setProperties(owner)  # which movie / episode this is for, so the skin never shows a previous title's people
-	if p.get('id'):
-		li.setProperty('person', str(p['id']))  # the card opens the person page (Custom_1157, person.py)
-	profile_path = p.get('profile_path')
-	if profile_path:
-		li.setArt({'thumb': IMG + PROFILE_SIZE + profile_path})
-	return ('', li, False)
+	"""owner: which movie / episode this is for, so the skin never shows a previous title's people. The card opens the person
+	page (Custom_1157, person.py)."""
+	return cards.Card(p.get('name') or '', '%sperson=%s' % (cards.PLUGIN, p.get('id')), dict(
+		owner, person=p.get('id'), label2=role, thumb=IMG + PROFILE_SIZE + p['profile_path'] if p.get('profile_path') else ''))
 
 
 def _crew_items(crew, groups, owner, limit=3):
@@ -73,77 +72,67 @@ def _crew_items(crew, groups, owner, limit=3):
 
 
 def cast(profile, tmdb_id):
-	"""Cast & crew ribbon (directors, writers, then cast); also sets lumen.movie.tagline / director / writer / cert on the Home window."""
-	home = xbmcgui.Window(10000)
-	for key in ('tagline', 'director', 'writer', 'cert'):
-		home.clearProperty('lumen.movie.' + key)
-	data = _details(profile, tmdb_id)
+	"""Cast & crew ribbon (directors, writers, then cast); also sets lumen.movie.tagline / director / writer / cert / watched /
+	inlist and the download's state on the Home window; the scores as soon as they are in."""
+	from lumen import downloads, mylist, scores
+	arriving = scores.start(profile, 'movie', tmdb_id)
+	data = details(profile, tmdb_id)
 	credits = data.get('credits') or {}
 	crew = credits.get('crew') or []
-	home.setProperty('lumen.movie.tagline', data.get('tagline') or '')
-	home.setProperty('lumen.movie.director', _names(crew, ('Director',)))
-	home.setProperty('lumen.movie.writer', _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')))
-	home.setProperty('lumen.movie.cert', _certification(data))
-	home.setProperty('lumen.movie.watched', '1' if is_watched(tmdb_id) else '')
-	from lumen import mylist, scores
-	mylist.publish('movie', tmdb_id)
-	scores.publish(profile, 'movie', tmdb_id)
-	from lumen import downloads
-	downloads.publish_state('lumen.movie', 'movie', tmdb_id)
-	owner = {'tmdb_id': str(tmdb_id)}
+	values = {'tagline': data.get('tagline'), 'director': _names(crew, ('Director',)),
+	          'writer': _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')), 'cert': _certification(data),
+	          'watched': '1' if is_watched(tmdb_id) else '', 'inlist': '1' if mylist.contains('movie', tmdb_id) else ''}
+	values.update(downloads.page_state('movie', tmdb_id))
+	publish('lumen.movie', values, ('lumen.movie.id', tmdb_id))
+	scores.wait(arriving)
+	owner = {'tmdb_id': tmdb_id}
 	items = _crew_items(crew, (('Director', ('Director',)), ('Writer', ('Screenplay', 'Writer', 'Story', 'Novel'))), owner)
 	return items + [_person(p, p.get('character'), owner) for p in (credits.get('cast') or [])[:CAST]]
+
+
+def episode_record(profile, tmdb_id, season, number):
+	"""TMDb's record of an episode, with its people."""
+	from lumen import lang
+	extra = ',translations' if lang.spanish() else ''
+	return cached(profile, lang.key('episode_%s_%s_%s' % (tmdb_id, season, number)), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
+		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits' + extra)))
+
+
+def still(data):
+	"""The picture behind an episode's page."""
+	return config.shrink(IMG + 'w1280' + data['still_path']) if data.get('still_path') else ''
 
 
 def episode(profile, tmdb_id, season, number):
 	"""Cast & crew ribbon for the episode page (directors, writers, guest stars, then the regular cast); also sets lumen.ep.title / plot / still /
 	aired / runtime / rating / director / writer on the Home window from TMDb's episode record."""
-	home = xbmcgui.Window(10000)
-	for key in ('plot', 'aired', 'runtime', 'rating', 'director', 'writer'):
-		home.clearProperty('lumen.ep.' + key)
-	from lumen import lang
-	extra = ',translations' if lang.spanish() else ''
-	data = cached(profile, lang.key('episode_%s_%s_%s' % (tmdb_id, season, number)), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
-		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits' + extra)))
+	from lumen import downloads, lang, spoilers
+	data = episode_record(profile, tmdb_id, season, number)
 	crew = data.get('crew') or []
-	if data.get('name'):
-		home.setProperty('lumen.ep.title', data['name'])
+	plot = wrap.lines(data.get('overview'))
 	watched = is_watched(tmdb_id, season, number)
-	from lumen import spoilers
 	hide = not watched and spoilers.on()  # Lumen settings > General > Hide episode spoilers
-	home.setProperty('lumen.ep.plot', '' if hide else data.get('overview') or '')
-	home.setProperty('lumen.ep.spoiler', '1' if hide else '')
-	home.setProperty('lumen.ep.watched', '1' if watched else '')
-	from lumen import downloads
-	downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
-	still = config.shrink(IMG + 'w1280' + data['still_path']) if data.get('still_path') else ''
-	# what the page's Show anyway button puts back (Custom_1155_LumenEpisode.xml), and mark() once it is watched
-	home.setProperty('lumen.ep.plot_full', (data.get('overview') or '') if hide else '')
-	home.setProperty('lumen.ep.still_full', still if hide else '')
-	if hide:
-		home.setProperty('lumen.ep.still', spoilers.one(data.get('still_path')))
-	elif still:
-		home.setProperty('lumen.ep.still', still)
-	aired = data.get('air_date') or ''
-	if aired:
-		import time
-		try:
-			aired = lang.date(aired)
-		except ValueError:
-			pass
-	home.setProperty('lumen.ep.aired', aired)
-	home.setProperty('lumen.ep.runtime', str(data.get('runtime') or ''))
-	if data.get('vote_average'):
-		home.setProperty('lumen.ep.rating', '%.1f' % data['vote_average'])
-	home.setProperty('lumen.ep.director', _names(crew, ('Director',)))
-	home.setProperty('lumen.ep.writer', _names(crew, ('Writer', 'Screenplay', 'Teleplay', 'Story')))
+	picture = still(data)
+	values = {
+		'plot': '' if hide else plot, 'spoiler': '1' if hide else '', 'watched': '1' if watched else '',
+		# what the page's Show anyway button puts back (Custom_1155_LumenEpisode.xml), and mark() once it is watched
+		'plot_full': plot if hide else '', 'still_full': picture if hide else '',
+		'aired': lang.date(data.get('air_date') or ''), 'runtime': str(data.get('runtime') or ''),
+		'rating': '%.1f' % data['vote_average'] if data.get('vote_average') else '', 'director': _names(crew, ('Director',)),
+		'writer': _names(crew, ('Writer', 'Screenplay', 'Teleplay', 'Story'))}
+	if data.get('name'):
+		values['title'] = data['name']
+	if hide or picture:
+		values['still'] = spoilers.one(data.get('still_path')) if hide else picture
+	values.update(downloads.page_state('episode', tmdb_id, season, number))
+	publish('lumen.ep', values, ('lumen.ep.key', '%s_%s_%s' % (tmdb_id, season, number)))
 	people, seen = [], set()
 	for person in (data.get('guest_stars') or []) + ((data.get('credits') or {}).get('cast') or []):
 		if person.get('id') in seen:
 			continue
 		seen.add(person.get('id'))
 		people.append(person)
-	owner = {'tmdb_id': str(tmdb_id), 'season': str(season), 'episode': str(number)}
+	owner = {'tmdb_id': tmdb_id, 'season': season, 'episode': number}
 	items = _crew_items(crew, (('Director', ('Director',)), ('Writer', ('Writer', 'Screenplay', 'Teleplay', 'Story'))), owner)
 	return items + [_person(p, p.get('character'), owner) for p in people[:CAST]]
 
@@ -157,33 +146,13 @@ MORE = 20  # cards per row; More like this and the genres row end with a 'See al
 MORE_TTL = 86400
 
 
-PENDING = {}  # titles' details fetched by this call, saved once the row is on screen (flush)
-
-
 def _fetch_items(get):
-	"""get(fetcher) -> items, with the titles' details from the shared metadata cache (meta.json, ~4 MB). What this
-	call fetched is saved by flush(), after the row has been handed to Kodi: on the box, reading and writing that file
-	while the other rows' calls do the same took ~4 s, the row waiting on it."""
-	import time
+	"""get(fetcher) -> items, with the titles' details kept on disk (metadb.py); those it had to fetch are kept too."""
 	from lumen import refresh
-	start = time.time()
 	f = refresh.fetcher()
 	items = get(f)
-	PENDING.update({k: v for k, v in f.meta.items() if isinstance(v, dict) and (v.get('t') or 0) >= start})
+	f.meta.save()
 	return items
-
-
-def flush():
-	"""Merge what this call fetched into meta.json as it is now: the rows' calls run at once, and writing a whole
-	copy read earlier would drop what the others added."""
-	if not PENDING:
-		return
-	from lumen import refresh
-	store = refresh.store()
-	meta = store.read_meta()
-	meta.update(PENDING)
-	store.write_meta(meta)
-	PENDING.clear()
 
 
 def _director(data):
@@ -203,7 +172,7 @@ def _director_items(profile, data, tmdb_id):
 	from lumen import lang, person
 
 	def fetch():
-		d = person._details(profile, person_id)
+		d = person.details(profile, person_id)
 		votes = {}
 		for c in (d.get('combined_credits') or {}).get('crew') or []:
 			if c.get('job') == 'Director' and c.get('media_type') == 'movie' and c.get('id') and str(c['id']) != str(tmdb_id):
@@ -248,9 +217,8 @@ def _genre_title(use):
 
 
 def more(profile, tmdb_id, kind):
-	"""action=movie_more: one of the rows under the cast, as [(url, ListItem, folder)]."""
-	from lumen import plugin
-	data = _details(profile, tmdb_id)
+	"""action=movie_more: one of the rows under the cast."""
+	data = details(profile, tmdb_id)
 	see_all = None
 	if kind == 'similar':
 		items = _similar_items(profile, tmdb_id)
@@ -266,16 +234,12 @@ def more(profile, tmdb_id, kind):
 			see_all = dict(params, action='discover', title=title)
 	else:
 		return []
-	out = []
-	for item in items[:MORE]:
-		url, li, folder = plugin.listitem(item)
-		out.append((url, li, folder))
+	shown = items[:MORE]
 	if see_all and len(items) > MORE:
 		from urllib.parse import urlencode
-		out.append(plugin.more_item(title, 'plugin://plugin.video.lumen/?' + urlencode(see_all)))
-	for _, li, _ in out:
-		li.setProperties({'owner': str(tmdb_id), 'row_title': title})
-	return out
+		shown.append(cards.more(title, cards.PLUGIN + urlencode(see_all)))
+	look = cards.Look()
+	return [cards.of(item, look, owner=tmdb_id, row_title=title) for item in shown]
 
 
 # --- Watched toggle -------------------------------------------------------------------------------------------
@@ -285,8 +249,7 @@ def more(profile, tmdb_id, kind):
 def is_watched(tmdb_id, season=None, episode=None):
 	"""From POV's watched records for its "Watched Status Provider" (POV, Trakt or MDBList), as the show page reads them."""
 	from lumen import show
-	key = ('movie', str(tmdb_id)) if season is None else ('episode', str(tmdb_id), int(season), int(episode))
-	return key in show.watched_all()
+	return show.is_watched(tmdb_id, season, episode)
 
 
 def reveal(home):
@@ -325,6 +288,7 @@ def mark(params):
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	if media == 'episode':  # show page reloads its seasons / episodes / Play button
 		home.setProperty('lumen.show.rev', str(int(time.time())))
+		nav.peek()
 		if now and home.getProperty('lumen.ep.spoiler') and home.getProperty('lumen.ep.key') == '%s_%s_%s' % (tmdb_id, season, number):
 			reveal(home)  # watched now: its open page shows what Hide episode spoilers hid
 	from lumen import refresh, sources

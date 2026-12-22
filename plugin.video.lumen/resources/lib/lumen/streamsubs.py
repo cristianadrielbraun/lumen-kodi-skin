@@ -32,6 +32,7 @@ from lumen import sublang, subs
 from lumen.lang import t
 
 XML = 'script-lumen-subtitles.xml'
+ROW = ('n', 'kind', 'l1', 'l2', 'on', 'section', 'chip', 'chip_ok', 'getting', 'failed')  # a row's properties, described there
 ROOT = xbmcvfs.translatePath('special://temp/lumen-subs')
 KEEP_DAYS = 14
 AUTO_TRIES = 4  # downloads at most when searching by itself
@@ -125,11 +126,11 @@ def _release_name(params, playing):
 
 
 def _api(params, playing):
-	from lumen import plugin
+	from lumen import pages
 	job = {'media': params['media'], 'tmdb_id': params['tmdb'], 'season': params.get('season'),
 	       'episode': params.get('episode'), 'title': xbmc.getInfoLabel('VideoPlayer.TVShowTitle') or
 	       xbmc.getInfoLabel('VideoPlayer.Title'), 'year': xbmc.getInfoLabel('VideoPlayer.Year')}
-	return subs.search_api(playing, subs.describe(plugin.PROFILE, job, _release_name(params, playing)))
+	return subs.search_api(playing, subs.describe(pages.PROFILE, job, _release_name(params, playing)))
 
 
 def _playing():
@@ -327,7 +328,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 		self.play = kwargs['subject']
 		self.params = kwargs['query']
 		self.playing = _playing()
-		self.rows, self.results, self.api = [], None, None
+		self.rows, self.results, self.api, self.failed = [], None, None, ''
 		self.busy = False
 		self.style = False
 
@@ -340,7 +341,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 		self.setFocusId(LIST)
 		self._search()
 
-	def _fill(self, keep=None):
+	def _fill(self):
 		"""Only what can be downloaded: the online results (a placeholder row while searching)."""
 		online = t('Subtitles in %s from your subtitle sites') % sublang.in_sentence(_lang())
 		if self.results is None:
@@ -350,16 +351,25 @@ class Panel(xbmcgui.WindowXMLDialog):
 		else:
 			rows = [_result_row(r) for r in self.results]
 			for r in rows:
-				r['section'] = '%s · %s' % (t('Online'), t('%d found') % len(rows))
-		self.rows = rows
-		pos = self.list.getSelectedPosition()
+				r.update(section='%s · %s' % (t('Online'), t('%d found') % len(rows)), getting=t('Downloading…'),
+				         failed=t('Could not download it: try another'))
+		self.rows, items = rows, []
+		for n, r in enumerate(rows):
+			r['n'] = ',%d,' % n
+			# offscreen: else each waits for Kodi's next frame. Such an item can't be changed once it is in the list, so
+			# it has all it may say from the start: subs.getting and subs.failed choose
+			items.append(xbmcgui.ListItem(r['l1'], offscreen=True))
+			items[-1].setProperties({k: r.get(k, '') for k in ROW})
+		self.setProperty('subs.getting', '')
+		self._failed('')
 		self.list.reset()
-		for r in rows:
-			li = xbmcgui.ListItem(r['l1'])
-			li.setProperties({k: r.get(k, '') for k in ('kind', 'l1', 'l2', 'on', 'section', 'chip', 'chip_ok')})
-			r['li'] = li
-			self.list.addItem(li)
-		self.list.selectItem(keep if keep is not None else max(0, pos))
+		self.list.addItems(items)  # all at once: Kodi lays the whole list out for each call
+		self.list.selectItem(0)
+
+	def _failed(self, rows):
+		"""The numbers of the rows that couldn't be downloaded, one after the other: ",3,,12,"."""
+		self.failed = rows
+		self.setProperty('subs.failed', rows)
 
 	def onClick(self, cid):
 		if cid == STYLE:
@@ -374,7 +384,7 @@ class Panel(xbmcgui.WindowXMLDialog):
 			return
 		if row['kind'] == 'search':
 			self.results = None
-			self._fill(keep=0)
+			self._fill()
 			self._search()
 		elif row['kind'] == 'result':
 			self._get(row)
@@ -397,11 +407,12 @@ class Panel(xbmcgui.WindowXMLDialog):
 			self.results = []
 		self.busy = False
 		self._status('')
-		self._fill(keep=0)
+		self._fill()
 
 	def _get(self, row):
 		self.busy = True
-		row['li'].setProperty('l2', t('Downloading…'))
+		self._failed(self.failed.replace(row['n'], ''))
+		self.setProperty('subs.getting', row['n'])
 		threading.Thread(target=self._get_thread, args=(row,), daemon=True).start()
 
 	def _get_thread(self, row):
@@ -412,7 +423,8 @@ class Panel(xbmcgui.WindowXMLDialog):
 			log('download failed: %s' % e, xbmc.LOGWARNING)
 		self.busy = False
 		if not got:
-			row['li'].setProperty('l2', t('Could not download it: try another'))
+			self.setProperty('subs.getting', '')
+			self._failed(self.failed + row['n'])
 			return
 		entry = save(self.play, got)
 		if _playing() == self.playing:

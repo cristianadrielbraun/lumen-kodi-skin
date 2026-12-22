@@ -16,16 +16,15 @@ OpenSubtitles' free accounts download 20 subtitles a day, so it is asked for at 
 A small marker per language (.<video>.lumen-subs.json for Spanish, .<video>.lumen-subs.<code>.json for the others)
 records the outcome so the service does not ask again too soon; another language's subtitles stay where they are.
 """
-import glob
 import json
 import os
 import re
-import shutil
 import time
 
 import xbmc
 
 from lumen import paths, sublang
+from lumen.store import save
 from lumen.sublang import LATAM_HINT, SPAIN_HINT  # noqa: F401 (other modules import them from here)
 
 WANT = 4
@@ -34,25 +33,25 @@ OS_BUDGET = {'opensubtitles': 2, 'opensubtitles_quick': 3}  # per file; the acco
 RETRY_AFTER = (6 * 3600, 24 * 3600, 3 * 24 * 3600)  # when nothing (or too little) was found: try again later
 
 # words and forms only one of the two varieties uses in everyday dialogue (counted, then compared)
-SPAIN = re.compile(r'\b(vosotr[oa]s|vuestr[oa]s?|os|sois|vais|\w+[áé]is|vale|coches?|m[oó]vil|conducir|gafas|zumo|piso|'
+SPAIN = sublang.Pattern(r'\b(vosotr[oa]s|vuestr[oa]s?|os|sois|vais|\w+[áé]is|vale|coches?|m[oó]vil|conducir|gafas|zumo|piso|'
                    r'ordenador|gilipollas|joder|hostias?|cabread[oa]s?|t[ií][oa]s?|mola|guay)\b', re.I)
-LATAM = re.compile(r'\b(ustedes|carros?|celular|manej(?:ar|a|o|as|é|ó)|ahorita|lentes|jugo|departamento|platicar|'
+LATAM = sublang.Pattern(r'\b(ustedes|carros?|celular|manej(?:ar|a|o|as|é|ó)|ahorita|lentes|jugo|departamento|platicar|'
                    r'computadora|enojad[oa]s?|rentar|cuadras?|chamaco|plata|chévere)\b', re.I)
 # Portuguese: Brazil's and Portugal's forms (the progressive "estou fazendo" / "estou a fazer"; ô/ê or ó/é before m or
 # n: econômico / económico, gênero / género; words only one uses)
-BRAZIL = re.compile(r'\b(?:estou|está|estava|estamos|estão|estavam|esteve|ficou|fica|fico|vou|vai|vamos|continua|continuo|'
+BRAZIL = sublang.Pattern(r'\b(?:estou|está|estava|estamos|estão|estavam|esteve|ficou|fica|fico|vou|vai|vamos|continua|continuo|'
                     r'anda|andava)\s+\w+[aeiô]ndo\b|\b\w*[êô][mn][aeiouí]\w*|\b(?:ônibus|trem|celular|geladeira|banheiro|'
                     r'xícara|sorvete|suco|cadê|garot[oa]s?|moleque|bebês?|vocês?|né)\b', re.I)
-PORTUGAL = re.compile(r'\b(?:estou|está|estás|estava|estavas|estamos|estão|estavam|esteve|ficou|fica|fico|continua|'
+PORTUGAL = sublang.Pattern(r'\b(?:estou|está|estás|estava|estavas|estamos|estão|estavam|esteve|ficou|fica|fico|continua|'
                       r'continuo|anda|andava)\s+a\s+\w+[aei]r\b|\b\w*[éó][mn][aeiouí]\w*|\b(?:comboio|telemóvel|'
                       r'frigorífico|autocarro|chávena|sumo|miúd[oa]s?|raparigas?|fixe|facto|contacto|exacto|actor|acção|'
                       r'direcção|óptimo|objectivo|projecto|pequeno-almoço|bebés?|estás|tens|podes|queres|sabes|vens|fazes)\b', re.I)
 # Chinese: common characters written differently in Simplified and Traditional (这 / 這, 们 / 們...)
-HANS = re.compile('[这们个说时为会来对国没还么过发现开问让东车门见长头话爱无样种电动实应当听进点关经给记谁吗认识请谢钱买卖难边'
+HANS = sublang.Pattern('[这们个说时为会来对国没还么过发现开问让东车门见长头话爱无样种电动实应当听进点关经给记谁吗认识请谢钱买卖难边'
                   '远将从气马鸡乐欢亲鱼学写总带万与云爷妈觉战杀枪张闻际业体处务华报声变结极坏够层岁]')
-HANT = re.compile('[這們個說時為會來對國沒還麼過發現開問讓東車門見長頭話愛無樣種電動實應當聽進點關經給記誰嗎認識請謝錢買賣難邊'
+HANT = sublang.Pattern('[這們個說時為會來對國沒還麼過發現開問讓東車門見長頭話愛無樣種電動實應當聽進點關經給記誰嗎認識請謝錢買賣難邊'
                   '遠將從氣馬雞樂歡親魚學寫總帶萬與雲爺媽覺戰殺槍張聞際業體處務華報聲變結極壞夠層歲]')
-CJK = re.compile('[一-鿿]')
+CJK = sublang.Pattern('[一-鿿]')
 CLASSIFIER = 4  # bump when classify() changes: subtitles already fetched are re-sorted and renamed (no downloads)
 
 
@@ -257,7 +256,7 @@ def search_api(video, meta_values):
 	return subsites.Engine(video, meta_values)
 
 
-EPISODE_CODE = re.compile(r'(?i)\bs(\d{1,2})[ ._-]?e(\d{1,3})\b|\b(\d{1,2})x(\d{2,3})\b')
+EPISODE_CODE = sublang.Pattern(r'(?i)\bs(\d{1,2})[ ._-]?e(\d{1,3})\b|\b(\d{1,2})x(\d{2,3})\b')
 
 
 def other_episode(name, season, episode):
@@ -376,18 +375,14 @@ def write(video, kept, first_default=True, lang=None):
 		name = re.sub(r'[\\/:*?"<>|.]', ' ', name)
 		path = '%s.%s.%s%s%s' % (base, name, sublang.kind_file(k['kind'], lang), '.default' if i == 0 and first_default else '',
 		                          k['ext'])
-		with open(path + '.tmp', 'w', encoding='utf-8') as f:
-			f.write(k['text'])
-		os.replace(path + '.tmp', path)
+		save(path, k['text'])
 		details.append({'file': os.path.basename(path), 'kind': k['kind'], 'sync': k['sync'], 'service': k.get('service', '')})
 	return details
 
 
 def save_marker(video, marker, lang=None):
 	path = marker_path(video, lang)
-	with open(path + '.tmp', 'w') as f:
-		json.dump(marker, f)
-	os.replace(path + '.tmp', path)
+	save(path, marker)
 
 
 def run(params, profile):
@@ -523,9 +518,7 @@ def build_registry(jobs):
 				return
 	except OSError:
 		pass
-	with open(REGISTRY + '.tmp', 'w') as f:
-		f.write(data)
-	os.replace(REGISTRY + '.tmp', REGISTRY)
+	save(REGISTRY, data)
 
 
 def with_subtitles():

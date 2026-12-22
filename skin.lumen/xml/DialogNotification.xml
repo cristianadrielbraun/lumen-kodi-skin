@@ -8,10 +8,10 @@
 			<top>130</top>
 			<width>640</width>
 			<height>112</height>
-			<animation effect="slide" end="0,-90" time="0" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
-			<animation effect="slide" end="0,324" time="0" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
-			<animation effect="slide" end="0,100" time="0" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-skip.xml) + !Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
-			<animation effect="slide" end="0,136" time="0" condition="Window.IsVisible(extendedprogressdialog)">Conditional</animation>
+			<animation effect="slide" end="0,-90" time="1" condition="Window.IsActive(fullscreenvideo)">Conditional</animation>
+			<animation effect="slide" end="0,324" time="1" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
+			<animation effect="slide" end="0,100" time="1" condition="Window.IsActive(fullscreenvideo) + Window.IsVisible(script-lumen-skip.xml) + !Window.IsVisible(script-lumen-upnext.xml)">Conditional</animation>
+			<animation effect="slide" end="0,136" time="1" condition="Window.IsVisible(extendedprogressdialog)">Conditional</animation>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>

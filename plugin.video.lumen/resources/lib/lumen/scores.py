@@ -5,15 +5,15 @@ Published as Window(Home).Property(lumen.movie.scores) / (lumen.show.scores): "I
 the site names dimmed. The page shows TMDb's score instead while it is empty (no MDBList sign-in, MDBList doesn't know
 the title, or its daily calls are kept for the rows).
 
-Cached a week per title (show.cached, in the profile's tmdb folder). A title's first visit waits at most WAIT seconds
-for MDBList; a slower answer still lands, if that title's page is still the one open.
+Cached a week per title (show.cached, in the profile's tmdb folder). The page doesn't wait for them: they are asked for while
+the rest loads, and shown when they come, if that title's page is still the one open. A plugin call has to wait, at most WAIT
+seconds: its Python ends with it.
 """
 import threading
-import urllib.error
 
 import xbmcgui
 
-from lumen import sources
+from lumen import config, net, sources
 
 TTL = 7 * 86400
 WAIT = 4
@@ -28,7 +28,7 @@ def _fetch(media, tmdb_id):
 	f = refresh.fetcher({}, reserve=sources.RESERVE_SCORES)
 	try:
 		data = f.mdblist('/tmdb/%s/%s' % ('movie' if media == 'movie' else 'show', tmdb_id))
-	except urllib.error.HTTPError as e:
+	except net.error.HTTPError as e:
 		if e.code == 404:
 			return {}
 		raise
@@ -64,17 +64,22 @@ def get(profile, media, tmdb_id):
 		return {}
 
 
-def publish(profile, media, tmdb_id):
-	"""Set lumen.movie.scores / lumen.show.scores for the page that is opening (called from movie.cast / show.seasons)."""
+def start(profile, media, tmdb_id):
+	"""Get lumen.movie.scores / lumen.show.scores for the page that is opening (movie.cast, show.seasons), in a thread of its
+	own: wait() with what this returns before the call ends."""
 	prefix = 'lumen.movie' if media == 'movie' else 'lumen.show'
-	home = xbmcgui.Window(10000)
-	home.clearProperty(prefix + '.scores')
 
 	def work():
 		text = line(get(profile, media, tmdb_id))
-		if home.getProperty(prefix + '.id') == str(tmdb_id):  # still this title's page
+		home = xbmcgui.Window(10000)
+		if home.getProperty(prefix + '.id') == str(tmdb_id) and home.getProperty(prefix + '.scores') != text:  # still this title's page
 			home.setProperty(prefix + '.scores', text)
 
-	thread = threading.Thread(target=work)
+	thread = threading.Thread(target=work, daemon=True)
 	thread.start()
-	thread.join(WAIT)
+	return thread
+
+
+def wait(thread):
+	if not config.service:
+		thread.join(WAIT)

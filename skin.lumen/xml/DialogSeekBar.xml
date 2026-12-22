@@ -94,7 +94,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 							<font>L_Plot</font>
 							<textcolor>D9FFFFFF</textcolor>
 							<shadowcolor>40000000</shadowcolor>
-							<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+							<autoscroll delay="6000" time="3000" repeat="8000">!System.IdleTime(60)</autoscroll>
 							<label>$INFO[VideoPlayer.Plot]</label>
 							<visible>String.IsEmpty(VideoPlayer.Tagline)</visible>
 						</control>
@@ -105,7 +105,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 							<font>L_Plot</font>
 							<textcolor>D9FFFFFF</textcolor>
 							<shadowcolor>40000000</shadowcolor>
-							<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+							<autoscroll delay="6000" time="3000" repeat="8000">!System.IdleTime(60)</autoscroll>
 							<label>$INFO[VideoPlayer.Plot]</label>
 							<visible>!String.IsEmpty(VideoPlayer.Tagline)</visible>
 						</control>

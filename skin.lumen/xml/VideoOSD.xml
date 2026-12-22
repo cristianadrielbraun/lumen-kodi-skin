@@ -4,6 +4,7 @@
 	<defaultcontrol always="true">613</defaultcontrol>
 	<onload condition="!Player.PauseEnabled">SetFocus(616)</onload>
 	<onunload>ClearProperty(lumen.osd.scrub,home)</onunload>
+	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 	<depth>L_Depth</depth>
 	<controls>
 		<control type="group">
@@ -182,7 +183,7 @@
 						<include content="L_OSDDisc">
 							<param name="icon" value="lumen/osd_subsdl.png" />
 						</include>
-						<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subtitles&amp;search=1)</onclick>
+						<onclick>$VAR[L_Run]action=subtitles&amp;search=1)</onclick>
 						<visible>!VideoPlayer.Content(livetv) + System.AddonIsEnabled(plugin.video.lumen) + !String.IsEmpty(Window(Home).Property(lumen.subs.code))</visible>
 					</control>
 					<control type="radiobutton" id="633">

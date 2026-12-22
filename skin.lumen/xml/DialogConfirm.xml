@@ -29,7 +29,7 @@
 				<height>170</height>
 				<font>L_Plot</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<autoscroll delay="5000" time="2500" repeat="8000">true</autoscroll>
+				<autoscroll delay="5000" time="2500" repeat="8000">!System.IdleTime(60)</autoscroll>
 			</control>
 			<include content="L_ProgressBar">
 				<param name="id" value="20" />

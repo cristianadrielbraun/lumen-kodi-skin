@@ -41,7 +41,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- the controls (VideoOSD) step aside for the dialogs opened from them -->
 	<expression name="L_OSDCovered">Window.IsVisible(videobookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide)</expression>
 
-	<!-- How they come and go: the bottom parts rise a little into place, the top one drops; none in Lite mode -->
+	<!-- How they come and go: the bottom parts rise a little into place, the top one drops; none in Lite mode. They go quickly: Kodi
+	     drops the keys pressed meanwhile -->
 	<include name="L_OSDBottomIn">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDBottomIn_Anim</include>
 	</include>
@@ -51,8 +52,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 			<effect type="slide" start="0,48" end="0,0" time="280" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="180" />
-			<effect type="slide" start="0,0" end="0,48" time="200" tween="cubic" easing="in" />
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="0,48" time="120" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_OSDTopIn">
@@ -64,8 +65,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 			<effect type="slide" start="0,-48" end="0,0" time="280" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="180" />
-			<effect type="slide" start="0,0" end="0,-48" time="200" tween="cubic" easing="in" />
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="0,-48" time="120" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<!-- the controls: like the bottom, as a group inside VideoOSD -->
@@ -214,4 +215,44 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 		<value condition="Integer.IsGreater(Control.GetLabel(29999),0)">lumen/vol_1.png</value>
 		<value>lumen/vol_0.png</value>
 	</variable>
+
+	<!-- The subtitle panel (script-lumen-subtitles.xml): a result's second line, or what has become of it once it was chosen. By conditions:
+	     Kodi works out the texts of a list's row only once -->
+	<expression name="L_SubsGetting">!String.IsEmpty(Window.Property(subs.getting)) + String.IsEqual(ListItem.Property(n),Window.Property(subs.getting))</expression>
+	<expression name="L_SubsFailed">!String.IsEmpty(Window.Property(subs.failed)) + String.Contains(Window.Property(subs.failed),ListItem.Property(n))</expression>
+	<include name="L_SubsLine">
+		<param name="when">true</param>
+		<definition>
+			<control type="label">
+				<left>20</left>
+				<top>46</top>
+				<width>508</width>
+				<height>28</height>
+				<font>L_SrcL2</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Property(l2)]</label>
+				<visible>$PARAM[when] + !$EXP[L_SubsGetting] + !$EXP[L_SubsFailed]</visible>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>46</top>
+				<width>508</width>
+				<height>28</height>
+				<font>L_SrcL2</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Property(getting)]</label>
+				<visible>$PARAM[when] + $EXP[L_SubsGetting]</visible>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<top>46</top>
+				<width>508</width>
+				<height>28</height>
+				<font>L_SrcL2</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Property(failed)]</label>
+				<visible>$PARAM[when] + $EXP[L_SubsFailed]</visible>
+			</control>
+		</definition>
+	</include>
 </includes>

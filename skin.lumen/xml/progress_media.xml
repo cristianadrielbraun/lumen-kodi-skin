@@ -9,26 +9,9 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 -->
 <window>
 	<defaultcontrol>10</defaultcontrol>
-	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
+	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
-		</control>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true">$INFO[Window.Property(tikiskins.source_progress.fanart)]</texture>
-		</control>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture colordiffuse="B80A0A0C">lumen/white.png</texture>
-		</control>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
+		<include content="L_DimBackdrop"><param name="art" value="$INFO[Window.Property(tikiskins.source_progress.fanart)]" /></include>
 
 		<!-- title: the logo, or the name as text -->
 		<control type="image">

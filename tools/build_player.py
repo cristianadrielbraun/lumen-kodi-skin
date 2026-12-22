@@ -144,7 +144,7 @@ def video_osd():
 	                 disc(631, 'osd_audio', E('include', 'L_TrackIcon_audio_onup'),
 	                      E('onclick', 'SetProperty(lumen.osd.pick,audio:next,home)')),
 	                 Comment("download subtitles: Lumen's subtitles panel, searching at once"),
-	                 disc(632, 'osd_subsdl', E('onclick', 'RunPlugin(plugin://plugin.video.lumen/?action=subtitles&search=1)'),
+	                 disc(632, 'osd_subsdl', E('onclick', '$VAR[L_Run]action=subtitles&search=1)'),
 	                      vis('!%s + System.AddonIsEnabled(plugin.video.lumen) + !String.IsEmpty(Window(Home).Property(lumen.subs.code))'
 	                          % LIVE)),
 	                 disc(633, 'osd_info', E('onclick', 'Dialog.Close(videoosd)'), E('onclick', 'ActivateWindow(fullscreeninfo)')),
@@ -155,7 +155,7 @@ def video_osd():
 	return E('window',
 	         E('defaultcontrol', 613, always='true'),
 	         E('onload', 'SetFocus(616)', condition='!Player.PauseEnabled'),
-	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'),
+	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         E('depth', 'L_Depth'),
 	         E('controls',
 	           control('group', vis('!$EXP[L_OSDCovered]'), E('include', 'L_OSDControlsIn'),
@@ -322,8 +322,8 @@ def dialog_subtitles():
 			                                       label(0, 0, w, 40, 'L_Meta', text, txt, None, 'center'))
 			return [label(28, 16, SW - 320, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 			        label(28, 56, SW - 56, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]'),
-			        chip(SW - 260, 120, '$LOCALIZE[31996]', 'String.IsEqual(ListItem.Property(sync),true)'),
-			        chip(SW - 124, 96, 'CC', 'String.IsEqual(ListItem.Property(hearing_imp),true)')]
+			        chip(SW - 260, 120, '$LOCALIZE[31996]', 'ListItem.Property(sync)'),
+			        chip(SW - 124, 96, 'CC', 'ListItem.Property(hearing_imp)')]
 		return (E('itemlayout', *content(False), height=112, width=SW),
 		        E('focusedlayout', pill(0, 4, SW, 104, 'lumen_focus', has), pill(0, 4, SW, 104, 'lumen_soft', '!' + has),
 		          control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),

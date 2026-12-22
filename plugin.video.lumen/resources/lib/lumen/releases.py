@@ -16,6 +16,7 @@ import time
 import xbmcgui
 
 from lumen import paths
+from lumen.store import save
 
 FILE = os.path.join(paths.STATE, 'releases.json')
 PENDING = 'lumen.play.src'  # Home window property: what the source list just handed to POV to play
@@ -33,9 +34,7 @@ def _load():
 def _save(data):
 	try:
 		os.makedirs(paths.STATE, exist_ok=True)
-		with open(FILE + '.tmp', 'w', encoding='utf-8') as f:
-			json.dump(data, f)
-		os.replace(FILE + '.tmp', FILE)
+		save(FILE, data)
 	except OSError:
 		pass
 

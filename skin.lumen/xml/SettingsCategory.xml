@@ -100,7 +100,7 @@
 			<height>96</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
-			<autoscroll delay="4000" time="1500" repeat="6000">true</autoscroll>
+			<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 		</control>
 		<control type="button" id="10">
 			<width>400</width>

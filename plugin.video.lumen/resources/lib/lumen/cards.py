@@ -1,0 +1,165 @@
+"""A card's facts as the skin reads them: ListItem.Label, and everything else as ListItem.Property(...).
+
+Home's rows are playlist files (rowfiles.py) and the pages' lists playlists the service hands out (lane.py), because Kodi reads
+one itself in a few milliseconds, where a plugin call has to start a Python interpreter first. A playlist's entry carries a
+name, a path and properties: no art, no video details. So the skin reads every card's facts from properties, and whatever
+makes cards sets the same ones. A stored title's (facts()):
+
+  dbtype (movie, tvshow, episode), tmdb_id (an episode has its show's)
+  label2, year, plot (broken into the lines it takes: wrap.py), genre, rating, mins, translated (the title in the metadata language, when the original one is shown)
+  title, season, episode, ep_index (from 0): episodes
+  percent (how far it was watched), watched
+  rank (Top 10), badge (New · S2 E4), download (done, downloading, queued, failed), subs_es, subs_code; tile (a genre):
+    drawn over the picture; extra says that a card has one of them
+  continue (in Continue Watching), more (See all: opens the full list, which query asks for)
+  poster, fanart, clearlogo, bar (the slice of the backdrop behind Home's top bar, blurred): pictures
+The lists of the pages (movie.py, show.py, person.py, downloads.py) add their own: thumb (a person, an episode), owner...
+"""
+import json
+import os
+from urllib.parse import urlencode
+
+from lumen import config, paths, wrap
+from lumen.lang import t
+
+PICTURES = ('poster', 'fanart', 'clearlogo', 'bar')  # of a title's art, what the cards and the page behind them show
+UNWATCHED = {0: 'movie', 1: 'episode'}  # the values of Kodi's setting videolibrary.showunwatchedplots
+PLUGIN = 'plugin://plugin.video.lumen/?'
+
+
+class Card:
+	"""A card of a page's list: its name, what it opens, its properties. For Kodi's own menus and dialogs (plugin.listitem) also
+	the stored title it was made from, if any, and its art."""
+	__slots__ = ('label', 'path', 'props', 'title', 'art')
+
+	def __init__(self, label, path, props, title=None, art=None):
+		self.label, self.path, self.title = label, path, title
+		self.props = {k: str(v) for k, v in props.items() if v not in (None, '')}
+		self.art = art or {k: self.props[k] for k in ('poster', 'thumb', 'fanart') if k in self.props}
+
+
+def of(it, look, **more):
+	"""The card of a stored title, with more properties."""
+	label, props, art = facts(it, look)
+	return Card(label, it['path'], dict(props, **more), it, art)
+
+
+def downloads():
+	"""{id: job} of every download (downloader.py's status file)."""
+	try:
+		with open(os.path.join(paths.DL, 'status.json')) as f:
+			return {j['id']: j for j in json.load(f).get('jobs', [])}
+	except (OSError, ValueError):
+		return {}
+
+
+def hidden_plots():
+	"""The kinds of titles whose plot Kodi's setting hides until they are watched (Settings > Media > Videos): Kodi applies
+	it to video details, not to properties."""
+	import xbmc
+	ask = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue', 'params': {'setting': 'videolibrary.showunwatchedplots'}}
+	try:
+		shown = json.loads(xbmc.executeJSONRPC(json.dumps(ask)))['result']['value']
+		return {kind for value, kind in UNWATCHED.items() if value not in shown}
+	except (KeyError, TypeError, ValueError):
+		return set()
+
+
+class Look:
+	"""What cards depend on besides their titles, read once for all of them: Lite's smaller pictures, the downloads'
+	badges, Kodi's hidden plots."""
+
+	def __init__(self):
+		self.lite = config.lite()
+		self.jobs = downloads()
+		self.chips = {}  # downloads with subtitles in the subtitle language: {id: chip text}
+		if any(j.get('status') == 'done' for j in self.jobs.values()):  # the chips are for downloaded titles only
+			from lumen import subs
+			self.chips = subs.with_subtitles()
+		self.hidden = hidden_plots()
+
+	def plot(self, text, kind):
+		"""An unwatched title's plot, or Kodi's line saying that it is hidden."""
+		if text and kind in self.hidden:
+			import xbmc
+			return xbmc.getLocalizedString(20370)
+		return text
+
+	def badge(self, job_id):
+		"""A title's download as its card shows it: (state, subtitle chip), or None."""
+		job = self.jobs.get(job_id)
+		if not job:
+			return None
+		done = job['status'] == 'done'
+		# relink: waiting for a fresh link, still downloading
+		return 'downloading' if job['status'] == 'relink' else job['status'], self.chips.get(job_id, '') if done else ''
+
+
+def job_id(it):
+	"""The id a stored title's download has ('' for shows and tiles)."""
+	kind = it.get('mediatype')
+	if kind == 'movie':
+		return 'movie:%s' % it['meta']['tmdb_id']
+	if kind == 'episode':
+		return 'episode:%s:%s:%s' % (it['meta']['tmdb_id'], it.get('season'), it.get('episode'))
+	return ''
+
+
+def percent(resume):
+	"""[seconds, total seconds] as the percent Kodi shows."""
+	return round(100 * resume[0] / resume[1]) if resume and resume[1] else 0
+
+
+def more(title, path):
+	"""The 'See all' card at the end of a long row: the skin opens the full-list page for it."""
+	return {'kind': 'more', 'label': t(title), 'path': path}  # row titles are stored in English; user-written ones pass through
+
+
+def row(data, key, limit):
+	"""The cards of a stored row (refresh.py): its titles, as many as a row shows, then See all when there are more."""
+	items = data.get('items') or []
+	cut = bool(limit) and len(items) > limit
+	out = items[:limit] if limit else list(items)
+	if key in config.CONTINUE.values():  # the card menu offers Remove from Continue Watching
+		out = [dict(i, cw=True) for i in out]
+	path = data.get('more_path') or (data.get('list_id') and 'plugin://plugin.video.lumen/?' + urlencode(
+		{'action': 'list', 'list_id': data['list_id'], 'media': data.get('media')}))
+	if (data.get('more') or cut) and path:
+		out.append(more(data.get('title') or t('More'), path))
+	return out
+
+
+def facts(it, look):
+	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
+	an empty property is left out."""
+	kind = it.get('kind')
+	if kind == 'more':
+		art = {'poster': 'special://skin/media/lumen/more_poster.png'}
+		return it['label'], dict(art, plot=t('See the full list'), more='true', query=it['path'].partition('?')[2]), art
+	if kind == 'tile':  # the genre's name over a dimmed poster; opens the full-list page
+		art = _filled(config.card_art({'poster': it['poster'], 'fanart': it['fanart']}, look.lite))
+		return it['label'], dict(art, plot=t('Browse %s') % it['label'], more='true', query=it['path'].partition('?')[2], tile='1',
+		                         extra='1'), art
+	m, kind = it['meta'], it['mediatype']
+	pictures = it['art']
+	if look.lite:  # no blurred glass behind the top bar
+		pictures = {k: v for k, v in pictures.items() if k != 'bar'}
+	art = _filled(config.card_art(pictures, look.lite))
+	state, chip = look.badge(job_id(it)) or ('', '')
+	plot = wrap.lines(look.plot(m['plot'], kind))
+	props = {
+		'dbtype': kind, 'tmdb_id': m['tmdb_id'], 'label2': it.get('label2'),
+		'year': m['year'] or (m['premiered'] or '')[:4], 'plot': plot, 'genre': ' / '.join(m['genres']),
+		'rating': '%.1f' % m['rating'] if m['rating'] > 0 else '', 'mins': round((m['duration'] or 0) / 60),
+		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'rank': it.get('rank'), 'badge': it.get('badge'),
+		'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip,
+		'extra': '1' if state or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+	if kind == 'episode':
+		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
+		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')
+	props.update((k, art[k]) for k in PICTURES if k in art)
+	return it['label'], {k: str(v) for k, v in props.items() if v}, art
+
+
+def _filled(art):
+	return {k: v for k, v in art.items() if v}

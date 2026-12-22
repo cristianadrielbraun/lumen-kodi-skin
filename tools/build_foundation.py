@@ -151,28 +151,80 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *longpress_timer())
+	         *focus_timers(), *peek_timer(), *let_go_timer(), *warm_timer())
 
 
-def longpress_timer():
-	"""A long OK press on a card (Lumen settings > General > Long press a title). Lumen's keymap (plugin.video.lumen
-	lumen/longpress.py) turns it into Window(Home).Property(lumen.longpress) on Home and the full-list page; the next
-	frame this sends Select to a Lumen card, whose click (Includes_Lumen.xml: L_RowClick) runs the long-press choice
-	since the property is set, or opens Kodi's menu anywhere else, as a long press did before. Kodi runs an action's
-	Select before the next one, so the property is still set while the card's click reads it."""
-	on = 'Window(Home).Property(lumen.longpress)'
-	card = ('!String.IsEmpty(ListItem.Property(tmdb_id)) + [String.IsEqual(ListItem.DBType,movie) | '
-	        'String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)]')
-	return [Comment('A long OK press: a Lumen card does what Lumen settings > General > Long press a title says; '
-	                "anything else opens Kodi's menu"),
-	        E('timer',
-	          E('name', 'lumen_longpress'),
-	          E('description', "Runs a card's long press (keymap from plugin.video.lumen lumen/longpress.py)"),
-	          E('start', '!String.IsEmpty(%s)' % on, reset='true'),
-	          E('stop', 'String.IsEmpty(%s)' % on),
-	          E('onstart', 'Action(Select)', condition=card),
-	          E('onstart', 'Action(ContextMenu)', condition='![%s]' % card),
-	          E('onstart', 'ClearProperty(lumen.longpress,home)'))]
+def focus_timers():
+	"""The cursor on a card of a list that is still loading when its page opens: as soon as the list holds the page's own cards
+	(it keeps the last title's until it has loaded). Kodi looks at its timers' conditions only twice a second, so lumen_cursor
+	does the same when it is told to: by the service, as soon as Kodi has read a list that a card waits for (plugin.video.lumen
+	lumen/nav.py settle). The other two are for when there is no service. A timer's actions run a turn after its conditions were
+	looked at, so a move can come twice, the second time with nothing left to move to: that must do nothing (SetFocus(0))."""
+	home = 'Window(Home).Property(lumen.%s)'
+	first = lambda row, prop, value: 'String.IsEqual(Container(%d).ListItemAbsolute(0).Property(%s),%s)' % (row, prop, home % value)
+	has = lambda row, prop: 'Integer.IsGreater(Container(%d).NumItems,%s)' % (row, home % prop)
+	# Back to a page (lumen/nav.py): window, row, whose cards it must hold
+	rows = [(1154, 1181, first(1181, 'tmdb_id', 'movie.id'))]
+	rows += [(1154, row, first(row, 'owner', 'movie.id')) for row in (1191, 1193, 1195)]
+	rows += [(1155, 1192, ' + '.join(first(1192, a, b) for a, b in (('tmdb_id', 'show.id'), ('season', 'ep.season'), ('episode', 'ep.number')))),
+	         (1157, 1171, first(1171, 'owner', 'person.id'))]
+	at = ' | '.join('[String.IsEqual(%s,%d) + Window.IsActive(%d) + %s + %s]' % (home % 'nav.focus', row, window, mine, has(row, 'nav.pos'))
+	                for window, row, mine in rows)
+	waits = [  # name, what for, the property that says so, when the list is there, the move
+		('lumen_focus_episode', 'Puts the cursor on the episode the show page was opened for', 'show.focus_index',
+		 'Window.IsActive(1150) + !Window.IsActive(1155) + %s + %s + %s' % (
+		 	first(1152, 'tmdb_id', 'show.id'), first(1152, 'season', 'show.season'), has(1152, 'show.focus_index')),
+		 'SetFocus(0$INFO[%s,1152$COMMA,$COMMAabsolute])' % (home % 'show.focus_index')),
+		('lumen_nav_focus', 'Puts the cursor on the card it was on when its page was left', 'nav.focus', '[%s]' % at,
+		 'SetFocus(0$INFO[%s],$INFO[%s],absolute)' % (home % 'nav.focus', home % 'nav.pos'))]
+	ready = lambda prop, there: '!String.IsEmpty(%s) + %s' % (home % prop, there)
+	done = lambda prop: 'ClearProperty(lumen.%s,home)' % prop
+	timer = lambda name, says, prop, there, focus: E(
+		'timer', E('name', name), E('description', says), E('start', ready(prop, there), reset='true'),
+		E('stop', 'String.IsEmpty(%s)' % (home % prop)), E('onstart', focus), E('onstart', done(prop)))
+	return [Comment("An episode of Continue Watching opens its show's page, on that episode (Includes_Lumen.xml L_RowClick). Not while "
+	                "the episode's own page is open over it: once that closes"), timer(*waits[0]),
+	        Comment('Back to a page of the page history: on the card that was clicked (plugin.video.lumen lumen/nav.py)'), timer(*waits[1]),
+	        Comment("Both, at once: started by Lumen's service when the list is there (lumen/nav.py settle)"),
+	        E('timer', E('name', 'lumen_cursor'), E('description', 'Puts the cursor on the card that waits for it, if its list is there'),
+	          *(E('onstart', action, condition=ready(prop, there)) for _, _, prop, there, focus in waits for action in (focus, done(prop))))]
+
+
+def peek_timer():
+	"""A page under a dialog that fills the screen is off (Includes_Lumen.xml L_Covered) and loads no lists. The add-on changed
+	something on it (plugin.video.lumen lumen/nav.py peek): it works for 2 seconds."""
+	changed = 'Window(Home).Property(lumen.peek)'
+	return [Comment('A page under a dialog that fills the screen works for 2 seconds, unseen, after something on it changed (Includes_Lumen.xml L_Covered)'),
+	        E('timer', E('name', 'lumen_peek'), E('description', 'Lets a covered page load what changed on it'),
+	          E('start', '!String.IsEmpty(%s)' % changed, reset='true'),
+	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_peek),2)'),
+	          E('onstart', 'ClearProperty(lumen.peek,home)'))]
+
+
+def let_go_timer():
+	"""Where OK or Back works as it goes down (plugin.video.lumen lumen/longpress.py), it may still be held once its dialog has gone or
+	its page has opened, and what is then in front would take it for a long press of its own. Dialogs start this timer as they go, the
+	full-list page as it comes; for a second a long press does nothing on Lumen's pages (LET_GO: Custom_1160, Custom_1161)."""
+	return [Comment('A key still held after its dialog has gone is not a long press on the page under it (Custom_1160, Custom_1161)'),
+	        E('timer', E('name', 'lumen_let_go'), E('description', 'Counts the first second after a dialog has gone'),
+	          E('start', 'false', reset='true'), E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_let_go),1)'))]
+
+
+def warm_timer():
+	"""The focus rests on a card: the service fetches what its page needs (plugin.video.lumen lumen/warm.py), so that it opens
+	complete. Lumen's cards alone have these properties; one of a person also has those of the title it belongs to."""
+	card = lambda *names: ''.join('&%s=$INFO[ListItem.Property(%s)]' % (n, {'media': 'dbtype', 'logo': 'clearlogo'}.get(n, n)) for n in names)
+	tell = lambda what: 'NotifyAll(plugin.video.lumen,do.action=warm%s)' % what
+	person, show = 'ListItem.Property(person)', 'Window.IsActive(1150)'
+	title = '&page=%s' + card('media', 'tmdb_id', 'season', 'episode', 'fanart', 'logo')
+	return [Comment('What the page behind a card needs is fetched once the focus has rested on it for a second (plugin.video.lumen lumen/warm.py)'),
+	        E('timer', E('name', 'lumen_warm'), E('description', 'Tells the service which card the focus rests on'),
+	          E('start', 'System.IdleTime(1) + [ListItem.Property(dbtype) | %s] + !String.IsEmpty(Window(Home).Property(lumen.do)) + !Player.HasVideo' % person,
+	            reset='true'),
+	          E('stop', '!System.IdleTime(1)'),
+	          E('onstart', tell(card('person')), condition=person),
+	          E('onstart', tell(title % '1150'), condition='!%s + %s' % (person, show)),
+	          E('onstart', tell(title % ''), condition='!%s + !%s' % (person, show)))]
 
 
 if __name__ == '__main__':

@@ -156,14 +156,18 @@
 				<aligny>center</aligny>
 				<label>$INFO[Container(11).ListItem.StartTime]$INFO[Container(11).ListItem.EndTime, - ]$INFO[Container(11).ListItem.Genre,  ·  ]</label>
 			</control>
-			<control type="textbox">
-				<left>0</left>
-				<top>44</top>
-				<width>664</width>
-				<height>200</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<label>$INFO[Container(11).ListItem.Plot]</label>
+			<control type="group">
+				<visible>!Container(11).Scrolling</visible>
+				<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<control type="textbox">
+					<left>0</left>
+					<top>44</top>
+					<width>664</width>
+					<height>200</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<label>$INFO[Container(11).ListItem.Plot]</label>
+				</control>
 			</control>
 		</control>
 		<include content="L_ScrollBar">

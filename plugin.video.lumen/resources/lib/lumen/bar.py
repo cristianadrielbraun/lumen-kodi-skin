@@ -8,10 +8,9 @@ size (softpng.py), the slice kept as a PNG of about 132 x 18 that Kodi stretches
 """
 import io
 import os
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 
-from lumen import blur, jpegthumb, softpng
+from lumen import blur, jpegthumb, net, softpng
+from lumen.store import save
 
 BACKDROP = (480, 0, 1440, 810)  # x, y, w, h of the Home backdrop on screen; keep in sync with L_Backdrop
 PILL = (686, 30, 634, 84)  # x, y, w, h on screen; keep in sync with tools/build_home.py GLASS
@@ -64,13 +63,9 @@ def _plain(data):
 
 
 def _make(url, dest, pil):
-	with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Lumen'}), timeout=15) as r:
-		data = r.read()
+	data, _ = net.ask(url, {'User-Agent': 'Lumen'})
 	data = _pillow(data, pil) if pil else _plain(data)
-	tmp = dest + '.tmp'
-	with open(tmp, 'wb') as f:
-		f.write(data)
-	os.replace(tmp, dest)
+	save(dest, data)
 
 
 def attach(items, folder, log=print):
@@ -101,5 +96,5 @@ def attach(items, folder, log=print):
 			log('bar blur failed for %s: %s' % (job[0], e))
 
 	if todo:
-		with ThreadPoolExecutor(6) as pool:
+		with net.ThreadPoolExecutor(6) as pool:
 			list(pool.map(run, todo))

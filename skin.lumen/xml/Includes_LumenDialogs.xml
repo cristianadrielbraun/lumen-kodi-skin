@@ -6,21 +6,21 @@
 		<control type="group">
 			<left>440</left>
 			<top>148</top>
-			<animation effect="slide" end="0,312" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,0)">Conditional</animation>
-			<animation effect="slide" end="0,276" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)">Conditional</animation>
-			<animation effect="slide" end="0,240" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
-			<animation effect="slide" end="0,204" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
-			<animation effect="slide" end="0,168" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
-			<animation effect="slide" end="0,132" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
-			<animation effect="slide" end="0,96" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
-			<animation effect="slide" end="0,60" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
-			<animation effect="slide" end="0,24" time="0" condition="Control.IsVisible(3) + Integer.IsGreaterOrEqual(Container(3).NumItems,8)">Conditional</animation>
-			<animation effect="slide" end="0,312" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,0)">Conditional</animation>
-			<animation effect="slide" end="0,260" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)">Conditional</animation>
-			<animation effect="slide" end="0,208" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
-			<animation effect="slide" end="0,156" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
-			<animation effect="slide" end="0,104" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)">Conditional</animation>
-			<animation effect="slide" end="0,52" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)">Conditional</animation>
+			<animation effect="slide" end="0,312" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,276" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,1)">Conditional</animation>
+			<animation effect="slide" end="0,240" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
+			<animation effect="slide" end="0,204" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,168" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
+			<animation effect="slide" end="0,132" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+			<animation effect="slide" end="0,96" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+			<animation effect="slide" end="0,60" time="1" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
+			<animation effect="slide" end="0,24" time="1" condition="Control.IsVisible(3) + Integer.IsGreaterOrEqual(Container(3).NumItems,8)">Conditional</animation>
+			<animation effect="slide" end="0,312" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,0)">Conditional</animation>
+			<animation effect="slide" end="0,260" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,1)">Conditional</animation>
+			<animation effect="slide" end="0,208" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+			<animation effect="slide" end="0,156" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+			<animation effect="slide" end="0,104" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)">Conditional</animation>
+			<animation effect="slide" end="0,52" time="1" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)">Conditional</animation>
 			<control type="group">
 				<visible>Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,0)</visible>
 				<include content="L_Panel">
@@ -200,7 +200,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+						<visible>!ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -212,7 +212,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+						<visible>!ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -224,7 +224,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+						<visible>ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -236,7 +236,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+						<visible>ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 					</control>
 					<control type="label">
 						<left>676</left>
@@ -301,7 +301,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+							<visible>!ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -313,7 +313,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+							<visible>!ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -325,7 +325,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+							<visible>ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -337,7 +337,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+							<visible>ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>676</left>
@@ -385,7 +385,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+							<visible>!ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -397,7 +397,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+							<visible>!ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -409,7 +409,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + String.IsEmpty(ListItem.Label2)</visible>
+							<visible>ListItem.Property(lumen.dim) + String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -421,7 +421,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Property(lumen.dim)) + !String.IsEmpty(ListItem.Label2)</visible>
+							<visible>ListItem.Property(lumen.dim) + !String.IsEmpty(ListItem.Label2)</visible>
 						</control>
 						<control type="label">
 							<left>676</left>
@@ -491,7 +491,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -503,7 +503,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -527,7 +527,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -539,7 +539,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -613,7 +613,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -625,7 +625,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -649,7 +649,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -661,7 +661,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -718,7 +718,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -730,7 +730,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -754,7 +754,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -766,7 +766,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -980,7 +980,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -992,7 +992,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -1016,7 +1016,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -1028,7 +1028,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
-						<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+						<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 					</control>
 					<control type="label">
 						<left>28</left>
@@ -1102,7 +1102,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -1114,7 +1114,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -1138,7 +1138,7 @@
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -1150,7 +1150,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -1207,7 +1207,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -1219,7 +1219,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>112</left>
@@ -1243,7 +1243,7 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>
@@ -1255,7 +1255,7 @@
 							<selectedcolor>lumen_disabled</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
-							<visible>!!String.IsEmpty(ListItem.Icon) + !String.IsEmpty(ListItem.Property(lumen.dim))</visible>
+							<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
 						</control>
 						<control type="label">
 							<left>28</left>

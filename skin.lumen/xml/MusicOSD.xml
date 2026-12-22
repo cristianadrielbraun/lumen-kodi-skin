@@ -3,6 +3,7 @@
 <window>
 	<defaultcontrol always="true">613</defaultcontrol>
 	<onunload>ClearProperty(lumen.osd.scrub,home)</onunload>
+	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 	<depth>L_Depth</depth>
 	<controls>
 		<control type="group">

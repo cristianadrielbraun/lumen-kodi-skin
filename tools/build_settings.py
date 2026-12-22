@@ -5,7 +5,7 @@ import os
 from xml.sax.saxutils import escape
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
-PLUGIN = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
+PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
 
 # Every text on the page is a skin string (skin.lumen/language/*/strings.po), looked up by its English text here so
 # the table below stays readable. A new text needs an id in en_gb, es_mx and es_es.
@@ -71,7 +71,7 @@ STRINGS = {
     'Top 10 rank numbers': 31924,
     'The big 1 to 10 numbers on the Top 10 rows.': 31925,
     'Slide animations': 31926,
-    'Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation.': 31927,
+    'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.': 31927,
     'Manage rows': 31928,
     'Choose which lists appear on the Movies and TV Shows pages, and their order.': 31929,
     'Refresh lists now': 31930,
@@ -87,7 +87,7 @@ STRINGS = {
     'Click a title': 31869,
     'What OK does on a movie, show or episode in the rows and lists. Info page: opens its page. Play: starts playing it. Menu: Play, its info page, My List, Download and more, in one menu.': 31870,
     'Long press a title': 31871,
-    "What holding OK down does on a title. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't.": 31872,
+    "What holding OK down does on a title in the rows and lists. With Nothing, OK works there the moment you press it, not when you let go. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't.": 31872,
     'Info page': 31873, 'Menu': 31874, "Kodi's menu": 31875, 'Play': 31809,
     'Play on a show': 31876,
     "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead.": 31877,
@@ -274,9 +274,9 @@ CATS = [
   # a card's OK and long OK (Includes_Lumen.xml: L_RowClick; plugin.video.lumen lumen/cardmenu.py, lumen/longpress.py)
   (875, 'cycle', 'Click a title', 'What OK does on a movie, show or episode in the rows and lists. Info page: opens its page. Play: starts playing it. Menu: Play, its info page, My List, Download and more, in one menu.',
      dict(name='lumen_click', values=['info', 'play', 'menu'], default='info', fmt=lambda v: loc({'info': 'Info page', 'play': 'Play', 'menu': 'Menu'}[v]))),
-  (876, 'cycle', 'Long press a title', "What holding OK down does on a title. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't.",
-     dict(name='lumen_longpress', values=['menu', 'info', 'play', 'kodi'], default='menu',
-          fmt=lambda v: loc({'menu': 'Menu', 'info': 'Info page', 'play': 'Play', 'kodi': "Kodi's menu"}[v]), also=PLUGIN % 'longpress')),
+  (876, 'cycle', 'Long press a title', "What holding OK down does on a title in the rows and lists. With Nothing, OK works there the moment you press it, not when you let go. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't.",
+     dict(name='lumen_longpress', values=['menu', 'info', 'play', 'off', 'kodi'], default='menu',
+          fmt=lambda v: loc({'menu': 'Menu', 'info': 'Info page', 'play': 'Play', 'off': 'Nothing', 'kodi': "Kodi's menu"}[v]), also=PLUGIN % 'longpress')),
   (877, 'cycle', 'Play on a show', "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead.",
      dict(name='lumen_show_play', values=['next', 'page'], default='next', fmt=lambda v: loc({'next': 'Next episode', 'page': 'Show page'}[v]),
           enable='String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)')),
@@ -320,7 +320,7 @@ CATS = [
      dict(name='lumen_info_backdrop', values=['full', 'large', 'small', 'card'], default='full',
           fmt=lambda v: loc({'full': 'Full screen', 'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
           also='ReloadSkin()', lite_values=['small', 'card'])),  # the info pages read it when they load (L_InfoBackdrop)
-  (804, 'toggle', 'Slide animations', 'Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
+  (804, 'toggle', 'Slide animations', 'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
  ]),
  (2, 'Rows', None, [
   (816, 'action', 'MDBList account', "Most rows come from your MDBList lists, through POV's sign-in. OK opens POV's My Services: choose MDBList there and enter the code it shows on mdblist.com.",
@@ -473,8 +473,9 @@ w('\t<onload>%s</onload>' % (PLUGIN % 'mdblist_quota'))  # Rows > MDBList usage:
 # after a change that reloads the skin (Backdrop size, Performance, Corners): back on the page and row it was made on
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(9000,$INFO[Skin.String(lumen_return_cat)],absolute)</onload>')
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>')
-w('\t<onload>Skin.Reset(lumen_return_cat)</onload>')
-w('\t<onload>Skin.Reset(lumen_return_row)</onload>')
+# only when there is something to reset: Kodi writes all of its settings to disk each time, before the page shows
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>')
 w('\t<include>L_PageOpen</include>')
 w('\t<controls>')
 w('\t\t<include>L_PageBackground</include>')

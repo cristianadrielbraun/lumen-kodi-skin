@@ -25,6 +25,7 @@ else:
 DL = os.path.join(STATE, 'dl')
 
 
+POV_SETTINGS = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.pov/settings.xml')
 DL_CONFIG = os.path.join(DL, 'config.json')  # {"root": the download folder}, read by the downloader too
 
 

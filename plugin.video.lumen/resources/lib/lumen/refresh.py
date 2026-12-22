@@ -1,9 +1,11 @@
-"""Builds widget files and publishes row slots for the skin. Runs in the service; the plugin calls it
-when a file is missing or after the user edits rows."""
+"""Fetches Home's rows (widgets/) and publishes them for the skin (rowfiles.py). In the service: on a schedule, and after the user
+edits rows or watches something."""
+import collections
 import json
 import os
-import time
 import threading
+import time
+from urllib.error import HTTPError
 
 import xbmc
 import xbmcaddon
@@ -17,7 +19,9 @@ from lumen.store import Store
 ADDON_ID = 'plugin.video.lumen'
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/%s/' % ADDON_ID)
 sources.RATE_FILE = os.path.join(PROFILE, 'mdblist_quota.json')
-_lock = threading.Lock()
+_fetching = collections.defaultdict(threading.Lock)  # row key: held while the row is fetched. The scheduled refreshes and what the
+_checked = threading.Lock()                          # user does are threads of the service: only the same row waits for the other
+FAILED = set()  # rows that could not be fetched the last time
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -37,9 +41,6 @@ def widgets():
 	return config.flat(rows())
 
 
-ITEM_VERSION = 5  # bump when listitem() output changes, so Kodi reloads rows it already holds
-
-
 def downloads_signature():
 	"""Short fingerprint of every download's id and state, and of which have subtitles (the cards' badges)."""
 	import zlib
@@ -55,35 +56,10 @@ def downloads_signature():
 
 
 def publish():
-	"""Set the skin's row-slot properties from the config and the widget files on disk. Cheap; a row's
-	path only changes when its content changes ('updated' stamp), so Kodi reloads just those rows."""
-	home = xbmcgui.Window(10000)
-	s = store()
-	all_rows = rows()
-	dl = downloads_signature()  # rows reload (badges) when downloads change state
-	from lumen import lang
-	# a new mode / row size / language / original titles reloads every row
-	language = lang.signature()
-	mode = ('&lite=1' if config.lite() else '') + '&n=%s' % (config.row_limit() or '') + ('&lang=%s' % language if language != 'en-US' else '')
-	for page in config.PAGES:
-		page_rows = all_rows[page][:config.SLOTS]
-		featured = next((n for n, r in enumerate(page_rows, 1) if r['source'] == 'top10'), None)
-		if featured:  # the hero rotates through this row while the top bar has focus
-			home.setProperty('lumen.%s.featured' % page, str(featured))
-		else:
-			home.clearProperty('lumen.%s.featured' % page)
-		for n in range(1, config.SLOTS + 1):
-			prefix = 'lumen.%s.%d.' % (page, n)
-			if n <= len(page_rows):
-				row = page_rows[n - 1]
-				data = s.read_widget(row['key']) or {}
-				stamp = data.get('updated', 0)
-				# built-in and default row titles are translated here (lang.t); the user's own names have no entry and stay
-				home.setProperty(prefix + 'title', data.get('title') if row['source'] == 'because' and data.get('title') else lang.t(row['title']))
-				home.setProperty(prefix + 'path', 'plugin://plugin.video.lumen/?action=widget&key=%s&stamp=%s&v=%s&dl=%s%s' % (row['key'], stamp, ITEM_VERSION, dl, mode))
-			else:
-				home.clearProperty(prefix + 'title')
-				home.clearProperty(prefix + 'path')
+	"""Show the rows on Home as they are configured and stored now (rowfiles.py): only what changed is written, and Kodi loads
+	just those rows again."""
+	from lumen import rowfiles
+	rowfiles.publish(rows(), store())
 
 
 def add_glass():
@@ -109,6 +85,32 @@ def prune():
 	for name in os.listdir(folder) if os.path.isdir(folder) else []:
 		if name.endswith('.json') and name[:-5] not in keep:
 			os.remove(os.path.join(folder, name))
+
+
+CACHE_KEEP = 30 * 86400  # seconds without use (or renewal) after which something fetched is deleted
+
+
+def sweep():
+	"""Delete what was fetched for titles nobody opened for a month: the pages' answers from TMDb (tmdb/, show.cached), the
+	titles' details (metadb.py), and the blurred slices of titles no longer in a row (bar/). The service, once a day."""
+	s, before = store(), time.time() - CACHE_KEEP
+	s.meta(log).prune()
+	used = {os.path.basename((i.get('art') or {}).get('bar') or '') for key in widgets() for i in (s.read_widget(key) or {}).get('items') or []}
+	gone = 0
+	for folder, keep in (('tmdb', ()), ('bar', used)):
+		try:
+			entries = list(os.scandir(os.path.join(PROFILE, folder)))
+		except OSError:
+			continue
+		for e in entries:
+			try:
+				if e.name not in keep and e.is_file() and e.stat().st_mtime < before:
+					os.remove(e.path)
+					gone += 1
+			except OSError:
+				pass
+	if gone:
+		log('%d old files deleted' % gone)
 
 
 TMDB_KEY = os.path.join(PROFILE, 'tmdb.json')  # your own TMDb key (Lumen settings > Metadata > TMDb key), optional
@@ -140,18 +142,17 @@ def set_own_tmdb_key(key):
 def tokens():
 	"""Borrow POV's credentials. Read-only: POV owns the MDBList OAuth refresh cycle. TMDb: your own key when you set
 	one, else POV's shared read token."""
-	pov = xbmcaddon.Addon('plugin.video.pov')
-	mdb = pov.getSetting('mdblist.token')
-	expires = int(pov.getSetting('mdblist.expires') or 0)
+	mdb = config.pov_setting('mdblist.token')
+	expires = int(config.pov_setting('mdblist.expires') or 0)
 	if expires and expires < time.time():
 		log('POV MDBList token expired; waiting for POV to refresh it', xbmc.LOGWARNING)
 		mdb = ''
-	return mdb, own_tmdb_key() or pov.getSetting('tmdb_read_token')
+	return mdb, own_tmdb_key() or config.pov_setting('tmdb_read_token')
 
 
 def fetcher(meta=None, reserve=sources.RESERVE_USER):
 	mdb, tmdb = tokens()
-	return Fetcher(mdb, tmdb, meta if meta is not None else store().read_meta(), log, reserve)
+	return Fetcher(mdb, tmdb, meta if meta is not None else store().meta(log), log, reserve)
 
 
 def build(f, spec):
@@ -273,54 +274,75 @@ def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable (the rows that
 	need only TMDb are refreshed anyway, and the home page says how to sign in). Raises RateLimited when the
 	MDBList quota does not allow it (after saving what was done)."""
-	with _lock:
-		s = store()
-		defs = widgets()
-		f = fetcher(s.read_meta(), reserve)
-		from lumen import lang
-		xbmcgui.Window(10000).setProperty(SETUP, '' if f.mdblist_token else lang.t(NO_MDBLIST))
-		xbmcgui.Window(10000).setProperty(MDBLIST, 'in' if f.mdblist_token else 'out')
-		todo = list(defs) if keys is None else keys
-		if not f.mdblist_token:
-			todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]
-		checked = s.read_checked()
-		changed, limited = [], None
-		monitor = xbmc.Monitor()
-		lite = config.lite()
-		for key in todo:
-			if monitor.abortRequested():
-				break  # Kodi is shutting down: stop now instead of being killed mid-request (crash-prone)
-			spec = defs.get(key)
-			if not spec or time.time() - checked.get(key, 0) < max_age:
+	from lumen import lang
+	s, defs, f = store(), widgets(), fetcher(None, reserve)
+	xbmcgui.Window(10000).setProperty(SETUP, '' if f.mdblist_token else lang.t(NO_MDBLIST))
+	xbmcgui.Window(10000).setProperty(MDBLIST, 'in' if f.mdblist_token else 'out')
+	todo = list(defs) if keys is None else keys
+	if not f.mdblist_token:
+		todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]
+	changed, limited, lost = [], None, 0
+	monitor = xbmc.Monitor()
+	lite = config.lite()
+	for n, key in enumerate(todo):
+		if monitor.abortRequested():
+			break  # Kodi is shutting down: stop now instead of being killed mid-request (crash-prone)
+		spec = defs.get(key)
+		if not spec:
+			FAILED.discard(key)
+			continue
+		if limited and spec['source'] not in TMDB_ONLY:
+			continue  # it would be refused too
+		with _fetching[key]:
+			if time.time() - s.read_checked().get(key, 0) < max_age:
 				continue
-			started = time.time()
-			f.row_title = None
 			try:
-				items = build(f, spec)
-				if not lite:  # the blur is the costliest part of a refresh; lite mode shows plain glass
-					bar.attach([i for i in items if i.get('kind') != 'tile'], os.path.join(PROFILE, 'bar'), log)
+				new, first = _fetch(f, s, key, spec, lite)
 			except RateLimited as e:
 				limited = e
-				break  # every further call would be refused too
+				continue
 			except Exception as e:
 				log('%s failed: %s' % (key, e), xbmc.LOGWARNING)
+				FAILED.add(key)
+				lost = lost + 1 if isinstance(e, OSError) and not isinstance(e, HTTPError) else 0
+				if lost == 3:  # no connection: the rest would wait for nothing, one after the other
+					FAILED.update(todo[n:])
+					break
 				continue
-			checked[key] = int(time.time())
-			old = s.read_widget(key) or {}
-			more = bool(f.more.get(spec.get('list_id'))) or spec['source'] == 'discover'
-			title = f.row_title or spec['title']
-			if old.get('items') != items or old.get('more') != more or old.get('title') != title:
-				s.write_widget(key, {'title': title, 'media': spec['media'], 'list_id': spec.get('list_id'), 'more': more,
-				                     'more_path': more_path(spec, more), 'updated': int(time.time()), 'items': items})
-				changed.append(key)
-			log('%s: %d items in %.1fs' % (key, len(items), time.time() - started))
-		s.write_meta(f.meta)
-		s.write_checked(checked)
-		if changed:
-			publish()
-		if limited:
-			raise limited
-		return changed if f.mdblist_token else None
+			finally:
+				f.meta.save()  # row by row: nothing is lost when Kodi closes meanwhile
+				f.meta.known.clear()  # the service lives long: not every row's titles in memory at once
+			FAILED.discard(key)
+			lost = 0
+			with _checked:
+				s.write_checked(dict(s.read_checked(), **{key: int(time.time())}))
+		if new:
+			changed.append(key)
+			if first:  # Lumen's first start: Home shows its rows as they come
+				publish()
+	if changed:
+		publish()
+	if limited:
+		raise limited
+	return changed if f.mdblist_token else None
+
+
+def _fetch(f, s, key, spec, lite):
+	"""Fetch a row and keep it: whether it changed, and whether it is there for the first time."""
+	started = time.time()
+	f.row_title = None
+	items = build(f, spec)
+	if not lite:  # the blur is the costliest part of a refresh; lite mode shows plain glass
+		bar.attach([i for i in items if i.get('kind') != 'tile'], os.path.join(PROFILE, 'bar'), log)
+	old = s.read_widget(key)
+	more = bool(f.more.get(spec.get('list_id'))) or spec['source'] == 'discover'
+	title = f.row_title or spec['title']
+	new = not old or old.get('items') != items or old.get('more') != more or old.get('title') != title
+	if new:
+		s.write_widget(key, {'title': title, 'media': spec['media'], 'list_id': spec.get('list_id'), 'more': more,
+		                     'more_path': more_path(spec, more), 'updated': int(time.time()), 'items': items})
+	log('%s: %d items in %.1fs' % (key, len(items), time.time() - started))
+	return new, not old
 
 
 def keys_for(source):

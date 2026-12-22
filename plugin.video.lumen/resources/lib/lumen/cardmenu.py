@@ -22,6 +22,7 @@ import xbmcgui
 import xbmcvfs
 
 from lumen.lang import t
+from lumen.store import save
 
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.lumen/')
 HIDDEN_FILE = os.path.join(PROFILE, 'continue_hidden.json')
@@ -136,9 +137,7 @@ def hide(params):
 	table = {k: v for k, v in _read_hidden().items() if now - v < HIDDEN_KEEP}
 	table['%s:%s' % (media, tmdb_id)] = now
 	os.makedirs(PROFILE, exist_ok=True)
-	with open(HIDDEN_FILE + '.tmp', 'w', encoding='utf-8') as f:
-		json.dump(table, f)
-	os.replace(HIDDEN_FILE + '.tmp', HIDDEN_FILE)
+	save(HIDDEN_FILE, table)
 	# out of the row on disk now, so Home shows it without asking MDBList (the next refresh leaves it out too)
 	from lumen import config, refresh
 	s = refresh.store()

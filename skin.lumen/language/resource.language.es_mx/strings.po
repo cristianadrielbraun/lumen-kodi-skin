@@ -421,8 +421,8 @@ msgstr "Animaciones deslizantes"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31927"
-msgid "Windows slide in and out instead of fading. Off in Lite mode, where windows open without animation."
-msgstr "Las ventanas entran y salen deslizándose en vez de desvanecerse. Desactivado en el modo Ligero, donde las ventanas se abren sin animación."
+msgid "Windows slide in instead of fading in. Off in Lite mode, where windows open without animation."
+msgstr "Las ventanas entran deslizándose en vez de aparecer poco a poco. Desactivado en el modo Ligero, donde las ventanas se abren sin animación."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31928"
@@ -1234,8 +1234,8 @@ msgid "Long press a title"
 msgstr "Al mantener presionado"
 
 msgctxt "#31872"
-msgid "What holding OK down does on a title. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't."
-msgstr "Qué hace mantener presionado OK en un título. Menú de Kodi: el menú contextual de Kodi. Necesita un control remoto que envíe el botón sostenido: los del equipo lo hacen, muchos controles de TV por HDMI-CEC no."
+msgid "What holding OK down does on a title in the rows and lists. With Nothing, OK works there the moment you press it, not when you let go. Kodi's menu: Kodi's own context menu. Needs a remote that sends a held button: the box's remotes do, many TV remotes through HDMI-CEC don't."
+msgstr "Qué hace mantener presionado OK en un título de las filas y listas. Con Nada, OK responde ahí en cuanto lo presionas, no al soltarlo. Menú de Kodi: el menú contextual de Kodi. Necesita un control remoto que envíe el botón sostenido: los del equipo lo hacen, muchos controles de TV por HDMI-CEC no."
 
 msgctxt "#31873"
 msgid "Info page"

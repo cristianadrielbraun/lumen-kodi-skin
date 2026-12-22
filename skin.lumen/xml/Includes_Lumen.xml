@@ -19,8 +19,34 @@
 	<include name="L_FadeTimeOn">
 		<fadetime>$PARAM[time]</fadetime>
 	</include>
+	<!-- A page under a dialog that fills the screen. Kodi goes on working out and drawing it on every frame, unseen: the show page and
+	     the episode page under the source list were half of its work. L_Covered in a page's outermost group (by: L_OverPage, or
+	     L_OverEpisode for the episode page, itself a dialog) switches the page off once the dialog has come in, and on again the
+	     moment it closes, as it was. A page that is off loads no lists either: when plugin.video.lumen changed something on it
+	     (lumen/nav.py peek) the timer lumen_peek (Timers.xml) has it work for 2 seconds, unseen, so nothing changes after Back -->
+	<expression name="L_OverEpisode">Window.IsActive(script-lumen-sources.xml) | Window.IsActive(progress_media.xml) | Window.IsActive(movieinformation) | Window.IsActive(musicinformation)</expression>
+	<expression name="L_OverPage">Window.IsActive(1155) | $EXP[L_OverEpisode]</expression>
+	<include name="L_Covered">
+		<definition>
+			<visible>!System.HasActiveModalDialog | !$PARAM[by] | Skin.TimerIsRunning(lumen_peek)</visible>
+			<animation effect="fade" start="100" end="100" time="300">Hidden</animation>  <!-- the dialog fades in over it: at most 250 -->
+		</definition>
+	</include>
+
 	<!-- Shared left edge for text and cards: 40 (TV is set to Screen Fit, no overscan, no GUI calibration).
 	     Lists start 20 earlier because cards carry 20px focus padding. -->
+
+	<!-- Who answers Lumen: its running service, at once (plugin.video.lumen lane.py), or a plugin call, which starts a Python of its
+	     own first, while the service isn't there. L_Call and a query (action=cast&amp;tmdb_id=...) is a list's content; L_Run,
+	     the query and a bracket is an action -->
+	<variable name="L_Call">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lane))">$INFO[Window(Home).Property(lumen.lane)]</value>
+		<value>plugin://plugin.video.lumen/?</value>
+	</variable>
+	<variable name="L_Run">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.do))">NotifyAll(plugin.video.lumen,do.</value>
+		<value>RunPlugin(plugin://plugin.video.lumen/?</value>
+	</variable>
 
 	<!-- Scores on the movie and show pages: IMDb, Rotten Tomatoes, Metacritic from MDBList (plugin.video.lumen scores.py), else TMDb's -->
 	<variable name="L_MovieScore">
@@ -42,26 +68,38 @@
 	<variable name="L_CardCaption">
 		<!-- episodes in the home rows: the download state goes in the caption (a corner badge on the show's artwork would
 		     read as "the whole show is downloaded"); the show page's episode cards keep the badge -->
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + String.IsEqual(ListItem.Property(subs_es),1)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]  [COLOR FFFFFFFF]· $INFO[ListItem.Property(subs_code)][/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
-		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Label2][/COLOR]</value>
-		<value>$INFO[ListItem.Label]$INFO[ListItem.Year,  [COLOR 99FFFFFF],[/COLOR]]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done) + ListItem.Property(subs_es)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]  [COLOR FFFFFFFF]· $INFO[ListItem.Property(subs_code)][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),done)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FF22C55E]· $LOCALIZE[31803][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
 
 	<!-- Episode hero on the show page: watched / how far you got. -->
 	<variable name="L_EpisodeState">
-		<value condition="Integer.IsGreater(Container(1152).ListItem.PlayCount,0)">✓ $LOCALIZE[31807]  •  </value>
-		<value condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">$INFO[Container(1152).ListItem.PercentPlayed]% $LOCALIZE[31808]  •  </value>
+		<value condition="Container(1152).ListItem.Property(watched)">✓ $LOCALIZE[31807]  •  </value>
+		<value condition="Container(1152).ListItem.Property(percent)">$INFO[Container(1152).ListItem.Property(percent)]% $LOCALIZE[31808]  •  </value>
 	</variable>
 
 	<!-- Episode hero on the show page: the plot, or a line saying Hide episode spoilers hid it (show.py) -->
 	<variable name="L_EpisodePlot">
-		<value condition="!String.IsEmpty(Container(1152).ListItem.Property(spoiler))">[COLOR 80FFFFFF]$LOCALIZE[31890][/COLOR]</value>
-		<value>$INFO[Container(1152).ListItem.Plot]</value>
+		<value condition="Container(1152).ListItem.Property(spoiler)">[COLOR 80FFFFFF]$LOCALIZE[31890][/COLOR]</value>
+		<value>$INFO[Container(1152).ListItem.Property(plot)]</value>
 	</variable>
+
+	<!-- The pages' plots for their text boxes: nothing until these are shown (L_PlotText) -->
+	<variable name="L_EpisodePlotScrolled"><value condition="$EXP[L_Rest]">$VAR[L_EpisodePlot]</value></variable>
+	<variable name="L_ShowPlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Window(Home).Property(lumen.show.plot)]</value></variable>
+	<variable name="L_MoviePlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Window(Home).Property(lumen.movie.plot)]</value></variable>
+	<variable name="L_EpPlotScrolled"><value condition="$EXP[L_RestEpisode]">$INFO[Window(Home).Property(lumen.ep.plot)]</value></variable>
+	<variable name="L_SrcTextScrolled"><value condition="$EXP[L_RestSources]">$INFO[Container(3100).ListItem.Property(in_text)]</value></variable>
+	<variable name="L_SrcSubsScrolled"><value condition="$EXP[L_RestSources]">$INFO[Container(3100).ListItem.Property(s_text)]</value></variable>
+	<variable name="L_SrcAudioScrolled"><value condition="$EXP[L_RestSources]">$INFO[Container(3100).ListItem.Property(a_text)]</value></variable>
+	<variable name="L_PersonPlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Window(Home).Property(lumen.person.bio)]</value></variable>
+	<variable name="L_ListName"><value condition="String.IsEmpty(Control.GetLabel(8901))">$INFO[Container(1170).ListItem.Label]</value></variable>
+	<variable name="L_ListPlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Container(1170).ListItem.Property(plot)]</value></variable>
 
 	<!-- lumen.movie.verb / lumen.ep.verb hold a keyword (Play / Resume); the label is translated here -->
 	<variable name="L_MovieVerb">
@@ -83,120 +121,121 @@
 	     (a show: its next episode, plugin.video.lumen lumen/cardmenu.py, or its page); or the card menu (Custom_1156)
 	     opens. The 'See all' card opens the full-list page and everything else plays, whatever the setting. A
 	     container's onclick replaces Kodi's default action, hence the explicit PlayMedia. A long press arrives here as
-	     a Select with Window(Home).Property(lumen.longpress) set (timer lumen_longpress, Timers.xml). -->
-	<!-- What a card's OK does: the click's setting, or the long press's while Window(Home).Property(lumen.longpress) is set -->
-	<expression name="L_DoInfo">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_click)) | String.IsEqual(Skin.String(lumen_click),info)]] | [!String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_longpress),info)]</expression>
-	<expression name="L_DoPlay">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),play)] | [!String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_longpress),play)]</expression>
-	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [!String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu)]]</expression>
+	     a Select with Window(Home).Property(lumen.longpress) set (Custom_1158 to 1160). -->
+	<!-- What a card's OK does: the click's setting; the long press's while Window(Home).Property(lumen.longpress) is 1 (a long OK
+	     press, the menu key: the menu when a long press is set to nothing); the info page while it is info (the Info key) -->
+	<expression name="L_DoInfo">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_click)) | String.IsEqual(Skin.String(lumen_click),info)]] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),info)] | String.IsEqual(Window(Home).Property(lumen.longpress),info)</expression>
+	<expression name="L_DoPlay">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),play)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),play)]</expression>
+	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEqual(Skin.String(lumen_longpress),off)]]</expression>
 	<include name="L_RowClick">  <!-- open: true for a button that says Open (Surprise): the info page whatever the setting -->
 		<param name="id" />
 		<param name="open" default="false" />
 		<definition>
 			<!-- Opening a different title than last time: wipe what the plugin filled in, so nothing stale shows
 			     (the same title keeps its data: Kodi does not reload an unchanged list). Must run before the ids change. -->
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_label,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_path,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.scores,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_head,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_text,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.seasons,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.loaded,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.eps_id,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.eps_season,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.season,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.season_btn,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.inlist,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.plot,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.still,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.spoiler,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_label,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_state,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_path,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_id,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.rating,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.tagline,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.scores,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_state,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_label,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_label,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_state,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_path,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_id,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.director,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.writer,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.cert,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.watched,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.inlist,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.loaded,home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.year,$ESCINFO[Container($PARAM[id]).ListItem.Year],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.genre,$ESCINFO[Container($PARAM[id]).ListItem.Genre],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.show.rating,$ESCINFO[Container($PARAM[id]).ListItem.Rating],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.code,S$INFO[Container($PARAM[id]).ListItem.Season] · E$INFO[Container($PARAM[id]).ListItem.Episode],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.title,$ESCINFO[Container($PARAM[id]).ListItem.Title],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Play,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.season,$INFO[Container($PARAM[id]).ListItem.Season],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.number,$INFO[Container($PARAM[id]).ListItem.Episode],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">ClearProperty(lumen.ep.from_show,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.ep.key,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]_$INFO[Container($PARAM[id]).ListItem.Season]_$INFO[Container($PARAM[id]).ListItem.Episode],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_label,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_path,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.scores,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_head,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.air_text,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.seasons,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.loaded,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.eps_id,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.eps_season,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.season,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.season_btn,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.inlist,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.plot,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.still,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.spoiler,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_label,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_state,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_path,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_id,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.rating,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + ![String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.tagline,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.scores,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_state,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_label,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_label,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_state,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_path,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_id,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.director,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.writer,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.cert,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.watched,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.inlist,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.loaded,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.logo,$ESCINFO[Container($PARAM[id]).ListItem.Property(clearlogo)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Property(fanart)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.plot,$ESCINFO[Container($PARAM[id]).ListItem.Property(plot)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.year,$ESCINFO[Container($PARAM[id]).ListItem.Property(year)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.genre,$ESCINFO[Container($PARAM[id]).ListItem.Property(genre)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.show.rating,$ESCINFO[Container($PARAM[id]).ListItem.Property(rating)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.code,S$INFO[Container($PARAM[id]).ListItem.Property(season)] · E$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.title,$ESCINFO[Container($PARAM[id]).ListItem.Property(title)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + !Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Play,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.season,$INFO[Container($PARAM[id]).ListItem.Property(season)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.number,$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">ClearProperty(lumen.ep.from_show,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.ep.key,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]_$INFO[Container($PARAM[id]).ListItem.Property(season)]_$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
 			<!-- Continue Watching episode: open its show with that season selected and the cursor on the episode
 			     (timer lumen_focus_episode in Timers.xml moves the cursor once the episode row has loaded). -->
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.show.season,$INFO[Container($PARAM[id]).ListItem.Season],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)">SetProperty(lumen.show.focus_index,$INFO[Container($PARAM[id]).ListItem.Property(ep_index)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.year,$ESCINFO[Container($PARAM[id]).ListItem.Year],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.genre,$ESCINFO[Container($PARAM[id]).ListItem.Genre],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.rating,$ESCINFO[Container($PARAM[id]).ListItem.Rating],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.runtime,$ESCINFO[Container($PARAM[id]).ListItem.Duration(mins)],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetProperty(lumen.movie.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.movie.percent,$INFO[Container($PARAM[id]).ListItem.PercentPlayed],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">ClearProperty(lumen.movie.percent,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.movie.verb,Resume,home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.movie.verb,Play,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.show.season,$INFO[Container($PARAM[id]).ListItem.Property(season)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.show.focus_index,$INFO[Container($PARAM[id]).ListItem.Property(ep_index)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.id,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.logo,$ESCINFO[Container($PARAM[id]).ListItem.Property(clearlogo)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.fanart,$ESCINFO[Container($PARAM[id]).ListItem.Property(fanart)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.plot,$ESCINFO[Container($PARAM[id]).ListItem.Property(plot)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.year,$ESCINFO[Container($PARAM[id]).ListItem.Property(year)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.genre,$ESCINFO[Container($PARAM[id]).ListItem.Property(genre)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.rating,$ESCINFO[Container($PARAM[id]).ListItem.Property(rating)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.runtime,$ESCINFO[Container($PARAM[id]).ListItem.Property(mins)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.percent,$INFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(percent)">ClearProperty(lumen.movie.percent,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.verb,Resume,home)</onclick>
+			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.verb,Play,home)</onclick>
 			<!-- What the menu (Custom_1156) needs besides the pages' properties: which card, whether it is in Continue
 			     Watching, how far it was watched, its download (the card's badge, until lumen/cardmenu.py reads the rest) -->
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.card.key,$INFO[Container($PARAM[id]).ListItem.DBType]_$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]_$INFO[Container($PARAM[id]).ListItem.Season]_$INFO[Container($PARAM[id]).ListItem.Episode],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.card.media,$INFO[Container($PARAM[id]).ListItem.DBType],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.card.cw,$INFO[Container($PARAM[id]).ListItem.Property(continue)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">SetProperty(lumen.card.dl,$INFO[Container($PARAM[id]).ListItem.Property(download)],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">SetProperty(lumen.card.percent,$INFO[Container($PARAM[id]).ListItem.PercentPlayed],home)</onclick>
-			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !Integer.IsGreater(Container($PARAM[id]).ListItem.PercentPlayed,0)">ClearProperty(lumen.card.percent,home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.key,$INFO[Container($PARAM[id]).ListItem.Property(dbtype)]_$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]_$INFO[Container($PARAM[id]).ListItem.Property(season)]_$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.media,$INFO[Container($PARAM[id]).ListItem.Property(dbtype)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.cw,$INFO[Container($PARAM[id]).ListItem.Property(continue)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.dl,$INFO[Container($PARAM[id]).ListItem.Property(download)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.card.percent,$INFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onclick>
+			<onclick condition="[String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !Container($PARAM[id]).ListItem.Property(percent)">ClearProperty(lumen.card.percent,home)</onclick>
 			<!-- Then what the click or long press is set to (Lumen settings > General): the info page, Play or the menu.
 			     Kodi tests every condition before it runs the first action, so the last one clearing the long press is safe. -->
-			<onclick condition="[$EXP[L_DoInfo] | $PARAM[open]] + [String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow)]">ActivateWindow(1150)</onclick>
-			<onclick condition="[$EXP[L_DoInfo] | $PARAM[open]] + String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ActivateWindow(1154)</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">ClearProperty(lumen.dl.mode,home)</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=movie:$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]&amp;percent=$INFO[Container($PARAM[id]).ListItem.PercentPlayed])</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=episode:$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]:$INFO[Container($PARAM[id]).ListItem.Season]:$INFO[Container($PARAM[id]).ListItem.Episode]&amp;percent=)</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + String.IsEqual(Skin.String(lumen_show_play),page)">ActivateWindow(1150)</onclick>
-			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Skin.String(lumen_show_play),page)">RunPlugin(plugin://plugin.video.lumen/?action=play_show&amp;tmdb_id=$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)])</onclick>
-			<onclick condition="$EXP[L_DoMenu] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode)]">ActivateWindow(1156)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">SetProperty(lumen.list.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">SetProperty(lumen.list.path,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
-			<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">ActivateWindow(1153)</onclick>
-			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">ClearProperty(lumen.dl.mode,home)</onclick>
-			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,episode) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(more),true)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
+			<onclick condition="[$EXP[L_DoInfo] | $PARAM[open]] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow)]">ActivateWindow(1150)</onclick>
+			<onclick condition="[$EXP[L_DoInfo] | $PARAM[open]] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ActivateWindow(1154)</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">ClearProperty(lumen.dl.mode,home)</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">$VAR[L_Run]action=dl_play&amp;id=movie:$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]&amp;percent=$INFO[Container($PARAM[id]).ListItem.Property(percent)])</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">$VAR[L_Run]action=dl_play&amp;id=episode:$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]:$INFO[Container($PARAM[id]).ListItem.Property(season)]:$INFO[Container($PARAM[id]).ListItem.Property(episode)]&amp;percent=)</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + String.IsEqual(Skin.String(lumen_show_play),page)">ActivateWindow(1150)</onclick>
+			<onclick condition="$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + !String.IsEqual(Skin.String(lumen_show_play),page)">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)])</onclick>
+			<onclick condition="$EXP[L_DoMenu] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">ActivateWindow(1156)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(more)">SetProperty(lumen.list.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(more)">SetProperty(lumen.list.query,$ESCINFO[Container($PARAM[id]).ListItem.Property(query)],home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(more)">ActivateWindow(1153)</onclick>
+			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(more)">ClearProperty(lumen.dl.mode,home)</onclick>
+			<onclick condition="!String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(more)">PlayMedia($ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath])</onclick>
 			<onclick>ClearProperty(lumen.longpress,home)</onclick>
 		</definition>
 	</include>
@@ -208,7 +247,7 @@
 	     it also moves the focus somewhere); the group hands the focus back to the control that had it. -->
 	<include name="L_NavBack">
 		<definition>
-			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">RunPlugin(plugin://plugin.video.lumen/?action=nav_back)</onback>
+			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">$VAR[L_Run]action=nav_back)</onback>
 			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">$PARAM[sink]</onback>
 		</definition>
 	</include>
@@ -219,233 +258,251 @@
 	<include name="L_PersonOpen">
 		<param name="dialog">false</param>
 		<definition>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.photo,home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.meta,home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.bio,home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.fanart,home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.loaded,home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.id,$INFO[Container($PARAM[id]).ListItem.Property(person)],home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.name,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">SetProperty(lumen.person.thumb,$ESCINFO[Container($PARAM[id]).ListItem.Art(thumb)],home)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person)) + $PARAM[dialog]">Dialog.Close(1155,true)</onclick>
-			<onclick condition="!String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))">ActivateWindow(1157)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.photo,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.meta,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.bio,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.bio_full,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.fanart,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.loaded,home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person)">SetProperty(lumen.person.id,$INFO[Container($PARAM[id]).ListItem.Property(person)],home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person)">SetProperty(lumen.person.name,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person)">SetProperty(lumen.person.thumb,$ESCINFO[Container($PARAM[id]).ListItem.Property(thumb)],home)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + $PARAM[dialog]">Dialog.Close(1155,true)</onclick>
+			<onclick condition="Container($PARAM[id]).ListItem.Property(person)">ActivateWindow(1157)</onclick>
 		</definition>
 	</include>
 
-	<!-- Backdrop of the focused item in list $PARAM[id]: 1440x810 in the top right (the only part the gradients leave
-	     visible), its left and bottom edges fading into the page. Keep in sync with lumen/bar.py BACKDROP. -->
-	<!-- the backdrop picture on the right, its left and bottom edges (and top and right, when it sits clear of the screen's
-	     edges) fading into the background; edge_top is from the picture's top -->
-	<include name="L_BackdropArea">
-		<control type="group">
-			<top>$PARAM[top]</top>
-			<control type="image">  <!-- Lite: no cross-fade, so only one backdrop is held and drawn at a time -->
-				<left>$PARAM[left]</left>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<aspectratio>scale</aspectratio>
-				<include content="L_FadeTime"><param name="time" value="400" /></include>
-				<texture background="true">$PARAM[art]</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<width>$PARAM[edge_w]</width>
-				<height>$PARAM[height]</height>
-				<texture colordiffuse="FF0B0B0F">lumen/fade_edge_l.png</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[edge_top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[edge_h]</height>
-				<texture colordiffuse="FF0B0B0F">lumen/fade_edge_b.png</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[left]</left>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[top_edge_h]</height>
-				<texture colordiffuse="FF0B0B0F" flipy="true">lumen/fade_edge_b.png</texture>
-			</control>
-			<control type="image">
-				<left>$PARAM[right_edge_left]</left>
-				<width>$PARAM[right_edge_w]</width>
-				<height>$PARAM[height]</height>
-				<texture colordiffuse="FF0B0B0F" flipx="true">lumen/fade_edge_l.png</texture>
-			</control>
-		</control>
-	</include>
-	<!-- Small: one picture, faded by its mask's alpha into whatever is behind it -->
-	<include name="L_BackdropSmall">
-		<control type="image">
-			<left>$PARAM[left]</left>
-			<top>$PARAM[top]</top>
-			<width>$PARAM[width]</width>
-			<height>$PARAM[height]</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true" diffuse="lumen/$PARAM[mask]">$PARAM[art]</texture>
-		</control>
-	</include>
-	<include name="L_BackdropMirror">
-		<control type="image">  <!-- above a picture drawn lower than its frame: the picture upside down, its mask showing only
-		                             its last rows (the picture's top rows, mirrored), faded like the frame (make_textures.py) -->
-			<left>$PARAM[left]</left>
-			<top>$PARAM[strip_top]</top>
-			<width>$PARAM[width]</width>
-			<height>$PARAM[strip_h]</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true" flipy="true" diffuse="lumen/$PARAM[strip_mask]">$PARAM[art]</texture>
-		</control>
-	</include>
-	<!-- The picture behind a movie's, show's or episode's page ($PARAM[art]): Lumen settings > Appearance > Info page
-	     backdrop, Full screen (under the page's gradients), or Large, Small or Card as on Home (L_Backdrop); Lite offers
-	     Small and Card only (anything else counts as Small). Small is bigger than Home's (nothing beside it here):
-	     1000 x 563 in a frame from y 60 to 623, its masks (and the 60 px it sits lower, now 70) scaled with it.
-	     Read when the window loads -->
-	<include name="L_InfoBackdropFull">
+	<!-- The page under a backdrop: lumen_page, darkened to the left, the bottom and the top, dithered so that the darkening
+	     leaves no bands (tools/make_textures.py shade_base) -->
+	<include name="L_ShadedPage">
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true">$PARAM[art]</texture>
+			<texture>lumen/shade_base.png</texture>
 		</control>
 	</include>
-	<include name="L_InfoBackdrop">
+	<!-- A backdrop: the picture $PARAM[art], faded into the page and darkened as the page is, all by its mask
+	     (make_textures.py backdrop_mask; one for each place and size below). One draw: the fades used to be seven more
+	     pictures over it, 3.3 screens of pixels on every frame. Lite: no cross-fade, so one backdrop is held and drawn at a
+	     time -->
+	<include name="L_BackdropPicture">
+		<param name="flip">false</param>
 		<definition>
-			<include content="L_InfoBackdropFull" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
-				<param name="art" value="$PARAM[art]" />
-			</include>
-			<include content="L_BackdropArea" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
-				<param name="art" value="$PARAM[art]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="1440" /><param name="height" value="810" />
-				<param name="edge_w" value="420" /><param name="edge_top" value="510" /><param name="edge_h" value="300" /><param name="top_edge_h" value="0" />
-				<param name="right_edge_left" value="1920" /><param name="right_edge_w" value="0" />
-			</include>
-			<include content="L_BackdropSmall" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
-				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="top" value="130" /><param name="width" value="1000" /><param name="height" value="563" /><param name="mask" value="bd_small_mask.png" />
-			</include>
-			<include content="L_BackdropMirror" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
-				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="width" value="1000" />
-				<param name="strip_top" value="-433" /><param name="strip_h" value="563" /><param name="strip_mask" value="bd_small_top.png" />
-			</include>
-			<include content="L_BackdropSmall" condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">
-				<param name="art" value="$PARAM[art]" /><param name="left" value="1080" /><param name="top" value="128" /><param name="width" value="800" /><param name="height" value="450" /><param name="mask" value="mask_backdrop.png" />
-			</include>
-		</definition>
-	</include>
-	<include name="L_Backdrop">
-		<definition>
-			<control type="group">
-				<visible>$PARAM[visible]</visible>
-				<animation effect="fade" time="400" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
-				<!-- Lumen settings > Appearance > Backdrop size: Large, Small or Card; Lite offers Small and Card only (Large
-				     counts as Small there). Lite gets TMDb's w780 backdrop (plugin: config.shrink), which Small and Card draw at
-				     about its own size on a 1080p screen, sharper than stretched to 1440 x 810. Small: 860 x 484 against the right
-				     edge, its mask (bd_small_mask.png) fading it into the background on the left (320 px), top (150) and bottom
-				     (200), in a frame from y 90 to 574. Faces sit above the middle of most backdrops, so the picture is
-				     drawn 60 px lower (its bottom 60 px are never shown), and the 60 px above it hold its top rows mirrored
-				     (L_BackdropMirror): no edge where the picture starts, and the frame's fades stay where they were.
-				     Masks: tools/make_textures.py, backdrop_masks.
-				     Card: 800 x 450 inside the margins, with the cards' corners. Read when the window loads (changing either
-				     setting reloads the skin) -->
-				<include content="L_BackdropArea" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
-					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="1440" /><param name="height" value="810" />
-					<param name="edge_w" value="420" /><param name="edge_top" value="510" /><param name="edge_h" value="300" /><param name="top_edge_h" value="0" />
-					<param name="right_edge_left" value="1920" /><param name="right_edge_w" value="0" />
-				</include>
-				<include content="L_BackdropSmall" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
-					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1060" /><param name="top" value="150" /><param name="width" value="860" /><param name="height" value="484" /><param name="mask" value="bd_small_mask.png" />
-				</include>
-				<include content="L_BackdropMirror" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
-					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1060" /><param name="width" value="860" />
-					<param name="strip_top" value="-334" /><param name="strip_h" value="484" /><param name="strip_mask" value="bd_small_top.png" />
-				</include>
-				<include content="L_BackdropSmall" condition="String.IsEqual(Skin.String(lumen_backdrop),card)">
-					<param name="art" value="$INFO[Container($PARAM[id]).ListItem.Art(fanart)]" /><param name="left" value="1080" /><param name="top" value="128" /><param name="width" value="800" /><param name="height" value="450" /><param name="mask" value="mask_backdrop.png" />
-				</include>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<include content="L_FadeTime"><param name="time" value="400" /></include>
+				<texture background="true" flipy="$PARAM[flip]" diffuse="lumen/$PARAM[mask]">$PARAM[art]</texture>
 			</control>
 		</definition>
 	</include>
+	<!-- Large: 1440 x 810 in the top right (the only part the darkening leaves visible), its left and bottom edges fading into
+	     the page. Keep in sync with lumen/bar.py BACKDROP -->
+	<include name="L_BackdropLarge">
+		<definition>
+			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="1440" /><param name="height" value="810" /><param name="mask" value="bd_large.png" /></include>
+		</definition>
+	</include>
+	<!-- Card: 800 x 450 inside the margins, with the cards' corners -->
+	<include name="L_BackdropCard">
+		<definition>
+			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="1080" /><param name="top" value="128" /><param name="width" value="800" /><param name="height" value="450" /><param name="mask" value="card_backdrop.png" /></include>
+		</definition>
+	</include>
+	<!-- Home's backdrop ($PARAM[art]), and the full-list page's. Lumen settings > Appearance > Backdrop size: Large, Small or
+	     Card; Lite offers Small and Card only (Large counts as Small there). Lite gets TMDb's w780 backdrop (plugin:
+	     config.shrink), which Small and Card draw at about its own size on a 1080p screen, sharper than stretched to
+	     1440 x 810. Small: 860 x 484 against the right edge, fading into the page on the left (320 px), top (150) and bottom
+	     (200), in a frame from y 90 to 574. Faces sit above the middle of most backdrops, so the picture is drawn 60 px lower
+	     (its bottom 60 px are never shown), and the 60 px above it hold its top rows mirrored (a flipped copy, masked but for
+	     those rows): no edge where the picture starts. Read when the window loads (changing either setting reloads the skin) -->
+	<include name="L_Backdrop">
+		<definition>
+			<include content="L_BackdropLarge" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+				<param name="art" value="$PARAM[art]" />
+			</include>
+			<include content="L_BackdropPicture" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="1060" /><param name="top" value="150" /><param name="width" value="860" /><param name="height" value="484" /><param name="mask" value="bd_small.png" />
+			</include>
+			<include content="L_BackdropPicture" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="1060" /><param name="top" value="-334" /><param name="width" value="860" /><param name="height" value="484" /><param name="mask" value="bd_small_top.png" /><param name="flip" value="true" />
+			</include>
+			<include content="L_BackdropCard" condition="String.IsEqual(Skin.String(lumen_backdrop),card)">
+				<param name="art" value="$PARAM[art]" />
+			</include>
+		</definition>
+	</include>
+	<!-- The picture behind a movie's, show's, episode's or person's page ($PARAM[art]): Lumen settings > Appearance > Info page
+	     backdrop, Full screen, or Large, Small or Card as on Home; Lite offers Small and Card only (anything else counts as
+	     Small). Small is bigger than Home's (nothing beside it here): 1000 x 563 in a frame from y 60 to 623, the 60 px it sits
+	     lower now 70. Read when the window loads -->
+	<include name="L_InfoBackdrop">
+		<definition>
+			<include content="L_BackdropPicture" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="0" /><param name="top" value="0" /><param name="width" value="1920" /><param name="height" value="1080" /><param name="mask" value="bd_full.png" />
+			</include>
+			<include content="L_BackdropLarge" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
+				<param name="art" value="$PARAM[art]" />
+			</include>
+			<include content="L_BackdropPicture" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="top" value="130" /><param name="width" value="1000" /><param name="height" value="563" /><param name="mask" value="bd_info.png" />
+			</include>
+			<include content="L_BackdropPicture" condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">
+				<param name="art" value="$PARAM[art]" /><param name="left" value="920" /><param name="top" value="-433" /><param name="width" value="1000" /><param name="height" value="563" /><param name="mask" value="bd_info_top.png" /><param name="flip" value="true" />
+			</include>
+			<include content="L_BackdropCard" condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+				<param name="art" value="$PARAM[art]" />
+			</include>
+		</definition>
+	</include>
 
+	<!-- The background of the source list and of the search for sources: the title's fanart ($PARAM[art]) at 28 % over the page,
+	     darker to the left (make_textures.py dim_backdrop) -->
+	<include name="L_DimBackdrop">
+		<definition>
+			<control type="image">
+				<width>1920</width>
+				<height>1080</height>
+				<texture>lumen/page_left.png</texture>
+			</control>
+			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="0" /><param name="top" value="0" /><param name="width" value="1920" /><param name="height" value="1080" /><param name="mask" value="bd_dim.png" /></include>
+		</definition>
+	</include>
 
-	<!-- Title logo, meta line and plot for the focused item in list $PARAM[id]. -->
+	<!-- Title logo (the name as text without one), meta line and plot of the title a window shows, once per window (Home: the
+	     title in focus, tools/build_home.py hero_vars; the full-list page: its list's). $PARAM[logo], $PARAM[name] (empty behind a
+	     logo: Kodi finds the line breaks of a hidden text too), $PARAM[translated], $PARAM[meta]; $PARAM[plot], $PARAM[scrolled] and
+	     $PARAM[rest] (L_PlotText). Ids: 8901 the logo, 8903 the translated title; what is drawn asks them what they hold. -->
 	<include name="L_HeroText">
+		<param name="rest">$EXP[L_Rest]</param>
 		<definition>
 			<control type="group">
 				<left>40</left>
-				<visible>$PARAM[visible]</visible>
-				<animation effect="fade" time="300" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 				<!-- Lumen settings > Translated title below (original titles on): the title in the metadata language under
-				     the logo; the logo gets 40 px less height so the lines below stay put -->
-				<control type="image">
-					<top>120</top>
-					<width>560</width>
-					<height>190</height>
-					<align>left</align>
-					<aligny>bottom</aligny>
-					<aspectratio align="left" aligny="bottom">keep</aspectratio>
-					<include content="L_FadeTime"><param name="time" value="250" /></include>
-					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
-					<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
-				</control>
-				<control type="textbox">
-					<top>160</top>
-					<width>1000</width>
-					<height>150</height>
-					<aligny>bottom</aligny>
-					<font>L_Title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
-					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
-				</control>
-				<control type="image">
-					<top>120</top>
-					<width>560</width>
-					<height>150</height>
-					<align>left</align>
-					<aligny>bottom</aligny>
-					<aspectratio align="left" aligny="bottom">keep</aspectratio>
-					<include content="L_FadeTime"><param name="time" value="250" /></include>
-					<texture background="true">$INFO[Container($PARAM[id]).ListItem.Art(clearlogo)]</texture>
-					<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
-				</control>
-				<control type="textbox">
-					<top>160</top>
-					<width>1000</width>
-					<height>110</height>
-					<aligny>bottom</aligny>
-					<font>L_Title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
-					<visible>String.IsEmpty(Container($PARAM[id]).ListItem.Art(clearlogo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))]</visible>
-				</control>
-				<control type="label">
-					<top>276</top>
-					<width>1000</width>
-					<height>40</height>
-					<font>L_Header</font>
-					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Property(translated)]</label>
-					<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(translated))</visible>
-				</control>
+				     the logo; the logo gets 40 px less height so the lines below stay put. Read when the window loads -->
+				<include content="L_HeroTitle" condition="![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)]">
+					<param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" />
+				</include>
+				<include content="L_HeroTitleTranslated" condition="Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)">
+					<param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" /><param name="translated" value="$PARAM[translated]" />
+				</include>
 				<control type="label">
 					<top>330</top>
 					<width>1200</width>
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Label2,,  •  ]$INFO[Container($PARAM[id]).ListItem.Genre,,  •  ]$INFO[Container($PARAM[id]).ListItem.Rating,TMDb ,]$INFO[Container($PARAM[id]).ListItem.Duration(mins),  •  , $LOCALIZE[31810]]</label>
+					<label>$PARAM[meta]</label>
 				</control>
-				<control type="textbox">
-					<top>374</top>
-					<width>900</width>
-					<height>98</height>
-					<font>L_Plot</font>
-					<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-					<textcolor>B3FFFFFF</textcolor>
-					<label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
-				</control>
+				<include content="L_PlotText"><param name="top" value="374" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$PARAM[plot]" /><param name="scrolled" value="$PARAM[scrolled]" /><param name="rest" value="$PARAM[rest]" /></include>
+			</control>
+		</definition>
+	</include>
+	<!-- A plot. Its text comes broken into the lines it takes at this width (lumen/wrap.py), and a label draws them as they are: a
+	     text box finds the breaks itself by measuring the line anew after each character, which held up every step along a row.
+	     Once nobody has pressed a key for 4 s a text box takes the label's place, and scrolls a plot that is longer: a line every
+	     3 s, round and round (Lite: two lines at a time, L_PlotScroll). Kodi redraws the whole screen on every frame of that, so it
+	     stops after a minute without a key and while a menu is open; the next plot, or this one on the way back to its page, is a
+	     label again, at its first line.
+	     $PARAM[top], $PARAM[width]; $PARAM[plot], and $PARAM[scrolled], a variable with the same text that is empty until $PARAM[rest]
+	     (a hidden text box measures too). $PARAM[height]: 33 for each line, what Inter takes, and 3 more, or the last one's g and
+	     p are cut off; $PARAM[lines]: 31 for each, what Arial takes, as a label draws every line it has some room for -->
+	<expression name="L_Rest">System.IdleTime(4) + !System.IdleTime(60) + !System.HasActiveModalDialog</expression>
+	<expression name="L_RestEpisode">System.IdleTime(4) + !System.IdleTime(60) + Window.IsModalDialogTopmost(1155)</expression>  <!-- a dialog itself -->
+	<expression name="L_RestSources">System.IdleTime(4) + !System.IdleTime(60)</expression>  <!-- the source list, a dialog too -->
+	<!-- How a plot that is longer than its place goes on. Lite: two lines up every 5 s, then still, a quarter of the frames of a
+	     crawl. The two lines start in the first second of every five (0.6 s each: a third would start after it) -->
+	<include name="L_PlotScroll">
+		<include content="L_PlotCrawl" condition="!Skin.HasSetting(lumen_lite)" />
+		<include content="L_PlotSteps" condition="Skin.HasSetting(lumen_lite)" />
+	</include>
+	<include name="L_PlotCrawl">
+		<autoscroll delay="2000" time="3000" repeat="4000">true</autoscroll>
+	</include>
+	<include name="L_PlotSteps">
+		<autoscroll delay="0" time="600">System.IdleTime(8) + [String.EndsWith(System.Time(ss),0) | String.EndsWith(System.Time(ss),5)]</autoscroll>
+	</include>
+	<include name="L_PlotText">
+		<param name="left">0</param>
+		<param name="width">900</param>
+		<param name="font">L_Plot</param>
+		<param name="color">B3FFFFFF</param>
+		<param name="visible">true</param>
+		<param name="rest">$EXP[L_Rest]</param>
+		<definition>
+			<control type="label">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[lines]</height>
+				<aligny>top</aligny>
+				<font>$PARAM[font]</font>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$PARAM[plot]</label>
+				<visible>$PARAM[visible] + ![$PARAM[rest]]</visible>
+			</control>
+			<control type="textbox">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<font>$PARAM[font]</font>
+				<include>L_PlotScroll</include>
+				<textcolor>$PARAM[color]</textcolor>
+				<label>$PARAM[scrolled]</label>
+				<visible>$PARAM[visible] + $PARAM[rest]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_HeroTitle">
+		<definition>
+			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="true" /></include>
+			<include content="L_HeroName"><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901))" /></include>
+		</definition>
+	</include>
+	<include name="L_HeroTitleTranslated">
+		<definition>
+			<control type="label" id="8903">
+				<top>276</top>
+				<width>1000</width>
+				<height>40</height>
+				<font>L_Header</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<label>$PARAM[translated]</label>
+			</control>
+			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroLogo"><param name="id" value="8902" /><param name="height" value="150" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="!String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroName"><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroName"><param name="height" value="110" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + !String.IsEmpty(Control.GetLabel(8903))" /></include>
+		</definition>
+	</include>
+	<include name="L_HeroLogo">
+		<definition>
+			<control type="image" id="$PARAM[id]">
+				<top>120</top>
+				<width>560</width>
+				<height>$PARAM[height]</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<include content="L_FadeTime"><param name="time" value="250" /></include>
+				<texture background="true">$PARAM[logo]</texture>
+				<visible>$PARAM[visible]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_HeroName">
+		<definition>
+			<control type="textbox">
+				<top>160</top>
+				<width>1000</width>
+				<height>$PARAM[height]</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$PARAM[name]</label>
+				<visible>$PARAM[visible]</visible>
 			</control>
 		</definition>
 	</include>
@@ -513,12 +570,12 @@
 	<!-- Poster card extras: Top 10 number, an episode badge (New · S2 E4 / Fri 12 Dec · S2 E5), genre tiles. -->
 	<!-- Rank number (Top 10), a text badge, or a text tile (See all): flat controls, no groups (see L_DlBadge) -->
 	<include name="L_PosterExtras">
-		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>!String.IsEmpty(ListItem.Property(rank)) + !Skin.HasSetting(lumen_no_rank)</visible></control>
-		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>!String.IsEmpty(ListItem.Property(rank)) + !Skin.HasSetting(lumen_no_rank)</visible></control>
-		<control type="image"><left>30</left><top>300</top><width>200</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
-		<control type="label"><left>30</left><top>300</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcTag</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>!String.IsEmpty(ListItem.Property(badge))</visible></control>
-		<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="99000000">lumen/white.png</texture><visible>String.IsEqual(ListItem.Property(tile),1)</visible></control>
-		<control type="textbox"><left>36</left><top>20</top><width>188</width><height>330</height><align>center</align><aligny>center</aligny><font>L_Header</font><textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEqual(ListItem.Property(tile),1)</visible></control>
+		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
+		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
+		<control type="image"><left>30</left><top>300</top><width>200</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>ListItem.Property(badge)</visible></control>
+		<control type="label"><left>30</left><top>300</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcTag</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>ListItem.Property(badge)</visible></control>
+		<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="99000000">lumen/white.png</texture><visible>ListItem.Property(tile)</visible></control>
+		<control type="textbox"><left>36</left><top>20</top><width>188</width><height>330</height><align>center</align><aligny>center</aligny><font>L_Header</font><textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor><label>$INFO[ListItem.Label]</label><visible>ListItem.Property(tile)</visible></control>
 	</include>
 
 	<!-- A poster row's cards (L_PosterRow, the person page's Known for): poster, Top 10 number, badges, download
@@ -539,11 +596,17 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
-				<include>L_PosterExtras</include>
+				<control type="group">  <!-- most cards have none of these: one check instead of ten, each frame -->
+					<visible>ListItem.Property(extra)</visible>
+					<include>L_PosterExtras</include>
+				</control>
 				<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
-				<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+				<control type="group">
+					<visible>ListItem.Property(extra)</visible>
+					<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+				</control>
 			</itemlayout>
 			<focusedlayout width="248" height="370">
 				<control type="group">
@@ -566,29 +629,34 @@
 						<width>220</width>
 						<height>330</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 					</control>
-					<include>L_PosterExtras</include>
-					<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+					<control type="group">
+						<visible>ListItem.Property(extra)</visible>
+						<include>L_PosterExtras</include>
+						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+					</control>
 					<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
 					</control>
 			</focusedlayout>
 		</definition>
 	</include>
 
+	<!-- The rows' lists have a sortby that changes nothing (the titles' playlist position, which none has): Kodi reloads every
+	     list without one each time a video starts and stops, a Python call for each. The service gives a row a new path
+	     when its titles change (refresh.py publish) -->
 	<include name="L_PosterRow">
 		<param name="up">noop</param>
 		<param name="down">noop</param>
 		<param name="passed">false</param>
-		<param name="always">false</param>
-		<param name="lazy">true</param>
+		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
-				<visible>$PARAM[active] + $PARAM[lazy] + [$PARAM[always] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<visible>$PARAM[shown]</visible>
 				<control type="label">
 					<left>40</left>
 					<top>-10</top>  <!-- clear of the focus ring of the row's cards -->
@@ -599,6 +667,7 @@
 					<label>$PARAM[title]</label>
 				</control>
 				<control type="list" id="$PARAM[id]">
+					<visible>![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
@@ -612,7 +681,7 @@
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
 					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
-					<content target="videos">$PARAM[path]</content>
+					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
 		</definition>
@@ -622,15 +691,15 @@
 		<param name="up">noop</param>
 		<param name="down">noop</param>
 		<param name="passed">false</param>
-		<param name="always">false</param>
-		<param name="lazy">true</param>
+		<param name="search">false</param>  <!-- a row of search results: says so when it has none -->
+		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
-				<visible>$PARAM[active] + $PARAM[lazy] + [$PARAM[always] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating]</visible>
+				<visible>$PARAM[shown]</visible>
 				<control type="label">
 					<left>40</left>
 					<top>-10</top>  <!-- clear of the focus ring of the row's cards -->
@@ -648,9 +717,10 @@
 					<font>L_Meta</font>
 					<textcolor>99FFFFFF</textcolor>
 					<label>$LOCALIZE[31811] "$INFO[Window(Home).Property(lumen.query_raw)]"</label>
-					<visible>$PARAM[always] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
+					<visible>$PARAM[search] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
 				</control>
 				<control type="list" id="$PARAM[id]">
+					<visible>![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
@@ -666,7 +736,10 @@
 					<itemlayout width="428" height="310">
 						<include content="L_LandscapeCard" />
 						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
-						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.DBType,episode)</param></include>
+						<control type="group">
+							<visible>ListItem.Property(extra)</visible>
+							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
+						</control>
 					</itemlayout>
 					<focusedlayout width="428" height="310">
 						<control type="group">
@@ -677,11 +750,11 @@
 							</include>
 							<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 							<include content="L_LandscapeCard" />
-							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.DBType,episode)</param></include>
+							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
 							<include content="L_FocusRing"><param name="id" value="$PARAM[id]" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
 							</control>
 					</focusedlayout>
-					<content target="videos">$PARAM[path]</content>
+					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
 		</definition>
@@ -701,7 +774,7 @@
 			<width>400</width>
 			<height>225</height>
 			<aspectratio scalediffuse="false">scale</aspectratio>
-			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(fanart)]</texture>
+			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Property(fanart)]</texture>
 		</control>
 		<control type="image">
 			<left>40</left>
@@ -709,7 +782,7 @@
 			<width>200</width>
 			<height>70</height>
 			<aspectratio align="left" aligny="bottom">keep</aspectratio>
-			<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+			<texture background="true">$INFO[ListItem.Property(clearlogo)]</texture>
 		</control>
 		<control type="image">
 			<left>382</left>
@@ -717,7 +790,7 @@
 			<width>30</width>
 			<height>30</height>
 			<texture>lumen/badge_check.png</texture>
-			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+			<visible>ListItem.Property(watched)</visible>
 		</control>
 		<control type="progress">
 			<left>40</left>
@@ -726,8 +799,8 @@
 			<height>8</height>
 			<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg>
 			<midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
-			<info>ListItem.PercentPlayed</info>
-			<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+			<info>ListItem.Property(percent)</info>
+			<visible>ListItem.Property(percent)</visible>
 		</control>
 		<control type="label">
 			<left>22</left>
@@ -744,12 +817,17 @@
 	<!-- Surprise page (the dice tab): Movies / TV Shows tabs, then the pick (Home.xml's hero, moved down 90 px)
 	     with Open / Roll again, then a row of alternatives (lumen/surprise.py). Row 1710 holds the pick first;
 	     the hero and the "why" line follow whichever card is selected. Each media keeps its own roll
-	     (lumen.rnd.movie / lumen.rnd.tv, set at Home load and by Roll again). -->
-	<variable name="L_SurprisePath">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">plugin://plugin.video.lumen/?action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
-		<value>plugin://plugin.video.lumen/?action=surprise&amp;media=movie&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
+	     (lumen.rnd.movie / lumen.rnd.tv, set when the tab is first opened and by Roll again). -->
+	<variable name="L_SurprisePath">  <!-- no roll: the tab was not opened yet -->
+		<value condition="String.IsEmpty(Window(Home).Property(lumen.rnd.movie))" />
+		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">$VAR[L_Call]action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
+		<value>$VAR[L_Call]action=surprise&amp;media=movie&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
 	</variable>
-	<expression name="L_SurprisePicked">Integer.IsGreater(Container(1710).NumItems,0)</expression>
+	<expression name="L_SurpriseNone">Integer.IsEqual(Container(1710).NumItems,0) + !Container(1710).IsUpdating</expression>
+	<variable name="L_SurpriseRow">  <!-- the title alone goes: Kodi doesn't look at the path of a hidden list, so a hidden row would stay empty -->
+		<value condition="!$EXP[L_SurpriseNone]">$LOCALIZE[31815]</value>
+	</variable>
+	<expression name="L_SurprisePicked">Container(1710).ListItem.Property(tmdb_id)</expression>
 	<include name="L_SurpriseBody">
 		<control type="group">
 			<left>40</left>
@@ -848,7 +926,8 @@
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
 			<label>$LOCALIZE[31812]</label>
-			<visible>!$EXP[L_SurprisePicked] + !Container(1710).IsUpdating</visible>
+			<visible>$EXP[L_SurpriseNone]</visible>
+			<animation effect="fade" start="0" end="100" delay="150" time="1">Visible</animation>  <!-- the list hasn't begun to load on the page's first frame -->
 		</control>
 		<control type="grouplist" id="1700">
 			<left>40</left>
@@ -895,9 +974,9 @@
 			<top>724</top>
 			<include content="L_LandscapeRow">
 				<param name="id" value="1710" />
-				<param name="title" value="$LOCALIZE[31815]" />
+				<param name="title" value="$VAR[L_SurpriseRow]" />
 				<param name="path" value="$VAR[L_SurprisePath]" />
-				<param name="active" value="true" />
+				<param name="shown" value="true" />
 				<param name="up" value="1700" />
 				<param name="back" value="SetFocus(9005)" />
 			</include>
@@ -910,6 +989,18 @@
 		<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 	</include>
 	<!-- Watched toggle labels for the movie / episode pages (state comes from POV via the plugin) -->
+	<!-- the download button of the movie and the episode page: Download, then how far it is (a click then discards it). One button for
+	     both, so that the cursor stays on it; done: Delete, a button of its own -->
+	<expression name="L_MvDownloading">String.IsEqual(Window(Home).Property(lumen.movie.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),queued)</expression>
+	<expression name="L_EpDownloading">String.IsEqual(Window(Home).Property(lumen.ep.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),queued)</expression>
+	<variable name="L_MovieDownload">
+		<value condition="$EXP[L_MvDownloading]">$INFO[Window(Home).Property(lumen.movie.dl_label)]</value>
+		<value>$LOCALIZE[31826]</value>
+	</variable>
+	<variable name="L_EpisodeDownload">
+		<value condition="$EXP[L_EpDownloading]">$INFO[Window(Home).Property(lumen.ep.dl_label)]</value>
+		<value>$LOCALIZE[31826]</value>
+	</variable>
 	<variable name="L_MovieListLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.inlist))">✓  $LOCALIZE[31816]</value>
 		<value>+  $LOCALIZE[31817]</value>
@@ -935,6 +1026,14 @@
 	<expression name="L_PersonCards">String.IsEqual(Container(1171).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.person.id))</expression>
 	<expression name="L_ShowLoaded">String.IsEqual(Window(Home).Property(lumen.show.loaded),Window(Home).Property(lumen.show.id))</expression>
 	<expression name="L_EpisodesLoaded">String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))</expression>
+	<!-- the show page's episodes: once its season is known (action=seasons picks it when the card didn't say) -->
+	<variable name="L_EpisodesPath">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.season))">$VAR[L_Call]action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.eps_rev),&amp;dl=,]</value>
+	</variable>
+	<!-- the full-list page (Custom_1153): what the See all card, the genre or the card menu asked for -->
+	<variable name="L_ListPath">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.list.query))">$VAR[L_Call]$INFO[Window(Home).Property(lumen.list.query)]</value>
+	</variable>
 	<!-- Skeletons shown while loading, gently pulsing; content fades in over them when loaded. -->
 	<!-- The movie page's rows under the cast (Custom_1154: 1191 More like this, 1193 More from the director, 1195 the
 	     genres; plugin.video.lumen movie.py more). A row counts once its cards are this movie's -->
@@ -947,9 +1046,9 @@
 	<expression name="L_MvSlot3">$EXP[L_MvRow3] | !String.IsEqual(Window(Home).Property(lumen.movie.more_genre),Window(Home).Property(lumen.movie.id))</expression>
 	<expression name="L_MvInRows">Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)</expression>
 	<!-- the rows load once the cast has (one call at a time on the box) -->
-	<variable name="L_MvMorePathsimilar"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
-	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
-	<variable name="L_MvMorePathgenre"><value condition="$EXP[L_MovieLoaded]">plugin://plugin.video.lumen/?action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathsimilar"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathgenre"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
 	<!-- The page slides up to the focused row: 960 to the first row, 480 more for each row above it that keeps its
 	     place (the slides add up) -->
 	<include name="L_MvScroll">
@@ -971,10 +1070,10 @@
 		<definition>
 			<control type="group">
 				<top>$PARAM[top]</top>
-				<animation effect="slide" end="0,-480" time="0" condition="$PARAM[gap1]">Conditional</animation>
-				<animation effect="slide" end="0,-480" time="0" condition="$PARAM[gap2]">Conditional</animation>
+				<animation effect="slide" end="0,-480" time="1" condition="$PARAM[gap1]">Conditional</animation>
+				<animation effect="slide" end="0,-480" time="1" condition="$PARAM[gap2]">Conditional</animation>
 				<control type="label">
-					<animation effect="fade" start="100" end="0" time="0" condition="!$PARAM[mine]">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="1" condition="!$PARAM[mine]">Conditional</animation>
 					<left>40</left>
 					<width>1400</width>
 					<height>40</height>
@@ -985,7 +1084,7 @@
 				<!-- while its call runs: a pulsing name and posters -->
 				<control type="group">
 					<visible>!$PARAM[mine] + $PARAM[slot]</visible>
-					<include>L_SkelPulse</include>
+					<include content="L_SkelPulse"><param name="when" value="!$PARAM[mine] + $PARAM[slot]" /></include>
 					<control type="image"><left>40</left><top>8</top><width>360</width><height>24</height><texture border="5" colordiffuse="1FFFFFFF">lumen/skel_line.png</texture></control>
 					<control type="grouplist">
 						<left>40</left>
@@ -1004,7 +1103,7 @@
 					</control>
 				</control>
 				<control type="list" id="$PARAM[id]">
-					<animation effect="fade" start="100" end="0" time="0" condition="!$PARAM[mine]">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="1" condition="!$PARAM[mine]">Conditional</animation>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
@@ -1019,17 +1118,17 @@
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<!-- this page saved for Back as the focus comes in (a click here replaces it before nav_push could read it: lumen/nav.py) -->
 					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">SetProperty(lumen.nav.snapping,1,home)</onfocus>
-					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">RunPlugin(plugin://plugin.video.lumen/?action=nav_snap&amp;page=1154)</onfocus>
+					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">$VAR[L_Run]action=nav_snap&amp;page=1154)</onfocus>
 					<onfocus>SetProperty(lumen.nav.snap_id,$INFO[Window(Home).Property(lumen.movie.id)],home)</onfocus>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1154&amp;focus=$PARAM[id]&amp;pos=$INFO[Container($PARAM[id]).CurrentItem]&amp;snap=1)</onclick>
-					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ClearProperty(lumen.ahead.label,home)</onclick>
-					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ClearProperty(lumen.ahead.key,home)</onclick>
+					<onclick>$VAR[L_Run]action=nav_push&amp;page=1154&amp;focus=$PARAM[id]&amp;pos=$INFO[Container($PARAM[id]).CurrentItem]&amp;snap=1)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.label,home)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.key,home)</onclick>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /></include>
-					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">SetFocus(1180)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetFocus(1180)</onclick>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<preloaditems>2</preloaditems>
 					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
-					<content target="videos">$VAR[L_MvMorePath$PARAM[kind]]</content>
+					<content target="videos" sortby="playlist">$VAR[L_MvMorePath$PARAM[kind]]</content>
 				</control>
 				<control type="label">
 					<left>40</left>
@@ -1038,20 +1137,25 @@
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
-					<label>[COLOR FFFFFFFF]$INFO[Container($PARAM[id]).ListItem.Label][/COLOR]$INFO[Container($PARAM[id]).ListItem.Year, (,)]</label>
+					<label>[COLOR FFFFFFFF]$INFO[Container($PARAM[id]).ListItem.Label][/COLOR]$INFO[Container($PARAM[id]).ListItem.Property(year), (,)]</label>
 					<visible>Control.HasFocus($PARAM[id])</visible>
 				</control>
 			</control>
 		</definition>
 	</include>
+	<!-- Kodi 21 plays the animations of a hidden control too, and redraws the whole screen for them, 60 times a second: on a
+	     control with a <visible> of its own, a pulse (or a loop) needs the same condition. (Inside a hidden group nothing plays) -->
 	<include name="L_SkelPulse">
-		<animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="true">Conditional</animation>
+		<param name="when">true</param>
+		<definition>
+			<animation effect="fade" start="100" end="45" time="800" tween="sine" easing="inout" pulse="true" condition="$PARAM[when]">Conditional</animation>
+		</definition>
 	</include>
 	<include name="L_FadeInWhen">
 		<animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out" condition="$PARAM[condition]">Conditional</animation>
 	</include>
 	<include name="L_FadeVisible">
-		<animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+		<animation effect="fade" start="0" end="100" time="200" tween="sine" easing="out" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 		<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 	</include>
 	<include name="L_SkelBar">
@@ -1063,7 +1167,7 @@
 				<height>$PARAM[height]</height>
 				<visible>$PARAM[visible]</visible>
 				<texture border="5" colordiffuse="1FFFFFFF">lumen/skel_line.png</texture>
-				<include>L_SkelPulse</include>
+				<include content="L_SkelPulse"><param name="when" value="$PARAM[visible]" /></include>
 				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			</control>
 		</definition>
@@ -1159,10 +1263,21 @@
 	     dark with a clock queued, red "!" failed. Images: tools/make_badges.py -->
 	<!-- Body of the Home "Downloads" tab. Left: one entry per show season plus "Movies" (1160); right: that entry's
 	     downloads (1162); clicking either opens a menu of actions (plugin: dl_group_menu / dl_menu). Pause / resume
-	     all (1163 / 1164). Live while the tab is open: the Lumen service sets lumen.dl.page.* and, for the running
+	     all (1163). Live while the tab is open: the Lumen service sets lumen.dl.page.* and, for the running
 	     download, lumen.dl.active_id / active_label / active_step (a progress image: Kodi's progress control can't
 	     read a window property) every second (downloads.publish_page). The lists reload when a download changes
 	     state (lumen.dl.page_rev); Kodi keeps the cursor on the same item since item paths never change. -->
+	<variable name="L_DlPauseLabel">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.dl.page.paused),true)">$LOCALIZE[31821]</value>
+		<value>$LOCALIZE[31820]</value>
+	</variable>
+	<!-- no path on the other pages, or Kodi would load both lists each time Home opens -->
+	<variable name="L_DlGroupsPath">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">$VAR[L_Call]action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
+	</variable>
+	<variable name="L_DlItemsPath">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">$VAR[L_Call]action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
+	</variable>
 	<include name="L_DownloadsBody">
 		<!-- Header: what is happening now (+ live bar), disk space -->
 		<control type="label">
@@ -1192,7 +1307,8 @@
 			<label>$INFO[Window(Home).Property(lumen.dl.page.disk)]</label>
 		</control>
 
-		<!-- Pause / resume every download -->
+		<!-- Pause / resume every download: one button, so that the cursor stays on it when it turns into the other.
+		     Its condition is its own, not the group's: Kodi leaves the cursor on a button whose group hides -->
 		<control type="grouplist" id="1165">
 			<left>1140</left>
 			<top>150</top>
@@ -1202,11 +1318,10 @@
 			<align>right</align>
 			<onup>9004</onup>
 			<ondown>1160</ondown>
-			<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)</visible>
 			<control type="button" id="1163">
 				<width>auto</width>
 				<height>64</height>
-				<label>$LOCALIZE[31820]</label>
+				<label>$VAR[L_DlPauseLabel]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<focusedcolor>FF141418</focusedcolor>
@@ -1214,22 +1329,8 @@
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<visible>String.IsEmpty(Window(Home).Property(lumen.dl.page.paused))</visible>
-				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
-			</control>
-			<control type="button" id="1164">
-				<width>auto</width>
-				<height>64</height>
-				<label>$LOCALIZE[31821]</label>
-				<font>L_MenuFocus</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<focusedcolor>FF141418</focusedcolor>
-				<textoffsetx>40</textoffsetx>
-				<aligny>center</aligny>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.paused),true)</visible>
-				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_pause)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)</visible>
+				<onclick>$VAR[L_Run]action=dl_pause)</onclick>
 			</control>
 		</control>
 
@@ -1261,9 +1362,9 @@
 			<onback>SetFocus(9004)</onback>
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
 			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
-			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
+			<onclick>$VAR[L_Run]action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
-			<content>plugin://plugin.video.lumen/?action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
+			<content>$VAR[L_DlGroupsPath]</content>
 			<itemlayout width="660" height="140">
 				<control type="image">
 					<left>4</left>
@@ -1279,7 +1380,7 @@
 					<width>72</width>
 					<height>108</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
 				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
 				<control type="label">
@@ -1298,7 +1399,7 @@
 					<height>34</height>
 					<font>L_Small</font>
 					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[ListItem.Label2]</label>
+					<label>$INFO[ListItem.Property(label2)]</label>
 				</control>
 			</itemlayout>
 			<focusedlayout width="660" height="140">
@@ -1324,7 +1425,7 @@
 					<width>72</width>
 					<height>108</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
 				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
 				<control type="label">
@@ -1356,7 +1457,7 @@
 					<height>34</height>
 					<font>L_Small</font>
 					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[ListItem.Label2]</label>
+					<label>$INFO[ListItem.Property(label2)]</label>
 					<visible>!Control.HasFocus(1160)</visible>
 				</control>
 				<control type="label">
@@ -1366,7 +1467,7 @@
 					<height>34</height>
 					<font>L_Small</font>
 					<textcolor>B3141418</textcolor>
-					<label>$INFO[ListItem.Label2]</label>
+					<label>$INFO[ListItem.Property(label2)]</label>
 					<visible>Control.HasFocus(1160)</visible>
 				</control>
 			</focusedlayout>
@@ -1385,9 +1486,9 @@
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
 			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
 			<onback>1160</onback>
-			<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
+			<onclick>$VAR[L_Run]action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
-			<content>plugin://plugin.video.lumen/?action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</content>
+			<content>$VAR[L_DlItemsPath]</content>
 			<itemlayout width="1140" height="128">
 				<include>L_DlPageItem</include>
 			</itemlayout>
@@ -1421,7 +1522,7 @@
 			<width>178</width>
 			<height>100</height>
 			<aspectratio scalediffuse="false">scale</aspectratio>
-			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Property(thumb)]</texture>
 		</control>
 		<include content="L_DlBadge"><param name="left" value="24" /><param name="top" value="20" /><param name="es_left" value="58" /></include>
 		<control type="image">  <!-- watched (POV's records) -->
@@ -1430,7 +1531,7 @@
 			<width>30</width>
 			<height>30</height>
 			<texture>lumen/badge_check.png</texture>
-			<visible>String.IsEqual(ListItem.Property(watched),1)</visible>
+			<visible>ListItem.Property(watched)</visible>
 		</control>
 		<control type="label">
 			<left>222</left>
@@ -1448,7 +1549,7 @@
 			<height>32</height>
 			<font>L_Small</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>$INFO[ListItem.Label2]</label>
+			<label>$INFO[ListItem.Property(label2)]</label>
 			<visible>!String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))</visible>
 		</control>
 		<control type="label">
@@ -1495,15 +1596,15 @@
 		<param name="show">true</param>
 		<definition>
 			<!-- download: done, downloading (pulses), queued or failed -->
-			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>$VAR[L_DlIcon]</texture><visible>$PARAM[show] + !String.IsEmpty(ListItem.Property(download))</visible>
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>$VAR[L_DlIcon]</texture><visible>$PARAM[show] + ListItem.Property(download)</visible>
 				<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(ListItem.Property(download),downloading)">Conditional</animation>
 			</control>
 			<!-- subtitles in the subtitle language (fetched or built in), right of the download badge: LATAM / ESP / ES (which
 			     Spanish the file has), or the language's code, EN, FR... The chip is 52 wide, 76 for LATAM: one image 76 wide
 			     keeps the texture's proportions from the left -->
-			<control type="image"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><aspectratio align="left">keep</aspectratio><texture>$VAR[L_SubsChip]</texture><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1) + !String.IsEmpty(ListItem.Property(subs_code))</visible></control>
-			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>52</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1) + !String.IsEmpty(ListItem.Property(subs_code)) + !String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
-			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + String.IsEqual(ListItem.Property(subs_es),1) + !String.IsEmpty(ListItem.Property(subs_code)) + String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
+			<control type="image"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><aspectratio align="left">keep</aspectratio><texture>$VAR[L_SubsChip]</texture><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code)</visible></control>
+			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>52</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + !String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
+			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
 		</definition>
 	</include>
 
@@ -1531,14 +1632,10 @@
 		</definition>
 	</include>
 	<include name="L_SrcRow">
+		<!-- a source's texts and marks, over its card with the quality tile (lumen/card_src.png). Params text and dim: the texts'
+		     colours; lane, chiptext and ring: L_SrcRowPills. Kodi draws every row on every frame: each picture and text here counts
+		     some eight times, and a condition should be a yes or no (a property alone), not a comparison -->
 		<definition>
-			<control type="image">
-				<left>14</left>
-				<top>14</top>
-				<width>112</width>
-				<height>72</height>
-				<texture border="14" colordiffuse="$PARAM[tile]">lumen/card14.png</texture>
-			</control>
 			<control type="label">
 				<left>14</left>
 				<top>18</top>
@@ -1549,7 +1646,7 @@
 				<font>L_SrcQ</font>
 				<textcolor>$PARAM[text]</textcolor>
 				<label>$INFO[ListItem.Property(tile_q)]</label>
-				<visible>!String.IsEmpty(ListItem.Property(tile_sub))</visible>
+				<visible>ListItem.Property(tile_sub)</visible>
 			</control>
 			<control type="label">
 				<left>14</left>
@@ -1561,7 +1658,7 @@
 				<font>L_SrcQ</font>
 				<textcolor>$PARAM[text]</textcolor>
 				<label>$INFO[ListItem.Property(tile_q)]</label>
-				<visible>String.IsEmpty(ListItem.Property(tile_sub))</visible>
+				<visible>!ListItem.Property(tile_sub)</visible>
 			</control>
 			<control type="label">
 				<left>16</left>
@@ -1584,7 +1681,7 @@
 				<height>38</height>
 				<font>L_SrcL1</font>
 				<textcolor>$PARAM[text]</textcolor>
-				<label>$INFO[ListItem.Property(l1)]</label>
+				<label>$INFO[ListItem.Label]</label>
 			</control>
 			<control type="label">
 				<left>150</left>
@@ -1594,13 +1691,13 @@
 				<font>L_SrcL2</font>
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(l2)]</label>
-				<visible>String.IsEmpty(ListItem.Property(ls1)) + String.IsEmpty(ListItem.Property(as1)) + String.IsEmpty(ListItem.Property(nochk))</visible>
+				<visible>!ListItem.Property(ps) + !ListItem.Property(pa) + !ListItem.Property(nochk)</visible>
 			</control>
 			<!-- looking inside failed (plugin.video.lumen sourcelist.py): where the pills would be, the subtitle icon and why -->
 			<control type="group">
 				<left>150</left>
 				<top>56</top>
-				<visible>!String.IsEmpty(ListItem.Property(nochk))</visible>
+				<visible>ListItem.Property(nochk)</visible>
 				<control type="image"><top>4</top><width>26</width><height>26</height><texture colordiffuse="$PARAM[dim]">lumen/src_subs.png</texture></control>
 				<control type="label">
 					<left>36</left>
@@ -1632,26 +1729,15 @@
 				<textcolor>$PARAM[dim]</textcolor>
 				<label>$INFO[ListItem.Property(prov)]</label>
 			</control>
-			<include content="L_SrcRowPills"><param name="chip" value="$PARAM[chip]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /><param name="dim" value="$PARAM[dim]" /></include>
+			<include content="L_SrcRowPills"><param name="lane" value="$PARAM[lane]" /><param name="chiptext" value="$PARAM[chiptext]" /><param name="ring" value="$PARAM[ring]" /></include>
 			<!-- cached on the debrid service -->
-			<control type="group">
+			<control type="image">
 				<left>1000</left>
 				<top>33</top>
-				<visible>String.IsEqual(ListItem.Property(cached),1)</visible>
-				<control type="image">
-					<width>34</width>
-					<height>34</height>
-					<texture colordiffuse="$PARAM[tile]">lumen/disc34.png</texture>
-				</control>
-				<control type="label">
-					<width>34</width>
-					<height>34</height>
-					<align>center</align>
-					<aligny>center</aligny>
-					<font>L_SrcChip</font>
-					<textcolor>$PARAM[text]</textcolor>
-					<label>✓</label>
-				</control>
+				<width>34</width>
+				<height>34</height>
+				<texture colordiffuse="$PARAM[text]">lumen/src_cached.png</texture>
+				<visible>ListItem.Property(cached)</visible>
 			</control>
 		</definition>
 	</include>

@@ -32,8 +32,9 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import checkgate, paths
+from lumen import checkgate, config, paths, wrap
 from lumen.lang import t
+from lumen.store import save
 
 CHECK_AFTER = 1.0
 SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Sources > Check built-in subtitles off: no chips
@@ -48,17 +49,22 @@ CHECK_THREAD = 'lumen-check'
 DEBRIDS = {'realdebrid': 'Real-Debrid', 'alldebrid': 'AllDebrid', 'premiumize': 'Premiumize', 'torbox': 'TorBox',
            'offcloud': 'Offcloud'}
 CHECKABLE = ('cached', 'cloud', 'unchecked')
-BLANK = dict({'%s%d' % (k, i): '' for k in ('lc', 'ls', 'ac', 'as') for i in (1, 2, 3)}, nochk='',
-             in_mode='', in_head='', in_text='', s_state='', s_head='', s_text='', a_state='', a_head='', a_text='')
+PANEL = 560, 'L_Small'  # how wide the panel's texts are, and their font (wrap.py)
+# Every change to a row Kodi has waits for the moment between two frames when Kodi lets scripts in, and holds the picture up:
+# 2 ms for up to 11 changes, but 80 ms for the 300 of a long list. So the list gets its rows with their first line only, and
+# their details BATCH rows at a time: the ones on the screen (7) before it shows, then the nearest to the cursor.
+BATCH = 9
+STILL = .2  # seconds without a key before the cursor's place is asked for: that holds the picture up too
+LONG_PRESS = 0x01000000  # in a key's code once it has been held down
 
 PROVIDERS = {'torrentio': 'Torrentio', 'comet': 'Comet', 'bitmagnet': 'Bitmagnet', 'dmm': 'DMM', 'piratebay': 'Pirate Bay',
              'bitsearch': 'BitSearch', 'torz': 'Torz', 'mediafusion': 'MediaFusion', 'zilean': 'Zilean', 'knaben': 'Knaben',
              'rd_cloud': 'Your cloud', 'easynews': 'Easynews', 'aiostreams': 'AIOStreams', 'meteor': 'Meteor',
              'torrentsdb': 'TorrentsDB', 'nyaa': 'Nyaa', 'animetosho': 'AnimeTosho', 'therarbg': 'TheRARBG'}
-SERVICES = [(r'amzn|amazon', 'Amazon'), (r'nf|netflix', 'Netflix'), (r'dsnp|dsny|disney', 'Disney+'),
-            (r'hmax|max', 'Max'), (r'atvp|aptv', 'Apple TV+'), (r'hulu', 'Hulu'), (r'pcok|peacock', 'Peacock'),
-            (r'pmtp|paramount', 'Paramount+'), (r'stan', 'Stan'), (r'crav', 'Crave'), (r'sky(?:show)?', 'Sky'),
-            (r'cr|crunchyroll', 'Crunchyroll'), (r'itunes', 'iTunes'), (r'mubi', 'MUBI')]
+SERVICES = (('Amazon', {'amzn', 'amazon'}), ('Netflix', {'nf', 'netflix'}), ('Disney+', {'dsnp', 'dsny', 'disney'}), ('Max', {'hmax', 'max'}),
+            ('Apple TV+', {'atvp', 'aptv'}), ('Hulu', {'hulu'}), ('Peacock', {'pcok', 'peacock'}), ('Paramount+', {'pmtp', 'paramount'}),
+            ('Stan', {'stan'}), ('Crave', {'crav'}), ('Sky', {'sky', 'skyshow'}), ('Crunchyroll', {'cr', 'crunchyroll'}), ('iTunes', {'itunes'}),
+            ('MUBI', {'mubi'}))
 NOT_GROUPS = {'dl', 'rip', 'hd', 'web', 'x264', 'x265', 'h264', 'h265', 'hevc', 'avc', 'aac', 'ddp', 'mkv', 'mp4',
               'remux', 'bluray', 'hdr', 'dv', 'atmos', 'eng', 'ita', 'spa', 'multi', '1080p', '720p', '2160p'}
 
@@ -69,89 +75,94 @@ def log(msg, level=xbmc.LOGINFO):
 
 # --- describing a source -------------------------------------------------------------------------------------------
 
-def _has(pattern, text):
-	return re.search(r'(?<![a-z0-9])(?:%s)(?![a-z0-9])' % pattern, text) is not None
+def _numbered(word):
+	return {word} | {word + digit for digit in '0123456789'}
+
+
+# What a release name says, the first line that fits: what Lumen calls it, POV's tag for it, the words for it, those with a
+# separator inside, and what counts even as part of a word. Names come by the hundred, so there is no pattern search here.
+KINDS = (('Remux', 'REMUX', {'remux'}, (), ()),
+         ('Blu-ray', 'BLURAY', {'bluray', 'bdrip', 'brrip', 'bd25', 'bd50', 'bdmux'}, ('blu-ray',), ()),
+         ('WEB-DL', '', {'webdl'}, ('web-dl',), ()),
+         ('WEBRip', '', {'webrip'}, ('web-rip',), ()),
+         ('WEB', 'WEB', {'web'}, (), ()),
+         ('HDTV', 'HDTV', {'hdtv', 'pdtv', 'tvrip'}, (), ()),
+         ('DVD', 'DVD', {'dvd', 'dvdrip', 'dvdscr'}, (), ()),
+         ('CAM', '', {'cam', 'hdcam', 'ts', 'telesync', 'hdts', 'tc', 'telecine'}, (), ()))
+CODECS = (('AV1', 'AV1', {'av1'}, (), ()),
+          ('HEVC', 'HEVC', {'x265', 'h265', 'hevc'}, ('h.265',), ()),
+          ('H.264', 'AVC', {'x264', 'h264', 'avc'}, ('h.264',), ()),
+          ('XviD', 'XVID', {'xvid', 'divx'}, (), ()))
+AUDIO = (('Dolby Atmos', 'ATMOS', {'atmos'}, (), ()),
+         ('Dolby TrueHD', 'TRUEHD', {'truehd'}, (), ()),
+         ('DTS-HD MA', 'DTS-HD MA', {'dtshdma', 'dtsma'}, ('dts-hd.ma', 'dts-hdma', 'dtshd.ma', 'dts-ma'), ()),
+         ('DTS:X', 'DTS-X', {'dtsx'}, ('dts-x',), ()),
+         ('DTS-HD', 'DTS-HD', {'dtshd'}, ('dts-hd',), ()),
+         ('DTS', 'DTS', {'dts'}, (), ()),
+         ('Dolby Digital+', 'DD+', _numbered('ddp') | {'eac3'}, ('dd+', 'e-ac-3'), ('ddp5', 'ddp2')),
+         ('Dolby Digital', 'DD', _numbered('dd') | {'ac3', 'dolbydigital'}, ('dolby.digital',), ('dd5',)),
+         ('AAC', 'AAC', _numbered('aac'), (), ('aac2', 'aac5')),
+         ('Opus', 'OPUS', {'opus'}, (), ()),
+         ('FLAC', 'FLAC', {'flac'}, (), ()))
+VISION = (('Dolby Vision', 'D/VISION', {'dv', 'dovi', 'dolbyvision'}, ('dolby.vision',), ()),)
+HDR = (('HDR10+', '', {'hdr10plus', 'hdr10p'}, ('hdr10+',), ()), ('HDR', 'HDR', {'hdr', 'hdr10'}, (), ()))
+MULTI = {'multi', 'dual'}
+WITH_CHANNELS = ('ddp', 'dd+', 'dd', 'aac', 'dts', 'truehd', 'atmos', 'opus', 'flac', 'ac3', 'ma', 'hd')  # "DDP5.1", "TrueHD.7.1"
+LETTERS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789')
+
+
+def _apart(text, low):
+	"""text is in low with no letter or digit right before or after it."""
+	at = low.find(text)
+	while at >= 0:
+		end = at + len(text)
+		if low[at - 1:at] not in LETTERS and low[end:end + 1] not in LETTERS:
+			return True
+		at = low.find(text, at + 1)
+	return False
+
+
+def _says(table, tags, words, low):
+	for label, tag, any_of, parts, inside in table:
+		if tag in tags or not words.isdisjoint(any_of):
+			return label
+		for part in parts:
+			if _apart(part, low):
+				return label
+		for part in inside:
+			if part in low:
+				return label
+	return ''
+
+
+def _channels(tags, low):
+	"""'5.1', from the name ("DDP5.1") or POV's tag, or ''."""
+	for m in re.finditer(r'(?=([1-9])\.?([01])(?![0-9]))', low):
+		before = low[:m.start()]
+		if before.endswith(WITH_CHANNELS) or before[-1:] == '.' and before[:-1].endswith(WITH_CHANNELS):
+			return '%s.%s' % m.groups()
+	return next((value for tag, value in (('8CH', '7.1'), ('7CH', '6.1'), ('6CH', '5.1'), ('2CH', '2.0')) if tag in tags), '')
 
 
 def describe(item, meta):
 	"""Row and panel texts for one POV result."""
 	name = item.get('name') or item.get('display_name') or ''
 	low = re.sub(r'[._\s]+', '.', name.lower())
-	tags = {tag.strip() for tag in re.sub(r'\[/?[a-z]+\]', '', (item.get('extraInfo') or '').upper()).split('|')}
-	both = low + '.' + '.'.join(tag.lower().replace(' ', '.') for tag in tags)
+	words = set(re.findall('[a-z0-9]+', low))
+	extra = (item.get('extraInfo') or '').upper()
+	tags = {tag.strip() for tag in extra.split('|')} - {''}
 
-	service = next((label for pat, label in SERVICES if _has(pat, low)), '')
-	if 'REMUX' in tags or _has('remux', low):
-		kind = 'Remux'
-	elif 'BLURAY' in tags or _has(r'blu-?ray|bdrip|brrip|bd25|bd50|bdmux', low):
-		kind = 'Blu-ray'
-	elif _has(r'web-?dl|webdl', low):
-		kind = 'WEB-DL'
-	elif _has('webrip|web-rip', low):
-		kind = 'WEBRip'
-	elif 'WEB' in tags or _has('web', low):
-		kind = 'WEB'
-	elif 'HDTV' in tags or _has('hdtv|pdtv|tvrip', low):
-		kind = 'HDTV'
-	elif 'DVD' in tags or _has(r'dvd(?:rip|scr)?', low):
-		kind = 'DVD'
-	elif _has(r'cam|hdcam|ts|telesync|hdts|tc|telecine', low):
-		kind = 'CAM'
-	else:
-		kind = ''
-
-	hdr = ''
-	if '[B]D/VISION[/B]' in (item.get('extraInfo') or '').upper() or 'D/VISION' in tags or _has(r'dv|dovi|dolby\.?vision', low):
-		hdr = 'Dolby Vision'
-	if _has(r'hdr10\+|hdr10plus|hdr10p', low):
-		hdr = (hdr + ' · HDR10+') if hdr else 'HDR10+'
-	elif 'HDR' in tags or _has(r'hdr|hdr10', low):
-		hdr = (hdr + ' · HDR') if hdr else 'HDR'
-
-	if 'AV1' in tags or _has('av1', low):
-		codec = 'AV1'
-	elif 'HEVC' in tags or _has(r'x265|h\.?265|hevc', low):
-		codec = 'HEVC'
-	elif 'AVC' in tags or _has(r'x264|h\.?264|avc', low):
-		codec = 'H.264'
-	elif 'XVID' in tags or _has('xvid|divx', low):
-		codec = 'XviD'
-	else:
-		codec = ''
-
-	if 'ATMOS' in tags or _has('atmos', low):
-		audio = 'TrueHD Atmos' if ('TRUEHD' in tags or _has('truehd', low)) else 'Dolby Atmos'
-	elif 'TRUEHD' in tags or _has('truehd', low):
-		audio = 'Dolby TrueHD'
-	elif 'DTS-HD MA' in tags or _has(r'dts-?hd\.?ma|dts-?ma', low):
-		audio = 'DTS-HD MA'
-	elif 'DTS-X' in tags or _has(r'dts-?x', low):
-		audio = 'DTS:X'
-	elif 'DTS-HD' in tags or _has(r'dts-?hd', low):
-		audio = 'DTS-HD'
-	elif 'DTS' in tags or _has('dts', low):
-		audio = 'DTS'
-	elif 'DD+' in tags or _has(r'ddp\d?|dd\+|eac3|e-ac-3', low) or 'ddp5' in low or 'ddp2' in low:
-		audio = 'Dolby Digital+'
-	elif 'DD' in tags or _has(r'dd\d?|ac3|dd5|dolby\.?digital', low) or 'dd5' in low:
-		audio = 'Dolby Digital'
-	elif 'AAC' in tags or _has(r'aac\d?', low) or 'aac2' in low or 'aac5' in low:
-		audio = 'AAC'
-	elif 'OPUS' in tags or _has('opus', low):
-		audio = 'Opus'
-	elif 'FLAC' in tags or _has('flac', low):
-		audio = 'FLAC'
-	else:
-		audio = ''
-	ch = re.search(r'(?:ddp|dd\+|dd|aac|dts|truehd|atmos|opus|flac|ac3|eac3|ma|hd)\.?([1-9])[.\s]?([01])(?![0-9])', low)
-	channels = '%s.%s' % ch.groups() if ch else ''
-	if not channels:
-		for tag, value in (('8CH', '7.1'), ('7CH', '6.1'), ('6CH', '5.1'), ('2CH', '2.0')):
-			if tag in tags:
-				channels = value
-				break
+	service = next((label for label, any_of in SERVICES if not words.isdisjoint(any_of)), '')
+	kind = _says(KINDS, tags, words, low)
+	vision = 'Dolby Vision' if '[B]D/VISION[/B]' in extra else _says(VISION, tags, words, low)
+	hdr = ' · '.join(p for p in (vision, _says(HDR, tags, words, low)) if p)
+	codec = _says(CODECS, tags, words, low)
+	audio = _says(AUDIO, tags, words, low)
+	if audio == 'Dolby Atmos' and ('TRUEHD' in tags or 'truehd' in words):
+		audio = 'TrueHD Atmos'
+	channels = _channels(tags, low)
 	audio_full = ('%s %s' % (audio, channels)).strip() if audio else (channels and t('Audio %s') % channels)
-	multi = 'MULTI-LANG' in tags or _has(r'multi|dual', low)
+	multi = 'MULTI-LANG' in tags or not words.isdisjoint(MULTI)
 
 	group = ''
 	g = re.search(r'-([A-Za-z0-9]{2,15})(?:\.?\[[^\]]*\])?(?:\.(?:mkv|mp4|avi|m4v|ts))?(?:\.?\[[^\]]*\])?\s*\.?$', name)
@@ -163,7 +174,9 @@ def describe(item, meta):
 	cut = re.search(r'(?i)s\d{1,2}[ ._-]?e\d{1,3}(?:-e?\d{1,3})?|s\d{1,2}(?=[ ._-])|season[ ._]?\d+|(?<![0-9])(?:19|20)\d{2}(?![0-9])', short)
 	if cut and cut.end() < len(short) - 3:
 		short = short[cut.end():].lstrip(' ._-')
-	short = re.sub(r'\s*\[(?:eztv[^\]]*|tgx|rarbg|ettv|vtv|tvrx)\]\s*', '', short, flags=re.I).strip(' .')
+	if '[' in short:
+		short = re.sub(r'\s*\[(?:eztv[^\]]*|tgx|rarbg|ettv|vtv|tvrx)\]\s*', '', short, flags=re.I)
+	short = short.strip(' .')
 
 	quality = item.get('quality') or 'SD'
 	bucket = quality if quality in ('4K', '1080p', '720p') else 'SD'
@@ -223,7 +236,9 @@ def _file_key(item):
 	"""The same release file found in different torrents (e.g. single episode and inside a pack): its name without
 	extension and site tags, and its size to the 10 MB."""
 	name = re.sub(r'\.(mkv|mp4|avi|m4v|ts)$', '', (item.get('name') or '').lower())
-	name = re.sub(r'[\s._-]*\[[^\]]*\][\s._-]*', '', name).strip(' .')
+	if '[' in name:
+		name = re.sub(r'[\s._-]*\[[^\]]*\][\s._-]*', '', name)
+	name = name.strip(' .')
 	try:
 		return 'f:%s|%d' % (name, round(float(item.get('size') or 0) * 100))
 	except (TypeError, ValueError):
@@ -258,6 +273,23 @@ def merge(results):
 			index[k] = len(rows)
 		rows.append({'key': key, 'item': item, 'providers': [provider_name(item)], 'state': state, 'status': status})
 	return rows
+
+
+def lane(kind, states, codes, own, wide):
+	"""A row's pills, the subtitles' (kind s) or the audio's (a), as the skin draws them (tools/build_srcpills.py): one picture for
+	the lane, and each code in the place its pill has. states: yes | no | forced | checking, one per language looked for, none:
+	no pills; codes: what was found; own: the languages' own codes, for the pills of what is missing; wide: the pill that needs
+	more room (LATAM), 0 none."""
+	states = [state for state in states[:len(own)] if state]
+	if not states:
+		return {}
+	wide = wide if wide <= len(states) else 0
+	letters = ''.join({'yes': 'y', 'checking': 'c'}.get(state, 'n') for state in states)
+	props = {'p' + kind: '%s_n%dw%d_%s' % (kind, len(states), wide, letters), kind + '_busy': '1' if 'c' in letters else ''}
+	for i, letter in enumerate(letters, 1):
+		place = '%d%s' % (i, 'w' if i == wide else 'm' if 0 < wide < i else '')
+		props['%s%s%s' % (kind, place, 'y' if letter == 'y' else 'n')] = codes[i - 1] if letter == 'y' else own[i - 1]
+	return props
 
 
 # --- remembered checks ---------------------------------------------------------------------------------------------
@@ -309,10 +341,7 @@ def _save_cache(new):
 			del cache[k]
 	try:
 		os.makedirs(paths.STATE, exist_ok=True)
-		tmp = CACHE + '.tmp'
-		with open(tmp, 'w') as f:
-			json.dump(cache, f)
-		os.replace(tmp, CACHE)
+		save(CACHE, cache)
 	except OSError as e:
 		log('could not save checks: %s' % e, xbmc.LOGWARNING)
 
@@ -345,6 +374,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.filter = None
 		self.cached_only = any(r['state'] == 'uncached' for r in self.rows)  # hides only what is known uncached
 		self.view = []
+		self.full = {'key': 'full', 'full': True}  # the last row of a list with quick results only: Search all providers
+		self.painting = threading.Lock()  # who gives rows their details
+		self.moved = 0  # when the last key came
 		self.closing = False
 		self.busy_key = None
 		self.lock = threading.Lock()
@@ -355,6 +387,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	# building
 	def onInit(self):
 		_list_open()  # the checks ahead leave the rest to the list (precheck)
+		self.opened = time.time()
 		self.list = self.getControl(LIST)
 		self._look_props()
 		self._header()
@@ -362,17 +395,12 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
 
 	def _look_props(self):
-		"""The pills' places and codes (Includes_LumenSrcPills.xml): one per language looked for, subtitles then audio.
-		lumen.src.layout / alayout: n<count>w<the wide one, 0: none> (Spanish: LATAM is wider); lumen.src.aclass:
-		s<subtitle pills>, where the audio pills start in a row."""
+		"""What the pills need to know of the languages looked for (lane()): their own codes, and which one is wide (Spanish:
+		LATAM). lumen.src.aclass: s<subtitle pills>, where the audio pills start in a row."""
 		from lumen import sublang
-		home = xbmcgui.Window(10000)
-		for prefix, langs, layout in (('lc', self.look, 'layout'), ('ac', self.alook, 'alayout')):
-			wide = next((i + 1 for i, lg in enumerate(langs) if sublang.wide(lg)), 0)
-			home.setProperty('lumen.src.' + layout, 'n%dw%d' % (len(langs), wide) if langs else '')
-			for i in range(sublang.LOOK_MAX):
-				home.setProperty('lumen.src.%s%d' % (prefix, i + 1), sublang.chip(lang=langs[i]) if i < len(langs) else '')
-		home.setProperty('lumen.src.aclass', 's%d' % len(self.look))
+		self.lanes = {kind: ([sublang.chip(lang=lg) for lg in langs], next((i for i, lg in enumerate(langs, 1) if sublang.wide(lg)), 0))
+		              for kind, langs in (('s', self.look), ('a', self.alook))}
+		xbmcgui.Window(10000).setProperty('lumen.src.aclass', 's%d' % len(self.look))
 
 	def _header(self):
 		m = self.meta
@@ -419,26 +447,46 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.setProperty('src.filter', str(next(c for c, b in CHIPS.items() if b == self.filter)))
 		self.setProperty('src.cached_only', '1' if self.cached_only else '')
 		self.setProperty('src.has_uncached', '1' if any(r['state'] == 'uncached' and not r.get('found_uncached') for r in self.rows) else '')
-		self.view = [r for r in self.rows if self._visible(r)]
-		if self.prescrape:
-			self.view.append({'key': 'full', 'full': True})
-		items = [self._listitem(r) for r in self.view]
+		self.view = [r for r in self.rows if self._visible(r)] + ([self.full] if self.prescrape else [])
+		for row in self.view:
+			if 'li' not in row:
+				row['li'], row['due'] = xbmcgui.ListItem(row.get('l1') or t('Search all providers')), True
+		self._paint(0)
 		self.list.reset()
-		self.list.addItems(items)
+		self.list.addItems([row['li'] for row in self.view])
+		self.moved = time.time()  # the cursor is on the first one
 		self.setProperty('src.empty', '' if self.view else '1')
 		if focus_list and self.view:
 			self.setFocusId(LIST)
 
-	def _listitem(self, row):
-		li = xbmcgui.ListItem(row.get('l1') or t('Search all providers'))
-		row['li'] = li
+	def _paint(self, at):
+		"""BATCH rows get the details they lack, the nearest to row number at first."""
+		with self.painting:
+			view = self.view
+			rows = [view[i] for i in sorted((i for i, row in enumerate(view) if row.get('due')), key=lambda i: abs(i - at))[:BATCH]]
+			details = [self._details(row) for row in rows]  # all worked out first, so that Kodi waits once, and briefly
+			for row, props in zip(rows, details):
+				row['due'] = False
+				self._set(row, props)
+
+	def _show(self, row):
+		"""What a row says changed. One that has no details yet gets them in its turn."""
+		with self.painting:
+			if row.get('due') is False:
+				self._set(row, self._details(row))
+
+	def _set(self, row, props):
+		had, props = row.get('shown') or {}, {k: v for k, v in props.items() if v}
+		new = {**dict.fromkeys(set(had) - set(props), ''), **{k: v for k, v in props.items() if had.get(k) != v}}
+		row['shown'] = props
+		if new:
+			row['li'].setProperties(new)
+
+	def _details(self, row):
 		if row.get('full'):
-			li.setProperties({'full': '1', 'l1': t('Search all providers'), 'l2': t('These are only your cloud and quick results'),
-			                  'tile_q': '…', 'section': t('More')})
-			return li
-		li.setProperties(self._row_props(row))
-		self._show_check(row)
-		return li
+			return {'full': '1', 'l1': t('Search all providers'), 'l2': t('These are only your cloud and quick results'),
+			        'tile_q': '…', 'section': t('More')}
+		return {**self._row_props(row), **self._check_props(row)}
 
 	def _row_props(self, row):
 		n = len(row['providers'])
@@ -452,58 +500,54 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'size': row['size'],
 			'l2': row['short'] or row['l2'], 'prov': ' · '.join(p for p in (note, where) if p),
 			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], t('direct'))),
-			'fname': row['item'].get('name') or '', 'f_size': row['size'] or '—', 'f_from': row['from'],
+			'fname': wrap.lines(row['item'].get('name') or '', *PANEL, most=2), 'f_size': row['size'] or '—', 'f_from': row['from'],
 			'f_video': row['video'], 'f_audio': row['audio'],
 			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''),
 			'f_status': t('Didn\'t work a moment ago') if row.get('dead') else t('Same release as last episode') if row.get('same') and row['state'] in ('cached', 'cloud') else row['status']}
 
-	def _show_check(self, row):
-		"""The row's pills and the panel's lower part (script-lumen-sources.xml): one block (in_mode one: in_head,
-		in_text) when there is nothing to look inside, or a section each for the subtitles and the audio (in_mode two:
-		s_state / a_state off | reading | done, s_head, s_text, a_head, a_text)."""
-		li = row.get('li')
-		if li is None or row.get('full'):
-			return
-		props = dict(BLANK)
+	def _check_props(self, row):
+		"""The row's pills and the panel's lower part (script-lumen-sources.xml): one block (in_one: in_head, in_text) when
+		there is nothing to look inside, or a section each for the subtitles and the audio (in_two: s_off | s_reading |
+		s_done, s_head, s_text, and a_ the same)."""
+		one = lambda head, text='': {'in_one': '1', 'in_head': head, 'in_text': wrap.lines(text, *PANEL, most=4)}
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
 		if not self.inside:
-			props.update(in_mode='one', in_head=t('Not checked'),
-			             in_text=t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Sources.'))
+			props = one(t('Not checked'), t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Sources.'))
 		elif row.get('waiting') and not res and not row.get('checking'):
 			name = DEBRIDS.get(checkgate.service(row['item']), t('your debrid service'))
-			props.update(in_mode='one', in_head=t('Waiting to check'), in_text={
+			props = one(t('Waiting to check'), {
 				'budget': t('Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. '
 				            'It checks this one as soon as it can.') % name,
 				'gap': t('%s takes one check every 20 seconds, so this one starts in a moment.') % name,
 				}.get(row['waiting'], t('It starts when the checks running now end.')))
 		elif row['state'] not in CHECKABLE:
 			uncached = row['state'] == 'uncached'
-			props.update(in_mode='one', in_head=t('Not cached') if uncached else t('Nothing to check'),
-			             in_text=t('There is no file to look inside until it is.') if uncached else '')
+			props = one(t('Not cached') if uncached else t('Nothing to check'),
+			            t('There is no file to look inside until it is.') if uncached else '')
 		elif res and not row.get('checking') and res['state'] not in ('yes', 'no', 'forced'):
-			props.update(in_mode='one', in_head=res['heading'], in_text=res.get('detail', ''))
+			props = one(res['heading'], res.get('detail', ''))
 			if res['state'] in ('error', 'na'):  # the row's second line says so, where the pills would be
 				why = {'disc': t('Blu-ray disc copy'), 'nofile': t('no playable file')}.get(res.get('why')) or \
 				      (t('a format it can\'t read') if res['state'] == 'na' else t('the file didn\'t load') if res['heading'] == t('Couldn\'t read this file') else '')
 				props['nochk'] = t('Couldn\'t check') + ('  ·  ' + why if why else '')
 		else:
-			props['in_mode'] = 'two'
-			reading = row.get('checking') or not res
-			for on, p, pill, langs in ((self.subs_on, 's', 'ls', self.look), (self.audio_on, 'a', 'as', self.alook)):
+			props = {'in_two': '1'}
+			for on, p, langs in ((self.subs_on, 's', self.look), (self.audio_on, 'a', self.alook)):
 				if not on:
-					props.update({p + '_state': 'off', p + '_head': t('Off: Lumen settings > Sources > %s') % (
-						t('Check built-in subtitles') if p == 's' else t('Check audio tracks'))})
-				elif reading:
-					props.update({p + '_state': 'reading', p + '_head': t('Reading the file…')})
+					props.update({p + '_off': '1', p + '_head': wrap.lines(t('Off: Lumen settings > Sources > %s') % (
+						t('Check built-in subtitles') if p == 's' else t('Check audio tracks')), *PANEL)})
+				elif row.get('checking') or not res:
+					props.update({p + '_reading': '1', p + '_head': t('Reading the file…')})
 					if row.get('checking'):
-						props.update({'%s%d' % (pill, i + 1): 'checking' for i in range(len(langs))})
-			if not reading:
-				if self.subs_on:
-					props.update(self._subs_props(res), s_state='done')
-				if self.audio_on:
+						props.update(lane(p, ['checking'] * len(langs), (), *self.lanes[p]))
+				else:
 					from lumen import probe
-					props.update(probe.audio_panel(res, self.alook), a_state='done')
-		li.setProperties(props)
+					got = self._subs_props(res) if p == 's' else probe.audio_panel(res, langs)
+					state, code = ('ls%d', 'lc%d') if p == 's' else ('as%d', 'ac%d')
+					pills = range(1, len(langs) + 1)
+					props.update({p + '_done': '1', p + '_head': got[p + '_head'], p + '_text': wrap.lines(got[p + '_text'], *PANEL, most=2)})
+					props.update(lane(p, [got.get(state % i, '') for i in pills], [got.get(code % i, '') for i in pills], *self.lanes[p]))
+		return props
 
 	def _subs_props(self, res):
 		"""The subtitle pills and the panel's subtitle section for a check."""
@@ -519,26 +563,34 @@ class SourceList(xbmcgui.WindowXMLDialog):
 
 	# the 1-second check
 	def _watch(self):
-		"""Starts the checks, one at a time (checkgate): the row rested on for CHECK_AFTER seconds, then (Check
-		sources: Automatically) the cached rows from the top, as the list shows them."""
-		last, since, beat = None, 0, 0
-		while not self.closing and not xbmc.Monitor().abortRequested():
+		"""Gives the rows their details, the nearest to the cursor first (_paint), and starts the checks, one at a time
+		(checkgate): the row rested on for CHECK_AFTER seconds, then (Check sources: Automatically) the cached rows from the
+		top, as the list shows them."""
+		monitor = xbmc.Monitor()
+		pos, since, beat, looked, seen = 0, time.time(), 0, 0, 0
+		while not self.closing and not monitor.abortRequested():
 			time.sleep(0.15)
-			if time.time() - beat > 2:
+			now = time.time()
+			if now - beat > 2:
 				beat = _list_open()
 				self._reload_saved()
-			try:
-				pos = self.list.getSelectedPosition() if self.getFocusId() in (LIST, PRIMARY, DOWNLOAD, MORE) else -1
-			except Exception:
-				continue
-			if pos != last:
-				last, since = pos, time.time()
+			due, moved = any(row.get('due') for row in self.view), self.moved
+			if due or (moved != seen and now - moved > STILL) or now - looked > 2:
+				seen, looked = moved, now
+				try:
+					at = self.list.getSelectedPosition() if self.getFocusId() in (LIST, PRIMARY, DOWNLOAD, MORE) else -1
+				except Exception:
+					continue
+				if at != pos:
+					pos, since = at, moved if now - moved < CHECK_AFTER else now
+			if due:
+				self._paint(max(0, pos))
 			if not self.inside:
 				continue
 			# one check at a time (checkgate): the row rested on first; with Automatically every cached row is checked
 			# anyway, so it needn't rest
 			rest = 0 if self.auto else CHECK_AFTER
-			focused = self.view[pos] if 0 <= pos < len(self.view) and time.time() - since >= rest else None
+			focused = self.view[pos] if 0 <= pos < len(self.view) and now - max(since, moved) >= rest else None
 			todo = [focused] if focused is not None and self._wants(focused, True) else []
 			if self.auto:  # the top N rows (In the source list, look inside) of the list as it shows them (filters too)
 				todo += [r for r in self._top() if r is not focused and self._wants(r, False)]
@@ -552,7 +604,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 						why = checkgate.why(svc) or 'busy'
 						if row.get('waiting') != why:
 							row['waiting'] = why
-							self._show_check(row)
+							self._show(row)
 					continue
 				row.pop('waiting', None)
 				row['checking'] = True
@@ -587,8 +639,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			new = {k: v for k, v in saved.items() if k not in self.cache}
 			self.cache.update(new)
 		for row in self.rows:
-			if new and not row.get('check') and check_key(row, self.meta) in new:
-				self._show_check(row)
+			if new and not row.get('check') and check_key(row, self.meta) in new and 'li' in row:
+				row['due'] = True  # _watch shows it
 
 	def _check_paced(self, row, svc, token):
 		try:
@@ -599,10 +651,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 
 	def _check(self, row, again=False):
 		row['checking'] = True
-		self._show_check(row)
+		self._show(row)
 		res = check_row(row, self.meta)
-		if row.get('li') is not None:
-			row['li'].setProperties(self._row_props(row))
 		key = check_key(row, self.meta)
 		if res['state'] not in ('error', 'uncached'):
 			with self.lock:
@@ -610,9 +660,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				_save_cache(self.cache)
 			self.cache_mtime = _cache_mtime()
 			for twin in self.rows:  # the same file on another service: the same inside
-				if twin is not row and not twin.get('full') and not twin.get('check') and check_key(twin, self.meta) == key:
-					self._show_check(twin)
-		self._show_check(row)
+				if twin is not row and not twin.get('check') and check_key(twin, self.meta) == key:
+					self._show(twin)
+		self._show(row)
 
 	def _resolve(self, row):
 		return resolve(row, self.meta)
@@ -656,8 +706,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self.close()
 		elif not self.cancelled:
 			for row in self.rows:  # say which ones failed
-				if row.get('dead') and row.get('li') is not None:
-					row['li'].setProperties(self._row_props(row))
+				if row.get('dead'):
+					self._show(row)
 			xbmcgui.Dialog().notification(t('Couldn\'t play it'), t('None of the sources tried worked. Choose another.'),
 			                              xbmcgui.NOTIFICATION_WARNING, 5000, False)
 
@@ -725,8 +775,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if sublang.pick_audio():
 				self.alook = sublang.audio_langs()
 				self._look_props()
-				for row in self.view:
-					self._show_check(row)
+				self._show_all()
 			return
 		if not sublang.pick_look():
 			return
@@ -736,10 +785,17 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if row.get('check') and row['check'].get('subs') is None and row['check'].get('state') in ('yes', 'no', 'forced'):
 				row.pop('check')
 		self._look_props()
-		for row in self.view:
-			self._show_check(row)
+		self._show_all()
+
+	def _show_all(self):
+		"""Other languages to look for: every row's pills, those around the cursor now, the rest in their turn (_watch)."""
+		for row in self.rows:
+			if 'li' in row:
+				row['due'] = True
+		self._paint(max(0, self.list.getSelectedPosition()))
 
 	def onClick(self, cid):
+		self.moved = time.time()
 		if self.starting:
 			return
 		if cid in (LIST, PRIMARY):
@@ -756,7 +812,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self._fill()
 
 	def onAction(self, action):
-		aid = action.getId()
+		aid, self.moved = action.getId(), time.time()
 		if self.starting:  # trying sources: Back stops, the rest waits
 			if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
 				self.cancelled = True
@@ -766,7 +822,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self.selected = (None, '')
 			self.close()
 		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() == LIST:
-			self._more()
+			if not (action.getButtonCode() & LONG_PRESS and time.time() - self.opened < 1):  # the OK on Play, still held (longpress.py)
+				self._more()
 
 	def close(self):
 		self.closing = True
@@ -896,10 +953,7 @@ def keep_results(results, orig, meta):
 		del kept[k]
 	try:
 		os.makedirs(paths.STATE, exist_ok=True)
-		tmp = KEPT + '.tmp'
-		with open(tmp, 'w') as f:
-			json.dump(kept, f)
-		os.replace(tmp, KEPT)
+		save(KEPT, kept)
 	except (OSError, TypeError, ValueError) as e:
 		log('could not keep the sources found: %s' % e, xbmc.LOGWARNING)
 
@@ -1034,7 +1088,7 @@ def precheck(results, meta):
 
 
 def config_off(name):
-	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % name)
+	return config.skin_bool(name)
 
 
 def describe_short(row):

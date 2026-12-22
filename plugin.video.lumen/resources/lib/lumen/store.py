@@ -4,9 +4,26 @@ import os
 
 
 def tmp_name(path):
-	"""A temporary file beside path that no other write uses: plugin calls run at once in Kodi's one process (the movie
-	page's rows), and a shared name let one call's os.replace take the file away from another's."""
+	"""A temporary file beside path that no other write uses: the service's threads and plugin calls can write the same one at once
+	(a movie page's rows), and a shared name let one's os.replace take the file away from another's."""
 	return '%s.%x.tmp' % (path, int.from_bytes(os.urandom(6), 'big'))
+
+
+def save(path, data):
+	"""Write a file whole or not at all: data as JSON, or as it is when it is text or bytes."""
+	if not isinstance(data, (str, bytes)):
+		data = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+	tmp = tmp_name(path)
+	try:
+		with open(tmp, 'wb') as f:
+			f.write(data.encode('utf-8') if isinstance(data, str) else data)
+		os.replace(tmp, path)
+	except OSError:
+		try:
+			os.remove(tmp)
+		except OSError:
+			pass
+		raise
 
 
 class Store:
@@ -21,30 +38,32 @@ class Store:
 		except (OSError, ValueError):
 			return default
 
-	def _write(self, path, data):
-		tmp = tmp_name(path)
-		with open(tmp, 'w', encoding='utf-8') as f:
-			json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-		os.replace(tmp, path)
-
 	def widget_path(self, key):
 		return os.path.join(self.base, 'widgets', key + '.json')
 
 	def read_widget(self, key):
 		return self._read(self.widget_path(key))
 
+	def stamp(self, key):
+		"""What tells one version of a row's file from another, without reading it (they are megabytes of JSON together);
+		0 when there is none."""
+		try:
+			st = os.stat(self.widget_path(key))
+			return [st.st_mtime_ns, st.st_size]
+		except OSError:
+			return 0
+
 	def write_widget(self, key, data):
-		self._write(self.widget_path(key), data)
+		save(self.widget_path(key), data)
 
-	def read_meta(self):
-		return self._read(os.path.join(self.base, 'meta.json'), {})
-
-	def write_meta(self, meta):
-		self._write(os.path.join(self.base, 'meta.json'), meta)
+	def meta(self, log=None):
+		"""The titles' details kept on disk (metadb.py), a new view of them for each call."""
+		from lumen.metadb import Meta
+		return Meta(self.base, log)
 
 	def read_checked(self):
 		"""{widget key: when it was last fetched successfully}."""
 		return self._read(os.path.join(self.base, 'checked.json'), {})
 
 	def write_checked(self, checked):
-		self._write(os.path.join(self.base, 'checked.json'), checked)
+		save(os.path.join(self.base, 'checked.json'), checked)

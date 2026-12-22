@@ -17,7 +17,7 @@
 		</include>
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(21) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-			<animation effect="fade" start="100" end="40" time="0" condition="Control.HasFocus(21) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(21) + Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<control type="label" id="101">
 				<left>100</left>
 				<top>156</top>
@@ -274,7 +274,7 @@
 		</include>
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(20) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-			<animation effect="fade" start="100" end="40" time="0" condition="Control.HasFocus(20) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(20) + Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<control type="label" id="102">
 				<left>1016</left>
 				<top>156</top>

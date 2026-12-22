@@ -29,8 +29,9 @@ def item(i, what):
 
 def slot(i):
 	a, b, c = FIRST + 3 * i, FIRST + 3 * i + 1, FIRST + 3 * i + 2
-	has = '!String.IsEmpty(%s)' % item(i, 'Label')
-	complete = 'String.IsEqual(%s,true)' % item(i, 'Property(complete)')
+	# asked on every frame, for all the slots: a property as a yes or no is what Kodi answers fastest (build_home.py says why)
+	has = item(i, 'Property(label2)')
+	complete = item(i, 'Property(complete)')
 	# Kodi does not resolve Container(1151).ListItemAbsolute(i).Property(season) as String.IsEqual's second argument
 	# (the comparison never matched), so the selected season is told by the button id show.py and the onfocus actions
 	# store in lumen.show.season_btn (c for a fully watched season)

@@ -1,13 +1,10 @@
 """Network side: MDBList lists + TMDb metadata. No Kodi imports, so it runs anywhere."""
 import json
-import os
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 
-from lumen import lang
+from lumen import lang, net
+from lumen.store import save
 
 MDBLIST = 'https://api.mdblist.com'
 TMDB = 'https://api.themoviedb.org/3'
@@ -27,11 +24,11 @@ def tmdb_check(key):
 	else:
 		headers['Authorization'] = 'Bearer ' + key
 	try:
-		with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as r:
-			return r.status == 200
-	except urllib.error.HTTPError as e:
+		net.ask(url, headers, timeout=10)
+		return True
+	except net.error.HTTPError as e:
 		return False if e.code in (401, 403) else None
-	except (urllib.error.URLError, OSError, ValueError):
+	except (net.error.URLError, OSError, ValueError):
 		return None
 IMG = 'https://image.tmdb.org/t/p/'
 POSTER, FANART, LOGO, STILL = 'w500', 'w1280', 'w500', 'w780'
@@ -89,10 +86,7 @@ def _save_rate(remaining, limit, reset):
 	if not RATE_FILE:
 		return
 	try:
-		tmp = RATE_FILE + '.tmp'
-		with open(tmp, 'w') as f:
-			json.dump({'remaining': remaining, 'limit': limit, 'reset': reset, 'at': int(time.time())}, f)
-		os.replace(tmp, RATE_FILE)
+		save(RATE_FILE, {'remaining': remaining, 'limit': limit, 'reset': reset, 'at': int(time.time())})
 	except OSError:
 		pass
 
@@ -112,16 +106,14 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 	state = rate_state()
 	if state['remaining'] is not None and state['remaining'] <= reserve:
 		raise RateLimited(quota_text(state['remaining'], state['reset']))
-	data = json.dumps(body).encode() if body is not None else None
-	req = urllib.request.Request(MDBLIST + path, data=data, method='POST' if body is not None else 'GET', headers={
-		'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Accept': 'application/json', 'Content-Type': 'application/json'})
 	try:
-		with urllib.request.urlopen(req, timeout=20) as r:
-			h = r.headers
-			_save_rate(_int(h.get('x-ratelimit-remaining')), _int(h.get('x-ratelimit-limit')),
-			           _int(h.get('x-ratelimit-reset')) or _next_utc_midnight())
-			return json.load(r)
-	except urllib.error.HTTPError as e:
+		answer, h = net.ask(MDBLIST + path, {'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Accept': 'application/json',
+		                                     'Content-Type': 'application/json'},
+		                    data=json.dumps(body).encode() if body is not None else None, timeout=20)
+		_save_rate(_int(h.get('x-ratelimit-remaining')), _int(h.get('x-ratelimit-limit')),
+		           _int(h.get('x-ratelimit-reset')) or _next_utc_midnight())
+		return json.loads(answer)
+	except net.error.HTTPError as e:
 		if e.code == 429:
 			reset = _int(e.headers.get('x-ratelimit-reset')) or _next_utc_midnight()
 			_save_rate(0, _int(e.headers.get('x-ratelimit-limit')), reset)
@@ -134,7 +126,7 @@ class Fetcher:
 		self.mdblist_token = mdblist_token
 		self.reserve = reserve  # see mdblist_call
 		self.tmdb_token = tmdb_token
-		self.meta = meta_cache  # dict: 'movie:123' -> {'t': fetched_at, 'd': {...}}
+		self.meta = meta_cache  # metadb.Meta, or a dict: 'movie:123' -> {'t': fetched_at, 'd': {...}}
 		self.log = log
 		self.more = {}  # list id -> True when MDBList had more titles than we fetched
 		self.row_title = None  # set by builders whose row title depends on the data ("Because you watched X")
@@ -147,9 +139,7 @@ class Fetcher:
 		headers = {'User-Agent': UA, 'Accept': 'application/json'}
 		if token:
 			headers['Authorization'] = 'Bearer ' + token
-		req = urllib.request.Request(url, headers=headers)
-		with urllib.request.urlopen(req, timeout=15) as r:
-			return json.load(r)
+		return json.loads(net.ask(url, headers)[0])
 
 	def mdblist(self, path, reserve=None):
 		return mdblist_call(self.mdblist_token, path, reserve=self.reserve if reserve is None else reserve)
@@ -163,10 +153,15 @@ class Fetcher:
 
 	# ---- metadata ------------------------------------------------------
 
-	def details(self, media, tmdb_id):
+	def _known(self, media, tmdb_id):
+		"""(key, record or None, whether it is still good) of a title's details as they are kept."""
 		key = lang.key('%s:%s' % (media, tmdb_id), titled=True)  # each language apart (switching back is instant)
 		hit = self.meta.get(key)
-		if hit and time.time() - hit['t'] < META_TTL:
+		return key, hit, bool(hit) and time.time() - hit['t'] < META_TTL
+
+	def details(self, media, tmdb_id):
+		key, hit, good = self._known(media, tmdb_id)
+		if good:
 			return hit['d']
 		try:
 			logos = ORIGINAL_LOGOS if lang.originals() else 'es,en,null' if lang.spanish() else 'en,null'
@@ -182,9 +177,23 @@ class Fetcher:
 		self.meta[key] = {'t': time.time(), 'd': data}
 		return data
 
+	def _load(self, keys):
+		"""Read kept records at once, instead of one by one as they are asked for."""
+		if hasattr(self.meta, 'load'):
+			self.meta.load(keys)
+
 	def details_many(self, pairs):
-		with ThreadPoolExecutor(8) as pool:
-			return list(pool.map(lambda p: self.details(*p), pairs))
+		self._load(lang.key('%s:%s' % p, titled=True) for p in pairs)
+		found = {}
+		for p in dict.fromkeys(pairs):
+			_, hit, good = self._known(*p)
+			if good:
+				found[p] = hit['d']
+		missing = [p for p in dict.fromkeys(pairs) if p not in found]
+		if missing:
+			with net.ThreadPoolExecutor(min(8, len(missing))) as pool:
+				found.update(zip(missing, pool.map(lambda p: self.details(*p), missing)))
+		return [found[p] for p in pairs]
 
 	def find_tmdb(self, media, ids):
 		for src, key in (('imdb', 'imdb_id'), ('tvdb', 'tvdb_id')):
@@ -373,10 +382,11 @@ class Fetcher:
 		seen = {i for i, _ in history}
 		today = time.strftime('%Y-%m-%d')
 		picks = []
+		self._load(lang.key('movie:%s' % i, titled=True) for i, _ in history[:60])
 		for tmdb_id, _ in history[:60]:
 			m = self.details('movie', tmdb_id)
 			if m is not None and 'collection' not in m:  # cached before collections were recorded
-				self.meta.pop('movie:%s' % tmdb_id, None)
+				self.meta.pop(lang.key('movie:%s' % tmdb_id, titled=True), None)
 				m = self.details('movie', tmdb_id)
 			coll = (m or {}).get('collection')
 			if not coll:
@@ -396,7 +406,9 @@ class Fetcher:
 		Each card gets a badge (New · S2 E4 / Fri 12 Dec · S2 E5)."""
 		today = time.strftime('%Y-%m-%d')
 		found = []
-		for tmdb_id, _ in self.history('tv')[:50]:
+		shows = self.history('tv')[:50]
+		self._load('air:%s' % i for i, _ in shows)
+		for tmdb_id, _ in shows:
 			air = self._cached('air:%s' % tmdb_id, 12 * 3600, lambda: _airing(self.tmdb('/tv/%s' % tmdb_id, language='en-US')))
 			if not air:
 				continue
@@ -436,11 +448,17 @@ class Fetcher:
 
 	def genres_widget(self, media):
 		"""One tile per genre, pictured with that genre's most popular title; opens the genre's full list."""
+		def top(genre_id):
+			return self._cached('genre:%s:%s' % (media, genre_id), 86400,
+			                    lambda: self.discover_ids(media, {'with_genres': genre_id}, pages=1)[:3]) or []
+		with net.ThreadPoolExecutor(6) as pool:
+			tops = list(pool.map(top, (genre_id for genre_id, _ in GENRES[media])))
+		titles = [(media, i) for ids in tops for i in ids]
+		details = dict(zip(titles, self.details_many(titles)))
 		tiles = []
-		for genre_id, name in GENRES[media]:
+		for (genre_id, name), ids in zip(GENRES[media], tops):
 			name = lang.genre(genre_id, name)
-			top = self._cached('genre:%s:%s' % (media, genre_id), 86400, lambda: self.discover_ids(media, {'with_genres': genre_id}, pages=1)[:3])
-			m = next((x for x in self.details_many([(media, i) for i in top or []]) if x and x['poster']), None)
+			m = next((x for x in (details[media, i] for i in ids) if x and x['poster']), None)
 			tiles.append({'kind': 'tile', 'label': name, 'poster': m['poster'] if m else '', 'fanart': m['fanart'] if m else '',
 			              'path': _lumen(action='discover', media=media, genre=genre_id, title=name)})
 		return tiles
@@ -456,7 +474,7 @@ class Fetcher:
 			try:
 				d = lang.overlay(self.tmdb('/tv/%s/season/%s/episode/%s' % (tmdb_id, s, e), language='en-US',
 				                           **({'append_to_response': 'translations'} if lang.spanish() else {})))
-			except urllib.error.HTTPError as err:
+			except net.error.HTTPError as err:
 				if err.code == 404:
 					continue
 				raise

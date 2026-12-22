@@ -85,24 +85,23 @@ def save(img, name):
 	DONE[name] = img
 
 
-def backdrop_masks(w=860, h=484, low=60, left=320, top=150, bottom=200):
-	"""Backdrop size Small (Includes_Lumen.xml: L_BackdropSmall, L_BackdropMirror): alpha masks fading the w x h picture
-	into the background, eased, over left / top / bottom px of a frame h tall. The picture is drawn low px lower than the
-	frame (faces sit above the middle of most backdrops), its bottom low px masked off; above it a copy flipped upside
-	down fills the frame's first low px with the picture's top rows mirrored. Kodi flips a flipy texture's mask with it,
-	so that mask is drawn upside down, and covers the whole copy (a mask follows a scale crop, so the copy is not cropped)."""
+def small_backdrop(x, y, w, h, low):
+	"""Backdrop size Small (Includes_Lumen.xml: L_BackdropSmall, L_BackdropMirror): the masks of the picture and of its mirror.
+	The w x h picture fades, eased, over its left, top and bottom (320, 150 and 200 px of 860 x 484) in a frame h tall at y. It
+	is drawn low px lower than the frame (faces sit above the middle of most backdrops), its bottom low px masked off; above
+	it a copy flipped upside down fills the frame's first low px with the picture's top rows mirrored (a mask follows a scale
+	crop, so the copy is as large as the picture, and masked but for those rows)."""
+	import numpy as np
+	left, top, bottom = 320 * w / 860, 150 * h / 484, 200 * h / 484
+
 	def ease(t):
-		t = min(max(t, 0.0), 1.0)
+		t = np.clip(t, 0, 1)
 		return t * t * t * (t * (t * 6 - 15) + 10)
-	across = [ease((x + 0.5) / left) for x in range(w)]
-	def mask(rows):  # rows: the frame alpha of each row
-		img = Image.new('L', (w, len(rows)))
-		img.putdata([round(255 * a * r) for r in rows for a in across])
-		out = Image.new('RGBA', img.size, (255, 255, 255, 0)); out.putalpha(img)
-		return out
-	frame = lambda y: ease((y + 0.5) / top) * ease((h - y - 0.5) / bottom)
-	picture = mask([frame(y + low) for y in range(h)])
-	mirror = mask([frame(low - 1 - y) if y < low else 0.0 for y in range(h)])
+	frame = lambda down: ease((down + 0.5) / top) * ease((h - down - 0.5) / bottom)
+	across = lambda x: ease((x + 0.5) / left)
+	step = (4, 1)  # every row: the two meet inside a fade
+	picture = backdrop_mask((x, y + low, w, h), lambda x, down: frame(down + low)[:, None] * across(x)[None, :], step)
+	mirror = backdrop_mask((x, y + low - h, w, h), lambda x, down: frame(down - (h - low))[:, None] * across(x)[None, :], step, flip=True)
 	return picture, mirror
 
 
@@ -170,6 +169,47 @@ def ring34():
 	return im
 
 
+def src_lane(kind, n, wide, states):
+	"""A lane of a source list row's pills (build_srcpills.py) as one picture: the icon, then a pill per language: y solid, n an
+	outline struck through, c an outline. White, the outlines and the icon as see-through as they were over the row; the skin
+	tints it."""
+	import build_srcpills as m
+	out = Image.new('RGBA', (m.ICON + m.ICON_GAP + m.lane(n, wide), m.H), (255, 255, 255, 0))
+	out.alpha_composite(icon({'s': 'subs', 'a': 'speaker'}[kind], m.ICON, (255, 255, 255, m.DIM)), (0, (m.H - m.ICON) // 2))
+	faint = lambda im: im.putalpha(im.getchannel('A').point(lambda a: round(a * m.RING / 255))) or im
+	for x, w, state in zip(m.lefts(n, wide), m.widths(n, wide), states):
+		x += m.ICON + m.ICON_GAP
+		half = m.H // 2
+		end = rounded(m.H, m.H, half) if state == 'y' else faint(ring34())
+		pill = Image.new('RGBA', (w, m.H), (255, 255, 255, 0))  # the two ends and what is between them, as Kodi draws border="17"
+		pill.paste(end.crop((half, 0, half + 1, m.H)).resize((w - 2 * half, m.H)), (half, 0))
+		pill.paste(end.crop((0, 0, half, m.H)), (0, 0))
+		pill.paste(end.crop((half, 0, m.H, m.H)), (w - half, 0))
+		if state == 'n':
+			at, across = m.STRIKE[w]
+			pill.paste((255, 255, 255, m.RING), (at, m.STRIKE_TOP, at + across, m.STRIKE_TOP + m.STRIKE_H))
+		out.paste(pill, (x, 0))
+	return out
+
+
+def src_card():
+	"""A source list row's card (22 px corners) with the tile of its quality on it: one picture, border="128,0,22,0", as
+	see-through as the two were over each other (0x10 and 0x14 of white)."""
+	out = rounded(158, 100, 22, (255, 255, 255, 0x10))
+	tile = Image.new('RGBA', out.size, (255, 255, 255, 0))
+	tile.paste(rounded(112, 72, 14, (255, 255, 255, 0x14)), (14, 14))
+	return Image.alpha_composite(out, tile)
+
+
+def src_cached():
+	"""The mark of a source that is cached on the debrid service: a faint disc (0x14 of 255) and a check."""
+	from PIL import ImageFont
+	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), 18)
+	out = rounded(34, 34, 17, (255, 255, 255, 0x14))
+	ImageDraw.Draw(check := Image.new('RGBA', (34, 34), (255, 255, 255, 0))).text((17, 17), '✓', font=font, fill=(255, 255, 255, 255), anchor='mm')
+	return Image.alpha_composite(out, check)
+
+
 def subs_chip(w):
 	"""The posters' subtitles chip (white, the skin writes the code on it): w x 88, shown at a third (52 x 30)."""
 	S8 = 8
@@ -226,54 +266,124 @@ def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110):
 	return big.resize((w, h), Image.BOX)
 
 
-def glow(w=1920, h=1080, page=(11, 11, 15)):
-	"""The pages' background (L_PageBackground): lumen_page under two soft grey glows, top left and bottom right.
-	Worked out in floating point and dithered (a faint noise under one shade) into an opaque picture: an 8-bit
-	gradient this shallow (some 24 shades across a third of the screen) otherwise shows as bands."""
+PAGE = (11, 11, 15)  # lumen_page
+BASE = (960, 540)  # glow and shade_base: a quarter of the screen's pixels (dithered)
+
+
+def base_grid():
+	"""Where on the screen (1920x1080) the pixels of a BASE picture have their centres: x and y."""
 	import numpy as np
-	y, x = np.mgrid[0:h, 0:w].astype(np.float64)
-	k = w / 1920
-	out = np.tile(np.array(page, np.float64), (h, w, 1))
+	return tuple((np.arange(n, dtype=np.float64) + 0.5) * full / n - 0.5 for n, full in zip(BASE, (1920, 1080)))
+
+
+def dithered(picture):
+	"""A full-screen gradient (numpy array, shades as fractions) in 8 bits. One this shallow (some 10 to 24 shades from side to side)
+	shows as bands when each pixel takes the nearest shade. Here an 8x8 pattern says which ones go up and which down, so that any
+	spot has the right shade on average. Kodi stretches the picture to twice its size: each pixel is a square of four there, as
+	the shades in between are rounded back. That is closer to the gradient, and less grainy, than random noise in a picture of the
+	screen's full size (which these were), for a quarter of the memory; and a pattern packs well, so they can be in the bundle: as
+	PNG files Kodi took 9 ms for each here, some 170 on a slow box, every time a page came up that didn't have it."""
+	import numpy as np
+	pattern = np.array([[0]])
+	while len(pattern) < 8:
+		pattern = np.block([[4 * pattern, 4 * pattern + 2], [4 * pattern + 3, 4 * pattern + 1]])
+	h, w = picture.shape[:2]
+	up = np.tile((pattern + 0.5) / 64, (h // 8 + 1, w // 8 + 1))[:h, :w, None]  # the same on R, G and B
+	return Image.fromarray(np.clip(np.floor(picture + up + 1e-9), 0, 255).astype(np.uint8), 'RGB')
+
+
+def glow():
+	"""The pages' background (L_PageBackground): lumen_page under two soft grey glows, top left and bottom right."""
+	import numpy as np
+	x, y = np.meshgrid(*base_grid())
+	out = np.tile(np.array(PAGE, np.float64), x.shape + (1,))
 	for cx, cy, rx, ry, rgb, peak in ((0, 0, 840, 490, (120, 122, 140), 0.22), (1920, 1080, 700, 490, (90, 92, 110), 0.17)):
-		d = np.sqrt(((x - cx * k) / (rx * k)) ** 2 + ((y - cy * k) / (ry * k)) ** 2)
+		d = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
 		a = (peak * np.clip(1 - d, 0, 1) ** 2)[..., None]
 		out = out * (1 - a) + np.array(rgb, np.float64) * a
-	rng = np.random.default_rng(7)
-	out += rng.random((h, w, 1)) - rng.random((h, w, 1))  # triangular noise, +-1 shade, the same on R, G and B
-	return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8), 'RGB')
+	return dithered(out)
 
 
-def shade_base(page=(11, 11, 15)):
-	"""The bottom layer of Home and Lumen's show, list, film and episode pages (under their backdrop), in place of a
-	flat lumen_page. Over it the backdrop's three darkening fades (grad_left, grad_bottom, grad_top) take that
-	near-black down to black in about 11 shades. Kodi blends each fade into an 8-bit picture, rounding three times,
-	so a flat base comes out as wide bands and blocks while no backdrop covers it (as the skin loads). Here each
-	pixel's value is the one whose three roundings land on the smooth result plus a shade of noise: no bands. The
-	base averages lumen_page everywhere; its noise grows where the fades are dark, so the fades bring it back to
-	about one shade (backdrops fading in and out over it included)."""
+TOP_EDGE = True  # Backdrop size Large fades towards the top too, over the picture's whole height
+
+
+def smooth(t):
+	return t * t * (3 - 2 * t)  # smoothstep: no visible banding edge
+
+
+def fade(t, stops):
+	"""gradient()'s alpha (0..1) at t (numpy array): stops of (position 0..1, alpha 0..255), 0 outside them."""
 	import numpy as np
-	h, w = 1080, 1920
-	alpha = lambda img: np.asarray(img.getchannel('A'), np.float64) / 255
-	left = np.zeros(w); left[:1400] = alpha(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]))[0]
-	bottom = np.zeros(h); bottom[380:] = alpha(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]))[:, 0]
-	top = np.zeros(h); top[:260] = alpha(gradient(8, 260, False, [(0, 170), (1, 0)]))[:, 0]
-	fades = ((1 - left)[None, :], (1 - bottom)[:, None], (1 - top)[:, None])  # in Kodi's drawing order
-	keep = fades[0] * fades[1] * fades[2]
-	rng = np.random.default_rng(11)
-	noise = rng.random((h, w)) - rng.random((h, w))  # triangular, +-1 shade, the same on R, G and B
-	out = np.zeros((h, w, 3), np.uint8)
-	for c, v in enumerate(page):
-		want = np.clip(np.round(v * keep + noise), 0, 255)  # the screen: smooth, dithered
-		best, score = np.full((h, w), v, np.float64), np.full((h, w), np.inf)
-		for b in range(256):
-			x = np.full((h, w), float(b))
-			for f in fades:
-				x = np.round(x * f)
-			sc = np.abs(x - want) * 1000 + abs(b - v)  # on target first, then nearest lumen_page
-			better = sc < score
-			best[better], score[better] = b, sc[better]
-		out[..., c] = best
-	return Image.fromarray(out, 'RGB')
+	out = np.zeros_like(t)
+	for (p0, a0), (p1, a1) in zip(stops, stops[1:]):
+		on = (t >= p0) & (t <= p1)
+		out[on] = (a0 + (a1 - a0) * smooth((t[on] - p0) / (p1 - p0))) / 255
+	return out
+
+
+def shade(x, y):
+	"""How much of the light Home's and the info pages' three fades leave, at screen positions x and y (numpy arrays): they
+	darken to the left (the title and the plot), the bottom (the rows) and the top (the top bar). They used to be three
+	pictures drawn over the page, most of a screen each; now the page (shade_base) and the backdrops' masks (backdrop_mask)
+	have them in."""
+	left = fade(x / 1399, [(0, 235), (0.45, 170), (1, 0)])
+	bottom = fade((y - 380) / 699, [(0, 0), (0.55, 200), (1, 250)])
+	top = fade(y / 259, [(0, 170), (1, 0)])
+	return ((1 - bottom) * (1 - top))[:, None] * (1 - left)[None, :]
+
+
+def shade_base():
+	"""The bottom layer of Home and Lumen's show, list, film, episode and person pages: lumen_page under the three fades
+	(shade), a near-black that goes down to black in about 11 shades."""
+	import numpy as np
+	keep = shade(*base_grid())
+	return dithered(np.stack([v * keep for v in PAGE], -1))
+
+
+WIDE = 16  # a picture Kodi stretches across has a width that is a multiple of this. Kodi widens the others to one, and fills
+# the new columns of every row with the last pixel of the first row (21.3, CTexture::ClampToEdge): stretched, a gradient that
+# begins see-through is lost in its last part
+
+
+def backdrop_mask(box, alpha=None, step=(4, 4), flip=False):
+	"""The mask (diffuse texture) of a backdrop drawn at box (x, y, w, h on the screen): its color is what the three fades
+	leave of the picture there (shade), its alpha (alpha(across, down): numpy arrays, picture pixels) where the picture
+	fades into the page. So one draw does what the picture, its edges and the fades took eight for. A mask pixel stands for
+	step of the screen's (across, down): both are smooth, and Kodi stretches it. flip: for a flipy texture (Kodi flips its
+	mask with it)."""
+	import numpy as np
+	x, y, w, h = box
+	n, m = math.ceil(w / step[0] / WIDE) * WIDE, math.ceil(h / step[1])
+	across, down = (np.arange(n) + 0.5) * w / n - 0.5, (np.arange(m) + 0.5) * h / m - 0.5
+	rgb = np.round(255 * shade(x + across, y + down)).astype(np.uint8)
+	a = np.round(255 * alpha(across, down)).astype(np.uint8) if alpha else np.full((m, n), 255, np.uint8)
+	img = Image.fromarray(np.dstack([rgb, rgb, rgb, a]), 'RGBA')
+	return img.transpose(Image.FLIP_TOP_BOTTOM) if flip else img
+
+
+def dim_backdrop(over=(10, 10, 12), share=0xB8 / 255):
+	"""The source list's and the source search's background (Includes_Lumen.xml L_DimBackdrop): the fanart under a near-black
+	(over) that covers share of it, darker still to the left. As two draws instead of four: the page as it looks without a
+	picture, and the picture's mask. Both change across only, so they are 8 px high and Kodi stretches them."""
+	import numpy as np
+	w = 960
+	across = (np.arange(w) + 0.5) * 1920 / w - 0.5
+	keep = 1 - fade(across / 1399, [(0, 235), (0.45, 170), (1, 0)])
+	page = [v * (1 - share) + o * share for v, o in zip(PAGE, over)]
+	row = np.stack([np.round(v * keep) for v in page], -1).astype(np.uint8)
+	base = Image.fromarray(np.tile(row[None], (8, 1, 1)), 'RGB')
+	a = round(255 * (1 - over[0] * share / page[0]))  # what is left of the page under the picture is over's part
+	rgb = np.round(255 * keep * (1 - share) * 255 / a).astype(np.uint8)
+	mask = np.dstack([np.tile(rgb, (8, 1))] * 3 + [np.full((8, w), a, np.uint8)])
+	return base, Image.fromarray(mask, 'RGBA')
+
+
+def large_edges(across, down):
+	"""Backdrop size Large (1440 x 810 in the top right corner): its left 420 px and its bottom 300 fade into the page."""
+	left = fade(across / 419, [(0, 255), (1, 0)])
+	bottom = fade((down - 510) / 299, [(0, 0), (1, 255)])
+	top = fade(1 - down / 1079, [(0, 0), (1, 255)]) if TOP_EDGE else 0 * down
+	return ((1 - bottom) * (1 - top))[:, None] * (1 - left)[None, :]
 
 
 def more_card(w, h):
@@ -552,10 +662,19 @@ def generate(shape):
 	save(rounded(220, 330, 16), 'mask_poster.png')
 	save(rounded(400, 225, 16), 'mask_landscape.png')
 	save(rounded(240, 240, 16), 'mask_square.png')  # albums, games, channel logos (Icons view, phase 6)
-	save(rounded(800, 450, 16), 'mask_backdrop.png')
-	picture, mirror = backdrop_masks()
-	save(picture, 'bd_small_mask.png')
-	save(mirror, 'bd_small_top.png')  # Backdrop size: Card (Includes_Lumen.xml: L_Backdrop)
+	# the backdrops' masks (Includes_Lumen.xml: L_Backdrop, L_InfoBackdrop), one per size: Home's Small is smaller
+	save(backdrop_mask((0, 0, 1920, 1080)), 'bd_full.png')
+	save(backdrop_mask((480, 0, 1440, 810), large_edges), 'bd_large.png')
+	for name, box in (('bd_small', (1060, 90, 860, 484, 60)), ('bd_info', (920, 60, 1000, 563, 70))):
+		picture, mirror = small_backdrop(*box)
+		save(picture, name + '.png')
+		save(mirror, name + '_top.png')
+	base, dim = dim_backdrop()
+	save(base, 'page_left.png')
+	save(dim, 'bd_dim.png')
+	card = backdrop_mask((1080, 128, 800, 450), step=(1, 1))
+	card.putalpha(rounded(800, 450, 16).getchannel('A'))
+	save(card, 'card_backdrop.png')  # (card_: Corners' section Posters, cards and panels, corners.py)
 	save(shadow(220, 330, 16, 40, 18, 170), 'shadow_poster.png')
 	save(shadow(400, 225, 16, 40, 18, 170), 'shadow_landscape.png')
 	save(shadow(240, 240, 16, 40, 18, 170), 'shadow_square.png')
@@ -602,7 +721,14 @@ def generate(shape):
 	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"
 	save(rounded(24, 24, 9), 'chip9.png')  # ES chip, border="9"
 	save(ring(24, 24, 9, 2), 'chip9_ring.png')  # ES chip outline, border="9"
-	save(rounded(34, 34, 17), 'disc34.png')  # cached mark
+	save(rounded(34, 34, 17), 'disc34.png')  # the panel's pills, border="17"
+	# the source list's rows (L_SrcRow): what lies under a row's texts, as few pictures as possible
+	save(src_card(), 'card_src.png')
+	save(src_cached(), 'src_cached.png')
+	import build_srcpills
+	for kind in 'sa':
+		for n, wide, states in build_srcpills.lanes():
+			save(src_lane(kind, n, wide, states), 'pills/%s_n%dw%d_%s.png' % (kind, n, wide, states))
 	# Top 10 number backing: the poster's bottom 140 px, darkening downwards, with the poster's rounded corners
 	rank = gradient(220, 140, False, [(0, 0), (1, 215)])
 	rank.putalpha(ImageChops.multiply(rank.getchannel('A'), rounded(220, 330, 16).getchannel('A').crop((0, 190, 220, 330))))
@@ -611,14 +737,9 @@ def generate(shape):
 	save(rounded(132, 132, 66), 'disc132.png')  # DialogBusy backing
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
 	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
-	save(gradient(1400, 8, True, [(0, 235), (0.45, 170), (1, 0)]), 'grad_left.png')
-	save(gradient(8, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
-	save(gradient(8, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
-	save(shade_base(), 'shade_base.png')  # under those three fades (Home and Lumen's pages): no bands
-	# Home backdrop (top right, 1440x810): its left and bottom edges fade into the page colour (tinted in the skin)
-	white = lambda img: Image.merge('RGBA', (*(Image.new('L', img.size, 255),) * 3, img.getchannel('A')))
-	save(white(gradient(420, 8, True, [(0, 255), (1, 0)])), 'fade_edge_l.png')
-	save(white(gradient(8, 300, False, [(0, 0), (1, 255)])), 'fade_edge_b.png')
+	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
+	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
+	save(shade_base(), 'shade_base.png')  # Home and Lumen's pages: lumen_page with the darkening in
 	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
 	gx, gy, gw, gh = GLASS
@@ -673,10 +794,9 @@ def generate(shape):
 	return DONE
 
 
-# Kept out of the bundle, as files: glow and shade_base are full screen and dithered against bands, and their noise
-# barely compresses in a bundle (about 6 MB each); more_poster is a file Lumen's add-on names (special://skin/media/...),
-# which Kodi reads from disk, never from a bundle.
-LOOSE = ('glow.png', 'shade_base.png', 'more_poster.png')
+# Kept out of the bundle, as a file: Lumen's add-on names it (special://skin/media/...), and Kodi reads those from disk, never
+# from a bundle.
+LOOSE = ('more_poster.png',)
 
 
 def packed():
@@ -697,7 +817,8 @@ def pack(images, name):
 
 
 def same(a, b):
-	return a.size == b.size and ImageChops.difference(a.convert('RGBA'), b.convert('RGBA')).getbbox() is None
+	# alpha_only=False: by default Pillow looks at an RGBA picture's alpha alone, and a change of color went unseen
+	return a.size == b.size and ImageChops.difference(a.convert('RGBA'), b.convert('RGBA')).getbbox(alpha_only=False) is None
 
 
 if __name__ == '__main__':

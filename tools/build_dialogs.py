@@ -92,11 +92,16 @@ def components():
 	c.append(Comment('Window animations: none in Lite mode'))
 	c.append(include('L_WinFade', E('include', E('param', name='open', value='$PARAM[open]'),
 	                                E('param', name='close', value='$PARAM[close]'), content='L_WinFade_Anim',
-	                                condition='!' + LITE), params={'open': '200', 'close': '150'}))
+	                                condition='!' + LITE), params={'open': '200', 'close': '100'}))
 	c.append(include('L_WinFade_Anim', E('animation', 'WindowOpen', effect='fade', start='0', end='100', time='$PARAM[open]'),
 	                 E('animation', 'WindowClose', effect='fade', start='100', end='0', time='$PARAM[close]')))
+	# Pages. No fade out: Kodi waits for its end before it so much as starts on the next page. The page is there at once, dimmed, and
+	# comes up: from nothing it would be a black screen for a moment, and most open over the picture they were opened from.
+	# Dialogs do go bit by bit, but in no more than 0.12 s: Kodi drops every key pressed until one is gone
+	c.append(include('L_PageFade', E('include', 'L_PageFade_Anim', condition='!' + LITE)))
+	c.append(include('L_PageFade_Anim', E('animation', 'WindowOpen', effect='fade', start='40', end='100', time='200')))
 	c.append(include('L_WinFadeOut', E('include', E('param', name='close', value='$PARAM[close]'),
-	                                   content='L_WinFadeOut_Anim', condition='!' + LITE), params={'close': '150'}))
+	                                   content='L_WinFadeOut_Anim', condition='!' + LITE), params={'close': '100'}))
 	c.append(include('L_WinFadeOut_Anim', E('animation', 'WindowClose', effect='fade', start='100', end='0',
 	                                        time='$PARAM[close]')))
 	c.append(include('L_WinZoomIn', E('include', 'L_WinZoomIn_Anim', condition='!' + LITE)))
@@ -106,31 +111,29 @@ def components():
 	c.append(include('L_WinSlideRight_Anim',
 	                 anim('WindowOpen', effect('fade', '0', '100', '240'),
 	                      effect('slide', '60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '180'),
-	                      effect('slide', '0,0', '60,0', '220', tween='cubic', easing='in'), reversible='false')))
+	                 anim('WindowClose', effect('fade', '100', '0', '100'),
+	                      effect('slide', '0,0', '60,0', '120', tween='cubic', easing='in'), reversible='false')))
 	c.append(include('L_WinSlideLeft', E('include', 'L_WinSlideLeft_Anim', condition='!' + LITE)))
 	c.append(include('L_WinSlideLeft_Anim',
 	                 anim('WindowOpen', effect('fade', '0', '100', '240'),
 	                      effect('slide', '-60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '180'),
-	                      effect('slide', '0,0', '-60,0', '220', tween='cubic', easing='in'), reversible='false')))
+	                 anim('WindowClose', effect('fade', '100', '0', '100'),
+	                      effect('slide', '0,0', '-60,0', '120', tween='cubic', easing='in'), reversible='false')))
 	# A dialog: fades in growing from a little smaller; fades out
-	c.append(include('L_DialogOpen', E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
+	# a key still held as the dialog goes is not meant for what comes to the front (build_foundation.py let_go_timer)
+	c.append(include('L_DialogOpen', E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
 	c.append(include('L_DialogOpen_Anim',
 	                 anim('WindowOpen', effect('fade', '0', '100', '160'),
 	                      effect('zoom', '96', '100', '220', center='960,540', tween='cubic', easing='out'),
 	                      reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '120'), reversible='false')))
-	# A full-screen page: slides up into place with Slide animations on, fades otherwise
+	                 anim('WindowClose', effect('fade', '100', '0', '100'), reversible='false')))
+	# A full-screen page of Kodi's (settings, files, add-ons, libraries): as Lumen's (L_PageFade); with Slide animations on it also
+	# slides up into place
 	c.append(include('L_PageOpen', E('include', 'L_PageOpen_Slide', condition='!%s + %s' % (LITE, SLIDE)),
-	                 E('include', 'L_PageOpen_Fade', condition='!%s + !%s' % (LITE, SLIDE))))
+	                 E('include', 'L_PageFade_Anim', condition='!%s + !%s' % (LITE, SLIDE))))
 	c.append(include('L_PageOpen_Slide',
-	                 anim('WindowOpen', effect('fade', '0', '100', '200'),
-	                      effect('slide', '0,40', '0,0', '300', tween='cubic', easing='out'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '150'),
-	                      effect('slide', '0,0', '0,40', '150', tween='cubic', easing='in'), reversible='false')))
-	c.append(include('L_PageOpen_Fade', E('animation', 'WindowOpen', effect='fade', start='0', end='100', time='200'),
-	                 E('animation', 'WindowClose', effect='fade', start='100', end='0', time='150')))
+	                 anim('WindowOpen', effect('fade', '40', '100', '200'),
+	                      effect('slide', '0,40', '0,0', '300', tween='cubic', easing='out'), reversible='false')))
 	# A notice (notification, background progress, slider, volume): fades in sliding a little from the right
 	c.append(include('L_NoticeOpen', E('include', 'L_NoticeOpen_Anim', condition='!' + LITE)))
 	c.append(include('L_NoticeOpen_Anim',
@@ -164,7 +167,7 @@ def components():
 	                                        E('label', '$INFO[System.Time]'), E('visible', '!Skin.HasSetting(lumen_no_clock)'))))
 	c.append(include('L_HelpText', control('textbox', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
 	                                       E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', '$PARAM[label]'),
-	                                       E('autoscroll', 'true', delay='4000', time='1500', repeat='6000')),  # as build_pages.help_text
+	                                       E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000')),  # as build_pages.help_text
 	                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '100', 'label': ''}))
 
 	# Buttons
@@ -249,7 +252,7 @@ def dialog_confirm():
 	                   control('label', *box(pad, 46, inner, 44), E('font', 'L_Header'), E('textcolor', 'lumen_text'),
 	                           E('aligny', 'center'), id='1'),
 	                   control('textbox', *box(pad, 108, inner, 170), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                           E('autoscroll', 'true', delay='5000', time='2500', repeat='8000'), id='9'),
+	                           E('autoscroll', '!System.IdleTime(60)', delay='5000', time='2500', repeat='8000'), id='9'),
 	                   use('L_ProgressBar', id='20', left=str(pad), top='290', width=str(inner)),
 	                   buttons)),
 	         type='dialog')
@@ -369,7 +372,7 @@ def fitted(x, w, variants, children):
 	One panel image per height (shown under its condition); the group sits where the tallest is centred and slides
 	down for the shorter ones (time 0: no motion, only the place)."""
 	total = max(h for _, h in variants)
-	anims = [E('animation', 'Conditional', effect='slide', end='0,%d' % ((total - h) // 2), time='0', condition=c)
+	anims = [E('animation', 'Conditional', effect='slide', end='0,%d' % ((total - h) // 2), time='1', condition=c)
 	         for c, h in variants if h != total]
 	panels = [control('group', vis(c), use('L_Panel', width=str(w), height=str(h))) for c, h in variants]
 	return control('group', *box(x, (SCREEN_H - total) // 2), *anims, *panels, *children)
@@ -409,7 +412,7 @@ def rows(list_id, width, row, kind):
 		if kind == 'menu':
 			out.append(image(22, 4 + (ph - 36) // 2, 36, 36, '$INFO[ListItem.Property(lumen.icon)]', 'lumen_focus_text' if on else 'DDFFFFFF'))
 			for undim, colour in ((True, text), (False, 'lumen_disabled')):
-				d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
+				d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')
 				out.append(label(80, 4, width - 108, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis(d)))
 		elif kind == 'file':
 			out.append(item_icon(20, 4 + (ph - 44) // 2, 44, 44, on))
@@ -421,13 +424,13 @@ def rows(list_id, width, row, kind):
 			out.append(item_icon(16, 4 + (ph - 72) // 2, 72, 72, on, icon))
 			for x, cond in ((112, icon), (28, '!' + icon)):
 				for undim, colour in ((True, text), (False, 'lumen_disabled')):
-					d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
+					d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')
 					out.append(label(x, 4 + dy + 8, width - x - 84, 40, font, colour, '$INFO[ListItem.Label]', None, None,
 					                 vis('%s + %s' % (cond, d))))
 				out.append(label(x, 4 + dy + 48, width - x - 84, 34, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, None, vis(cond)))
 		else:
 			for undim, colour in ((True, text), (False, 'lumen_disabled')):
-				d = '%sString.IsEmpty(ListItem.Property(lumen.dim))' % ('' if undim else '!')
+				d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')
 				for full, lw in ((True, width - 112), (False, width - 300)):
 					two = 'String.IsEmpty(ListItem.Label2)' if full else '!String.IsEmpty(ListItem.Label2)'
 					out.append(label(28, 4, lw, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis('%s + %s' % (d, two))))
@@ -541,7 +544,7 @@ def dialog_context_menu():
 	(PositionAtCurrentFocus), so the window has no position of its own and no dim (it would move with it)."""
 	CW, P, GL = 600, 16, 760
 	return E('window',
-	         E('include', E('param', name='open', value='160'), E('param', name='close', value='120'), content='L_WinFade'),
+	         E('include', E('param', name='open', value='160'), E('param', name='close', value='100'), content='L_WinFade'),
 	         E('controls',
 	           image(0, 0, CW, GL + 2 * P, 'lumen/panel.png', 'lumen_panel', '32', None, id='999'),
 	           control('grouplist', *box(P, P, CW - 2 * P, GL), E('itemgap', 4), E('onup', 996), E('ondown', 996), E('pagecontrol', 60), id='996'),
@@ -586,10 +589,10 @@ def corner_card(children_of_top):
 	picture during playback, and below the player's Up Next or Skip intro card when one of those shows
 	(script-lumen-upnext.xml: 308 px tall, script-lumen-skip.xml: 84, both 40 px from the top)."""
 	fs = 'Window.IsActive(fullscreenvideo)'
-	return [E('animation', 'Conditional', effect='slide', end='0,-90', time='0', condition=fs),
-	        E('animation', 'Conditional', effect='slide', end='0,324', time='0',
+	return [E('animation', 'Conditional', effect='slide', end='0,-90', time='1', condition=fs),
+	        E('animation', 'Conditional', effect='slide', end='0,324', time='1',
 	          condition='%s + Window.IsVisible(script-lumen-upnext.xml)' % fs),
-	        E('animation', 'Conditional', effect='slide', end='0,100', time='0',
+	        E('animation', 'Conditional', effect='slide', end='0,100', time='1',
 	          condition='%s + Window.IsVisible(script-lumen-skip.xml) + !Window.IsVisible(script-lumen-upnext.xml)' % fs),
 	        *children_of_top]
 
@@ -604,7 +607,7 @@ def dialog_notification():
 	401 the caption, 402 the text, a fade label: Kodi keeps the notice up until it has scrolled through."""
 	W, H = 640, 112
 	card = control('group', *box(SCREEN_W - 40 - W, 130, W, H),
-	               *corner_card([E('animation', 'Conditional', effect='slide', end='0,136', time='0',
+	               *corner_card([E('animation', 'Conditional', effect='slide', end='0,136', time='1',
 	                                condition='Window.IsVisible(extendedprogressdialog)')]),
 	               image(0, 0, W, H, 'lumen/card22.png', 'lumen_panel', '22'),
 	               image(24, 24, 64, 64, '', None, None, None, E('aspectratio', 'keep'), id='400'),
@@ -633,7 +636,7 @@ def dialog_busy():
 	"""DialogBusy.xml: Kodi's busy dialogs (WINDOW_DIALOG_BUSY, and WINDOW_DIALOG_BUSY_NOCANCEL); Kodi drives no control
 	in them. Lumen: a light dim and a spinner turning clockwise on a dark disc; not over the player's own buffering
 	indicator (VideoFullScreen.xml, while Player.Caching)."""
-	return E('window', E('include', E('param', name='open', value='300'), E('param', name='close', value='200'), content='L_WinFade'),
+	return E('window', E('include', E('param', name='open', value='300'), E('param', name='close', value='100'), content='L_WinFade'),
 	         E('controls',
 	           control('group', vis('!Player.Caching'),
 	                   image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', '66000000'),

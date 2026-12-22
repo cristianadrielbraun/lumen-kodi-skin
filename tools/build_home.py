@@ -32,106 +32,194 @@ MENU = 'ControlGroup(8999).HasFocus()'
 PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
 # Set by the Lumen service when the download service exists (the CoreELEC box); elsewhere no Downloads tab.
 DL_ON = '!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
+# Home's default control. Kodi puts the cursor there when the control under it goes away (the last download removed); with a tab
+# there it would throw you onto that tab's page. This one, off the screen, passes it on to the tab of the page that shows. Kodi
+# runs onfocus in the middle of the change of focus, where a SetFocus is lost, but after a Focus animation it runs in the next frame.
+LOST = 9006
 SEARCH = 'Control.HasFocus(9001)'
-# Row slots: the Lumen service fills lumen.<page>.<n>.title/.path from the user's row config (Manage rows).
-# Slot 1 is Continue Watching (wide cards); an empty path means the slot is hidden and loads nothing.
+# Row slots, filled from the user's row config (Manage rows). Slot 1 is Continue Watching (wide cards). A hidden list (id
+# INDEX) loads the index Lumen writes (plugin.video.lumen lumen/rowfiles.py): an entry for each slot, its label the row's
+# title and its property path the file with the row's cards; no path: the row has no cards, so it is hidden and loads nothing.
+# The index is there from Kodi's start; lumen.rows names a new one when it changes.
 SLOTS = 24  # keep in sync with lumen/config.py
-# Lazy rows: a row only becomes visible (and so loads: Kodi fetches a container's content when it is first shown)
-# once the focus is within PRELOAD rows above it; the first ALWAYS rows load with the page. A row costs ~0.6 s of
-# CPU to load (a Python plugin call), so a 24-row page opens as cheaply as a 3-row one.
+INDEX = 9900
+INDEX_FILE = 'special://profile/addon_data/plugin.video.lumen/rows/index.m3u8'
+# Lazy rows: a row is shown and gets its path (slot_var), so that Kodi loads it, once the focus is within PRELOAD rows
+# above it; the first ALWAYS rows load with the page. So a 24-row page opens as cheaply as a 3-row one, and its other rows'
+# pictures take no memory yet. Rows without cards don't count as long as there are at most GAP of them one after the other;
+# the row after a longer gap is always loaded.
 ALWAYS = 3
 PRELOAD, PRELOAD_LITE = 2, 1
+GAP = 2
+# Rows more than KEEP above the focus: Kodi works on every visible row of a grouplist each frame, on screen or not, so
+# without this Home got slower with every row you went down. Only their list is hidden (the row keeps its place, or the
+# page would jump) and it keeps its titles; KEEP rows stay ready so that Up always finds one to focus.
+KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
-SLOT_PROP = '$INFO[Window(Home).Property(lumen.{page}.{n}.{field})]'
-# Kodi never loads a row whose path was empty when the window opened, even once the path gets a value,
-# so an unfilled slot points at an empty folder (cheap: no Python) until the service publishes its path.
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
-EMPTY_DIR = 'special://skin/extras/empty/'
-SEARCH_PATH = 'plugin://plugin.video.lumen/?action=search&media={media}&query=$INFO[Window(Home).Property(lumen.query)]'
+EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (rowfiles.py): takes the cards off a list
+SEARCH_PATH = '$VAR[L_Call]action=search&media=%s&query=$INFO[Window(Home).Property(lumen.query)]'
 
 
 def has_items(i):
 	return 'Integer.IsGreater(Container(%d).NumItems,0)' % i
 
 
+def slot(conf_page, n, what):
+	"""A slot's entry in the index: Movies 1, TV 1, Movies 2, TV 2..."""
+	return 'Container(%d).ListItemAbsolute(%d).%s' % (INDEX, 2 * (n - 1) + ('movie', 'tv').index(conf_page), what)
+
+
 def pages():
 	out = []
 	for page, conf_page, base, tab in (('movies', 'movie', 1100, 9002), ('tv', 'tv', 1200, 9003)):
-		rows = [{'id': base + n, 'n': n, 'conf_page': conf_page, 'include': 'L_LandscapeRow' if n == 1 else 'L_PosterRow',
-		         'title': SLOT_PROP.format(page=conf_page, n=n, field='title'),
-		         'path': '$VAR[L_Slot_%s_%d]' % (conf_page, n),
-		         # empty slots point at the placeholder folder (its ".." entry counts as an item), so hide by property
-		         'active': '!String.IsEmpty(Window(Home).Property(lumen.%s.%d.path))' % (conf_page, n)} for n in range(1, SLOTS + 1)]
+		rows = [{'id': base + n, 'n': n, 'page': page, 'conf_page': conf_page, 'include': 'L_LandscapeRow' if n == 1 else 'L_PosterRow',
+		         'title': '$INFO[%s]' % slot(conf_page, n, 'Label'),
+		         'path': '$VAR[L_Slot_%s_%d]' % (conf_page, n)} for n in range(1, SLOTS + 1)]
 		out.append({'page': page, 'group': base, 'tab': tab, 'rows': rows})
-	# Search rows must stay visible: a hidden container never loads a path that changed after the window opened.
+	# Search rows stay visible: "No results" shows in an empty one.
 	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [
-		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': SEARCH_PATH.format(media='movie'), 'active': 'true', 'always': 'true'},
-		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': SEARCH_PATH.format(media='tv'), 'active': 'true', 'always': 'true'},
+		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true'},
+		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true'},
 	]})
 	return out
 
 
+def has_cards(row):
+	"""Its entry has a path. A property asked as a yes or no (it is: not empty, not 0, not false), as in the cards' own layouts:
+	Kodi answers that from the entry itself, while a property's text goes through its twelve label providers, and conditions are
+	asked on every frame, those in a layout for every card."""
+	return slot(row['conf_page'], row['n'], 'Property(path)')
+
+
 def featured(row):
-	"""The page's featured row (its Top 10, published by the service as lumen.<page>.featured = slot number)."""
-	return 'String.IsEqual(Window(Home).Property(lumen.%s.featured),%d)' % (row['conf_page'], row['n'])
+	"""The row the hero shows while the focus is in the top bar: the page's Top 10, else its first row with cards. A yes or no, too:
+	each row asks it on every frame."""
+	return slot(row['conf_page'], row['n'], 'Property(hero)')
 
 
-def no_featured(row):
-	return 'String.IsEmpty(Window(Home).Property(lumen.%s.featured))' % row['conf_page']
+# The hero: the backdrop, the slice of it behind the top bar, and the title, facts and plot of one card. One set of controls
+# (a set for each row, 51 of them, was a third of Home's controls), showing what these variables say.
+HERO = (  # variable, what it takes from the card (its properties: lumen/cards.py)
+	('fanart', ('ListItem.Property(fanart)',)), ('bar', ('ListItem.Property(bar)',)), ('logo', ('ListItem.Property(clearlogo)',)),
+	('title', ('ListItem.Label',)), ('translated', ('ListItem.Property(translated)',)), ('plot', ('ListItem.Property(plot)',)),
+	('meta', ('ListItem.Property(label2),,  •  ', 'ListItem.Property(genre),,  •  ', 'ListItem.Property(rating),TMDb ,',
+	          'ListItem.Property(mins),  •  , $LOCALIZE[31810]')))
 
 
-def hero_condition(p, i):
-	"""Focused row; with the focus in the top bar: the featured row (it auto-scrolls, so the hero rotates through
-	the Top 10), else the page's first non-empty row. Only row 1 may be empty."""
-	rows = p['rows']
-	row = rows[i]
-	cond = 'Control.HasFocus(%d)' % row['id']
-	top = '%s + %s' % (MENU, PAGE % p['page'])
-	if 'n' in row:
-		cond += ' | [%s + %s + %s]' % (top, featured(row), has_items(row['id']))
-		if i == 0:
-			cond += ' | [%s + %s + %s]' % (top, no_featured(row), has_items(row['id']))
-		elif i == 1:
-			cond += ' | [%s + %s + !%s]' % (top, no_featured(row), has_items(rows[0]['id']))
-	elif i == 0:
-		cond += ' | [%s + %s]' % (top, has_items(row['id']))
-	elif i == 1:
-		cond += ' | [%s + !%s]' % (top, has_items(rows[0]['id']))
-	return cond
-
-
-def lazy_condition(rows, i):
-	"""Row i is shown (and loads) once the focus is on a row at most PRELOAD above it, or anywhere below,
-	or once the row above it is reached, loaded and empty: hidden empty rows can't take focus, so without
-	that two empty rows in a row would stop every row under them from ever loading."""
-	if i < ALWAYS:
-		return 'true'
-	return '$EXP[%s]' % reach_name(rows, i)
-
-
-def reach_name(rows, i):
-	return 'L_Reach_%d' % rows[i]['id']
-
-
-def reach_expressions(ps):
-	"""<expression>s for lazy_condition (in Includes_LumenSlots.xml: a window can't define them)."""
-	out = []
+def hero_cards(ps):
+	"""[(condition, list)]: the list whose card the hero shows, the first condition that holds. The focused row
+	(Container.ListItem: the card of the list with the focus, so one entry does for all); on the Surprise page the pick; with
+	the focus in the top bar the page's featured row (a Top 10 auto-scrolls, so the hero goes through it), and on the search
+	page the first of its two with results."""
+	out = [('$EXP[L_OnRow]', '')]
+	out.append((PICKED, str(SURPRISE)))
 	for p in ps:
+		top = '%s + %s' % (MENU, PAGE % p['page'])
 		rows = p['rows']
-		for i in range(ALWAYS, len(rows)):
-			near = lambda k: ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows[max(0, i - k):])
-			prev = rows[i - 1]['id']
-			above = 'true' if i - 1 < ALWAYS else '$EXP[%s]' % reach_name(rows, i - 1)
-			cond = '[!%s + [%s]] | [%s + [%s]] | [%s + Integer.IsEqual(Container(%d).NumItems,0) + !Container(%d).IsUpdating]' % (
-				LITE, near(PRELOAD), LITE, near(PRELOAD_LITE), above, prev, prev)
-			out.append('\t<expression name="%s">%s</expression>' % (reach_name(rows, i), escape(cond)))
+		if 'n' in rows[0]:
+			out += [('%s + %s' % (top, featured(r)), str(r['id'])) for r in rows]
+		else:
+			out.append(('%s + %s' % (top, has_items(rows[0]['id'])), str(rows[0]['id'])))
+			out.append(('%s + !%s' % (top, has_items(rows[0]['id'])), str(rows[1]['id'])))
 	return out
+
+
+def expression(name, condition):
+	return '\t<expression name="%s">%s</expression>' % (name, escape(condition))
+
+
+def hero_vars(ps):
+	"""The L_Hero_... variables, and the expressions they choose with."""
+	rows = [r for p in ps for r in p['rows']]
+	out = [expression('L_OnRow', on_rows(rows + [{'id': SURPRISE}]))]
+	cards = []
+	for n, (cond, of) in enumerate(hero_cards(ps)):
+		if n:  # a name for each: seven variables ask them
+			out.append(expression('L_Hero%d' % n, cond))
+			cond = '$EXP[L_Hero%d]' % n
+		cards.append((cond, of))
+	for name, parts in HERO:
+		out.append(variable('L_Hero_' + name, [
+			(cond, ''.join('$INFO[Container%s.%s]' % ('(%s)' % of if of else '', part) for part in parts)) for cond, of in cards]))
+	# a long plot scrolls once nobody presses a key (Includes_Lumen.xml L_PlotText), but not where the hero turns to another title
+	turning = ' | '.join('%s + %s' % (PAGE % p['page'], turns(p['rows'][0])) for p in ps if 'n' in p['rows'][0])
+	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
+	out.append(variable('L_Hero_scrolled', [('$EXP[L_HomeRest]', '$VAR[L_Hero_plot]')]))
+	out.append(variable('L_Hero_name', [('String.IsEmpty(Control.GetLabel(8901))', '$VAR[L_Hero_title]')]))  # L_HeroText says why
+	return out
+
+
+def on_rows(rows):
+	"""The focus is on one of these rows. Flat lists of these are the cheapest condition there is: Kodi works each
+	Control.HasFocus out once a frame."""
+	return ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows) or 'false'
+
+
+def gap_condition(rows, i, left=GAP):
+	"""The row above row i has no cards, so row i takes its place: that one is near the focus (or one of the first ALWAYS)."""
+	above = '!' + has_cards(rows[i - 1])
+	if i <= ALWAYS or not left:
+		return above
+	return '[%s + [%s | %s]]' % (above, on_rows(rows[i - 1 - PRELOAD:i - 1]), gap_condition(rows, i - 1, left - 1))
+
+
+def near_condition(rows, i, last):
+	"""The focus is on a row at most PRELOAD above row i (not counting those without cards, which can't have it), or on one from
+	there down to row number last; or row i is what the hero shows."""
+	return '[%s | [!%s + [%s]] | %s | [%s + %s]]' % (
+		on_rows(rows[i - PRELOAD_LITE:last + 1]), LITE, on_rows(rows[i - PRELOAD:i - PRELOAD_LITE]), gap_condition(rows, i),
+		PAGE % rows[i]['page'], featured(rows[i]))
+
+
+def shown_condition(rows, i):
+	"""Row i is shown, if it has cards, once the focus is near, or anywhere below: a row above the focus keeps its place on
+	the page. (A hidden list doesn't load, so this must not depend on what the list holds.)"""
+	if 'n' not in rows[i]:
+		return 'true'
+	return has_cards(rows[i]) + ('' if i < ALWAYS else ' + ' + near_condition(rows, i, len(rows)))
+
+
+def far_condition(rows, i):
+	"""The focus is more than KEEP rows below."""
+	return on_rows(rows[i + 1 + KEEP:])
+
+
+def slot_var(p, i):
+	"""A slot's path as its list sees it. The published path while the row is wanted: near the focus, or among the first
+	ALWAYS of the page shown. Elsewhere what the list holds decides, because Kodi goes through every list each time Home
+	opens, hidden ones too, and loads those whose path is not the one they were last loaded with: a loaded row keeps its
+	path; one whose content changed meanwhile, or that was never loaded, gets none, so it keeps the cards it has, if any,
+	and loads when you reach it. (Without this, coming back from the first info page of a session loaded all of the page's
+	rows, and the other page's: 39 at once.) Every card says which row it is from, as the index does (lumen/rowfiles.py,
+	plugin.py). The list's card comes second in the comparison: there Kodi takes the selected card, whatever number is asked
+	for (GUIInfoManager.cpp STRING_IS_EQUAL)."""
+	row = p['rows'][i]
+	path = '$INFO[%s]' % slot(row['conf_page'], row['n'], 'Property(path)')
+	same = 'String.IsEqual(%s,Container(%d).ListItem.Property(row))' % (slot(row['conf_page'], row['n'], 'Property(row)'), row['id'])
+	if i < ALWAYS:
+		wanted = '%s + ![%s]' % (PAGE % p['page'], far_condition(p['rows'], i))
+	else:
+		wanted = near_condition(p['rows'], i, i + KEEP)
+	return variable('L_Slot_%s_%d' % (row['conf_page'], row['n']), (
+		('%s + %s' % (has_cards(row), wanted), path), ('%s + %s' % (has_cards(row), same), path)))
+
+
+def variable(name, values):
+	"""A <variable>: ((condition or None, value), ...)."""
+	return '\t<variable name="%s">%s</variable>' % (name, ''.join(
+		'<value%s>%s</value>' % (' condition=%s' % quoteattr(cond) if cond else '', escape(value)) for cond, value in values))
+
+
+def turns(row):
+	"""The hero goes through the page's Top 10 by itself while the focus is in the top bar."""
+	return slot(row['conf_page'], 1, 'Property(turns)')
 
 
 def autoscroll_condition(p, row):
 	if 'n' not in row:
 		return 'false'
-	return '%s + %s + %s' % (MENU, PAGE % p['page'], featured(row))
+	return '%s + %s + %s + %s' % (MENU, PAGE % p['page'], turns(row), featured(row))
 
 
 def param(name, value):
@@ -148,45 +236,49 @@ def build():
 	# Only pick the starting tab once per Kodi session; afterwards Kodi restores the last focused control,
 	# so coming back from the show page (or any other window) lands on the card you left.
 	first = 'String.IsEmpty(Window(Home).Property(lumen.started))'
-	w('\t<defaultcontrol always="false">9002</defaultcontrol>')
+	w('\t<defaultcontrol always="false">%d</defaultcontrol>' % LOST)
 	start = 'String.IsEqual(Skin.String(lumen_start),tv)'  # Lumen settings > General > Start on
 	w('\t<onload condition="%s">SetProperty(lumen.page,movies,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + !' + start))
 	w('\t<onload condition="%s">SetProperty(lumen.page,tv,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + ' + start))
-	# the Surprise tab was hidden (Lumen settings) while it was the current page
-	gone = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + ' + SP_ON[1:]
+	# the Surprise tab was hidden, or downloads turned off (Lumen settings), while it was the current page
+	gone = '[%s + %s] | [%s + %s]' % (PAGE % 'surprise', SP_ON[1:], PAGE % 'downloads', DL_ON[1:])
 	w('\t<onload condition="%s">SetFocus(9002)</onload>' % escape(gone))  # Movies' onfocus sets the page
-	for p in ps:
-		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + PAGE % p['page']), p['tab']))
-	w('\t<onload condition="%s">SetFocus(9004)</onload>' % escape(first + ' + ' + PAGE % 'downloads'))
+	for tab, on in ((9003, start), (9002, '!' + start)):
+		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'downloads'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
-	for media in ('movie', 'tv'):  # Surprise: a fresh roll per Kodi session, kept until Roll again
-		w('\t<onload condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s))">SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onload>' % (media, media))
-	w('\t<include content="L_WinFade"><param name="open" value="300" /><param name="close" value="200" /></include>  <!-- Lite: none -->')
+	w('\t<include>L_PageFade</include>')
 	w('\t<controls>')
-	# lumen_page, dithered so that the fades below (grad_left, grad_bottom, grad_top) leave no bands: make_textures.py
-	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture>lumen/shade_base.png</texture></control>')
-
-	w('\t\t<!-- Backdrops -->')
-	for p in ps:
-		for i, r in enumerate(p['rows']):
-			w('\t\t<include content="L_Backdrop">%s%s</include>' % (param('id', str(r['id'])), param('visible', hero_condition(p, i))))
-	w('\t\t<include content="L_Backdrop">%s%s</include>' % (param('id', str(SURPRISE)), param('visible', PICKED)))
+	w('\t\t<control type="group">  <!-- the whole page -->')
+	w('\t\t<include content="L_Covered">%s</include>' % param('by', '$EXP[L_OverPage]'))
+	w('\t\t<include>L_ShadedPage</include>')
+	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
+	w('\t\t<include content="L_Backdrop">%s</include>' % param('art', '$VAR[L_Hero_fanart]'))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
-	w('\t\t<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>')
-	w('\t\t<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>')
-	w('\t\t<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>')
 
-	x.extend(lite_snap(top_bar_background(ps)))
+	w('\t\t<!-- which file each row shows, and the rows\' titles (lumen/rowfiles.py); off the screen -->')
+	w('\t\t<control type="list" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><orientation>horizontal</orientation>'
+	  '<itemlayout width="10" height="10" /><focusedlayout width="10" height="10" />'
+	  '<content sortby="playlist">$VAR[L_Rows_index]</content></control>' % INDEX)
 
-	w('\t\t<!-- Hero text -->')
-	for p in ps:
-		for i, r in enumerate(p['rows']):
-			w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(r['id'])), param('visible', hero_condition(p, i))))
-	w('\t\t<control type="group"><top>90</top>')  # Surprise: below its Movies / TV Shows tabs
-	w('\t\t<include content="L_HeroText">%s%s</include>' % (param('id', str(SURPRISE)), param('visible', PICKED)))
+	w('\t\t<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->')
+	w('\t\t<control type="button" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus />'
+	  '<animation effect="fade" start="100" end="100" time="0">Focus</animation>' % LOST)
+	tabs = [(9001, PAGE % 'search'), (9003, PAGE % 'tv'), (9004, PAGE % 'downloads' + ' + ' + DL_ON), (9005, PAGE % 'surprise' + ' + ' + SP_ON)]
+	tabs.append((9002, ' + '.join('![%s]' % on for _, on in tabs)))
+	for tab, on in tabs:
+		w('\t\t\t<onfocus condition="%s">SetFocus(%d)</onfocus>' % (escape(on), tab))
+	w('\t\t</control>')
+
+	x.extend(lite_snap(top_bar_background()))
+
+	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs -->')
+	w('\t\t<control type="group">')
+	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
+	w('\t\t\t<include content="L_HeroText">%s</include>' % ''.join(
+		[param(n, '$VAR[L_Hero_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]')]))
 	w('\t\t</control>')
 	# what the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop
 	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in ps)
@@ -212,10 +304,9 @@ def build():
 		for i, r in enumerate(rows):
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
-			passed = ' | '.join('Control.HasFocus(%d)' % later['id'] for later in rows[i + 1:]) or 'false'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('active', r['active']), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', passed), ('always', r.get('always', 'false')),
-			             ('lazy', lazy_condition(rows, i)), ('autoscroll', autoscroll_condition(p, r))):
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')),
+			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
 		w('\t\t\t\t</control>')
@@ -237,6 +328,7 @@ def build():
 	w('\t\t</control>')
 
 	x.extend(lite_snap(top_bar()))
+	w('\t\t</control>')
 	w('\t</controls>')
 	w('</window>')
 	return '\n'.join(x) + '\n'
@@ -295,7 +387,7 @@ def lite_snap(lines):
 	return [anim.sub(both, line) for line in lines]
 
 
-def top_bar_background(ps):
+def top_bar_background():
 	"""Pill behind search + tabs: pre-blurred backdrop slice normally; solid grey that grows left with the
 	search field while search is focused (no blur is drawn during the animation)."""
 	gx, gy, gw, gh = GLASS
@@ -311,14 +403,8 @@ def top_bar_background(ps):
 		out.append('\t\t<!-- Top bar pill (%d hidden tabs) -->' % k)
 		out.append('\t\t<control type="group"><left>%d</left><top>%d</top><visible>%s</visible>%s' % (gx, gy, escape(shown), fade_out(SEARCH)))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
-		for p in ps:
-			for i, row in enumerate(p['rows']):
-				out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-				           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
-				           '<visible>%s</visible></control>' % (gw, gh, mask, row['id'], escape(hero_condition(p, i))))
 		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-		           '<texture background="true" diffuse="lumen/%s">$INFO[Container(%d).ListItem.Art(bar)]</texture>'
-		           '<visible>%s</visible></control>' % (gw, gh, mask, SURPRISE, escape(PICKED)))
+		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture></control>' % (gw, gh, mask))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
@@ -443,7 +529,7 @@ def top_bar():
 	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label>%s</control>' % (DARK, fade_out(NOT_SEARCH, 120)))
 	w('<control type="button" id="9001"><left>696</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />')
 	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
-	w('\t<onclick>RunPlugin(plugin://plugin.video.lumen/?action=prompt)</onclick>')
+	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
 	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(DL_ON), escape('%s + %s' % (DL_ON[1:], SP_ON)),
 	  escape('%s + %s' % (DL_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
@@ -458,6 +544,10 @@ def top_bar():
 		live = ('<visible>%s</visible>' % tab_on(page)) if tab_on(page) else ''
 		if page == 'downloads':
 			live += '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>'
+		if page == 'surprise':  # a fresh roll per Kodi session (nothing is picked before you come here), kept until Roll again
+			for media in ('movie', 'tv'):
+				live += ('<onfocus condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]">'
+				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (media, media))
 		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
 		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
 		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus>' + into(page, rows) + '</control>')
@@ -491,12 +581,17 @@ def top_bar():
 
 
 def slot_vars():
+	"""Includes_LumenSlots.xml: what the rows' lists load, and what the hero shows (a window can't define variables)."""
 	out = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- GENERATED by tools/build_home.py -->', '<includes>']
-	for page in ('movie', 'tv'):
-		for n in range(1, SLOTS + 1):
-			prop = 'Window(Home).Property(lumen.%s.%d.path)' % (page, n)
-			out.append('\t<variable name="L_Slot_%s_%d"><value condition="!String.IsEmpty(%s)">$INFO[%s]</value><value>%s</value></variable>' % (page, n, prop, prop, EMPTY_DIR))
-	out.extend(reach_expressions([p for p in pages() if p['page'] in ('movies', 'tv')]))
+	out.append(variable('L_Rows_index', (
+		('!String.IsEmpty(Window(Home).Property(lumen.rows))', '$INFO[Window(Home).Property(lumen.rows)]'), (None, INDEX_FILE))))
+	for p in pages():
+		if p['page'] in ('movies', 'tv'):
+			out.extend(slot_var(p, i) for i in range(len(p['rows'])))
+	for media in ('movie', 'tv'):  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
+		out.append(variable('L_Search_' + media, (
+			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % media), (None, EMPTY_DIR))))
+	out.extend(hero_vars(pages()))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
 

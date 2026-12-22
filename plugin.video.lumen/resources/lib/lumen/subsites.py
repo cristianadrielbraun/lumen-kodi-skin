@@ -40,7 +40,7 @@ from urllib.request import Request, urlopen
 import xbmc
 import xbmcvfs
 
-from lumen import paths
+from lumen import paths, store
 
 CONFIG = os.path.join(paths.PROFILE, 'subsites.json')
 TOKENS = os.path.join(paths.PROFILE, 'subsites-token.json')
@@ -196,9 +196,7 @@ def verdict(cfg, site, error=None):
 				data.pop(site, None)
 				if new:
 					data[site] = new
-				with open(REFUSED + '.tmp', 'w', encoding='utf-8') as f:
-					json.dump(data, f)
-				os.replace(REFUSED + '.tmp', REFUSED)
+				store.save(REFUSED, data)
 	except OSError as e:
 		log('refusals not saved: %s' % e, xbmc.LOGWARNING)
 	return what

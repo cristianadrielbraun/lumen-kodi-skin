@@ -1,45 +1,46 @@
-"""Kodi runs this (RunScript, from tools/bench_box.py): Lumen's source list window (script-lumen-sources.xml, the
-skin's) with 40 made-up sources, as sourcelist.py fills it, each row with its subtitle and audio pills. Nothing is
-searched, checked or played; Back closes it."""
-import random
+"""Kodi runs this (RunScript, from tools/bench_box.py): the source list of the installed Lumen, window and all, with 120 made-up
+sources: a third looked inside before (their pills show), one in 13 being read. Nothing is searched, checked or played; Back
+closes it."""
+import sys
 
-import xbmcgui
 import xbmcvfs
 
-LIST = 3100
-LANGS = ('LATAM', 'EN', 'PT')
+ADDON = xbmcvfs.translatePath('special://home/addons/plugin.video.lumen')
+sys.path.insert(0, ADDON + '/resources/lib')
+from lumen import checkgate, sourcelist, sublang  # noqa: E402
+
+SOURCES = 120
+NAME = 'Some.Show.S01E02.%s.AMZN.WEB-DL.DDP5.1.HDR.H.265-GROUP%d.mkv'
+SPANISH, ENGLISH = ['es-419', 'spa', 'Latino', 0], ['en', 'eng', '', 0]
+OTHERS = [[code, lang, '', 0] for code, lang in (('cs', 'cze'), ('de', 'ger'), ('fr', 'fre'), ('it', 'ita'), ('pl', 'pol'), ('ro', 'rum'))]
+LANGUAGES = [sublang.make(sublang.LATAM), sublang.make('English')]  # the first of them needs the wide pill
 
 
-class Bench(xbmcgui.WindowXMLDialog):
-	def onInit(self):
-		home = xbmcgui.Window(10000)
-		# the pills' places (sourcelist.SourceList._look_props): three subtitle languages, the first wide; two audio
-		home.setProperty('lumen.src.layout', 'n3w1')
-		home.setProperty('lumen.src.alayout', 'n2w0')
-		home.setProperty('lumen.src.aclass', 's3')
-		for i, code in enumerate(LANGS):
-			home.setProperty('lumen.src.lc%d' % (i + 1), code)
-		home.setProperty('lumen.src.ac1', 'ES')
-		home.setProperty('lumen.src.ac2', 'EN')
-		self.setProperty('src.title', 'Benchmark')
-		self.setProperty('src.meta', '40 sources')
-		rnd = random.Random(7)
-		items = []
-		for n in range(40):
-			li = xbmcgui.ListItem('Some.Movie.2024.2160p.WEB-DL.DDP5.1.H.265-GROUP%d' % n)
-			state = rnd.choice(('yes', 'no', 'checking', 'yes'))
-			props = {'tile_q': rnd.choice(('4K', '1080p', '720p')), 'tile_sub': 'HDR', 'l1': 'Some Movie (2024) 2160p',
-			         'size': '%.1f GB' % rnd.uniform(2, 60), 'l2': 'WEB-DL · DDP5.1 · H.265', 'prov': 'GROUP · Torrentio',
-			         'cached': '1' if n % 3 else '', 'section': '4K · cached', 'fname': 'file%d.mkv' % n,
-			         'in_mode': 'two', 's_state': 'done', 'a_state': 'done', 's_head': 'Subtitles', 'a_head': 'Audio'}
-			for i, code in enumerate(LANGS):
-				props['ls%d' % (i + 1)] = state if i else 'yes'
-				props['lc%d' % (i + 1)] = code
-			props.update(as1='yes', ac1='ES', as2=rnd.choice(('yes', 'no')), ac2='EN')
-			li.setProperties(props)
-			items.append(li)
-		self.getControl(LIST).addItems(items)
-		self.setFocusId(LIST)
+def source(n):
+	quality = ('2160p', '1080p', '720p')[n % 3]
+	return {'name': NAME % (quality, n), 'quality': {'2160p': '4K'}.get(quality, quality), 'size': 1.5 + n * 3.7 % 60, 'debrid': 'realdebrid',
+	        'scrape_provider': 'external', 'cache_provider': 'Uncached Real-Debrid' if n % 4 == 3 else 'Real-Debrid', 'provider': 'torrentio',
+	        'extraInfo': 'WEB | HEVC | HDR | DD+ | 6CH', 'hash': '%040x' % (n + 1), 'url': 'magnet:x'}
 
 
-Bench('script-lumen-sources.xml', xbmcvfs.translatePath('special://home/addons/plugin.video.lumen'), 'Default', '1080i').doModal()
+def inside(n):
+	"""What an earlier look inside source n found."""
+	latam = n % 2 == 0
+	return {'state': 'yes' if latam else 'no', 'heading': 'Subtitles in Spanish', 'lang': 'Spanish', 'subs': [SPANISH] * latam + [ENGLISH] + OTHERS,
+	        'aud': [['en', 'eng', '', 6], ['es-419', 'spa', 'Latino', 2]][:1 + latam]}
+
+
+class Bench(sourcelist.SourceList):
+	def _wants(self, row, focused):  # no checks
+		return False
+
+
+sublang.look_langs = sublang.audio_langs = lambda: LANGUAGES
+checkgate.list_top = lambda: 0
+sourcelist._load_cache = lambda: {'%040x:1:2' % (n + 1): inside(n) for n in range(0, SOURCES, 3)}
+META = {'mediatype': 'episode', 'title': 'Some Show', 'ep_name': 'Benchmark', 'season': 1, 'episode': 2, 'tmdb_id': '0', 'scrape_time': '4.2'}
+window = Bench(sourcelist.XML, ADDON, 'Default', '1080i', results=[source(n) for n in range(SOURCES)], meta=META)
+for row in window.rows[5::13]:
+	row['checking'] = True
+window.doModal()
+del window

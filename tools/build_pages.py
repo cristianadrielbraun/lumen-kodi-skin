@@ -95,7 +95,7 @@ def help_text(id, x, y, w, h):
 	"""The focused setting's help: L_Meta lines 30 apart, the ink of each from 9 to 32 px below its top, so h is
 	whole lines plus 6 (no part of a next line shows while it scrolls). Longer text scrolls up a line at a time."""
 	return control('textbox', *box(x, y, w, h), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
-	               E('autoscroll', 'true', delay='4000', time='1500', repeat='6000'), id=id)
+	               E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=id)
 
 
 def page(*controls, title=None, title_id=None, default=None, more=(), kind='window', title_x=80):
@@ -340,6 +340,27 @@ def event_log():
 
 # --- AddonBrowser.xml ---------------------------------------------------------------------------------------------------
 
+def addon_row_vars():
+	"""An add-on's row: the name in the middle, or higher up over its summary; the version over Kodi's status, or one of
+	them alone in the middle. Variables, not <visible> on the controls: a list works its rows' texts and pictures out
+	when a row changes, their conditions in every frame."""
+	summary = '!String.IsEmpty(ListItem.AddonSummary)'
+	both = '!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)'
+	# POV's repository gives no icon (Kodi's box): the installed POV's own, when there is one
+	pov = ('String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + '
+	       'System.AddonIsEnabled(plugin.video.pov)')
+
+	def var(name, *values):
+		return E('variable', *[E('value', text, condition=when) for text, when in values], name=name)
+	return [var('L_AddonIcon', ('$INFO[System.AddonIcon(plugin.video.pov)]', pov), ('$INFO[ListItem.Icon]', None)),
+	        var('L_AddonIconColor', ('FFFFFFFF', pov), ('$VAR[L_RowIcon]', None)),
+	        var('L_AddonNameAlone', ('$INFO[ListItem.Label]', 'String.IsEmpty(ListItem.AddonSummary)')),
+	        var('L_AddonName', ('$INFO[ListItem.Label]', summary)),
+	        var('L_AddonStateAlone', ('$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]', '![%s]' % both)),
+	        var('L_AddonVersion', ('$INFO[ListItem.AddonVersion]', both)),
+	        var('L_AddonState', ('$INFO[ListItem.Label2]', both))]
+
+
 def addon_browser():
 	"""AddonBrowser.xml (WINDOW_ADDON_BROWSER, a media window; xbmc/addons/gui/GUIWindowAddonBrowser.cpp): 5 settings,
 	7 hide foreign, 8 hide incompatible (Kodi selects them), 9 check for updates, 3 sort by (CGUIMediaWindow), list 50
@@ -351,20 +372,14 @@ def addon_browser():
 	def content(on):
 		text = 'lumen_focus_text' if on else 'lumen_text'
 		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
-		one = 'String.IsEmpty(ListItem.AddonSummary)'
-		alone = '[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]'
-		# POV's repository gives no icon (Kodi's box): the installed POV's own, when there is one
-		pov = ('String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + '
-		       'System.AddonIsEnabled(plugin.video.pov)')
-		return [item_icon(20, 16, 72, 72, on, '![%s]' % pov),
-		        image(20, 16, 72, 72, '$INFO[System.AddonIcon(plugin.video.pov)]', None, None, pov, E('aspectratio', 'keep')),
-		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(one)),
-		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis('!' + one)),
-		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]', None, None, vis('!' + one)),
+		return [image(20, 16, 72, 72, '$VAR[L_AddonIcon]', '$VAR[L_AddonIconColor]' if on else None, None, None, E('aspectratio', 'keep')),
+		        label(116, 4, W - 420, 96, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_AddonNameAlone]'),
+		        label(116, 12, W - 420, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_AddonName]'),
+		        label(116, 52, W - 420, 40, 'L_Meta', dim, '$INFO[ListItem.AddonSummary]'),
 		        # right: the version, and under it Kodi's status (installed, disabled...); one alone sits in the middle
-		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]', None, 'right', vis(alone)),
-		        label(W - 300, 12, 272, 44, 'L_Meta', dim, '$INFO[ListItem.AddonVersion]', None, 'right', vis('!' + alone)),
-		        label(W - 300, 52, 272, 40, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', vis('!' + alone))]
+		        label(W - 300, 4, 272, 96, 'L_Meta', dim, '$VAR[L_AddonStateAlone]', None, 'right'),
+		        label(W - 300, 12, 272, 44, 'L_Meta', dim, '$VAR[L_AddonVersion]', None, 'right'),
+		        label(W - 300, 52, 272, 40, 'L_Meta', dim, '$VAR[L_AddonState]', None, 'right')]
 	addons = control('list', *box(580, 164, W, 104 * 8), E('orientation', 'vertical'), E('onleft', 9000), E('pagecontrol', 60),
 	                 E('scrolltime', 200, tween='cubic', easing='out'),
 	                 E('itemlayout', *content(False), height=104, width=W),
@@ -428,7 +443,7 @@ def dialog_addon_info():
 		control('textbox', *box(X + 300, Y + 184, text_w - 236, 80), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
 		        E('label', '$INFO[ListItem.AddonSummary]')),
 		control('textbox', *box(X + 64, Y + 296, text_w, 240), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
-		        E('autoscroll', 'true', delay='8000', time='3000', repeat='8000'),
+		        E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'),
 		        E('label', '$INFO[ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[ListItem.AddonDescription]')),
 		shots, details, buttons, auto_update,
 		default=9000)
@@ -484,7 +499,7 @@ def gear_menu():
 	crashed Kodi."""
 	box_ = 'System.HasAddon(service.coreelec.settings)'
 	lite = 'Skin.HasSetting(lumen_lite)'
-	plugin = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
+	plugin = '$VAR[L_Run]action=%s)'
 	entries = [('$LOCALIZE[31690]', 'refresh', plugin % 'refresh_now', None),
 	           ('$LOCALIZE[31691]', 'upload', plugin % 'send_history', None),
 	           ('$LOCALIZE[31914]: $LOCALIZE[31916]', 'gauge', plugin % 'display_mode', lite),
@@ -526,7 +541,7 @@ def card_menu():
 	empty = lambda name: 'String.IsEmpty(%s)' % home(name)
 	mv, tv, ep = is_('lumen.card.media', 'movie'), is_('lumen.card.media', 'tvshow'), is_('lumen.card.media', 'episode')
 	loaded = 'String.IsEqual(%s,%s)' % (home('lumen.card.loaded'), home('lumen.card.key'))
-	plugin = 'RunPlugin(plugin://plugin.video.lumen/?action=%s)'
+	plugin = '$VAR[L_Run]action=%s)'
 	dl_on = '!' + empty('lumen.dl.enabled')
 	done = is_('lumen.card.dl', 'done')  # the card's badge: known before the state is read
 	ep_args = 'tmdb_id=%s&season=%s&episode=%s' % (prop('lumen.show.id'), prop('lumen.ep.season'), prop('lumen.ep.number'))
@@ -595,7 +610,7 @@ def card_menu():
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
 		entries.append(('$LOCALIZE[31886]', 'stack',
 		                [(None, 'SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)'),
-		                 (None, 'SetProperty(lumen.list.path,plugin://plugin.video.lumen/?action=similar&media=%s&tmdb_id=%s,home)' % (media, tmdb)),
+		                 (None, 'SetProperty(lumen.list.query,action=similar&media=%s&tmdb_id=%s,home)' % (media, tmdb)),
 		                 (None, 'ActivateWindow(1153)')], cond))
 	# Remove from Continue Watching (a card of that row)
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
@@ -619,6 +634,33 @@ def card_menu():
 	         type='dialog', id='1156')
 
 
+CARD = ('ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | '
+        'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)]')
+
+
+# a long press began before what is in front now was there: tools/build_foundation.py let_go_timer
+HELD_BEFORE = 'Skin.TimerIsRunning(lumen_let_go) + Integer.IsEqual(Skin.TimerElapsedSecs(lumen_let_go),0)'
+
+
+def key_window(id, *actions):
+	"""Lumen's keymap (plugin.video.lumen lumen/longpress.py) opens this empty dialog for a key that a skin can't catch where it
+	should do something of Lumen's, or that depends on something. Its load actions run at once, where a skin timer would see to it
+	up to half a second later. It is not modal, as it has a <visible>, so the page keeps the keys; that is false, and so it closes
+	with the next frame."""
+	return E('window', E('visible', 'false'), *actions, type='dialog', id=id)
+
+
+def card_key(id, means, action, unless=None):
+	"""A key on a Lumen card: the menu key (1158), the Info key (1159), a long OK press (1160). It sends the card a Select, whose
+	click (Includes_Lumen.xml L_RowClick) does what Window(Home).Property(lumen.longpress) says, 1 or info. On anything else, what
+	the key does in Kodi."""
+	when = lambda what: '%s + ![%s]' % (what, unless) if unless else what
+	return key_window(id, E('onload', 'SetProperty(lumen.longpress,%s,home)' % means, condition=when(CARD)),
+	                  E('onload', 'Action(Select)', condition=when(CARD)),
+	                  E('onload', 'Action(%s)' % action, condition=when('![%s]' % CARD)),
+	                  E('onload', 'ClearProperty(lumen.longpress,home)'))
+
+
 def card_menu_vars():
 	card = lambda media: 'String.IsEqual(Window(Home).Property(lumen.card.media),%s)' % media
 	show = '$INFO[Window(Home).Property(lumen.show.title)]'
@@ -639,7 +681,7 @@ def settings_list_vars():
 
 
 if __name__ == '__main__':
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars(), *card_menu_vars()), 'variables of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars(), *addon_row_vars(), *card_menu_vars()), 'variables of the settings pages')
 	for name, build, about in (
 			('Settings.xml', settings_hub, 'the settings hub'),
 			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),
@@ -653,6 +695,11 @@ if __name__ == '__main__':
 			('DialogAddonInfo.xml', dialog_addon_info, "an add-on's information"),
 			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu"),
 			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu'),
-			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu")):
+			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu"),
+			('Custom_1158_LumenMenuKey.xml', lambda: card_key(1158, '1', 'ContextMenu'), 'the menu key on a card'),
+			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
+			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', HELD_BEFORE), 'a long OK press on a card'),
+			('Custom_1161_LumenHeldBack.xml', lambda: key_window(1161, E('onload', 'ActivateWindow(Home)', condition='![%s]' % HELD_BEFORE)),
+			 'a long Back press on a page')):
 		write(name, build(), about)
 	print('ok')

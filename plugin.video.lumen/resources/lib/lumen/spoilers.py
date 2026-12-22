@@ -10,9 +10,9 @@ episode gets no picture rather than a sharp one.
 """
 import io
 import os
-import urllib.request
 
-from lumen import blur, jpegthumb, softpng
+from lumen import blur, jpegthumb, net, softpng
+from lumen.store import save
 
 SETTING = 'lumen_spoilers'  # skin bool
 SOURCE = 'w92'  # TMDb still size read: 23 x 13 pixels once read, 92 x 52 once stretched
@@ -56,13 +56,8 @@ def picture(jpeg, pil=None):
 def _make(still_path, dest):
 	from lumen.sources import IMG
 	url = IMG + SOURCE + still_path
-	with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Lumen'}), timeout=15) as r:
-		data = picture(r.read(), blur.pillow())  # Pillow loads only once a still is missing
-	from lumen.store import tmp_name
-	tmp = tmp_name(dest)  # the show page and the episode page can make the same one at once
-	with open(tmp, 'wb') as f:
-		f.write(data)
-	os.replace(tmp, dest)
+	data = picture(net.ask(url, {'User-Agent': 'Lumen'})[0], blur.pillow())  # Pillow loads only once a still is missing
+	save(dest, data)
 
 
 def _prune(folder):
@@ -85,7 +80,6 @@ def blurred(still_paths, log=None):
 	that could not be made is left out: the caller shows no picture for it."""
 	if not still_paths:
 		return {}
-	from concurrent.futures import ThreadPoolExecutor
 	folder = _folder()
 	os.makedirs(folder, exist_ok=True)
 	out, todo = {}, []
@@ -107,7 +101,7 @@ def blurred(still_paths, log=None):
 			return None
 
 	if todo:
-		with ThreadPoolExecutor(6) as pool:
+		with net.ThreadPoolExecutor(6) as pool:
 			for job in pool.map(run, todo):
 				if job:
 					out[job[0]] = job[1]

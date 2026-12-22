@@ -6,34 +6,18 @@ hidden), src.filter (selected chip id), src.cached_only, src.has_uncached, src.d
 sources: src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
 Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2 (the release name), size, prov (the release
 group), cached, section, fname, f_size / f_from / f_video / f_audio / f_found / f_status; the pills
-(Includes_LumenSrcPills.xml): ls<n> / lc<n> for the built-in subtitle languages, as<n> / ac<n> for the audio languages;
-the panel's lower part: in_mode one (nothing to look inside: in_head, in_text) | two (s_state / a_state off | reading |
-done, s_head, s_text, a_head, a_text).
+(Includes_LumenSrcPills.xml); the panel's lower part: in_one (nothing to look inside: in_head, in_text) or in_two, with
+s_off | s_reading | s_done for the subtitles (s_head, s_text) and a_ the same for the audio. What decides whether something
+shows is a property that is there or not: comparing one with a text is slow, and Kodi asks on every frame. fname, in_text,
+s_text, a_text and the heads of a section that is off come broken into lines (lumen/wrap.py: PANEL).
 Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Download), 3202 Download, 3203 More.
 -->
 <window>
 	<defaultcontrol always="true">3100</defaultcontrol>
-	<include content="L_WinFade"><param name="open" value="220" /><param name="close" value="160" /></include>  <!-- Lite: none -->
+	<include content="L_WinFade"><param name="open" value="220" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
 		<!-- backdrop: the title's fanart, darkened -->
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture colordiffuse="FF0B0B0F">lumen/white.png</texture>
-		</control>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<aspectratio>scale</aspectratio>
-			<include content="L_FadeTime"><param name="time" value="400" /></include>
-			<texture background="true">$INFO[Window.Property(src.fanart)]</texture>
-		</control>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture colordiffuse="B80A0A0C">lumen/white.png</texture>
-		</control>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
+		<include content="L_DimBackdrop"><param name="art" value="$INFO[Window.Property(src.fanart)]" /></include>
 
 		<!-- header, one line: the show (dim), the episode, "Season 4, Episode 3" (dim); a movie: its title, its year -->
 		<control type="grouplist">
@@ -173,32 +157,24 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<control type="image">
 					<width>1070</width>
 					<height>100</height>
-					<texture border="22" colordiffuse="10FFFFFF">lumen/card22.png</texture>
+					<texture border="128,0,22,0">lumen/card_src.png</texture>
 				</control>
-				<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="tile" value="14FFFFFF" /><param name="chip" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
+				<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
 			</itemlayout>
 			<focusedlayout height="110" width="1070">
 				<control type="group">
 					<animation effect="zoom" start="100" end="101.5" center="535,50" time="140" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
-					<control type="image">
-						<width>1070</width>
-						<height>100</height>
-						<texture border="22" colordiffuse="FFD4D4D8">lumen/card22.png</texture>
-						<visible>Control.HasFocus(3100)</visible>
-					</control>
-					<control type="image">
-						<width>1070</width>
-						<height>100</height>
-						<texture border="22" colordiffuse="2EFFFFFF">lumen/card22.png</texture>
-						<visible>!Control.HasFocus(3100)</visible>
-					</control>
 					<control type="group">
 						<visible>Control.HasFocus(3100)</visible>
-						<include content="L_SrcRow"><param name="text" value="FF141416" /><param name="dim" value="8C141416" /><param name="tile" value="17000000" /><param name="chip" value="FF141416" /><param name="chiptext" value="FFFFFFFF" /><param name="ring" value="59141416" /></include>
+						<control type="image"><width>1070</width><height>100</height><texture border="22" colordiffuse="FFD4D4D8">lumen/card22.png</texture></control>
+						<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="17000000">lumen/card14.png</texture></control>
+						<include content="L_SrcRow"><param name="text" value="FF141416" /><param name="dim" value="8C141416" /><param name="lane" value="FF08080A" /><param name="chiptext" value="FFFFFFFF" /><param name="ring" value="59141416" /></include>
 					</control>
 					<control type="group">
 						<visible>!Control.HasFocus(3100)</visible>
-						<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="tile" value="14FFFFFF" /><param name="chip" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
+						<control type="image"><width>1070</width><height>100</height><texture border="22" colordiffuse="2EFFFFFF">lumen/card22.png</texture></control>
+						<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="14FFFFFF">lumen/card14.png</texture></control>
+						<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
 					</control>
 				</control>
 			</focusedlayout>
@@ -233,11 +209,12 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31839]</label>
 			</control>
-			<control type="textbox">
+			<control type="label">
 				<left>40</left>
 				<top>62</top>
 				<width>560</width>
-				<height>62</height>
+				<height>48</height>
+				<aligny>top</aligny>
 				<font>L_Small</font>
 				<textcolor>9EFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(fname)]</label>
@@ -262,7 +239,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<width>24</width>
 				<height>24</height>
 				<texture colordiffuse="73FFFFFF">lumen/src_file.png</texture>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),one)</visible>
+				<visible>Container(3100).ListItem.Property(in_one)</visible>
 			</control>
 			<control type="label">
 				<left>74</left>
@@ -272,7 +249,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_Small</font>
 				<textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31840]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),one)</visible>
+				<visible>Container(3100).ListItem.Property(in_one)</visible>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -282,19 +259,9 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_SrcHead</font>
 				<textcolor>E6FFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(in_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),one)</visible>
+				<visible>Container(3100).ListItem.Property(in_one)</visible>
 			</control>
-			<control type="textbox">
-				<left>40</left>
-				<top>468</top>
-				<width>560</width>
-				<height>120</height>
-				<font>L_Small</font>
-				<autoscroll delay="4000" time="2500" repeat="6000">true</autoscroll>
-				<textcolor>A6FFFFFF</textcolor>
-				<label>$INFO[Container(3100).ListItem.Property(in_text)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),one)</visible>
-			</control>
+			<include content="L_PlotText"><param name="left" value="40" /><param name="top" value="468" /><param name="width" value="560" /><param name="font" value="L_Small" /><param name="color" value="A6FFFFFF" /><param name="lines" value="96" /><param name="height" value="103" /><param name="plot" value="$INFO[Container(3100).ListItem.Property(in_text)]" /><param name="scrolled" value="$VAR[L_SrcTextScrolled]" /><param name="visible" value="Container(3100).ListItem.Property(in_one)" /><param name="rest" value="$EXP[L_RestSources]" /></include>
 			<!-- subtitles: pills, what was found, the rest -->
 			<control type="image">
 				<left>40</left>
@@ -302,7 +269,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<width>24</width>
 				<height>24</height>
 				<texture colordiffuse="73FFFFFF">lumen/src_subs.png</texture>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two)</visible>
+				<visible>Container(3100).ListItem.Property(in_two)</visible>
 			</control>
 			<control type="label">
 				<left>74</left>
@@ -312,17 +279,18 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_Small</font>
 				<textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31791]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two)</visible>
+				<visible>Container(3100).ListItem.Property(in_two)</visible>
 			</control>
-			<control type="textbox">
+			<control type="label">
 				<left>40</left>
 				<top>422</top>
 				<width>560</width>
-				<height>60</height>
+				<height>48</height>
+				<aligny>top</aligny>
 				<font>L_Small</font>
 				<textcolor>8CFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(s_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(s_state),off)</visible>
+				<visible>Container(3100).ListItem.Property(s_off)</visible>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -332,7 +300,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_SrcHead</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(s_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(s_state),done)</visible>
+				<visible>Container(3100).ListItem.Property(s_done)</visible>
 				<scroll>true</scroll>
 			</control>
 			<control type="label">
@@ -343,20 +311,10 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_SrcHead</font>
 				<textcolor>99FFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(s_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(s_state),reading)</visible>
-				<animation effect="fade" start="100" end="35" time="700" pulse="true" condition="true">Conditional</animation>
+				<visible>Container(3100).ListItem.Property(s_reading)</visible>
+				<animation effect="fade" start="100" end="35" time="700" pulse="true" condition="Container(3100).ListItem.Property(s_reading)">Conditional</animation>
 			</control>
-			<control type="textbox">
-				<left>40</left>
-				<top>510</top>
-				<width>560</width>
-				<height>58</height>
-				<font>L_Small</font>
-				<autoscroll delay="4000" time="2500" repeat="6000">true</autoscroll>
-				<textcolor>A6FFFFFF</textcolor>
-				<label>$INFO[Container(3100).ListItem.Property(s_text)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(s_state),done)</visible>
-			</control>
+			<include content="L_PlotText"><param name="left" value="40" /><param name="top" value="510" /><param name="width" value="560" /><param name="font" value="L_Small" /><param name="color" value="A6FFFFFF" /><param name="lines" value="48" /><param name="height" value="53" /><param name="plot" value="$INFO[Container(3100).ListItem.Property(s_text)]" /><param name="scrolled" value="$VAR[L_SrcSubsScrolled]" /><param name="visible" value="Container(3100).ListItem.Property(s_done)" /><param name="rest" value="$EXP[L_RestSources]" /></include>
 			<!-- audio: pills, what was found, the rest -->
 			<control type="image">
 				<left>40</left>
@@ -364,7 +322,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<width>24</width>
 				<height>24</height>
 				<texture colordiffuse="73FFFFFF">lumen/src_audio.png</texture>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two)</visible>
+				<visible>Container(3100).ListItem.Property(in_two)</visible>
 			</control>
 			<control type="label">
 				<left>74</left>
@@ -374,17 +332,18 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_Small</font>
 				<textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31792]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two)</visible>
+				<visible>Container(3100).ListItem.Property(in_two)</visible>
 			</control>
-			<control type="textbox">
+			<control type="label">
 				<left>40</left>
 				<top>630</top>
 				<width>560</width>
-				<height>60</height>
+				<height>48</height>
+				<aligny>top</aligny>
 				<font>L_Small</font>
 				<textcolor>8CFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(a_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(a_state),off)</visible>
+				<visible>Container(3100).ListItem.Property(a_off)</visible>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -394,7 +353,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_SrcHead</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(a_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(a_state),done)</visible>
+				<visible>Container(3100).ListItem.Property(a_done)</visible>
 				<scroll>true</scroll>
 			</control>
 			<control type="label">
@@ -405,20 +364,10 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<font>L_SrcHead</font>
 				<textcolor>99FFFFFF</textcolor>
 				<label>$INFO[Container(3100).ListItem.Property(a_head)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(a_state),reading)</visible>
-				<animation effect="fade" start="100" end="35" time="700" pulse="true" condition="true">Conditional</animation>
+				<visible>Container(3100).ListItem.Property(a_reading)</visible>
+				<animation effect="fade" start="100" end="35" time="700" pulse="true" condition="Container(3100).ListItem.Property(a_reading)">Conditional</animation>
 			</control>
-			<control type="textbox">
-				<left>40</left>
-				<top>718</top>
-				<width>560</width>
-				<height>58</height>
-				<font>L_Small</font>
-				<autoscroll delay="4000" time="2500" repeat="6000">true</autoscroll>
-				<textcolor>A6FFFFFF</textcolor>
-				<label>$INFO[Container(3100).ListItem.Property(a_text)]</label>
-				<visible>String.IsEqual(Container(3100).ListItem.Property(in_mode),two) + String.IsEqual(Container(3100).ListItem.Property(a_state),done)</visible>
-			</control>
+			<include content="L_PlotText"><param name="left" value="40" /><param name="top" value="718" /><param name="width" value="560" /><param name="font" value="L_Small" /><param name="color" value="A6FFFFFF" /><param name="lines" value="48" /><param name="height" value="53" /><param name="plot" value="$INFO[Container(3100).ListItem.Property(a_text)]" /><param name="scrolled" value="$VAR[L_SrcAudioScrolled]" /><param name="visible" value="Container(3100).ListItem.Property(a_done)" /><param name="rest" value="$EXP[L_RestSources]" /></include>
 			<include>L_SrcCardPills</include>
 			<!-- Play (or Download in download mode), Download, More -->
 			<control type="grouplist" id="3200">

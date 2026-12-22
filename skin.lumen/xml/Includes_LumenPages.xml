@@ -23,6 +23,29 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),3d)">$LOCALIZE[36501]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),games)">$LOCALIZE[15016]</value>
 	</variable>
+	<variable name="L_AddonIcon">
+		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonIconColor">
+		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)">FFFFFFFF</value>
+		<value>$VAR[L_RowIcon]</value>
+	</variable>
+	<variable name="L_AddonNameAlone">
+		<value condition="String.IsEmpty(ListItem.AddonSummary)">$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="L_AddonName">
+		<value condition="!String.IsEmpty(ListItem.AddonSummary)">$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="L_AddonStateAlone">
+		<value condition="![!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)]">$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</value>
+	</variable>
+	<variable name="L_AddonVersion">
+		<value condition="!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)">$INFO[ListItem.AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonState">
+		<value condition="!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
+	</variable>
 	<variable name="L_CardMenuTitle">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$INFO[Window(Home).Property(lumen.movie.title)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),episode)">$INFO[Window(Home).Property(lumen.show.title)]$INFO[Window(Home).Property(lumen.ep.code),  [COLOR lumen_text_dim],[/COLOR]]</value>

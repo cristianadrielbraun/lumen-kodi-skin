@@ -57,7 +57,7 @@
 			<height>240</height>
 			<font>L_Meta</font>
 			<textcolor>lumen_text_dim</textcolor>
-			<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+			<autoscroll delay="8000" time="3000" repeat="8000">!System.IdleTime(60)</autoscroll>
 			<label>$INFO[ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[ListItem.AddonDescription]</label>
 		</control>
 		<control type="fixedlist" id="50">

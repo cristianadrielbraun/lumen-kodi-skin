@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""A stand-in for TMDb and MDBList on this machine, for the test Kodis (tools/bench_local.py): every id is a title, a show with
+seasons and episodes, or a person, made up from the number, so the info pages, search and the full lists work without the
+internet and always look the same. Pictures come from the bench's (bench_local.pictures), whatever size is asked for.
+
+    server = serve(pictures, delay=0.05)    # on a free port: server.port; server.asked: every request; server.close()
+    point(addon, server.port)               # a copy of plugin.video.lumen asks it instead of TMDb and MDBList
+
+What a signed-in account has (watched, watchlist, Continue Watching) is refused: Lumen keeps the rows it has on disk.
+"""
+import json
+import os
+import random
+import re
+import threading
+import time
+import traceback
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qsl, urlsplit
+
+FIRST = 900000  # bench_local.title's ids: FIRST + n is "Test title n"
+PICTURES = 60  # bench_local.PICTURES
+GENRES = ((18, 'Drama'), (9648, 'Mystery'), (35, 'Comedy'), (53, 'Thriller'), (878, 'Science Fiction'), (10751, 'Family'))
+WORDS = {'en': '''a quiet story about people who keep the harbour running through long winter when young detective returns home after
+	years away she finds that nothing in this small town is what it was and an old friend has gone missing with only one night left to
+	learn why her father never spoke of island he must choose between family duty and truth while strangers arrive by sea their past
+	follows them into war without end hope mysterious signal from deep beneath ice brings together unlikely crew whose captain hides
+	secret of his own'''.split(), 'es': '''una historia tranquila sobre la gente que mantiene el puerto en marcha durante un largo invierno
+	cuando joven detective regresa a su pueblo tras muchos años lejos descubre que nada es lo que era y su mejor amiga ha desaparecido
+	con sólo noche para saber por qué padre nunca habló de isla debe elegir entre deber familiar verdad mientras llegan extraños mar
+	pasado los persigue hasta guerra sin fin esperanza misteriosa señal bajo hielo reúne tripulación improbable cuyo capitán esconde
+	propio secreto'''.split()}
+JOBS = ('Director', 'Screenplay', 'Producer', 'Editor')
+SEASON, EPISODES = 10, 9  # episodes in a season that is over; in the last one
+
+
+def story(n, least=160, most=560, language='en'):
+	"""A plot for title n, of its own words and as long as TMDb's are: Kodi 21 takes milliseconds to break one into lines, each
+	time it changes, so a benchmark whose titles share one (or have a line each) doesn't see what moving along a row costs."""
+	r = random.Random('%s%s' % (n, language))
+	size, out = r.randint(least, most), []
+	while sum(map(len, out)) < size:
+		out.append(' '.join(r.choice(WORDS[language]) for _ in range(r.randint(8, 22))).capitalize() + '. ')
+	return ''.join(out).strip()
+
+
+def _n(tmdb_id):
+	n = int(tmdb_id)
+	return n - FIRST if n >= FIRST else n
+
+
+def _pic(kind, n, ext='jpg'):
+	return '/%s%d.%s' % (kind, n % PICTURES, ext)
+
+
+def _credit(tmdb_id, media):
+	n = _n(tmdb_id)
+	name = 'Test title %d' % n
+	return {'id': int(tmdb_id), 'media_type': media, 'title': name, 'name': name, 'vote_count': 9000 - n % 997, 'vote_average': 5 + n % 40 / 10,
+	        'genre_ids': [GENRES[n % 6][0]], 'poster_path': _pic('poster', n), 'backdrop_path': _pic('fanart', n), 'overview': story(n),
+	        'release_date': '%d-03-0%d' % (2000 + n % 25, 1 + n % 9), 'first_air_date': '%d-03-0%d' % (2000 + n % 25, 1 + n % 9)}
+
+
+def _people(n, crew):
+	person = lambda i: {'id': 5000 + (n * 7 + i) % 900, 'name': 'Person %d' % ((n * 7 + i) % 900),
+	                    'profile_path': _pic('poster', n * 7 + i) if i % 6 else None}
+	return {'cast': [dict(person(i), character='Role number %d' % i, order=i) for i in range(26)],
+	        'crew': [dict(person(40 + i), job=job, department='Directing' if job == 'Director' else 'Writing') for i, job in enumerate(crew)]}
+
+
+def _translations(n, **extra):
+	return {'translations': [{'iso_639_1': 'es', 'iso_3166_1': country, 'data': dict(
+		{'title': 'Título de prueba %d' % n, 'name': 'Título de prueba %d' % n, 'overview': story(n, language='es'), 'tagline': 'Hay lugares que te retienen.'}, **extra)}
+		for country in ('MX', 'ES')]}
+
+
+def _title(tmdb_id, media):
+	n = _n(tmdb_id)
+	d = dict(_credit(tmdb_id, media), tagline='Some places keep you, number %d.' % n, status='Released', runtime=80 + n % 60, original_language='en',
+	         original_title='Test title %d' % n, original_name='Test title %d' % n, belongs_to_collection=None,
+	         genres=[{'id': g, 'name': name} for g, name in (GENRES[n % 6], GENRES[(n + 1) % 6])],
+	         images={'logos': [{'file_path': _pic('logo', n, 'png'), 'iso_639_1': 'en'}] if n % 5 not in (1, 3) else []},
+	         credits=_people(n, JOBS), translations=_translations(n),
+	         release_dates={'results': [{'iso_3166_1': 'US', 'release_dates': [{'certification': 'PG-13'}]}]})
+	return d
+
+
+def _date(days):
+	return time.strftime('%Y-%m-%d', time.localtime(time.time() + days * 86400))
+
+
+def _episode(tmdb_id, season, number):
+	n = _n(tmdb_id)
+	last = 1 + n % 4
+	k = n * 100 + season * 20 + number
+	# the last season is on air: its first five are out, the sixth airs in three days, one a week
+	aired = _date(3 + 7 * (number - 6)) if season == last else '%d-0%d-1%d' % (2010 + season, 1 + number % 9, number % 9)
+	return {'id': k, 'season_number': season, 'episode_number': number, 'name': 'Episode name %d' % k, 'overview': story(k, 90, 420),
+	        'still_path': _pic('fanart', k), 'air_date': aired, 'runtime': 42 + number, 'vote_average': 7.2, 'vote_count': 80,
+	        'crew': _people(k, ('Director', 'Writer'))['crew'], 'guest_stars': _people(k + 3, ())['cast'][:5]}
+
+
+def _show(tmdb_id):
+	d = _title(tmdb_id, 'tv')
+	n = _n(tmdb_id)
+	last = 1 + n % 4
+	seasons = [{'season_number': s, 'episode_count': EPISODES if s == last else SEASON, 'name': 'Season %d' % s, 'poster_path': _pic('poster', n + s)}
+	           for s in range(0 if n % 3 == 0 else 1, last + 1)]
+	return dict(d, seasons=seasons, number_of_seasons=last, episode_run_time=[45], status='Returning Series',
+	            last_episode_to_air=_episode(tmdb_id, last, 5), next_episode_to_air=_episode(tmdb_id, last, 6), last_air_date=_date(-4))
+
+
+def _person(person_id):
+	n = int(person_id) - 5000
+	ids = [FIRST + (n * 13 + i * 17) % 1600 for i in range(45)]
+	return {'id': int(person_id), 'name': 'Person %d' % n, 'biography': story(n, 500, 1800), 'birthday': '19%02d-04-0%d' % (40 + n % 50, 1 + n % 9),
+	        'deathday': None, 'place_of_birth': 'A harbour, somewhere', 'profile_path': _pic('poster', n), 'known_for_department': 'Acting' if n % 4 else 'Directing',
+	        'combined_credits': {'cast': [dict(_credit(i, 'tv' if k % 4 == 3 else 'movie'), character='Role number %d' % k, episode_count=12) for k, i in enumerate(ids)],
+	                             'crew': [dict(_credit(i, 'movie'), job='Director') for i in ids[::3]]}, 'translations': _translations(n, biography=story(n, 500, 1800, 'es'))}
+
+
+def _page(seed, media, page):
+	return {'page': page, 'total_pages': 9, 'results': [_credit(FIRST + (seed * 31 + (page - 1) * 20 + i) * 7 % 1601, media) for i in range(20)]}
+
+
+def tmdb(path, query):
+	"""TMDb's answer to a path (without /3), or None (404)."""
+	p = path.strip('/').split('/')
+	page = int(query.get('page') or 1)
+	if p[0] in ('movie', 'tv') and len(p) == 2:
+		return _show(p[1]) if p[0] == 'tv' else _title(p[1], 'movie')
+	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] in ('recommendations', 'similar'):
+		return _page(_n(p[1]) + (500 if p[2] == 'similar' else 0), p[0], page)
+	if p[0] == 'tv' and len(p) in (4, 6) and p[2] == 'season':
+		show, season = _show(p[1]), int(p[3])
+		found = next((s for s in show['seasons'] if s['season_number'] == season), None)
+		if not found:
+			return None
+		spanish = (query.get('language') or '').startswith('es')
+		if len(p) == 4:
+			episodes = [_episode(p[1], season, i + 1) for i in range(found['episode_count'])]
+			if spanish:
+				episodes = [dict(e, name='Nombre del episodio %d' % e['id'], overview=story(e['id'], 90, 420, 'es')) for e in episodes]
+			return {'id': int(p[1]), 'season_number': season, 'overview': '', 'episodes': episodes}
+		if 0 < int(p[5]) <= found['episode_count']:
+			return dict(_episode(p[1], season, int(p[5])), credits=_people(_n(p[1]), ()), translations=_translations(0, name='Nombre del episodio'))
+		return None
+	if p[0] == 'person':
+		return _person(p[1])
+	if p[0] == 'search':
+		return _page(sum(map(ord, query.get('query') or '')), p[1], page)
+	if p[0] == 'discover':
+		return _page(int(re.sub(r'\D', '', query.get('with_genres') or '7') or 7) % 400, p[1], page)
+	if p[0] == 'trending':
+		return _page(int(time.time() // 86400) % 100, p[1], page)
+	if p[0] == 'collection':
+		return {'parts': []}
+	if p[0] == 'configuration':
+		return {}
+	return None
+
+
+def mdblist(path, query):
+	p = path.strip('/').split('/')
+	if p[0] == 'lists' and len(p) == 3:
+		return [{'ids': {'tmdb': FIRST + (int(p[1]) * 211 + i) % 1600}} for i in range(min(int(query.get('limit') or 40), 180))]
+	if p[0] == 'tmdb' and len(p) == 3:
+		n = _n(p[2])
+		return {'ratings': [{'source': 'imdb', 'value': 5 + n % 40 / 10}, {'source': 'tomatoes', 'value': 40 + n % 60}, {'source': 'metacritic', 'value': 45 + n % 50}]}
+	return None
+
+
+class _Handler(BaseHTTPRequestHandler):
+	protocol_version = 'HTTP/1.1'  # connections are kept, as TMDb's
+	disable_nagle_algorithm = True  # no 40 ms wait between an answer's headers and its body
+
+	def setup(self):
+		super().setup()
+		self.server.connections += 1
+
+	def do_GET(self):
+		url = urlsplit(self.path)
+		self.server.asked.append(self.path)
+		if url.path.startswith('/t/p/'):
+			try:
+				with open(os.path.join(self.server.pictures, os.path.basename(url.path)), 'rb') as f:
+					return self.answer(200, f.read(), 'image/png' if url.path.endswith('.png') else 'image/jpeg')
+			except OSError:
+				return self.answer(404, b'', 'image/jpeg')
+		time.sleep(self.server.delay)
+		query = dict(parse_qsl(url.query))
+		if 'None' in self.path:
+			self.server.failed.append('asked for ' + self.path)
+		found = tmdb(url.path[2:], query) if url.path.startswith('/3/') else mdblist(url.path[4:], query) if url.path.startswith('/mdb/') else None
+		self.answer(200 if found is not None else 404, json.dumps(found or {}).encode(), 'application/json')
+
+	def answer(self, status, body, kind):
+		self.send_response(status)
+		self.send_header('Content-Type', kind)
+		self.send_header('Content-Length', str(len(body)))
+		if kind == 'application/json':
+			self.send_header('x-ratelimit-limit', '1000')
+			self.send_header('x-ratelimit-remaining', '900')
+		self.end_headers()
+		try:
+			self.wfile.write(body)
+		except OSError:
+			pass
+
+	def log_message(self, *args):
+		pass
+
+
+def serve(pictures, delay=0.05):
+	"""delay: seconds every answer but a picture takes, like a server far away."""
+	ThreadingHTTPServer.request_queue_size = 128  # with its 5, some of a page's pictures came a second late
+	server = ThreadingHTTPServer(('127.0.0.1', 0), _Handler)
+	server.daemon_threads = True
+	server.failed = []  # what went wrong in here; Kodi also drops connections when it closes
+	server.handle_error = lambda *_: server.failed.append(traceback.format_exc())
+	server.pictures, server.delay, server.asked, server.connections, server.port = pictures, delay, [], 0, server.server_address[1]
+	server.close = lambda: (server.shutdown(), server.server_close())
+	threading.Thread(target=server.serve_forever, daemon=True).start()
+	return server
+
+
+def point(addon, port):
+	"""Make a copy of plugin.video.lumen (its folder) ask the server on port."""
+	path = os.path.join(addon, 'resources', 'lib', 'lumen', 'sources.py')
+	with open(path, encoding='utf-8') as f:
+		text = f.read()
+	for name, there in (('MDBLIST', 'mdb'), ('TMDB', '3'), ('IMG', 't/p/')):
+		text, n = re.subn(r"(?m)^%s = '[^']*'" % name, "%s = 'http://127.0.0.1:%d/%s'" % (name, port, there), text)
+		if n != 1:
+			raise RuntimeError('%s is not set once in %s' % (name, path))
+	with open(path, 'w', encoding='utf-8') as f:
+		f.write(text)
+
+
+if __name__ == '__main__':
+	import sys
+	print(json.dumps(tmdb(sys.argv[1], dict(parse_qsl(sys.argv[2] if len(sys.argv) > 2 else ''))), indent=1)[:4000])

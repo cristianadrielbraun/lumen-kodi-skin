@@ -1,21 +1,22 @@
 """Data for the skin's show page (Custom_1150_LumenShow.xml): seasons, episodes and the Play button.
 
-TMDb responses are cached on disk (show 1 day, season 6 hours) so revisiting a show is instant.
+TMDb responses are cached on disk (show 1 day, season 6 hours) so revisiting a show is instant. The lists' cards are cards.Card
+(pages.py hands them over).
 """
 import json
 import os
 import sqlite3
+import threading
 import time
-import urllib.error
 from urllib.parse import urlencode
 
-import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, lang
+from lumen import cards, config, lang, net, wrap
 from lumen.lang import t
-from lumen.sources import IMG, STILL, POSTER
+from lumen.sources import IMG, STILL
+from lumen.store import save
 
 SHOW_TTL = 86400
 SEASON_TTL = 6 * 3600
@@ -23,8 +24,12 @@ SEASON_BUTTONS = 1400  # first season button id in Custom_1150_LumenShow.xml (to
 MAX_SEASON_BUTTONS = 40
 
 
+_fetching = {}  # {path: a lock} of what is being fetched
+
+
 def cached(profile, name, ttl, fetch):
-	"""fetch() through a disk cache; when fetching fails, a stale copy is better than an error page."""
+	"""fetch() through a disk cache; when fetching fails, a stale copy is better than an error page. Whoever wants what is being
+	fetched already (a page opened while warm.py was at it) waits for that."""
 	safe = name.replace('|', '.')  # lang.key's 'movie_1|es-MX': Windows refuses | in a file name
 	path = os.path.join(profile, 'tmdb', safe + '.json')
 	if safe != name and not os.path.exists(path):
@@ -32,30 +37,42 @@ def cached(profile, name, ttl, fetch):
 			os.replace(os.path.join(profile, 'tmdb', name + '.json'), path)
 		except OSError:
 			pass
-	stale = None
+	stale, good = _kept(path, ttl)
+	if good:
+		return stale
+	turn = _fetching.setdefault(path, threading.Lock())
+	waited = not turn.acquire(False)
+	if waited:
+		turn.acquire()
+	try:
+		if waited:
+			stale, good = _kept(path, ttl)
+			if good:
+				return stale
+		try:
+			data = fetch()
+		except Exception:
+			if stale is not None:
+				return stale
+			raise
+		try:
+			os.makedirs(os.path.dirname(path), exist_ok=True)
+			save(path, data)
+		except OSError:  # a full disk: the page still shows, uncached
+			pass
+		return data
+	finally:
+		_fetching.pop(path, None)
+		turn.release()
+
+
+def _kept(path, ttl):
+	"""(the copy on disk or None, whether it is recent enough)."""
 	try:
 		with open(path, encoding='utf-8') as f:
-			stale = json.load(f)
-		if time.time() - os.path.getmtime(path) < ttl:
-			return stale
+			return json.load(f), time.time() - os.path.getmtime(path) < ttl
 	except (OSError, ValueError):
-		pass
-	try:
-		data = fetch()
-	except Exception:
-		if stale is not None:
-			return stale
-		raise
-	try:
-		os.makedirs(os.path.dirname(path), exist_ok=True)
-		from lumen.store import tmp_name
-		tmp = tmp_name(path)
-		with open(tmp, 'w', encoding='utf-8') as f:
-			json.dump(data, f)
-		os.replace(tmp, path)
-	except OSError:  # a full disk: the page still shows, uncached
-		pass
-	return data
+		return None, False
 
 
 def _fetcher():
@@ -72,51 +89,74 @@ def _pov(**params):
 POV_DBS = ('watched.db', 'traktcache.db', 'mdblcache.db')
 
 
-def watched_all():
-	"""{('movie', tmdb) | ('episode', tmdb, season, episode): watched epoch} from POV's watched records
-	(the same source as the show page's watched marks)."""
-	import calendar
+def _pov_records(ask, missing):
+	"""ask(connection) of that database, read only; missing when it can't be read (POV not set up yet)."""
+	con = None
 	try:
-		provider = int(xbmcaddon.Addon('plugin.video.pov').getSetting('watched_indicators') or 0)
+		provider = int(config.pov_setting('watched_indicators') or 0)
 		path = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.pov/' + POV_DBS[provider])
 		con = sqlite3.connect('file:%s?mode=ro' % path, uri=True)
+		return ask(con)
 	except (RuntimeError, ValueError, IndexError, sqlite3.Error):
-		return {}
-	out = {}
-	try:
-		for kind, tmdb, season, episode, when in con.execute(
-				"SELECT db_type, media_id, season, episode, last_played FROM watched_status"):
-			try:
-				ts = calendar.timegm(time.strptime((when or '')[:19], '%Y-%m-%dT%H:%M:%S'))
-			except ValueError:
-				ts = 0
-			key = ('movie', str(tmdb)) if kind == 'movie' else ('episode', str(tmdb), int(season or 0), int(episode or 0))
-			out[key] = ts
-	except sqlite3.Error:
-		return {}
+		return missing
 	finally:
-		con.close()
-	return out
+		if con:
+			con.close()
+
+
+def _epoch(when):
+	"""'2026-12-10T20:31:00.000Z' as an epoch, 0 when it isn't one (time.strptime takes ten times as long)."""
+	import calendar
+	try:
+		return calendar.timegm(tuple(int(when[a:b]) for a, b in ((0, 4), (5, 7), (8, 10), (11, 13), (14, 16), (17, 19))))
+	except (TypeError, ValueError):
+		return 0
+
+
+def watched_all(ids=None):
+	"""{('movie', tmdb) | ('episode', tmdb, season, episode): watched epoch} from POV's watched records
+	(the same source as the show page's watched marks); ids: of these titles only."""
+	ids = None if ids is None else [str(i) for i in ids][:900]  # SQLite takes up to 999 values
+
+	def ask(con):
+		found = {}
+		for kind, tmdb, season, episode, when in con.execute(
+				"SELECT db_type, media_id, season, episode, last_played FROM watched_status" + (
+					'' if ids is None else " WHERE db_type IN ('movie', 'episode') AND media_id IN (%s)" % ','.join('?' * len(ids))), ids or ()):
+			key = ('movie', str(tmdb)) if kind == 'movie' else ('episode', str(tmdb), int(season or 0), int(episode or 0))
+			found[key] = _epoch(when)
+		return found
+	return _pov_records(ask, {})
+
+
+def watched_titles(media):
+	"""{tmdb id} of the movies watched, or of the shows with an episode watched."""
+	kind = 'movie' if media == 'movie' else 'episode'
+	return _pov_records(lambda con: {str(i) for i, in con.execute(
+		'SELECT DISTINCT media_id FROM watched_status WHERE db_type = ?', (kind,))}, set())
+
+
+def watched_count():
+	"""How many records there are: it changes when something is watched, or marked."""
+	return _pov_records(lambda con: con.execute('SELECT COUNT(*) FROM watched_status').fetchone()[0], 0)
+
+
+def is_watched(tmdb_id, season=None, episode=None):
+	"""Whether POV's records have this movie, or this episode of a show."""
+	if season is None:
+		where, values = "db_type = 'movie' AND media_id = ?", (str(tmdb_id),)
+	else:
+		where, values = "db_type = 'episode' AND media_id = ? AND season = ? AND episode = ?", (str(tmdb_id), int(season), int(episode))
+	return _pov_records(lambda con: con.execute('SELECT 1 FROM watched_status WHERE %s LIMIT 1' % where, values).fetchone() is not None, False)
 
 
 def _history(tmdb_id):
 	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show."""
-	try:
-		provider = int(xbmcaddon.Addon('plugin.video.pov').getSetting('watched_indicators') or 0)
-		path = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.pov/' + POV_DBS[provider])
-		con = sqlite3.connect('file:%s?mode=ro' % path, uri=True)
-	except (RuntimeError, ValueError, IndexError, sqlite3.Error):
-		return set(), {}
-	try:
-		watched = {(int(s), int(e)) for s, e in con.execute(
-			"SELECT season, episode FROM watched_status WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}
-		progress = {(int(s), int(e)): float(p) for s, e, p in con.execute(
-			"SELECT season, episode, resume_point FROM progress WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}
-	except (sqlite3.Error, ValueError):
-		return set(), {}
-	finally:
-		con.close()
-	return watched, progress
+	return _pov_records(lambda con: (
+		{(int(s), int(e)) for s, e in con.execute(
+			"SELECT season, episode FROM watched_status WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))},
+		{(int(s), int(e)): float(p) for s, e, p in con.execute(
+			"SELECT season, episode, resume_point FROM progress WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}), (set(), {}))
 
 
 def _continue_entry(profile, tmdb_id):
@@ -167,58 +207,59 @@ def next_up(profile, tmdb_id, data=None):
 
 
 def seasons(profile, tmdb_id):
+	"""The show page's seasons, and the episode its Play offers when POV plays it (season, episode), else None. Also sets
+	lumen.show.next_label / next_path (Play), seasons, air_head / air_text, inlist, season (the one selected) and season_btn
+	on the Home window; the scores as soon as they are in."""
+	from lumen import mylist, scores
+	arriving = scores.start(profile, 'tv', tmdb_id)
 	data = show_data(profile, tmdb_id)
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
-	lite = config.lite()
 	specials = [s for s in data.get('seasons') or [] if s.get('season_number') == 0]
-
-	# Play button (next_up)
-	home = xbmcgui.Window(10000)
-	up = next_up(profile, tmdb_id, data)
-	entry, following = (up or {}).get('entry'), (up or {}).get('following')
+	up = next_up(profile, tmdb_id, data) or {}  # the Play button
+	entry, following = up.get('entry'), up.get('following')
 	watched = up['watched'] if up else _history(tmdb_id)[0]
-	offered = None  # the episode the Play button offers, from POV: its sources are checked ahead (ahead.py)
-	if up:
-		home.setProperty('lumen.show.next_label', up['label'])
-		home.setProperty('lumen.show.next_path', up['path'])
-		if up['pov']:
-			offered = (up['season'], up['episode'])
-	if offered:
-		from lumen import ahead
-		ahead.request('episode', tmdb_id, *offered)
-	home.setProperty('lumen.show.seasons', t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered))
 	head, text = airing(data)
-	home.setProperty('lumen.show.air_head', head)
-	home.setProperty('lumen.show.air_text', text)
-	from lumen import mylist, scores
-	mylist.publish('tv', tmdb_id)
-	scores.publish(profile, 'tv', tmdb_id)
+	values = {'seasons': t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered), 'air_head': head, 'air_text': text,
+	          'inlist': '1' if mylist.contains('tv', tmdb_id) else ''}
+	if up:
+		values.update(next_label=up['label'], next_path=up['path'])
 
 	# Season row (skin: auto-width buttons, ids SEASON_BUTTONS + 3*index, +2 for a fully watched season's selected
 	# look; tools/build_season_row.py).
 	# Start on the season of the episode the Play button offers; keep the user's choice on reloads of the same show.
 	ordered = numbered + specials
 	start = entry['season'] if entry else following[0] if following else (numbered[0]['season_number'] if numbered else None)
-	current = home.getProperty('lumen.show.season')
+	current = xbmcgui.Window(10000).getProperty('lumen.show.season')
 	if not any(str(s['season_number']) == current for s in ordered):
 		current = str(start) if start is not None else (str(ordered[0]['season_number']) if ordered else '')
-		home.setProperty('lumen.show.season', current)
+		values['season'] = current
 
 	items = []
 	for index, s in enumerate(ordered):
-		label = t('Specials') if not s['season_number'] else t('Season %d') % s['season_number']
-		count = s.get('episode_count') or 0
-		complete = bool(count and sum(1 for w in watched if w[0] == s['season_number']) >= count)  # every episode watched
-		li = xbmcgui.ListItem(label, t('1 episode') if count == 1 else t('%d episodes') % count, offscreen=True)
-		li.setProperty('season', str(s['season_number']))
-		li.setProperty('complete', 'true' if complete else '')  # the skin draws a check badge
-		li.setProperty('tmdb_id', str(tmdb_id))  # lets the skin hide another show's seasons
-		if s.get('poster_path'):
-			li.setArt({'poster': config.shrink(IMG + POSTER + s['poster_path'], lite or config.small_gui())})
-		items.append(('', li, False))
-		if str(s['season_number']) == current:
-			home.setProperty('lumen.show.season_btn', str(SEASON_BUTTONS + 3 * index + (2 if complete else 0)))
-	return items
+		number, count = s['season_number'], s.get('episode_count') or 0
+		complete = bool(count and sum(1 for w in watched if w[0] == number) >= count)  # every episode watched: the skin draws a check
+		items.append(cards.Card(t('Season %d') % number if number else t('Specials'), '%sseason=%s' % (cards.PLUGIN, number), {
+			'label2': t('1 episode') if count == 1 else t('%d episodes') % count, 'season': number, 'complete': 'true' if complete else '',
+			'tmdb_id': tmdb_id}))  # tmdb_id lets the skin hide another show's seasons
+		if str(number) == current:
+			values['season_btn'] = str(SEASON_BUTTONS + 3 * index + (2 if complete else 0))
+	if 'season' not in values and xbmcgui.Window(10000).getProperty('lumen.show.season') != current:
+		values.pop('season_btn', None)  # another one was chosen meanwhile
+	if not current:  # no season at all: its episodes are in, too
+		values['eps_id'] = str(tmdb_id)
+	publish('lumen.show', values, ('lumen.show.id', tmdb_id))
+	scores.wait(arriving)
+	return items, (up['season'], up['episode']) if up and up['pov'] else None
+
+
+def publish(prefix, values, still):
+	"""Set <prefix>.<name> on the Home window for each of values, together (each makes the screen wait a little), if the page
+	is still about the title it was: still is (property, value)."""
+	home = xbmcgui.Window(10000)
+	if home.getProperty(still[0]) != str(still[1]):
+		return
+	for name, value in values.items():
+		home.setProperty('%s.%s' % (prefix, name), value or '')
 
 
 LATEST_DAYS = 21  # an episode aired this recently is "Latest episode" (the New Episodes row uses the same 3 weeks)
@@ -274,61 +315,49 @@ def episodes(profile, tmdb_id, season):
 		return []
 	try:
 		data = season_data(profile, tmdb_id, season)
-	except urllib.error.HTTPError as e:
+	except net.error.HTTPError as e:
 		if e.code != 404:
 			raise
 		return []  # a season number this show does not have (e.g. left over from the previous show)
 	entry = _continue_entry(profile, tmdb_id) or {}
 	watched, progress = _history(tmdb_id)
-	today = time.strftime('%Y-%m-%d')
-	from lumen import downloads
-	dls = downloads.index()
-	from lumen import subs
-	subs_es = subs.with_subtitles()
-	aired = sum(1 for e in data.get('episodes') or [] if e.get('air_date') and e['air_date'] <= today)
-	downloads.publish_season(tmdb_id, season, aired)
-	from lumen import spoilers
+	today, number = time.strftime('%Y-%m-%d'), int(season)
+	from lumen import downloads, spoilers
+	look = cards.Look()
+	every = data.get('episodes') or []
+	publish('lumen.show', downloads.season_state(tmdb_id, season, sum(1 for e in every if e.get('air_date') and e['air_date'] <= today)),
+	        ('lumen.show.id', tmdb_id))
 	guard = spoilers.on()  # unwatched episodes: blurred still, no plot (Lumen settings > General)
-	blurred = spoilers.blurred([e['still_path'] for e in data.get('episodes') or []
-	                            if e.get('still_path') and (int(season), e.get('episode_number')) not in watched]) if guard else {}
+	blurred = spoilers.blurred([e['still_path'] for e in every
+	                            if e.get('still_path') and (number, e.get('episode_number')) not in watched]) if guard else {}
 	items = []
-	for e in data.get('episodes') or []:
-		num, air = e.get('episode_number'), e.get('air_date') or ''
-		runtime = e.get('runtime') or 0
-		label2 = (t('%d min') % runtime) if runtime else ''
-		if air and air > today:
-			label2 = t('Airs %s') % lang.date(air)
-		li = xbmcgui.ListItem('%d. %s' % (num, e.get('name') or t('Episode %d') % num), label2, offscreen=True)
-		tag = li.getVideoInfoTag()
-		tag.setMediaType('episode')
-		tag.setTitle(e.get('name') or '')
-		tag.setSeason(int(season))
-		tag.setEpisode(num)
-		hide = guard and (int(season), num) not in watched
-		tag.setPlot('' if hide else e.get('overview') or '')
-		tag.setPremiered(air)
-		tag.setRating(round(float(e.get('vote_average') or 0), 1), int(e.get('vote_count') or 0), 'tmdb', True)
-		if runtime:
-			tag.setDuration(runtime * 60)
-		if (int(season), num) in watched:
-			tag.setPlaycount(1)
-		elif (int(season), num) in progress and runtime:
-			tag.setResumePoint(runtime * 60 * progress[(int(season), num)] / 100, runtime * 60)
-		elif entry.get('resume') and entry.get('season') == int(season) and entry.get('episode') == num:
-			tag.setResumePoint(*entry['resume'])
+	for e in every:
+		num, air, runtime = e.get('episode_number'), e.get('air_date') or '', e.get('runtime') or 0
+		seen = (number, num) in watched
+		hide = guard and not seen
+		resume = None
+		if seen:
+			pass
+		elif (number, num) in progress and runtime:
+			resume = [runtime * 60 * progress[(number, num)] / 100, runtime * 60]
+		elif entry.get('resume') and entry.get('season') == number and entry.get('episode') == num:
+			resume = entry['resume']
 		if hide:
 			still = blurred.get(e.get('still_path'), '')
-			li.setProperty('spoiler', '1')  # the skin says the plot is hidden
 		else:
 			still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
-		li.setArt({'thumb': still, 'fanart': still, 'landscape': still})
-		li.setProperty('tmdb_id', str(tmdb_id))
-		li.setProperty('season', str(season))  # lets the skin hide another season's episodes
-		dl = dls.get(downloads.job_id('episode', tmdb_id, season, num))
-		if dl:
-			li.setProperty('download', 'downloading' if dl['status'] == 'relink' else dl['status'])
-			if dl['status'] == 'done' and dl['id'] in subs_es:
-				li.setProperty('subs_es', '1')
-				li.setProperty('subs_code', subs_es[dl['id']])
-		items.append((_pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), li, False))
+		state, chip = look.badge(downloads.job_id('episode', tmdb_id, season, num)) or ('', '')
+		name = e.get('name') or ''
+		items.append(cards.Card('%d. %s' % (num, name or t('Episode %d') % num), _pov(
+			mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), {
+			'dbtype': 'episode', 'tmdb_id': tmdb_id, 'season': season, 'episode': num, 'title': name,
+			'label2': t('Airs %s') % lang.date(air) if air > today else t('%d min') % runtime if runtime else '',
+			'plot': '' if hide else wrap.lines(look.plot(e.get('overview'), '' if seen else 'episode')), 'premiered': lang.kodi_date(air),
+			'mins': runtime, 'rating': '%.1f' % e['vote_average'] if e.get('vote_average') else '', 'thumb': still, 'fanart': still,
+			'watched': '1' if seen else '', 'percent': cards.percent(resume) or '', 'spoiler': '1' if hide else '',  # the skin says why there is no plot
+			'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip}, {
+			'mediatype': 'episode', 'meta': dict(media='tv', title='', status='', year=0, plot='' if hide else e.get('overview') or '', genres=[],
+			                                     premiered=air, rating=round(float(e.get('vote_average') or 0), 1), votes=int(e.get('vote_count') or 0),
+			                                     duration=runtime * 60, tmdb_id=''),
+			'episode_title': name, 'season': number, 'episode': num, 'resume': resume, 'watched': seen}))
 	return items

@@ -4,7 +4,7 @@
 	<!-- Window animations: none in Lite mode -->
 	<include name="L_WinFade">
 		<param name="open" default="200" />
-		<param name="close" default="150" />
+		<param name="close" default="100" />
 		<definition>
 			<include content="L_WinFade_Anim" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="open" value="$PARAM[open]" />
@@ -16,8 +16,14 @@
 		<animation effect="fade" start="0" end="100" time="$PARAM[open]">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" time="$PARAM[close]">WindowClose</animation>
 	</include>
+	<include name="L_PageFade">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PageFade_Anim</include>
+	</include>
+	<include name="L_PageFade_Anim">
+		<animation effect="fade" start="40" end="100" time="200">WindowOpen</animation>
+	</include>
 	<include name="L_WinFadeOut">
-		<param name="close" default="150" />
+		<param name="close" default="100" />
 		<definition>
 			<include content="L_WinFadeOut_Anim" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="close" value="$PARAM[close]" />
@@ -42,8 +48,8 @@
 			<effect type="slide" start="60,0" end="0,0" time="320" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="180" />
-			<effect type="slide" start="0,0" end="60,0" time="220" tween="cubic" easing="in" />
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="60,0" time="120" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_WinSlideLeft">
@@ -55,11 +61,12 @@
 			<effect type="slide" start="-60,0" end="0,0" time="320" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="180" />
-			<effect type="slide" start="0,0" end="-60,0" time="220" tween="cubic" easing="in" />
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="-60,0" time="120" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_DialogOpen">
+		<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_DialogOpen_Anim</include>
 	</include>
 	<include name="L_DialogOpen_Anim">
@@ -68,26 +75,18 @@
 			<effect type="zoom" start="96" end="100" time="220" center="960,540" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="120" />
+			<effect type="fade" start="100" end="0" time="100" />
 		</animation>
 	</include>
 	<include name="L_PageOpen">
 		<include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(slide_animations)">L_PageOpen_Slide</include>
-		<include condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(slide_animations)">L_PageOpen_Fade</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(slide_animations)">L_PageFade_Anim</include>
 	</include>
 	<include name="L_PageOpen_Slide">
 		<animation type="WindowOpen" reversible="false">
-			<effect type="fade" start="0" end="100" time="200" />
+			<effect type="fade" start="40" end="100" time="200" />
 			<effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
 		</animation>
-		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="150" />
-			<effect type="slide" start="0,0" end="0,40" time="150" tween="cubic" easing="in" />
-		</animation>
-	</include>
-	<include name="L_PageOpen_Fade">
-		<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
-		<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
 	</include>
 	<include name="L_NoticeOpen">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_NoticeOpen_Anim</include>
@@ -225,7 +224,7 @@
 				<font>L_Meta</font>
 				<textcolor>lumen_text_dim</textcolor>
 				<label>$PARAM[label]</label>
-				<autoscroll delay="4000" time="1500" repeat="6000">true</autoscroll>
+				<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 			</control>
 		</definition>
 	</include>

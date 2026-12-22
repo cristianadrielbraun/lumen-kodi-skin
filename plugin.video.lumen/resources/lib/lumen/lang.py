@@ -34,12 +34,28 @@ def _kodi_language():
 		return ''
 
 
-def _skin(info):
-	try:
-		import xbmc
-		return xbmc.getInfoLabel(info)
-	except Exception:
-		return ''
+HOLD = 1  # seconds the skin's settings are taken as read: a row asks for them once per title, and each time stops the screen
+_held = {}  # {what was asked: (when, answer)}
+
+
+def _hold(ask, what, missing):
+	"""xbmc.<ask>(what), or the answer it gave less than HOLD seconds ago; missing: outside Kodi."""
+	at, value = _held.get(what, (0, missing))
+	now = time.time()
+	if not 0 <= now - at < HOLD:
+		try:
+			import xbmc
+			value = getattr(xbmc, ask)(what)
+		except Exception:
+			return missing
+		_held[what] = (now, value)
+	return value
+
+
+def forget():
+	"""Read Kodi's language and the skin's settings again when next asked: the service lives on while they change."""
+	_state['checked'] = 0
+	_held.clear()
 
 
 def ui_chain():
@@ -62,7 +78,7 @@ def ui_spanish():
 
 
 def meta_setting():
-	value = _skin('Skin.String(%s)' % META_SETTING)
+	value = _hold('getInfoLabel', 'Skin.String(%s)' % META_SETTING, '')
 	return value if value in CHAINS else ''
 
 
@@ -102,15 +118,7 @@ def signature():
 # ---- original titles --------------------------------------------------------
 
 def originals():
-	return _cond('Skin.HasSetting(%s)' % ORIGINAL_SETTING)
-
-
-def _cond(condition):
-	try:
-		import xbmc
-		return xbmc.getCondVisibility(condition)
-	except Exception:
-		return False
+	return bool(_hold('getInfoLabel', 'Skin.HasSetting(%s)' % ORIGINAL_SETTING, ''))  # as config.skin_bool
 
 
 _drawn = []
@@ -219,6 +227,15 @@ def date(iso, long=True):
 		return iso or ''
 	month = MONTHS_ES[t.tm_mon - 1] if ui_chain() else time.strftime('%b', t)
 	return ('%d %s %d' % (t.tm_mday, month, t.tm_year)) if long else ('%d %s' % (t.tm_mday, month))
+
+
+def kodi_date(iso):
+	"""'2026-03-07' as Kodi writes a short date (Settings > Interface > Regional)."""
+	try:
+		import xbmc
+		return time.strftime(xbmc.getRegion('dateshort'), time.strptime(iso, '%Y-%m-%d'))
+	except (TypeError, ValueError):
+		return ''
 
 
 # ---- interface ------------------------------------------------------------

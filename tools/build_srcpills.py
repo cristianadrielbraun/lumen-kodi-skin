@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
 """Writes skin.lumen/xml/Includes_LumenSrcPills.xml: the source list's language pills (plugin.video.lumen
-lumen/sourcelist.py), a row's (L_SrcRowPills, on its second line) and the panel's (L_SrcCardPills).
+lumen/sourcelist.py), a row's (L_SrcRowPills, on its second line) and the panel's (L_SrcCardPills), and keeps their
+measures for make_textures.py, which draws them.
 
-A grouplist in a list row does not get the row's properties, so every pill has a fixed place for each layout the
-window can be in, chosen by Window(Home) properties the list sets (SourceList._look_props):
-  lumen.src.layout   the subtitle pills: n<count>w<the wide one, 0: none>, '' = none (LATAM needs a wider pill);
-  lumen.src.alayout  the audio pills, likewise;
-  lumen.src.aclass   s<subtitle pills>: where a row's audio pills start (after the widest subtitle lane of that count).
-Row (or focused row) properties: ls<n> / as<n> = yes | no | forced | checking | '' (no pill), lc<n> / ac<n> = the code
-found (LATAM, ESP, EN...); Window(Home) lumen.src.lc<n> / ac<n> = the language's own code, for the empty pills.
-Solid: the file has it. Outline, struck: it hasn't (or only forced subtitles). Pulsing outline: being read.
+A lane is an icon (subtitles or audio) and a pill per language looked for, up to three: solid when the file has it, an
+outline struck through when it hasn't (or only forced subtitles), a pulsing outline while the file is being read. The pill
+of a language with LATAM among its codes is wide.
 
-Each pill is written once per place it can take, not once per layout: a list row draws all of its controls on every
-frame, for every row on screen. Pill i starts after i-1 narrow pills; it is wide when it is the wide one (w<i> in the
-layout), and a narrow pill moves right by the difference when the wide one is before it. A row's audio lane is one
-group, slid right after the subtitle pills by aclass.
+A row's lane is one picture, whatever its pills say: media/lumen/pills/<lane>_n<pills>w<the wide one, 0: none>_<a letter per
+pill>.png, y solid, n struck through, c being read. Kodi takes a draw for each picture of each row on every frame: a pill was
+two or three of them, and a condition or two. The codes go over it, each in the place its pill has. A grouplist in a list row
+does not get the row's properties, so the places are fixed (PLACES): pill 1, 2 or 3; w: it is the wide one; m: moved right by
+a wide one before it.
 
-Run after changing the geometry below: python3 tools/build_srcpills.py
+Row (or focused row) properties, set by sourcelist.py lane(), s for the subtitles, a for the audio:
+  p<lane>            the lane's picture, '' = no lane
+  <lane>_busy        the file is being read
+  <lane><place>y/n   the code in that place, on a solid pill or in an outline
+Window(Home).Property(lumen.src.aclass) = s<subtitle pills>: where the rows' audio pills start, after the widest lane of
+that many.
+
+Run after changing a measure: python3 tools/build_srcpills.py && python3 tools/make_textures.py
 """
+import itertools
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml', 'Includes_LumenSrcPills.xml')
@@ -26,15 +31,41 @@ ICON, ICON_GAP, LANE_GAP = 26, 10, 30
 ROW_LEFT, ROW_TOP = 150, 56
 CARD_LEFT, CARD_SUBS_TOP, CARD_AUDIO_TOP = 40, 422, 630
 LOOK_MAX = 3  # pills per lane: plugin.video.lumen sublang.LOOK_MAX
-HOME = 'Window(Home).Property(lumen.src.%s)'
+STRIKE = {NARROW: (12, 26), WIDE: (13, 60)}  # a missing language's line across its pill: left, width
+STRIKE_TOP, STRIKE_H = 16, 2
+RING, DIM = 0x47, 0x80  # how much of 255 an outline and the icon have in the picture
+ACLASS = 'Window(Home).Property(lumen.src.aclass)'
+PULSE = '<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="%s">Conditional</animation>'
 
 
-def widths(n, w):
-	return [WIDE if i + 1 == w else NARROW for i in range(n)]
+def widths(n, wide):
+	return [WIDE if i == wide else NARROW for i in range(1, n + 1)]
 
 
-def lane(n, w):
-	return sum(widths(n, w)) + GAP * (n - 1)
+def lefts(n, wide):
+	"""Where each pill starts, from the first one."""
+	return [sum(widths(n, wide)[:i]) + GAP * i for i in range(n)]
+
+
+def lane(n, wide):
+	return sum(widths(n, wide)) + GAP * (n - 1)
+
+
+def lanes():
+	"""Every lane a row can show: (pills, the wide one, a letter per pill)."""
+	for n in range(1, LOOK_MAX + 1):
+		for wide in range(n + 1):
+			for states in list(itertools.product('yn', repeat=n)) + ['c' * n]:
+				yield n, wide, ''.join(states)
+
+
+# place -> (left, width): sourcelist.py place() gives them the same names
+PLACES = {}
+for _i in range(1, LOOK_MAX + 1):
+	PLACES['%d' % _i] = (lefts(_i, 0)[-1], NARROW)
+	if _i > 1:
+		PLACES['%dm' % _i] = (lefts(_i, 1)[-1], NARROW)
+	PLACES['%dw' % _i] = (lefts(_i, _i)[-1], WIDE)
 
 
 def audio_left(subs):
@@ -42,95 +73,49 @@ def audio_left(subs):
 	return ROW_LEFT + (ICON + ICON_GAP + lane(subs, 1) + LANE_GAP if subs else 0)
 
 
-def pill(src, kind, i, left, top, w, cond, chip, chiptext, ring):
-	st, code = ('ls', 'lc') if kind == 's' else ('as', 'ac')
-	prop = '%s.Property(%s%d)' % (src, st, i)
-	strike = (12, 26) if w == NARROW else (13, 60)
-	return f'''			<control type="group">
+def row_lane(kind, left, more=''):
+	xml = f'''			<control type="group">
 				<left>{left}</left>
-				<top>{top}</top>
-				<visible>{cond} + !String.IsEmpty({prop})</visible>
-				<control type="group">
-					<visible>String.IsEqual({prop},yes)</visible>
-					<control type="image"><width>{w}</width><height>{H}</height><texture border="17" colordiffuse="{chip}">lumen/disc34.png</texture></control>
-					<control type="label"><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>{chiptext}</textcolor><label>$INFO[{src}.Property({code}{i})]</label></control>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual({prop},yes)</visible>
-					<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="String.IsEqual({prop},checking)">Conditional</animation>
-					<control type="image"><width>{w}</width><height>{H}</height><texture border="17" colordiffuse="{ring}">lumen/ring34.png</texture></control>
-					<control type="label"><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>{ring}</textcolor><label>$INFO[{HOME % (code + str(i))}]</label></control>
-					<control type="image"><left>{strike[0]}</left><top>16</top><width>{strike[1]}</width><height>2</height><texture colordiffuse="{ring}">lumen/white.png</texture><visible>!String.IsEqual({prop},checking)</visible></control>
-				</control>
-			</control>
+				<top>{ROW_TOP}</top>
+				<visible>ListItem.Property(p{kind})</visible>{more}
+				{PULSE % ('ListItem.Property(%s_busy)' % kind)}
+				<control type="image"><width>{ICON + ICON_GAP + lane(LOOK_MAX, 1)}</width><height>{H}</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="$PARAM[lane]">$INFO[ListItem.Property(p{kind}),lumen/pills/,.png]</texture></control>
 '''
-
-
-def has(layout, n):
-	"""The lane holds at least n pills (layout: n<count>w<wide>)."""
-	return ' | '.join('String.StartsWith(%s,n%d)' % (layout, c) for c in range(n, LOOK_MAX + 1))
-
-
-def lane_pills(src, kind, left, top, cond, colors):
-	"""One lane's pills, for every layout: pill i narrow (unmoved, or moved right by a wide pill before it) or wide."""
-	out = ''
-	layout = HOME % ('layout' if kind == 's' else 'alayout')
-	shift = WIDE - NARROW
-	for i in range(1, LOOK_MAX + 1):
-		x = left + (i - 1) * (NARROW + GAP)
-		wide_before = ['String.EndsWith(%s,w%d)' % (layout, w) for w in range(1, i)]
-		narrow = '[%s] + !String.EndsWith(%s,w%d)' % (has(layout, i), layout, i)
-		if wide_before:
-			before = ' | '.join(wide_before)
-			out += pill(src, kind, i, x, top, NARROW, '%s + %s + ![%s]' % (cond, narrow, before), *colors)
-			out += pill(src, kind, i, x + shift, top, NARROW, '%s + %s + [%s]' % (cond, narrow, before), *colors)
-		else:
-			out += pill(src, kind, i, x, top, NARROW, '%s + %s' % (cond, narrow), *colors)
-		out += pill(src, kind, i, x, top, WIDE, '%s + String.EndsWith(%s,w%d)' % (cond, layout, i), *colors)
-	return out
-
-
-def icon(texture, left, top, cond, color):
-	return f'''			<control type="image">
-				<left>{left}</left>
-				<top>{top + (H - ICON) // 2}</top>
-				<width>{ICON}</width>
-				<height>{ICON}</height>
-				<texture colordiffuse="{color}">{texture}</texture>
-				<visible>{cond}</visible>
-			</control>
-'''
+	for name, (x, w) in PLACES.items():
+		at = 'ListItem.Property(%s%s' % (kind, name)
+		xml += (f'				<control type="label"><left>{ICON + ICON_GAP + x}</left><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny>'
+		        f'<font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[{at}y)]$INFO[{at}n),[COLOR $PARAM[ring]],[/COLOR]]</label></control>\n')
+	return xml + '			</control>\n'
 
 
 def row():
-	colors = ('$PARAM[chip]', '$PARAM[chiptext]', '$PARAM[ring]')
-	out = '			<!-- subtitles: an icon, then a pill per language -->\n'
-	out += icon('lumen/src_subs.png', ROW_LEFT, ROW_TOP, '!String.IsEmpty(%s) + !String.IsEmpty(ListItem.Property(ls1))' % (HOME % 'layout'), '$PARAM[dim]')
-	out += lane_pills('ListItem', 's', ROW_LEFT + ICON + ICON_GAP, ROW_TOP, 'true', colors)
 	base = audio_left(0)
-	slides = ''.join('\n				<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
-		audio_left(subs) - base, HOME % 'aclass', subs) for subs in range(1, LOOK_MAX + 1))
-	lane = icon('lumen/src_audio.png', 0, 0, '!String.IsEmpty(%s) + !String.IsEmpty(ListItem.Property(as1))' % (HOME % 'alayout'), '$PARAM[dim]')
-	lane += lane_pills('ListItem', 'a', ICON + ICON_GAP, 0, 'true', colors)
-	out += f'''			<!-- audio: after the subtitle pills (aclass s<their count>) -->
-			<control type="group">
-				<left>{base}</left>
-				<top>{ROW_TOP}</top>
-				<visible>String.StartsWith({HOME % 'aclass'},s)</visible>{slides}
-{indent(lane)}			</control>
-'''
-	return out.replace('true + ', '')
-
-
-def indent(xml):
-	return ''.join('\t' + line if line.strip() else line for line in xml.splitlines(True))
+	slides = ''.join('\n				<animation effect="slide" end="%d,0" time="1" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
+		audio_left(subs) - base, ACLASS, subs) for subs in range(1, LOOK_MAX + 1))
+	return row_lane('s', ROW_LEFT) + row_lane('a', base, slides)
 
 
 def card():
-	colors = ('FFFFFFFF', 'FF141416', '59FFFFFF')
-	src = 'Container(3100).ListItem'
-	return (lane_pills(src, 's', CARD_LEFT, CARD_SUBS_TOP, 'true', colors) +
-	        lane_pills(src, 'a', CARD_LEFT, CARD_AUDIO_TOP, 'true', colors)).replace('true + ', '')
+	"""The panel's lanes: one of each, so each pill can be a picture of its own, without the icon."""
+	xml = ''
+	for kind, top in (('s', CARD_SUBS_TOP), ('a', CARD_AUDIO_TOP)):
+		busy = 'Container(3100).ListItem.Property(%s_busy)' % kind
+		for name, (x, w) in PLACES.items():
+			for on in (True, False):
+				code = 'Container(3100).ListItem.Property(%s%s%s)' % (kind, name, 'y' if on else 'n')
+				color = 'FFFFFFFF' if on else '59FFFFFF'
+				pulse = '' if on else '\n				' + PULSE % (code + ' + ' + busy)
+				strike = '' if on else (f'\n				<control type="image"><left>{STRIKE[w][0]}</left><top>{STRIKE_TOP}</top><width>{STRIKE[w][1]}</width><height>{STRIKE_H}</height>'
+				                        f'<texture colordiffuse="{color}">lumen/white.png</texture><visible>!{busy}</visible></control>')
+				xml += f'''			<control type="group">
+				<left>{CARD_LEFT + x}</left>
+				<top>{top}</top>
+				<visible>{code}</visible>{pulse}
+				<control type="image"><width>{w}</width><height>{H}</height><texture border="17" colordiffuse="{color}">lumen/{'disc34' if on else 'ring34'}.png</texture></control>
+				<control type="label"><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>{'FF141416' if on else color}</textcolor><label>$INFO[{code}]</label></control>{strike}
+			</control>
+'''
+	return xml
 
 
 def main():
@@ -138,7 +123,8 @@ def main():
 <!-- Written by tools/build_srcpills.py: change that, not this. The source list's language pills (see the script). -->
 <includes>
 	<include name="L_SrcRowPills">
-		<!-- a source list row's second line (L_SrcRow); params chip, chiptext, ring, dim: the row's colours -->
+		<!-- a source list row's second line (L_SrcRow): subtitles, then audio; params lane: the pills' and icons' tint; chiptext: a
+		     solid pill's text; ring: an outlined one's -->
 		<definition>
 {row()}		</definition>
 	</include>
@@ -151,7 +137,7 @@ def main():
 '''
 	with open(OUT, 'w') as f:
 		f.write(xml)
-	print('ok', os.path.relpath(OUT), xml.count('<control type="group">\n'), 'pills')
+	print('ok', os.path.relpath(OUT), len(list(lanes())) * 2, 'lane pictures')
 
 
 if __name__ == '__main__':

@@ -524,6 +524,16 @@ class Kodi:
 		raise RuntimeError('Xvfb did not start')
 
 	def start(self):
+		k = self.launch()
+		for _ in range(90):
+			if self.up():
+				return
+			if k.poll() is not None:
+				raise RuntimeError('Kodi exited early; see %s/kodi.out' % self.work)
+			time.sleep(1)
+		raise RuntimeError('Kodi did not answer on port %d' % self.port)
+
+	def launch(self):
 		# Xvfb has no GPU: Mesa's llvmpipe draws every frame on the CPU, one thread per core by default. Four threads and
 		# a low priority keep the test Kodi from crowding out the rest of the machine.
 		env = dict(os.environ, HOME=self.home, DISPLAY=':%d' % self.display, LP_NUM_THREADS='4')
@@ -532,13 +542,7 @@ class Kodi:
 		k = subprocess.Popen([KODI, '--windowing=x11', '-fs'], env=env, stdout=log, stderr=log, start_new_session=True,
 		                     preexec_fn=lambda: os.nice(10))
 		self.procs.append(k)
-		for _ in range(90):
-			if self.up():
-				return
-			if k.poll() is not None:
-				raise RuntimeError('Kodi exited early; see %s/kodi.out' % self.work)
-			time.sleep(1)
-		raise RuntimeError('Kodi did not answer on port %d' % self.port)
+		return k
 
 	def mine(self):
 		"""Kodi processes running with this test profile's HOME (never any other Kodi)."""

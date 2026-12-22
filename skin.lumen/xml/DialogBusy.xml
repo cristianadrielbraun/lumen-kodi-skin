@@ -3,7 +3,7 @@
 <window type="dialog">
 	<include content="L_WinFade">
 		<param name="open" value="300" />
-		<param name="close" value="200" />
+		<param name="close" value="100" />
 	</include>
 	<controls>
 		<control type="group">

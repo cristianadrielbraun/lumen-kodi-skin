@@ -17,8 +17,9 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import paths
+from lumen import config, paths
 from lumen.lang import t
+from lumen.store import save
 
 STATE = paths.DL
 INBOX = os.path.join(STATE, 'inbox')
@@ -28,7 +29,6 @@ PENDING = os.path.join(STATE, 'pending')
 
 def keep_free():
 	"""Bytes that must stay free: downloads that would leave less are refused. Settings > Downloads (GB)."""
-	from lumen import config
 	return int(config.skin_num('lumen_keep_free', 10) * (1 << 30))
 
 
@@ -48,10 +48,9 @@ def available():
 def enabled():
 	"""Available and switched on: the Downloads tab, buttons and source options show (Home property
 	lumen.dl.enabled, kept by the service). Files already downloaded stay either way."""
-	import xbmc
 	if paths.COREELEC:
-		return available() and not xbmc.getCondVisibility('Skin.HasSetting(%s)' % OFF_SETTING)
-	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % ON_SETTING)
+		return available() and not config.skin_bool(OFF_SETTING)
+	return config.skin_bool(ON_SETTING)
 
 
 def set_enabled(on):
@@ -91,10 +90,7 @@ def _config():
 
 def _write_config(data):
 	os.makedirs(paths.DL, exist_ok=True)
-	tmp = paths.DL_CONFIG + '.tmp'
-	with open(tmp, 'w') as f:
-		json.dump(data, f, sort_keys=True)
-	os.replace(tmp, paths.DL_CONFIG)
+	save(paths.DL_CONFIG, json.dumps(data, sort_keys=True))
 
 
 # Lumen settings > Downloads (skin settings) -> the downloader's config (it can't read Kodi's settings on the box)
@@ -107,7 +103,6 @@ AUTODELETE = 'lumen_dl_autodelete'  # days after watching, 0: never
 
 
 def wanted_config():
-	from lumen import config
 	data = {k: v for k, v in _config().items() if k in ('root', 'root_tv')}
 	data['concurrent'] = int(config.skin_num(CONCURRENT, 1))
 	data['limit'] = int(config.skin_num(LIMIT, 0) * 1048576)
@@ -161,8 +156,9 @@ def pick_folder(tv=False):
 	if choice == 1:
 		folder = '' if tv else paths.DOWNLOADS
 	else:
-		folder = dialog.browse(3, title, 'files', defaultt=now or paths.download_root())
-		if not folder or folder == now:
+		start = now or paths.download_root()
+		folder = dialog.browse(3, title, 'files', defaultt=start)
+		if not folder or folder == start:  # what Kodi gives back when it is cancelled
 			return
 		import xbmcvfs
 		folder = xbmcvfs.translatePath(folder)
@@ -195,7 +191,6 @@ _finished = {'ids': None, 'pending': []}
 def notify_finished(playing):
 	"""Lumen settings > Downloads > Notify when a download finishes (the service, every tick): 'Downloaded: Fight
 	Club'. Not over a video: they wait until playback stops."""
-	from lumen import config
 	done = {j['id']: j for j in status().get('jobs', []) if j.get('status') == 'done'}
 	if _finished['ids'] is None:  # the service just started: only what finishes from now on
 		_finished['ids'] = set(done)
@@ -217,7 +212,6 @@ def notify_finished(playing):
 def delete_watched_after(playing):
 	"""Lumen settings > Downloads > Delete watched downloads: downloads watched more than N days ago go (the service,
 	every few minutes). Only by the date POV recorded; one without a date stays."""
-	from lumen import config
 	days = config.skin_num(AUTODELETE, 0)
 	if days <= 0 or playing:
 		return 0
@@ -304,9 +298,7 @@ def destination(meta, ext):
 def send(cmd, **fields):
 	os.makedirs(INBOX, exist_ok=True)
 	path = os.path.join(INBOX, '%d-%s.json' % (int(time.time() * 1000), cmd))
-	with open(path + '.tmp', 'w') as f:
-		json.dump(dict(fields, cmd=cmd), f)
-	os.replace(path + '.tmp', path)
+	save(path, dict(fields, cmd=cmd))
 
 
 def add(params):
@@ -425,6 +417,7 @@ def bump():
 	now = '%d' % (time.time() * 10)
 	xbmc.executebuiltin('SetProperty(lumen.dl.rev,%s,home)' % now)
 	xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%s,home)' % now)
+	xbmc.executebuiltin('SetProperty(lumen.peek,1,home)')  # nav.peek
 
 
 def season_jobs(tmdb_id, season):
@@ -462,12 +455,21 @@ def publish_season(tmdb_id, season, total=None, notify=True):
 	home = xbmcgui.Window(10000)
 	if total is None:
 		total = int(home.getProperty('lumen.show.dl_total') or 0)
-	home.setProperty('lumen.show.dl_total', str(total))
+	for name, value in season_state(tmdb_id, season, total, notify).items():
+		home.setProperty('lumen.show.' + name, value)
+
+
+def season_state(tmdb_id, season, total, notify=True):
+	"""{name: value} of the show page's lumen.show.dl_* properties; total: the season's aired episodes."""
 	state, label = season_label(tmdb_id, season, total)
-	home.setProperty('lumen.show.dl_state', state)
-	home.setProperty('lumen.show.dl_label', label)
 	if state == 'active' and notify:
-		xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
+		_watch()
+	return {'dl_total': str(total), 'dl_state': state, 'dl_label': label}
+
+
+def _watch():
+	"""Wake the service's live updater: it sleeps unless a page shows a download in progress."""
+	xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 
 
 def season(params):
@@ -585,21 +587,21 @@ def progress_label(job):
 
 
 def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True):
-	"""Set <prefix>.dl_state / dl_path / dl_label / dl_id on the Home window for the info pages."""
+	"""Set page_state()'s properties on the Home window for an info page: <prefix>.dl_state..."""
 	home = xbmcgui.Window(10000)
+	for name, value in page_state(media, tmdb_id, season, episode, notify).items():
+		home.setProperty('%s.%s' % (prefix, name), value)
+
+
+def page_state(media, tmdb_id, season=None, episode=None, notify=True):
+	"""{name: value} of what an info page says about its title's download: dl_id, dl_state, dl_path, dl_label, dl_error, and
+	its subtitles: subs_state, subs_label."""
 	state, job = state_of(index(), media, tmdb_id, season, episode)
-	home.setProperty(prefix + '.dl_id', job_id(media, tmdb_id, season, episode))
-	home.setProperty(prefix + '.dl_state', state)
-	home.setProperty(prefix + '.dl_path', local_path(job) if state == 'done' else '')
 	label = ''
 	if state in ('downloading', 'queued'):
 		label = progress_label(job)
-		if notify:  # wake the service's live updater (it sleeps unless a page shows a download in progress)
-			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
 	elif state == 'failed':
 		label = t('Download failed')
-	home.setProperty(prefix + '.dl_label', label)
-	home.setProperty(prefix + '.dl_error', (job or {}).get('error') or '')
 	# subtitles of a finished download (registry kept by the service, see subs.py)
 	sub_state, sub_label = '', ''
 	if state == 'done':
@@ -609,10 +611,10 @@ def publish_state(prefix, media, tmdb_id, season=None, episode=None, notify=True
 			sub_state, sub_label = e['state'], subs.label(e)
 		elif subs.enabled():
 			sub_state, sub_label = 'waiting', t('Subtitles: queued')
-		if sub_state in ('waiting', 'searching') and notify:
-			xbmc.executebuiltin('NotifyAll(plugin.video.lumen,dl_watch)')
-	home.setProperty(prefix + '.subs_state', sub_state)
-	home.setProperty(prefix + '.subs_label', sub_label)
+	if notify and (state in ('downloading', 'queued') or sub_state in ('waiting', 'searching')):
+		_watch()
+	return {'dl_id': job_id(media, tmdb_id, season, episode), 'dl_state': state, 'dl_path': local_path(job) if state == 'done' else '',
+	        'dl_label': label, 'dl_error': (job or {}).get('error') or '', 'subs_state': sub_state, 'subs_label': sub_label}
 
 
 def start(params):
@@ -662,9 +664,7 @@ def remember(play):
 		data[key] = {'percent': round(play['percent'], 2), 'total': int(play.get('total') or 0), 'time': int(time.time())}
 	else:
 		data.pop(key, None)
-	with open(RESUME_FILE + '.tmp', 'w') as f:
-		json.dump(data, f)
-	os.replace(RESUME_FILE + '.tmp', RESUME_FILE)
+	save(RESUME_FILE, data)
 
 
 def resume_point(job):
@@ -746,6 +746,7 @@ def play(params):
 
 
 PAGES = (('lumen.movie', 'Window.IsActive(1154)'), ('lumen.ep', 'Window.IsActive(1155)'))
+_show = {'sig': None}  # what the show page's episode badges were last made from
 
 
 def refresh_open_pages():
@@ -754,13 +755,17 @@ def refresh_open_pages():
 	more, so the updater can go back to sleep."""
 	home = xbmcgui.Window(10000)
 	active = False
-	if xbmc.getCondVisibility('Window.IsActive(Home) + String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
+	if config.in_front(10000) and home.getProperty('lumen.page') == 'downloads':
 		# the Downloads tab: live while it is shown
 		publish_page()
 		active = True
-	if home.getProperty('lumen.show.dl_state') == 'active' and xbmc.getCondVisibility('Window.IsActive(1150)'):
+	if home.getProperty('lumen.show.dl_state') == 'active' and config.in_front(1150):
 		publish_season(home.getProperty('lumen.show.id'), home.getProperty('lumen.show.season') or 1, notify=False)
 		active = home.getProperty('lumen.show.dl_state') == 'active'
+		from lumen import refresh
+		before, _show['sig'] = _show['sig'], refresh.downloads_signature()
+		if before not in (None, _show['sig']):  # one began or finished: its badge (the list keeps its cursor)
+			xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (time.time() * 10))
 	for prefix, visible in PAGES:
 		pending = home.getProperty(prefix + '.dl_state') in ('downloading', 'queued') or \
 			home.getProperty(prefix + '.subs_state') in ('waiting', 'searching')
@@ -839,19 +844,22 @@ def _season_summary(jobs):
 	return text
 
 
-def watched():
-	"""{job id: watched epoch} for every title POV's records say was watched."""
+def watched(jobs=None):
+	"""{job id: watched epoch} for the downloads (jobs; all of them unless given) POV's records say were watched."""
 	from lumen import show
-	return {('movie:%s' % k[1]) if k[0] == 'movie' else ('episode:%s:%d:%d' % k[1:]): ts for k, ts in show.watched_all().items()}
+	ids = {str(j['tmdb_id']) for j in (status().get('jobs', []) if jobs is None else jobs) if j.get('tmdb_id')}
+	marks = show.watched_all(ids) if ids else {}
+	return {('movie:%s' % k[1]) if k[0] == 'movie' else ('episode:%s:%d:%d' % k[1:]): ts for k, ts in marks.items()}
 
 
-def _cached_meta(media, tmdb_id):
-	"""Title details from Lumen's metadata cache (no network: the plugin's list calls must stay fast)."""
-	from lumen import refresh
-	from lumen import lang
-	meta = refresh.store().read_meta()
-	hit = meta.get(lang.key('%s:%s' % (media, tmdb_id), titled=True)) or meta.get('%s:%s' % (media, tmdb_id))
-	return hit['d'] if hit else {}
+def _titles(pairs):
+	"""{(media, tmdb_id): details} as Lumen keeps them on disk, {} for a title it hasn't (no network: the lists must load
+	fast)."""
+	from lumen import lang, refresh
+	meta = refresh.store().meta()
+	keys = {p: (lang.key('%s:%s' % p, titled=True), '%s:%s' % p) for p in pairs}
+	meta.load(k for names in keys.values() for k in names)
+	return {p: next((meta.get(k)['d'] for k in names if meta.get(k)), {}) for p, names in keys.items()}
 
 
 def _episodes(tmdb_id, season):
@@ -889,18 +897,21 @@ def item_label(job, hold=None, seen=False):
 def page_groups():
 	"""action=dl_groups: the Downloads tab's left column."""
 	from urllib.parse import urlencode
+	from lumen import cards
 	items = []
-	seen = watched()
-	for g in groups(status().get('jobs', [])):
+	every = status().get('jobs', [])
+	seen, found = watched(every), groups(every)
+	titles = _titles([('tv', g['tmdb_id']) if g['media'] == 'tv' else ('movie', _order(g['jobs'])[0]['tmdb_id']) for g in found])
+	for g in found:
 		jobs = g['jobs']
 		size = sum(int(j.get('size') or 0) for j in jobs if j['status'] == 'done')
 		n_watched = sum(1 for j in jobs if j['status'] == 'done' and j['id'] in seen)
 		if g['media'] == 'tv':
-			m = _cached_meta('tv', g['tmdb_id'])
+			m = titles['tv', g['tmdb_id']]
 			title = m.get('title') or jobs[0]['title']
 			label2 = t('Season %d  ·  %s') % (int(g['season']), _season_summary(jobs))
 		else:
-			m = _cached_meta('movie', _order(jobs)[0]['tmdb_id'])
+			m = titles['movie', _order(jobs)[0]['tmdb_id']]
 			title = t('Movies')
 			done = sum(1 for j in jobs if j['status'] == 'done')
 			label2 = t('%d of %d downloaded') % (done, len(jobs))
@@ -908,21 +919,20 @@ def page_groups():
 			label2 += '  ·  %s' % gb(size)
 		if n_watched:
 			label2 += '  ·  ' + t('%d watched') % n_watched
-		li = xbmcgui.ListItem(title, label2, offscreen=True)
-		li.setArt({'poster': m.get('poster') or '', 'fanart': m.get('fanart') or ''})
-		li.setProperties({'group': g['key'], 'download': group_state(jobs)})
-		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_group_menu', 'group': g['key']}), li, False))
+		items.append(cards.Card(title, cards.PLUGIN + urlencode({'action': 'dl_group_menu', 'group': g['key']}), {
+			'label2': label2, 'group': g['key'], 'download': group_state(jobs), 'poster': m.get('poster'), 'fanart': m.get('fanart')}))
 	return items
 
 
 def page_items(key):
 	"""action=dl_items&group=: the Downloads tab's right column (one group's downloads)."""
 	from urllib.parse import urlencode
-	from lumen import subs
+	from lumen import cards, subs
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
 	es = subs.with_subtitles()
 	hold = paused()
-	seen = watched()
+	seen = watched(jobs)
+	titles = _titles([('tv' if j['media'] == 'episode' else 'movie', j['tmdb_id']) for j in jobs])
 	episodes, guard, blurred = {}, False, {}
 	if key.startswith('tv:'):
 		_, tmdb_id, season = key.split(':')
@@ -945,21 +955,19 @@ def page_items(key):
 			else:
 				from lumen import sources
 				still = sources._img(sources.STILL, still_path)
-			art = {'thumb': still or _cached_meta('tv', j['tmdb_id']).get('fanart') or ''}
+			thumb = still or titles['tv', j['tmdb_id']].get('fanart')
 		else:
-			m = _cached_meta('movie', j['tmdb_id'])
+			m = titles['movie', j['tmdb_id']]
 			label = j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
-			art = {'thumb': m.get('fanart') or m.get('poster') or ''}
-		label2 = item_label(j, hold, j['id'] in seen)
-		li = xbmcgui.ListItem(label, label2, offscreen=True)
-		li.setArt(art)
+			thumb = m.get('fanart') or m.get('poster')
 		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
-		li.setProperties({'id': j['id'], 'download': 'downloading' if j['status'] == 'relink' else j['status'],
-		                  'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
-		                  'subs_code': es.get(j['id'], '') if j['status'] == 'done' else '',
-		                  'watched': '1' if j['status'] == 'done' and j['id'] in seen else '',
-		                  'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'})
-		items.append(('plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_menu', 'id': j['id']}), li, False))
+		items.append(cards.Card(label, cards.PLUGIN + urlencode({'action': 'dl_menu', 'id': j['id']}), {
+			'label2': item_label(j, hold, j['id'] in seen), 'thumb': thumb, 'id': j['id'],
+			'download': 'downloading' if j['status'] == 'relink' else j['status'],
+			'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
+			'subs_code': es.get(j['id'], '') if j['status'] == 'done' else '',
+			'watched': '1' if j['status'] == 'done' and j['id'] in seen else '',
+			'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'}))
 	return items
 
 
@@ -1035,7 +1043,7 @@ def group_menu(params):
 				send('cancel', id=j['id'])
 			_after()
 		options.append((t('Remove the %d failed') % len(failed), clear))
-	seen = watched()
+	seen = watched(done)
 	old = [j for j in done if j['id'] in seen]
 	if old:
 		old_size = sum(int(j.get('size') or 0) for j in old)
@@ -1110,7 +1118,8 @@ def publish_page(force=False):
 	home.setProperty('lumen.dl.active_id', running['id'] if running else '')
 	home.setProperty('lumen.dl.active_label', progress_label(running) if running else '')
 	home.setProperty('lumen.dl.active_step', 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0')
-	sig = (refresh.downloads_signature(), len(watched()))  # watched marks change after a play too
+	from lumen import show
+	sig = (refresh.downloads_signature(), show.watched_count())  # watched marks change after a play too
 	if force or sig != _page['sig']:
 		_page['sig'] = sig
 		home.setProperty('lumen.dl.page_rev', '%d' % (time.time() * 10))

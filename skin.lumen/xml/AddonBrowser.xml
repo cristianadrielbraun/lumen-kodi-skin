@@ -150,17 +150,7 @@
 					<top>16</top>
 					<width>72</width>
 					<height>72</height>
-					<texture>$INFO[ListItem.Icon]</texture>
-					<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
-					<aspectratio>keep</aspectratio>
-				</control>
-				<control type="image">
-					<left>20</left>
-					<top>16</top>
-					<width>72</width>
-					<height>72</height>
-					<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
-					<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
+					<texture>$VAR[L_AddonIcon]</texture>
 					<aspectratio>keep</aspectratio>
 				</control>
 				<control type="label">
@@ -172,8 +162,7 @@
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label]</label>
-					<visible>String.IsEmpty(ListItem.AddonSummary)</visible>
+					<label>$VAR[L_AddonNameAlone]</label>
 				</control>
 				<control type="label">
 					<left>116</left>
@@ -184,8 +173,7 @@
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label]</label>
-					<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
+					<label>$VAR[L_AddonName]</label>
 				</control>
 				<control type="label">
 					<left>116</left>
@@ -197,7 +185,6 @@
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.AddonSummary]</label>
-					<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
 				</control>
 				<control type="label">
 					<left>960</left>
@@ -209,8 +196,7 @@
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<align>right</align>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
-					<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					<label>$VAR[L_AddonStateAlone]</label>
 				</control>
 				<control type="label">
 					<left>960</left>
@@ -222,8 +208,7 @@
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<align>right</align>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.AddonVersion]</label>
-					<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					<label>$VAR[L_AddonVersion]</label>
 				</control>
 				<control type="label">
 					<left>960</left>
@@ -235,8 +220,7 @@
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<align>right</align>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label2]</label>
-					<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+					<label>$VAR[L_AddonState]</label>
 				</control>
 			</itemlayout>
 			<focusedlayout height="104" width="1260">
@@ -263,17 +247,7 @@
 						<top>16</top>
 						<width>72</width>
 						<height>72</height>
-						<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-						<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="image">
-						<left>20</left>
-						<top>16</top>
-						<width>72</width>
-						<height>72</height>
-						<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
-						<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
+						<texture colordiffuse="$VAR[L_AddonIconColor]">$VAR[L_AddonIcon]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -285,8 +259,7 @@
 						<textcolor>lumen_focus_text</textcolor>
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.AddonSummary)</visible>
+						<label>$VAR[L_AddonNameAlone]</label>
 					</control>
 					<control type="label">
 						<left>116</left>
@@ -297,8 +270,7 @@
 						<textcolor>lumen_focus_text</textcolor>
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
+						<label>$VAR[L_AddonName]</label>
 					</control>
 					<control type="label">
 						<left>116</left>
@@ -310,7 +282,6 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.AddonSummary]</label>
-						<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -322,8 +293,7 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
-						<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonStateAlone]</label>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -335,8 +305,7 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.AddonVersion]</label>
-						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonVersion]</label>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -348,8 +317,7 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label2]</label>
-						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonState]</label>
 					</control>
 				</control>
 				<control type="group">
@@ -359,17 +327,7 @@
 						<top>16</top>
 						<width>72</width>
 						<height>72</height>
-						<texture>$INFO[ListItem.Icon]</texture>
-						<visible>![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)]</visible>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="image">
-						<left>20</left>
-						<top>16</top>
-						<width>72</width>
-						<height>72</height>
-						<texture>$INFO[System.AddonIcon(plugin.video.pov)]</texture>
-						<visible>String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)</visible>
+						<texture>$VAR[L_AddonIcon]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -381,8 +339,7 @@
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.AddonSummary)</visible>
+						<label>$VAR[L_AddonNameAlone]</label>
 					</control>
 					<control type="label">
 						<left>116</left>
@@ -393,8 +350,7 @@
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
+						<label>$VAR[L_AddonName]</label>
 					</control>
 					<control type="label">
 						<left>116</left>
@@ -406,7 +362,6 @@
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.AddonSummary]</label>
-						<visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -418,8 +373,7 @@
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</label>
-						<visible>[String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonStateAlone]</label>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -431,8 +385,7 @@
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.AddonVersion]</label>
-						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonVersion]</label>
 					</control>
 					<control type="label">
 						<left>960</left>
@@ -444,8 +397,7 @@
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label2]</label>
-						<visible>![String.IsEmpty(ListItem.AddonVersion) | String.IsEmpty(ListItem.Label2)]</visible>
+						<label>$VAR[L_AddonState]</label>
 					</control>
 				</control>
 			</focusedlayout>

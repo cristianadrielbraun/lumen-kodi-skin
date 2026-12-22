@@ -8,7 +8,7 @@ control ids Kodi's code fills and reads, noted in each function's docstring with
 """
 from build_dialogs import (E, Comment, write, control, box, item_icon, use, vis, label, image, pill, heading, button, pill_button,
                            buttons_row, rows, row_list, dialog, LITE, SCREEN_W, SCREEN_H)
-from build_media import media_page, opt, opt_toggle, sort_options, view_list, card_focus, watched_marks, TOP, ENABLED
+from build_media import media_page, opt, opt_toggle, sort_options, still, view_list, card_focus, watched_marks, TOP, ENABLED
 from build_pages import row_look, ROW, SHEET_X, SHEET_W, side_toggle, page
 from build_player import disc, osd_pill, play_pause_disc, scrub_bar
 
@@ -17,19 +17,21 @@ PVR_TOP = 180
 
 # --- Views ---------------------------------------------------------------------------------------------------------
 
-def view_square(id=53, art='$INFO[ListItem.Art(thumb)]', has_art='!String.IsEmpty(ListItem.Art(thumb))', label2=False):
+def view_square(id=53, icons=False):
 	"""Icons (Kodi 536): square cards, seven to a row, the title under each (albums, artists, games, pictures,
-	channel logos). Items without art show their icon."""
+	channel logos). Items without art show their icon. icons: nothing has art, only icons."""
 	CW = 240
 	IW, IH = 264, 314
 
 	def card(on):
 		return [control('image', *box(20, 20, CW, CW),
 		                E('texture', 'lumen/white.png', diffuse='lumen/mask_square.png', colordiffuse='1FFFFFFF')),
-		        control('image', *box(20, 20, CW, CW), E('texture', art, background='true', diffuse='lumen/mask_square.png'),
-		                E('aspectratio', 'scale', scalediffuse='false'), vis(has_art)),
-		        control('image', *box(60, 60, CW - 80, CW - 80), E('texture', '$INFO[ListItem.Icon]', background='true'),
-		                E('aspectratio', 'keep'), vis('!' + has_art)),
+		        None if icons else
+		        control('image', *box(20, 20, CW, CW), E('texture', '$INFO[ListItem.Art(thumb)]', background='true',
+		                                                diffuse='lumen/mask_square.png'),
+		                E('aspectratio', 'scale', scalediffuse='false')),
+		        control('image', *box(60, 60, CW - 80, CW - 80), E('aspectratio', 'keep'),
+		                E('texture', '$INFO[ListItem.Icon]' if icons else '$VAR[L_IconNoThumb]', background='true')),
 		        *watched_marks(20, 20, CW, CW),
 		        label(20, 268, CW, 36, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', '$INFO[ListItem.Label]', None,
 		              'center', E('scroll', 'true') if on else None)]
@@ -143,7 +145,7 @@ def my_pvr_channels():
 	GUIWindowPVRBase.cpp): 28 the group (Kodi labels it 'Group: ...' and opens a picker), 2, 3, 4, 6 hidden channels
 	(Kodi marks it), 31 filter, 29 / 30 what is shown. Views: the channels with now and next, and their logos."""
 	return pvr_page([opt(28), *sort_options(), opt_toggle(6, '$LOCALIZE[19022]'), opt(31, '$LOCALIZE[587]')],
-	                view_channels() + view_square(art='$INFO[ListItem.Icon]', has_art='false'), '50,53')
+	                view_channels() + view_square(icons=True), '50,53')
 
 
 def my_pvr_recordings():
@@ -181,7 +183,7 @@ def my_pvr_providers():
 	"""MyPVRProviders.xml: TV and radio providers (Kodi 22 only: WINDOW_TV_PROVIDERS, WINDOW_RADIO_PROVIDERS;
 	GUIWindowPVRProviders.cpp): 2, 3, 4."""
 	return pvr_page(sort_options(), view_list(50, 'square', '$INFO[Container(50).ListItem.Label2]', ' ') +
-	                view_square(art='$INFO[ListItem.Icon]', has_art='false'), '50,53')
+	                view_square(icons=True), '50,53')
 
 
 # --- The guide -----------------------------------------------------------------------------------------------------
@@ -246,12 +248,9 @@ def my_pvr_guide():
 # --- Information dialogs -------------------------------------------------------------------------------------------
 
 def info_backdrop(art='$INFO[ListItem.Art(fanart)]'):
-	"""The backdrop of Lumen's information pages (as DialogVideoInfo): the fanart, darkened to the left, the bottom
-	and the top."""
-	return control('group', use('L_InfoBackdrop', art=art),
-	               image(0, 0, 1400, 1080, 'lumen/grad_left.png'),
-	               image(0, 380, 1920, 700, 'lumen/grad_bottom.png'),
-	               image(0, 0, 1920, 260, 'lumen/grad_top.png'))
+	"""The background of Lumen's information pages (as DialogVideoInfo): the page and the fanart, both darkened to the left,
+	the bottom and the top."""
+	return [E('include', 'L_ShadedPage'), use('L_InfoBackdrop', art=art)]
 
 
 def focus_rows(list_id, W, RH, content):
@@ -281,7 +280,7 @@ def dialog_music_info():
 	        label(X, 180, 1840 - X, 84, 'L_PageTitle', 'lumen_text', '$INFO[ListItem.Label]'),
 	        label(X, 268, 1840 - X, 40, 'L_Meta', 'lumen_text', '$VAR[L_MusicInfoFacts]'),
 	        control('textbox', *box(X, 324, 1840 - X, 216), E('font', 'L_Plot'), E('textcolor', 'lumen_text'),
-	                E('autoscroll', 'true', delay='10000', time='3000', repeat='10000'), E('label', '$VAR[L_MusicInfoPlot]'))]
+	                E('autoscroll', '!System.IdleTime(60)', delay='10000', time='3000', repeat='10000'), E('label', '$VAR[L_MusicInfoPlot]'))]
 
 	def b(id, cond=None):
 		return pill_button(id, None, cond, E('ondown', 50))
@@ -298,8 +297,8 @@ def dialog_music_info():
 		        label(RW - 236, 4, 196, RH - 8, 'L_Meta', dim, '$VAR[L_MusicInfoRowEnd]', None, 'right')]
 	songs = control('panel', *box(80, 700, 1760, RH * 4), E('orientation', 'horizontal'), E('onup', 9000),
 	                E('scrolltime', 200, tween='cubic', easing='out'), *focus_rows(50, RW - 16, RH, row), id=50)
-	return E('window', E('defaultcontrol', 9000, always='true'), E('include', 'L_PageOpen'),
-	         E('controls', E('include', 'L_PageBackground'), info_backdrop(), *cover, *head, buttons, songs,
+	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
+	         E('controls', *info_backdrop(), *cover, *head, buttons, songs,
 	           E('include', 'L_PageClock')),
 	         type='dialog')
 
@@ -346,7 +345,7 @@ def dialog_pvr_info():
 	        label(pad, 256, TW, 40, 'L_Meta', 'lumen_text_dim', '$INFO[ListItem.EpisodeName]$INFO[ListItem.Genre,  ·  ]'),
 	        label(pad, 296, TW, 36, 'L_Meta', 'FFE5484D', '$LOCALIZE[19158]', None, None, vis('ListItem.IsRecording')),
 	        control('textbox', *box(pad, 356, W - 2 * pad, H - 356 - 136), E('font', 'L_Plot'), E('textcolor', 'lumen_text'),
-	                E('autoscroll', 'true', delay='10000', time='3000', repeat='10000'), E('label', '$INFO[ListItem.Plot]'))]
+	                E('autoscroll', '!System.IdleTime(60)', delay='10000', time='3000', repeat='10000'), E('label', '$INFO[ListItem.Plot]'))]
 
 	def b(id, text, cond=None):
 		return pill_button(id, text, cond)
@@ -382,7 +381,7 @@ def dialog_pvr_radio_rds_info():
 	               label(pad, 188, 400, 56, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[19033]'),
 	               spin,
 	               control('textbox', *box(pad, 264, W - 2 * pad, H - 264 - 136), E('font', 'L_Plot'),
-	                       E('textcolor', 'lumen_text'), E('autoscroll', 'true', delay='8000', time='3000', repeat='8000'),
+	                       E('textcolor', 'lumen_text'), E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'),
 	                       id=22), id=70)
 	return dialog(control('group', *box(X, Y, W, H), use('L_Panel', width=str(W), height=str(H)),
 	                      heading(pad, 44, W - 2 * pad, None, '$INFO[MusicPlayer.ChannelName]'),
@@ -446,8 +445,8 @@ def dialog_pvr_channel_guide():
 	                E('onright', 60), E('scrolltime', 200, tween='cubic', easing='out'), *focus_rows(11, W, RH, row), id=11)
 	about = control('group', *box(72, 140 + RH * 8 + 24, 664, 1056 - 140 - RH * 8 - 64),
 	                label(0, 0, 664, 36, 'L_Meta', 'lumen_text', '$INFO[%s.StartTime]$INFO[%s.EndTime, - ]$INFO[%s.Genre,  ·  ]' % (li, li, li)),
-	                control('textbox', *box(0, 44, 664, 1056 - 140 - RH * 8 - 64 - 44), E('font', 'L_Meta'),
-	                        E('textcolor', 'lumen_text_dim'), E('label', '$INFO[%s.Plot]' % li)))
+	                still(11, control('textbox', *box(0, 44, 664, 1056 - 140 - RH * 8 - 64 - 44), E('font', 'L_Meta'),
+	                                  E('textcolor', 'lumen_text_dim'), E('label', '$INFO[%s.Plot]' % li))))
 	return side_sheet('$VAR[L_PlayingChannel]', guide, about,
 	                  use('L_ScrollBar', of='11', left=str(24 + 760 - 20), top='144', height=str(RH * 8 - 8)))
 
@@ -545,7 +544,7 @@ def dialog_pvr_channel_manager():
 	5 apply (Kodi enables it after a change), 6 cancel. A page: the channels on the left, the focused one's settings
 	on the right."""
 	LW, RH = 960, 88
-	inactive = '!String.IsEqual(ListItem.Property(ActiveChannel),true)'
+	inactive = '!ListItem.Property(ActiveChannel)'
 
 	def row(on):
 		text = 'lumen_focus_text' if on else 'lumen_text'
@@ -557,7 +556,7 @@ def dialog_pvr_channel_manager():
 			                 '$INFO[ListItem.Property(Name)]', None, None, vis(('!' + inactive) if active else inactive)))
 		out.append(label(172, 50, LW - 172 - 120, 30, 'L_Meta', dim, '$INFO[ListItem.Property(ClientName)]'))
 		out.append(image(LW - 64, (RH - 32) // 2, 32, 32, 'lumen/osd_lock.png', text, None,
-		                 'String.IsEqual(ListItem.Property(ParentalLocked),true)'))
+		                 'ListItem.Property(ParentalLocked)'))
 		return out
 	channels = control('list', *box(80, 180, LW, RH * 9), E('orientation', 'vertical'), E('onright', 7),
 	                   E('ondown', 9001), E('scrolltime', 200, tween='cubic', easing='out'), E('pagecontrol', 60),
@@ -675,7 +674,7 @@ def music_osd():
 	                 lit(501, 'osd_lock', 'Visualisation.Locked', 'noop', vis('Visualisation.HasPresets')), id=640)
 	return E('window',
 	         E('defaultcontrol', 613, always='true'),
-	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'),
+	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         E('depth', 'L_Depth'),
 	         E('controls',
 	           control('group', vis('!$EXP[L_OSDCovered]'), E('include', 'L_OSDControlsIn'),

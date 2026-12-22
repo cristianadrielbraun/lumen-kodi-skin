@@ -4,6 +4,7 @@
 	<defaultcontrol always="true">1105</defaultcontrol>
 	<include>L_WinFade</include>
 	<onunload>ClearProperty(lumen.fanart,home)</onunload>
+	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 	<controls>
 		<control type="image">
 			<left>0</left>

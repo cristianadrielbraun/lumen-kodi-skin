@@ -36,29 +36,55 @@ FIELDS = {
 	'ep': ('key', 'path', 'code', 'title', 'plot', 'verb', 'season', 'number', 'from_show', 'still', 'spoiler', 'plot_full', 'still_full', 'aired', 'runtime',
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
 	       'subs_state', 'subs_label'),
-	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'fanart', 'loaded'),
+	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
 }
 MOVIE, SHOW, EPISODE, PERSON = 1154, 1150, 1155, 1157  # the windows (skin.lumen/xml/Custom_<id>_*.xml)
 PAGES = {MOVIE: ('movie',), SHOW: ('show',), EPISODE: ('show', 'ep'), PERSON: ('person',)}
 
-# A row has the page's own cards once its first item belongs to the page's title (the rows keep the last title's
-# cards until they reload): only then is the card to focus the right one.
-READY = {
-	1181: 'String.IsEqual(Container(1181).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.movie.id))',
-	1192: 'String.IsEqual(Container(1192).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.show.id)) + '
-	      'String.IsEqual(Container(1192).ListItemAbsolute(0).Property(season),Window(Home).Property(lumen.ep.season)) + '
-	      'String.IsEqual(Container(1192).ListItemAbsolute(0).Property(episode),Window(Home).Property(lumen.ep.number))',
-	1171: 'String.IsEqual(Container(1171).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.person.id))',
-	# the movie page's rows under the cast (movie.py more)
-	**{row: 'String.IsEqual(Container(%d).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.movie.id))' % row
-	   for row in (1191, 1193, 1195)},
-	1152: 'String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + '
-	      'String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))',
-}
+# The card to focus after Back: the row, the card's place. The skin's timers put the cursor there (Timers.xml, tools/build_foundation.py
+# focus_timers: they know when each row holds the page's own cards; asking Kodi for that from here would stop the screen each time)
+FOCUS, POS = 'lumen.nav.focus', 'lumen.nav.pos'
+FOCUS_FOR = 4  # seconds the row has for that: the user went on by then
+EPISODE_AT = 'lumen.show.focus_index'  # the same for the show page's episodes, when it opens for one of them: its place
 
 
 def _home():
 	return xbmcgui.Window(10000)
+
+
+def waiting():
+	"""Whether a card waits for its list and the cursor."""
+	home = _home()
+	return bool(home.getProperty(FOCUS) or home.getProperty(EPISODE_AT))
+
+
+def settle(wait, secs):
+	"""A list that a card waits for is about to be there: the cursor goes to the card as soon as it is. Kodi looks at its timers only
+	twice a second, so one is started from here (it does nothing until the list is there), soon and then less and less often.
+	wait(seconds): true to stop."""
+	until, pause = time.monotonic() + secs, 0.01
+	while waiting() and time.monotonic() < until and not wait(pause):
+		xbmc.executebuiltin('Skin.TimerStart(lumen_cursor)')
+		pause = min(pause * 1.2, 0.1)
+
+
+def aim(cards, tmdb_id, season):
+	"""The show page opened for an episode (Continue Watching, Back): its place in the list as it is, as a season's numbers can start
+	late or have gaps. None if it isn't in there, or another season was chosen meanwhile."""
+	home = _home()
+	have = lambda name: home.getProperty('lumen.' + name)
+	if home.getProperty(EPISODE_AT) and have('show.id') == tmdb_id:
+		numbers = [str(card.props.get('episode')) for card in cards] if season == have('ep.season') else []
+		if have('ep.number') in numbers:
+			home.setProperty(EPISODE_AT, str(numbers.index(have('ep.number'))))
+		else:
+			home.clearProperty(EPISODE_AT)
+
+
+def peek():
+	"""The lists of a page changed that a dialog may cover now (the episode page, the source list): the skin doesn't work on such a
+	page, and does for a moment after this (Includes_Lumen.xml L_Covered), so they are up to date when it shows again."""
+	_home().setProperty('lumen.peek', '1')
 
 
 def _load():
@@ -111,7 +137,10 @@ def snap(params):
 
 def _snapped(page):
 	home = _home()
-	_wait('String.IsEmpty(Window(Home).Property(%s))' % SNAPPING, 3)
+	for _ in range(60):  # a plugin call's save may still be at it; the service does one after the other
+		if not home.getProperty(SNAPPING):
+			break
+		time.sleep(0.05)
 	try:
 		saved = json.loads(home.getProperty(SNAP) or '{}')
 	except ValueError:
@@ -138,26 +167,6 @@ def push(params):
 	_save(stack)
 
 
-def _wait(condition, timeout):
-	end = time.time() + timeout
-	while time.time() < end:
-		if xbmc.getCondVisibility(condition):
-			return True
-		xbmc.sleep(40)
-	return False
-
-
-def _focus(window, control, pos, timeout=4):
-	"""Focus card pos of row control on window once the row holds that page's cards."""
-	ready = READY.get(control)
-	if not control or not _wait('Window.IsActive(%d)' % window, 3):
-		return
-	if ready and not _wait('%s + Integer.IsGreater(Container(%d).NumItems,%d)' % (ready, control, pos), timeout):
-		return
-	if xbmc.getCondVisibility('Window.IsActive(%d)' % window):  # unless the user went on meanwhile
-		xbmc.executebuiltin('SetFocus(%d,%d,absolute)' % (control, pos))
-
-
 def _window():
 	"""The active window as the skin numbers it: Kodi adds 10000 to a skin's custom window ids (1154 is 11154)."""
 	current = xbmcgui.getCurrentWindowId()
@@ -176,7 +185,8 @@ def _same(frame):
 
 
 def back():
-	"""action=nav_back (Back on a page while the stack holds something): the page on top of the stack, as it was."""
+	"""action=nav_back (Back on a page while the stack holds something): the page on top of the stack, as it was. Returns what is
+	left to do later (actions.py)."""
 	stack = _load()
 	current = _window()
 	# A frame for the very page showing (same window, same title): its push landed after a quick Back had already
@@ -187,7 +197,7 @@ def back():
 	if not stack:
 		_save(stack)
 		xbmc.executebuiltin('Action(PreviousMenu)')
-		return
+		return None
 	frame = stack.pop()
 	_save(stack)
 	home = _home()
@@ -201,15 +211,25 @@ def back():
 			else:
 				home.clearProperty('lumen.' + key)
 	base = frame.get('base') or page
+	number = _int(props.get('ep.number'))
+	if page == EPISODE and base == SHOW and number:  # the show page under the episode: on that episode, for the episode page's own Back
+		home.setProperty(EPISODE_AT, str(number - 1))
+	if frame.get('focus'):
+		home.setProperty(POS, str(frame.get('pos') or 0))
+		home.setProperty(FOCUS, str(frame['focus']))
+	if page == EPISODE:
+		peek()  # the page under the episode page loads behind it
 	# The window is in Kodi's history, or goes on top of it: Kodi's own Back from the last page left on the stack
 	# then leads where it did before (to Home, or the full list)
 	xbmc.executebuiltin('ActivateWindow(%d)' % base)
 	if page == EPISODE:
-		if not _wait('Window.IsActive(%d)' % base, 3):
-			return
-		if base == SHOW:  # the show page under the episode: on that episode, for the episode page's own Back
-			number = _int(props.get('ep.number'))
-			if number and _wait('%s + Integer.IsGreater(Container(1152).NumItems,%d)' % (READY[1152], number - 1), 1.5):
-				xbmc.executebuiltin('SetFocus(1152,%d,absolute)' % (number - 1))
 		xbmc.executebuiltin('ActivateWindow(%d)' % EPISODE)
-	_focus(page, frame.get('focus'), frame.get('pos') or 0)
+	return lambda: _forget(frame)
+
+
+def _forget(frame):
+	"""The cursor goes to its card once the row is there. A row that never got that far: don't move the focus there later."""
+	settle(lambda secs: xbmc.sleep(int(secs * 1000)), FOCUS_FOR)
+	home = _home()
+	if (home.getProperty(FOCUS), home.getProperty(POS)) == (str(frame.get('focus')), str(frame.get('pos') or 0)):
+		home.clearProperty(FOCUS)

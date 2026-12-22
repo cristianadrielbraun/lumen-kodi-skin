@@ -13,24 +13,19 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 	<defaultcontrol always="true">1180</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
+	<include>L_PageFade</include>
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
-		</control>
+		<control type="group">  <!-- the whole page -->
+		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
+		<include>L_ShadedPage</include>
 		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
-		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
-		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
 		<!-- in the rows under the cast: the backdrop dimmed, so the rows read over it -->
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
 			<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 			<animation effect="fade" start="0" end="100" time="300" condition="$EXP[L_MvInRows]">Conditional</animation>
-			<animation effect="fade" start="100" end="0" time="0" condition="!$EXP[L_MvInRows]">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_MvInRows]">Conditional</animation>
 		</control>
 
 		<control type="group">
@@ -125,15 +120,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<visible>$EXP[L_MovieLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
-			<control type="textbox">
-				<top>378</top>
-				<width>900</width>
-				<height>131</height>
-				<font>L_Plot</font>
-				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.movie.plot)]</label>
-			</control>
+			<include content="L_PlotText"><param name="top" value="378" /><param name="lines" value="124" /><param name="height" value="135" /><param name="plot" value="$INFO[Window(Home).Property(lumen.movie.plot)]" /><param name="scrolled" value="$VAR[L_MoviePlotScrolled]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="340" /><param name="width" value="420" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
 			<!-- Credits -->
@@ -175,7 +162,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">RunPlugin(plugin://plugin.video.lumen/?action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
+					<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
 					<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
 				</control>
 				<!-- a downloaded title: POV's search and source list anyway, as if it were not downloaded -->
@@ -207,7 +194,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
+					<onclick>$VAR[L_Run]action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
 				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1188">
@@ -222,13 +209,13 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<onclick>$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1183">
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
-					<label>$LOCALIZE[31826]</label>
+					<label>$VAR[L_MovieDownload]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<focusedcolor>FF141418</focusedcolor>
@@ -236,23 +223,9 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-				</control>
-				<control type="button" id="1184">
-					<include content="L_NavBack"><param name="sink" value="1199" /></include>
-					<width>auto</width>
-					<height>64</height>
-					<label>$INFO[Window(Home).Property(lumen.movie.dl_label)]</label>
-					<font>L_MenuFocus</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<focusedcolor>FF141418</focusedcolor>
-					<textoffsetx>40</textoffsetx>
-					<aligny>center</aligny>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),queued)</visible>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
+					<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
+					<onclick condition="$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
+					<onclick condition="!$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1185">
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
@@ -267,7 +240,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
+					<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
 				</control>
 				<control type="button" id="1186">
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
@@ -282,7 +255,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
+					<onclick>$VAR[L_Run]action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
 				</control>
 
 			</control>
@@ -336,9 +309,9 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<ondown condition="!$EXP[L_MvRow1] + !$EXP[L_MvRow2] + $EXP[L_MvRow3]">1195</ondown>
 				<include content="L_NavBack"><param name="sink" value="1199" /></include>
 				<!-- a person: their page (Custom_1157), this page remembered for Back (lumen/nav.py) -->
-				<onclick condition="!String.IsEmpty(Container(1181).ListItem.Property(person))">RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1154&amp;focus=1181&amp;pos=$INFO[Container(1181).CurrentItem])</onclick>
+				<onclick condition="Container(1181).ListItem.Property(person)">$VAR[L_Run]action=nav_push&amp;page=1154&amp;focus=1181&amp;pos=$INFO[Container(1181).CurrentItem])</onclick>
 				<include content="L_PersonOpen"><param name="id" value="1181" /></include>
-				<onclick condition="String.IsEmpty(Container(1181).ListItem.Property(person))">SetFocus(1180)</onclick>
+				<onclick condition="!Container(1181).ListItem.Property(person)">SetFocus(1180)</onclick>
 				<itemlayout width="176" height="344">
 					<control type="group">
 						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
@@ -355,7 +328,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 							<width>150</width>
 							<height>225</height>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
 						</control>
 						<control type="label">
 							<left>20</left>
@@ -373,7 +346,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 							<height>30</height>
 							<font>L_Small</font>
 							<textcolor>80FFFFFF</textcolor>
-							<label>$INFO[ListItem.Label2]</label>
+							<label>$INFO[ListItem.Property(label2)]</label>
 						</control>
 						</control>
 					</control>
@@ -397,7 +370,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 								<width>150</width>
 								<height>225</height>
 								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
 							</control>
 							<control type="image">
 								<left>14</left>
@@ -426,12 +399,12 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 							<font>L_Small</font>
 							<textcolor>B3FFFFFF</textcolor>
 							<scroll>true</scroll>
-							<label>$INFO[ListItem.Label2]</label>
+							<label>$INFO[ListItem.Property(label2)]</label>
 						</control>
 						</control>
 					</control>
 				</focusedlayout>
-				<content target="videos">plugin://plugin.video.lumen/?action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
+				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 			</control>
 			</control>
 
@@ -459,6 +432,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<param name="up2_if" value="!$EXP[L_MvRow2] + $EXP[L_MvRow1]" /><param name="up2" value="1191" />
 				<param name="up3_if" value="!$EXP[L_MvRow2] + !$EXP[L_MvRow1]" /><param name="up3" value="1181" />
 			</include>
+		</control>
 		</control>
 	</controls>
 </window>

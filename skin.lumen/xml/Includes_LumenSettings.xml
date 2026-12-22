@@ -27,12 +27,14 @@
 		<value condition="[String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEmpty(Skin.String(lumen_longpress))]">$LOCALIZE[31874]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_longpress),info)">$LOCALIZE[31873]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_longpress),play)">$LOCALIZE[31809]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_longpress),off)">$LOCALIZE[31862]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_longpress),kodi)">$LOCALIZE[31875]</value>
 	</variable>
 	<variable name="LumenNext876">
 		<value condition="[String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEmpty(Skin.String(lumen_longpress))]">info</value>
 		<value condition="String.IsEqual(Skin.String(lumen_longpress),info)">play</value>
-		<value condition="String.IsEqual(Skin.String(lumen_longpress),play)">kodi</value>
+		<value condition="String.IsEqual(Skin.String(lumen_longpress),play)">off</value>
+		<value condition="String.IsEqual(Skin.String(lumen_longpress),off)">kodi</value>
 		<value condition="String.IsEqual(Skin.String(lumen_longpress),kodi)">menu</value>
 	</variable>
 	<variable name="LumenSetting877">

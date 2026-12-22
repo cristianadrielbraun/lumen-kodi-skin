@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config, lang, paths, refresh, sources, tracking
+from lumen import config, lane, lang, net, paths, refresh, sources, tracking
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -31,7 +31,10 @@ CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box r
 RENEW_EVERY = 24 * 3600
 POV_PATCH_EVERY = 3600  # re-apply the download patches after a POV update
 RETRY_AFTER = 30 * 60  # after a network error
+RETRY_ROWS = 120  # rows that could not be fetched (no network yet when Kodi started), then twice as long each time
 AFTER_PLAYBACK = 20  # give POV time to scrobble progress to MDBList
+SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
+PILLOW_AFTER = 15  # after the start: does Pillow load here? That takes the box 0.13 s, which Home needs more at first
 CONFIRM_AFTER = 45  # then check MDBList got it (tracking.confirm), sending it ourselves if not
 
 
@@ -294,9 +297,11 @@ class Service(xbmc.Monitor):
 		self.gui_alive = time.time()
 		self.dl_signature = None
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
+		self.font = None  # Kodi's font set and the interface's size: the rows' plots are broken into lines for them (wrap.py)
 		self.dl_watcher = None
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
+		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 
 	def pause(self, seconds):
@@ -305,6 +310,7 @@ class Service(xbmc.Monitor):
 
 	def stop(self):
 		self.stopped.set()
+		lane.stop(self.abortRequested())
 		self.downloader(False)
 		for name in ('osd', 'upnext', 'buffering'):
 			watcher = getattr(self.player, name, None)
@@ -345,16 +351,13 @@ class Service(xbmc.Monitor):
 
 	def run(self):
 		refresh.log('service started')
+		config.service = True
+		lane.start()
 		try:
 			self.dl_flags()
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
-		try:  # Lumen settings > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
-			from lumen import blur
-			xbmc.executebuiltin('SetProperty(%s,%s,home)' % (blur.PROPERTY, '1' if blur.installed() else ''))
-		except Exception as e:
-			refresh.log('pillow check: %s' % e, xbmc.LOGWARNING)
 		try:
 			from lumen import checkgate
 			checkgate.migrate()
@@ -366,6 +369,10 @@ class Service(xbmc.Monitor):
 		except Exception as e:  # never stops the service
 			refresh.log('corners: %s' % e)
 		lists_due = renew_due = patch_due = 0
+		pillow_due = time.time() + PILLOW_AFTER
+		sweep_due = time.time() + SWEEP_AFTER
+		stored = refresh.store()
+		first = not any(stored.stamp(key) for key in refresh.widgets())  # Lumen's first start: Home is empty
 		version = code_version()
 		while not self.abortRequested():
 			now = time.time()
@@ -383,11 +390,17 @@ class Service(xbmc.Monitor):
 				backstop.sync()
 			except Exception as e:
 				refresh.log('back keymap: %s' % e, xbmc.LOGWARNING)
-			try:  # a long OK press on a card: the keymap follows the setting (lumen/longpress.py)
+			try:  # a long OK press on a card: the keymap follows the setting (lumen/longpress.py); so does who fills the lists
 				from lumen import longpress
 				longpress.sync()
+				lane.offer()
 			except Exception as e:
 				refresh.log('long press keymap: %s' % e, xbmc.LOGWARNING)
+			config._gui.clear()
+			font = config.gui_font()
+			if self.font not in (None, font):
+				refresh.publish()
+			self.font = font
 			language = lang.signature()  # metadata language, Kodi's, original titles
 			if self.language is None:  # what the rows on disk were built in (en-US before languages existed)
 				try:
@@ -414,19 +427,27 @@ class Service(xbmc.Monitor):
 					upnext.pov_skip_sync()
 				except Exception as e:
 					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
+			if pillow_due and (now >= pillow_due or config.in_front(config.SETTINGS_WINDOW)):
+				pillow_due = 0
+				try:  # Lumen settings > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
+					from lumen import blur
+					xbmc.executebuiltin('SetProperty(%s,%s,home)' % (blur.PROPERTY, '1' if blur.installed() else ''))
+				except Exception as e:
+					refresh.log('pillow check: %s' % e, xbmc.LOGWARNING)
 			try:  # the settings page's Preferred language, and the language chips' code (ES, EN...)
 				from lumen import sublang
 				sublang.publish()
-				if xbmc.getCondVisibility('Window.IsActive(skinsettings)'):  # Settings > Subtitles > Subtitle sites
-					from lumen import subsites
+				if config.in_front(config.SETTINGS_WINDOW):  # Settings > Subtitles: the subtitle sites, and Kodi's values
+					from lumen import subsites, subsstyle
 					subsites.publish()
-				if xbmc.getCondVisibility('Window.IsActive(skinsettings)'):  # Settings > Subtitles shows Kodi's values
-					from lumen import subsstyle
 					subsstyle.publish()
 			except Exception as e:
 				refresh.log('subtitle settings not published: %s' % e, xbmc.LOGWARNING)
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
-				if now >= self.continue_due:
+				if first:  # every row, in the order Home shows them
+					first = False
+					self.continue_due = lists_due = self.attempt(lambda: refresh.refresh(None), now, CONTINUE_EVERY)
+				elif now >= self.continue_due:
 					self.continue_due = self.attempt(lambda: refresh.refresh(
 						refresh.personal_keys(), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
 				elif now >= lists_due:
@@ -436,6 +457,15 @@ class Service(xbmc.Monitor):
 						lists, sources.RESERVE_LISTS, max_age=every - 600), now, every)
 				elif now >= renew_due:
 					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
+				elif now >= sweep_due:
+					sweep_due = now + 24 * 3600
+					try:
+						refresh.sweep()
+					except Exception as e:
+						refresh.log('old files: %s' % e, xbmc.LOGWARNING)
+				else:
+					self.retry_rows(now)
+			net.close_idle()
 			if now >= patch_due:
 				patch_due = now + POV_PATCH_EVERY
 				try:
@@ -447,9 +477,7 @@ class Service(xbmc.Monitor):
 			if signature != self.dl_signature:  # a download finished / started / was deleted: badges
 				if self.dl_signature is not None:
 					refresh.publish()
-					# the show page's episode badges, unless the user is browsing that list (a reload moves the cursor)
-					if not xbmc.getCondVisibility('Window.IsActive(1150) + Control.HasFocus(1152)'):
-						xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (now * 10))
+					xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (now * 10))  # the show page's episodes
 				self.dl_signature = signature
 			from lumen import downloads
 			dl_on = downloads.enabled()
@@ -529,6 +557,16 @@ class Service(xbmc.Monitor):
 	def renew(self):
 		token = refresh.tokens()[0]
 		return tracking.renew(token, refresh.log) if token else None
+
+	def retry_rows(self, now):
+		"""The rows that could not be fetched, again before their next turn."""
+		if not refresh.FAILED:
+			self.retry = None
+		elif not self.retry:
+			self.retry = (now + RETRY_ROWS, RETRY_ROWS)
+		elif now >= self.retry[0]:
+			wait = min(2 * self.retry[1], config.lists_every())
+			self.retry = (self.attempt(lambda: refresh.refresh(list(refresh.FAILED), sources.RESERVE_LISTS), now, wait), wait)
 
 	def attempt(self, job, now, every):
 		"""Run a scheduled MDBList job; returns when it is next due."""

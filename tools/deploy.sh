@@ -23,7 +23,7 @@ for ADDON in "$@"; do
 	# the skin's PNGs that its Textures.xbt holds stay behind: Kodi reads them from the bundle (tools/packed.py)
 	SKIP=()
 	[ "$ADDON" = skin.lumen ] && while read -r P; do SKIP+=(--exclude="skin.lumen/$P"); done < <(python3 tools/packed.py)
-	tar --exclude=__pycache__ "${SKIP[@]}" -czf - "$ADDON" | ssh_ "set -e; A=/storage/.kodi/addons; L=\$(wc -l < ~/.kodi/temp/kodi.log)
+	tar --exclude=__pycache__ --exclude=.ruff_cache "${SKIP[@]}" -czf - "$ADDON" | ssh_ "set -e; A=/storage/.kodi/addons; L=\$(wc -l < ~/.kodi/temp/kodi.log)
 		rm -rf \$A/.$ADDON.new \$A/.$ADDON.old; mkdir \$A/.$ADDON.new; tar -xzf - -C \$A/.$ADDON.new
 		[ -d \$A/$ADDON ] && mv \$A/$ADDON \$A/.$ADDON.old; mv \$A/.$ADDON.new/$ADDON \$A/$ADDON
 		rm -rf \$A/.$ADDON.new \$A/.$ADDON.old; touch \$A/$ADDON/addon.xml; echo \$L > /tmp/.lumen-deploy-line"

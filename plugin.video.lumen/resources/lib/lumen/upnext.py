@@ -78,19 +78,18 @@ def pov_skip_sync():
 	from lumen import paths
 	marker = paths.state('pov_skip_switched_off')
 	try:
-		pov = xbmcaddon.Addon('plugin.video.pov')
+		on = config.pov_setting('skip_intro.enable') == 'true'
 	except RuntimeError:  # POV not installed
 		return
-	on = pov.getSetting('skip_intro.enable') == 'true'
 	if config.lumen_skin() and skip_enabled():
 		if on:
-			pov.setSetting('skip_intro.enable', 'false')
+			xbmcaddon.Addon('plugin.video.pov').setSetting('skip_intro.enable', 'false')
 			with open(marker, 'w') as f:
 				f.write('1')
 			log("POV's Skip Intro switched off (Lumen's is on)")
 	elif os.path.exists(marker):
 		if not on:
-			pov.setSetting('skip_intro.enable', 'true')
+			xbmcaddon.Addon('plugin.video.pov').setSetting('skip_intro.enable', 'true')
 			log("POV's Skip Intro switched back on (Lumen's is not in use)")
 		os.remove(marker)
 

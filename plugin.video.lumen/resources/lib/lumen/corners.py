@@ -16,6 +16,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from lumen import config
 from lumen.lang import t
 
 SHAPES = ('round', 'soft', 'square')
@@ -66,7 +67,7 @@ def overall():
 
 
 def custom():
-	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % CUSTOM_ON)
+	return config.skin_bool(CUSTOM_ON)
 
 
 def section(key):
@@ -130,23 +131,20 @@ def build(shapes, name):
 	_write(os.path.join(media, name + '.xbt'), picks)
 
 
-FONT_SETS = ('Default', 'Arial')  # skin.lumen/xml/Font.xml
-
-
 def _setting(name):
 	return (_rpc('Settings.GetSettingValue', setting=name) or {}).get('value')
 
 
 def _set_theme(value):
 	"""When the theme changes, Kodi gives the colours and font settings the theme's name too (a theme is meant to come
-	with a colour file and a font set of that name). Lumen's themes only hold textures, so both are put back: the
-	user's font set stays (Arial included), and Kodi never looks for a 'Soft' or 'Square' font set."""
-	font = _setting('lookandfeel.font')
-	font = font if font in FONT_SETS else 'Default'
+	with a colour file and a font set of that name), and reloads the skin for every such setting that is changed: only
+	Arial is put back. Lumen's themes only hold textures, and with a name it doesn't find Kodi uses the skin's own
+	colours and its first font set."""
+	font, here = _setting('lookandfeel.font'), config.place()
+	config.come_back(here)  # Kodi reloads the skin: Lumen settings comes back on this row
 	_rpc('Settings.SetSettingValue', setting='lookandfeel.skintheme', value=value)
-	if _setting('lookandfeel.skincolors') != 'SKINDEFAULT':
-		_rpc('Settings.SetSettingValue', setting='lookandfeel.skincolors', value='SKINDEFAULT')
-	if _setting('lookandfeel.font') != font:
+	if font in config.FONTS[1:]:
+		config.come_back(here)
 		_rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=font)
 
 
@@ -161,8 +159,6 @@ def apply(change=None):
 		target = CUSTOM[1] if now == CUSTOM[0] else CUSTOM[0]
 		build(shapes, target)
 	if target != now:
-		from lumen import config
-		config.remember_place()  # Kodi reloads the skin: Lumen settings comes back on this row
 		_set_theme(target)
 	for name in CUSTOM:  # the one Kodi no longer uses
 		path = os.path.join(_media(), name + '.xbt')

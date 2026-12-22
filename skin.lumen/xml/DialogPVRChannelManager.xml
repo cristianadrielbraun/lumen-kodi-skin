@@ -58,7 +58,7 @@
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Property(Name)]</label>
-					<visible>!!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+					<visible>!!ListItem.Property(ActiveChannel)</visible>
 				</control>
 				<control type="label">
 					<left>172</left>
@@ -70,7 +70,7 @@
 					<selectedcolor>lumen_disabled</selectedcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Property(Name)]</label>
-					<visible>!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+					<visible>!ListItem.Property(ActiveChannel)</visible>
 				</control>
 				<control type="label">
 					<left>172</left>
@@ -89,7 +89,7 @@
 					<width>32</width>
 					<height>32</height>
 					<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
-					<visible>String.IsEqual(ListItem.Property(ParentalLocked),true)</visible>
+					<visible>ListItem.Property(ParentalLocked)</visible>
 				</control>
 			</itemlayout>
 			<focusedlayout height="88" width="960">
@@ -133,7 +133,7 @@
 						<selectedcolor>lumen_focus_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+						<visible>!!ListItem.Property(ActiveChannel)</visible>
 					</control>
 					<control type="label">
 						<left>172</left>
@@ -145,7 +145,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+						<visible>!ListItem.Property(ActiveChannel)</visible>
 					</control>
 					<control type="label">
 						<left>172</left>
@@ -164,7 +164,7 @@
 						<width>32</width>
 						<height>32</height>
 						<texture colordiffuse="lumen_focus_text">lumen/osd_lock.png</texture>
-						<visible>String.IsEqual(ListItem.Property(ParentalLocked),true)</visible>
+						<visible>ListItem.Property(ParentalLocked)</visible>
 					</control>
 				</control>
 				<control type="group">
@@ -199,7 +199,7 @@
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+						<visible>!!ListItem.Property(ActiveChannel)</visible>
 					</control>
 					<control type="label">
 						<left>172</left>
@@ -211,7 +211,7 @@
 						<selectedcolor>lumen_disabled</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!String.IsEqual(ListItem.Property(ActiveChannel),true)</visible>
+						<visible>!ListItem.Property(ActiveChannel)</visible>
 					</control>
 					<control type="label">
 						<left>172</left>
@@ -230,7 +230,7 @@
 						<width>32</width>
 						<height>32</height>
 						<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
-						<visible>String.IsEqual(ListItem.Property(ParentalLocked),true)</visible>
+						<visible>ListItem.Property(ParentalLocked)</visible>
 					</control>
 				</control>
 			</focusedlayout>

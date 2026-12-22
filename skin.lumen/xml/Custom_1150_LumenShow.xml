@@ -9,17 +9,12 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 	<defaultcontrol always="true">1160</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
+	<include>L_PageFade</include>
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
-		</control>
+		<control type="group">  <!-- the whole page -->
+		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
+		<include>L_ShadedPage</include>
 		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
-		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
-		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
 
 		<!-- Show details (while not browsing episodes) -->
 		<control type="group">
@@ -90,26 +85,8 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
 				<include>L_FadeVisible</include>
 			</control>
-			<control type="textbox">
-				<top>380</top>
-				<width>900</width>
-				<height>98</height>
-				<font>L_Plot</font>
-				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
-				<visible>String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
-			</control>
-			<control type="textbox">
-				<top>418</top>
-				<width>900</width>
-				<height>66</height>
-				<font>L_Plot</font>
-				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.show.plot)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
-			</control>
+			<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+			<include content="L_PlotText"><param name="top" value="418" /><param name="lines" value="62" /><param name="height" value="69" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="!String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
 		</control>
 
 		<!-- Episode details (while browsing episodes) -->
@@ -137,7 +114,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<width>1300</width>
 				<height>60</height>
 				<font>L_Search</font>
-				<label>$LOCALIZE[31831]$INFO[Container(1152).ListItem.Season] · $LOCALIZE[31832]$INFO[Container(1152).ListItem.Episode]   $INFO[Container(1152).ListItem.Title]</label>
+				<label>$LOCALIZE[31831]$INFO[Container(1152).ListItem.Property(season)] · $LOCALIZE[31832]$INFO[Container(1152).ListItem.Property(episode)]   $INFO[Container(1152).ListItem.Property(title)]</label>
 			</control>
 			<control type="label">
 				<top>332</top>
@@ -145,17 +122,9 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Premiered,,  •  ]$INFO[Container(1152).ListItem.Duration(mins),, $LOCALIZE[31810]  •  ]$INFO[Container(1152).ListItem.Rating,TMDb ,]</label>
+				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Property(premiered),,  •  ]$INFO[Container(1152).ListItem.Property(mins),, $LOCALIZE[31810]  •  ]$INFO[Container(1152).ListItem.Property(rating),TMDb ,]</label>
 			</control>
-			<control type="textbox">
-				<top>380</top>
-				<width>900</width>
-				<height>98</height>
-				<font>L_Plot</font>
-				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$VAR[L_EpisodePlot]</label>
-			</control>
+			<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$VAR[L_EpisodePlot]" /><param name="scrolled" value="$VAR[L_EpisodePlotScrolled]" /></include>
 		</control>
 
 		<control type="group" id="1169">  <!-- the page's controls: L_NavBack's sink -->
@@ -197,7 +166,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
+					<onclick>$VAR[L_Run]action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<!-- My List (the MDBList watchlist) -->
@@ -213,7 +182,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>RunPlugin(plugin://plugin.video.lumen/?action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<onclick>$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 			</control>
@@ -230,7 +199,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<orientation>horizontal</orientation>
 				<itemlayout width="1" height="1" />
 				<focusedlayout width="1" height="1" />
-				<content target="videos">plugin://plugin.video.lumen/?action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
+				<content target="videos">$VAR[L_Call]action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
 			</control>
 			<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
 			<control type="label">
@@ -263,7 +232,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(0).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(0).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(0).Property(label2) + !Container(1151).ListItemAbsolute(0).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(0).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -280,7 +249,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(0).Label) + String.IsEqual(Container(1151).ListItemAbsolute(0).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1402) | Control.HasFocus(1401)]</visible>
+					<visible>Container(1151).ListItemAbsolute(0).Property(label2) + Container(1151).ListItemAbsolute(0).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1402) | Control.HasFocus(1401)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(0).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -297,7 +266,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(0).Label) + String.IsEqual(Container(1151).ListItemAbsolute(0).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1402) + !Control.HasFocus(1401)</visible>
+					<visible>Container(1151).ListItemAbsolute(0).Property(label2) + Container(1151).ListItemAbsolute(0).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1402) + !Control.HasFocus(1401)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(0).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -314,7 +283,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(1).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(1).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(1).Property(label2) + !Container(1151).ListItemAbsolute(1).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(1).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -331,7 +300,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(1).Label) + String.IsEqual(Container(1151).ListItemAbsolute(1).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1405) | Control.HasFocus(1404)]</visible>
+					<visible>Container(1151).ListItemAbsolute(1).Property(label2) + Container(1151).ListItemAbsolute(1).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1405) | Control.HasFocus(1404)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(1).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -348,7 +317,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(1).Label) + String.IsEqual(Container(1151).ListItemAbsolute(1).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1405) + !Control.HasFocus(1404)</visible>
+					<visible>Container(1151).ListItemAbsolute(1).Property(label2) + Container(1151).ListItemAbsolute(1).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1405) + !Control.HasFocus(1404)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(1).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -365,7 +334,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(2).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(2).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(2).Property(label2) + !Container(1151).ListItemAbsolute(2).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(2).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -382,7 +351,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(2).Label) + String.IsEqual(Container(1151).ListItemAbsolute(2).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1408) | Control.HasFocus(1407)]</visible>
+					<visible>Container(1151).ListItemAbsolute(2).Property(label2) + Container(1151).ListItemAbsolute(2).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1408) | Control.HasFocus(1407)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(2).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -399,7 +368,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(2).Label) + String.IsEqual(Container(1151).ListItemAbsolute(2).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1408) + !Control.HasFocus(1407)</visible>
+					<visible>Container(1151).ListItemAbsolute(2).Property(label2) + Container(1151).ListItemAbsolute(2).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1408) + !Control.HasFocus(1407)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(2).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -416,7 +385,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(3).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(3).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(3).Property(label2) + !Container(1151).ListItemAbsolute(3).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(3).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -433,7 +402,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(3).Label) + String.IsEqual(Container(1151).ListItemAbsolute(3).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1411) | Control.HasFocus(1410)]</visible>
+					<visible>Container(1151).ListItemAbsolute(3).Property(label2) + Container(1151).ListItemAbsolute(3).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1411) | Control.HasFocus(1410)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(3).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -450,7 +419,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(3).Label) + String.IsEqual(Container(1151).ListItemAbsolute(3).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1411) + !Control.HasFocus(1410)</visible>
+					<visible>Container(1151).ListItemAbsolute(3).Property(label2) + Container(1151).ListItemAbsolute(3).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1411) + !Control.HasFocus(1410)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(3).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -467,7 +436,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(4).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(4).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(4).Property(label2) + !Container(1151).ListItemAbsolute(4).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(4).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -484,7 +453,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(4).Label) + String.IsEqual(Container(1151).ListItemAbsolute(4).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1414) | Control.HasFocus(1413)]</visible>
+					<visible>Container(1151).ListItemAbsolute(4).Property(label2) + Container(1151).ListItemAbsolute(4).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1414) | Control.HasFocus(1413)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(4).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -501,7 +470,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(4).Label) + String.IsEqual(Container(1151).ListItemAbsolute(4).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1414) + !Control.HasFocus(1413)</visible>
+					<visible>Container(1151).ListItemAbsolute(4).Property(label2) + Container(1151).ListItemAbsolute(4).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1414) + !Control.HasFocus(1413)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(4).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -518,7 +487,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(5).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(5).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(5).Property(label2) + !Container(1151).ListItemAbsolute(5).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(5).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -535,7 +504,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(5).Label) + String.IsEqual(Container(1151).ListItemAbsolute(5).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1417) | Control.HasFocus(1416)]</visible>
+					<visible>Container(1151).ListItemAbsolute(5).Property(label2) + Container(1151).ListItemAbsolute(5).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1417) | Control.HasFocus(1416)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(5).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -552,7 +521,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(5).Label) + String.IsEqual(Container(1151).ListItemAbsolute(5).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1417) + !Control.HasFocus(1416)</visible>
+					<visible>Container(1151).ListItemAbsolute(5).Property(label2) + Container(1151).ListItemAbsolute(5).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1417) + !Control.HasFocus(1416)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(5).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -569,7 +538,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(6).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(6).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(6).Property(label2) + !Container(1151).ListItemAbsolute(6).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(6).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -586,7 +555,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(6).Label) + String.IsEqual(Container(1151).ListItemAbsolute(6).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1420) | Control.HasFocus(1419)]</visible>
+					<visible>Container(1151).ListItemAbsolute(6).Property(label2) + Container(1151).ListItemAbsolute(6).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1420) | Control.HasFocus(1419)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(6).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -603,7 +572,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(6).Label) + String.IsEqual(Container(1151).ListItemAbsolute(6).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1420) + !Control.HasFocus(1419)</visible>
+					<visible>Container(1151).ListItemAbsolute(6).Property(label2) + Container(1151).ListItemAbsolute(6).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1420) + !Control.HasFocus(1419)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(6).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -620,7 +589,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(7).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(7).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(7).Property(label2) + !Container(1151).ListItemAbsolute(7).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(7).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -637,7 +606,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(7).Label) + String.IsEqual(Container(1151).ListItemAbsolute(7).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1423) | Control.HasFocus(1422)]</visible>
+					<visible>Container(1151).ListItemAbsolute(7).Property(label2) + Container(1151).ListItemAbsolute(7).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1423) | Control.HasFocus(1422)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(7).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -654,7 +623,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(7).Label) + String.IsEqual(Container(1151).ListItemAbsolute(7).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1423) + !Control.HasFocus(1422)</visible>
+					<visible>Container(1151).ListItemAbsolute(7).Property(label2) + Container(1151).ListItemAbsolute(7).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1423) + !Control.HasFocus(1422)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(7).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -671,7 +640,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(8).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(8).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(8).Property(label2) + !Container(1151).ListItemAbsolute(8).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(8).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -688,7 +657,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(8).Label) + String.IsEqual(Container(1151).ListItemAbsolute(8).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1426) | Control.HasFocus(1425)]</visible>
+					<visible>Container(1151).ListItemAbsolute(8).Property(label2) + Container(1151).ListItemAbsolute(8).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1426) | Control.HasFocus(1425)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(8).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -705,7 +674,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(8).Label) + String.IsEqual(Container(1151).ListItemAbsolute(8).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1426) + !Control.HasFocus(1425)</visible>
+					<visible>Container(1151).ListItemAbsolute(8).Property(label2) + Container(1151).ListItemAbsolute(8).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1426) + !Control.HasFocus(1425)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(8).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -722,7 +691,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(9).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(9).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(9).Property(label2) + !Container(1151).ListItemAbsolute(9).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(9).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -739,7 +708,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(9).Label) + String.IsEqual(Container(1151).ListItemAbsolute(9).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1429) | Control.HasFocus(1428)]</visible>
+					<visible>Container(1151).ListItemAbsolute(9).Property(label2) + Container(1151).ListItemAbsolute(9).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1429) | Control.HasFocus(1428)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(9).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -756,7 +725,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(9).Label) + String.IsEqual(Container(1151).ListItemAbsolute(9).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1429) + !Control.HasFocus(1428)</visible>
+					<visible>Container(1151).ListItemAbsolute(9).Property(label2) + Container(1151).ListItemAbsolute(9).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1429) + !Control.HasFocus(1428)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(9).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -773,7 +742,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(10).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(10).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(10).Property(label2) + !Container(1151).ListItemAbsolute(10).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(10).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -790,7 +759,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(10).Label) + String.IsEqual(Container(1151).ListItemAbsolute(10).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1432) | Control.HasFocus(1431)]</visible>
+					<visible>Container(1151).ListItemAbsolute(10).Property(label2) + Container(1151).ListItemAbsolute(10).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1432) | Control.HasFocus(1431)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(10).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -807,7 +776,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(10).Label) + String.IsEqual(Container(1151).ListItemAbsolute(10).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1432) + !Control.HasFocus(1431)</visible>
+					<visible>Container(1151).ListItemAbsolute(10).Property(label2) + Container(1151).ListItemAbsolute(10).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1432) + !Control.HasFocus(1431)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(10).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -824,7 +793,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(11).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(11).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(11).Property(label2) + !Container(1151).ListItemAbsolute(11).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(11).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -841,7 +810,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(11).Label) + String.IsEqual(Container(1151).ListItemAbsolute(11).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1435) | Control.HasFocus(1434)]</visible>
+					<visible>Container(1151).ListItemAbsolute(11).Property(label2) + Container(1151).ListItemAbsolute(11).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1435) | Control.HasFocus(1434)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(11).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -858,7 +827,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(11).Label) + String.IsEqual(Container(1151).ListItemAbsolute(11).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1435) + !Control.HasFocus(1434)</visible>
+					<visible>Container(1151).ListItemAbsolute(11).Property(label2) + Container(1151).ListItemAbsolute(11).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1435) + !Control.HasFocus(1434)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(11).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -875,7 +844,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(12).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(12).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(12).Property(label2) + !Container(1151).ListItemAbsolute(12).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(12).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -892,7 +861,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(12).Label) + String.IsEqual(Container(1151).ListItemAbsolute(12).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1438) | Control.HasFocus(1437)]</visible>
+					<visible>Container(1151).ListItemAbsolute(12).Property(label2) + Container(1151).ListItemAbsolute(12).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1438) | Control.HasFocus(1437)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(12).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -909,7 +878,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(12).Label) + String.IsEqual(Container(1151).ListItemAbsolute(12).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1438) + !Control.HasFocus(1437)</visible>
+					<visible>Container(1151).ListItemAbsolute(12).Property(label2) + Container(1151).ListItemAbsolute(12).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1438) + !Control.HasFocus(1437)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(12).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -926,7 +895,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(13).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(13).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(13).Property(label2) + !Container(1151).ListItemAbsolute(13).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(13).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -943,7 +912,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(13).Label) + String.IsEqual(Container(1151).ListItemAbsolute(13).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1441) | Control.HasFocus(1440)]</visible>
+					<visible>Container(1151).ListItemAbsolute(13).Property(label2) + Container(1151).ListItemAbsolute(13).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1441) | Control.HasFocus(1440)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(13).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -960,7 +929,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(13).Label) + String.IsEqual(Container(1151).ListItemAbsolute(13).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1441) + !Control.HasFocus(1440)</visible>
+					<visible>Container(1151).ListItemAbsolute(13).Property(label2) + Container(1151).ListItemAbsolute(13).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1441) + !Control.HasFocus(1440)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(13).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -977,7 +946,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(14).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(14).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(14).Property(label2) + !Container(1151).ListItemAbsolute(14).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(14).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -994,7 +963,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(14).Label) + String.IsEqual(Container(1151).ListItemAbsolute(14).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1444) | Control.HasFocus(1443)]</visible>
+					<visible>Container(1151).ListItemAbsolute(14).Property(label2) + Container(1151).ListItemAbsolute(14).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1444) | Control.HasFocus(1443)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(14).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1011,7 +980,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(14).Label) + String.IsEqual(Container(1151).ListItemAbsolute(14).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1444) + !Control.HasFocus(1443)</visible>
+					<visible>Container(1151).ListItemAbsolute(14).Property(label2) + Container(1151).ListItemAbsolute(14).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1444) + !Control.HasFocus(1443)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(14).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1028,7 +997,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(15).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(15).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(15).Property(label2) + !Container(1151).ListItemAbsolute(15).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(15).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1045,7 +1014,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(15).Label) + String.IsEqual(Container(1151).ListItemAbsolute(15).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1447) | Control.HasFocus(1446)]</visible>
+					<visible>Container(1151).ListItemAbsolute(15).Property(label2) + Container(1151).ListItemAbsolute(15).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1447) | Control.HasFocus(1446)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(15).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1062,7 +1031,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(15).Label) + String.IsEqual(Container(1151).ListItemAbsolute(15).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1447) + !Control.HasFocus(1446)</visible>
+					<visible>Container(1151).ListItemAbsolute(15).Property(label2) + Container(1151).ListItemAbsolute(15).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1447) + !Control.HasFocus(1446)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(15).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1079,7 +1048,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(16).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(16).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(16).Property(label2) + !Container(1151).ListItemAbsolute(16).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(16).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1096,7 +1065,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(16).Label) + String.IsEqual(Container(1151).ListItemAbsolute(16).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1450) | Control.HasFocus(1449)]</visible>
+					<visible>Container(1151).ListItemAbsolute(16).Property(label2) + Container(1151).ListItemAbsolute(16).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1450) | Control.HasFocus(1449)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(16).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1113,7 +1082,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(16).Label) + String.IsEqual(Container(1151).ListItemAbsolute(16).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1450) + !Control.HasFocus(1449)</visible>
+					<visible>Container(1151).ListItemAbsolute(16).Property(label2) + Container(1151).ListItemAbsolute(16).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1450) + !Control.HasFocus(1449)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(16).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1130,7 +1099,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(17).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(17).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(17).Property(label2) + !Container(1151).ListItemAbsolute(17).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(17).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1147,7 +1116,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(17).Label) + String.IsEqual(Container(1151).ListItemAbsolute(17).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1453) | Control.HasFocus(1452)]</visible>
+					<visible>Container(1151).ListItemAbsolute(17).Property(label2) + Container(1151).ListItemAbsolute(17).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1453) | Control.HasFocus(1452)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(17).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1164,7 +1133,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(17).Label) + String.IsEqual(Container(1151).ListItemAbsolute(17).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1453) + !Control.HasFocus(1452)</visible>
+					<visible>Container(1151).ListItemAbsolute(17).Property(label2) + Container(1151).ListItemAbsolute(17).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1453) + !Control.HasFocus(1452)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(17).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1181,7 +1150,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(18).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(18).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(18).Property(label2) + !Container(1151).ListItemAbsolute(18).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(18).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1198,7 +1167,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(18).Label) + String.IsEqual(Container(1151).ListItemAbsolute(18).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1456) | Control.HasFocus(1455)]</visible>
+					<visible>Container(1151).ListItemAbsolute(18).Property(label2) + Container(1151).ListItemAbsolute(18).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1456) | Control.HasFocus(1455)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(18).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1215,7 +1184,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(18).Label) + String.IsEqual(Container(1151).ListItemAbsolute(18).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1456) + !Control.HasFocus(1455)</visible>
+					<visible>Container(1151).ListItemAbsolute(18).Property(label2) + Container(1151).ListItemAbsolute(18).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1456) + !Control.HasFocus(1455)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(18).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1232,7 +1201,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(19).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(19).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(19).Property(label2) + !Container(1151).ListItemAbsolute(19).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(19).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1249,7 +1218,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(19).Label) + String.IsEqual(Container(1151).ListItemAbsolute(19).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1459) | Control.HasFocus(1458)]</visible>
+					<visible>Container(1151).ListItemAbsolute(19).Property(label2) + Container(1151).ListItemAbsolute(19).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1459) | Control.HasFocus(1458)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(19).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1266,7 +1235,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(19).Label) + String.IsEqual(Container(1151).ListItemAbsolute(19).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1459) + !Control.HasFocus(1458)</visible>
+					<visible>Container(1151).ListItemAbsolute(19).Property(label2) + Container(1151).ListItemAbsolute(19).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1459) + !Control.HasFocus(1458)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(19).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1283,7 +1252,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(20).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(20).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(20).Property(label2) + !Container(1151).ListItemAbsolute(20).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(20).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1300,7 +1269,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(20).Label) + String.IsEqual(Container(1151).ListItemAbsolute(20).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1462) | Control.HasFocus(1461)]</visible>
+					<visible>Container(1151).ListItemAbsolute(20).Property(label2) + Container(1151).ListItemAbsolute(20).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1462) | Control.HasFocus(1461)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(20).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1317,7 +1286,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(20).Label) + String.IsEqual(Container(1151).ListItemAbsolute(20).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1462) + !Control.HasFocus(1461)</visible>
+					<visible>Container(1151).ListItemAbsolute(20).Property(label2) + Container(1151).ListItemAbsolute(20).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1462) + !Control.HasFocus(1461)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(20).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1334,7 +1303,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(21).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(21).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(21).Property(label2) + !Container(1151).ListItemAbsolute(21).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(21).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1351,7 +1320,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(21).Label) + String.IsEqual(Container(1151).ListItemAbsolute(21).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1465) | Control.HasFocus(1464)]</visible>
+					<visible>Container(1151).ListItemAbsolute(21).Property(label2) + Container(1151).ListItemAbsolute(21).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1465) | Control.HasFocus(1464)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(21).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1368,7 +1337,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(21).Label) + String.IsEqual(Container(1151).ListItemAbsolute(21).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1465) + !Control.HasFocus(1464)</visible>
+					<visible>Container(1151).ListItemAbsolute(21).Property(label2) + Container(1151).ListItemAbsolute(21).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1465) + !Control.HasFocus(1464)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(21).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1385,7 +1354,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(22).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(22).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(22).Property(label2) + !Container(1151).ListItemAbsolute(22).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(22).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1402,7 +1371,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(22).Label) + String.IsEqual(Container(1151).ListItemAbsolute(22).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1468) | Control.HasFocus(1467)]</visible>
+					<visible>Container(1151).ListItemAbsolute(22).Property(label2) + Container(1151).ListItemAbsolute(22).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1468) | Control.HasFocus(1467)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(22).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1419,7 +1388,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(22).Label) + String.IsEqual(Container(1151).ListItemAbsolute(22).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1468) + !Control.HasFocus(1467)</visible>
+					<visible>Container(1151).ListItemAbsolute(22).Property(label2) + Container(1151).ListItemAbsolute(22).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1468) + !Control.HasFocus(1467)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(22).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1436,7 +1405,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(23).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(23).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(23).Property(label2) + !Container(1151).ListItemAbsolute(23).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(23).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1453,7 +1422,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(23).Label) + String.IsEqual(Container(1151).ListItemAbsolute(23).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1471) | Control.HasFocus(1470)]</visible>
+					<visible>Container(1151).ListItemAbsolute(23).Property(label2) + Container(1151).ListItemAbsolute(23).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1471) | Control.HasFocus(1470)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(23).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1470,7 +1439,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(23).Label) + String.IsEqual(Container(1151).ListItemAbsolute(23).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1471) + !Control.HasFocus(1470)</visible>
+					<visible>Container(1151).ListItemAbsolute(23).Property(label2) + Container(1151).ListItemAbsolute(23).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1471) + !Control.HasFocus(1470)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(23).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1487,7 +1456,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(24).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(24).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(24).Property(label2) + !Container(1151).ListItemAbsolute(24).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(24).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1504,7 +1473,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(24).Label) + String.IsEqual(Container(1151).ListItemAbsolute(24).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1474) | Control.HasFocus(1473)]</visible>
+					<visible>Container(1151).ListItemAbsolute(24).Property(label2) + Container(1151).ListItemAbsolute(24).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1474) | Control.HasFocus(1473)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(24).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1521,7 +1490,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(24).Label) + String.IsEqual(Container(1151).ListItemAbsolute(24).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1474) + !Control.HasFocus(1473)</visible>
+					<visible>Container(1151).ListItemAbsolute(24).Property(label2) + Container(1151).ListItemAbsolute(24).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1474) + !Control.HasFocus(1473)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(24).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1538,7 +1507,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(25).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(25).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(25).Property(label2) + !Container(1151).ListItemAbsolute(25).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(25).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1555,7 +1524,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(25).Label) + String.IsEqual(Container(1151).ListItemAbsolute(25).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1477) | Control.HasFocus(1476)]</visible>
+					<visible>Container(1151).ListItemAbsolute(25).Property(label2) + Container(1151).ListItemAbsolute(25).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1477) | Control.HasFocus(1476)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(25).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1572,7 +1541,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(25).Label) + String.IsEqual(Container(1151).ListItemAbsolute(25).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1477) + !Control.HasFocus(1476)</visible>
+					<visible>Container(1151).ListItemAbsolute(25).Property(label2) + Container(1151).ListItemAbsolute(25).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1477) + !Control.HasFocus(1476)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(25).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1589,7 +1558,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(26).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(26).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(26).Property(label2) + !Container(1151).ListItemAbsolute(26).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(26).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1606,7 +1575,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(26).Label) + String.IsEqual(Container(1151).ListItemAbsolute(26).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1480) | Control.HasFocus(1479)]</visible>
+					<visible>Container(1151).ListItemAbsolute(26).Property(label2) + Container(1151).ListItemAbsolute(26).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1480) | Control.HasFocus(1479)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(26).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1623,7 +1592,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(26).Label) + String.IsEqual(Container(1151).ListItemAbsolute(26).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1480) + !Control.HasFocus(1479)</visible>
+					<visible>Container(1151).ListItemAbsolute(26).Property(label2) + Container(1151).ListItemAbsolute(26).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1480) + !Control.HasFocus(1479)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(26).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1640,7 +1609,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(27).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(27).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(27).Property(label2) + !Container(1151).ListItemAbsolute(27).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(27).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1657,7 +1626,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(27).Label) + String.IsEqual(Container(1151).ListItemAbsolute(27).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1483) | Control.HasFocus(1482)]</visible>
+					<visible>Container(1151).ListItemAbsolute(27).Property(label2) + Container(1151).ListItemAbsolute(27).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1483) | Control.HasFocus(1482)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(27).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1674,7 +1643,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(27).Label) + String.IsEqual(Container(1151).ListItemAbsolute(27).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1483) + !Control.HasFocus(1482)</visible>
+					<visible>Container(1151).ListItemAbsolute(27).Property(label2) + Container(1151).ListItemAbsolute(27).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1483) + !Control.HasFocus(1482)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(27).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1691,7 +1660,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(28).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(28).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(28).Property(label2) + !Container(1151).ListItemAbsolute(28).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(28).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1708,7 +1677,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(28).Label) + String.IsEqual(Container(1151).ListItemAbsolute(28).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1486) | Control.HasFocus(1485)]</visible>
+					<visible>Container(1151).ListItemAbsolute(28).Property(label2) + Container(1151).ListItemAbsolute(28).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1486) | Control.HasFocus(1485)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(28).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1725,7 +1694,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(28).Label) + String.IsEqual(Container(1151).ListItemAbsolute(28).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1486) + !Control.HasFocus(1485)</visible>
+					<visible>Container(1151).ListItemAbsolute(28).Property(label2) + Container(1151).ListItemAbsolute(28).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1486) + !Control.HasFocus(1485)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(28).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1742,7 +1711,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(29).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(29).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(29).Property(label2) + !Container(1151).ListItemAbsolute(29).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(29).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1759,7 +1728,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(29).Label) + String.IsEqual(Container(1151).ListItemAbsolute(29).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1489) | Control.HasFocus(1488)]</visible>
+					<visible>Container(1151).ListItemAbsolute(29).Property(label2) + Container(1151).ListItemAbsolute(29).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1489) | Control.HasFocus(1488)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(29).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1776,7 +1745,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(29).Label) + String.IsEqual(Container(1151).ListItemAbsolute(29).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1489) + !Control.HasFocus(1488)</visible>
+					<visible>Container(1151).ListItemAbsolute(29).Property(label2) + Container(1151).ListItemAbsolute(29).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1489) + !Control.HasFocus(1488)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(29).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1793,7 +1762,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(30).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(30).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(30).Property(label2) + !Container(1151).ListItemAbsolute(30).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(30).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1810,7 +1779,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(30).Label) + String.IsEqual(Container(1151).ListItemAbsolute(30).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1492) | Control.HasFocus(1491)]</visible>
+					<visible>Container(1151).ListItemAbsolute(30).Property(label2) + Container(1151).ListItemAbsolute(30).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1492) | Control.HasFocus(1491)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(30).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1827,7 +1796,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(30).Label) + String.IsEqual(Container(1151).ListItemAbsolute(30).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1492) + !Control.HasFocus(1491)</visible>
+					<visible>Container(1151).ListItemAbsolute(30).Property(label2) + Container(1151).ListItemAbsolute(30).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1492) + !Control.HasFocus(1491)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(30).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1844,7 +1813,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(31).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(31).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(31).Property(label2) + !Container(1151).ListItemAbsolute(31).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(31).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1861,7 +1830,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(31).Label) + String.IsEqual(Container(1151).ListItemAbsolute(31).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1495) | Control.HasFocus(1494)]</visible>
+					<visible>Container(1151).ListItemAbsolute(31).Property(label2) + Container(1151).ListItemAbsolute(31).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1495) | Control.HasFocus(1494)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(31).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1878,7 +1847,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(31).Label) + String.IsEqual(Container(1151).ListItemAbsolute(31).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1495) + !Control.HasFocus(1494)</visible>
+					<visible>Container(1151).ListItemAbsolute(31).Property(label2) + Container(1151).ListItemAbsolute(31).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1495) + !Control.HasFocus(1494)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(31).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1895,7 +1864,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(32).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(32).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(32).Property(label2) + !Container(1151).ListItemAbsolute(32).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(32).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1912,7 +1881,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(32).Label) + String.IsEqual(Container(1151).ListItemAbsolute(32).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1498) | Control.HasFocus(1497)]</visible>
+					<visible>Container(1151).ListItemAbsolute(32).Property(label2) + Container(1151).ListItemAbsolute(32).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1498) | Control.HasFocus(1497)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(32).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1929,7 +1898,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(32).Label) + String.IsEqual(Container(1151).ListItemAbsolute(32).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1498) + !Control.HasFocus(1497)</visible>
+					<visible>Container(1151).ListItemAbsolute(32).Property(label2) + Container(1151).ListItemAbsolute(32).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1498) + !Control.HasFocus(1497)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(32).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1946,7 +1915,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(33).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(33).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(33).Property(label2) + !Container(1151).ListItemAbsolute(33).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(33).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1963,7 +1932,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(33).Label) + String.IsEqual(Container(1151).ListItemAbsolute(33).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1501) | Control.HasFocus(1500)]</visible>
+					<visible>Container(1151).ListItemAbsolute(33).Property(label2) + Container(1151).ListItemAbsolute(33).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1501) | Control.HasFocus(1500)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(33).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1980,7 +1949,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(33).Label) + String.IsEqual(Container(1151).ListItemAbsolute(33).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1501) + !Control.HasFocus(1500)</visible>
+					<visible>Container(1151).ListItemAbsolute(33).Property(label2) + Container(1151).ListItemAbsolute(33).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1501) + !Control.HasFocus(1500)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(33).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -1997,7 +1966,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(34).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(34).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(34).Property(label2) + !Container(1151).ListItemAbsolute(34).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(34).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2014,7 +1983,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(34).Label) + String.IsEqual(Container(1151).ListItemAbsolute(34).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1504) | Control.HasFocus(1503)]</visible>
+					<visible>Container(1151).ListItemAbsolute(34).Property(label2) + Container(1151).ListItemAbsolute(34).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1504) | Control.HasFocus(1503)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(34).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2031,7 +2000,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(34).Label) + String.IsEqual(Container(1151).ListItemAbsolute(34).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1504) + !Control.HasFocus(1503)</visible>
+					<visible>Container(1151).ListItemAbsolute(34).Property(label2) + Container(1151).ListItemAbsolute(34).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1504) + !Control.HasFocus(1503)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(34).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2048,7 +2017,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(35).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(35).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(35).Property(label2) + !Container(1151).ListItemAbsolute(35).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(35).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2065,7 +2034,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(35).Label) + String.IsEqual(Container(1151).ListItemAbsolute(35).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1507) | Control.HasFocus(1506)]</visible>
+					<visible>Container(1151).ListItemAbsolute(35).Property(label2) + Container(1151).ListItemAbsolute(35).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1507) | Control.HasFocus(1506)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(35).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2082,7 +2051,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(35).Label) + String.IsEqual(Container(1151).ListItemAbsolute(35).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1507) + !Control.HasFocus(1506)</visible>
+					<visible>Container(1151).ListItemAbsolute(35).Property(label2) + Container(1151).ListItemAbsolute(35).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1507) + !Control.HasFocus(1506)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(35).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2099,7 +2068,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(36).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(36).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(36).Property(label2) + !Container(1151).ListItemAbsolute(36).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(36).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2116,7 +2085,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(36).Label) + String.IsEqual(Container(1151).ListItemAbsolute(36).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1510) | Control.HasFocus(1509)]</visible>
+					<visible>Container(1151).ListItemAbsolute(36).Property(label2) + Container(1151).ListItemAbsolute(36).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1510) | Control.HasFocus(1509)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(36).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2133,7 +2102,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(36).Label) + String.IsEqual(Container(1151).ListItemAbsolute(36).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1510) + !Control.HasFocus(1509)</visible>
+					<visible>Container(1151).ListItemAbsolute(36).Property(label2) + Container(1151).ListItemAbsolute(36).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1510) + !Control.HasFocus(1509)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(36).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2150,7 +2119,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(37).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(37).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(37).Property(label2) + !Container(1151).ListItemAbsolute(37).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(37).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2167,7 +2136,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(37).Label) + String.IsEqual(Container(1151).ListItemAbsolute(37).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1513) | Control.HasFocus(1512)]</visible>
+					<visible>Container(1151).ListItemAbsolute(37).Property(label2) + Container(1151).ListItemAbsolute(37).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1513) | Control.HasFocus(1512)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(37).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2184,7 +2153,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(37).Label) + String.IsEqual(Container(1151).ListItemAbsolute(37).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1513) + !Control.HasFocus(1512)</visible>
+					<visible>Container(1151).ListItemAbsolute(37).Property(label2) + Container(1151).ListItemAbsolute(37).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1513) + !Control.HasFocus(1512)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(37).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2201,7 +2170,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(38).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(38).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(38).Property(label2) + !Container(1151).ListItemAbsolute(38).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(38).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2218,7 +2187,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(38).Label) + String.IsEqual(Container(1151).ListItemAbsolute(38).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1516) | Control.HasFocus(1515)]</visible>
+					<visible>Container(1151).ListItemAbsolute(38).Property(label2) + Container(1151).ListItemAbsolute(38).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1516) | Control.HasFocus(1515)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(38).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2235,7 +2204,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(38).Label) + String.IsEqual(Container(1151).ListItemAbsolute(38).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1516) + !Control.HasFocus(1515)</visible>
+					<visible>Container(1151).ListItemAbsolute(38).Property(label2) + Container(1151).ListItemAbsolute(38).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1516) + !Control.HasFocus(1515)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(38).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2252,7 +2221,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(39).Label) + !String.IsEqual(Container(1151).ListItemAbsolute(39).Property(complete),true)</visible>
+					<visible>Container(1151).ListItemAbsolute(39).Property(label2) + !Container(1151).ListItemAbsolute(39).Property(complete)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(39).Label]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2269,7 +2238,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(39).Label) + String.IsEqual(Container(1151).ListItemAbsolute(39).Property(complete),true) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1519) | Control.HasFocus(1518)]</visible>
+					<visible>Container(1151).ListItemAbsolute(39).Property(label2) + Container(1151).ListItemAbsolute(39).Property(complete) + [!String.IsEqual(Window(Home).Property(lumen.show.season_btn),1519) | Control.HasFocus(1518)]</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(39).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2286,7 +2255,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>  <!-- Back through Lumen's page history -->
 					<width>auto</width>
 					<height>64</height>
-					<visible>!String.IsEmpty(Container(1151).ListItemAbsolute(39).Label) + String.IsEqual(Container(1151).ListItemAbsolute(39).Property(complete),true) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1519) + !Control.HasFocus(1518)</visible>
+					<visible>Container(1151).ListItemAbsolute(39).Property(label2) + Container(1151).ListItemAbsolute(39).Property(complete) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1519) + !Control.HasFocus(1518)</visible>
 					<label>$INFO[Container(1151).ListItemAbsolute(39).Label][COLOR 00FFFFFF]__[/COLOR]</label>
 					<font>L_Menu</font>
 					<textcolor>DDFFFFFF</textcolor>
@@ -2315,31 +2284,31 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<include content="L_Scroll"><param name="time" value="300" /></include>
 				<preloaditems>2</preloaditems>
 				<onup>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</onup>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_label,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_state,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_path,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_id,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.rating,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
-				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Season,Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Episode,Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_label,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_label,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.subs_state,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_path,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_id,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.runtime,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.rating,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
 				<onclick>SetProperty(lumen.ep.path,$ESCINFO[Container(1152).ListItem.FileNameAndPath],home)</onclick>
-				<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Season],home)</onclick>
-				<onclick>SetProperty(lumen.ep.number,$INFO[Container(1152).ListItem.Episode],home)</onclick>
-				<onclick>SetProperty(lumen.ep.code,S$INFO[Container(1152).ListItem.Season] · E$INFO[Container(1152).ListItem.Episode],home)</onclick>
-				<onclick>SetProperty(lumen.ep.title,$ESCINFO[Container(1152).ListItem.Title],home)</onclick>
-				<onclick>SetProperty(lumen.ep.plot,$ESCINFO[Container(1152).ListItem.Plot],home)</onclick>
+				<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Property(season)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.number,$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.code,S$INFO[Container(1152).ListItem.Property(season)] · E$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.title,$ESCINFO[Container(1152).ListItem.Property(title)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.plot,$ESCINFO[Container(1152).ListItem.Property(plot)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.from_show,1,home)</onclick>
-				<onclick>SetProperty(lumen.ep.still,$ESCINFO[Container(1152).ListItem.Art(thumb)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.still,$ESCINFO[Container(1152).ListItem.Property(thumb)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.spoiler,$INFO[Container(1152).ListItem.Property(spoiler)],home)</onclick>
-				<onclick condition="Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
-				<onclick condition="!Integer.IsGreater(Container(1152).ListItem.PercentPlayed,0)">SetProperty(lumen.ep.verb,Play,home)</onclick>
-				<onclick>SetProperty(lumen.ep.key,$INFO[Container(1152).ListItem.Property(tmdb_id)]_$INFO[Container(1152).ListItem.Season]_$INFO[Container(1152).ListItem.Episode],home)</onclick>
+				<onclick condition="Container(1152).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
+				<onclick condition="!Container(1152).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Play,home)</onclick>
+				<onclick>SetProperty(lumen.ep.key,$INFO[Container(1152).ListItem.Property(tmdb_id)]_$INFO[Container(1152).ListItem.Property(season)]_$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
 				<onclick>ActivateWindow(1155)</onclick>
 				<itemlayout width="428" height="310">
 					<control type="group">
@@ -2365,8 +2334,9 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 						</control>
 					</control>
 				</focusedlayout>
-				<content target="videos">plugin://plugin.video.lumen/?action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.eps_rev),&amp;dl=,]</content>
+				<content target="videos">$VAR[L_EpisodesPath]</content>
 			</control>
+		</control>
 		</control>
 	</controls>
 </window>

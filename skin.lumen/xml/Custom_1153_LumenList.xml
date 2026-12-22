@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 Lumen full-list page. Opened by the "See all" card at the end of a home row: the card's onclick stores the row's
-title and the plugin path (action=list, up to 200 titles) in Window(Home).Property(lumen.list.*).
+title and what to ask the add-on for (action=list, up to 200 titles) in Window(Home).Property(lumen.list.*).
 Same layout as the home rows: hero text and backdrop on top, one row of posters at the bottom. Ids: 1170 posters.
 -->
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
 	<onload>ClearProperty(lumen.nav,home)</onload>  <!-- the info pages were left: their history goes (plugin.video.lumen lumen/nav.py) -->
-	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
+	<onload>Skin.TimerStart(lumen_let_go)</onload>  <!-- the OK that opened this page, still held, is not a long press on its first card -->
+	<include>L_PageFade</include>
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
-		</control>
-		<include content="L_Backdrop"><param name="id" value="1170" /><param name="visible" value="true" /></include>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
-		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
-		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
-		<include content="L_HeroText"><param name="id" value="1170" /><param name="visible" value="true" /></include>
+		<control type="group">  <!-- the whole page -->
+		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
+		<include>L_ShadedPage</include>
+		<include content="L_Backdrop"><param name="art" value="$INFO[Container(1170).ListItem.Property(fanart)]" /></include>
+		<include content="L_HeroText">
+			<param name="logo" value="$INFO[Container(1170).ListItem.Property(clearlogo)]" />
+			<param name="name" value="$VAR[L_ListName]" />
+			<param name="translated" value="$INFO[Container(1170).ListItem.Property(translated)]" />
+			<param name="meta" value="$INFO[Container(1170).ListItem.Property(label2),,  •  ]$INFO[Container(1170).ListItem.Property(genre),,  •  ]$INFO[Container(1170).ListItem.Property(rating),TMDb ,]$INFO[Container(1170).ListItem.Property(mins),  •  , $LOCALIZE[31810]]" />
+			<param name="plot" value="$INFO[Container(1170).ListItem.Property(plot)]" /><param name="scrolled" value="$VAR[L_ListPlotScrolled]" />
+		</include>
 		<control type="label">
 			<left>40</left>
 			<top>40</top>
@@ -33,11 +35,11 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 			<include content="L_PosterRow">
 				<param name="id" value="1170" />
 				<param name="title" value="$INFO[Window(Home).Property(lumen.list.title)]" />
-				<param name="path" value="$INFO[Window(Home).Property(lumen.list.path)]" />
-				<param name="active" value="true" />
-				<param name="always" value="true" />
+				<param name="path" value="$VAR[L_ListPath]" />
+				<param name="shown" value="true" />
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
+		</control>
 		</control>
 	</controls>
 </window>

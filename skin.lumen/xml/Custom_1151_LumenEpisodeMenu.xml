@@ -6,7 +6,7 @@ Ids: 1161 play, 1162 go to show.
 -->
 <window type="dialog" id="1151">
 	<defaultcontrol always="true">1161</defaultcontrol>
-	<include content="L_WinFade"><param name="open" value="200" /><param name="close" value="150" /></include>  <!-- Lite: none -->
+	<include content="L_WinFade"><param name="open" value="200" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="image">
 			<width>1920</width>

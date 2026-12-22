@@ -29,6 +29,20 @@ import time
 
 import xbmc
 
+from lumen import config
+
+
+class Pattern:
+	"""re.compile, done at the first use: every plugin call imports this module, and hardly any reads subtitles."""
+
+	def __init__(self, *args):
+		self._args = args
+
+	def __getattr__(self, name):  # findall, search...: only until compiled
+		compiled = re.compile(*self._args)
+		self.findall, self.search, self.match, self.sub = compiled.findall, compiled.search, compiled.match, compiled.sub
+		return getattr(compiled, name)
+
 SETTING = 'lumen_subs_lang'
 LABEL_SETTING = 'lumen_subs_lang_label'  # what the settings page shows
 LATAM, SPAIN, KODI = 'es-419', 'es-ES', 'kodi'
@@ -70,13 +84,13 @@ FALLBACK = ('Arabic', 'Chinese', 'Czech', 'Danish', 'Dutch', 'English', 'Finnish
             'Portuguese (Brazil)', 'Romanian', 'Russian', 'Swedish', 'Thai', 'Turkish', 'Ukrainian', 'Vietnamese')
 
 # the variants told apart by a track's tag or name, or a release name
-SPAIN_HINT = re.compile(r'castellano|espa[nñ]a|\bspain\b|\bcast\b|\bspa\b', re.I)
-LATAM_HINT = re.compile(r'latin|latam|\blat\b|latino|es[-_]?419|m[eé]xic|neutral', re.I)
+SPAIN_HINT = Pattern(r'castellano|espa[nñ]a|\bspain\b|\bcast\b|\bspa\b', re.I)
+LATAM_HINT = Pattern(r'latin|latam|\blat\b|latino|es[-_]?419|m[eé]xic|neutral', re.I)
 LATAM_TAGS = ('es-419', 'es-mx', 'es-ar', 'es-co', 'es-cl', 'es-pe', 'es-us', 'es-ve')
-BR_HINT = re.compile(r'brazil|brasil|pt[-_ .]?br\b|\bpob\b', re.I)
-PT_HINT = re.compile(r'portugal|europeu|european|pt[-_ .]pt\b', re.I)
-HANS_HINT = re.compile(r'简|simplified|\bchs\b|zh[-_ .]?(cn|hans|sg)\b', re.I)
-HANT_HINT = re.compile(r'繁|traditional|\bcht\b|big5|zh[-_ .]?(tw|hant|hk)\b', re.I)
+BR_HINT = Pattern(r'brazil|brasil|pt[-_ .]?br\b|\bpob\b', re.I)
+PT_HINT = Pattern(r'portugal|europeu|european|pt[-_ .]pt\b', re.I)
+HANS_HINT = Pattern(r'简|simplified|\bchs\b|zh[-_ .]?(cn|hans|sg)\b', re.I)
+HANT_HINT = Pattern(r'繁|traditional|\bcht\b|big5|zh[-_ .]?(tw|hant|hk)\b', re.I)
 
 # the languages with two variants. chip: the source list's and the panel's pill; name: a subtitle's name in Kodi's
 # list; word: in a download's subtitle file names and the source list's checks (probe.py)
@@ -283,7 +297,7 @@ def setting():
 	value = xbmc.getInfoLabel('Skin.String(%s)' % SETTING)
 	if value:
 		return value
-	return SPAIN if xbmc.getCondVisibility('Skin.HasSetting(lumen_subs_spain)') else DEFAULT
+	return SPAIN if config.skin_bool('lumen_subs_spain') else DEFAULT
 
 
 def _kodi():

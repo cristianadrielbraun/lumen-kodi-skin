@@ -3,17 +3,15 @@ their birth (and death), biography, and the movies and shows they are known for.
 
 A cast card's click copies the person's id, name and small photo into Window(Home).Property(lumen.person.*), so
 the page shows them at once (Includes_Lumen.xml L_PersonOpen). The page's row then calls action=person, which
-publishes the rest (lumen.person.photo / meta / bio / fanart) and lists the titles. TMDb: one call per person,
+publishes the rest (lumen.person.photo / meta / bio / bio_full / fanart) and lists the titles. TMDb: one call per person,
 cached on disk for a week; the titles' details come from the shared metadata cache, the list itself is kept a day.
 """
 import re
 import time
 
-import xbmcgui
-
-from lumen import lang
+from lumen import cards, lang, wrap
 from lumen.lang import t
-from lumen.show import cached, _fetcher
+from lumen.show import cached, publish, _fetcher
 from lumen.sources import IMG, _item
 
 PERSON_TTL = 7 * 86400
@@ -28,7 +26,7 @@ DEPARTMENTS = {'Acting', 'Directing', 'Writing', 'Production', 'Sound', 'Camera'
                'Costume & Make-Up', 'Visual Effects', 'Crew', 'Lighting', 'Creator'}
 
 
-def _details(profile, person_id):
+def details(profile, person_id):
 	extra = ',translations' if lang.spanish() else ''
 	return cached(profile, lang.key('person_%s' % person_id), PERSON_TTL, lambda: lang.overlay(_fetcher().tmdb(
 		'/person/%s' % person_id, language='en-US', append_to_response='combined_credits' + extra), fields=('biography',)))
@@ -122,7 +120,7 @@ def known_for(profile, person_id, d):
 		chosen = picks(d)
 		f = refresh.fetcher()
 		metas = f.details_many([key for key, _ in chosen])
-		refresh.store().write_meta(f.meta)
+		f.meta.save()
 		items = []
 		for (_, credit), m in zip(chosen, metas):
 			if m:
@@ -134,23 +132,16 @@ def known_for(profile, person_id, d):
 
 
 def page(profile, person_id):
-	"""action=person: the person page's details on the Home window, and the titles they are known for as
-	[(url, ListItem, folder)] (plugin.listitem's cards, with their role and the person they belong to)."""
-	home = xbmcgui.Window(10000)
-	d = _details(profile, person_id)
+	"""action=person: the person page's details on the Home window as soon as they are in, then the titles they are known for, with
+	their role and the person they belong to (those can take a second, the first time)."""
+	d, mine = details(profile, person_id), ('lumen.person.id', person_id)
+	bio = (d.get('biography') or '').strip()
+	values = {'photo': IMG + PHOTO + d['profile_path'] if d.get('profile_path') else '', 'meta': meta(d),
+	          'bio': wrap.lines(bio, wrap.BIO), 'bio_full': bio}  # the lines the page shows; the text for its own window (Custom_1102)
+	if d.get('name'):
+		values['name'] = d['name']
+	publish('lumen.person', dict(values, loaded=str(person_id)), mine)
 	items = known_for(profile, person_id, d)
-	if home.getProperty('lumen.person.id') == str(person_id):  # still this person's page
-		if d.get('name'):
-			home.setProperty('lumen.person.name', d['name'])
-		home.setProperty('lumen.person.photo', IMG + PHOTO + d['profile_path'] if d.get('profile_path') else '')
-		home.setProperty('lumen.person.meta', meta(d))
-		home.setProperty('lumen.person.bio', (d.get('biography') or '').strip())
-		home.setProperty('lumen.person.fanart', next((i['art']['fanart'] for i in items if i['art'].get('fanart')), ''))
-	from lumen import plugin
-	out = []
-	for item in items:
-		url, li, folder = plugin.listitem(item)
-		li.setProperty('role', role(item.get('credit') or {}))
-		li.setProperty('owner', str(person_id))  # the skin shows only this person's cards (nav.py waits for them)
-		out.append((url, li, folder))
-	return out
+	publish('lumen.person', {'fanart': next((i['art']['fanart'] for i in items if i['art'].get('fanart')), '')}, mine)
+	look = cards.Look()  # the skin shows only its person's cards: owner (nav.py waits for them)
+	return [cards.of(item, look, role=role(item.get('credit') or {}), owner=person_id) for item in items]

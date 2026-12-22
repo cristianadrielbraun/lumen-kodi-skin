@@ -1,0 +1,153 @@
+"""What the skin's buttons, cards and settings start: $VAR[L_Run]action=<name>&...) in its XML. The running service does it
+(lane.py), at once; while that isn't there, a plugin call does (plugin.py), after starting a Python of its own. POV's patches
+(povpatch.py) and the service's own background jobs always start plugin calls.
+"""
+import importlib
+import json
+import os
+import time
+from urllib.parse import quote_plus
+
+import xbmcgui
+
+from lumen import config
+from lumen.lang import t
+from lumen.pages import PROFILE, fresh
+
+HISTORY_FILE = os.path.join(PROFILE, 'search_history.json')
+HISTORY_MAX = 15
+
+
+def _history():
+	try:
+		with open(HISTORY_FILE, encoding='utf-8') as f:
+			return [q for q in json.load(f) if isinstance(q, str) and q.strip()]
+	except (OSError, ValueError):
+		return []
+
+
+def _save_history(queries):
+	os.makedirs(PROFILE, exist_ok=True)
+	with open(HISTORY_FILE, 'w', encoding='utf-8') as f:
+		json.dump(queries[:HISTORY_MAX], f, ensure_ascii=False)
+
+
+def prompt():
+	"""The skin's search field: pick a recent search or type a new one, publish it as Home properties. Recent searches are kept
+	newest first, without duplicates (case-insensitive)."""
+	home = xbmcgui.Window(10000)
+	dialog = xbmcgui.Dialog()
+	history = _history()
+	query = None
+	if history:
+		options = [t('New search…')] + history + [t('Clear search history')]
+		choice = dialog.select(t('Search'), options)
+		if choice < 0:
+			return
+		if choice == len(options) - 1:
+			if dialog.yesno(t('Search'), t('Clear all %d recent searches?') % len(history)):
+				_save_history([])
+			return
+		if choice > 0:
+			query = history[choice - 1]
+	if query is None:
+		query = dialog.input(t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
+	query = (query or '').strip()
+	if not query:
+		return
+	_save_history([query] + [q for q in history if q.lower() != query.lower()])
+	home.setProperty('lumen.query_raw', query)
+	home.setProperty('lumen.query', quote_plus(query))
+	home.setProperty('lumen.page', 'search')
+
+
+def _longpress():
+	"""General > Long press a title was changed: the keymap, the rows' cards and who fills the pages' lists follow it at once."""
+	from lumen import lane, longpress, refresh
+	longpress.sync()
+	lane.offer()
+	refresh.publish()
+
+
+def _glass():
+	"""Rebuild the top bar's blurred glass for every row (after its size changed, or Lumen settings > Advanced > Blur with Pillow
+	was switched); Lite mode has none."""
+	from lumen import refresh
+	if not config.lite():
+		refresh.add_glass()
+	refresh.publish()
+
+
+def _subs_retry(params):
+	from lumen import downloads, subs
+	subs.retry(params)
+	time.sleep(1)
+	downloads.bump()
+
+
+def _m(name):
+	"""A module of Lumen's, loaded when first needed."""
+	return importlib.import_module('lumen.' + name)
+
+
+ACTIONS = {  # what one returns, if anything, is called afterwards: something it leaves for a few seconds later
+	# the info pages' own history (person page and back)
+	'nav_push': lambda p: _m('nav').push(p),
+	'nav_snap': lambda p: _m('nav').snap(p),
+	'nav_back': lambda p: _m('nav').back(),
+	'prompt': lambda p: prompt(),
+	'warm': lambda p: _m('warm').card(p),  # the focus rests on a card (Timers.xml)
+	# a card's click / long press, and its menu (Custom_1156)
+	'card_state': lambda p: _m('cardmenu').state(p),
+	'play_show': lambda p: _m('cardmenu').play_show(p),
+	'play_start': lambda p: _m('cardmenu').play_start(p),
+	'cw_hide': lambda p: _m('cardmenu').hide(p),
+	'mylist': lambda p: _m('mylist').toggle(p),
+	'mark': lambda p: _m('movie').mark(p),
+	'dl_menu': lambda p: _m('downloads').item_menu(p),
+	'dl_group_menu': lambda p: _m('downloads').group_menu(p),
+	'dl_pause': lambda p: _m('downloads').pause_toggle(p),
+	'dl_folder': lambda p: _m('downloads').pick_folder(tv=p.get('kind') == 'tv'),  # Lumen settings > Downloads > Download folder
+	'dl_add': lambda p: _m('downloads').add(p),
+	'dl_cancel': lambda p: _m('downloads').cancel(p),
+	'dl_retry': lambda p: _m('downloads').retry(p),
+	'dl_start': lambda p: _m('downloads').start(p),
+	'dl_play': lambda p: _m('downloads').play(p),
+	'dl_season': lambda p: _m('downloads').season(p),
+	'subs': lambda p: _m('subs').run(p, PROFILE),
+	'subs_retry': _subs_retry,
+	'stream_subs': lambda p: _m('streamsubs').auto(p),
+	'subtitles': lambda p: _m('streamsubs').panel(p),
+	# Lumen's settings page, and the gear menu's entries (Custom_1103)
+	'publish': lambda p: _m('refresh').publish(),  # show the rows again as they are set now
+	'glass': lambda p: _glass(),
+	'backstop': lambda p: _m('backstop').sync(),  # the setting was clicked: the keymap follows it at once
+	'longpress': lambda p: _longpress(),
+	'subs_style': lambda p: _m('subsstyle').press(p),  # Subtitles: size, colour, background...
+	'subsites': lambda p: _m('subsites').settings(),  # Subtitles > Subtitle sites
+	'subs_lang': lambda p: _m('sublang').pick(),  # Subtitles > Preferred language
+	'subs_look': lambda p: _m('sublang').pick_look(),  # Sources > Show if files have subtitles in
+	'audio_look': lambda p: _m('sublang').pick_audio(),  # Sources > Show if files have audio in
+	'povpatch': lambda p: _m('povpatch').apply(),
+	'corners': lambda p: _m('corners').pick(),  # Appearance: Corners, and per section
+	'corners_custom': lambda p: _m('corners').toggle_custom(),
+	'corners_section': lambda p: _m('corners').pick_section(p.get('section')),
+	'manage': lambda p: _m('manager').manage(),
+	'send_history': lambda p: _m('manager').send_history(),
+	'mdblist': lambda p: _m('manager').mdblist_signin(),
+	'tmdb_key': lambda p: _m('manager').tmdb_key(),
+	'refresh_now': lambda p: _m('manager').refresh_now(),
+	'display_mode': lambda p: _m('manager').display_mode(),
+	'toggle_downloads': lambda p: _m('manager').toggle_downloads(),
+	'language': lambda p: _m('manager').language(),
+	'meta_language': lambda p: _m('manager').meta_language(),
+	'mdblist_quota': lambda p: _m('refresh').check_quota(p.get('force') == '1'),
+}
+
+
+def run(params, later=None):
+	"""Do an action. later: who runs what it leaves for afterwards (the service, in a thread of its own); else it runs here."""
+	fresh()
+	left = ACTIONS[params['action']](params)
+	if callable(left):
+		(later or (lambda f: f()))(left)

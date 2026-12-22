@@ -10,18 +10,13 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 -->
 <window type="window" id="1157">
 	<defaultcontrol always="true">1171</defaultcontrol>
-	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="180" /></include>  <!-- Lite: none -->
+	<include>L_PageFade</include>
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/shade_base.png</texture>  <!-- lumen_page, so dithered that the fades below leave no bands -->
-		</control>
+		<control type="group">  <!-- the whole page -->
+		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
+		<include>L_ShadedPage</include>
 		<!-- the backdrop of the title they are best known for -->
 		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.person.fanart)]" /></include>
-		<control type="image"><width>1400</width><height>1080</height><texture>lumen/grad_left.png</texture></control>
-		<control type="image"><top>380</top><width>1920</width><height>700</height><texture>lumen/grad_bottom.png</texture></control>
-		<control type="image"><width>1920</width><height>260</height><texture>lumen/grad_top.png</texture></control>
 
 		<!-- Photo: the cast card's small one at once, TMDb's large one over it once the row has loaded -->
 		<control type="group">
@@ -68,16 +63,10 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<visible>$EXP[L_PersonLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
-			<control type="textbox">
-				<top>250</top>
-				<width>1100</width>
-				<height>198</height>  <!-- six lines -->
-				<font>L_Plot</font>
-				<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.person.bio)]</label>
+			<control type="group">
 				<visible>$EXP[L_PersonLoaded]</visible>
 				<include>L_FadeVisible</include>
+				<include content="L_PlotText"><param name="top" value="250" /><param name="width" value="1100" /><param name="lines" value="186" /><param name="height" value="201" /><param name="plot" value="$INFO[Window(Home).Property(lumen.person.bio)]" /><param name="scrolled" value="$VAR[L_PersonPlotScrolled]" /></include>  <!-- six lines -->
 			</control>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="198" /><param name="width" value="520" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_PersonLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="258" /><param name="width" value="1000" /><param name="height" value="22" /><param name="visible" value="!$EXP[L_PersonLoaded]" /></include>
@@ -109,7 +98,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>SetProperty(lumen.text.title,$ESCINFO[Window(Home).Property(lumen.person.name)],home)</onclick>
-					<onclick>SetProperty(lumen.text,$ESCINFO[Window(Home).Property(lumen.person.bio)],home)</onclick>
+					<onclick>SetProperty(lumen.text,$ESCINFO[Window(Home).Property(lumen.person.bio_full)],home)</onclick>
 					<onclick>ActivateWindow(1102)</onclick>
 				</control>
 			</control>
@@ -132,15 +121,15 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<width>1900</width>
 				<height>370</height>
 				<orientation>horizontal</orientation>
-				<animation effect="fade" start="100" end="0" time="0" condition="!$EXP[L_PersonCards]">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_PersonCards]">Conditional</animation>
 				<onup>1172</onup>
 				<include content="L_NavBack"><param name="sink" value="1170" /></include>
-				<onclick>RunPlugin(plugin://plugin.video.lumen/?action=nav_push&amp;page=1157&amp;focus=1171&amp;pos=$INFO[Container(1171).CurrentItem])</onclick>
+				<onclick>$VAR[L_Run]action=nav_push&amp;page=1157&amp;focus=1171&amp;pos=$INFO[Container(1171).CurrentItem])</onclick>
 				<include content="L_RowClick"><param name="id" value="1171" /><param name="open" value="true" /></include>
 				<include content="L_Scroll"><param name="time" value="300" /></include>
 				<preloaditems>2</preloaditems>
 				<include content="L_PosterLayouts"><param name="id" value="1171" /></include>
-				<content target="videos">plugin://plugin.video.lumen/?action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</content>
+				<content target="videos">$VAR[L_Call]action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</content>
 			</control>
 			<!-- the focused title: name (year)  ·  their role in it -->
 			<control type="label">
@@ -150,9 +139,10 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<height>40</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
-				<label>[COLOR FFFFFFFF]$INFO[Container(1171).ListItem.Label][/COLOR]$INFO[Container(1171).ListItem.Year, (,)]$INFO[Container(1171).ListItem.Property(role),  ·  ,]</label>
+				<label>[COLOR FFFFFFFF]$INFO[Container(1171).ListItem.Label][/COLOR]$INFO[Container(1171).ListItem.Property(year), (,)]$INFO[Container(1171).ListItem.Property(role),  ·  ,]</label>
 				<visible>$EXP[L_PersonCards]</visible>
 			</control>
+		</control>
 		</control>
 	</controls>
 </window>

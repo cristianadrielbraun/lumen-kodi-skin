@@ -3,13 +3,15 @@
 User config lives in addon_data/plugin.video.lumen/rows.json; until the user edits it, the bundled
 resources/widgets.json is the default. Each page's first row is always its Continue Watching row.
 
-The skin has SLOTS fixed row slots per page and reads them from Home window properties:
-  lumen.<page>.<n>.title / lumen.<page>.<n>.path   (n = 1..SLOTS; empty path = slot hidden, nothing loaded)
+The skin has SLOTS fixed row slots per page. rowfiles.py tells it which row each one shows.
 """
 import json
 import os
 import re
 
+from lumen import paths, store
+
+service = False  # this is Lumen's service (servicemain.py), which lives on: its threads may finish after an answer is given
 PAGES = ('movie', 'tv')
 SLOTS = 24  # keep in sync with tools/build_home.py
 # Row sources refreshed hourly and after playback (they follow what you watch); the rest refresh every 6 hours.
@@ -42,17 +44,18 @@ def load(profile, addon_path):
 def save(profile, rows):
 	os.makedirs(profile, exist_ok=True)
 	path = os.path.join(profile, 'rows.json')
-	with open(path + '.tmp', 'w', encoding='utf-8') as f:
-		json.dump(rows, f, ensure_ascii=False, indent=1)
-	os.replace(path + '.tmp', path)
+	store.save(path, json.dumps(rows, ensure_ascii=False, indent=1))
 
 
 def flat(rows):
-	"""{key: spec} for every configured row (what the service builds)."""
-	return {r['key']: r for page in PAGES for r in rows[page][:SLOTS]}
+	"""{key: spec} for every configured row (what the service fetches, in this order: what Home shows first at the front)."""
+	pages = [rows[page][:SLOTS] for page in PAGES]
+	first = [r for page in pages for r in page[:3]]
+	return {r['key']: r for r in first + [page[n] for n in range(3, SLOTS) for page in pages if n < len(page)]}
 
 
 LITE_SETTING = 'lumen_lite'  # skin bool; set from the gear menu
+SETTINGS_WINDOW = 10035  # Lumen settings (Kodi: skinsettings)
 LITE_ROW = 20  # titles per home row in lite mode (Standard: sources.LIST_LIMIT)
 # TMDb sizes in lite mode: posters 500 -> 342 px wide, backdrops 1280 -> 780. Logos (.png) keep theirs.
 LITE_SIZES = (('/w500/', '/w342/'), ('/w1280/', '/w780/'))
@@ -61,14 +64,55 @@ LITE_SIZES = (('/w500/', '/w342/'), ('/w1280/', '/w780/'))
 # Lumen's own settings page (Kodi: Settings > Interface > Skin > Configure skin) keeps them as skin settings, so
 # the skin, the plugin and the service all read the same values.
 def skin_bool(name):
+	"""A skin setting that is on or off, read as a label: 'True' or nothing. As a condition (xbmc.getCondVisibility) it would
+	wait for Kodi's next frame, up to 40 ms, and hold that frame up for 2 ms or more."""
 	import xbmc
-	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % name)
+	return bool(xbmc.getInfoLabel('Skin.HasSetting(%s)' % name))
+
+
+# Everything Lumen reads of POV's settings.
+POV_SETTINGS = ('watched_indicators', 'mdblist.token', 'mdblist.expires', 'tmdb_read_token', 'skip_intro.enable')
+_pov = (None, {})  # their values, and the time and size of POV's settings file then
+
+
+def pov_setting(name):
+	"""One of POV's settings. RuntimeError: POV isn't installed. Kodi reads all the settings of an add-on again for each Addon() that is
+	asked for one (POV has hundreds: 2 ms on a PC, some 30 on the box), so only once POV's file changed."""
+	global _pov
+	import xbmcaddon
+	try:
+		st = os.stat(paths.POV_SETTINGS)
+		at = st.st_mtime_ns, st.st_size
+	except OSError:  # not saved yet: the defaults
+		at = 0
+	if _pov[0] != at:
+		pov = xbmcaddon.Addon('plugin.video.pov')
+		_pov = at, {n: pov.getSetting(n) for n in POV_SETTINGS}
+	return _pov[1][name]
+
+
+def in_front(window):
+	"""This window is the open one: a number of Kodi's (10000: Home) or of the skin's files (1150). Not for dialogs. Like
+	skin_bool, it doesn't wait for a frame, as Window.IsActive would."""
+	import xbmcgui
+	return xbmcgui.getCurrentWindowId() == (window if window >= 10000 else window + 10000)
 
 
 def lumen_skin():
 	"""The player features (track popovers, Up Next, Skip Intro, Back stops) need Lumen's windows: only under its skin."""
 	import xbmc
 	return xbmc.getSkinDir() == 'skin.lumen'
+
+
+def old_skin():
+	"""The installed Lumen skin is from before 0.6.0: Kodi can update this add-on first, and such a skin finds Home's rows and a
+	long press another way (rowfiles.py slots, longpress.py old_keymap)."""
+	import xbmcaddon
+	try:
+		version = xbmcaddon.Addon('skin.lumen').getAddonInfo('version')
+	except RuntimeError:  # not installed
+		return False
+	return [int(n) for n in re.findall(r'\d+', version)[:2]] < [0, 6]
 
 
 def skin_num(name, default):
@@ -94,23 +138,28 @@ def row_limit():
 	return n or None
 
 
-def remember_place():
-	"""Before a change that reloads the skin from Lumen settings: the settings page comes back on this page and row
-	(SkinSettings.xml onload reads lumen_return_cat / lumen_return_row and clears them)."""
+def place():
+	"""The page and the row of Lumen settings under the cursor, for come_back(); None when it isn't in front."""
 	import xbmc
-	if not xbmc.getCondVisibility('Window.IsActive(skinsettings)'):
-		return
-	pos, row = xbmc.getInfoLabel('Container(9000).CurrentItem'), xbmc.getInfoLabel('System.CurrentControlId')
-	if pos.isdigit() and row.isdigit():
-		xbmc.executebuiltin('Skin.SetString(lumen_return_cat,%d)' % (int(pos) - 1))
-		xbmc.executebuiltin('Skin.SetString(lumen_return_row,%s)' % row)
+	if in_front(SETTINGS_WINDOW):
+		pos, row = xbmc.getInfoLabel('Container(9000).CurrentItem'), xbmc.getInfoLabel('System.CurrentControlId')
+		if pos.isdigit() and row.isdigit():
+			return int(pos) - 1, int(row)
+
+
+def come_back(to):
+	"""Before a change that reloads the skin: Lumen settings comes back on this page and row (SkinSettings.xml onload reads
+	lumen_return_cat / lumen_return_row and clears them: good for one reload)."""
+	if to:
+		import xbmc
+		xbmc.executebuiltin('Skin.SetString(lumen_return_cat,%d)' % to[0])
+		xbmc.executebuiltin('Skin.SetString(lumen_return_row,%d)' % to[1])
 
 
 def lite():
 	"""Lite mode, for weak devices: smaller artwork, no blurred glass, shorter rows, no animations, quicker scrolling;
 	it also turns off Zoom on focus, Slide animations and On the info page, look inside (their rows show Off / Nothing)."""
-	import xbmc
-	return xbmc.getCondVisibility('Skin.HasSetting(%s)' % LITE_SETTING)
+	return skin_bool(LITE_SETTING)
 
 
 SMALL_GUI = 1440  # Kodi's interface at most this tall (1080p; CoreELEC draws it at 1080 even on a 4K screen)
@@ -121,13 +170,35 @@ CARD_ART = ('poster', 'thumb', 'landscape')  # the cards' pictures: posters up t
 def small_gui():
 	"""Kodi draws its interface at most SMALL_GUI lines tall: the cards' pictures need no more than lite mode's
 	sizes (a 4K interface keeps the larger ones)."""
-	if 'small' not in _gui:  # once per plugin call (default.py starts Lumen's modules afresh on each)
+	small = _gui.get('small')
+	if small is None:  # once per plugin call or page (pages.fresh)
 		try:
 			import xbmcgui
-			_gui['small'] = 0 < xbmcgui.getScreenHeight() <= SMALL_GUI
+			small = 0 < xbmcgui.getScreenHeight() <= SMALL_GUI
 		except Exception:
-			_gui['small'] = False
-	return _gui['small']
+			small = False
+		_gui['small'] = small
+	return small
+
+
+FONTS = ('Default', 'Arial')  # the skin's font sets (xml/Font.xml)
+
+
+def gui_font():
+	"""The skin's font set in use (Kodi's Settings > Interface > Skin > Fonts), and how tall Kodi draws its interface. With any other
+	name there, as a theme gives it (corners.py), Kodi uses the first set."""
+	font = _gui.get('font')
+	if not font:
+		try:
+			import xbmc
+			import xbmcgui
+			ask = {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue', 'params': {'setting': 'lookandfeel.font'}}
+			name = json.loads(xbmc.executeJSONRPC(json.dumps(ask)))['result']['value']
+			font = name if name in FONTS else FONTS[0], xbmcgui.getScreenHeight() or 1080
+		except Exception:
+			font = FONTS[0], 1080
+		_gui['font'] = font
+	return font
 
 
 def card_art(art, lite_on):

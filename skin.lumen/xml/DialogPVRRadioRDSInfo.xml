@@ -74,7 +74,7 @@
 					<height>400</height>
 					<font>L_Plot</font>
 					<textcolor>lumen_text</textcolor>
-					<autoscroll delay="8000" time="3000" repeat="8000">true</autoscroll>
+					<autoscroll delay="8000" time="3000" repeat="8000">!System.IdleTime(60)</autoscroll>
 				</control>
 			</control>
 			<control type="label">
