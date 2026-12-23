@@ -35,6 +35,7 @@ RETRY_ROWS = 120  # rows that could not be fetched (no network yet when Kodi sta
 AFTER_PLAYBACK = 20  # give POV time to scrobble progress to MDBList
 SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
 PILLOW_AFTER = 15  # after the start: does Pillow load here? That takes the box 0.13 s, which Home needs more at first
+CALM_AFTER = 20  # after the start, and after a video once its row is up to date: sources may be looked for ahead (ahead.rested)
 CONFIRM_AFTER = 45  # then check MDBList got it (tracking.confirm), sending it ourselves if not
 
 
@@ -264,6 +265,7 @@ class Player(xbmc.Player):
 		play, self.play = self.play, None
 		now = time.time()
 		self.service.continue_due = now + AFTER_PLAYBACK
+		config.calm = time.monotonic() + AFTER_PLAYBACK + CALM_AFTER
 		if play:
 			if ended:
 				play['percent'] = 100.0
@@ -354,7 +356,7 @@ class Service(xbmc.Monitor):
 
 	def run(self):
 		refresh.log('service started')
-		config.service = True
+		config.service, config.calm = True, time.monotonic() + CALM_AFTER
 		lane.start()
 		try:
 			self.dl_flags()

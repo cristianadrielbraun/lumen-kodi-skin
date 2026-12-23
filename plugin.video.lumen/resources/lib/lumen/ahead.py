@@ -1,6 +1,8 @@
-"""On the info page, look inside: when a title's info page opens, POV searches for it out of sight and Lumen checks the top sources
+"""Find sources ahead: when a title's info page opens, POV searches for it out of sight and Lumen checks the top sources
 of the list (sourcelist.precheck, through the POV patch on play_source), so by the time you press Play the list
-already says what they have inside (subtitles, audio languages), and the automatic pick knows it.
+already says what they have inside (subtitles, audio languages), and the automatic pick knows it. The same once the focus has rested
+on a card of Continue Watching for a few seconds (rested): Play from there opens no page.
+Play while the search is still at it waits for that one (sourcelist.kept_results) instead of asking every site again.
 
 The page: a movie's (Custom_1154_LumenMovie.xml, action=cast), an episode's (Custom_1155_LumenEpisode.xml,
 action=episode_cast), a show's (Custom_1150_LumenShow.xml, action=seasons: the episode its Play button offers).
@@ -20,6 +22,7 @@ import xbmcgui
 
 from lumen import config
 
+REST = 3  # seconds the focus stays on a card of Continue Watching before its sources are looked for
 ASKED = 'lumen.ahead'  # Home window property: {title key: time} of the searches started lately
 AGAIN = 30 * 60
 LABELS = 'lumen.ahead.labels'  # Home window property: {title key: [time, state, line]} (state: finding, looking, done)
@@ -58,6 +61,13 @@ def done_line(key):
 	return entry[2] if entry and entry[1] == 'done' else ''
 
 
+def finding(key=None):
+	"""When the search ahead for this title (or the last of any) began, if it is still at it; else 0."""
+	now = time.time()
+	return max([v[0] for k, v in _labels(xbmcgui.Window(10000)).items() if key in (None, k) and v[1] == 'finding' and now - v[0] < FINDING_MAX],
+	           default=0)
+
+
 def show(key):
 	"""A title's page opened: show its line, if its checks ahead have one."""
 	home = xbmcgui.Window(10000)
@@ -84,7 +94,31 @@ def request(media, tmdb, season=None, episode=None):
 		log('not started: %s' % e, xbmc.LOGWARNING)
 
 
-def _request(media, tmdb, season, episode):
+_last = [None]  # the newest rested(): it alone goes on
+
+
+def rested():
+	"""The focus is on a card of Continue Watching (warm.py; for a second already): start the search for it when it stays there. Not in
+	Kodi's first moments nor right after a video (config.calm), and one at a time."""
+	mine = _last[0] = object()
+	monitor, began, wait = xbmc.Monitor(), time.monotonic(), REST - 1
+	try:
+		while enabled() and not monitor.waitForAbort(wait):
+			now = time.monotonic()
+			if _last[0] is not mine or xbmc.getGlobalIdleTime() < int(now - began) or not config.in_front(10000):
+				return  # a key was pressed
+			wait = max(1, config.calm - now)
+			if now >= config.calm and not finding():
+				card = {k: xbmc.getInfoLabel('ListItem.Property(%s)' % k) for k in ('continue', 'dbtype', 'tmdb_id', 'season', 'episode')}
+				if card['continue']:  # the one there now: after a video the row brings the next episode to the same place
+					_request(card['dbtype'], card['tmdb_id'], card['season'], card['episode'], lambda key: None)
+				return
+	except Exception as e:
+		log('not started: %s' % e, xbmc.LOGWARNING)
+
+
+def _request(media, tmdb, season, episode, show=show):
+	"""show: tells the page which title's line it has."""
 	from lumen import downloads, fallback
 	if not tmdb or (media == 'episode' and not (season and episode)):
 		show('')
@@ -115,6 +149,8 @@ def _request(media, tmdb, season, episode):
 	if media == 'episode':
 		params.update(season=int(season), episode=int(episode))
 	log('searching %s out of sight' % key)
+	from lumen import povpatch
 	from lumen.lang import t
-	status(key, 'finding', t('Finding sources…'))
+	if povpatch.reports():
+		status(key, 'finding', t('Finding sources…'))
 	xbmc.executebuiltin('RunPlugin(%s)' % _pov(**params))

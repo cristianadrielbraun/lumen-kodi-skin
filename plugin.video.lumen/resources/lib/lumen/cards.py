@@ -129,22 +129,27 @@ def row(data, key, limit):
 	return out
 
 
+def art(it, lite):
+	"""The addresses of a stored title's (or genre tile's) pictures, at the sizes its card shows them at."""
+	if it.get('kind') == 'tile':
+		pictures = {k: it[k] for k in ('poster', 'fanart')}
+	else:  # no blurred glass behind the top bar in Lite
+		pictures = {k: v for k, v in it['art'].items() if not (lite and k == 'bar')}
+	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
+
+
 def facts(it, look):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
 	an empty property is left out."""
 	kind = it.get('kind')
 	if kind == 'more':
-		art = {'poster': 'special://skin/media/lumen/more_poster.png'}
-		return it['label'], dict(art, plot=t('See the full list'), more='true', query=it['path'].partition('?')[2]), art
+		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
+		return it['label'], dict(shown, plot=t('See the full list'), more='true', query=it['path'].partition('?')[2]), shown
+	shown = art(it, look.lite)
 	if kind == 'tile':  # the genre's name over a dimmed poster; opens the full-list page
-		art = _filled(config.card_art({'poster': it['poster'], 'fanart': it['fanart']}, look.lite))
-		return it['label'], dict(art, plot=t('Browse %s') % it['label'], more='true', query=it['path'].partition('?')[2], tile='1',
-		                         extra='1'), art
+		return it['label'], dict(shown, plot=t('Browse %s') % it['label'], more='true', query=it['path'].partition('?')[2], tile='1',
+		                         extra='1'), shown
 	m, kind = it['meta'], it['mediatype']
-	pictures = it['art']
-	if look.lite:  # no blurred glass behind the top bar
-		pictures = {k: v for k, v in pictures.items() if k != 'bar'}
-	art = _filled(config.card_art(pictures, look.lite))
 	state, chip = look.badge(job_id(it)) or ('', '')
 	plot = wrap.lines(look.plot(m['plot'], kind))
 	props = {
@@ -157,9 +162,5 @@ def facts(it, look):
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')
-	props.update((k, art[k]) for k in PICTURES if k in art)
-	return it['label'], {k: str(v) for k, v in props.items() if v}, art
-
-
-def _filled(art):
-	return {k: v for k, v in art.items() if v}
+	props.update((k, shown[k]) for k in PICTURES if k in shown)
+	return it['label'], {k: str(v) for k, v in props.items() if v}, shown

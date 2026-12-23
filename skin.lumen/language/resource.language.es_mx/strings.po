@@ -1206,8 +1206,8 @@ msgid "Find sources ahead, on the info page"
 msgstr "Buscar fuentes por adelantado, en la página de información"
 
 msgctxt "#31865"
-msgid "When a title's info page opens, POV searches for its sources in the background and keeps them: pressing Play opens the source list straight away, and a line under Play says how many it found. Off in Lite mode: the searches would slow a weak device down."
-msgstr "Al abrir la página de información de un título, POV busca sus fuentes en segundo plano y las guarda: al presionar Reproducir la lista de fuentes se abre enseguida, y una línea bajo Reproducir dice cuántas encontró. Desactivado en el modo Ligero: las búsquedas harían más lento un equipo poco potente."
+msgid "When a title's info page opens, or you rest on a card of Continue Watching for 3 seconds, POV searches for its sources in the background and keeps them: pressing Play opens the source list straight away, or as soon as that search is over. On the info page, a line under Play says how many it found. Off in Lite mode: the searches would slow a weak device down."
+msgstr "Al abrir la página de información de un título, o al quedarte 3 segundos en una tarjeta de Seguir viendo, POV busca sus fuentes en segundo plano y las guarda: al presionar Reproducir la lista de fuentes se abre enseguida, o en cuanto termine esa búsqueda. En la página de información, una línea bajo Reproducir dice cuántas encontró. Desactivado en el modo Ligero: las búsquedas harían más lento un equipo poco potente."
 
 msgctxt "#31866"
 msgid "Checks per 5 minutes"

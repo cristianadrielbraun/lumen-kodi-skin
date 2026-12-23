@@ -12,7 +12,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lumen import bar, config, paths, sources
+from lumen import bar, config, paths, pictures, sources
 from lumen.sources import Fetcher, RateLimited
 from lumen.store import Store
 
@@ -341,6 +341,7 @@ def _fetch(f, s, key, spec, lite):
 	if new:
 		s.write_widget(key, {'title': title, 'media': spec['media'], 'list_id': spec.get('list_id'), 'more': more,
 		                     'more_path': more_path(spec, more), 'updated': int(time.time()), 'items': items})
+		pictures.row(items, (old or {}).get('items') or [])
 	log('%s: %d items in %.1fs' % (key, len(items), time.time() - started))
 	return new, not old
 

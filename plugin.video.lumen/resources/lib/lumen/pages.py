@@ -199,7 +199,8 @@ def read_widget(key):
 
 
 def discover_list(profile, params):
-	"""A genre / filter page (TMDb discover): 100 titles, cached on disk for a day."""
+	"""A genre / filter page (TMDb discover): 100 titles, cached on disk for a day; up to three days old they show while they are
+	fetched again (show.cached)."""
 	from lumen import refresh, show
 	media = params.get('media', 'movie')
 	query = {k: v for k, v in params.items() if k not in ('action', 'media', 'title')}
@@ -211,22 +212,24 @@ def discover_list(profile, params):
 		f.meta.save()
 		return items
 	name = 'discover_%s_%s' % (media, '_'.join('%s-%s' % kv for kv in sorted(query.items())))
-	return show.cached(profile, name.replace('.', '').replace('|', '-'), 86400, fetch)
+	return show.cached(profile, lang.key(name.replace('.', '').replace('|', '-'), titled=True), 86400, fetch, 3 * 86400)
 
 
 def similar_list(profile, media, tmdb_id):
-	"""TMDb's recommendations for a title (its similar titles when it has none), cached on disk for a day."""
+	"""TMDb's recommendations for a title (its similar titles when it has none), cached on disk for a day; older ones show while they
+	are fetched again."""
 	from lumen import refresh, show
 	def fetch():
 		f = refresh.fetcher()
 		items = f.similar_widget(media, tmdb_id)
 		f.meta.save()
 		return items
-	return show.cached(profile, 'similar_%s_%s' % (media, tmdb_id), 86400, fetch)
+	return show.cached(profile, lang.key('similar_%s_%s' % (media, tmdb_id), titled=True), 86400, fetch, show.OLD)
 
 
 def full_list(profile, list_id, media):
-	"""Up to FULL_LIMIT titles of one MDBList list, cached on disk for 30 minutes."""
+	"""Up to FULL_LIMIT titles of one MDBList list, cached on disk for 30 minutes; up to six hours old, as its row on Home can be, they
+	show while they are fetched again."""
 	from lumen import refresh, show
 	from lumen.sources import FULL_LIMIT
 	def fetch():
@@ -234,4 +237,4 @@ def full_list(profile, list_id, media):
 		items = f.mdblist_widget(list_id, media, FULL_LIMIT)
 		f.meta.save()  # the ~160 new titles' details are reused next time
 		return items
-	return show.cached(profile, 'list_%s_%s' % (list_id, media), 1800, fetch)
+	return show.cached(profile, lang.key('list_%s_%s' % (list_id, media), titled=True), 1800, fetch, 6 * 3600)

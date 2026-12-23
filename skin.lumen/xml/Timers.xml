@@ -67,6 +67,6 @@
 		<stop>!System.IdleTime(1)</stop>
 		<onstart condition="ListItem.Property(person)">NotifyAll(plugin.video.lumen,do.action=warm&amp;person=$INFO[ListItem.Property(person)])</onstart>
 		<onstart condition="!ListItem.Property(person) + Window.IsActive(1150)">NotifyAll(plugin.video.lumen,do.action=warm&amp;page=1150&amp;media=$INFO[ListItem.Property(dbtype)]&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Property(season)]&amp;episode=$INFO[ListItem.Property(episode)]&amp;fanart=$INFO[ListItem.Property(fanart)]&amp;logo=$INFO[ListItem.Property(clearlogo)])</onstart>
-		<onstart condition="!ListItem.Property(person) + !Window.IsActive(1150)">NotifyAll(plugin.video.lumen,do.action=warm&amp;page=&amp;media=$INFO[ListItem.Property(dbtype)]&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Property(season)]&amp;episode=$INFO[ListItem.Property(episode)]&amp;fanart=$INFO[ListItem.Property(fanart)]&amp;logo=$INFO[ListItem.Property(clearlogo)])</onstart>
+		<onstart condition="!ListItem.Property(person) + !Window.IsActive(1150)">NotifyAll(plugin.video.lumen,do.action=warm&amp;page=&amp;media=$INFO[ListItem.Property(dbtype)]&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Property(season)]&amp;episode=$INFO[ListItem.Property(episode)]&amp;fanart=$INFO[ListItem.Property(fanart)]&amp;logo=$INFO[ListItem.Property(clearlogo)]&amp;continue=$INFO[ListItem.Property(continue)])</onstart>
 	</timer>
 </timers>

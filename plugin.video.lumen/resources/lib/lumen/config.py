@@ -12,6 +12,7 @@ import re
 from lumen import paths, store
 
 service = False  # this is Lumen's service (servicemain.py), which lives on: its threads may finish after an answer is given
+calm = 0  # time.monotonic() from which the service may look for sources unasked (ahead.rested)
 PAGES = ('movie', 'tv')
 SLOTS = 24  # keep in sync with tools/build_home.py
 # Row sources refreshed hourly and after playback (they follow what you watch); the rest refresh every 6 hours.

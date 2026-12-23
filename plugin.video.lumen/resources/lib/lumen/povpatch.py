@@ -22,7 +22,8 @@ download service exists (the isdir checks on <DL>).
    "Resume from…?" question. On its own (OPTIONAL): if POV changes this code, only that resume is lost.
 6. modules/sources.py, play_source: when POV searched out of sight (background: Up Next getting the next episode
    ready, or a title's page opened, ahead.py), Lumen checks the top sources (sourcelist.precheck). An optional
-   edit (a third item, True): if POV changes this line, only the checks ahead are lost.
+   edit (a third item, True): if POV changes this line, only the checks ahead are lost. get_sources: Play takes that
+   search's list, or waits for it (sourcelist.kept_results). Optional too.
 """
 import os
 
@@ -31,6 +32,7 @@ import xbmcvfs
 
 POV = 'special://home/addons/plugin.video.pov/resources/lib/'
 MARK = 'LUMEN-PATCH'
+PRECHECK = 'sourcelist.precheck('  # in POV's code once it is patched to say that a search ahead is over
 DL_IN_PATCHES = '/storage/.lumen/dl'  # written as on the CoreELEC box; apply() puts in this device's paths.DL
 
 PATCHES = [
@@ -414,7 +416,7 @@ PATCHES[0][1].append((
 				lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
 				if lib not in sys.path: sys.path.append(lib)
 				from lumen import sourcelist
-				kept = sourcelist.kept_results(self.meta)
+				kept = sourcelist.kept_results(self.meta, self)
 			except Exception:
 				from traceback import format_exc
 				kodi_utils.logger('lumen', 'Lumen kept sources failed: %s' % format_exc())
@@ -450,10 +452,15 @@ class POVPlayer(MediaPlayer):
 OPTIONAL = {'modules/player.py'}  # patched on their own: the others call each other, so they go in together
 
 
-VERSION = 17  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 18  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
-_state = {'missing': None}
+_state = {'missing': None, 'reports': True}
+
+
+def reports():
+	"""Whether POV tells Lumen when a search ahead is over, as far as the service knows: a POV update can change that code (6)."""
+	return _state['reports']
 
 
 def _source(path, stamp):
@@ -514,6 +521,8 @@ def apply(log=None):
 			text = f.read()
 		if stamp in text:
 			result[rel] = 'already'
+			if rel == 'modules/sources.py':
+				_state['reports'] = PRECHECK in text
 			continue
 		if MARK in text:  # an older patch version: start again from the original
 			if not os.path.exists(orig):
@@ -542,5 +551,7 @@ def apply(log=None):
 			f.write(text)
 		os.replace(path + '.lumen-tmp', path)
 		result[rel] = 'patched'
+		if rel == 'modules/sources.py':
+			_state['reports'] = PRECHECK in text
 		log('POV patched: %s (v%d)' % (rel, VERSION))
 	return result

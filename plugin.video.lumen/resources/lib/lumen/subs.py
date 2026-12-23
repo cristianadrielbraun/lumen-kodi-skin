@@ -230,7 +230,7 @@ def _imdb_ids(profile, job):
 	try:
 		ep = show.cached(profile, 'episode_%s_%s_%s' % (job['tmdb_id'], job['season'], job['episode']), 7 * 86400,
 		                 lambda: fetch.tmdb('/tv/%s/season/%s/episode/%s' % (job['tmdb_id'], job['season'], job['episode']),
-		                                    language='en-US'))
+		                                    language='en-US', append_to_response='credits'))  # in English its page's own file (movie.episode_record)
 		name = ep.get('name') or ''
 	except Exception:
 		name = ''

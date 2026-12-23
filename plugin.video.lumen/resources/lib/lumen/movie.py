@@ -3,14 +3,14 @@
 The card's onclick copies what the row already knows (title, art, plot, year, genres, rating, runtime) into
 Window(Home).Property(lumen.movie.*) so the page renders instantly. The page's cast row then calls
 action=cast, which also publishes the details only TMDb's full record has: tagline, director(s), writers,
-age rating. One TMDb call per movie, cached on disk for a week.
+age rating. One TMDb call per movie, cached on disk for a week; an older copy is shown while it is fetched again (show.cached).
 
 The lists' cards are cards.Card, for whoever asked (pages.py). A page's properties are worked out first and set together: each
 one set makes the screen wait a little.
 """
 import xbmcgui
 
-from lumen.show import cached, publish, _fetcher
+from lumen.show import OLD, cached, publish, settled, _fetcher
 from lumen import cards, config, nav, wrap
 from lumen.lang import t
 from lumen.sources import IMG
@@ -25,7 +25,8 @@ def details(profile, tmdb_id):
 	from lumen import lang
 	extra = ',translations' if lang.spanish() else ''
 	return cached(profile, lang.key('movie_%s' % tmdb_id), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
-		'/movie/%s' % tmdb_id, language='en-US', append_to_response='credits,release_dates' + extra)))
+		'/movie/%s' % tmdb_id, language='en-US', append_to_response='credits,release_dates' + extra)),
+	              settled('release_date'))
 
 
 def _certification(data):
@@ -95,7 +96,8 @@ def episode_record(profile, tmdb_id, season, number):
 	from lumen import lang
 	extra = ',translations' if lang.spanish() else ''
 	return cached(profile, lang.key('episode_%s_%s_%s' % (tmdb_id, season, number)), MOVIE_TTL, lambda: lang.overlay(_fetcher().tmdb(
-		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits' + extra)))
+		'/tv/%s/season/%s/episode/%s' % (tmdb_id, season, number), language='en-US', append_to_response='credits' + extra)),
+	              settled('air_date'))
 
 
 def still(data):
@@ -179,7 +181,7 @@ def _director_items(profile, data, tmdb_id):
 				votes[c['id']] = max(votes.get(c['id'], 0), c.get('vote_count') or 0)
 		ids = sorted(votes, key=votes.get, reverse=True)[:MORE]
 		return _fetch_items(lambda f: f._items('movie', ids, limit=MORE))
-	return cached(profile, lang.key('movie_dir_%s_%s' % (person_id, tmdb_id), titled=True), MORE_TTL, fetch)
+	return cached(profile, lang.key('movie_dir_%s_%s' % (person_id, tmdb_id), titled=True), MORE_TTL, fetch, OLD)
 
 
 def _similar_items(profile, tmdb_id):
@@ -187,7 +189,7 @@ def _similar_items(profile, tmdb_id):
 	full list, action=similar, fetches its 60 when opened)."""
 	from lumen import lang
 	return cached(profile, lang.key('similar_row_movie_%s' % tmdb_id, titled=True), MORE_TTL,
-	              lambda: _fetch_items(lambda f: f.similar_widget('movie', tmdb_id, limit=MORE + 1)))
+	              lambda: _fetch_items(lambda f: f.similar_widget('movie', tmdb_id, limit=MORE + 1)), OLD)
 
 
 def _genre_items(profile, data, tmdb_id):
@@ -200,8 +202,9 @@ def _genre_items(profile, data, tmdb_id):
 	for use in ([genres, genres[:1]] if len(genres) > 1 else [genres] if genres else []):
 		params = {'media': 'movie', 'genre': ','.join(str(g) for g, _ in use)}
 		query = {'with_genres': params['genre']}
+		# query=query: this turn's, as the service can fetch it after the loop (cached)
 		found = cached(profile, lang.key('genre_row_movie_%s' % params['genre'].replace(',', '-'), titled=True), MORE_TTL,
-		               lambda: _fetch_items(lambda f: f.discover_widget('movie', query, limit=MORE + 2)))
+		               lambda query=query: _fetch_items(lambda f: f.discover_widget('movie', query, limit=MORE + 2)), OLD)
 		items = [i for i in found if str(i['meta']['tmdb_id']) != str(tmdb_id)]
 		if len(items) >= 10:
 			break

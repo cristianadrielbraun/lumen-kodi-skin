@@ -227,7 +227,7 @@ def warm_timer():
 	          E('stop', '!System.IdleTime(1)'),
 	          E('onstart', tell(card('person')), condition=person),
 	          E('onstart', tell(title % '1150'), condition='!%s + %s' % (person, show)),
-	          E('onstart', tell(title % ''), condition='!%s + !%s' % (person, show)))]
+	          E('onstart', tell(title % '' + card('continue')), condition='!%s + !%s' % (person, show)))]
 
 
 if __name__ == '__main__':

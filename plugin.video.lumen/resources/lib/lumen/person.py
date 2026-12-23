@@ -4,14 +4,15 @@ their birth (and death), biography, and the movies and shows they are known for.
 A cast card's click copies the person's id, name and small photo into Window(Home).Property(lumen.person.*), so
 the page shows them at once (Includes_Lumen.xml L_PersonOpen). The page's row then calls action=person, which
 publishes the rest (lumen.person.photo / meta / bio / bio_full / fanart) and lists the titles. TMDb: one call per person,
-cached on disk for a week; the titles' details come from the shared metadata cache, the list itself is kept a day.
+cached on disk for a week; the titles' details come from the shared metadata cache, the list itself is kept a day. Older copies
+are shown while they are fetched again (show.cached).
 """
 import re
 import time
 
 from lumen import cards, lang, wrap
 from lumen.lang import t
-from lumen.show import cached, publish, _fetcher
+from lumen.show import OLD, cached, publish, _fetcher
 from lumen.sources import IMG, _item
 
 PERSON_TTL = 7 * 86400
@@ -29,7 +30,7 @@ DEPARTMENTS = {'Acting', 'Directing', 'Writing', 'Production', 'Sound', 'Camera'
 def details(profile, person_id):
 	extra = ',translations' if lang.spanish() else ''
 	return cached(profile, lang.key('person_%s' % person_id), PERSON_TTL, lambda: lang.overlay(_fetcher().tmdb(
-		'/person/%s' % person_id, language='en-US', append_to_response='combined_credits' + extra), fields=('biography',)))
+		'/person/%s' % person_id, language='en-US', append_to_response='combined_credits' + extra), fields=('biography',)), OLD)
 
 
 def _age(born, until):
@@ -128,7 +129,7 @@ def known_for(profile, person_id, d):
 				item['credit'] = credit
 				items.append(item)
 		return items
-	return cached(profile, lang.key('person_items_%s' % person_id, titled=True), ITEMS_TTL, fetch)
+	return cached(profile, lang.key('person_items_%s' % person_id, titled=True), ITEMS_TTL, fetch, OLD)
 
 
 def page(profile, person_id):

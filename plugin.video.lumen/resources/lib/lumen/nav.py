@@ -68,6 +68,14 @@ def settle(wait, secs):
 		pause = min(pause * 1.2, 0.1)
 
 
+def wanted(tmdb_id, season):
+	"""The number of the episode the show page opened for, when it is in that season of that show; else ''."""
+	home = _home()
+	have = lambda name: home.getProperty('lumen.' + name)
+	there = home.getProperty(EPISODE_AT) and have('show.id') == str(tmdb_id) and have('ep.season') == str(season)
+	return have('ep.number') if there else ''
+
+
 def aim(cards, tmdb_id, season):
 	"""The show page opened for an episode (Continue Watching, Back): its place in the list as it is, as a season's numbers can start
 	late or have gaps. None if it isn't in there, or another season was chosen meanwhile."""

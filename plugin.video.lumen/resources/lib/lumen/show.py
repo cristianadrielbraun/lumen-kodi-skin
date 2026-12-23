@@ -1,8 +1,9 @@
 """Data for the skin's show page (Custom_1150_LumenShow.xml): seasons, episodes and the Play button.
 
-TMDb responses are cached on disk (show 1 day, season 6 hours) so revisiting a show is instant. The lists' cards are cards.Card
-(pages.py hands them over).
+TMDb responses are cached on disk (show 1 day, season 6 hours), and a page shows older ones too while they are fetched again
+(cached), so revisiting a show is instant. The lists' cards are cards.Card (pages.py hands them over).
 """
+import collections
 import json
 import os
 import sqlite3
@@ -10,10 +11,11 @@ import threading
 import time
 from urllib.parse import urlencode
 
+import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import cards, config, lang, net, wrap
+from lumen import cards, config, lang, nav, net, wrap
 from lumen.lang import t
 from lumen.sources import IMG, STILL
 from lumen.store import save
@@ -24,12 +26,19 @@ SEASON_BUTTONS = 1400  # first season button id in Custom_1150_LumenShow.xml (to
 MAX_SEASON_BUTTONS = 40
 
 
+OLD = 30 * 86400  # seconds a copy can be shown for while it is fetched again (cached): as long as it is kept (refresh.sweep)
+SETTLED = 14 * 86400  # from this long after a title's release on, what TMDb says about it hardly changes (settled)
+BREATHER = 0.5  # seconds a page is left alone before what it showed an old copy of is fetched again
 _fetching = {}  # {path: a lock} of what is being fetched
+_behind, _paths, _renewing = collections.deque(), set(), threading.Lock()  # what _renew has to do: (path, the old copy, fetch, then)
 
 
-def cached(profile, name, ttl, fetch):
+def cached(profile, name, ttl, fetch, old=0, then=None):
 	"""fetch() through a disk cache; when fetching fails, a stale copy is better than an error page. Whoever wants what is being
-	fetched already (a page opened while warm.py was at it) waits for that."""
+	fetched already (a page opened while warm.py was at it) waits for that.
+	old: a page would rather have a copy of up to this many seconds now than wait: it gets that, and the service fetches it again
+	afterwards; then(the old one, the new one) is called once that is on disk. Or old(copy, when it was fetched), which says how many.
+	In a plugin call it waits: its Python ends with its answer."""
 	safe = name.replace('|', '.')  # lang.key's 'movie_1|es-MX': Windows refuses | in a file name
 	path = os.path.join(profile, 'tmdb', safe + '.json')
 	if safe != name and not os.path.exists(path):
@@ -37,8 +46,11 @@ def cached(profile, name, ttl, fetch):
 			os.replace(os.path.join(profile, 'tmdb', name + '.json'), path)
 		except OSError:
 			pass
-	stale, good = _kept(path, ttl)
-	if good:
+	stale, at = _kept(path)
+	if _good(at, ttl):
+		return stale
+	if stale is not None and old and config.service and _good(at, old(stale, at) if callable(old) else old):
+		_later(path, stale, fetch, then)
 		return stale
 	turn = _fetching.setdefault(path, threading.Lock())
 	waited = not turn.acquire(False)
@@ -46,8 +58,8 @@ def cached(profile, name, ttl, fetch):
 		turn.acquire()
 	try:
 		if waited:
-			stale, good = _kept(path, ttl)
-			if good:
+			stale, at = _kept(path)
+			if _good(at, ttl):
 				return stale
 		try:
 			data = fetch()
@@ -55,24 +67,78 @@ def cached(profile, name, ttl, fetch):
 			if stale is not None:
 				return stale
 			raise
-		try:
-			os.makedirs(os.path.dirname(path), exist_ok=True)
-			save(path, data)
-		except OSError:  # a full disk: the page still shows, uncached
-			pass
+		_keep(path, data)
 		return data
 	finally:
 		_fetching.pop(path, None)
 		turn.release()
 
 
-def _kept(path, ttl):
-	"""(the copy on disk or None, whether it is recent enough)."""
+def _kept(path):
+	"""(the copy on disk or None, when it was fetched)."""
 	try:
 		with open(path, encoding='utf-8') as f:
-			return json.load(f), time.time() - os.path.getmtime(path) < ttl
+			return json.load(f), os.path.getmtime(path)
 	except (OSError, ValueError):
-		return None, False
+		return None, 0
+
+
+def _good(at, ttl):
+	return time.time() - at < ttl
+
+
+def _keep(path, data):
+	"""Whether it is on disk now. A full disk: the page still shows, uncached."""
+	try:
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		save(path, data)
+		return True
+	except OSError:
+		return False
+
+
+def settled(day):
+	"""cached's old for a title's own page, which isn't loaded again when its record has changed: a copy from well after the title
+	came out (day: the record's name for that date). Before, its people, its picture, even its name can still be missing."""
+	return lambda data, at: OLD if data.get(day) and data[day] <= time.strftime('%Y-%m-%d', time.localtime(at - SETTLED)) else 0
+
+
+def _later(path, *work):
+	"""Have the service fetch it again, after what is waiting already."""
+	with _renewing:
+		if path in _paths:
+			return
+		_paths.add(path)
+		_behind.append((path,) + work)
+		if len(_paths) == 1:
+			threading.Thread(target=_renew, name='lumen-renew', daemon=True).start()
+
+
+def _renew():
+	"""Fetch again what was shown from an old copy, one after the other. What can't be had stays as it is."""
+	monitor, path, lost = xbmc.Monitor(), None, False
+	monitor.waitForAbort(BREATHER)
+	while not monitor.abortRequested():
+		with _renewing:
+			_paths.discard(path)
+			if lost:  # no connection: the rest would wait for nothing, one after the other
+				_paths.clear()
+				_behind.clear()
+			if not _behind:
+				return
+			path, was, fetch, then = _behind.popleft()
+		lost, turn = False, _fetching.setdefault(path, threading.Lock())
+		if turn.acquire(False):  # else someone who waits for it is fetching it
+			try:
+				data = fetch()
+				if _keep(path, data) and then:
+					then(was, data)
+			except Exception as e:
+				xbmc.log('[lumen] still the old copy of %s: %s' % (os.path.basename(path), e))
+				lost = isinstance(e, OSError) and not isinstance(e, net.error.HTTPError)
+			finally:
+				_fetching.pop(path, None)
+				turn.release()
 
 
 def _fetcher():
@@ -179,8 +245,30 @@ def _after(numbered, last):
 	return (later[0], 1) if later else None
 
 
-def show_data(profile, tmdb_id):
-	return cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'))
+def show_data(profile, tmdb_id, old=0):
+	"""TMDb's record of a show. old: cached's; the page is loaded again if what it shows of the record has changed."""
+	return cached(profile, 'show_%s' % tmdb_id, SHOW_TTL, lambda: _fetcher().tmdb('/tv/%s' % tmdb_id, language='en-US'), old,
+	              lambda was, now: _seen_seasons(was) != _seen_seasons(now) and _again(tmdb_id))
+
+
+def _seen_seasons(data):
+	"""What the page shows of a show's record: not its votes, which change every day."""
+	episode = lambda e: [(e or {}).get(k) for k in ('season_number', 'episode_number', 'air_date')]
+	return ([(s.get('season_number'), s.get('episode_count')) for s in data.get('seasons') or []], data.get('status'),
+	        episode(data.get('last_episode_to_air')), episode(data.get('next_episode_to_air')))
+
+
+def _seen_episodes(data):
+	"""The same of a season's."""
+	return [[e.get(k) for k in ('episode_number', 'name', 'overview', 'air_date', 'runtime', 'still_path')] for e in data.get('episodes') or []]
+
+
+def _again(tmdb_id, season=None):
+	"""The show's page loads its seasons, episodes and Play button again, if it is still about that show (and shows that season)."""
+	home = xbmcgui.Window(10000)
+	if home.getProperty('lumen.show.id') == str(tmdb_id) and season in (None, home.getProperty('lumen.show.season')):
+		home.setProperty('lumen.show.rev', str(int(time.time())))
+		nav.peek()
 
 
 def next_up(profile, tmdb_id, data=None):
@@ -212,7 +300,9 @@ def seasons(profile, tmdb_id):
 	on the Home window; the scores as soon as they are in."""
 	from lumen import mylist, scores
 	arriving = scores.start(profile, 'tv', tmdb_id)
-	data = show_data(profile, tmdb_id)
+	coming = _continue_entry(profile, tmdb_id)  # an old record will do if it has the season of the episode to continue with
+	data = show_data(profile, tmdb_id, lambda data, at: OLD if not coming or any(
+		s.get('season_number') == coming.get('season') for s in data.get('seasons') or []) else 0)
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
 	specials = [s for s in data.get('seasons') or [] if s.get('season_number') == 0]
 	up = next_up(profile, tmdb_id, data) or {}  # the Play button
@@ -299,27 +389,30 @@ def airing(data, today=None):
 	return '', ''
 
 
-def season_data(profile, tmdb_id, season):
+def season_data(profile, tmdb_id, season, old=0):
 	"""TMDb's season record (episodes with names, plots, stills), cached; in Kodi's language (lang.py), with the
-	English names / plots where TMDb has no translation."""
+	English names / plots where TMDb has no translation. old: as show_data's."""
 	def fetch():
 		english = _fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language='en-US')
 		if not lang.spanish():
 			return english
 		return lang.merge_episodes(_fetcher().tmdb('/tv/%s/season/%s' % (tmdb_id, season), language=lang.code()), english)
-	return cached(profile, lang.key('season_%s_%s' % (tmdb_id, season)), SEASON_TTL, fetch)
+	return cached(profile, lang.key('season_%s_%s' % (tmdb_id, season)), SEASON_TTL, fetch, old,
+	              lambda was, now: _seen_episodes(was) != _seen_episodes(now) and _again(tmdb_id, str(season)))
 
 
 def episodes(profile, tmdb_id, season):
 	if season == '':
 		return []
-	try:
-		data = season_data(profile, tmdb_id, season)
+	entry = _continue_entry(profile, tmdb_id) or {}
+	asked = {nav.wanted(tmdb_id, season), str(entry.get('episode')) if str(entry.get('season')) == str(season) else ''} - {''}
+	try:  # an old list will do, unless the episode the page is about has come out since
+		data = season_data(profile, tmdb_id, season, lambda data, at: OLD if asked <= {
+			str(e.get('episode_number')) for e in data.get('episodes') or []} else 0)
 	except net.error.HTTPError as e:
 		if e.code != 404:
 			raise
 		return []  # a season number this show does not have (e.g. left over from the previous show)
-	entry = _continue_entry(profile, tmdb_id) or {}
 	watched, progress = _history(tmdb_id)
 	today, number = time.strftime('%Y-%m-%d'), int(season)
 	from lumen import downloads, spoilers

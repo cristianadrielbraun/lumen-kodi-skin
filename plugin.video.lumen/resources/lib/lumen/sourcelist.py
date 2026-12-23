@@ -958,14 +958,52 @@ def keep_results(results, orig, meta):
 		log('could not keep the sources found: %s' % e, xbmc.LOGWARNING)
 
 
-def kept_results(meta):
-	"""(results, all results before POV's filters) the search ahead found for this title lately, or None."""
-	from lumen import fallback
+def _join(meta, search):
+	"""Play while the search ahead for this title is still at it: wait for it behind POV's search screen. One more would ask the same
+	sites again, next to the first. Up to the time a search can take (search: POV's Sources, with its limit for the sites, then again for
+	what the debrid services have): after that POV searches as usual."""
+	from lumen import ahead, fallback
+	key = fallback.title_key(meta)
+	began = ahead.finding(key)
+	if not began:
+		return
+	log('waiting for the search ahead, %d s old' % (time.time() - began))
+	monitor, screen, sites = xbmc.Monitor(), search.progress_dialog, int(search.timeout) + 1
+	if screen.full_screen:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+		screen.make(meta)
+	try:
+		while ahead.finding(key) and not _kept_since(key, began) and time.time() - began < 2 * sites + 3 and not monitor.waitForAbort(0.2):
+			if screen.full_screen:
+				screen.update('', min(95, int(100 * (time.time() - began) / sites)))
+	finally:
+		if screen.full_screen:
+			screen.kill()
+
+
+def _kept(key):
+	"""keep_results' entry for a title, or None."""
 	try:
 		with open(KEPT) as f:
-			entry = json.load(f).get(fallback.title_key(meta))
+			return json.load(f).get(key)
 	except (OSError, ValueError):
 		return None
+
+
+def _kept_since(key, began):
+	"""Whether a title's list has been kept since then; the file is only read once it has changed."""
+	try:
+		return os.path.getmtime(KEPT) >= began and (_kept(key) or {}).get('t', 0) >= began
+	except OSError:
+		return False
+
+
+def kept_results(meta, search=None):
+	"""(results, all results before POV's filters) the search ahead found for this title lately, or None. search: see _join."""
+	from lumen import fallback
+	if search:
+		_join(meta, search)
+	entry = _kept(fallback.title_key(meta))
 	if not entry or time.time() - entry.get('t', 0) >= PRECHECK_AGAIN or not entry.get('results'):
 		return None
 	log('using the %d sources found ahead %d s ago: no search' % (len(entry['results']), time.time() - entry['t']))
