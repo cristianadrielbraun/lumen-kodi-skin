@@ -8,7 +8,6 @@ The Lumen service runs for as long as Kodi does, so it:
 - confirm(): after each playback, checks MDBList got it and sends it if not (no double plays);
 - renew(): re-sends paused items shortly before MDBList would expire them;
 - backfill(): one-off, from the gear menu: sends what POV recorded locally but MDBList never got.
-Uses POV's MDBList token read-only, like the rest of Lumen.
 """
 import calendar
 import os

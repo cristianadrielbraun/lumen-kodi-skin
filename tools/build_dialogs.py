@@ -630,6 +630,38 @@ def dialog_extended_progress():
 	return E('window', slide_in(), E('controls', card), type='dialog')
 
 
+# --- script-lumen-signin.xml ---------------------------------------------------------------------------------------
+
+def signin_window():
+	"""script-lumen-signin.xml: signing in to MDBList (plugin.video.lumen signin.py, which sets the texts as the window's properties
+	signin.*). 20 the QR code, which signin.py draws; 10 cancel. The code is 37 squares wide with its margin: 10 pixels each."""
+	W, H, QR = 1120, 632, 370
+	prop = '$INFO[Window.Property(signin.%s)]'
+	waiting = 'String.IsEmpty(Window.Property(signin.code))'
+	ready = '!' + waiting
+	left, top, right = 56, 112, 56 + QR + 24 + 56
+	white = control('group', *box(left, top, QR + 24, QR + 24),
+	                image(0, 0, QR + 24, QR + 24, 'lumen/card22.png', 'FFFFFFFF', '22', ready),
+	                image(0, 0, QR + 24, QR + 24, 'lumen/card22.png', 'lumen_soft', '22', waiting),
+	                image((QR + 24 - 96) // 2, (QR + 24 - 96) // 2, 96, 96, 'lumen/spinner.png', None, None, waiting,
+	                      E('animation', 'Conditional', effect='rotate', end='-360', center='auto', time='1000', loop='true',
+	                        reversible='false', condition='true')),
+	                control('image', *box(12, 12, QR, QR), E('aspectratio', 'keep'), id='20'))
+	steps = control('group', *box(right, top, W - right - 56, QR + 24), vis(ready), *fades(),
+	                label(0, 10, W - right - 56, 44, 'L_MenuFocus', 'lumen_text', prop % 'scan'),
+	                label(0, 92, W - right - 56, 36, 'L_Plot', 'lumen_text_dim', prop % 'open'),
+	                label(0, 130, W - right - 56, 48, 'L_Header', 'lumen_text', prop % 'site'),
+	                label(0, 218, W - right - 56, 36, 'L_Plot', 'lumen_text_dim', prop % 'enter'),
+	                label(0, 262, W - right - 56, 72, 'L_PageTitle', 'lumen_text', prop % 'code'))
+	return dialog(control('group', *box((SCREEN_W - W) // 2, (SCREEN_H - H) // 2, W, H),
+	                      use('L_Panel', width=str(W), height=str(H)),
+	                      heading(56, 40, W - 112, None, prop % 'title'),
+	                      white, steps,
+	                      label(56, H - 40 - 64, W - 112 - 240, 64, 'L_Meta', 'lumen_text_dim', prop % 'status'),
+	                      buttons_row('9000', W - 56 - 240, H - 40 - 64, 240, [pill_button('10', prop % 'cancel')])),
+	              default='10')
+
+
 # --- DialogBusy.xml ------------------------------------------------------------------------------------------------
 
 def dialog_busy():
@@ -993,6 +1025,7 @@ if __name__ == '__main__':
 			('DialogButtonMenu.xml', dialog_button_menu, 'the shutdown menu'),
 			('DialogNotification.xml', dialog_notification, 'notifications'),
 			('DialogExtendedProgressBar.xml', dialog_extended_progress, 'background progress'),
+			('script-lumen-signin.xml', signin_window, 'signing in to MDBList'),
 			('DialogBusy.xml', dialog_busy, 'the busy spinner'),
 			('DialogKeyboard.xml', dialog_keyboard, 'the on-screen keyboard'),
 			('DialogNumeric.xml', dialog_numeric, 'the number pad'),

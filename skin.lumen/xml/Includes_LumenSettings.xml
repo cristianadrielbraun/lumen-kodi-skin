@@ -113,6 +113,7 @@
 		<value condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">full</value>
 	</variable>
 	<variable name="LumenSetting816">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),in) + !String.IsEmpty(Window(Home).Property(lumen.mdblist.user))">$INFO[Window(Home).Property(lumen.mdblist.user)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),in)">$LOCALIZE[31909]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),out)">$LOCALIZE[31960]</value>
 	</variable>

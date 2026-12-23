@@ -12,7 +12,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lumen import bar, config, paths, pictures, sources
+from lumen import account, bar, config, paths, pictures, sources
 from lumen.sources import Fetcher, RateLimited
 from lumen.store import Store
 
@@ -140,13 +140,15 @@ def set_own_tmdb_key(key):
 
 
 def tokens():
-	"""Borrow POV's credentials. Read-only: POV owns the MDBList OAuth refresh cycle. TMDb: your own key when you set
-	one, else POV's shared read token."""
-	mdb = config.pov_setting('mdblist.token')
-	expires = int(config.pov_setting('mdblist.expires') or 0)
-	if expires and expires < time.time():
-		log('POV MDBList token expired; waiting for POV to refresh it', xbmc.LOGWARNING)
-		mdb = ''
+	"""What to ask MDBList and TMDb with. MDBList: Lumen's own sign-in (account.py), else POV's, which only POV renews. TMDb: your own
+	key when you set one, else POV's shared read token."""
+	mdb = account.token()
+	if not mdb:
+		mdb = config.pov_setting('mdblist.token')
+		expires = int(config.pov_setting('mdblist.expires') or 0)
+		if expires and expires < time.time():
+			log('POV MDBList token expired; waiting for POV to refresh it', xbmc.LOGWARNING)
+			mdb = ''
 	return mdb, own_tmdb_key() or config.pov_setting('tmdb_read_token')
 
 
@@ -191,7 +193,19 @@ def more_path(spec, more):
 TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
 NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in."
-MDBLIST = 'lumen.mdblist'  # Home property: in (POV holds an MDBList sign-in), out; empty until known (Lumen settings > Rows)
+MDBLIST = 'lumen.mdblist'  # Home property: in (signed in to MDBList), out; empty until known (Lumen settings > Rows)
+MDBLIST_USER = 'lumen.mdblist.user'  # Home property: who is, when that is Lumen's own sign-in; empty when it is POV's
+
+
+def publish_account(token):
+	"""Whether, and how, Lumen is signed in to MDBList: for Lumen settings > Rows, and Home when it isn't."""
+	from lumen import lang
+	home, own = xbmcgui.Window(10000), account.signed_in()
+	if config.service and account.ended():
+		xbmcgui.Dialog().notification(lang.t('Your MDBList sign-in ended'), lang.t('Sign in again in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 8000)
+	home.setProperty(SETUP, '' if token else lang.t(NO_MDBLIST))
+	home.setProperty(MDBLIST_USER, (account.name() or lang.t('Signed in')) if own else '')
+	home.setProperty(MDBLIST, 'in' if token else 'out')
 
 
 QUOTA, QUOTA_RESET = 'lumen.mdblist.quota', 'lumen.mdblist.reset'  # Home properties: Lumen settings > Rows > MDBList usage
@@ -274,10 +288,8 @@ def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable (the rows that
 	need only TMDb are refreshed anyway, and the home page says how to sign in). Raises RateLimited when the
 	MDBList quota does not allow it (after saving what was done)."""
-	from lumen import lang
 	s, defs, f = store(), widgets(), fetcher(None, reserve)
-	xbmcgui.Window(10000).setProperty(SETUP, '' if f.mdblist_token else lang.t(NO_MDBLIST))
-	xbmcgui.Window(10000).setProperty(MDBLIST, 'in' if f.mdblist_token else 'out')
+	publish_account(f.mdblist_token)
 	todo = list(defs) if keys is None else keys
 	if not f.mdblist_token:
 		todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]

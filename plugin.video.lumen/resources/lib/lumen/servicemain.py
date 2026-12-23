@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config, lane, lang, net, paths, refresh, sources, tracking
+from lumen import account, config, lane, lang, net, paths, refresh, sources, tracking
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -29,6 +29,7 @@ def code_version():
 # sources.mdblist_call for the reserves. A full lists pass is ~13 calls, Continue Watching 3.
 CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box refresh it right away
 RENEW_EVERY = 24 * 3600
+ACCOUNT_EVERY = 3600  # is Lumen's MDBList sign-in due to be renewed?
 POV_PATCH_EVERY = 3600  # re-apply the download patches after a POV update
 RETRY_AFTER = 30 * 60  # after a network error
 RETRY_ROWS = 120  # rows that could not be fetched (no network yet when Kodi started), then twice as long each time
@@ -379,7 +380,7 @@ class Service(xbmc.Monitor):
 			corners.check()
 		except Exception as e:  # never stops the service
 			refresh.log('corners: %s' % e)
-		lists_due = renew_due = patch_due = 0
+		lists_due = renew_due = patch_due = account_due = 0
 		pillow_due = time.time() + PILLOW_AFTER
 		sweep_due = time.time() + SWEEP_AFTER
 		stored = refresh.store()
@@ -468,6 +469,9 @@ class Service(xbmc.Monitor):
 						lists, sources.RESERVE_LISTS, max_age=every - 600), now, every)
 				elif now >= renew_due:
 					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
+				elif now >= account_due:
+					account_due = now + ACCOUNT_EVERY
+					account.keep()
 				elif now >= sweep_due:
 					sweep_due = now + 24 * 3600
 					try:

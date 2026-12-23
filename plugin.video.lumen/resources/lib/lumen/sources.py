@@ -1,5 +1,6 @@
 """Network side: MDBList lists + TMDb metadata. No Kodi imports, so it runs anywhere."""
 import json
+import os
 import time
 import urllib.parse
 
@@ -48,6 +49,7 @@ RESERVE_CONTINUE = 200  # Continue Watching / renewing resume points
 RESERVE_SCORES = 250  # the scores on the movie and show pages (scores.py): nice to have, never Continue Watching's
 RESERVE_USER = 50  # something the user is waiting for (See all, browse lists, tracking after playback)
 RATE_FILE = None  # set by the Kodi side (profile folder) so the service and the plugin share the state
+renew = None  # set by the Kodi side (account.py): the token that follows one MDBList refuses, '' or the same when there is none
 
 
 class RateLimited(Exception):
@@ -55,7 +57,7 @@ class RateLimited(Exception):
 
 
 class NoAccount(Exception):
-	"""No MDBList account in POV: nothing to ask MDBList with."""
+	"""Not signed in to MDBList, in Lumen or in POV: nothing to ask it with."""
 
 
 def quota_text(remaining, reset):
@@ -91,6 +93,14 @@ def _save_rate(remaining, limit, reset):
 		pass
 
 
+def forget_rate():
+	"""Another account, or none: what was known of the day's calls isn't about it."""
+	try:
+		os.remove(RATE_FILE)
+	except (TypeError, OSError):
+		pass
+
+
 def _int(value):
 	try:
 		return int(value)
@@ -114,6 +124,10 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 		           _int(h.get('x-ratelimit-reset')) or _next_utc_midnight())
 		return json.loads(answer)
 	except net.error.HTTPError as e:
+		if e.code == 401 and renew:
+			fresh = renew(token)
+			if fresh and fresh != token:
+				return mdblist_call(fresh, path, body, reserve)
 		if e.code == 429:
 			reset = _int(e.headers.get('x-ratelimit-reset')) or _next_utc_midnight()
 			_save_rate(0, _int(e.headers.get('x-ratelimit-limit')), reset)

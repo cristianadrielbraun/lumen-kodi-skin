@@ -152,29 +152,27 @@ def refresh_now():
 
 
 def mdblist_signin():
-	"""Lumen settings > Rows > MDBList account. Lumen uses POV's MDBList sign-in (refresh.tokens), and POV signs in
-	from its My Services list (plugin.video.pov modules/myservices.py: choose MDBList, enter the code shown on
-	mdblist.com). Opens that list, then watches POV's token for a while: once it changes, says so, updates the
-	status the settings row shows and, on a sign-in, fetches the rows at once instead of at the next refresh."""
-	before = refresh.tokens()[0]
-	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?mode=myservices)')
-	monitor = xbmc.Monitor()
-	for _ in range(300):  # 10 minutes: the device code POV shows lasts about that long
-		if monitor.waitForAbort(2):
+	"""Lumen settings > Rows > MDBList account: sign in on this device (signin.py), or out. On a sign-in the rows are fetched at once
+	instead of at the next refresh. Signed out, Lumen goes back to POV's sign-in, if there is one."""
+	from lumen import account, signin
+	if account.signed_in():
+		who = account.name()
+		text = t('Signed in as %s.') % who if who else t('Signed in')
+		if not dialog.yesno(t('MDBList account'), text, nolabel=t('Back'), yeslabel=t('Sign out')):
 			return
+		account.end()
 		token = refresh.tokens()[0]
-		if token != before:
-			break
-	else:
+		refresh.publish_account(token)
+		refresh.publish_quota()
+		notify(t("Signed out. Lumen uses POV's MDBList sign-in now") if token else t('Signed out of MDBList'))
 		return
-	home = xbmcgui.Window(10000)
-	home.setProperty(refresh.MDBLIST, 'in' if token else 'out')
-	if not token:
-		home.setProperty(refresh.SETUP, t(refresh.NO_MDBLIST))
-		notify(t('Signed out of MDBList'))
-		return
-	notify(t('Signed in to MDBList. Fetching your rows'))
-	refresh_now()
+	done, error = signin.run()
+	if done:
+		refresh.publish_account(refresh.tokens()[0])
+		notify(t('Signed in to MDBList. Fetching your rows'))
+		refresh_now()
+	elif error:
+		warn(t('Not signed in'), t('MDBList did not approve it.') if error == 'access_denied' else t('MDBList answered: %s') % error)
 
 
 def tmdb_key():
@@ -212,7 +210,7 @@ def send_history():
 	from lumen import sources, tracking
 	token = refresh.tokens()[0]
 	if not token:
-		notify(t('MDBList is not available (log in to MDBList in POV)'))
+		notify(t('Sign in to MDBList first, in Lumen settings > Rows'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
@@ -336,7 +334,7 @@ def add_list(page, rows):
 		path += '?%s=%s' % (query_param, quote_plus(query))
 	f = refresh.fetcher()
 	if not f.mdblist_token:
-		notify(t('MDBList is not available (log in to MDBList in POV)'))
+		notify(t('Sign in to MDBList first, in Lumen settings > Rows'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:

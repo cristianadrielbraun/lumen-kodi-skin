@@ -1,5 +1,5 @@
 """Scores from several sites on the movie and show pages: IMDb, Rotten Tomatoes (critics), Metacritic, from MDBList
-(GET /tmdb/movie|show/<id>, one call per title, with POV's MDBList sign-in).
+(GET /tmdb/movie|show/<id>, one call per title).
 
 Published as Window(Home).Property(lumen.movie.scores) / (lumen.show.scores): "IMDb 8.8   Rotten Tomatoes 81%   Metacritic 67",
 the site names dimmed. The page shows TMDb's score instead while it is empty (no MDBList sign-in, MDBList doesn't know

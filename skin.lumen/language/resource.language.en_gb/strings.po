@@ -1136,12 +1136,12 @@ msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31908"
-msgid "Most rows come from your MDBList lists, through POV's sign-in. OK opens POV's My Services: choose MDBList there and enter the code it shows on mdblist.com."
+msgid "Most rows come from your MDBList lists. OK shows a code to scan with your phone, or to enter on mdblist.com. Until you sign in here, Lumen uses POV's MDBList sign-in, if there is one."
 msgstr ""
 
 #: /xml/SkinSettings.xml
 msgctxt "#31909"
-msgid "Signed in"
+msgid "Signed in through POV"
 msgstr ""
 
 #: /xml/SkinSettings.xml

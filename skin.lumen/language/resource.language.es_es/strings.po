@@ -1109,13 +1109,13 @@ msgstr "Cuenta de MDBList"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31908"
-msgid "Most rows come from your MDBList lists, through POV's sign-in. OK opens POV's My Services: choose MDBList there and enter the code it shows on mdblist.com."
-msgstr "Casi todas las filas salen de tus listas de MDBList, con la sesión de POV. OK abre My Services de POV: elige MDBList y escribe en mdblist.com el código que muestra."
+msgid "Most rows come from your MDBList lists. OK shows a code to scan with your phone, or to enter on mdblist.com. Until you sign in here, Lumen uses POV's MDBList sign-in, if there is one."
+msgstr "Casi todas las filas salen de tus listas de MDBList. OK muestra un código para escanear con el teléfono o escribir en mdblist.com. Mientras no inicies sesión aquí, Lumen usa la de POV, si la hay."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31909"
-msgid "Signed in"
-msgstr "Sesión iniciada"
+msgid "Signed in through POV"
+msgstr "Con la sesión de POV"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31960"

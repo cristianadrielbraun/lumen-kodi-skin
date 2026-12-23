@@ -9,13 +9,13 @@ def tmp_name(path):
 	return '%s.%x.tmp' % (path, int.from_bytes(os.urandom(6), 'big'))
 
 
-def save(path, data):
-	"""Write a file whole or not at all: data as JSON, or as it is when it is text or bytes."""
+def save(path, data, private=False):
+	"""Write a file whole or not at all: data as JSON, or as it is when it is text or bytes. private: only Kodi's user can read it."""
 	if not isinstance(data, (str, bytes)):
 		data = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 	tmp = tmp_name(path)
 	try:
-		with open(tmp, 'wb') as f:
+		with open(tmp, 'wb', opener=(lambda name, flags: os.open(name, flags, 0o600)) if private else None) as f:
 			f.write(data.encode('utf-8') if isinstance(data, str) else data)
 		os.replace(tmp, path)
 	except OSError:

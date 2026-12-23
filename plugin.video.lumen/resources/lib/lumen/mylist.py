@@ -36,7 +36,7 @@ def toggle(params):
 		return
 	token = refresh.tokens()[0]
 	if not token:
-		xbmcgui.Dialog().notification('Lumen', t('MDBList is not available (log in to MDBList in POV)'), xbmcgui.NOTIFICATION_WARNING, 3000)
+		xbmcgui.Dialog().notification('Lumen', t('Sign in to MDBList first, in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	home = xbmcgui.Window(10000)
 	kind = 'movies' if media == 'movie' else 'shows'
