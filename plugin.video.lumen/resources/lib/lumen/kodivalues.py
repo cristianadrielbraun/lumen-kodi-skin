@@ -15,6 +15,7 @@ import json
 import re
 
 import xbmc
+import xbmcaddon
 import xbmcgui
 
 from lumen.lang import t
@@ -34,6 +35,7 @@ NAMES = {
 	'videoplayer.adjustrefreshrate': {0: 351, 1: 36035, 2: 36036, 3: 36050},
 	'locale.audiolanguage': {'mediadefault': 307, 'original': 308, 'default': 309},
 }
+ADDON_SETTINGS = 10140  # Kodi's window
 ADDONS = ('lookandfeel.skin', 'screensaver.mode')  # the value is an add-on
 
 
@@ -86,3 +88,18 @@ def show():
 	home = xbmcgui.Window(10000)
 	for page, line in lines().items():
 		home.setProperty('lumen.kodi.' + page, line)
+	# the add-ons' page says of one that it updates by itself: only when Kodi does that at all (0: installs updates; 1: tells; 2: never)
+	home.setProperty('lumen.kodi.addons', 'auto' if _rpc('Settings.GetSettingValue', setting='general.addonupdates').get('value') == 0 else '')
+
+
+def addon():
+	"""The name and the icon of the add-on whose settings are open (DialogAddonSettings.xml), which Kodi only gives the id of:
+	lumen.addon.id, .name and .icon on Home. The id last: the page shows the other two once it is this add-on's."""
+	home, id = xbmcgui.Window(10000), xbmcgui.Window(ADDON_SETTINGS).getProperty('Addon.ID')
+	if not id or home.getProperty('lumen.addon.id') == id:
+		return
+	home.clearProperty('lumen.addon.id')
+	one = xbmcaddon.Addon(id)
+	home.setProperty('lumen.addon.name', one.getAddonInfo('name'))
+	home.setProperty('lumen.addon.icon', one.getAddonInfo('icon'))
+	home.setProperty('lumen.addon.id', id)

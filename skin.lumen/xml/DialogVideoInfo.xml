@@ -10,7 +10,7 @@
 			<param name="art" value="$INFO[ListItem.Art(fanart)]" />
 		</include>
 		<control type="image">
-			<left>80</left>
+			<left>40</left>
 			<top>80</top>
 			<width>640</width>
 			<height>200</height>
@@ -19,7 +19,7 @@
 			<visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
 		</control>
 		<control type="textbox">
-			<left>80</left>
+			<left>40</left>
 			<top>120</top>
 			<width>1000</width>
 			<height>160</height>
@@ -30,7 +30,7 @@
 			<visible>!!String.IsEmpty(ListItem.Art(clearlogo))</visible>
 		</control>
 		<control type="label">
-			<left>80</left>
+			<left>40</left>
 			<top>296</top>
 			<width>1100</width>
 			<height>40</height>
@@ -41,7 +41,7 @@
 			<label>$VAR[L_InfoFacts]</label>
 		</control>
 		<control type="label">
-			<left>80</left>
+			<left>40</left>
 			<top>336</top>
 			<width>1100</width>
 			<height>40</height>
@@ -52,7 +52,7 @@
 			<label>$INFO[ListItem.Genre]$INFO[ListItem.Director,  •  ]</label>
 		</control>
 		<control type="textbox" id="4">
-			<left>80</left>
+			<left>40</left>
 			<top>392</top>
 			<width>1000</width>
 			<height>172</height>
@@ -69,9 +69,9 @@
 			<visible>false</visible>
 		</control>
 		<control type="grouplist" id="9000">
-			<left>80</left>
+			<left>40</left>
 			<top>596</top>
-			<width>1760</width>
+			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>16</itemgap>
@@ -238,9 +238,9 @@
 			</control>
 		</control>
 		<control type="list" id="50">
-			<left>64</left>
+			<left>24</left>
 			<top>700</top>
-			<width>1856</width>
+			<width>1896</width>
 			<height>352</height>
 			<orientation>horizontal</orientation>
 			<onup>9000</onup>
@@ -338,6 +338,18 @@
 				</control>
 			</focusedlayout>
 		</control>
-		<include>L_PageClock</include>
+		<control type="label">
+			<left>1380</left>
+			<top>48</top>
+			<width>500</width>
+			<height>40</height>
+			<font>L_Clock</font>
+			<textcolor>lumen_text_dim</textcolor>
+			<selectedcolor>lumen_text_dim</selectedcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label>$INFO[System.Time]</label>
+			<visible>!Skin.HasSetting(lumen_no_clock)</visible>
+		</control>
 	</controls>
 </window>

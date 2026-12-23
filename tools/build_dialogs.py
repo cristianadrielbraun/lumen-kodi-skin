@@ -113,12 +113,6 @@ def components():
 	                      effect('slide', '60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
 	                 anim('WindowClose', effect('fade', '100', '0', '100'),
 	                      effect('slide', '0,0', '60,0', '120', tween='cubic', easing='in'), reversible='false')))
-	c.append(include('L_WinSlideLeft', E('include', 'L_WinSlideLeft_Anim', condition='!' + LITE)))
-	c.append(include('L_WinSlideLeft_Anim',
-	                 anim('WindowOpen', effect('fade', '0', '100', '240'),
-	                      effect('slide', '-60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '100'),
-	                      effect('slide', '0,0', '-60,0', '120', tween='cubic', easing='in'), reversible='false')))
 	# A dialog: fades in growing from a little smaller; fades out
 	# a key still held as the dialog goes is not meant for what comes to the front (build_foundation.py let_go_timers)
 	c.append(include('L_DialogOpen', E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
@@ -146,29 +140,14 @@ def components():
 
 	# Surfaces
 	c.append(Comment('Surfaces'))
-	# a page: lumen_page under two soft grey glows (top left, bottom right), one dithered picture (make_textures.glow)
-	c.append(include('L_PageBackground', control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/glow.png'))))
 	c.append(include('L_Dim', control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/white.png', colordiffuse='lumen_dim'),
 	                                  E('animation', 'WindowOpen', effect='fade', start='0', end='100', time='160',
 	                                    condition='!' + LITE))))
-	# A panel (dialogs) and a card (a page's columns, see-through): panel.png with a faint edge
-	for name, colour in (('L_Panel', 'lumen_panel'), ('L_Card', 'lumen_card')):
-		c.append(include(name, control('group', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
-		                               image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/panel.png', colour, '32'),
-		                               image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/card_edge.png', 'lumen_edge', '32')),
-		                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '400'}))
-
-	# Text
-	c.append(Comment('Text'))
-	c.append(include('L_PageTitle', control('label', *box(80, 52, 1200, 64), E('font', 'L_PageTitle'), E('aligny', 'center'),
-	                                        E('textcolor', 'lumen_text'), E('label', '$PARAM[label]')), params={'label': ''}))
-	c.append(include('L_PageClock', control('label', *box(1340, 52, 500, 64), E('font', 'L_Clock'), E('align', 'right'),
-	                                        E('aligny', 'center'), E('textcolor', 'lumen_text_dim'),
-	                                        E('label', '$INFO[System.Time]'), E('visible', '!Skin.HasSetting(lumen_no_clock)'))))
-	c.append(include('L_HelpText', control('textbox', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
-	                                       E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', '$PARAM[label]'),
-	                                       E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000')),  # as build_pages.help_text
-	                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '100', 'label': ''}))
+	# A panel (dialogs): panel.png with a faint edge
+	c.append(include('L_Panel', control('group', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', '$PARAM[height]'),
+	                                    image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/panel.png', 'lumen_panel', '32'),
+	                                    image(0, 0, '$PARAM[width]', '$PARAM[height]', 'lumen/card_edge.png', 'lumen_edge', '32')),
+	                 params={'left': '0', 'top': '0', 'width': '1000', 'height': '400'}))
 
 	# Buttons
 	c.append(Comment('Buttons: a pill, white with dark text when focused'))
@@ -284,15 +263,6 @@ def item_icon(x, y, w, h, on, cond=None):
 	return image(x, y, w, h, '$INFO[ListItem.Icon]', '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
 
 
-def card(x, y, w, h, cond=None, fade=False):
-	"""A page's card: a see-through panel with a faint edge, behind a column of the page. fade: it fades in and out
-	with its condition."""
-	c = use('L_Card', left=str(x), top=str(y), width=str(w), height=str(h))
-	if not cond:
-		return c
-	return control('group', vis(cond), c, *fades() if fade else ())
-
-
 def fades(time=160):
 	"""Visible and Hidden fades (not in Lite)."""
 	return [E('animation', 'Visible', effect='fade', start='0', end='100', time=str(time), condition='!' + LITE),
@@ -404,6 +374,15 @@ def column_title(top=0, id=None, text=None, width=COLUMN_W):
 	               E('wrapmultiline', 'true'), E('label', text) if text else None, id=id)
 
 
+def text_column(title, title_id, text, text_id, bar_id, *more, w=WIDE_W):
+	"""A long text to read, in a column at the right: its title and the text, which goes up a page at a time as the bar beside it has the focus."""
+	top, lines = 184, 25
+	return [column(column_title(48, title_id, title, w),
+	               control('textbox', *box(28, top, w - 56, 33 * lines + 7), E('font', 'L_Plot'), E('monofont', 'L_Mono'), E('textcolor', 'D9FFFFFF'), E('pagecontrol', bar_id),
+	                       E('label', text) if text else None, id=text_id),
+	               use('L_ScrollBar', of=str(text_id), id=str(bar_id), left=str(w + 14), top=str(top + 4), height=str(33 * lines)), *more, x=WIDE_X)]
+
+
 def veil(cond=None):
 	return image(0, 0, SCREEN_W, SCREEN_H, 'lumen/veil.png', cond=cond)
 
@@ -431,6 +410,7 @@ def counts(list_id, most, least=0, also=None):
 def rows(list_id, width, row, kind):
 	"""itemlayout and focusedlayout for a list of rows. kind:
 	- 'plain': the label, and label2 on the right;
+	- 'file': an icon, a file's or folder's name, label2 (its size) on the right; 'place': the same without label2 (the file browser);
 	- 'detailed': the item's icon (when it has one), the label, label2 under it;
 	- 'menu': an icon from ListItem property lumen.icon (a card's menu, Custom_1156), the label;
 	- 'entry': the same with label2 on the right (the gear menu, Custom_1103: its labels leave it the room), none of it ever dimmed.
@@ -453,10 +433,14 @@ def rows(list_id, width, row, kind):
 			out.append(image(26, 4 + (ph - 36) // 2, 36, 36, '$INFO[ListItem.Property(lumen.icon)]', 'lumen_focus_text' if on else 'DDFFFFFF'))
 			out.append(label(88, 4, width - 116, ph, font, text, '$INFO[ListItem.Label]'))
 			out.append(label(width - 228, 4, 200, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
-		elif kind == 'file':
+		elif kind in ('file', 'place'):
 			out.append(item_icon(20, 4 + (ph - 44) // 2, 44, 44, on))
-			out.append(label(84, 4, width - 380, ph, font, text, '$INFO[ListItem.Label]'))
-			out.append(label(width - 296, 4, 228, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
+			if kind == 'file':
+				out.append(label(84, 4, width - 380, ph, font, text, '$VAR[L_FileName]'))
+				out.append(label(width - 296, 4, 228, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
+			else:
+				out.append(image(20, 4 + (ph - 44) // 2, 44, 44, 'DefaultAddSource.png', text, None, 'String.IsEmpty(ListItem.Icon)', E('aspectratio', 'keep')))  # 'Add network location...'
+				out.append(label(84, 4, width - 164, ph, font, text, '$VAR[L_FileName]'))
 		elif kind == 'detailed':
 			icon = '!String.IsEmpty(ListItem.Icon)'
 			dy = max(0, (ph - 104) // 2)  # the two lines sit in the middle of rows taller than 112
@@ -501,12 +485,13 @@ def dialog_select():
 	unused), 7 cancel. Lumen: the choices in a column at the right, the buttons under them; Cancel shows only beside another
 	button or when there is nothing to pick. Variants, chosen when the dialog opens (Includes_LumenDialogs):
 	- the game video dialogs (filter, stretch mode, rotation: xbmc/games/dialogs/osd/DialogGameVideoSelect.cpp, ids in
-	  xbmc/games/dialogs/DialogGameDefines.h): 10810 heading, 10811 a row of pictures, 10812 the focused one's text;
-	- the game saves (DialogGameSaves.cpp): 10820 heading, 3 the list, 10822 description, 10823 emulator name,
+	  xbmc/games/dialogs/DialogGameDefines.h) and, over a game, its saves (osd/DialogInGameSaves.cpp: the first makes a new one):
+	  10810 heading, 10811 a row of pictures, 10812 the focused one's text;
+	- a game's saves before it starts (DialogGameSaves.cpp): 10820 heading, 3 the list, 10822 description, 10823 emulator name,
 	  10824 emulator icon, 10825 new save, 10826 cancel, 10827 the item count (Kodi labels neither button)."""
 	game_video = 'Window.IsActive(gamevideofilter) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)'
-	game_saves = 'Window.IsActive(gamesaves) | Window.IsActive(ingamesaves)'
-	plain = '![%s] + ![%s]' % (game_video, game_saves)
+	in_game, game_saves = 'Window.IsActive(ingamesaves)', 'Window.IsActive(gamesaves)'
+	plain = '![%s] + !%s + !%s' % (game_video, in_game, game_saves)
 
 	# plain: a column at the right over the page it came from, which goes dark towards it (veil.png), in the middle of the height; no
 	# panel. 680 wide; rows 76 (10 shown), or 104 with details (7 shown). The buttons follow the last row
@@ -528,47 +513,44 @@ def dialog_select():
 			control('group', *box(0, 24), *down(lambda h: h),
 			        buttons_row(9001, 0, 0, W, [8, 5, pill_button(7, None, any_button)], *nav('ondown', *to_list), *nav('onup', *to_list), align='left')))))
 
-	# game video dialogs: a row of pictures (Kodi renders each choice into the item's art)
-	VW, VH = 1600, 580
-	picture = lambda: image(12, 12, 276, 156, '$INFO[ListItem.Art(thumb)]', None, None, None, E('aspectratio', 'keep'))
-	thumbs = control('fixedlist', *box(48, 116, VW - 96, 240), E('orientation', 'horizontal'), E('focusposition', 2),
-	                 E('movement', 1), E('scrolltime', 200, tween='cubic', easing='out'),
-	                 E('itemlayout', picture(), label(12, 184, 276, 40, 'L_Meta', 'lumen_text_dim', '$INFO[ListItem.Label]', None, 'center'),
-	                   height='240', width='300'),
-	                 E('focusedlayout', image(4, 4, 292, 172, 'lumen/card14.png', 'lumen_focus', '14'), picture(),
-	                   label(12, 184, 276, 40, 'L_MenuFocus', 'lumen_text', '$INFO[ListItem.Label]', None, 'center'),
-	                   height='240', width='300'), id='10811')
-	video_group = control('group', *box((SCREEN_W - VW) // 2, (SCREEN_H - VH) // 2, VW, VH),
-	                      use('L_Panel', width=str(VW), height=str(VH)), heading(48, 44, VW - 96, '10810'), thumbs,
-	                      control('textbox', *box(48, 400, VW - 96, 130), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                              id='10812'))
+	# over the game going on, a row of cards at the bottom: the game itself with each filter, shape or turn (a gamewindow control draws it);
+	# in the game's own saves dialog, each save's last picture
+	shade = image(0, 440, SCREEN_W, 640, 'lumen/grad_bottom.png')
+	game = lambda *how: control('gamewindow', *box(12, 12, 276, 156), *how)
+	choice = [game(*[E(tag, '$INFO[ListItem.Property(game.%s)]' % p) for tag, p in (('rotation', 'videorotation'), ('stretchmode', 'stretchmode'), ('videofilter', 'videofilter'))])]
+	save = [image(114, 54, 72, 72, '$INFO[ListItem.Icon]', None, None, 'String.StartsWith(ListItem.Icon,default)', E('aspectratio', 'keep')),
+	        image(12, 12, 276, 156, '$INFO[ListItem.Art(screenshot)]', None, None, None, E('aspectratio', 'scale')), game(E('pixels', '$INFO[ListItem.FilenameAndPath]'))]
 
-	# game saves: the list on the left; the focused save's emulator and description on the right
-	SW, SH = 1500, 820
-	saves_group = control('group', *box((SCREEN_W - SW) // 2, (SCREEN_H - SH) // 2, SW, SH),
-	                      use('L_Panel', width=str(SW), height=str(SH)),
-	                      heading(48, 44, 860, '10820'),
-	                      label(SW - 448, 44, 400, 44, 'L_Meta', 'lumen_text_dim', None, '10827', 'right'),
-	                      row_list(3, 48, 116, 860, 104, 6, 'detailed', E('onright', 9002), E('onleft', 9002), E('onup', 3), E('ondown', 3), E('pagecontrol', 60)),
-	                      use('L_ScrollBar', of='3', id='60', left='920', top='120', height=str(6 * 104 - 8)),
-	                      image(960, 120, 64, 64, '', None, None, None, E('aspectratio', 'keep'), id='10824'),
-	                      label(1044, 120, SW - 1092, 64, 'L_MenuFocus', 'lumen_text', None, '10823'),
-	                      control('textbox', *box(960, 210, SW - 1008, 400), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                              id='10822'),
-	                      buttons_row(9002, 960, SH - 112, SW - 1008,
-	                                  [pill_button(10825, '$LOCALIZE[31989]'), pill_button(10826, '$LOCALIZE[222]')],
-	                                  E('onleft', 3), E('onright', 3)))
+	def cards(picture, under, *more):
+		back = image(12, 12, 276, 156, 'lumen/card14.png', 'lumen_panel', '14')
+		names = lambda on: [label(12, 182, 276, 36, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', '$INFO[ListItem.Label]', None, 'center', E('scroll', 'false')),
+		                    label(12, 216, 276, 32, 'L_Small', 'lumen_text_dim', '$INFO[ListItem.Label2]', None, 'center', E('scroll', 'false')) if under else None]
+		return control('group', shade, label(80, 620, SCREEN_W - 160, 64, 'L_PageTitle', 'lumen_text', None, '10810'),
+		               control('list', *box(68, 696, SCREEN_W - 136, 256), E('orientation', 'horizontal'), E('scrolltime', 200, tween='cubic', easing='out'),
+		                       E('itemlayout', back, *picture, *names(False), height='256', width='300'),
+		                       E('focusedlayout', image(4, 4, 292, 172, 'lumen/card14.png', 'lumen_focus', '14'), back, *picture, *names(True), height='256', width='300'), id='10811'), *more)
+	video_group = cards(choice, False, control('textbox', *box(80, 948, SCREEN_W - 160, 33 * 2 + 7), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), id='10812'))
+	in_game_group = cards(save, True, label(80, 964, SCREEN_W - 160, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31160]', None, None, vis('Integer.IsGreater(Container(10811).NumItems,1)')))
 
-	window = E('window', E('defaultcontrol', 3), E('include', 'L_DialogOpen', condition='![%s]' % plain),
-	           E('onunload', 'Skin.TimerStart(lumen_let_go)', condition=plain),  # as L_DialogOpen's
-	           E('include', E('param', name='open', value='160'), E('param', name='close', value='100'), content='L_WinFade', condition=plain),
-	           E('controls', E('include', 'L_Dim', condition='![%s]' % plain),
+	# game saves: a column as the rest, wider; under the list the focused save's emulator and description
+	w, first, n = WIDE_W, 224, 5
+	under = first + n * 104 + 16
+	saves_group = control('group', veil(), column(
+		column_title(48, 10820, width=w), label(28, 168, w - 56, 40, 'L_Meta', 'lumen_text_dim', None, '10827'),
+		row_list(3, 0, first, w, 104, n, 'detailed', E('onright', 9002), E('onleft', 9002), E('onup', 9002), E('ondown', 9002), E('pagecontrol', 60)),
+		use('L_ScrollBar', of='3', id='60', left=str(w + 14), top=str(first + 4), height=str(n * 104 - 8)),
+		image(28, under, 56, 56, '', None, None, None, E('aspectratio', 'keep'), id='10824'), label(104, under, w - 132, 56, 'L_MenuFocus', 'lumen_text', None, '10823'),
+		control('textbox', *box(28, under + 68, w - 56, 33 * 4 + 7), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), id='10822'),
+		buttons_row(9002, 0, 976, w, [pill_button(10825, '$LOCALIZE[31989]'), pill_button(10826, '$LOCALIZE[222]')], E('onup', 3), E('ondown', 3), align='left'), x=WIDE_X))
+
+	window = E('window', E('defaultcontrol', 3), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	           E('controls',
 	             E('include', 'L_SelectPlain', condition=plain),
-	             E('include', 'L_SelectGameVideo', condition=game_video), E('include', 'L_SelectGameSaves', condition=game_saves)),
+	             E('include', 'L_SelectGameVideo', condition=game_video), E('include', 'L_SelectInGame', condition=in_game), E('include', 'L_SelectGameSaves', condition=game_saves)),
 	           type='dialog')
 	parts = [Comment('DialogSelect.xml: its variants (tools/build_dialogs.py dialog_select)'),
 	         include('L_SelectPlain', plain_group),
-	         include('L_SelectGameVideo', video_group), include('L_SelectGameSaves', saves_group)]
+	         include('L_SelectGameVideo', video_group), include('L_SelectInGame', in_game_group), include('L_SelectGameSaves', saves_group)]
 	return window, parts
 
 
@@ -611,12 +593,15 @@ def dialog_button_menu():
 		(20151, 'CancelAlarm(shutdowntimer)', 'System.HasAlarm(shutdowntimer)'),
 	]
 	items = [E('item', E('label', '$LOCALIZE[%d]' % s), E('visible', cond), E('onclick', action)) for s, action, cond in entries]
-	W, top = 640, 116
-	menu = row_list(9000, 28, top, W - 56, 76, len(entries), 'plain', E('onup', 9000), E('ondown', 9000))
+	top, n = 136, len(entries)
+	menu = row_list(9000, 0, top, COLUMN_W, 76, n, 'plain', E('onup', 9000), E('ondown', 9000))
 	menu.children.insert(-2, E('content', *items))
-	return dialog(fitted((SCREEN_W - W) // 2, W, [(c, top + n * 76 + 40) for n, c in counts(9000, len(entries), least=1)],
-	                     [label(48, 44, W - 96, 44, 'L_Header', 'lumen_text', '$LOCALIZE[31990]'), menu]),
-	              default=9000)
+	# in the middle of the height, as a list to choose from (dialog_select)
+	place = [E('animation', 'Conditional', effect='slide', end='0,%d' % ((SCREEN_H - top - i * 76) // 2 - 20), time='1', condition=c) for i, c in counts(9000, n, least=1)]
+	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil('!VideoPlayer.IsFullscreen'), veil_side('VideoPlayer.IsFullscreen'),
+	           column(control('group', *box(0, 0), *place, column_title(text='$LOCALIZE[31990]'), menu))),
+	         type='dialog')
 
 
 # --- DialogNotification.xml and DialogExtendedProgressBar.xml ------------------------------------------------------
@@ -852,17 +837,11 @@ def dialog_text_viewer():
 	"""DialogTextViewer.xml (WINDOW_DIALOG_TEXT_VIEWER: changelogs, add-on texts, logs). Kodi's ids
 	(xbmc/dialogs/GUIDialogTextViewer.cpp): 1 heading, 5 the text (a textbox; Kodi switches it to its mono font on
 	ACTION_TOGGLE_FONT). Lumen: the scroll bar (60) holds the focus, so up and down page through the text."""
-	W, H, pad = 1400, 880, 56
-	return dialog(control('group', *box((SCREEN_W - W) // 2, (SCREEN_H - H) // 2, W, H),
-	                      use('L_Panel', width=str(W), height=str(H)),
-	                      heading(pad, 44, W - 2 * pad, '1'),
-	                      control('textbox', *box(pad, 116, W - 2 * pad - 40, H - 116 - 96), E('font', 'L_Plot'),
-	                              E('monofont', 'L_Mono'), E('textcolor', 'lumen_text'), E('pagecontrol', 60), id='5'),
-	                      use('L_ScrollBar', of='5', id='60', left=str(W - pad - 8), top='116', height=str(H - 116 - 96)),
-	                      label(pad, H - 76, W - 2 * pad, 36, 'L_Small', 'lumen_text_dim',
-	                            '$INFO[Container(5).CurrentPage]/$INFO[Container(5).NumPages]', None, 'right',
-	                            vis('Integer.IsGreater(Container(5).NumPages,1)'))),
-	              default=60)
+	return E('window', E('defaultcontrol', 60, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil('!VideoPlayer.IsFullscreen'), veil_side('VideoPlayer.IsFullscreen'), *text_column(None, 1, None, 5, 60,
+	           label(28, 1026, WIDE_W - 56, 36, 'L_Small', 'lumen_text_dim', '$INFO[Container(5).CurrentPage]/$INFO[Container(5).NumPages]', None, None,
+	                 vis('Integer.IsGreater(Container(5).NumPages,1)')))),
+	         type='dialog')
 
 
 # --- DialogSlider.xml ----------------------------------------------------------------------------------------------
@@ -904,25 +883,22 @@ def dialog_volume_bar():
 def dialog_color_picker():
 	"""DialogColorPicker.xml (WINDOW_DIALOG_COLOR_PICKER: subtitle and other colour settings). Kodi's ids
 	(xbmc/dialogs/GUIDialogColorPicker.cpp): 1 heading, 2 the item count, 6 the colours (label: the name, label2:
-	the colour as AARRGGBB), 7 cancel."""
-	COLS, ROWS, CELL = 10, 5, 120
-	pad = 56
-	W = COLS * CELL + 2 * pad
-	H = 116 + ROWS * CELL + 100
-	swatch = lambda: image(16, 16, 88, 88, 'lumen/swatch.png', '$INFO[ListItem.Label2]')
-	grid = control('panel', *box(pad, 116, COLS * CELL, ROWS * CELL), E('orientation', 'vertical'),
+	the colour as AARRGGBB), 7 cancel. Lumen: a column at the right; the focused colour, large, and its name over the rest."""
+	across, down, cell, top = 7, 6, 108, 292
+	swatch = lambda: image(12, 12, 84, 84, 'lumen/swatch.png', '$INFO[ListItem.Label2]')
+	grid = control('panel', *box(0, top, across * cell, down * cell), E('orientation', 'vertical'),
 	               E('scrolltime', 200, tween='cubic', easing='out'), E('onup', 9001), E('ondown', 9001), E('pagecontrol', 60),
-	               E('itemlayout', swatch(), height=str(CELL), width=str(CELL)),
-	               E('focusedlayout', image(4, 4, 112, 112, 'lumen/ring_swatch.png', 'lumen_focus'), swatch(),
-	                 height=str(CELL), width=str(CELL)), id='6')
-	return dialog(control('group', *box((SCREEN_W - W) // 2, (SCREEN_H - H) // 2, W, H),
-	                      use('L_Panel', width=str(W), height=str(H)),
-	                      heading(pad, 44, W - 2 * pad - 300, '1'),
-	                      buttons_row(9001, W - pad - 300, 34, 300, [7], E('ondown', 6), E('onup', 6)),
-	                      grid, use('L_ScrollBar', of='6', id='60', left=str(pad + COLS * CELL + 16), top='120', height=str(ROWS * CELL - 8)),
-	                      label(pad, H - 84, W - 2 * pad - 300, 44, 'L_MenuFocus', 'lumen_text', '$INFO[Container(6).ListItem.Label]'),
-	                      label(W - pad - 300, H - 84, 300, 44, 'L_Meta', 'lumen_text_dim', None, '2', 'right')),
-	              default=6)
+	               E('itemlayout', swatch(), height=cell, width=cell),
+	               E('focusedlayout', image(0, 0, cell, cell, 'lumen/ring_swatch.png', 'lumen_focus', None, 'Control.HasFocus(6)'), swatch(), height=cell, width=cell), id=6)
+	return E('window', E('defaultcontrol', 6, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil('!VideoPlayer.IsFullscreen'), veil_side('VideoPlayer.IsFullscreen'), column(
+	           column_title(48, 1, width=WIDE_W),
+	           image(26, 186, 76, 76, 'lumen/swatch.png', '40FFFFFF'), image(28, 188, 72, 72, 'lumen/swatch.png', '$INFO[Container(6).ListItem.Label2]'),
+	           label(124, 188, 400, 72, 'L_MenuFocus', 'lumen_text', '$INFO[Container(6).ListItem.Label]'),
+	           label(WIDE_W - 28 - 200, 188, 200, 72, 'L_Meta', 'lumen_text_dim', None, 2, 'right'),
+	           grid, use('L_ScrollBar', of='6', id='60', left=str(WIDE_W + 14), top=str(top + 4), height=str(down * cell - 8)),
+	           buttons_row(9001, 0, 976, WIDE_W, [7], E('ondown', 6), E('onup', 6), align='left'), x=WIDE_X)),
+	         type='dialog')
 
 
 # --- DialogMediaSource.xml -----------------------------------------------------------------------------------------
@@ -930,27 +906,44 @@ def dialog_color_picker():
 def dialog_media_source():
 	"""DialogMediaSource.xml (WINDOW_DIALOG_MEDIA_SOURCE: add or edit a source). Kodi's ids
 	(xbmc/dialogs/GUIDialogMediaSource.cpp): 2 heading, 10 the source's paths (a list), 11 browse, 13 add a path,
-	14 remove a path, 12 the name (an edit control), 18 OK, 19 cancel; Kodi enables and disables OK, add and remove."""
-	W, H, pad = 1200, 760, 56
-	lw = W - 2 * pad - 300
-	paths = row_list(10, pad, 172, lw, 72, 4, 'plain', E('onright', 11), E('ondown', 12), E('onup', 10))
-	side = control('grouplist', *box(pad + lw + 36, 176, 264, 300), E('itemgap', 12), E('onleft', 10), E('ondown', 12),
-	               *[button(i, 0, 0, 264, 64, '$LOCALIZE[%d]' % s) for i, s in ((11, 1024), (13, 15019), (14, 1210))], id='9001')
-	name = control('edit', *box(pad, 524, W - 2 * pad, 72), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
+	14 remove a path, 12 the name (an edit control), 18 OK, 19 cancel; Kodi enables and disables OK, add and remove. Lumen: a
+	column at the right, as the settings dialogs: the folders, what to do with them, the name, the buttons, from top to bottom."""
+	w, R, N, top = WIDE_W, 76, 3, 252
+	has = 'Control.HasFocus(10)'
+	row = lambda on: [label(28, 4, w - 56, R - 8, 'L_MenuFocus' if on else 'L_Menu', 'lumen_focus_text' if on else 'lumen_text', '$VAR[L_SourcePath]')]
+	paths = control('list', *box(0, top, w, N * R), E('orientation', 'vertical'), E('scrolltime', 200, tween='cubic', easing='out'), E('onup', 9002), E('ondown', 9001), E('onright', 9001), E('pagecontrol', 60),
+	                E('itemlayout', *row(False), height=R, width=w),
+	                E('focusedlayout', pill(0, 4, w, R - 8, 'lumen_focus', has), pill(0, 4, w, R - 8, 'lumen_soft', '!' + has),
+	                  control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=w), id=10)
+	under = top + N * R
+	# what is under the folders follows the last of them: Kodi always has one, 'None' at first
+	follow = [E('animation', 'Conditional', effect='slide', end='0,-%d' % ((N - n) * R), time='1', condition=c) for n, c in counts(10, N, 1) if n < N]
+	name = control('edit', *box(0, 208, w, 68), E('font', 'L_Menu'), E('textcolor', 'lumen_text'),
 	               E('focusedcolor', 'lumen_focus_text'), E('aligny', 'center'), E('textoffsetx', 28),
 	               E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'),
 	               E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse='lumen_button'),
-	               E('label', '$LOCALIZE[551]'), E('onup', 10), E('ondown', 9002), id='12')
-	return dialog(control('group', *box((SCREEN_W - W) // 2, (SCREEN_H - H) // 2, W, H),
-	                      use('L_Panel', width=str(W), height=str(H)),
-	                      heading(pad, 44, W - 2 * pad, '2'),
-	                      label(pad, 104, W - 2 * pad, 50, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[1021]'),
-	                      paths, side,
-	                      label(pad, 468, W - 2 * pad, 50, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[1022]'),
-	                      name,
-	                      buttons_row(9002, pad, H - 112, W - 2 * pad, [pill_button(18, '$LOCALIZE[186]'), pill_button(19, '$LOCALIZE[222]')],
-	                                  E('onup', 12))),
-	              default=10)
+	               E('label', '$LOCALIZE[551]'), E('onup', 9001), E('ondown', 9002), id=12)
+	text = lambda y, id: control('label', *box(28, y, w - 56, 68), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('aligny', 'center'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[%d]' % id))
+	return E('window', E('defaultcontrol', 10), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil(), column(
+	           column_title(48, 2, width=w), text(172, 1021), paths,
+	           use('L_ScrollBar', of='10', id='60', left=str(w + 14), top=str(top + 4), height=str(N * R - 8)),
+	           control('group', *box(0, under), *follow,
+	             # Kodi gives Add the focus when it removes the last folder but one: they stay in sight, dim when they can't be used
+	             buttons_row(9001, 0, 16, w, [pill_button(11, '$LOCALIZE[1024]'), pill_button(13, '$LOCALIZE[15019]'), pill_button(14, '$LOCALIZE[1210]')],
+	                         E('onup', 10), E('ondown', 12), align='left'),
+	             text(132, 1022), name,
+	             buttons_row(9002, 0, 324, w, [pill_button(18, '$LOCALIZE[186]'), pill_button(19, '$LOCALIZE[222]')], E('onup', 12), E('ondown', 10), align='left')), x=WIDE_X)),
+	         type='dialog')
+
+
+def source_vars():
+	return [E('variable', E('value', '$LOCALIZE[31134]', condition='String.IsEqual(ListItem.Label,<$LOCALIZE[231]>)'), E('value', '$INFO[ListItem.Label]'), name='L_SourcePath'),
+	        # choosing a picture, Kodi's own choices have made-up paths ('thumb://Current')
+	        E('variable', E('value', ' ', condition='String.StartsWith(Control.GetLabel(412),thumb://) | String.StartsWith(Control.GetLabel(412),image://)'), E('value', '$INFO[Control.GetLabel(412)]'), name='L_BrowsedPath'),
+	        # a row of files: Kodi's way back out of a folder is called '..'
+	        # (without an icon when it is all there is: an empty list)
+	        E('variable', E('value', '$LOCALIZE[31149]', condition='String.IsEqual(ListItem.Label,..) + String.IsEmpty(ListItem.Icon)'), E('value', '$LOCALIZE[31111]', condition='String.IsEqual(ListItem.Label,..)'), E('value', '$INFO[ListItem.Label]'), name='L_FileName')]
 
 
 # --- FileBrowser.xml -----------------------------------------------------------------------------------------------
@@ -959,48 +952,30 @@ def file_browser():
 	"""FileBrowser.xml (WINDOW_DIALOG_FILE_BROWSER: pick a folder, file or picture). Kodi's ids
 	(xbmc/dialogs/GUIDialogFileBrowser.cpp): 411 heading, 412 the current path, 450 the list, 451 the pictures (Kodi
 	switches to it when browsing pictures), 413 OK, 414 cancel, 415 new folder (Kodi enables OK and new folder when
-	they apply; 416, flip, is left out). A multi-select marks the chosen rows (a tick)."""
-	W, H, pad = 1400, 900, 56
-	lw = W - 2 * pad - 300
-	visible_rows = 8
-	files = row_list(450, pad, 172, lw, 76, visible_rows, 'file', E('onright', 9001), E('onleft', 9001), E('pagecontrol', 60))
-	cell_w, cell_h = lw // 4, 240
-	thumb = lambda: image(12, 12, cell_w - 24, 160, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep'))
-	pictures = control('panel', *box(pad, 172, lw, 2 * cell_h + 120), E('orientation', 'vertical'),
-	                   E('scrolltime', 200, tween='cubic', easing='out'), E('onright', 9001), E('onleft', 9001), E('pagecontrol', 61),
-	                   E('itemlayout', thumb(), label(12, 180, cell_w - 24, 40, 'L_Small', 'lumen_text_dim', '$INFO[ListItem.Label]', None, 'center'),
-	                     height=str(cell_h), width=str(cell_w)),
-	                   E('focusedlayout', image(4, 4, cell_w - 8, 176, 'lumen/card14.png', 'lumen_focus', '14'), thumb(),
-	                     label(12, 180, cell_w - 24, 40, 'L_Small', 'lumen_text', '$INFO[ListItem.Label]', None, 'center'),
-	                     height=str(cell_h), width=str(cell_w)), id='451')
-	side = control('grouplist', *box(pad + lw + 36, 172, 264, 300), E('itemgap', 12), E('onleft', 450), E('onright', 450),
-	               *[button(i, 0, 0, 264, 64, '$LOCALIZE[%d]' % s) for i, s in ((413, 186), (414, 222), (415, 119))], id='9001')
-	return dialog(control('group', *box((SCREEN_W - W) // 2, (SCREEN_H - H) // 2, W, H),
-	                      use('L_Panel', width=str(W), height=str(H)),
-	                      heading(pad, 44, W - 2 * pad, '411'),
-	                      label(pad, 100, W - 2 * pad, 50, 'L_Meta', 'lumen_text_dim', None, '412'),
-	                      files, pictures, side,
-	                      control('group', vis('Control.IsVisible(450)'), use('L_ScrollBar', of='450', id='60', left=str(pad + lw + 10), top='176', height=str(visible_rows * 76 - 8))),
-	                      control('group', vis('Control.IsVisible(451)'), use('L_ScrollBar', of='451', id='61', left=str(pad + lw + 10), top='176', height=str(2 * cell_h + 112)))),
-	              default=450)
-
-
-# --- MyFavourites.xml ----------------------------------------------------------------------------------------------
-
-def my_favourites():
-	"""MyFavourites.xml: the favourites window (WINDOW_FAVOURITES, a media window: xbmc/favourites/GUIWindowFavourites.cpp,
-	xbmc/windows/GUIMediaWindow.cpp). Kodi needs only its view: a container listed in <views>. Lumen: a page like
-	Lumen settings, the favourites as rows with their picture."""
-	W = 1300
-	x = (SCREEN_W - W) // 2
-	return E('window', E('defaultcontrol', 50, always='true'), E('views', 50), E('include', 'L_PageOpen'),
-	         E('controls', E('include', 'L_PageBackground'),
-	           use('L_PageTitle', label='$LOCALIZE[1036]'), E('include', 'L_PageClock'),
-	           row_list(50, x, 160, W, 112, 8, 'detailed', vis('Integer.IsGreater(Container(50).NumItems,0)'), E('pagecontrol', 60)),
-	           use('L_ScrollBar', of='50', id='60', left=str(x + W + 16), top='164', height=str(8 * 112 - 8)),
-	           label(x, 160, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center',
-	                 vis('Integer.IsEqual(Container(50).NumItems,0)'))),
-	         type='window')
+	they apply; 416, flip, is left out). A multi-select marks the chosen rows (a tick). Lumen: a column at the right, as a list to
+	choose from; the buttons are one step up from the first row, or to a side from any."""
+	w, R, N, top = WIDE_W, 76, 9, 240
+	files = row_list(450, 0, top, w, R, N, 'place', E('onright', 9001), E('onleft', 9001), E('onup', 9001), E('ondown', 9001), E('pagecontrol', 60))
+	cell_w, cell_h = w // 3, 228
+	thumb = lambda: control('image', *box(16, 12, cell_w - 32, 160), E('texture', '$INFO[ListItem.Icon]', background='true'), E('aspectratio', 'keep'))
+	name = lambda colour: label(16, 180, cell_w - 32, 36, 'L_Small', colour, '$VAR[L_FileName]', None, 'center')
+	has = 'Control.HasFocus(451)'
+	pictures = control('panel', *box(0, top, w, 3 * cell_h), E('orientation', 'vertical'),
+	                   E('scrolltime', 200, tween='cubic', easing='out'), E('onright', 9001), E('onleft', 9001), E('onup', 9001), E('ondown', 9001), E('pagecontrol', 61),
+	                   E('itemlayout', thumb(), name('lumen_text_dim'), height=cell_h, width=cell_w),
+	                   E('focusedlayout', image(4, 0, cell_w - 8, cell_h - 4, 'lumen/card14.png', 'lumen_focus', '14', has), image(4, 0, cell_w - 8, cell_h - 4, 'lumen/card14.png', 'lumen_soft', '14', '!' + has), thumb(),
+	                     control('group', vis(has), name('lumen_focus_text')), control('group', vis('!' + has), name('lumen_text')), height=cell_h, width=cell_w), id=451)
+	back = [(450, 'Control.IsVisible(450)'), 451]
+	bar = lambda of, id: control('group', vis('Control.IsVisible(%d)' % of), use('L_ScrollBar', of=str(of), id=id, left=str(w + 14), top=str(top + 4), height=str(R * N - 8)))
+	return E('window', E('defaultcontrol', 450), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil('!VideoPlayer.IsFullscreen'), veil_side('VideoPlayer.IsFullscreen'), column(
+	           column_title(48, 411, width=w),
+	           label(-900, -100, 800, 40, 'L_Small', None, '', 412),  # Kodi writes the path here
+	           control('textbox', *box(28, 168, w - 56, 66), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_BrowsedPath]')),  # two lines
+	           files, pictures, bar(450, '60'), bar(451, '61'),
+	           buttons_row(9001, 0, 976, w, [pill_button(413, '$LOCALIZE[186]'), pill_button(414, '$LOCALIZE[222]'), pill_button(415, '$LOCALIZE[119]', 'Control.IsEnabled(415)')],
+	                       *nav('onup', *back), *nav('ondown', *back), align='left'), x=WIDE_X)),
+	         type='dialog')
 
 
 # --- Pointer.xml, Startup.xml --------------------------------------------------------------------------------------
@@ -1015,49 +990,15 @@ def startup_window():
 	"""Startup.xml (WINDOW_STARTUP_ANIM): shown while Kodi starts; it opens the start window (System.StartupWindow,
 	Home for Lumen, whose Start on setting picks Movies or TV Shows)."""
 	return E('window', E('onload', 'ReplaceWindow($INFO[System.StartupWindow])'),
-	         E('controls', E('include', 'L_PageBackground')))
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page')))
 
-
-# --- LoginScreen.xml -----------------------------------------------------------------------------------------------
-
-def login_screen():
-	"""LoginScreen.xml (WINDOW_LOGIN_SCREEN: choose a profile). Kodi's ids
-	(xbmc/profiles/windows/GUIWindowLoginScreen.cpp): 2 the heading (Kodi writes 'User login / Select a profile'),
-	3 'Profile n / m', 52 the profiles (label: the name, label2: the last login, icon: the profile picture). Lumen: the
-	profiles as pictures in a row, and the power menu under them."""
-	cell, size = 320, 240
-	off = (cell - size) // 2
-
-	def item(focused):
-		out = [image(off - 10, 10, size + 20, size + 20, 'lumen/ring_avatar.png', 'lumen_focus')] if focused else []
-		out.append(image(off, 20, size, size, 'lumen/mask_avatar.png', 'lumen_button'))
-		out.append(control('image', *box(off, 20, size, size), E('texture', '$INFO[ListItem.Icon]', diffuse='lumen/mask_avatar.png'),
-		                   E('aspectratio', 'scale')))
-		out.append(label(0, 280, cell, 44, 'L_MenuFocus' if focused else 'L_Menu', 'lumen_text' if focused else 'lumen_text_dim',
-		                 '$INFO[ListItem.Label]', None, 'center'))
-		return out
-	# five places across the screen, the focused profile in the middle one
-	profiles = control('fixedlist', *box((SCREEN_W - 5 * cell) // 2, 300, 5 * cell, 340), E('orientation', 'horizontal'),
-	                   E('focusposition', 2), E('movement', 1), E('scrolltime', 200, tween='cubic', easing='out'), E('ondown', 9100),
-	                   E('itemlayout', *item(False), height='340', width=str(cell)),
-	                   E('focusedlayout', *item(True), height='340', width=str(cell)), id='52')
-	return E('window', E('defaultcontrol', 52, always='true'), E('include', 'L_PageOpen'),
-	         E('controls', E('include', 'L_PageBackground'),
-	           label(0, 150, SCREEN_W, 64, 'L_PageTitle', 'lumen_text', None, '2', 'center'),
-	           label(0, 222, SCREEN_W, 40, 'L_Meta', 'lumen_text_dim', None, '3', 'center'),
-	           profiles,
-	           label(0, 650, SCREEN_W, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Container(52).ListItem.Label2]', None, 'center'),
-	           control('grouplist', *box(0, 860, SCREEN_W, 64), E('orientation', 'horizontal'), E('align', 'center'),
-	                   E('usecontrolcoords', 'true'), E('onup', 52),
-	                   pill_button(9100, '$LOCALIZE[31990]', None, E('onclick', 'ActivateWindow(shutdownmenu)')), id='9101')),
-	         type='window')
 
 if __name__ == '__main__':
 	write('Includes_LumenCore.xml', components(), "Lumen's shared components")
 	write('DialogConfirm.xml', dialog_confirm(), 'yes/no, OK and progress dialogs (ids from Kodi\'s source)')
 	select, select_parts = dialog_select()
 	write('DialogSelect.xml', select, 'the select dialog and the ones that reuse it (variants: Includes_LumenDialogs.xml)')
-	write('Includes_LumenDialogs.xml', E('includes', *select_parts), 'parts of the dialogs chosen when they open')
+	write('Includes_LumenDialogs.xml', E('includes', *select_parts, *source_vars()), 'parts of the dialogs chosen when they open, and their variables')
 	for name, build, about in (
 			('DialogContextMenu.xml', dialog_context_menu, 'the context menu'),
 			('DialogButtonMenu.xml', dialog_button_menu, 'the shutdown menu'),
@@ -1073,9 +1014,7 @@ if __name__ == '__main__':
 			('DialogColorPicker.xml', dialog_color_picker, 'the colour picker'),
 			('DialogMediaSource.xml', dialog_media_source, 'add or edit a source'),
 			('FileBrowser.xml', file_browser, 'the file browser'),
-			('MyFavourites.xml', my_favourites, 'the favourites'),
 			('Pointer.xml', pointer_window, 'the mouse pointer'),
-			('Startup.xml', startup_window, 'the startup window'),
-			('LoginScreen.xml', login_screen, 'the profile login screen')):
+			('Startup.xml', startup_window, 'the startup window')):
 		write(name, build(), about)
 	print('ok')

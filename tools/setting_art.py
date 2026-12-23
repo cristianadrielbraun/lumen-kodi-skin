@@ -1,7 +1,8 @@
 """The drawings of the settings (Settings.xml, SettingsCategory.xml): one per section, a few flat shapes with one of them lit
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
-side. build_pages.py uses them by these names. And scene(), the picture Lumen's Subtitles page shows the look of subtitles on.
+side. build_pages.py uses them by these names. And avatars(), a light of the sky for each profile that has no picture
+(LoginScreen.xml, SettingsProfile.xml), and scene(), the picture Lumen's Subtitles page shows the look of subtitles on.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
@@ -80,6 +81,37 @@ ART = {
 }
 
 
+# The same for the windows that aren't settings (build_media.py): the drawing alone, for beside a list's rows when a folder has no picture.
+STAR = 'M100 62l15.4 32.8 36 4.500-26.600 24.700 7 35.600L100 141.800 68.200 159.600l7-35.600-26.600-24.700 36-4.500z'
+PAGES = {
+ 'videos': r(24, 50, 152, 124, 14, G3) + ''.join(r(36 + 23 * i, y, 13, 10, 3, BG) for i in range(6) for y in (58, 156)) + r(36, 76, 128, 72, 6, G2)
+           + '<clipPath id="v"><rect x="36" y="76" width="128" height="72" rx="6"/></clipPath><g clip-path="url(#v)">' + c(122, 108, 21, L) + p('M30 152l42-44 26 26 16-14 40 36z', G1) + '</g>',
+ 'music': c(100, 112, 68, G3) + c(100, 112, 54, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 42, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 25, L) + c(100, 112, 5, BG),
+ 'pictures': '<g transform="rotate(-9 90 100)">' + r(30, 48, 112, 92, 9, G1) + '</g>' + r(46, 70, 130, 108, 13, BG) + r(52, 76, 118, 96, 9, G3) + c(136, 106, 14, L)
+             + '<clipPath id="i"><rect x="52" y="76" width="118" height="96" rx="9"/></clipPath><g clip-path="url(#i)">' + p('M46 178l42-52 26 30 14-14 44 40z', G1) + '</g>',
+ 'playlist': ''.join(r(30, y, w, 13, 6.5, col) for y, w, col in ((58, 140, G1), (86, 116, G2), (114, 74, G3), (142, 60, G3))) + c(134, 146, 40, BG) + c(134, 146, 33, L) + p('M125 130v32a3 3 0 0 0 4.600 2.500l24-16a3 3 0 0 0 0-5l-24-16A3 3 0 0 0 125 130z', BG),
+ 'favourites': c(100, 112, 68, G3) + '<g transform="translate(20 22.4) scale(.8)">' + p(STAR, L, 'stroke="%s" stroke-width="9" stroke-linejoin="round"' % L) + '</g>',
+}
+
+
+# The profiles' pictures, in 200 x 200, on a lighter tile than the posters': the page behind them is darker still.
+SKY = (
+ # a moon
+ '<g transform="rotate(-24 100 100)">' + c(100, 100, 58, G2) + p(moon(100, 100, 58, .3), L) + '</g>' + c(38, 52, 4.5, G1) + c(166, 40, 6, G1) + c(158, 158, 4.5, G1),
+ # a sun
+ c(100, 100, 36, L) + rays(100, 100, 56, 72, 12, 9, G1),
+ # a planet with its ring, which goes behind it at the top
+ '<g transform="rotate(-22 100 100)">' + p('M28 100a72 20 0 0 1 144 0', 'none', 'stroke="%s" stroke-width="9" stroke-linecap="round"' % G2) + c(100, 100, 42, L)
+ + p('M28 100a72 20 0 0 0 144 0', 'none', 'stroke="%s" stroke-width="19"' % BG) + p('M28 100a72 20 0 0 0 144 0', 'none', 'stroke="%s" stroke-width="9" stroke-linecap="round"' % G1) + '</g>',
+ # the sun on the sea
+ p('M48 108a52 52 0 0 1 104 0z', L) + r(24, 118, 152, 10, 5, G1) + r(46, 138, 108, 10, 5, G2) + r(70, 158, 60, 10, 5, G2),
+ # a world going round another
+ c(100, 100, 66, 'none', 'stroke="%s" stroke-width="8"' % G2) + c(100, 100, 26, G1) + c(146.7, 53.3, 29, BG) + c(146.7, 53.3, 21, L),
+ # a comet
+ '<g transform="rotate(-38 100 100)">' + r(26, 80, 88, 11, 5.5, G2) + r(8, 97, 104, 11, 5.5, G1) + r(40, 114, 74, 11, 5.5, G2) + c(134, 102, 37, BG) + c(134, 102, 29, L) + '</g>',
+)
+
+
 GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222229"/>'
             '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
@@ -89,21 +121,31 @@ def render(svg):
 	return Image.open(io.BytesIO(png)).convert('RGBA')
 
 
-def sheet(w, h, view, gap, back=''):
-	"""{section: image}. One SVG with every drawing side by side, then cut up: ImageMagick takes about a second for each file."""
-	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (i * w, w, h, view, back, ART[k].replace(BG, gap))
-	                for i, k in enumerate(ART))
-	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(ART) * w, h, GRADIENT, cells))
-	if whole.size != (len(ART) * w, h):
+def sheet(drawings, w, h, view, gap, back=''):
+	"""{name: image}. One SVG with every drawing side by side, then cut up: ImageMagick takes about a second for each file."""
+	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (i * w, w, h, view, back, d.replace(BG, gap))
+	                for i, d in enumerate(drawings.values()))
+	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(drawings) * w, h, GRADIENT, cells))
+	if whole.size != (len(drawings) * w, h):
 		raise ValueError('the drawings rendered at %d x %d' % whole.size)
-	return {k: whole.crop((i * w, 0, (i + 1) * w, h)) for i, k in enumerate(ART)}
+	return {k: whole.crop((i * w, 0, (i + 1) * w, h)) for i, k in enumerate(drawings)}
 
 
 def pictures():
 	"""{path under media/lumen/: image}"""
-	posters = sheet(220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
-	arts = sheet(640, 640, '0 26 200 200', '#0B0B0E')
+	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
+	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200', '#0B0B0E')
 	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()}}
+
+
+def avatars():
+	"""{path under media/lumen/: image}, 1.png to 6.png, and add.png for a new one: square, their corners come from the mask they are
+	drawn with."""
+	s, tile = 416, '#1E1E24'
+	all_ = {**{str(i + 1): d for i, d in enumerate(SKY)}, 'add': r(94, 58, 12, 84, 6, L) + r(58, 94, 84, 12, 6, L)}
+	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="0 0 200 200">%s%s</svg>' % (i * s, s, s, r(0, 0, 200, 200, 0, tile), d.replace(BG, tile)) for i, d in enumerate(all_.values()))
+	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s</svg>' % (len(all_) * s, s, cells))
+	return {'avatars/%s.png' % k: whole.crop((i * s, 0, (i + 1) * s, s)) for i, k in enumerate(all_)}
 
 
 def scene(w, h):

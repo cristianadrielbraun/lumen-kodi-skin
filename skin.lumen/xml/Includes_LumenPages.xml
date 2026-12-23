@@ -11,16 +11,8 @@
 		<value condition="Window.IsActive(gamesettings)">lumen/settings/games_art.png</value>
 	</variable>
 	<variable name="L_CategoryNow">
-		<value condition="ControlGroup(5).HasFocus() | Control.HasFocus(20)">lumen_text</value>
+		<value condition="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()">lumen_text</value>
 		<value>lumen_focus_text</value>
-	</variable>
-	<variable name="L_CategoryPill">
-		<value condition="ControlGroup(3).HasFocus()">lumen_focus</value>
-		<value>3DFFFFFF</value>
-	</variable>
-	<variable name="L_CategoryText">
-		<value condition="ControlGroup(3).HasFocus()">lumen_focus_text</value>
-		<value>lumen_text</value>
 	</variable>
 	<variable name="L_HubPoster1">
 		<value condition="Control.HasFocus(9001)">FFFFFFFF</value>
@@ -76,28 +68,219 @@
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31916]</value>
 		<value>$LOCALIZE[31917]</value>
 	</variable>
+	<variable name="L_AddonPicture">
+		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(ListItem.Icon,default)">$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyph">
+		<value condition="String.StartsWith(ListItem.Icon,default) + ![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonPicture1">
+		<value condition="String.StartsWith(Container(9501).ListItem.Icon,default) + String.Contains(Container(9501).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItem.Icon,default)">$INFO[Container(9501).ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyph1">
+		<value condition="String.StartsWith(Container(9501).ListItem.Icon,default) + ![String.StartsWith(Container(9501).ListItem.Icon,default) + String.Contains(Container(9501).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonPicture50">
+		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + String.Contains(Container(50).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(50).ListItem.Icon,default)">$INFO[Container(50).ListItem.Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyph50">
+		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + ![String.StartsWith(Container(50).ListItem.Icon,default) + String.Contains(Container(50).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(50).ListItem.Icon]</value>
+	</variable>
 	<variable name="L_AddonIcon">
-		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonIconColor">
-		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)">FFFFFFFF</value>
+		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">FFFFFFFF</value>
 		<value>$VAR[L_RowIcon]</value>
 	</variable>
-	<variable name="L_AddonNameAlone">
-		<value condition="String.IsEmpty(ListItem.AddonSummary)">$INFO[ListItem.Label]</value>
+	<variable name="L_AddonUnder">
+		<value condition="String.IsEqual(ListItem.Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(ListItem.Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[ListItem.AddonVersion]</value>
 	</variable>
-	<variable name="L_AddonName">
-		<value condition="!String.IsEmpty(ListItem.AddonSummary)">$INFO[ListItem.Label]</value>
+	<variable name="L_AddonNow">
+		<value condition="String.IsEqual(Container(9501).ListItem.Property(Addon.IsEnabled),false)">$INFO[Container(9501).ListItem.AddonVersion]  •  $LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItem.Property(Addon.HasUpdate),true)">$INFO[Container(9501).ListItem.AddonVersion]  •  $LOCALIZE[31112]  •  $LOCALIZE[24068]</value>
+		<value condition="Container(9501).ListItem.IsAutoUpdateable + String.IsEqual(Window(Home).Property(lumen.kodi.addons),auto)">$INFO[Container(9501).ListItem.AddonVersion]  •  $LOCALIZE[31112]  •  $LOCALIZE[31102]</value>
+		<value>$INFO[Container(9501).ListItem.AddonVersion]  •  $LOCALIZE[31112]</value>
 	</variable>
-	<variable name="L_AddonStateAlone">
-		<value condition="![!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)]">$INFO[ListItem.AddonVersion]$INFO[ListItem.Label2]</value>
+	<variable name="L_AddonSays">
+		<value condition="String.IsEmpty(Container(9501).ListItem.AddonSummary)">$INFO[Container(9501).ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR] ]$INFO[Container(9501).ListItem.AddonDescription]</value>
+		<value>$INFO[Container(9501).ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR] ]$INFO[Container(9501).ListItem.AddonSummary]</value>
 	</variable>
-	<variable name="L_AddonVersion">
-		<value condition="!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)">$INFO[ListItem.AddonVersion]</value>
+	<variable name="L_AddonFolder">
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://user)">$LOCALIZE[31087]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://outdated)">$LOCALIZE[31088]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://downloading)">$LOCALIZE[31089]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://recently_updated)">$LOCALIZE[31090]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://repos)">$LOCALIZE[31091]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://install)">$LOCALIZE[31092]</value>
+		<value condition="String.StartsWith(ListItem.FolderPath,addons://search)">$LOCALIZE[137]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="L_AddonFolderAbout">
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://user)">$LOCALIZE[31093]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://outdated)">$LOCALIZE[31094]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://downloading)">$LOCALIZE[31095]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://recently_updated)">$LOCALIZE[31096]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://repos)">$LOCALIZE[31097]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://install)">$LOCALIZE[31098]</value>
+		<value condition="String.StartsWith(Container(51).ListItem.FolderPath,addons://search)">$LOCALIZE[31099]</value>
 	</variable>
 	<variable name="L_AddonState">
-		<value condition="!String.IsEmpty(ListItem.AddonVersion) + !String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
+		<value condition="String.IsEmpty(ListItem.Label2)">$INFO[ListItem.AddonVersion]</value>
+		<value condition="String.IsEmpty(ListItem.AddonVersion)">$INFO[ListItem.Label2]</value>
+		<value condition="String.IsEqual(ListItem.Label2,$LOCALIZE[305]) + String.StartsWith(Container.FolderPath,addons://user)">$INFO[ListItem.AddonVersion]</value>
+		<value condition="String.IsEqual(ListItem.Label2,$LOCALIZE[305])">$LOCALIZE[35257]  •  $INFO[ListItem.AddonVersion]</value>
+		<value>$INFO[ListItem.Label2]  •  $INFO[ListItem.AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonRow">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31111]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="L_AddonAbout">
+		<value condition="String.IsEmpty(Container(50).ListItem.AddonSummary) | String.IsEqual(Container(50).ListItem.AddonSummary,Container(50).ListItem.AddonDescription)">$INFO[Container(50).ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[Container(50).ListItem.AddonDescription]</value>
+		<value>$INFO[Container(50).ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[Container(50).ListItem.AddonSummary]$INFO[Container(50).ListItem.AddonDescription,[CR][CR]]</value>
+	</variable>
+	<variable name="L_AddonIs">
+		<value condition="String.IsEqual(Control.GetLabel(6),$LOCALIZE[24038])">$LOCALIZE[31103]</value>
+		<value condition="String.IsEqual(Control.GetLabel(6),$LOCALIZE[24138])">$LOCALIZE[24068]</value>
+		<value condition="String.IsEqual(Control.GetLabel(7),$LOCALIZE[24022])">$LOCALIZE[31113]</value>
+		<value>$LOCALIZE[31112]</value>
+	</variable>
+	<variable name="L_AddonFirst">
+		<value condition="[!!String.IsEmpty(ListItem.AddonNews) + !String.IsEmpty(ListItem.AddonSummary)] | String.IsEmpty(ListItem.AddonDescription)">$INFO[ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[ListItem.AddonSummary]</value>
+		<value>$INFO[ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR][CR][CR]]$INFO[ListItem.AddonDescription]</value>
+	</variable>
+	<variable name="L_AddonUpdateOr">
+		<value condition="Control.IsVisible(8)">$LOCALIZE[24138]</value>
+		<value>$LOCALIZE[24069]</value>
+	</variable>
+	<variable name="L_AddonThenTitle">
+		<value condition="!String.IsEmpty(ListItem.AddonNews)">$LOCALIZE[31105] $INFO[ListItem.AddonVersion]</value>
+		<value condition="!String.IsEmpty(ListItem.AddonSummary) + !String.IsEmpty(ListItem.AddonDescription) + !String.IsEqual(ListItem.AddonSummary,ListItem.AddonDescription)">$LOCALIZE[31106]</value>
+	</variable>
+	<variable name="L_AddonThen">
+		<value condition="!String.IsEmpty(ListItem.AddonNews)">$INFO[ListItem.AddonNews]</value>
+		<value condition="!String.IsEmpty(ListItem.AddonSummary) + !String.IsEmpty(ListItem.AddonDescription) + !String.IsEqual(ListItem.AddonSummary,ListItem.AddonDescription)">$INFO[ListItem.AddonDescription]</value>
+	</variable>
+	<variable name="L_Face">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">lumen/avatars/add.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,2)">lumen/avatars/2.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,3)">lumen/avatars/3.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,4)">lumen/avatars/4.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,5)">lumen/avatars/5.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,6)">lumen/avatars/6.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,7)">lumen/avatars/1.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,8)">lumen/avatars/2.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,9)">lumen/avatars/3.png</value>
+		<value condition="String.EndsWith(ListItem.CurrentItem,0)">lumen/avatars/4.png</value>
+		<value>lumen/avatars/1.png</value>
+	</variable>
+	<variable name="L_Face2">
+		<value condition="String.IsEqual(Container(2).ListItem.Label,$LOCALIZE[20058])">lumen/avatars/add.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,2)">lumen/avatars/2.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,3)">lumen/avatars/3.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,4)">lumen/avatars/4.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,5)">lumen/avatars/5.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,6)">lumen/avatars/6.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,7)">lumen/avatars/1.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,8)">lumen/avatars/2.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,9)">lumen/avatars/3.png</value>
+		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,0)">lumen/avatars/4.png</value>
+		<value>lumen/avatars/1.png</value>
+	</variable>
+	<variable name="L_ProfileName">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">$LOCALIZE[31119]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="L_ProfileUnder">
+		<value condition="String.IsEqual(ListItem.Label,System.ProfileName)">$LOCALIZE[31120]</value>
+		<value> </value>
+	</variable>
+	<variable name="L_ProfileNow">
+		<value condition="String.IsEqual(Container(2).ListItem.Label,System.ProfileName)">$LOCALIZE[31120]</value>
+		<value condition="!String.IsEmpty(Container(2).ListItem.Label2)">$INFO[Container(2).ListItem.Label2,$LOCALIZE[31121]: ]</value>
+		<value>$LOCALIZE[31122]</value>
+	</variable>
+	<variable name="L_ProfileLock">
+		<value condition="String.Contains(Container(2).ListItem.Overlay,lock)">  •  $LOCALIZE[31123]</value>
+		<value> </value>
+	</variable>
+	<variable name="L_ProfileAbout">
+		<value condition="String.IsEqual(Container(2).ListItem.CurrentItem,1) + String.IsEqual(Container(2).ListItem.Label,System.ProfileName)">$LOCALIZE[31125]</value>
+		<value condition="String.IsEqual(Container(2).ListItem.CurrentItem,1)">$LOCALIZE[31125] $LOCALIZE[31135]</value>
+		<value>$LOCALIZE[31124]</value>
+	</variable>
+	<variable name="L_AsksWho">
+		<value condition="System.HasLoginScreen">$LOCALIZE[31112]</value>
+		<value>$LOCALIZE[31113]</value>
+	</variable>
+	<variable name="L_FilesIn20">
+		<value condition="String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$LOCALIZE[31129]</value>
+		<value>$INFO[Control.GetLabel(101)]</value>
+	</variable>
+	<variable name="L_FilesDo20">
+		<value condition="Control.HasFocus(20) + String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$LOCALIZE[31131]</value>
+		<value condition="Control.HasFocus(20)">$LOCALIZE[31130]</value>
+		<value condition="String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$LOCALIZE[31133]</value>
+		<value>$LOCALIZE[31132]</value>
+	</variable>
+	<variable name="L_FilesIn21">
+		<value condition="String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])">$LOCALIZE[31129]</value>
+		<value>$INFO[Control.GetLabel(102)]</value>
+	</variable>
+	<variable name="L_FilesDo21">
+		<value condition="Control.HasFocus(21) + String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])">$LOCALIZE[31131]</value>
+		<value condition="Control.HasFocus(21)">$LOCALIZE[31130]</value>
+		<value condition="String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])">$LOCALIZE[31133]</value>
+		<value>$LOCALIZE[31132]</value>
+	</variable>
+	<variable name="L_SysSystem">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.os))">$INFO[Window(Home).Property(lumen.sys.os)]</value>
+		<value>$INFO[System.OSVersionInfo]</value>
+	</variable>
+	<variable name="L_SysRoom">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.room))">$INFO[Window(Home).Property(lumen.sys.room)]</value>
+		<value>$INFO[System.FreeSpace]</value>
+	</variable>
+	<variable name="L_SysLink">
+		<value condition="String.IsEqual(Network.LinkState,$LOCALIZE[151] $LOCALIZE[15207])">$LOCALIZE[15207]</value>
+		<value>$LOCALIZE[15208]</value>
+	</variable>
+	<variable name="L_SysHDR">
+		<value condition="String.IsEmpty(System.SupportedHDRTypes)">$LOCALIZE[231]</value>
+		<value>$INFO[System.SupportedHDRTypes]</value>
+	</variable>
+	<variable name="L_SysGraphics">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.gpu))">$INFO[Window(Home).Property(lumen.sys.gpu)]</value>
+		<value>$INFO[System.VideoEncoderInfo]</value>
+	</variable>
+	<variable name="L_SysHeat">
+		<value condition="String.Contains(System.CPUTemperature,°)">$INFO[System.CPUTemperature]</value>
+	</variable>
+	<variable name="L_EventRow">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31149]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(Event.Description),[COLOR lumen_text_dim]  •  ,[/COLOR]]</value>
+	</variable>
+	<variable name="L_EventRowOn">
+		<value condition="ListItem.IsParentFolder">$LOCALIZE[31149]</value>
+		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(Event.Description),  •  ,]</value>
+	</variable>
+	<variable name="L_EventWhen">
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),error)">[COLOR FFD93D42]$LOCALIZE[14118][/COLOR]  •  $INFO[ListItem.Label2]</value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),warning)">[COLOR FFE0A030]$LOCALIZE[14117][/COLOR]  •  $INFO[ListItem.Label2]</value>
+		<value condition="!ListItem.IsParentFolder">$INFO[ListItem.Label2]</value>
+	</variable>
+	<variable name="L_EventLevel">
+		<value condition="String.IsEqual(Container(50).ListItem.Property(Event.Level),error)">[COLOR FFD93D42]$LOCALIZE[14118][/COLOR]</value>
+		<value condition="String.IsEqual(Container(50).ListItem.Property(Event.Level),warning)">[COLOR FFE0A030]$LOCALIZE[14117][/COLOR]</value>
+		<value condition="String.IsEqual(Container(50).ListItem.Property(Event.Level),information)">$LOCALIZE[14116]</value>
+		<value condition="String.IsEqual(Container(50).ListItem.Property(Event.Level),basic)">$LOCALIZE[14115]</value>
 	</variable>
 	<variable name="L_CardMenuTitle">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$INFO[Window(Home).Property(lumen.movie.title)]</value>

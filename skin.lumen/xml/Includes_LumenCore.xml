@@ -52,19 +52,6 @@
 			<effect type="slide" start="0,0" end="60,0" time="120" tween="cubic" easing="in" />
 		</animation>
 	</include>
-	<include name="L_WinSlideLeft">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_WinSlideLeft_Anim</include>
-	</include>
-	<include name="L_WinSlideLeft_Anim">
-		<animation type="WindowOpen" reversible="false">
-			<effect type="fade" start="0" end="100" time="240" />
-			<effect type="slide" start="-60,0" end="0,0" time="320" tween="cubic" easing="out" />
-		</animation>
-		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="100" />
-			<effect type="slide" start="0,0" end="-60,0" time="120" tween="cubic" easing="in" />
-		</animation>
-	</include>
 	<include name="L_DialogOpen">
 		<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_DialogOpen_Anim</include>
@@ -104,15 +91,6 @@
 		<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 	</include>
 	<!-- Surfaces -->
-	<include name="L_PageBackground">
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow.png</texture>
-		</control>
-	</include>
 	<include name="L_Dim">
 		<control type="image">
 			<left>0</left>
@@ -148,83 +126,6 @@
 					<height>$PARAM[height]</height>
 					<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
 				</control>
-			</control>
-		</definition>
-	</include>
-	<include name="L_Card">
-		<param name="left" default="0" />
-		<param name="top" default="0" />
-		<param name="width" default="1000" />
-		<param name="height" default="400" />
-		<definition>
-			<control type="group">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>$PARAM[width]</width>
-					<height>$PARAM[height]</height>
-					<texture border="32" colordiffuse="lumen_card">lumen/panel.png</texture>
-				</control>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>$PARAM[width]</width>
-					<height>$PARAM[height]</height>
-					<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-				</control>
-			</control>
-		</definition>
-	</include>
-	<!-- Text -->
-	<include name="L_PageTitle">
-		<param name="label" default="" />
-		<definition>
-			<control type="label">
-				<left>80</left>
-				<top>52</top>
-				<width>1200</width>
-				<height>64</height>
-				<font>L_PageTitle</font>
-				<aligny>center</aligny>
-				<textcolor>lumen_text</textcolor>
-				<label>$PARAM[label]</label>
-			</control>
-		</definition>
-	</include>
-	<include name="L_PageClock">
-		<control type="label">
-			<left>1340</left>
-			<top>52</top>
-			<width>500</width>
-			<height>64</height>
-			<font>L_Clock</font>
-			<align>right</align>
-			<aligny>center</aligny>
-			<textcolor>lumen_text_dim</textcolor>
-			<label>$INFO[System.Time]</label>
-			<visible>!Skin.HasSetting(lumen_no_clock)</visible>
-		</control>
-	</include>
-	<include name="L_HelpText">
-		<param name="left" default="0" />
-		<param name="top" default="0" />
-		<param name="width" default="1000" />
-		<param name="height" default="100" />
-		<param name="label" default="" />
-		<definition>
-			<control type="textbox">
-				<left>$PARAM[left]</left>
-				<top>$PARAM[top]</top>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<label>$PARAM[label]</label>
-				<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 			</control>
 		</definition>
 	</include>

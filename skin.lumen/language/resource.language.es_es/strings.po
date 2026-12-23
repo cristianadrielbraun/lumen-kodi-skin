@@ -144,7 +144,312 @@ msgctxt "#31085"
 msgid "The sea was never this quiet."
 msgstr "El mar nunca estuvo tan quieto."
 
+msgctxt "#31086"
+msgid "More"
+msgstr "Más"
+
+msgctxt "#31087"
+msgid "By kind"
+msgstr "Por tipo"
+
+msgctxt "#31088"
+msgid "To update"
+msgstr "Por actualizar"
+
+msgctxt "#31089"
+msgid "Downloading"
+msgstr "Descargando"
+
+msgctxt "#31090"
+msgid "Recent"
+msgstr "Recientes"
+
+msgctxt "#31091"
+msgid "Repositories"
+msgstr "Repositorios"
+
+msgctxt "#31092"
+msgid "Zip file"
+msgstr "Archivo zip"
+
+msgctxt "#31093"
+msgid "Your add-ons, grouped by what they do."
+msgstr "Tus complementos, agrupados por lo que hacen."
+
+msgctxt "#31094"
+msgid "Add-ons that have a newer version waiting."
+msgstr "Complementos que tienen una versión más nueva."
+
+msgctxt "#31095"
+msgid "What is being downloaded and installed now."
+msgstr "Lo que se está descargando e instalando ahora."
+
+msgctxt "#31096"
+msgid "What changed in the last two weeks."
+msgstr "Lo que ha cambiado en las últimas dos semanas."
+
+msgctxt "#31097"
+msgid "Look through what your repositories offer."
+msgstr "Mira lo que ofrecen tus repositorios."
+
+msgctxt "#31098"
+msgid "Install an add-on from a file on this device or on your network."
+msgstr "Instala un complemento desde un archivo de este equipo o de tu red."
+
+msgctxt "#31099"
+msgid "Find an add-on by its name, in all your repositories."
+msgstr "Encuentra un complemento por su nombre, en todos tus repositorios."
+
+msgctxt "#31100"
+msgid "Ask your repositories now whether there are new versions."
+msgstr "Pregunta ahora a tus repositorios si hay versiones nuevas."
+
+msgctxt "#31101"
+msgid "Last checked"
+msgstr "Última vez"
+
+msgctxt "#31102"
+msgid "Updates by itself"
+msgstr "Se actualiza solo"
+
+msgctxt "#31103"
+msgid "Not installed"
+msgstr "No instalado"
+
+msgctxt "#31104"
+msgid "By"
+msgstr "De"
+
+msgctxt "#31105"
+msgid "New in"
+msgstr "Nuevo en la"
+
+msgctxt "#31106"
+msgid "About"
+msgstr "Acerca de"
+
+msgctxt "#31107"
+msgid "From"
+msgstr "Procedencia"
+
+msgctxt "#31108"
+msgid "Nothing changes until you press OK."
+msgstr "Nada cambia hasta que pulses Aceptar."
+
+msgctxt "#31109"
+msgid "Installed"
+msgstr "Instalados"
+
+msgctxt "#31110"
+msgid "Check for updates"
+msgstr "Buscar novedades"
+
+msgctxt "#31111"
+msgid "Back"
+msgstr "Volver"
+
+msgctxt "#31112"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "#31113"
+msgid "Off"
+msgstr "Desactivado"
+
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
+
+msgctxt "#31114"
+msgid "Who's watching?"
+msgstr "¿Quién está viendo?"
+
+msgctxt "#31115"
+msgid "People"
+msgstr "Personas"
+
+msgctxt "#31116"
+msgid "When Lumen starts"
+msgstr "Al iniciar Lumen"
+
+msgctxt "#31117"
+msgid "Ask who's watching"
+msgstr "Preguntar quién está viendo"
+
+msgctxt "#31118"
+msgid "Start as"
+msgstr "Iniciar como"
+
+msgctxt "#31119"
+msgid "New profile"
+msgstr "Perfil nuevo"
+
+msgctxt "#31120"
+msgid "In use now"
+msgstr "En uso ahora"
+
+msgctxt "#31121"
+msgid "Last used"
+msgstr "Último uso"
+
+msgctxt "#31122"
+msgid "Never used"
+msgstr "Todavía sin usar"
+
+msgctxt "#31123"
+msgid "Locked"
+msgstr "Con bloqueo"
+
+msgctxt "#31124"
+msgid "OK changes its name, its picture, its lock and what it shares. Hold OK to switch to it or to delete it."
+msgstr "OK cambia su nombre, su imagen, su bloqueo y lo que comparte. Mantén OK para pasar a este perfil o borrarlo."
+
+msgctxt "#31125"
+msgid "The main profile: it can't be deleted. OK changes its name, its picture and its lock."
+msgstr "El perfil principal: no se puede borrar. OK cambia su nombre, su imagen y su bloqueo."
+
+msgctxt "#31126"
+msgid "For someone else at home, with their own lists, watched marks and settings."
+msgstr "Para otra persona de la casa, con sus propias listas, marcas de visto y ajustes."
+
+msgctxt "#31127"
+msgid "Lumen shows everyone's pictures when it starts, and waits for one to be chosen."
+msgstr "Al iniciar, Lumen muestra las imágenes de todos y espera a que se elija una."
+
+msgctxt "#31128"
+msgid "The profile that opens by itself when Lumen starts."
+msgstr "El perfil que se abre solo al iniciar Lumen."
+
+msgctxt "#31129"
+msgid "Drives and folders"
+msgstr "Discos y carpetas"
+
+msgctxt "#31130"
+msgid "Hold OK to copy, move, rename or delete"
+msgstr "Mantén OK: copiar, mover, renombrar, borrar"
+
+msgctxt "#31131"
+msgid "Hold OK to change or remove one"
+msgstr "Mantén OK para cambiar o quitar uno"
+
+msgctxt "#31132"
+msgid "Copies and moves go here"
+msgstr "Lo que copies o muevas va aquí"
+
+msgctxt "#31133"
+msgid "Open a folder here to copy to it"
+msgstr "Abre aquí una carpeta para copiar en ella"
+
+msgctxt "#31134"
+msgid "No folder yet"
+msgstr "Todavía sin carpeta"
+
+msgctxt "#31135"
+msgid "Hold OK to switch to it."
+msgstr "Mantén OK para pasar a este perfil."
+
+msgctxt "#31136"
+msgid "Operating system"
+msgstr "Sistema operativo"
+
+msgctxt "#31137"
+msgid "Screen"
+msgstr "Pantalla"
+
+msgctxt "#31138"
+msgid "Free space"
+msgstr "Espacio libre"
+
+msgctxt "#31139"
+msgid "Connection"
+msgstr "Conexión"
+
+msgctxt "#31140"
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgctxt "#31141"
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "#31142"
+msgid "Driver"
+msgstr "Controlador"
+
+msgctxt "#31143"
+msgid "Speed"
+msgstr "Velocidad"
+
+msgctxt "#31144"
+msgid "Serial number"
+msgstr "Número de serie"
+
+msgctxt "#31145"
+msgid "Memory"
+msgstr "Memoria"
+
+msgctxt "#31146"
+msgid "add-on"
+msgstr "complemento"
+
+msgctxt "#31147"
+msgid "Running for"
+msgstr "Encendido hace"
+
+msgctxt "#31148"
+msgid "Running in total"
+msgstr "Encendido en total"
+
+msgctxt "#31149"
+msgid "Nothing to show here"
+msgstr "No hay nada para mostrar"
+
+msgctxt "#31150"
+msgid "OK opens it, when there is something to open.[CR]Hold OK to remove it."
+msgstr "OK lo abre, si hay algo para abrir.[CR]Mantén OK para quitarlo."
+
+msgctxt "#31151"
+msgid "Deleted recordings"
+msgstr "Grabaciones borradas"
+
+msgctxt "#31152"
+msgid "Revision"
+msgstr "Revisión"
+
+msgctxt "#31153"
+msgid "Hold OK on one to move, rename or remove it."
+msgstr "Mantén OK sobre uno para moverlo, cambiarle el nombre o quitarlo."
+
+msgctxt "#31154"
+msgid "No favourites yet. Hold OK on a film, an add-on or a folder and choose Add to favourites."
+msgstr "Aún no hay favoritos. Mantén OK sobre una película, un complemento o una carpeta y elige Añadir a favoritos."
+
+msgctxt "#31155"
+msgid "Choose a group to see its channels"
+msgstr "Elige un grupo para ver sus canales"
+
+msgctxt "#31156"
+msgid "OK takes a channel out of the group"
+msgstr "OK saca un canal del grupo"
+
+msgctxt "#31157"
+msgid "OK puts a channel in the group"
+msgstr "OK pone un canal en el grupo"
+
+msgctxt "#31158"
+msgid "Add from"
+msgstr "Añadir desde"
+
+msgctxt "#31159"
+msgid "Hold OK on a song or a folder and choose Add."
+msgstr "Mantén OK sobre una canción o una carpeta y elige Añadir."
+
+msgctxt "#31160"
+msgid "Hold OK on a save to replace, rename or delete it."
+msgstr "Mantén OK sobre una partida para reemplazarla, cambiarle el nombre o borrarla."
+
+msgctxt "#31161"
+msgid "Playback details"
+msgstr "Detalles de reproducción"
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"
@@ -1530,11 +1835,3 @@ msgstr "Suspender"
 msgctxt "#31698"
 msgid "Power off"
 msgstr "Apagar"
-
-msgctxt "#31699"
-msgid "Copy / move to →"
-msgstr "Copiar / mover a →"
-
-msgctxt "#31700"
-msgid "Open a folder on the other side to copy there"
-msgstr "Abre una carpeta del otro lado para copiar allí"

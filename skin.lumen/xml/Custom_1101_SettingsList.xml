@@ -350,7 +350,7 @@
 						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>
 					</item>
 					<item>
-						<label>$LOCALIZE[10116]</label>
+						<label>$LOCALIZE[31161]</label>
 						<onclick>Dialog.Close(1101,true)</onclick>
 						<onclick>ActivateWindow(playerprocessinfo)</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.menu),osd)</visible>

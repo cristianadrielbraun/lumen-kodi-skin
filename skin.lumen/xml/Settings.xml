@@ -623,7 +623,7 @@
 							<property name="key">addons</property>
 							<property name="art">lumen/settings/addons_art.png</property>
 							<property name="about">$LOCALIZE[31073]</property>
-							<onclick>ActivateWindow(addonbrowser)</onclick>
+							<onclick>ActivateWindow(addonbrowser,addons://)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[744]</label>

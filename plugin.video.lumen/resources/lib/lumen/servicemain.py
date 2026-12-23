@@ -345,7 +345,7 @@ class Service(xbmc.Monitor):
 		self.dl_signature = None
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.font = None  # Kodi's font set and the interface's size: the rows' plots are broken into lines for them (wrap.py)
-		self.dl_watcher = self.values_thread = None
+		self.dl_watcher = self.values_thread = self.system_thread = None
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
 		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
@@ -616,6 +616,14 @@ class Service(xbmc.Monitor):
 			self.watch_downloads()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
 			self.show_kodi_values()
+		elif sender == 'plugin.video.lumen' and method.endswith('system_values'):
+			self.show_system_values()
+		elif sender == 'plugin.video.lumen' and method.endswith('addon_settings'):
+			try:
+				from lumen import kodivalues
+				kodivalues.addon()
+			except Exception as e:  # the page keeps the title Kodi gives it
+				refresh.log("An add-on's name not read: %s" % e, xbmc.LOGWARNING)
 
 	def show_kodi_values(self):
 		"""How Kodi's settings are set, for the settings' first page (lumen/kodivalues.py) and Lumen's Subtitles page. On a
@@ -631,6 +639,20 @@ class Service(xbmc.Monitor):
 				refresh.log("Kodi's settings not read: %s" % e, xbmc.LOGWARNING)
 		self.values_thread = threading.Thread(target=ask, name='lumen-kodi-values', daemon=True)
 		self.values_thread.start()
+
+	def show_system_values(self):
+		"""What Kodi doesn't tell a skin about the device, for the System info page (lumen/thisdevice.py). On a thread: a disk
+		that was asleep takes seconds to say how full it is."""
+		if self.system_thread and self.system_thread.is_alive():
+			return
+		def ask():
+			from lumen import thisdevice
+			try:
+				thisdevice.show()
+			except Exception as e:  # the page keeps Kodi's lines
+				refresh.log('The device not read: %s' % e, xbmc.LOGWARNING)
+		self.system_thread = threading.Thread(target=ask, name='lumen-this-device', daemon=True)
+		self.system_thread.start()
 
 	def watch_downloads(self):
 		"""Live download progress on an open info page: a thread that wakes only when such a page opens (the page

@@ -11,8 +11,8 @@ Player.Process(amlogic.*)); they are empty, and their rows hidden, on any other 
 The bottom of the player (title, bar, times: DialogSeekBar.xml), the clock (Custom_1109_TopBarOverlay.xml) and what
 they share (Includes_LumenPlayer.xml) are written by hand; the track popovers come from build_osd_tracks.py.
 """
-from build_dialogs import (E, Comment, write, control, box, include, use, vis, label, image, pill, heading, nav,
-                           button, pill_button, buttons_row, rows, LITE, SCREEN_W, SCREEN_H)
+from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, nav, button, pill_button, buttons_row,
+                           column, column_opening, column_title, veil_side, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 
 LIVE = 'VideoPlayer.Content(livetv)'
 
@@ -247,18 +247,17 @@ def player_controls():
 
 def player_process_info():
 	"""DialogPlayerProcessInfo.xml: what the player is doing (WINDOW_DIALOG_PLAYER_PROCESS_INFO; no control ids).
-	A card over the top of the picture, the bar staying at the bottom: video on the left, sound and the system on the
-	right. Each row is a label and its value; a row without a value is left out (Player.Process(...),
+	A column at the right, as the player's settings: video, sound, the system. Each row is a label and its value; a row without a value is left out (Player.Process(...),
 	VideoPlayer.*, System.* in GUIInfoManager.cpp; the amlogic.* ones only on CoreELEC)."""
 	proc = lambda k: 'Player.Process(%s)' % k
 
-	def row(text, value, shown=None, w=800):
-		return control('group', *box(None, None, w, 40), vis(shown),
-		               label(0, 0, 280, 40, 'L_Meta', 'lumen_text_dim', text),
-		               label(300, 0, w - 300, 40, 'L_Meta', 'lumen_text', value))
+	def row(text, value, shown=None, w=WIDE_W - 56):
+		return control('group', *box(None, None, w, 38), vis(shown),
+		               label(0, 0, 308, 38, 'L_Meta', 'lumen_text_dim', text),
+		               label(320, 0, w - 320, 38, 'L_Meta', 'lumen_text', value))
 
 	def section(title, *rows_):
-		return [label(None, None, 800, 56, 'L_MenuFocus', 'lumen_text', title, None, None, E('aligny', 'bottom'))] + list(rows_)
+		return [label(None, None, WIDE_W - 56, 62, 'L_MenuFocus', 'lumen_text', title, None, None, E('aligny', 'bottom'))] + list(rows_)
 
 	filled = lambda info: '!String.IsEmpty(%s)' % info
 	video = section('$LOCALIZE[291]',
@@ -287,14 +286,9 @@ def player_process_info():
 	                 row('$LOCALIZE[31995]', '$INFO[System.CpuUsage]'),
 	                 row('$LOCALIZE[158]', '$INFO[System.FreeMemory]$INFO[System.Memory(used.percent),  •  $LOCALIZE[20162] ]'),
 	                 row('$LOCALIZE[439]', '$INFO[Player.CacheLevel,,%]', '!' + LIVE + ' | Player.SeekEnabled'))
-	col = lambda x, items: control('grouplist', *box(x, 12, 800, 520), E('orientation', 'vertical'), E('itemgap', 0),
-	                               E('usecontrolcoords', 'true'), *items)
-	W, H = 1760, 10 * 40 + 56 + 48  # the video column at its longest
-	return E('window', E('depth', 'L_Depth'), E('include', 'L_NoticeOpen'),
-	         E('controls',
-	           control('group', *box(80, 48, W, H),
-	                   image(0, 0, W, H, 'lumen/panel.png', 'E61C1C21', '32'),
-	                   control('group', *box(40, 0), col(0, video), col(880, sound + system)))),
+	return E('window', E('depth', 'L_Depth'), column_opening(),
+	         E('controls', veil_side(), column(column_title(24, None, '$LOCALIZE[31161]', WIDE_W),
+	           control('grouplist', *box(28, 128, WIDE_W - 56, 920), E('orientation', 'vertical'), E('itemgap', 0), E('usecontrolcoords', 'true'), *video, *sound, *system), x=WIDE_X)),
 	         type='dialog')
 
 
@@ -306,90 +300,68 @@ def dialog_subtitles():
 	130 shown when the video already has subtitles, 140 what the search is doing, 150 the subtitle services,
 	160 search for text of one's own. The add-ons give each subtitle the language as its label, the file as label2,
 	and the properties sync and hearing_imp ('true')."""
-	W, H = 1520, 840
-	X, Y = (SCREEN_W - W) // 2, (SCREEN_H - H) // 2
-	LW = 400  # the services column
-	SX, SW = 40 + LW + 40, W - LW - 120  # the subtitles
+	w, h, n, top = WIDE_W, 104, 6, 336
+	has = 'Control.HasFocus(120)'
 
-	def sub_rows():
-		has = 'Control.HasFocus(120)'
-
-		def content(on):
-			text = 'lumen_focus_text' if on else 'lumen_text'
-			dim = 'lumen_focus_text' if on else 'lumen_text_dim'
-			chip = lambda x, w, txt, cond: control('group', *box(x, 22, w, 40), vis(cond),
-			                                       image(0, 0, w, 40, 'lumen/pill.png', '33000000' if on else '1FFFFFFF', '20'),
-			                                       label(0, 0, w, 40, 'L_Meta', text, txt, None, 'center'))
-			return [label(28, 16, SW - 320, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
-			        label(28, 56, SW - 56, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]'),
-			        chip(SW - 260, 120, '$LOCALIZE[31996]', 'ListItem.Property(sync)'),
-			        chip(SW - 124, 96, 'CC', 'ListItem.Property(hearing_imp)')]
-		return (E('itemlayout', *content(False), height=112, width=SW),
-		        E('focusedlayout', pill(0, 4, SW, 104, 'lumen_focus', has), pill(0, 4, SW, 104, 'lumen_soft', '!' + has),
-		          control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
-		          height=112, width=SW))
-
-	services = control('list', *box(40, 130, LW, 76 * 7), E('orientation', 'vertical'), E('onright', 120), E('ondown', 160),
-	                   E('scrolltime', 200), *rows(150, LW, 76, 'plain'), id=150)
-	subs = control('list', *box(SX, 130, SW, 112 * 6), E('orientation', 'vertical'), E('onleft', 150),
-	               E('scrolltime', 200, tween='cubic', easing='out'), E('pagecontrol', 60), *sub_rows(), id=120)
-	return E('window', E('defaultcontrol', 150), E('include', 'L_DialogOpen'),
-	         E('controls', E('include', 'L_Dim'),
-	           control('group', *box(X, Y, W, H),
-	                   use('L_Panel', width=str(W), height=str(H)),
-	                   heading(48, 36, 600, None, '$LOCALIZE[24012]'),
-	                   label(48, 80, LW, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[24018]'),
-	                   image(SX, 34, 48, 48, '', None, None, None, E('aspectratio', 'keep'), id=110),
-	                   label(SX + 64, 36, SW - 64, 44, 'L_MenuFocus', 'lumen_text', '', 100),
-	                   label(SX, 80, SW, 36, 'L_Meta', 'lumen_text_dim', '', 140),
-	                   Comment('with nothing found, what the search did also stands where the subtitles would be'),
-	                   label(SX, 130, SW, 112 * 6, 'L_Menu', 'lumen_text_dim', '$INFO[Control.GetLabel(140)]', None, 'center',
-	                         vis('Integer.IsEqual(Container(120).NumItems,0)')),
-	                   services, subs,
-	                   use('L_ScrollBar', of='120', left=str(SX + SW + 16), top='134', height=str(112 * 6 - 8)),
-	                   button(160, 40, H - 104, LW, 64, '$LOCALIZE[24120]', E('onup', 150), E('onright', 120)),
-	                   control('group', *box(SX, H - 104, SW, 64), id=130,
-	                           *[image(0, 12, 40, 40, 'lumen/set_info.png', 'lumen_text_dim'),
-	                             label(56, 0, SW - 56, 64, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31997]')]))),
+	def sub(on):
+		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
+		chip = lambda x, wide, txt, cond: control('group', *box(x, 12, wide, 36), vis(cond), image(0, 0, wide, 36, 'lumen/pill.png', '33000000' if on else '1FFFFFFF', '18'),
+		                                          label(0, 0, wide, 36, 'L_Small', text, txt, None, 'center'))
+		return [label(28, 8, w - 300, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'), label(28, 50, w - 56, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]'),
+		        chip(w - 28 - 80 - 12 - 120, 120, '$LOCALIZE[31996]', 'ListItem.Property(sync)'), chip(w - 28 - 80, 80, 'CC', 'ListItem.Property(hearing_imp)')]
+	subs = control('list', *box(0, top, w, n * h), E('orientation', 'vertical'), E('onup', 150), E('ondown', 160), E('pagecontrol', 60), E('scrolltime', 200, tween='cubic', easing='out'),
+	               E('itemlayout', *sub(False), height=h, width=w),
+	               E('focusedlayout', pill(0, 0, w, h - 4, 'lumen_focus', has), pill(0, 0, w, h - 4, 'lumen_soft', '!' + has),
+	                 control('group', vis(has), *sub(True)), control('group', vis('!' + has), *sub(False)), height=h, width=w), id=120)
+	# the services in a line; the one being asked keeps a grey pill
+	wide, asked = 300, 'Control.HasFocus(150)'
+	service = lambda colour, cond=None: label(20, 0, wide - 52, 64, 'L_MenuFocus', colour, '$INFO[ListItem.Label]', None, 'center', vis(cond))
+	services = control('list', *box(0, 184, w, 64), E('orientation', 'horizontal'), E('onup', 160), E('ondown', 120, condition='Integer.IsGreater(Container(120).NumItems,0)'), E('ondown', 160), E('scrolltime', 200),
+	                   E('itemlayout', image(0, 0, wide - 12, 64, 'lumen/pill.png', 'FF1E1E23', '32'), service('lumen_text_dim'), height=64, width=wide),
+	                   E('focusedlayout', image(0, 0, wide - 12, 64, 'lumen/pill.png', 'lumen_focus', '32', asked), image(0, 0, wide - 12, 64, 'lumen/pill.png', 'FF55555C', '32', '!' + asked),
+	                     service('lumen_focus_text', asked), service('lumen_text', '!' + asked), height=64, width=wide), id=150)
+	# 9000: with no service installed the list takes no focus, and the search for one's own text does
+	return E('window', E('defaultcontrol', 9000), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil_side(), column(
+	           column_title(48, None, '$LOCALIZE[24012]', w),
+	           control('group', E('defaultcontrol', 150), services,
+	                   pill_button(160, '$LOCALIZE[24120]', None, *box(0, 976), E('onup', 120, condition='Integer.IsGreater(Container(120).NumItems,0)'), E('onup', 150), E('ondown', 150)), id=9000),
+	           Comment('100 and 110, the name and the logo of the service being asked: its pill says it already'),
+	           control('label', *box(0, 0, 1, 1), vis('false'), id=100), control('image', *box(0, 0, 1, 1), E('texture', ''), id=110),
+	           label(28, 256, w - 56, 36, 'L_Meta', 'CCFFFFFF', '', 140), subs,
+	           use('L_ScrollBar', of='120', id='60', left=str(w + 14), top=str(top + 4), height=str(n * h - 12)),
+	           control('group', *box(28, 290, w - 56, 36), label(0, 0, w - 56, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31997]'), id=130), x=WIDE_X)),
 	         type='dialog')
 
 
 # --- VideoOSDBookmarks.xml -----------------------------------------------------------------------------------------
 
+EPISODE_MARK = 'Control.IsEnabled(4)'  # Kodi: only an episode has one
+
+
 def video_bookmarks():
 	"""VideoOSDBookmarks.xml: bookmarks and chapters (WINDOW_DIALOG_VIDEO_BOOKMARKS; CGUIDialogVideoBookmarks,
 	xbmc/video/dialogs/GUIDialogVideoBookmarks.cpp): 2 create a bookmark, 3 clear them, 4 set the episode bookmark
 	(Kodi disables it outside episodes), 11 the bookmarks and chapters: label, the time as label2, a still as the
-	thumb, property ischapter or isbookmark. A sheet over the lower part of the picture, the stills in a row."""
-	W, H = 1800, 470
-	X, Y = 60, SCREEN_H - H - 36
-	CW, CH = 336, 272  # a card: the still (16:9) with the label and time under it
+	thumb, property ischapter or isbookmark. A column at the right, as the player's settings: the stills one under the other."""
+	w, h, n, top = WIDE_W, 136, 5, 184
 	has = 'Control.HasFocus(11)'
 
-	def card(on):
-		text = 'lumen_focus_text' if on else 'lumen_text'
-		dim = 'lumen_focus_text' if on else 'lumen_text_dim'
-		return [image(12, 12, CW - 24, 168, '$INFO[ListItem.Art(thumb)]', None, None, None, E('aspectratio', 'scale'),
-		              E('fadetime', 150)),
-		        label(24, 188, CW - 48, 40, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
-		        label(24, 224, CW - 48, 32, 'L_Meta', dim, '$INFO[ListItem.Label2]')]
-	marks = control('list', *box(40, 140, W - 80, CH + 20), E('orientation', 'horizontal'), E('onup', 9000),
-	                E('scrolltime', 200, tween='cubic', easing='out'),
-	                E('itemlayout', *card(False), height=CH, width=CW + 16),
-	                E('focusedlayout', image(0, 0, CW, CH, 'lumen/card14.png', 'lumen_focus', '14', has),
-	                  image(0, 0, CW, CH, 'lumen/card14.png', 'lumen_soft', '14', '!' + has),
-	                  control('group', vis(has), *card(True)), control('group', vis('!' + has), *card(False)),
-	                  height=CH, width=CW + 16), id=11)
-	return E('window', E('defaultcontrol', 11), E('include', 'L_DialogOpen'),
-	         E('controls',
-	           control('group', *box(X, Y, W, H),
-	                   use('L_Panel', width=str(W), height=str(H)),
-	                   heading(48, 40, 700, None, '$LOCALIZE[298]'),
-	                   buttons_row(9000, 480, 30, W - 520, [pill_button(2, '$LOCALIZE[294]'), pill_button(4, '$LOCALIZE[20406]'),
-	                                                       pill_button(3, '$LOCALIZE[296]')], E('ondown', 11)),
-	                   marks,
-	                   label(40, 140, W - 80, CH, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31998]', None, 'center',
-	                         vis('Integer.IsEqual(Container(11).NumItems,0)')))),
+	def mark(on):
+		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
+		return [control('image', *box(12, 12, 192, 108), E('texture', '$INFO[ListItem.Art(thumb)]', background='true', diffuse='lumen/mask_landscape.png'), E('aspectratio', 'scale', scalediffuse='false')),
+		        label(232, 24, w - 260, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'), label(232, 68, w - 260, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]')]
+	marks = control('list', *box(0, top, w, n * h), E('orientation', 'vertical'), E('onup', 9001), E('ondown', 9000), E('pagecontrol', 60), E('scrolltime', 200, tween='cubic', easing='out'),
+	                E('itemlayout', *mark(False), height=h, width=w),
+	                E('focusedlayout', image(0, 0, w, h - 4, 'lumen/card14.png', 'lumen_focus', '14', has), image(0, 0, w, h - 4, 'lumen/card14.png', 'lumen_soft', '14', '!' + has),
+	                  control('group', vis(has), *mark(True)), control('group', vis('!' + has), *mark(False)), height=h, width=w), id=11)
+	# at first on Create: the list is filled after the window opens, and an empty one takes no focus
+	return E('window', E('defaultcontrol', 9000), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
+	         E('controls', veil_side(), column(
+	           column_title(48, None, '$LOCALIZE[298]', w), marks, use('L_ScrollBar', of='11', id='60', left=str(w + 14), top=str(top + 4), height=str(n * h - 12)),
+	           label(28, top, w - 56, 76, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31998]', None, None, vis('Integer.IsEqual(Container(11).NumItems,0)')),
+	           buttons_row(9000, 0, 896, w, [pill_button(2, '$LOCALIZE[294]'), pill_button(3, '$LOCALIZE[296]')], E('onup', 11), E('ondown', 9001, condition=EPISODE_MARK), E('ondown', 11), align='left'),
+	           buttons_row(9001, 0, 976, w, [pill_button(4, '$LOCALIZE[20406]', EPISODE_MARK)], E('onup', 9000), E('ondown', 11), align='left'), x=WIDE_X)),
 	         type='dialog')
 
 

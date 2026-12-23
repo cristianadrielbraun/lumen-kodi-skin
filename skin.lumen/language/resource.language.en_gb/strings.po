@@ -151,6 +151,118 @@ msgctxt "#31085"
 msgid "The sea was never this quiet."
 msgstr ""
 
+msgctxt "#31086"
+msgid "More"
+msgstr ""
+
+msgctxt "#31087"
+msgid "By kind"
+msgstr ""
+
+msgctxt "#31088"
+msgid "To update"
+msgstr ""
+
+msgctxt "#31089"
+msgid "Downloading"
+msgstr ""
+
+msgctxt "#31090"
+msgid "Recent"
+msgstr ""
+
+msgctxt "#31091"
+msgid "Repositories"
+msgstr ""
+
+msgctxt "#31092"
+msgid "Zip file"
+msgstr ""
+
+msgctxt "#31093"
+msgid "Your add-ons, grouped by what they do."
+msgstr ""
+
+msgctxt "#31094"
+msgid "Add-ons that have a newer version waiting."
+msgstr ""
+
+msgctxt "#31095"
+msgid "What is being downloaded and installed now."
+msgstr ""
+
+msgctxt "#31096"
+msgid "What changed in the last two weeks."
+msgstr ""
+
+msgctxt "#31097"
+msgid "Look through what your repositories offer."
+msgstr ""
+
+msgctxt "#31098"
+msgid "Install an add-on from a file on this device or on your network."
+msgstr ""
+
+msgctxt "#31099"
+msgid "Find an add-on by its name, in all your repositories."
+msgstr ""
+
+msgctxt "#31100"
+msgid "Ask your repositories now whether there are new versions."
+msgstr ""
+
+msgctxt "#31101"
+msgid "Last checked"
+msgstr ""
+
+msgctxt "#31102"
+msgid "Updates by itself"
+msgstr ""
+
+msgctxt "#31103"
+msgid "Not installed"
+msgstr ""
+
+msgctxt "#31104"
+msgid "By"
+msgstr ""
+
+msgctxt "#31105"
+msgid "New in"
+msgstr ""
+
+msgctxt "#31106"
+msgid "About"
+msgstr ""
+
+msgctxt "#31107"
+msgid "From"
+msgstr ""
+
+msgctxt "#31108"
+msgid "Nothing changes until you press OK."
+msgstr ""
+
+msgctxt "#31109"
+msgid "Installed"
+msgstr ""
+
+msgctxt "#31110"
+msgid "Check for updates"
+msgstr ""
+
+msgctxt "#31111"
+msgid "Back"
+msgstr ""
+
+msgctxt "#31112"
+msgid "On"
+msgstr ""
+
+msgctxt "#31113"
+msgid "Off"
+msgstr ""
+
 #empty strings from id 31059 to 31060
 
 #empty string with id 31064
@@ -172,6 +284,199 @@ msgstr ""
 #empty strings from id 31177 to 31599
 
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
+
+msgctxt "#31114"
+msgid "Who's watching?"
+msgstr ""
+
+msgctxt "#31115"
+msgid "People"
+msgstr ""
+
+msgctxt "#31116"
+msgid "When Lumen starts"
+msgstr ""
+
+msgctxt "#31117"
+msgid "Ask who's watching"
+msgstr ""
+
+msgctxt "#31118"
+msgid "Start as"
+msgstr ""
+
+msgctxt "#31119"
+msgid "New profile"
+msgstr ""
+
+msgctxt "#31120"
+msgid "In use now"
+msgstr ""
+
+msgctxt "#31121"
+msgid "Last used"
+msgstr ""
+
+msgctxt "#31122"
+msgid "Never used"
+msgstr ""
+
+msgctxt "#31123"
+msgid "Locked"
+msgstr ""
+
+msgctxt "#31124"
+msgid "OK changes its name, its picture, its lock and what it shares. Hold OK to switch to it or to delete it."
+msgstr ""
+
+msgctxt "#31125"
+msgid "The main profile: it can't be deleted. OK changes its name, its picture and its lock."
+msgstr ""
+
+msgctxt "#31126"
+msgid "For someone else at home, with their own lists, watched marks and settings."
+msgstr ""
+
+msgctxt "#31127"
+msgid "Lumen shows everyone's pictures when it starts, and waits for one to be chosen."
+msgstr ""
+
+msgctxt "#31128"
+msgid "The profile that opens by itself when Lumen starts."
+msgstr ""
+
+msgctxt "#31129"
+msgid "Drives and folders"
+msgstr ""
+
+msgctxt "#31130"
+msgid "Hold OK to copy, move, rename or delete"
+msgstr ""
+
+msgctxt "#31131"
+msgid "Hold OK to change or remove one"
+msgstr ""
+
+msgctxt "#31132"
+msgid "Copies and moves go here"
+msgstr ""
+
+msgctxt "#31133"
+msgid "Open a folder here to copy to it"
+msgstr ""
+
+msgctxt "#31134"
+msgid "No folder yet"
+msgstr ""
+
+msgctxt "#31135"
+msgid "Hold OK to switch to it."
+msgstr ""
+
+msgctxt "#31136"
+msgid "Operating system"
+msgstr ""
+
+msgctxt "#31137"
+msgid "Screen"
+msgstr ""
+
+msgctxt "#31138"
+msgid "Free space"
+msgstr ""
+
+msgctxt "#31139"
+msgid "Connection"
+msgstr ""
+
+msgctxt "#31140"
+msgid "Graphics"
+msgstr ""
+
+msgctxt "#31141"
+msgid "Temperature"
+msgstr ""
+
+msgctxt "#31142"
+msgid "Driver"
+msgstr ""
+
+msgctxt "#31143"
+msgid "Speed"
+msgstr ""
+
+msgctxt "#31144"
+msgid "Serial number"
+msgstr ""
+
+msgctxt "#31145"
+msgid "Memory"
+msgstr ""
+
+msgctxt "#31146"
+msgid "add-on"
+msgstr ""
+
+msgctxt "#31147"
+msgid "Running for"
+msgstr ""
+
+msgctxt "#31148"
+msgid "Running in total"
+msgstr ""
+
+msgctxt "#31149"
+msgid "Nothing to show here"
+msgstr ""
+
+msgctxt "#31150"
+msgid "OK opens it, when there is something to open.[CR]Hold OK to remove it."
+msgstr ""
+
+msgctxt "#31151"
+msgid "Deleted recordings"
+msgstr ""
+
+msgctxt "#31152"
+msgid "Revision"
+msgstr ""
+
+msgctxt "#31153"
+msgid "Hold OK on one to move, rename or remove it."
+msgstr ""
+
+msgctxt "#31154"
+msgid "No favourites yet. Hold OK on a film, an add-on or a folder and choose Add to favourites."
+msgstr ""
+
+msgctxt "#31155"
+msgid "Choose a group to see its channels"
+msgstr ""
+
+msgctxt "#31156"
+msgid "OK takes a channel out of the group"
+msgstr ""
+
+msgctxt "#31157"
+msgid "OK puts a channel in the group"
+msgstr ""
+
+msgctxt "#31158"
+msgid "Add from"
+msgstr ""
+
+msgctxt "#31159"
+msgid "Hold OK on a song or a folder and choose Add."
+msgstr ""
+
+msgctxt "#31160"
+msgid "Hold OK on a save to replace, rename or delete it."
+msgstr ""
+
+msgctxt "#31161"
+msgid "Playback details"
+msgstr ""
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr ""
@@ -1556,12 +1861,4 @@ msgstr ""
 
 msgctxt "#31698"
 msgid "Power off"
-msgstr ""
-
-msgctxt "#31699"
-msgid "Copy / move to →"
-msgstr ""
-
-msgctxt "#31700"
-msgid "Open a folder on the other side to copy there"
 msgstr ""

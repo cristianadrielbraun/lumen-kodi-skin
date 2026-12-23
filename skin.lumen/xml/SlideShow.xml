@@ -47,7 +47,7 @@
 					<textcolor>lumen_text_dim</textcolor>
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[Slideshow.SlideIndex]$INFO[Slideshow.Resolution,  ·  ]$INFO[Slideshow.EXIFDate,  ·  ]</label>
+					<label>$INFO[Slideshow.SlideIndex]$INFO[Slideshow.Resolution,  •  ]$INFO[Slideshow.EXIFDate,  •  ]</label>
 				</control>
 			</control>
 		</control>

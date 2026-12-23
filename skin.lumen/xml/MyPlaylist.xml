@@ -10,162 +10,193 @@
 			<include content="L_Covered">
 				<param name="by" value="$EXP[L_OverPage]" />
 			</include>
-			<include>L_PageBackground</include>
-			<include content="L_PageTitle">
-				<param name="label" value="$VAR[L_PlaylistTitle]" />
-			</include>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			</control>
 			<control type="label" id="12">
-				<left>80</left>
-				<top>112</top>
-				<width>900</width>
-				<height>36</height>
-				<font>L_Meta</font>
+				<left>0</left>
+				<top>0</top>
+				<width>1</width>
+				<height>1</height>
+				<visible>false</visible>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>48</top>
+				<width>1300</width>
+				<height>40</height>
+				<font>L_Header</font>
 				<textcolor>lumen_text_dim</textcolor>
 				<selectedcolor>lumen_text_dim</selectedcolor>
 				<aligny>center</aligny>
-				<label></label>
+				<label>$VAR[L_PlaylistOf]$INFO[Control.GetLabel(12),  •  ]</label>
 			</control>
-			<include>L_PageClock</include>
-			<control type="grouplist" id="9000">
-				<left>460</left>
-				<top>56</top>
-				<width>1220</width>
-				<height>56</height>
-				<orientation>horizontal</orientation>
+			<control type="label">
+				<left>1380</left>
+				<top>48</top>
+				<width>500</width>
+				<height>40</height>
+				<font>L_Clock</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
 				<align>right</align>
-				<itemgap>12</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
+				<aligny>center</aligny>
+				<label>$INFO[System.Time]</label>
+				<visible>!Skin.HasSetting(lumen_no_clock)</visible>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>114</top>
+				<width>1840</width>
+				<height>96</height>
+				<font>L_Title</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_PlaylistTitle]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>40</left>
+				<top>232</top>
+				<width>1840</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>8</itemgap>
+				<include content="L_Scroll">
+					<param name="time" value="200" />
+				</include>
 				<ondown>50</ondown>
+				<onup>9000</onup>
 				<control type="button" id="23">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[208]</label>
 					<visible>Control.IsEnabled(23)</visible>
 				</control>
 				<control type="togglebutton" id="20">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
-					<alttexturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</alttexturefocus>
-					<alttexturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</alttexturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+					<alttexturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</alttexturefocus>
+					<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
+					<altlabel>$LOCALIZE[191][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 					<label>$LOCALIZE[191]</label>
-					<altlabel>$LOCALIZE[191]  ✓</altlabel>
 					<visible>Control.IsEnabled(20)</visible>
 				</control>
 				<control type="button" id="26">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<visible>Control.IsEnabled(26)</visible>
 				</control>
 				<control type="button" id="25">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[210]</label>
 					<visible>Player.HasMedia + Control.IsEnabled(25)</visible>
 				</control>
 				<control type="button" id="24">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[209]</label>
 					<visible>Player.HasMedia + Control.IsEnabled(24)</visible>
 				</control>
 				<control type="button" id="21">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[190]</label>
 					<visible>Control.IsEnabled(21)</visible>
 				</control>
 				<control type="button" id="22">
-					<width min="96">auto</width>
-					<height>52</height>
-					<font>L_Meta</font>
+					<width min="110">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>26</textoffsetx>
-					<texturefocus border="26" colordiffuse="lumen_focus">lumen/pill52.png</texturefocus>
-					<texturenofocus border="26" colordiffuse="lumen_button">lumen/pill52.png</texturenofocus>
+					<textoffsetx>30</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[192]</label>
 					<visible>Control.IsEnabled(22)</visible>
 				</control>
 			</control>
-			<include content="L_Card">
-				<param name="left" value="64" />
-				<param name="top" value="164" />
-				<param name="width" value="1272" />
-				<param name="height" value="868" />
-			</include>
 			<control type="list" id="50">
-				<left>80</left>
-				<top>180</top>
+				<left>40</left>
+				<top>318</top>
 				<width>1240</width>
-				<height>836</height>
+				<height>720</height>
 				<orientation>vertical</orientation>
 				<onup>9000</onup>
 				<pagecontrol>60</pagecontrol>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<include content="L_Scroll">
+					<param name="time" value="200" />
+				</include>
 				<viewtype label="535">list</viewtype>
-				<itemlayout height="76" width="1240">
+				<itemlayout height="80" width="1240">
 					<control type="label">
-						<left>20</left>
-						<top>4</top>
+						<left>16</left>
+						<top>0</top>
 						<width>60</width>
-						<height>68</height>
+						<height>76</height>
 						<font>L_Meta</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -175,7 +206,7 @@
 						<visible>!ListItem.IsParentFolder</visible>
 					</control>
 					<control type="image">
-						<left>100</left>
+						<left>92</left>
 						<top>22</top>
 						<width>32</width>
 						<height>32</height>
@@ -183,53 +214,54 @@
 						<visible>ListItem.IsPlaying</visible>
 					</control>
 					<control type="label">
-						<left>152</left>
-						<top>4</top>
-						<width>820</width>
-						<height>68</height>
+						<left>140</left>
+						<top>0</top>
+						<width>790</width>
+						<height>76</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
+						<label>$VAR[L_PlaylistRow]</label>
 					</control>
 					<control type="label">
-						<left>980</left>
-						<top>4</top>
-						<width>232</width>
-						<height>68</height>
+						<left>940</left>
+						<top>0</top>
+						<width>264</width>
+						<height>76</height>
 						<font>L_Meta</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
 						<align>right</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
+						<scroll>false</scroll>
 					</control>
 				</itemlayout>
-				<focusedlayout height="76" width="1240">
+				<focusedlayout height="80" width="1240">
 					<control type="image">
 						<left>0</left>
-						<top>4</top>
+						<top>0</top>
 						<width>1240</width>
-						<height>68</height>
+						<height>76</height>
 						<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 						<visible>Control.HasFocus(50)</visible>
 					</control>
 					<control type="image">
 						<left>0</left>
-						<top>4</top>
+						<top>0</top>
 						<width>1240</width>
-						<height>68</height>
+						<height>76</height>
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>!Control.HasFocus(50)</visible>
 					</control>
 					<control type="group">
 						<visible>Control.HasFocus(50)</visible>
 						<control type="label">
-							<left>20</left>
-							<top>4</top>
+							<left>16</left>
+							<top>0</top>
 							<width>60</width>
-							<height>68</height>
+							<height>76</height>
 							<font>L_Meta</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
@@ -239,7 +271,7 @@
 							<visible>!ListItem.IsParentFolder</visible>
 						</control>
 						<control type="image">
-							<left>100</left>
+							<left>92</left>
 							<top>22</top>
 							<width>32</width>
 							<height>32</height>
@@ -247,36 +279,52 @@
 							<visible>ListItem.IsPlaying</visible>
 						</control>
 						<control type="label">
-							<left>152</left>
-							<top>4</top>
-							<width>820</width>
-							<height>68</height>
+							<left>140</left>
+							<top>0</top>
+							<width>790</width>
+							<height>76</height>
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[L_PlaylistRow]</label>
+							<visible>!System.IdleTime(15)</visible>
+							<scroll>true</scroll>
 						</control>
 						<control type="label">
-							<left>980</left>
-							<top>4</top>
-							<width>232</width>
-							<height>68</height>
+							<left>140</left>
+							<top>0</top>
+							<width>790</width>
+							<height>76</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$VAR[L_PlaylistRow]</label>
+							<visible>System.IdleTime(15)</visible>
+							<scroll>false</scroll>
+						</control>
+						<control type="label">
+							<left>940</left>
+							<top>0</top>
+							<width>264</width>
+							<height>76</height>
 							<font>L_Meta</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label2]</label>
+							<scroll>false</scroll>
 						</control>
 					</control>
 					<control type="group">
 						<visible>!Control.HasFocus(50)</visible>
 						<control type="label">
-							<left>20</left>
-							<top>4</top>
+							<left>16</left>
+							<top>0</top>
 							<width>60</width>
-							<height>68</height>
+							<height>76</height>
 							<font>L_Meta</font>
 							<textcolor>lumen_text_dim</textcolor>
 							<selectedcolor>lumen_text_dim</selectedcolor>
@@ -286,7 +334,7 @@
 							<visible>!ListItem.IsParentFolder</visible>
 						</control>
 						<control type="image">
-							<left>100</left>
+							<left>92</left>
 							<top>22</top>
 							<width>32</width>
 							<height>32</height>
@@ -294,27 +342,28 @@
 							<visible>ListItem.IsPlaying</visible>
 						</control>
 						<control type="label">
-							<left>152</left>
-							<top>4</top>
-							<width>820</width>
-							<height>68</height>
+							<left>140</left>
+							<top>0</top>
+							<width>790</width>
+							<height>76</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
+							<label>$VAR[L_PlaylistRow]</label>
 						</control>
 						<control type="label">
-							<left>980</left>
-							<top>4</top>
-							<width>232</width>
-							<height>68</height>
+							<left>940</left>
+							<top>0</top>
+							<width>264</width>
+							<height>76</height>
 							<font>L_Meta</font>
 							<textcolor>lumen_text_dim</textcolor>
 							<selectedcolor>lumen_text_dim</selectedcolor>
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label2]</label>
+							<scroll>false</scroll>
 						</control>
 					</control>
 				</focusedlayout>
@@ -322,54 +371,120 @@
 			<include content="L_ScrollBar">
 				<param name="of" value="50" />
 				<param name="id" value="60" />
-				<param name="left" value="1344" />
-				<param name="top" value="184" />
-				<param name="height" value="828" />
+				<param name="left" value="1300" />
+				<param name="top" value="322" />
+				<param name="height" value="708" />
 			</include>
 			<control type="group">
-				<left>1400</left>
-				<top>180</top>
+				<visible>!Player.HasMedia</visible>
+				<control type="image">
+					<left>1278</left>
+					<top>304</top>
+					<width>500</width>
+					<height>500</height>
+					<texture background="true">lumen/settings/playlist_art.png</texture>
+				</control>
+				<control type="image">
+					<left>1278</left>
+					<top>304</top>
+					<width>500</width>
+					<height>500</height>
+					<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<left>1340</left>
+				<top>322</top>
 				<visible>Player.HasMedia</visible>
-				<include content="L_Card">
-					<param name="left" value="-16" />
-					<param name="top" value="-16" />
-					<param name="width" value="472" />
-					<param name="height" value="868" />
-				</include>
-				<control type="label">
+				<control type="image">
 					<left>0</left>
 					<top>0</top>
-					<width>440</width>
+					<width>267</width>
+					<height>400</height>
+					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Player.Art(poster)]</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<visible>!String.IsEmpty(Player.Art(poster))</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>400</width>
+					<height>400</height>
+					<texture background="true" diffuse="lumen/mask_square.png">$INFO[Player.Art(thumb)]</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<visible>!!String.IsEmpty(Player.Art(poster))</visible>
+				</control>
+				<control type="group">
+					<visible>String.IsEmpty(Player.Art(thumb)) + !!String.IsEmpty(Player.Art(poster))</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>400</width>
+						<height>400</height>
+						<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>120</left>
+						<top>120</top>
+						<width>160</width>
+						<height>160</height>
+						<texture colordiffuse="B0FFFFFF">DefaultAudio.png</texture>
+						<visible>Window.IsActive(musicplaylist)</visible>
+					</control>
+					<control type="image">
+						<left>120</left>
+						<top>120</top>
+						<width>160</width>
+						<height>160</height>
+						<texture colordiffuse="B0FFFFFF">DefaultVideo.png</texture>
+						<visible>!Window.IsActive(musicplaylist)</visible>
+					</control>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>414</top>
+					<width>540</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<selectedcolor>CCFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[13350]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>450</top>
+					<width>540</width>
+					<height>76</height>
+					<font>L_MenuFocus</font>
+					<textcolor>lumen_text</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[Player.Title]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>530</top>
+					<width>540</width>
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
-					<label>$LOCALIZE[13350]</label>
+					<label>$INFO[MusicPlayer.Artist]</label>
 				</control>
-				<control type="image">
+				<control type="progress">
 					<left>0</left>
-					<top>48</top>
-					<width>300</width>
-					<height>450</height>
-					<texture>$INFO[Player.Art(thumb)]</texture>
-					<aspectratio align="left">keep</aspectratio>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>516</top>
-					<width>440</width>
-					<height>44</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Player.Title]</label>
+					<top>580</top>
+					<width>540</width>
+					<height>8</height>
+					<info>Player.Progress</info>
+					<texturebg border="3" colordiffuse="33FFFFFF">lumen/bar.png</texturebg>
+					<midtexture border="3" colordiffuse="lumen_text">lumen/bar.png</midtexture>
 				</control>
 				<control type="label">
 					<left>0</left>
-					<top>556</top>
-					<width>440</width>
+					<top>600</top>
+					<width>540</width>
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>

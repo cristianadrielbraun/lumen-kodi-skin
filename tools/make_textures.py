@@ -275,7 +275,7 @@ def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110):
 
 
 PAGE = (11, 11, 15)  # lumen_page
-BASE = (960, 540)  # glow and shade_base: a quarter of the screen's pixels (dithered)
+BASE = (960, 540)  # shade_base: a quarter of the screen's pixels (dithered)
 
 
 def base_grid():
@@ -298,18 +298,6 @@ def dithered(picture):
 	h, w = picture.shape[:2]
 	up = np.tile((pattern + 0.5) / 64, (h // 8 + 1, w // 8 + 1))[:h, :w, None]  # the same on R, G and B
 	return Image.fromarray(np.clip(np.floor(picture + up + 1e-9), 0, 255).astype(np.uint8), 'RGB')
-
-
-def glow():
-	"""The pages' background (L_PageBackground): lumen_page under two soft grey glows, top left and bottom right."""
-	import numpy as np
-	x, y = np.meshgrid(*base_grid())
-	out = np.tile(np.array(PAGE, np.float64), x.shape + (1,))
-	for cx, cy, rx, ry, rgb, peak in ((0, 0, 840, 490, (120, 122, 140), 0.22), (1920, 1080, 700, 490, (90, 92, 110), 0.17)):
-		d = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
-		a = (peak * np.clip(1 - d, 0, 1) ** 2)[..., None]
-		out = out * (1 - a) + np.array(rgb, np.float64) * a
-	return dithered(out)
 
 
 def smooth(t):
@@ -499,8 +487,6 @@ ICON_FILES = {
 	                                         # the card menu (Custom_1156)
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
 	                                         'search', 'stack', 'clock')},
-	# the icon by a page's title: system info, Lumen's settings
-	'set_info.png': ('info', 160), 'set_sun.png': ('sun', 160),
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
@@ -712,9 +698,8 @@ def generate(shape):
 	panel_r = around(32, 16) if SHAPE == 'soft' else corner(32)
 	save(rounded(64, 64, panel_r, exact=True), 'panel.png')
 	save(rounded(64, 64, 22), 'card22.png')  # source list rows, border="22"
-	# panels' and cards' faint edge, on panel.png's outline (L_Panel, L_Card: border="32")
+	# panels' faint edge, on panel.png's outline (L_Panel: border="32")
 	save(ring(64, 64, panel_r, 1, exact=True), 'card_edge.png')
-	save(glow(), 'glow.png')  # the pages' background light (L_PageBackground)
 	# its two ends, for a card that grows with its label (the Skip intro pill: border="22,22,0,22" / "0,22,22,22")
 	save(rounded(64, 64, 22).crop((0, 0, 32, 64)), 'card22_l.png')
 	save(rounded(64, 64, 22).crop((32, 0, 64, 64)), 'card22_r.png')
@@ -768,11 +753,9 @@ def generate(shape):
 	save(nib(40, 22, 150), 'osd_nib.png')
 	save(nib(40, 32, 170), 'osd_nib_big.png')
 	save(ring34(), 'ring34.png')
-	# Phase 2 dialogs (build_dialogs.py): slider track, pointer, profile pictures, colour swatches
+	# Phase 2 dialogs (build_dialogs.py): slider track, pointer, colour swatches
 	save(slider_bar(), 'slider_bar.png')
 	save(pointer(), 'pointer.png')
-	save(rounded(240, 240, 32), 'mask_avatar.png')
-	save(ring(260, 260, around(32, 6), 4, exact=True), 'ring_avatar.png')
 	save(rounded(88, 88, 18), 'swatch.png')
 	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
 	# Phase 3 (build_pages.py): the settings groups' separator, calibration markers
@@ -786,8 +769,8 @@ def generate(shape):
 	scene = setting_art.scene(540, 248)
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
-	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
-		DONE.update(setting_art.pictures())
+	if SHAPE == 'round':  # the settings' posters and drawings, the profiles' pictures: no corners of their own
+		DONE.update({**setting_art.pictures(), **setting_art.avatars()})
 	# over a drawing: into the page above the rows (white: each page gives it its own colour). A list at the right (DialogSelect):
 	# the page it came from, dim, and nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')

@@ -6,6 +6,7 @@
 	<controls>
 		<control type="group">
 			<include>L_OSDControlsIn</include>
+			<visible>![Window.IsVisible(gamevideofilter) | Window.IsVisible(gamestretchmode) | Window.IsVisible(gamevideorotation) | Window.IsVisible(ingamesaves)]</visible>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
@@ -100,7 +101,7 @@
 				<ondown>noop</ondown>
 				<control type="button" id="611">
 					<include>L_OSDPill</include>
-					<label>$LOCALIZE[35277]</label>
+					<label>$LOCALIZE[13404]</label>
 					<onclick>Dialog.Close(gameosd)</onclick>
 				</control>
 				<control type="button" id="612">

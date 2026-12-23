@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.15.0" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.16.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.15.0: Tells the skin's gear menu how long ago your lists were last refreshed.
+		<news>0.16.0: Tells the skin what this device is (its system, processor, memory and the room left on its disks), for the System info page, and an add-on's name and picture, for the page with its settings.
+0.15.0: Tells the skin's gear menu how long ago your lists were last refreshed.
 0.14.0: Fixes 0.13.0, which could change some of Kodi's own settings while it only meant to read them: the audio output device when the receiver or TV was off, and the screen resolution. If you had 0.13.0, check both in Settings, System. Kodi could also freeze in its settings.
 0.13.0: Reads how Kodi's settings are set, for the skin's new settings page.
 0.12.1: The QR code to sign in to MDBList is drawn another way, for TVs where its square stayed blank.

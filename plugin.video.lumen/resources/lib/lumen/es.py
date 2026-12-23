@@ -737,4 +737,7 @@ ES = {
 	'Autosave': 'Guardado automático',
 	'Rewind': 'Rebobinado',
 	'No TV add-on yet': 'Aún no hay complemento de TV',
+	# ---- the System info page (thisdevice.py) ---------------------------------------------------------------------
+	'This device': 'Este equipo',
+	'%s free of %s': '%s libres de %s',
 }
