@@ -1,11 +1,8 @@
-"""A QR code as a picture, in plain Python: the address MDBList's sign-in is approved at (signin.py), for a phone's camera. Made here,
-so the code on the screen isn't sent to a website that draws it.
+"""A QR code, in plain Python: the address MDBList's sign-in is approved at (signin.py), for a phone's camera. Made here, so the code
+on the screen isn't sent to a website that draws it.
 
 Bytes, error correction M, sizes 1 to 6: up to 106 characters. ISO/IEC 18004 has the names and numbers used below.
 """
-import struct
-import zlib
-
 # size: (data bytes, blocks they are split in, correction bytes of each block)
 SIZES = {1: (16, 1, 10), 2: (28, 1, 16), 3: (44, 1, 26), 4: (64, 2, 18), 5: (86, 2, 24), 6: (108, 4, 16)}
 MASKS = (lambda x, y: (x + y) % 2 == 0, lambda x, y: y % 2 == 0, lambda x, y: x % 3 == 0, lambda x, y: (x + y) % 3 == 0,
@@ -115,17 +112,23 @@ def grid(text):
 	return best[1]
 
 
-def png(text, dot=12, margin=2):
-	"""The code as a PNG, black on white: dot pixels to each of its squares, and a margin of so many squares."""
-	rows = grid(text)
-	side = (len(rows) + 2 * margin) * dot
-	blank = b'\xff' * margin * dot
-	lines = [b'\0' + b'\xff' * side] * margin * dot
-	for row in rows:
-		lines += [b'\0' + blank + b''.join((b'\0' if dark else b'\xff') * dot for dark in row) + blank] * dot
-	lines += [b'\0' + b'\xff' * side] * margin * dot
-
-	def chunk(kind, data):
-		return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-	return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 0, 0, 0, 0)) + chunk(
-		b'IDAT', zlib.compress(b''.join(lines), 9)) + chunk(b'IEND', b'')
+def rectangles(rows):
+	"""The dark squares of grid()'s rows as few rectangles that don't overlap: (x, y, width, height), in squares."""
+	out, open_ = [], {}  # (x, width) of the runs of the row above: their rectangle
+	for y, row in enumerate(rows):
+		runs, x = {}, 0
+		while x < len(row):
+			end = x
+			while end < len(row) and row[end]:
+				end += 1
+			if end > x:
+				above = open_.get((x, end - x))
+				if above:
+					above[3] += 1
+				else:
+					above = [x, y, end - x, 1]
+					out.append(above)
+				runs[x, end - x] = above
+			x = end + 1
+		open_ = runs
+	return [tuple(r) for r in out]

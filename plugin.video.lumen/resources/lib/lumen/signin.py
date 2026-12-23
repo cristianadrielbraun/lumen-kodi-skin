@@ -4,8 +4,10 @@ MDBList gives a short code. The person approves Lumen on mdblist.com, on a phone
 typing the short one; meanwhile Lumen asks MDBList every few seconds whether they have. A code works for half an hour, and a new one
 takes its place when it runs out. The window is the skin's (script-lumen-signin.xml); with a Lumen skin from before it, or another
 skin, Kodi's progress dialog says the same without the QR code.
+
+The QR code is drawn with rectangles of the skin's own plain texture. It was a PNG in special://temp first: on a TV where all else
+showed, that stayed blank.
 """
-import os
 import threading
 import time
 
@@ -18,7 +20,8 @@ from lumen.lang import t
 
 XML = 'script-lumen-signin.xml'
 CANCEL = 10
-PICTURE = 'special://temp/lumen-signin-%d.png'
+CODE = 456, 336, 394  # the white square the QR code goes on, on the screen: left, top, side (signin_window in tools/build_dialogs.py)
+MARGIN = 2  # squares of white around the code, at least, within the 12 pixels the square's round corners take
 GRANT = 'urn:ietf:params:oauth:grant-type:device_code'
 RETRY = 5  # seconds before asking again when MDBList couldn't be reached
 
@@ -76,12 +79,11 @@ def _approved(ui, code):
 
 
 class Window(xbmcgui.WindowXMLDialog):
-	done, error, stopped, picture = False, '', False, ''
+	done, error, stopped, thread, drawn = False, '', False, None, ()
 
 	def onInit(self):
-		if self.picture:  # Kodi makes the window again after a change of its size
+		if self.thread:
 			return
-		self.picture = xbmcvfs.translatePath(PICTURE % int(time.time()))
 		self.monitor = xbmc.Monitor()
 		for name, text in (('title', t('Sign in to MDBList')), ('scan', t('Scan this with your phone')), ('open', t('or open this page')),
 		                   ('enter', t('and enter this code')), ('cancel', t('Cancel'))):
@@ -100,15 +102,29 @@ class Window(xbmcgui.WindowXMLDialog):
 		self.close()
 
 	def present(self, code, site, address):
-		from lumen import qr
-		try:
-			with open(self.picture, 'wb') as f:
-				f.write(qr.png(address, 10))
-			self.getControl(20).setImage(self.picture, False)
-		except (ValueError, OSError) as e:  # the code to type is there
-			account.log('no QR code: %s' % e)
 		self.setProperty('signin.site', site)
 		self.setProperty('signin.code', code)
+		if not self.stopped:
+			self._draw(address)
+
+	def _draw(self, address):
+		"""The QR code of address, in place of the one before."""
+		from lumen import qr
+		if self.drawn:
+			self.removeControls(self.drawn)
+			self.drawn = ()
+		try:
+			rows = qr.grid(address)
+		except ValueError as e:  # the code to type is there
+			account.log('no QR code: %s' % e)
+			return
+		left, top, side = CODE
+		dot = (side - 24) // (len(rows) + 2 * MARGIN)
+		edge = (side - dot * len(rows)) // 2
+		self.drawn = [xbmcgui.ControlImage(left + edge + x * dot, top + edge + y * dot, w * dot, h * dot, 'lumen/white.png',
+		                                   colorDiffuse='0xFF000000') for x, y, w, h in qr.rectangles(rows)]
+		self.addControls(self.drawn)
+		account.log('QR code drawn, %d parts' % len(self.drawn))
 
 	def say(self, text):
 		self.setProperty('signin.status', text)
@@ -164,10 +180,6 @@ def run():
 	window.doModal()
 	window.stopped = True
 	done, error = window.done, window.error
-	try:
-		os.remove(window.picture)
-	except OSError:
-		pass
 	del window
 	return done, error
 

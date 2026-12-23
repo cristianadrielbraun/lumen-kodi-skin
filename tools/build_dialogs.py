@@ -634,7 +634,8 @@ def dialog_extended_progress():
 
 def signin_window():
 	"""script-lumen-signin.xml: signing in to MDBList (plugin.video.lumen signin.py, which sets the texts as the window's properties
-	signin.*). 20 the QR code, which signin.py draws; 10 cancel. The code is 37 squares wide with its margin: 10 pixels each."""
+	signin.*). 10 cancel. signin.py draws the QR code over the white square, 37 squares wide with its margin, 10 pixels each: its CODE
+	is where the white square is, so move them together. 20 was the QR code as a picture (add-on 0.12.0), and isn't used."""
 	W, H, QR = 1120, 632, 370
 	prop = '$INFO[Window.Property(signin.%s)]'
 	waiting = 'String.IsEmpty(Window.Property(signin.code))'
