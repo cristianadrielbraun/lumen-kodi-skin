@@ -140,21 +140,15 @@ def set_own_tmdb_key(key):
 
 
 def tokens():
-	"""What to ask MDBList and TMDb with. MDBList: Lumen's own sign-in (account.py), else POV's, which only POV renews. TMDb: your own
-	key when you set one, else POV's shared read token."""
-	mdb = account.token()
-	if not mdb:
-		mdb = config.pov_setting('mdblist.token')
-		expires = int(config.pov_setting('mdblist.expires') or 0)
-		if expires and expires < time.time():
-			log('POV MDBList token expired; waiting for POV to refresh it', xbmc.LOGWARNING)
-			mdb = ''
-	return mdb, own_tmdb_key() or config.pov_setting('tmdb_read_token')
+	"""What to ask MDBList and TMDb with. MDBList: Lumen's sign-in (account.py). TMDb: your own key when you set one, else POV's shared
+	read token."""
+	return account.token(), own_tmdb_key() or config.pov_setting('tmdb_read_token')
 
 
 def fetcher(meta=None, reserve=sources.RESERVE_USER):
+	from lumen import history
 	mdb, tmdb = tokens()
-	return Fetcher(mdb, tmdb, meta if meta is not None else store().meta(log), log, reserve)
+	return Fetcher(mdb, tmdb, meta if meta is not None else store().meta(log), log, reserve, history)
 
 
 def build(f, spec):
@@ -193,18 +187,23 @@ def more_path(spec, more):
 TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
 NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in."
+STOPPED = 'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Rows > MDBList account and they go on.'
 MDBLIST = 'lumen.mdblist'  # Home property: in (signed in to MDBList), out; empty until known (Lumen settings > Rows)
-MDBLIST_USER = 'lumen.mdblist.user'  # Home property: who is, when that is Lumen's own sign-in; empty when it is POV's
+MDBLIST_USER = 'lumen.mdblist.user'  # Home property: who is
 
 
 def publish_account(token):
-	"""Whether, and how, Lumen is signed in to MDBList: for Lumen settings > Rows, and Home when it isn't."""
+	"""Whether Lumen is signed in to MDBList, and as whom: for Lumen settings > Rows, and Home when it isn't."""
 	from lumen import lang
-	home, own = xbmcgui.Window(10000), account.signed_in()
+	home = xbmcgui.Window(10000)
 	if config.service and account.ended():
 		xbmcgui.Dialog().notification(lang.t('Your MDBList sign-in ended'), lang.t('Sign in again in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 8000)
-	home.setProperty(SETUP, '' if token else lang.t(NO_MDBLIST))
-	home.setProperty(MDBLIST_USER, (account.name() or lang.t('Signed in')) if own else '')
+	if token:
+		home.setProperty(SETUP, '')
+	else:  # rows from an account all the same: Lumen's sign-in ended, or it is from when it used POV's
+		s = store()
+		home.setProperty(SETUP, lang.t(STOPPED if any(s.stamp(key) for key in account_keys()) else NO_MDBLIST))
+	home.setProperty(MDBLIST_USER, account.name() if token else '')
 	home.setProperty(MDBLIST, 'in' if token else 'out')
 
 
@@ -213,7 +212,7 @@ QUOTA_FRESH = 10 * 60  # older than this, opening Lumen settings asks MDBList ag
 
 
 def publish_quota():
-	"""Today's MDBList calls (Lumen's and POV's: the account's daily quota is shared) as of MDBList's last answer to
+	"""Today's MDBList calls (all the account's: other apps and POV count too) as of MDBList's last answer to
 	Lumen, from its rate-limit headers (sources.rate_state), for the settings row: '16 of 1,000 calls today', and when the
 	quota starts again."""
 	from lumen import lang
@@ -232,8 +231,8 @@ QUOTA_TOLD = 'lumen.mdblist.told'  # Home: the quota period already told about (
 
 
 def quota_out():
-	"""The quota state when no more than the last calls Lumen leaves for what the user does (or POV) are left: Lumen
-	will not ask MDBList again today. Else None."""
+	"""The quota state when no more than the last calls are left, those kept for what you watch (history.py's outbox): Lumen asks
+	MDBList nothing else today. Else None."""
 	state = sources.rate_state()
 	remaining = state.get('remaining')
 	return state if remaining is not None and remaining <= sources.RESERVE_USER else None
@@ -255,7 +254,7 @@ def tell_quota(playing):
 	told_quota()
 	from lumen import lang
 	at, left = time.strftime('%H:%M', time.localtime(state['reset'])), state['remaining']
-	text = lang.t('Only %s MDBList calls left, kept for POV.') % left if left else lang.t('No MDBList calls left today.')
+	text = lang.t('Only %s MDBList calls left, kept for what you watch.') % left if left else lang.t('No MDBList calls left today.')
 	xbmcgui.Dialog().notification(lang.t('Lists paused until %s') % at, text, xbmcgui.NOTIFICATION_WARNING, 8000)
 
 
@@ -286,13 +285,15 @@ def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	"""Refresh the given widgets (default: all). Skips those checked less than max_age seconds ago (a Kodi
 	restart does not refetch everything). Returns changed keys, or None if MDBList is unavailable (the rows that
-	need only TMDb are refreshed anyway, and the home page says how to sign in). Raises RateLimited when the
+	need only TMDb are refreshed anyway, and those that follow what you watch once Lumen has that; the home page says how to
+	sign in). Raises RateLimited when the
 	MDBList quota does not allow it (after saving what was done)."""
 	s, defs, f = store(), widgets(), fetcher(None, reserve)
 	publish_account(f.mdblist_token)
 	todo = list(defs) if keys is None else keys
 	if not f.mdblist_token:
-		todo = [k for k in todo if (defs.get(k) or {}).get('source') in TMDB_ONLY]
+		can = TMDB_ONLY + (config.PERSONAL if f.mine.on() else ())
+		todo = [k for k in todo if (defs.get(k) or {}).get('source') in can]
 	changed, limited, lost = [], None, 0
 	monitor = xbmc.Monitor()
 	lite = config.lite()
@@ -360,6 +361,22 @@ def _fetch(f, s, key, spec, lite):
 
 def keys_for(source):
 	return [k for k, v in widgets().items() if v['source'] == source]
+
+
+def account_keys():
+	"""Rows that come from the MDBList account: what is left of them when nobody is signed in is out of date."""
+	return [k for k, v in widgets().items() if v['source'] not in TMDB_ONLY]
+
+
+def forget_account():
+	"""Signed out: the rows of whoever that was go from Home."""
+	s, keys = store(), account_keys()
+	for key in keys:
+		with _fetching[key]:
+			s.drop_widget(key)
+	with _checked:
+		s.write_checked({k: at for k, at in s.read_checked().items() if k not in keys})
+	publish()
 
 
 def personal_keys():

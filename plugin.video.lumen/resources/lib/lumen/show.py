@@ -150,13 +150,16 @@ def _pov(**params):
 	return 'plugin://plugin.video.pov/?' + urlencode(params)
 
 
-# POV's local copy of the watched history, per its "Watched Status Provider" (0 POV, 1 Trakt, 2 MDBList). POV keeps it
-# in sync with MDBList and writes to it as soon as playback stops, so it is both current and instant to read.
+# What you watched is in Lumen's own history (history.py) once Lumen is signed in to MDBList. For everyone else it is in POV's records,
+# per its "Watched Status Provider" (0 POV, 1 Trakt, 2 MDBList), which have the same tables.
 POV_DBS = ('watched.db', 'traktcache.db', 'mdblcache.db')
 
 
-def _pov_records(ask, missing):
+def _records(ask, missing):
 	"""ask(connection) of that database, read only; missing when it can't be read (POV not set up yet)."""
+	from lumen import history
+	if history.leads():
+		return history.read(ask, missing)
 	con = None
 	try:
 		provider = int(config.pov_setting('watched_indicators') or 0)
@@ -170,18 +173,9 @@ def _pov_records(ask, missing):
 			con.close()
 
 
-def _epoch(when):
-	"""'2026-12-10T20:31:00.000Z' as an epoch, 0 when it isn't one (time.strptime takes ten times as long)."""
-	import calendar
-	try:
-		return calendar.timegm(tuple(int(when[a:b]) for a, b in ((0, 4), (5, 7), (8, 10), (11, 13), (14, 16), (17, 19))))
-	except (TypeError, ValueError):
-		return 0
-
-
 def watched_all(ids=None):
-	"""{('movie', tmdb) | ('episode', tmdb, season, episode): watched epoch} from POV's watched records
-	(the same source as the show page's watched marks); ids: of these titles only."""
+	"""{('movie', tmdb) | ('episode', tmdb, season, episode): watched epoch}; ids: of these titles only."""
+	from lumen import history
 	ids = None if ids is None else [str(i) for i in ids][:900]  # SQLite takes up to 999 values
 
 	def ask(con):
@@ -189,36 +183,35 @@ def watched_all(ids=None):
 		for kind, tmdb, season, episode, when in con.execute(
 				"SELECT db_type, media_id, season, episode, last_played FROM watched_status" + (
 					'' if ids is None else " WHERE db_type IN ('movie', 'episode') AND media_id IN (%s)" % ','.join('?' * len(ids))), ids or ()):
-			key = ('movie', str(tmdb)) if kind == 'movie' else ('episode', str(tmdb), int(season or 0), int(episode or 0))
-			found[key] = _epoch(when)
+			found[history.key(kind, tmdb, season, episode)] = history.epoch(when)
 		return found
-	return _pov_records(ask, {})
+	return _records(ask, {})
 
 
 def watched_titles(media):
 	"""{tmdb id} of the movies watched, or of the shows with an episode watched."""
 	kind = 'movie' if media == 'movie' else 'episode'
-	return _pov_records(lambda con: {str(i) for i, in con.execute(
+	return _records(lambda con: {str(i) for i, in con.execute(
 		'SELECT DISTINCT media_id FROM watched_status WHERE db_type = ?', (kind,))}, set())
 
 
 def watched_count():
 	"""How many records there are: it changes when something is watched, or marked."""
-	return _pov_records(lambda con: con.execute('SELECT COUNT(*) FROM watched_status').fetchone()[0], 0)
+	return _records(lambda con: con.execute('SELECT COUNT(*) FROM watched_status').fetchone()[0], 0)
 
 
 def is_watched(tmdb_id, season=None, episode=None):
-	"""Whether POV's records have this movie, or this episode of a show."""
+	"""Whether you watched this movie, or this episode of a show."""
 	if season is None:
 		where, values = "db_type = 'movie' AND media_id = ?", (str(tmdb_id),)
 	else:
 		where, values = "db_type = 'episode' AND media_id = ? AND season = ? AND episode = ?", (str(tmdb_id), int(season), int(episode))
-	return _pov_records(lambda con: con.execute('SELECT 1 FROM watched_status WHERE %s LIMIT 1' % where, values).fetchone() is not None, False)
+	return _records(lambda con: con.execute('SELECT 1 FROM watched_status WHERE %s LIMIT 1' % where, values).fetchone() is not None, False)
 
 
 def _history(tmdb_id):
 	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show."""
-	return _pov_records(lambda con: (
+	return _records(lambda con: (
 		{(int(s), int(e)) for s, e in con.execute(
 			"SELECT season, episode FROM watched_status WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))},
 		{(int(s), int(e)): float(p) for s, e, p in con.execute(
@@ -226,7 +219,16 @@ def _history(tmdb_id):
 
 
 def _continue_entry(profile, tmdb_id):
-	"""This show's entry in TV Continue Watching (paused episode or up-next), if any."""
+	"""The episode this show goes on with, when it was stopped halfway or TV Continue Watching has it, as in that row; else None."""
+	from lumen import history
+	if not history.leads():
+		return _row_entry(profile, tmdb_id)
+	at = history.going_on(tmdb_id)
+	return at and {'season': at[0], 'episode': at[1], 'resume': [at[2], 100],
+	               'path': _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=at[0], episode=at[1])}
+
+
+def _row_entry(profile, tmdb_id):
 	try:
 		with open(os.path.join(profile, 'widgets', 'tv_continue.json'), encoding='utf-8') as f:
 			items = json.load(f)['items']
@@ -272,7 +274,7 @@ def _again(tmdb_id, season=None):
 
 
 def next_up(profile, tmdb_id, data=None):
-	"""The episode a show's Play offers: resume / next episode from Continue Watching, else the episode after the
+	"""The episode a show's Play offers: the one it goes on with (_continue_entry), else the episode after the
 	last one watched, else the very first episode. {label, path, season, episode, pov (POV plays it: its sources can
 	be checked ahead), entry, following}, or None for a show without episodes."""
 	if data is None:
@@ -300,7 +302,7 @@ def seasons(profile, tmdb_id):
 	on the Home window; the scores as soon as they are in."""
 	from lumen import mylist, scores
 	arriving = scores.start(profile, 'tv', tmdb_id)
-	coming = _continue_entry(profile, tmdb_id)  # an old record will do if it has the season of the episode to continue with
+	coming = _continue_entry(profile, tmdb_id) or _row_entry(profile, tmdb_id)  # an old record will do if it has the season of the episode to continue with
 	data = show_data(profile, tmdb_id, lambda data, at: OLD if not coming or any(
 		s.get('season_number') == coming.get('season') for s in data.get('seasons') or []) else 0)
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
@@ -404,7 +406,7 @@ def season_data(profile, tmdb_id, season, old=0):
 def episodes(profile, tmdb_id, season):
 	if season == '':
 		return []
-	entry = _continue_entry(profile, tmdb_id) or {}
+	entry = _continue_entry(profile, tmdb_id) or _row_entry(profile, tmdb_id) or {}
 	asked = {nav.wanted(tmdb_id, season), str(entry.get('episode')) if str(entry.get('season')) == str(season) else ''} - {''}
 	try:  # an old list will do, unless the episode the page is about has come out since
 		data = season_data(profile, tmdb_id, season, lambda data, at: OLD if asked <= {
@@ -433,7 +435,7 @@ def episodes(profile, tmdb_id, season):
 			pass
 		elif (number, num) in progress and runtime:
 			resume = [runtime * 60 * progress[(number, num)] / 100, runtime * 60]
-		elif entry.get('resume') and entry.get('season') == number and entry.get('episode') == num:
+		elif entry.get('resume') and entry.get('season') == number and entry.get('episode') == num and entry['resume'][1]:
 			resume = entry['resume']
 		if hide:
 			still = blurred.get(e.get('still_path'), '')

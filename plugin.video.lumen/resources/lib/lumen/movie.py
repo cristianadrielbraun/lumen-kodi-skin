@@ -246,11 +246,9 @@ def more(profile, tmdb_id, kind):
 
 
 # --- Watched toggle -------------------------------------------------------------------------------------------
-# POV does the marking (its own watched list + MDBList, the provider it is set to); Lumen reads POV's database to
-# know the current state and refreshes its own rows afterwards.
 
 def is_watched(tmdb_id, season=None, episode=None):
-	"""From POV's watched records for its "Watched Status Provider" (POV, Trakt or MDBList), as the show page reads them."""
+	"""As the show page reads it (show._records)."""
 	from lumen import show
 	return show.is_watched(tmdb_id, season, episode)
 
@@ -263,16 +261,37 @@ def reveal(home):
 	home.clearProperty('lumen.ep.spoiler')
 
 
-def mark(params):
-	"""Toggle watched for a movie (media=movie) or an episode (media=episode, season, episode) via POV."""
+def _page(media, tmdb_id, season, number, now):
+	"""The open pages follow a title that has just been watched, or marked, or unmarked (now: whether it is watched)."""
+	import time
+	home = xbmcgui.Window(10000)
+	home.setProperty('lumen.movie.watched' if media == 'movie' else 'lumen.ep.watched', '1' if now else '')
+	if media == 'episode':  # show page reloads its seasons / episodes / Play button
+		home.setProperty('lumen.show.rev', str(int(time.time())))
+		nav.peek()
+		if now and home.getProperty('lumen.ep.spoiler') and home.getProperty('lumen.ep.key') == '%s_%s_%s' % (tmdb_id, season, number):
+			reveal(home)  # watched now: its open page shows what Hide episode spoilers hid
+
+
+def played(play):
+	"""A video stopped, and Lumen's history has it (the service): the page it was started from shows it."""
+	from lumen import show
+	home = xbmcgui.Window(10000)
+	media, tmdb_id, season, number = play['media'], str(play['tmdb']), play['season'], play['episode']
+	if media == 'movie' and home.getProperty('lumen.movie.id') == tmdb_id:
+		_page(media, tmdb_id, None, None, is_watched(tmdb_id))
+	elif media == 'episode' and home.getProperty('lumen.ep.key') == '%s_%s_%s' % (tmdb_id, season, number):
+		_page(media, tmdb_id, season, number, is_watched(tmdb_id, season, number))
+	elif media == 'episode':  # another one than its page shows: Up Next
+		show._again(tmdb_id)
+
+
+def _pov_mark(params, was):
+	"""Have POV toggle it: in its own list, on Trakt or on MDBList, as it is set."""
 	import time
 	import xbmc
 	from urllib.parse import urlencode
-	home = xbmcgui.Window(10000)
-	media, tmdb_id = params.get('media'), params.get('tmdb_id')
-	season = params.get('season') if media == 'episode' else None
-	number = params.get('episode') if media == 'episode' else None
-	was = is_watched(tmdb_id, season, number)
+	media, tmdb_id, season, number = (params.get(k) for k in ('media', 'tmdb_id', 'season', 'episode'))
 	pov = {'mode': 'mark_as_watched_unwatched_%s' % media, 'action': 'mark_as_unwatched' if was else 'mark_as_watched',
 	       'tmdb_id': tmdb_id, 'title': params.get('title', ''), 'year': params.get('year', ''), 'refresh': 'false'}
 	if media == 'episode':
@@ -280,21 +299,40 @@ def mark(params):
 	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?%s)' % urlencode(pov))
 	for _ in range(40):  # POV runs separately; wait (max ~10 s) until its database shows the change
 		time.sleep(0.25)
-		if is_watched(tmdb_id, season, number) != was:
-			break
-	now = is_watched(tmdb_id, season, number)
-	prop = 'lumen.movie.watched' if media == 'movie' else 'lumen.ep.watched'
-	home.setProperty(prop, '1' if now else '')
-	if now == was:
+		if is_watched(tmdb_id, season if media == 'episode' else None, number) != was:
+			return True
+	return False
+
+
+def mark(params):
+	"""Toggle watched for a movie (media=movie) or an episode (media=episode, season, episode): in Lumen's history, which tells MDBList
+	(history.py). Not signed in, or with POV on Trakt, POV does it."""
+	import time
+	import xbmc
+	from lumen import account, history, refresh, sources
+	media, tmdb_id = params.get('media'), params.get('tmdb_id')
+	season = params.get('season') if media == 'episode' else None
+	number = params.get('episode') if media == 'episode' else None
+	was = is_watched(tmdb_id, season, number)
+	mine = history.on()
+	if account.signed_in() and not mine:  # not filled yet: MDBList couldn't be asked when Lumen signed in
+		try:
+			history.need(sources.RESERVE_USER)
+			mine, was = True, is_watched(tmdb_id, season, number)
+		except Exception as e:
+			refresh.log('no history yet: %s' % e, xbmc.LOGWARNING)
+	if not history.leads() and not _pov_mark(params, was):
 		xbmcgui.Dialog().notification('Lumen', t('POV did not confirm the change'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
+	now = not was
+	if mine:
+		title = history.key(media, tmdb_id, season, number)
+		if now:
+			history.mark({title: time.time()})
+		else:
+			history.unmark([title])
+	_page(media, tmdb_id, season, number, now)
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
-	if media == 'episode':  # show page reloads its seasons / episodes / Play button
-		home.setProperty('lumen.show.rev', str(int(time.time())))
-		nav.peek()
-		if now and home.getProperty('lumen.ep.spoiler') and home.getProperty('lumen.ep.key') == '%s_%s_%s' % (tmdb_id, season, number):
-			reveal(home)  # watched now: its open page shows what Hide episode spoilers hid
-	from lumen import refresh, sources
 	try:
 		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
 	except sources.RateLimited:

@@ -56,6 +56,12 @@ class Store:
 	def write_widget(self, key, data):
 		save(self.widget_path(key), data)
 
+	def drop_widget(self, key):
+		try:
+			os.remove(self.widget_path(key))
+		except OSError:
+			pass
+
 	def meta(self, log=None):
 		"""The titles' details kept on disk (metadb.py), a new view of them for each call."""
 		from lumen.metadb import Meta

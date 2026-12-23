@@ -2,7 +2,7 @@
 
 No network: the pool is what the rows already hold on disk. Not uniform: titles are weighed by rating and
 how many people voted, and favoured when they are on My List, in a "Because you watched" row, or in several
-of the user's lists. Already watched titles (POV's records) and the last RECENT picks are left out.
+of the user's lists. Titles you watched and the last RECENT picks are left out.
 
 The skin's row asks for action=surprise&media=...&roll=...: the pick plus a few alternatives. The same roll
 always returns the same list, so Kodi reloading Home (coming back from the movie page) does not re-roll.

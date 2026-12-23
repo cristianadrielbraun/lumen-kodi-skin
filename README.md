@@ -33,7 +33,7 @@ The zips don't update themselves; the repository does.
 ## First setup
 
 - **Accounts:** a debrid service, such as Real-Debrid, signed in from POV's My Services. This is how POV finds and plays sources.
-- **MDBList: sign in** from Lumen settings > Rows > MDBList account: scan the code with your phone, or enter it on mdblist.com. If you are signed in to MDBList in POV already, Lumen uses that until you sign in here. Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
+- **MDBList: sign in** from Lumen settings > Rows > MDBList account: scan the code with your phone, or enter it on mdblist.com. Being signed in to MDBList in POV is not enough: Lumen has its own sign-in. Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account, and what you watch is kept there. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
 - **TMDb (titles, plots, pictures): nothing to do.** Lumen uses POV's shared TMDb key. Your own free key (themoviedb.org > Settings > API) is optional, in Lumen settings > Metadata > TMDb key, for when the shared one is busy or stops working.
 - **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites.
   - Your OpenSubtitles account (free) raises how many subtitles you can download a day: enter it in the same place.
@@ -48,6 +48,8 @@ While it is installed, Lumen's service:
   - The patches go in together or not at all: if a POV update changes that code, nothing is patched and POV works as it always did.
   - POV keeps its originals next to the patched files (`*.lumen-orig`). Reinstalling POV removes the patches.
 - **Turns off POV's own Skip Intro** while Lumen's is on, and turns it back on when you leave the skin.
+- **Tells MDBList what you watch, instead of POV.** While Lumen is signed in to MDBList, POV's Watched Status Provider goes from MDBList to POV, and POV gets the places you stopped at from Lumen. It is set back when you sign out in Lumen settings > Rows. If you use Trakt in POV, that stays as it is.
+  - POV can stay signed in to MDBList, but no longer needs to be: signing out in its My Services saves part of your account's daily calls.
 - **Writes a keymap** (`userdata/keymaps/lumen_back.xml`) so that Back stops the video. It is removed when you turn the setting off or switch to another skin.
 - **Writes a keymap** (`userdata/keymaps/lumen_longpress.xml`). It is removed when you set Lumen settings > General > Long press a title to Kodi's menu, or switch to another skin.
   - On Home and the full-list page, a long OK press or the menu key on a card does what that setting says, and Info opens its page.
@@ -56,7 +58,7 @@ While it is installed, Lumen's service:
 - **CoreELEC: waits for OK and Back on some remotes.** Many Bluetooth and USB remotes repeat a key before Kodi can tell that it is held, and a press a little too long would count twice. So Lumen's service waits for those two keys on such remotes (`/dev/input`). It reads no other key, and changes nothing there.
 
 To uninstall cleanly:
-1. Switch to another skin first, and wait about 10 seconds.
+1. Sign out of MDBList in Lumen settings > Rows, then switch to another skin, and wait about 10 seconds.
 2. Uninstall the skin, then the Lumen add-on.
 3. Reinstall POV if you want its original code back.
 

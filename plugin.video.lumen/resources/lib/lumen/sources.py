@@ -39,9 +39,9 @@ META_TTL = 3 * 86400
 UA = 'Lumen/0.1 (Kodi)'
 
 # ---- MDBList quota ---------------------------------------------------------------
-# The account's API quota (1000 calls/day on the free plan) is shared with POV, which needs it to save
-# watched / resume points. Every Lumen call goes through mdblist_call(), which reads the remaining quota
-# from the response headers and refuses calls that would eat into what POV needs:
+# The account's API quota (1000 calls/day on the free plan) is shared by all its apps, and what you watch has to
+# reach MDBList (history.py's outbox). Every Lumen call goes through mdblist_call(), which reads the remaining quota
+# from the response headers and refuses calls that would eat into what that needs:
 #   reserve = how many calls must be left afterwards for this call to be worth making.
 # After a 429 nothing is sent until MDBList's reset time.
 RESERVE_LISTS = 450  # scheduled list refreshes: nice to have
@@ -57,16 +57,16 @@ class RateLimited(Exception):
 
 
 class NoAccount(Exception):
-	"""Not signed in to MDBList, in Lumen or in POV: nothing to ask it with."""
+	"""Not signed in to MDBList: nothing to ask it with."""
 
 
 def quota_text(remaining, reset):
 	"""Why MDBList was not asked (the text of RateLimited, under the heading of what did not happen): none left, or
-	only what Lumen leaves for POV."""
+	only what Lumen keeps for what you watch."""
 	at = time.strftime('%H:%M', time.localtime(reset))
 	if not remaining:
 		return lang.t('No MDBList calls left until %s.') % at
-	return lang.t('Only %s MDBList calls left, kept for POV, until %s.') % (remaining, at)
+	return lang.t('Only %s MDBList calls left, kept for what you watch, until %s.') % (remaining, at)
 
 
 def _next_utc_midnight():
@@ -136,7 +136,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 
 
 class Fetcher:
-	def __init__(self, mdblist_token, tmdb_token, meta_cache, log=print, reserve=RESERVE_USER):
+	def __init__(self, mdblist_token, tmdb_token, meta_cache, log=print, reserve=RESERVE_USER, mine=None):
 		self.mdblist_token = mdblist_token
 		self.reserve = reserve  # see mdblist_call
 		self.tmdb_token = tmdb_token
@@ -144,8 +144,7 @@ class Fetcher:
 		self.log = log
 		self.more = {}  # list id -> True when MDBList had more titles than we fetched
 		self.row_title = None  # set by builders whose row title depends on the data ("Because you watched X")
-		self._watched = None  # MDBList history pages, fetched once per Fetcher
-		self._watchlist = None
+		self.mine = mine  # history.py: what you watched, where you stopped, My List
 
 	# ---- http ----------------------------------------------------------
 
@@ -238,32 +237,23 @@ class Fetcher:
 		return [_item(m) for m in self.details_many(pairs) if m]
 
 	def continue_widget(self, media):
-		"""Movies: paused movies. TV: paused episodes mixed with MDBList up-next, one entry per show,
+		"""Movies: those stopped halfway. TV: episodes stopped halfway, and the next one of the shows you follow; one entry per show,
 		newest activity first."""
-		wanted = 'movie' if media == 'movie' else 'episode'
-		entries = []  # (activity timestamp, tmdb_id, season, episode, episode title, progress %, runtime min)
-		for row in self.mdblist('/sync/playback'):
-			if row.get('type') != wanted or not 1 < float(row.get('progress') or 0) < 95:
-				continue
-			owner = row['movie'] if wanted == 'movie' else row['show']
-			tmdb_id = (owner.get('ids') or {}).get('tmdb')
-			if not tmdb_id:
-				continue
-			ep = row.get('episode') or {}
-			entries.append((row.get('paused_at') or '', tmdb_id, ep.get('season'), ep.get('number'), ep.get('title') or '', float(row['progress']), row.get('runtime') or 0))
-		if wanted == 'episode':
-			upnext = self.mdblist('/upnext?limit=100').get('items') or []
-			furthest = self.furthest_watched() if upnext else {}
-			for row in upnext:
-				ep, tmdb_id = row.get('next_episode') or {}, (row['show'].get('ids') or {}).get('tmdb')
-				if tmdb_id and str(tmdb_id) in furthest:
-					# MDBList's up-next is the first unwatched episode, so one skipped (or untracked) episode
-					# pins a show far behind; continue after the furthest episode watched instead.
-					ep = self.episode_after(tmdb_id, *furthest[str(tmdb_id)])
-					if not ep:
-						continue  # caught up with what has aired
-				if tmdb_id and ep.get('season'):
-					entries.append((row.get('last_watched_at') or '', tmdb_id, ep['season'], ep['episode'], ep.get('title') or '', 0, ep.get('runtime') or 0))
+		self.mine.need(self.reserve)
+		entries = [e for e in self.mine.paused(media) if 1 < e[5] < 95]  # (when, tmdb_id, season, episode, episode title, progress %, seconds)
+		if media != 'movie':
+			upnext, asked = self.mine.upnext(self.mdblist)
+			shows = self.mine.shows()
+			follow = {tmdb_id: (when, {'season': s, 'episode': e, 'title': title, 'runtime': minutes})
+			          for when, tmdb_id, s, e, title, minutes in upnext if tmdb_id}
+			for tmdb_id, (last, when) in shows.items():
+				# MDBList's next episode is the first one not watched, so one that was skipped pins a show far behind: Lumen goes on
+				# after the furthest one watched. A show watched since MDBList was asked isn't among its own yet.
+				if tmdb_id in follow or self.mine.epoch(when) > asked - 600:
+					follow[tmdb_id] = (when, self.episode_after(tmdb_id, *last))
+			for tmdb_id, (when, ep) in follow.items():
+				if ep and ep.get('season'):  # else caught up with what has aired
+					entries.append((when, tmdb_id, ep['season'], ep['episode'], ep.get('title') or '', 0, (ep.get('runtime') or 0) * 60))
 		entries.sort(key=lambda e: e[0], reverse=True)
 		from lumen import cardmenu  # titles removed from the row (card menu), until played again
 		hidden = cardmenu.hidden()
@@ -275,14 +265,14 @@ class Fetcher:
 					picked.append(e)
 		metas = self.details_many([(media, e[1]) for e in picked])
 		items = []
-		for (_, tmdb_id, season, episode, ep_title, progress, runtime), meta in zip(picked, metas):
+		for (_, tmdb_id, season, episode, ep_title, progress, seconds), meta in zip(picked, metas):
 			if not meta:
 				continue
 			item = _item(meta)
 			if progress:
-				total = int(runtime) * 60 or meta.get('duration') or 0
+				total = seconds or meta.get('duration') or 0
 				item['resume'] = [round(total * progress / 100), total]
-			if wanted == 'episode':
+			if media != 'movie':
 				item['mediatype'] = 'episode'
 				item['label'] = meta['title']
 				item['label2'] = lang.t('S%d · E%d  %s') % (season, episode, ep_title)
@@ -293,49 +283,10 @@ class Fetcher:
 			items.append(item)
 		return items
 
-	def watched_pages(self):
-		"""MDBList's watch history (movies, shows, episodes), fetched once per Fetcher. One call per 1000 plays."""
-		if self._watched is None:
-			pages, offset = [], 0
-			for _ in range(20):
-				result = self.mdblist('/sync/watched?limit=1000&offset=%d' % offset)
-				pages.append(result)
-				page = result.get('pagination') or {}
-				if not page.get('has_more'):
-					break
-				offset += page.get('limit') or 1000
-			self._watched = pages
-		return self._watched
-
-	def furthest_watched(self):
-		"""{show tmdb id: furthest (season, episode) watched}, specials ignored."""
-		furthest = {}
-		for result in self.watched_pages():
-			for e in result.get('episodes') or []:
-				ep = e.get('episode') or {}
-				tmdb = ((ep.get('show') or {}).get('ids') or {}).get('tmdb')
-				if tmdb and ep.get('season'):
-					key = str(tmdb)
-					furthest[key] = max(furthest.get(key, (0, 0)), (int(ep['season']), int(ep.get('number') or 0)))
-		return furthest
-
 	def history(self, media):
-		"""[(tmdb_id, title)] of watched movies (media 'movie') or shows ('tv'), most recent first."""
-		key, inner = ('movies', 'movie') if media == 'movie' else ('shows', 'show')
-		rows = []
-		for result in self.watched_pages():
-			for row in result.get(key) or []:
-				owner = row.get(inner) or row
-				tmdb = (owner.get('ids') or {}).get('tmdb')
-				if tmdb:
-					rows.append((row.get('last_watched_at') or '', int(tmdb), owner.get('title') or ''))
-		rows.sort(reverse=True)
-		seen, out = set(), []
-		for _, tmdb, title in rows:
-			if tmdb not in seen:
-				seen.add(tmdb)
-				out.append((tmdb, title))
-		return out
+		"""[tmdb id] of the movies watched (media 'movie'), or of the shows ('tv'), the last one first."""
+		self.mine.need(self.reserve)
+		return self.mine.titles(media)
 
 	def _cached(self, key, ttl, fetch):
 		"""Small TMDb answers kept in the meta cache (saved with it), so a refresh only asks what changed."""
@@ -357,13 +308,9 @@ class Fetcher:
 	# ---- personal rows (refreshed with Continue Watching) -----------------------
 
 	def watchlist_widget(self, media):
-		"""My List: the MDBList watchlist (the one POV uses), most recently added first."""
-		if self._watchlist is None:
-			self._watchlist = self.mdblist('/watchlist/items?limit=500')
-		rows = self._watchlist.get('movies' if media == 'movie' else 'shows') or []
-		rows = sorted(rows, key=lambda r: r.get('watchlisted_at') or '', reverse=True)
-		ids = [r.get('id') or (r.get('ids') or {}).get('tmdb') for r in rows]
-		return self._items(media, [i for i in ids if i], limit=200)
+		"""My List: the MDBList watchlist, most recently added first."""
+		self.mine.need(self.reserve)
+		return self._items(media, self.mine.mylist(self.mdblist, media), limit=200)
 
 	def because_widget(self, media, n=1):
 		"""Because you watched <the n-th most recent title>: TMDb's recommendations, minus what you watched."""
@@ -371,13 +318,14 @@ class Fetcher:
 		self.row_title = None
 		if len(history) < n:
 			return []
-		tmdb_id, title = history[n - 1]
-		seen = {i for i, _ in history}
+		tmdb_id, seen = history[n - 1], set(history)
 		recs = self._cached('rec:%s:%s' % (media, tmdb_id), 7 * 86400, lambda: [
 			r['id'] for page in (1, 2) for r in self.tmdb('/%s/%s/recommendations' % (media, tmdb_id), language='en-US', page=page).get('results') or []])
 		owner = self.details(media, tmdb_id)
-		self.row_title = lang.t('Because you watched %s') % ((owner or {}).get('title') or title)  # translated here: publish() can't
-		return self._items(media, [i for i in recs or [] if i not in seen], limit=30, min_votes=50)
+		if not owner or recs is None:  # TMDb can't be asked now: the row stays as it was
+			raise LookupError('nothing from TMDb about %s %s' % (media, tmdb_id))
+		self.row_title = lang.t('Because you watched %s') % owner['title']  # translated here: publish() can't
+		return self._items(media, [i for i in recs if i not in seen], limit=30, min_votes=50)
 
 	def similar_widget(self, media, tmdb_id, limit=60):
 		"""More like this (the card menu): TMDb's recommendations for the title, else its similar titles."""
@@ -393,11 +341,11 @@ class Fetcher:
 		"""Continue the saga: for each collection you watched a movie of, the released part right after the
 		furthest one you watched (nothing when you are caught up)."""
 		history = self.history('movie')
-		seen = {i for i, _ in history}
+		seen = set(history)
 		today = time.strftime('%Y-%m-%d')
 		picks = []
-		self._load(lang.key('movie:%s' % i, titled=True) for i, _ in history[:60])
-		for tmdb_id, _ in history[:60]:
+		self._load(lang.key('movie:%s' % i, titled=True) for i in history[:60])
+		for tmdb_id in history[:60]:
 			m = self.details('movie', tmdb_id)
 			if m is not None and 'collection' not in m:  # cached before collections were recorded
 				self.meta.pop(lang.key('movie:%s' % tmdb_id, titled=True), None)
@@ -421,8 +369,8 @@ class Fetcher:
 		today = time.strftime('%Y-%m-%d')
 		found = []
 		shows = self.history('tv')[:50]
-		self._load('air:%s' % i for i, _ in shows)
-		for tmdb_id, _ in shows:
+		self._load('air:%s' % i for i in shows)
+		for tmdb_id in shows:
 			air = self._cached('air:%s' % tmdb_id, 12 * 3600, lambda: _airing(self.tmdb('/tv/%s' % tmdb_id, language='en-US')))
 			if not air:
 				continue

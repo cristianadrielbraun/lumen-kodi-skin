@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, lane, lang, net, paths, refresh, sources, tracking
+from lumen import account, config, history, lane, lang, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -25,19 +25,22 @@ def code_version():
 	except OSError:  # mid-deploy: files are being replaced
 		return None
 
-# MDBList's quota (1000 calls/day on the free plan) is shared with POV, so Lumen polls sparingly; see
-# sources.mdblist_call for the reserves. A full lists pass is ~13 calls, Continue Watching 3.
-CONTINUE_EVERY = 60 * 60  # picks up plays on other devices; plays on this box refresh it right away
+# MDBList's quota (1000 calls/day on the free plan) is the account's, for every app it uses, so Lumen polls sparingly; see
+# sources.mdblist_call for the reserves. A full lists pass is ~13 calls; asking whether anything changed (history.sync) is 1.
+SYNC_EVERY = 15 * 60  # picks up what was watched on other devices
+CONTINUE_EVERY = 60 * 60  # the rows that follow what you watch, when nothing changed: episodes air
 RENEW_EVERY = 24 * 3600
 ACCOUNT_EVERY = 3600  # is Lumen's MDBList sign-in due to be renewed?
 POV_PATCH_EVERY = 3600  # re-apply the download patches after a POV update
 RETRY_AFTER = 30 * 60  # after a network error
 RETRY_ROWS = 120  # rows that could not be fetched (no network yet when Kodi started), then twice as long each time
-AFTER_PLAYBACK = 20  # give POV time to scrobble progress to MDBList
+RETRY_TELL = 30  # what MDBList couldn't be told (history.send), then twice as long each time
+BACK = 5  # seconds before the place a video stopped at that it goes on from, as POV does
+AFTER_STOP = 1.5  # seconds after a video before Continue Watching has it: the page under it comes back first
+AFTER_PLAYBACK = 20  # and before the other rows that follow what you watch are made again
 SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
 PILLOW_AFTER = 15  # after the start: does Pillow load here? That takes the box 0.13 s, which Home needs more at first
 CALM_AFTER = 20  # after the start, and after a video once its row is up to date: sources may be looked for ahead (ahead.rested)
-CONFIRM_AFTER = 45  # then check MDBList got it (tracking.confirm), sending it ourselves if not
 
 
 class Player(xbmc.Player):
@@ -200,7 +203,7 @@ class Player(xbmc.Player):
 			media, tmdb = tag.getMediaType(), tag.getUniqueID('tmdb')
 			if media in ('movie', 'episode') and tmdb:
 				self.play = {'media': media, 'tmdb': tmdb, 'season': tag.getSeason(), 'episode': tag.getEpisode(),
-				             'started': time.time(), 'percent': 0.0}
+				             'title': tag.getTitle() if media == 'episode' else '', 'percent': 0.0}
 		except RuntimeError:
 			pass
 		if self.play:
@@ -244,13 +247,51 @@ class Player(xbmc.Player):
 			self.buffering.start()
 
 	def sample(self):
-		"""Called every loop while playing; the position is no longer readable once playback has stopped."""
+		"""Called every loop while playing, and on a pause; the position is no longer readable once playback has stopped."""
+		play = self.play
 		try:
-			if self.play and self.isPlayingVideo() and self.getTotalTime() > 0:
-				self.play['percent'] = self.getTime() / self.getTotalTime() * 100
-				self.play['total'] = self.getTotalTime()
+			if play and self.isPlayingVideo() and self.getTotalTime() > 0:
+				self._at(play, self.getTime(), self.getTotalTime())
 		except RuntimeError:
 			pass
+		if play and play['percent'] >= history.WATCHED and not play.get('marked'):  # now: Kodi may not live to see it stop
+			play['marked'] = self.keep(play)
+
+	@staticmethod
+	def _at(play, seconds, total):
+		play.update(percent=min(100.0, max(0.0, seconds) / total * 100), total=total, at=time.monotonic())
+
+	def onPlayBackSeek(self, at, offset):
+		play = self.play
+		if play and play.get('total'):
+			self._at(play, at / 1000, play['total'])
+
+	def onPlayBackPaused(self):
+		self.sample()
+		if self.play:
+			self.play['still'] = True
+
+	def onPlayBackResumed(self):
+		self.sample()
+		if self.play:
+			self.play['still'] = False
+
+	def _stopped_at(self, play):
+		"""Where it stopped: as far as it went since it was last looked at (every 10 s), and BACK seconds before that to pick it up from."""
+		if play.get('total'):
+			since = 0 if play.get('still') else min(time.monotonic() - play['at'], 15)
+			self._at(play, play['percent'] * play['total'] / 100 + since, play['total'])
+			if play['percent'] < history.WATCHED:
+				self._at(play, play['percent'] * play['total'] / 100 - BACK, play['total'])
+
+	@staticmethod
+	def keep(play):
+		"""Write how far a video got to Lumen's history (history.py), which tells MDBList. True when that changed something."""
+		try:
+			return (account.signed_in() or history.on()) and history.stopped(play)
+		except Exception as e:
+			refresh.log('play not kept: %s' % e, xbmc.LOGWARNING)
+			return False
 
 	def finish(self, ended):
 		xbmcgui.Window(10000).clearProperty('lumen.playing')
@@ -270,13 +311,15 @@ class Player(xbmc.Player):
 		if play:
 			if ended:
 				play['percent'] = 100.0
-			try:  # where to resume a downloaded copy, right away (MDBList's copy comes back a minute later)
+			else:
+				self._stopped_at(play)
+			if self.keep(play):
+				threading.Thread(target=self.service.after_play, args=(play,), daemon=True).start()
+			try:  # where to resume a downloaded copy, to the second
 				from lumen import downloads
 				downloads.remember(play)
 			except Exception as e:
 				refresh.log('resume point not saved: %s' % e, xbmc.LOGWARNING)
-			play['due'] = now + CONFIRM_AFTER
-			self.service.confirm_queue.append(play)
 
 	def onPlayBackStopped(self):
 		attempt, self.attempt = self.attempt, None
@@ -293,8 +336,8 @@ class Player(xbmc.Player):
 class Service(xbmc.Monitor):
 	def __init__(self):
 		super().__init__()
-		self.continue_due = 0
-		self.confirm_queue = []
+		self.continue_due = self.sync_due = self.tell_due = 0
+		self.sync_wait, self.tell_wait = RETRY_ROWS, RETRY_TELL  # after one that didn't work
 		self.player = Player(self)
 		self.beat = 0
 		self.gui_alive = time.time()
@@ -439,6 +482,10 @@ class Service(xbmc.Monitor):
 					upnext.pov_skip_sync()
 				except Exception as e:
 					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
+				try:
+					history.pov_provider()
+				except Exception as e:
+					refresh.log("POV's Watched Status Provider not set: %s" % e, xbmc.LOGWARNING)
 			if pillow_due and (now >= pillow_due or config.in_front(config.SETTINGS_WINDOW)):
 				pillow_due = 0
 				try:  # Lumen settings > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
@@ -455,7 +502,10 @@ class Service(xbmc.Monitor):
 					subsstyle.publish()
 			except Exception as e:
 				refresh.log('subtitle settings not published: %s' % e, xbmc.LOGWARNING)
+			self.tell(now)
 			if not self.player.isPlaying():  # never compete with a stream for the (Wi-Fi) bandwidth
+				if now >= self.sync_due and not first:
+					self.sync(now)
 				if first:  # every row, in the order Home shows them
 					first = False
 					self.continue_due = lists_due = self.attempt(lambda: refresh.refresh(None), now, CONTINUE_EVERY)
@@ -468,7 +518,11 @@ class Service(xbmc.Monitor):
 					lists_due = self.attempt(lambda: refresh.refresh(
 						lists, sources.RESERVE_LISTS, max_age=every - 600), now, every)
 				elif now >= renew_due:
-					renew_due = self.attempt(self.renew, now, RENEW_EVERY)
+					renew_due = now + RENEW_EVERY
+					try:
+						history.renew()
+					except Exception as e:
+						refresh.log('resume points not renewed: %s' % e, xbmc.LOGWARNING)
 				elif now >= account_due:
 					account_due = now + ACCOUNT_EVERY
 					account.keep()
@@ -525,7 +579,6 @@ class Service(xbmc.Monitor):
 					refresh.log('subtitles check failed: %s' % e, xbmc.LOGWARNING)
 			self.heartbeat(now)
 			self.player.sample()
-			self.confirm_due(now)
 			if self.waitForAbort(10):
 				break
 		self.downloader(False)  # Kodi closes
@@ -569,9 +622,46 @@ class Service(xbmc.Monitor):
 		self.dl_watcher = threading.Thread(target=loop, daemon=True)
 		self.dl_watcher.start()
 
-	def renew(self):
-		token = refresh.tokens()[0]
-		return tracking.renew(token, refresh.log) if token else None
+	def after_play(self, play):
+		"""A video stopped and Lumen's history has it: the page it was started from shows it, and Continue Watching, before the other rows
+		and what other devices did."""
+		from lumen import movie
+		try:
+			movie.played(play)
+			if self.pause(AFTER_STOP):
+				return
+			media = 'movie' if play['media'] == 'movie' else 'tv'
+			rows = [k for k, v in refresh.widgets().items() if v['source'] == 'continue' and v['media'] == media]
+			refresh.refresh(rows, sources.RESERVE_CONTINUE)
+		except Exception as e:
+			refresh.log('after a video: %s' % e, xbmc.LOGWARNING)
+
+	def sync(self, now):
+		"""What changed on MDBList since the last time; the rows that follow what you watch are made again when something did."""
+		self.sync_due = now + SYNC_EVERY
+		if not refresh.tokens()[0]:
+			return
+		try:
+			if history.sync():
+				self.continue_due = min(self.continue_due, now)
+			self.sync_wait = RETRY_ROWS
+		except sources.RateLimited as e:
+			refresh.log('%s; waiting' % e, xbmc.LOGWARNING)
+			self.sync_due = max(sources.rate_state().get('reset') or 0, now + RETRY_AFTER) + 60
+		except Exception as e:
+			refresh.log('MDBList not asked what changed: %s' % e, xbmc.LOGWARNING)
+			self.sync_due, self.sync_wait = now + self.sync_wait, min(2 * self.sync_wait, RETRY_AFTER)
+
+	def tell(self, now):
+		"""Tell MDBList what it hasn't been told yet: a change made by a plugin call, or one that couldn't be sent."""
+		if now < self.tell_due or not history.waiting():
+			return
+		self.tell_due, self.tell_wait = now + self.tell_wait, min(2 * self.tell_wait, RETRY_AFTER)
+
+		def send():
+			if history.send():
+				self.tell_due, self.tell_wait = 0, RETRY_TELL
+		threading.Thread(target=send, name='lumen-outbox', daemon=True).start()
 
 	def retry_rows(self, now):
 		"""The rows that could not be fetched, again before their next turn."""
@@ -596,20 +686,6 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('refresh error: %s' % e, xbmc.LOGERROR)
 			return now + RETRY_AFTER
-
-	def confirm_due(self, now):
-		while self.confirm_queue and self.confirm_queue[0]['due'] <= now:
-			play = self.confirm_queue.pop(0)
-			try:
-				token = refresh.tokens()[0]
-				if token:
-					tracking.confirm(token, play, refresh.log)
-					self.continue_due = min(self.continue_due, now)  # show it in Continue Watching now
-			except sources.RateLimited as e:
-				refresh.log('tracking confirm skipped: %s' % e, xbmc.LOGWARNING)
-			except Exception as e:
-				refresh.log('tracking confirm failed: %s' % e, xbmc.LOGWARNING)
-
 
 
 def main():

@@ -4,7 +4,7 @@ The client id is Lumen's registration with MDBList, the same for everyone; it is
 gives this device once they approve it, in FILE, readable only by Kodi's user. It lasts 30 days, and comes with another token that
 gets the next pair, once: two Pythons renewing at the same time would lose the sign-in, so ahead of time only the service does (keep).
 
-Without it Lumen uses POV's sign-in, if there is one (refresh.tokens).
+POV's own sign-in is POV's: Lumen doesn't use it. What comes with being signed in is history.py's.
 """
 import json
 import os
@@ -65,9 +65,9 @@ def _save(kept):
 	store.save(FILE, kept, private=True)
 
 
-def _pair(answer, name):
+def _pair(answer, who):
 	now = int(time.time())
-	return {'token': answer['access_token'], 'refresh': answer.get('refresh_token') or '', 'name': name, 'at': now,
+	return {'token': answer['access_token'], 'refresh': answer.get('refresh_token') or '', 'name': who.get('name') or '', 'at': now,
 	        'expires': now + int(answer.get('expires_in') or 30 * 86400)}
 
 
@@ -95,14 +95,17 @@ def begin(answer):
 	"""MDBList approved this device: keep its tokens, with the name of whose they are."""
 	global _failed
 	sources.forget_rate()  # what was known of the day's calls may be another account's
-	who = ''
+	who = {}
 	try:
-		who = sources.mdblist_call(answer['access_token'], '/user').get('username') or ''
+		me = sources.mdblist_call(answer['access_token'], '/user')
+		who = {'name': str(me.get('username') or ''), 'user': me.get('user_id') or ''}
 	except Exception as e:  # signed in all the same
 		log('no name: %s' % e)
+	from lumen import history
+	history.owner(who.get('user'))
 	with _lock:
 		_failed = 0
-		_save(_pair(answer, str(who)))
+		_save(_pair(answer, who))
 	log('signed in')
 
 
@@ -142,7 +145,7 @@ def renew(old):
 		try:
 			answer, error = ask('/oauth/token/', grant_type='refresh_token', refresh_token=kept['refresh'])
 			if not error:
-				_save(_pair(answer, kept.get('name') or ''))
+				_save(_pair(answer, kept))
 				_failed = 0
 				log('renewed')
 				return answer['access_token']

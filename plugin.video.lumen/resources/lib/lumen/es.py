@@ -20,11 +20,17 @@ ES = {
 		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en Ajustes de Lumen > Filas > Cuenta de MDBList y se llenan.',
 	'Signed in to MDBList. Fetching your rows': 'Sesión iniciada en MDBList. Cargando tus filas',
 	'Signed out of MDBList': 'Sesión de MDBList cerrada',
-	"Signed out. Lumen uses POV's MDBList sign-in now": 'Sesión cerrada. Lumen usa ahora la sesión de MDBList de POV',
 	'MDBList account': 'Cuenta de MDBList',
 	'Signed in': 'Sesión iniciada',
 	'Signed in as %s.': 'Sesión iniciada como %s.',
 	'Sign out': 'Cerrar sesión',
+	'Add': 'Agregar',
+	'MDBList has not been told all you watched yet, and cannot be reached now. That would be lost.':
+		'MDBList todavía no sabe todo lo que viste, y ahora no se puede conectar. Eso se perdería.',
+	'POV recorded titles on this device that MDBList does not have: %d watched, %d stopped halfway. Add them?':
+		'POV registró en este equipo títulos que MDBList no tiene: %d vistos, %d a medias. ¿Agregarlos?',
+	'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Rows > MDBList account and they go on.':
+		'Tus filas dejaron de actualizarse. Inicia sesión en MDBList en Ajustes de Lumen > Filas > Cuenta de MDBList y siguen.',
 	'Not signed in': 'Sin iniciar sesión',
 	'MDBList did not approve it.': 'MDBList no lo aprobó.',
 	'MDBList answered: %s': 'MDBList respondió: %s',
@@ -544,7 +550,7 @@ ES = {
 	'Add to your debrid cloud': 'Agregar a tu nube debrid',
 	# ---- sources.py: MDBList quota (shown after 'Not now: %s') ----
 	'No MDBList calls left until %s.': 'Sin llamadas a MDBList hasta las %s.',
-	'Only %s MDBList calls left, kept for POV, until %s.': 'Quedan %s llamadas a MDBList, para POV, hasta las %s.',
+	'Only %s MDBList calls left, kept for what you watch, until %s.': 'Quedan %s llamadas a MDBList, para lo que ves, hasta las %s.',
 	'Lists not updated': 'Listas sin actualizar',
 	'Not synced': 'Sin sincronizar',
 	'Subtitles > Preferred language: %s': 'Subtítulos > Idioma preferido: %s',
@@ -554,7 +560,7 @@ ES = {
 	'Only forced subtitles': 'Solo subtítulos forzados',
 	'No subtitles in your languages': 'Sin subtítulos en tus idiomas',
 	'Lists paused until %s': 'Listas en pausa hasta las %s',
-	'Only %s MDBList calls left, kept for POV.': 'Quedan %s llamadas a MDBList, para POV.',
+	'Only %s MDBList calls left, kept for what you watch.': 'Quedan %s llamadas a MDBList, para lo que ves.',
 	'No MDBList calls left today.': 'No quedan llamadas a MDBList hoy.',
 	# ---- povpatch.py: Lumen's dialogs inside POV (lumen_t) ----
 	"Can't check this source": 'No se puede revisar esta fuente',

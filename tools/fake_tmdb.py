@@ -5,9 +5,11 @@ internet and always look the same. Pictures come from the bench's (bench_local.p
 
     server = serve(pictures, delay=0.05)    # on a free port: server.port; server.asked: every request; server.close()
     point(addon, server.port)               # a copy of plugin.video.lumen asks it instead of TMDb and MDBList
+    server.account = Account()              # what somebody has at MDBList: watched, stopped halfway, watchlist
 
-What a signed-in account has (watched, watchlist, Continue Watching) is refused: Lumen keeps the rows it has on disk.
+Without an account those questions are refused.
 """
+import calendar
 import json
 import os
 import random
@@ -160,6 +162,183 @@ def tmdb(path, query):
 	return None
 
 
+class Account:
+	"""One person's MDBList: watched and paused titles, the watchlist, and the journal of changes, as api.mdblist.com answers for them
+	(docs: api.mdblist.com/docs). A title is ('movie', tmdb) or ('episode', show's tmdb, season, episode)."""
+
+	def __init__(self, user=1, name='Some Person'):
+		self.user, self.name = user, name
+		self.watched, self.paused, self.watchlist = {}, {}, {}  # title: when; title: (percent, when); (movie|show, tmdb): when
+		self.journal, self.moved = {}, {}  # title: (status, when, value); /sync/last_activities
+		self.sent, self.page, self.fail = [], 1000, None  # what it was told: (path, body); fail(method, path): an HTTP status, or None
+		self.unknown = set()  # tmdb ids it doesn't know
+		self.lock = threading.RLock()
+
+	@staticmethod
+	def now():
+		t = time.time()
+		return time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(t)) + '.%03dZ' % (t % 1 * 1000)
+
+	def mark(self, title, when=None, removed=False):
+		"""Watched, or no longer, on another device."""
+		with self.lock:
+			now = self.now()
+			if removed:
+				self.watched.pop(title, None)
+			else:
+				self.watched[title] = when or now
+				if self.paused.pop(title, None):
+					self.moved.update(paused_at=now, episode_paused_at=now)
+				if self.watchlist.pop((title[0].replace('episode', 'show'), title[1]), None):
+					self.moved['watchlisted_at'] = now
+			self.journal[title] = ('removed' if removed else 'added', now, None if removed else self.watched[title])
+			self.moved['journal_at'] = now
+			if not removed:
+				self.moved['watched_at' if title[0] == 'movie' else 'episode_watched_at'] = now
+
+	def pause(self, title, percent, when=None):
+		with self.lock:
+			self.paused[title] = (percent, when or self.now())
+			self.moved['paused_at' if title[0] == 'movie' else 'episode_paused_at'] = self.now()
+
+	def want(self, media, tmdb_id, add=True, when=None):
+		with self.lock:
+			if add:
+				self.watchlist[media, tmdb_id] = when or self.now()
+			else:
+				self.watchlist.pop((media, tmdb_id), None)
+			self.moved['watchlisted_at'] = self.now()
+
+	def answer(self, method, path, query, body):
+		"""(status, answer)."""
+		status = self.fail and self.fail(method, path)
+		if status:
+			return status, {'error': 'made to fail'}
+		with self.lock:
+			if method == 'POST':
+				self.sent.append((path, body))
+			found = getattr(self, '_' + (method + path).lower().replace('/', '_'), None)
+			return found(query, body) if found else (404, {})
+
+	def _pages(self, rows, query, name):
+		size, start = min(int(query.get('limit') or 100), self.page), int(query.get('cursor') or query.get('offset') or 0)
+		more = start + size < len(rows)
+		return rows[start:start + size], {name: dict({'has_more': more, 'limit': size}, **({'next_cursor': str(start + size)} if more else {}))}
+
+	def _get_user(self, query, body):
+		return 200, {'username': self.name, 'user_id': self.user}
+
+	def _get_sync_last_activities(self, query, body):
+		return 200, dict(self.moved, server_time=self.now())
+
+	def _get_sync_watched(self, query, body):
+		rows, page = self._pages(sorted(self.watched.items(), key=str), query, 'pagination')
+		if query.get('extended') == 'ids_only':
+			return 200, dict(page, movies=[{'id': 1, 'tmdb': k[1], 'last_watched_at': at} for k, at in rows if k[0] == 'movie'], shows=[], seasons=[],
+			                 episodes=[{'tmdb': 7, 'last_watched_at': at, 'season': k[2], 'episode': k[3], 'show': k[1]} for k, at in rows if k[0] != 'movie'])
+		shows = {}
+		for k, at in rows:
+			if k[0] != 'movie':
+				shows[k[1]] = max(at, shows.get(k[1], ''))
+		title = lambda i: {'title': 'Test title %d' % _n(i), 'ids': {'tmdb': i}}
+		return 200, dict(page, movies=[{'last_watched_at': at, 'movie': title(k[1])} for k, at in rows if k[0] == 'movie'], seasons=[],
+		                 shows=[{'last_watched_at': at, 'show': title(i)} for i, at in shows.items()],
+		                 episodes=[{'last_watched_at': at, 'episode': {'season': k[2], 'number': k[3], 'show': title(k[1])}} for k, at in rows if k[0] != 'movie'])
+
+	def _get_sync_journal(self, query, body):
+		if query.get('since') and query.get('cursor'):
+			return 400, {'error': 'since and cursor'}
+		if query.get('since') and time.time() - 30 * 86400 > _epoch(query['since']):
+			return 200, {'requires_full_sync': True, 'reason': 'sync_window_expired'}
+		rows = sorted(((at, k, status, value) for k, (status, at, value) in self.journal.items() if at > query.get('since', '')), key=str)
+		rows, page = self._pages(rows, query, 'pagination')
+		return 200, dict(page, server_time=self.now(), journal=[dict(
+			{'category': 'watched', 'item_type': k[0], 'ids': {'tmdb': k[1]}, 'status': status, 'action_at': at, 'value_at': value},
+			**({'season': k[2], 'episode': k[3]} if len(k) > 2 else {})) for at, k, status, value in rows])
+
+	def _get_sync_playback(self, query, body):
+		out = []
+		for i, (k, (percent, at)) in enumerate(self.paused.items()):
+			row = {'id': i + 1, 'progress': percent, 'paused_at': at, 'runtime': 80 + _n(k[1]) % 60 if k[0] == 'movie' else 45, 'type': k[0], 'movie': None, 'show': None, 'episode': None}
+			title = {'title': 'Test title %d' % _n(k[1]), 'ids': {'tmdb': k[1]}}
+			if k[0] == 'movie':
+				row['movie'] = title
+			else:
+				row.update(show=title, episode={'season': k[2], 'number': k[3], 'title': 'Episode name'})
+			out.append(row)
+		return 200, out
+
+	def _get_upnext(self, query, body):
+		last = {}
+		for k, at in self.watched.items():
+			if k[0] == 'episode':
+				last[k[1]] = max(at, last.get(k[1], ''))
+		items, today = [], time.strftime('%Y-%m-%d')
+		for show, at in sorted(last.items(), key=lambda r: r[1], reverse=True):
+			for s in _show(show)['seasons']:
+				ep = next((e for e in range(1, s['episode_count'] + 1) if s['season_number'] and ('episode', show, s['season_number'], e) not in self.watched
+				           and _episode(show, s['season_number'], e)['air_date'] <= today), None)
+				if ep:
+					items.append({'show': {'title': 'Test title %d' % _n(show), 'ids': {'tmdb': show}}, 'last_watched_at': at,
+					              'next_episode': {'season': s['season_number'], 'episode': ep, 'title': 'Episode name', 'runtime': 45}})
+					break
+		return 200, {'items': items[:int(query.get('limit') or 20)]}
+
+	def _get_watchlist_items(self, query, body):
+		out = {'movies': [], 'shows': []}
+		for (media, i), at in self.watchlist.items():
+			out[media + 's'].append({'id': i, 'title': 'Test title %d' % _n(i), 'watchlisted_at': at, 'ids': {'tmdb': i}})
+		return 200, out
+
+	def _titles(self, body):
+		"""[(title, when)] in a body of /sync/watched, and how many of them aren't known."""
+		found = []
+		for m in body.get('movies') or []:
+			found.append((('movie', m['ids']['tmdb']), m.get('watched_at')))
+		for s in body.get('shows') or []:
+			for season in s.get('seasons') or []:
+				found += [(('episode', s['ids']['tmdb'], season['number'], e['number']), e.get('watched_at')) for e in season['episodes']]
+		known = [f for f in found if f[0][1] not in self.unknown]
+		return known, len(found) - len(known)
+
+	def _post_sync_watched(self, query, body):
+		known, lost = self._titles(body)
+		for title, when in known:
+			if when or title not in self.watched:
+				self.mark(title, when)
+		return 200, {'updated': {'movies': len(known)}, 'not_found': {'movies': lost}}
+
+	def _post_sync_watched_remove(self, query, body):
+		known, lost = self._titles(body)
+		for title, _ in known:
+			self.mark(title, removed=True)
+		return 200, {'deleted': {'movies': len(known)}, 'not_found': {'movies': lost}}
+
+	def _post_scrobble_pause(self, query, body):
+		if body.get('movie'):
+			title = ('movie', body['movie']['ids']['tmdb'])
+		else:
+			show = body['show']
+			title = ('episode', show['ids']['tmdb'], show['season']['number'], show['season']['episode']['number'])
+		if title[1] in self.unknown:
+			return 404, {'error': 'not found'}
+		self.pause(title, body['progress'])
+		return 200, {'action': 'pause', 'progress': body['progress']}
+
+	def _post_watchlist_items_add(self, query, body, add=True):
+		for name in ('movies', 'shows'):
+			for i in body.get(name) or []:
+				self.want(name[:-1], i['tmdb'], add)
+		return 200, {'added' if add else 'removed': {'movies': 1}}
+
+	def _post_watchlist_items_remove(self, query, body):
+		return self._post_watchlist_items_add(query, body, False)
+
+
+def _epoch(when):
+	return calendar.timegm(time.strptime(when[:19], '%Y-%m-%dT%H:%M:%S'))
+
+
 def mdblist(path, query):
 	p = path.strip('/').split('/')
 	if p[0] == 'lists' and len(p) == 3:
@@ -192,7 +371,20 @@ class _Handler(BaseHTTPRequestHandler):
 		if 'None' in self.path:
 			self.server.failed.append('asked for ' + self.path)
 		found = tmdb(url.path[2:], query) if url.path.startswith('/3/') else mdblist(url.path[4:], query) if url.path.startswith('/mdb/') else None
+		if found is None and self.server.account and url.path.startswith('/mdb/'):
+			status, found = self.server.account.answer('GET', url.path[4:], query, None)
+			return self.answer(status, json.dumps(found).encode(), 'application/json')
 		self.answer(200 if found is not None else 404, json.dumps(found or {}).encode(), 'application/json')
+
+	def do_POST(self):
+		url = urlsplit(self.path)
+		body = self.rfile.read(int(self.headers.get('Content-Length') or 0))
+		self.server.asked.append('POST ' + self.path)
+		time.sleep(self.server.delay)
+		status, found = 404, {}
+		if self.server.account and url.path.startswith('/mdb/'):
+			status, found = self.server.account.answer('POST', url.path[4:], dict(parse_qsl(url.query)), json.loads(body))
+		self.answer(status, json.dumps(found).encode(), 'application/json')
 
 	def answer(self, status, body, kind):
 		self.send_response(status)
@@ -219,6 +411,7 @@ def serve(pictures, delay=0.05):
 	server.failed = []  # what went wrong in here; Kodi also drops connections when it closes
 	server.handle_error = lambda *_: server.failed.append(traceback.format_exc())
 	server.pictures, server.delay, server.asked, server.connections, server.port = pictures, delay, [], 0, server.server_address[1]
+	server.account = None
 	server.close = lambda: (server.shutdown(), server.server_close())
 	threading.Thread(target=server.serve_forever, daemon=True).start()
 	return server

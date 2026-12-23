@@ -669,7 +669,7 @@ def remember(play):
 
 def resume_point(job):
 	"""(percent, seconds or 0) where the last play of this title stopped; (0, 0) if not started or watched.
-	Lumen's own record from the last stop first, then POV's progress records, then Continue Watching."""
+	What the last stop on this device left first (to the second), then resume_percent."""
 	try:
 		with open(RESUME_FILE) as f:
 			mine = json.load(f).get(job['id'])
@@ -681,9 +681,11 @@ def resume_point(job):
 
 
 def resume_percent(job):
-	"""How far into this title the last play got (0 if not started or already watched): POV's progress records,
-	then Lumen's Continue Watching entry (updated first after a stop, see tracking.confirm)."""
-	from lumen import show
+	"""How far into this title the last play got (0 if not started or already watched): Lumen's history; without it POV's progress
+	records, then the Continue Watching entry."""
+	from lumen import history, show
+	if history.leads():
+		return history.stopped_at(history.key(job['media'], job['tmdb_id'], job.get('season'), job.get('episode')))
 	if job['media'] == 'episode':
 		watched, progress = show._history(job['tmdb_id'])
 		key = (int(job['season']), int(job['episode']))
@@ -845,7 +847,7 @@ def _season_summary(jobs):
 
 
 def watched(jobs=None):
-	"""{job id: watched epoch} for the downloads (jobs; all of them unless given) POV's records say were watched."""
+	"""{job id: watched epoch} for the downloads (jobs; all of them unless given) you watched."""
 	from lumen import show
 	ids = {str(j['tmdb_id']) for j in (status().get('jobs', []) if jobs is None else jobs) if j.get('tmdb_id')}
 	marks = show.watched_all(ids) if ids else {}
@@ -874,7 +876,7 @@ def _episodes(tmdb_id, season):
 
 def item_label(job, hold=None, seen=False):
 	"""The Downloads page's status line for one download (the running one is replaced live by the skin); seen: a
-	finished download POV's records say was watched ('Watched  ·  3.4 GB  ·  Subtitles: …')."""
+	finished download you watched ('Watched  ·  3.4 GB  ·  Subtitles: …')."""
 	status_ = job['status']
 	size = int(job.get('size') or 0)
 	if status_ == 'done':

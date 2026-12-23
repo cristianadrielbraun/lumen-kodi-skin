@@ -152,27 +152,47 @@ def refresh_now():
 
 
 def mdblist_signin():
-	"""Lumen settings > Rows > MDBList account: sign in on this device (signin.py), or out. On a sign-in the rows are fetched at once
-	instead of at the next refresh. Signed out, Lumen goes back to POV's sign-in, if there is one."""
-	from lumen import account, signin
+	"""Lumen settings > Rows > MDBList account: sign in on this device (signin.py), or out. On a sign-in Lumen's history is filled
+	(history.py) and the rows are fetched at once, instead of at the next refresh; signed out, what came from the account goes."""
+	from lumen import account, history, signin
 	if account.signed_in():
 		who = account.name()
 		text = t('Signed in as %s.') % who if who else t('Signed in')
 		if not dialog.yesno(t('MDBList account'), text, nolabel=t('Back'), yeslabel=t('Sign out')):
 			return
+		if history.waiting() and not history.send() and not dialog.yesno(
+				t('Sign out'), t('MDBList has not been told all you watched yet, and cannot be reached now. That would be lost.'),
+				nolabel=t('Back'), yeslabel=t('Sign out')):
+			return
 		account.end()
-		token = refresh.tokens()[0]
-		refresh.publish_account(token)
+		history.forget()
+		refresh.forget_account()
+		refresh.publish_account('')
 		refresh.publish_quota()
-		notify(t("Signed out. Lumen uses POV's MDBList sign-in now") if token else t('Signed out of MDBList'))
+		notify(t('Signed out of MDBList'))
 		return
 	done, error = signin.run()
 	if done:
-		refresh.publish_account(refresh.tokens()[0])
-		notify(t('Signed in to MDBList. Fetching your rows'))
-		refresh_now()
+		_signed_in()
 	elif error:
 		warn(t('Not signed in'), t('MDBList did not approve it.') if error == 'access_denied' else t('MDBList answered: %s') % error)
+
+
+def _signed_in():
+	from lumen import history, tracking
+	refresh.publish_account(refresh.tokens()[0])
+	notify(t('Signed in to MDBList. Fetching your rows'))
+	own = history.pov_keeps()  # POV has kept its own list until now
+	try:
+		history.need(0)
+		history.pov_provider()
+		new, halfway = tracking.missing() if own else ({}, [])
+		if (new or halfway) and dialog.yesno(t('MDBList account'), t(
+				'POV recorded titles on this device that MDBList does not have: %d watched, %d stopped halfway. Add them?') % (len(new), len(halfway)), nolabel=t('No'), yeslabel=t('Add')):
+			tracking.bring(new, halfway)
+	except Exception as e:  # the service fills it
+		refresh.log('history not filled: %s' % e, xbmc.LOGWARNING)
+	refresh_now()
 
 
 def tmdb_key():
@@ -207,14 +227,16 @@ def tmdb_key():
 
 def send_history():
 	"""Send MDBList what POV recorded only locally (plays whose upload failed, older local history)."""
-	from lumen import sources, tracking
-	token = refresh.tokens()[0]
-	if not token:
+	from lumen import history, sources, tracking
+	if not refresh.tokens()[0]:
 		notify(t('Sign in to MDBList first, in Lumen settings > Rows'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
-		watched, progress = tracking.backfill(token, refresh.log)
+		history.sync(0)
+		new, halfway = tracking.missing()
+		tracking.bring(new, halfway)
+		sent = history.send()
 		refresh.refresh(refresh.personal_keys())
 	except sources.RateLimited as e:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
@@ -223,14 +245,14 @@ def send_history():
 		return
 	except Exception as e:
 		import traceback
-		refresh.log('backfill failed: %s\n%s' % (e, traceback.format_exc()), xbmc.LOGWARNING)
-		watched = None
+		refresh.log('POV history not brought in: %s\n%s' % (e, traceback.format_exc()), xbmc.LOGWARNING)
+		sent = False
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-	if watched is None:
+	if not sent:
 		notify(t('Could not reach MDBList'))
-	elif watched or progress:
-		notify(t('Sent %d watched and %d in progress') % (watched, progress))
+	elif new or halfway:
+		notify(t('Sent %d watched and %d in progress') % (len(new), len(halfway)))
 	else:
 		notify(t('Nothing missing on MDBList'))
 

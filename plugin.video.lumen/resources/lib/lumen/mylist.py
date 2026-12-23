@@ -1,12 +1,12 @@
-"""My List: the MDBList watchlist (the same one POV shows), added to / removed from the movie and show pages.
+"""My List: the MDBList watchlist, added to / removed from the movie and show pages.
 
-Whether a title is in the list is read from the My List rows on disk (no network when a page opens); the
-toggle asks MDBList, then rebuilds those rows so Home shows the change straight away.
+Which titles are in it is kept with the rest of what comes from the account (history.py): a page that opens asks nobody, and a change
+shows at once and is told to MDBList behind it.
 """
 import xbmc
 import xbmcgui
 
-from lumen import refresh, sources
+from lumen import history, refresh, sources
 from lumen.lang import t
 
 PROPERTY = {'movie': 'lumen.movie.inlist', 'tv': 'lumen.show.inlist'}
@@ -17,12 +17,7 @@ def _keys(media):
 
 
 def contains(media, tmdb_id):
-	"""From the My List row on disk; None when there is no such row (unknown)."""
-	keys = _keys(media)
-	if not keys:
-		return None
-	data = refresh.store().read_widget(keys[0]) or {}
-	return any(str(i['meta']['tmdb_id']) == str(tmdb_id) for i in data.get('items') or [])
+	return bool(history.in_mylist(media, tmdb_id))
 
 
 def publish(media, tmdb_id):
@@ -38,16 +33,11 @@ def toggle(params):
 	if not token:
 		xbmcgui.Dialog().notification('Lumen', t('Sign in to MDBList first, in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
-	home = xbmcgui.Window(10000)
-	kind = 'movies' if media == 'movie' else 'shows'
 	try:
-		inside = contains(media, tmdb_id)
-		if inside is None:  # no My List row: ask MDBList
-			listed = sources.mdblist_call(token, '/watchlist/items?limit=500').get(kind) or []
-			inside = any(str(r.get('id') or (r.get('ids') or {}).get('tmdb')) == str(tmdb_id) for r in listed)
-		body = {kind: [{'tmdb': int(tmdb_id)}]}
-		result = sources.mdblist_call(token, '/watchlist/items/%s' % ('remove' if inside else 'add'), body)
-		changed = sum(((result or {}).get('removed' if inside else 'added') or {}).values())
+		history.need(sources.RESERVE_USER)
+		inside = history.in_mylist(media, tmdb_id)
+		now = not (int(tmdb_id) in history.mylist(refresh.fetcher({}).mdblist, media) if inside is None else inside)
+		history.listed(media, tmdb_id, now)
 	except sources.RateLimited as e:
 		xbmcgui.Dialog().notification('Lumen', t('Not now: %s') % e, xbmcgui.NOTIFICATION_WARNING, 4000)
 		return
@@ -55,10 +45,7 @@ def toggle(params):
 		refresh.log('My List change failed: %s' % e, xbmc.LOGWARNING)
 		xbmcgui.Dialog().notification('Lumen', t('Could not reach MDBList'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
-	now = not inside
-	home.setProperty(PROPERTY[media], '1' if now else '')
-	if not changed and not inside:
-		refresh.log('MDBList did not add %s %s: %s' % (media, tmdb_id, result), xbmc.LOGWARNING)
+	xbmcgui.Window(10000).setProperty(PROPERTY[media], '1' if now else '')
 	xbmcgui.Dialog().notification('Lumen', t('Added to My List') if now else t('Removed from My List'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	try:
 		refresh.refresh(_keys(media))

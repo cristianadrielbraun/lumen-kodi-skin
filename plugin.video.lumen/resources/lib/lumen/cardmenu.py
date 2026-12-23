@@ -5,7 +5,7 @@ The skin does most of it: a card's click (Includes_Lumen.xml, L_RowClick) copies
 the info pages use (lumen.movie.* / lumen.show.* / lumen.ep.*), then opens an info page, plays, or opens the menu.
 Here:
   - state(): what the menu needs that the card doesn't carry (My List, watched, download, a show's next episode),
-    read from disk and POV's database like the info pages do, then lumen.card.loaded = lumen.card.key.
+    read from disk like the info pages do, then lumen.card.loaded = lumen.card.key.
   - play_show(): Play on a show card: the episode the show page's Play would offer (show.next_up).
   - play_start(): Play from the beginning, past POV's "Resume from…?" (the lumen.resume hand-off of buffering.py,
     read by the POV patch, at 0 %) or a download's question.

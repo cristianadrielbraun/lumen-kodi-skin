@@ -1109,13 +1109,13 @@ msgstr "Cuenta de MDBList"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31908"
-msgid "Most rows come from your MDBList lists. OK shows a code to scan with your phone, or to enter on mdblist.com. Until you sign in here, Lumen uses POV's MDBList sign-in, if there is one."
-msgstr "Casi todas las filas salen de tus listas de MDBList. OK muestra un código para escanear con el teléfono o escribir en mdblist.com. Mientras no inicies sesión aquí, Lumen usa la de POV, si la hay."
+msgid "Most rows come from your MDBList lists, and what you watch is kept there. OK shows a code to scan with your phone, or to enter on mdblist.com."
+msgstr "Casi todas las filas salen de tus listas de MDBList, y ahí se guarda lo que ves. OK muestra un código para escanear con el teléfono o escribir en mdblist.com."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31909"
-msgid "Signed in through POV"
-msgstr "Con la sesión de POV"
+msgid "Signed in"
+msgstr "Sesión iniciada"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31960"
@@ -1149,8 +1149,8 @@ msgstr "Uso de MDBList"
 
 #: /xml/SkinSettings.xml
 msgctxt "#31852"
-msgid "Calls to MDBList today, Lumen's and POV's together: your account's daily allowance is shared by every app that uses it (1,000 on the free plan), and Lumen leaves part of it for POV. OK checks again now."
-msgstr "Llamadas a MDBList hoy, de Lumen y de POV juntas: el cupo diario de tu cuenta lo comparten todas las apps que la usan (1.000 en el plan gratuito), y Lumen deja una parte para POV. OK vuelve a consultarlo."
+msgid "Calls to MDBList today: your account's daily allowance is shared by every app that uses it (1,000 on the free plan). Lumen keeps the last ones for what you watch. OK checks again now."
+msgstr "Llamadas a MDBList hoy: el cupo diario de tu cuenta lo comparten todas las apps que la usan (1.000 en el plan gratuito). Lumen guarda las últimas para lo que ves. OK vuelve a consultarlo."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31853"

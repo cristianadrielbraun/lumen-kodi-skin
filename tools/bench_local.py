@@ -50,7 +50,9 @@ POV = '''<?xml version="1.0" encoding="UTF-8"?>
 	<extension point="xbmc.addon.metadata"><summary lang="en_GB">Nothing</summary><platform>all</platform></extension>
 </addon>
 '''
-POV_SETTINGS = '<settings><setting id="mdblist.token" type="text" default="test" /><setting id="tmdb_read_token" type="text" default="test" /></settings>\n'
+# mdblist.token: what trees before 0.12 sign in to MDBList with
+POV_SETTINGS = '<settings>%s</settings>\n' % ''.join('<setting id="%s" type="text" default="%s" />' % kv for kv in (
+	('mdblist.token', 'test'), ('tmdb_read_token', 'test'), ('watched_indicators', '2')))
 
 
 def pictures(folder):
@@ -134,6 +136,24 @@ def lumen_data(profile, pics):
 	dump([title(1200 + k, 'movie', pics) for k in range(20)], 'tmdb', 'genre_row_movie_18.json')
 
 
+def signed_in(profile):
+	"""Sign Lumen in to MDBList (lumen/account.py), and what the account there has: Continue Watching as in lumen_data, and a history."""
+	account, ago = fake_tmdb.Account(), lambda s: time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - s))
+	for i in range(CONTINUE):
+		show = ('episode', 902000 + i, 2, i + 1)
+		account.pause(('movie', 902000 + i), 10 + 9 * i, ago(60 * i + 60))
+		if i % 2:
+			account.watched[show[:3] + (min(i, 4),)] = ago(60 * i + 60)  # the next one is on air
+		else:
+			account.pause(show, 10 + 9 * i, ago(60 * i + 60))
+	for n in range(1800):  # titles of no row here
+		account.watched[('movie', 910000 + n) if n < 300 else ('episode', 912000 + n % 50, 1, 1 + n // 50)] = ago(86400 * 9 + 3000 * n)
+	now = int(time.time())
+	with open(os.path.join(profile, 'mdblist.json'), 'w') as f:
+		json.dump({'token': 'test', 'refresh': 'test', 'name': account.name, 'at': now, 'expires': now + 30 * 86400}, f)
+	return account
+
+
 def advanced(userdata, port, more='<loglevel>0</loglevel>'):
 	"""advancedsettings.xml: Kodi's remote control server on a port of its own (its usual one, 9090, is taken on many machines)."""
 	with open(os.path.join(userdata, 'advancedsettings.xml'), 'w') as f:
@@ -162,7 +182,10 @@ def make_profile(k, tree, pics, events, lite, server=None):
 	                                 '\t<setting id="audiooutput.streamsilence">0</setting>\n</settings>' % events)
 	open(path, 'w').write(text)
 	advanced(userdata, k.port)
-	lumen_data(os.path.join(userdata, 'addon_data', 'plugin.video.lumen'), pics)
+	profile = os.path.join(userdata, 'addon_data', 'plugin.video.lumen')
+	lumen_data(profile, pics)
+	if server:
+		server.account = signed_in(profile)
 	data = os.path.join(userdata, 'addon_data', 'skin.lumen')
 	os.makedirs(data)
 	settings = {'lumen_precheck_off': 'true'}

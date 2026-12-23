@@ -72,7 +72,7 @@ def skin_bool(name):
 
 
 # Everything Lumen reads of POV's settings.
-POV_SETTINGS = ('watched_indicators', 'mdblist.token', 'mdblist.expires', 'tmdb_read_token', 'skip_intro.enable')
+POV_SETTINGS = ('watched_indicators', 'tmdb_read_token', 'skip_intro.enable')
 _pov = (None, {})  # their values, and the time and size of POV's settings file then
 
 
