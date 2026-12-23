@@ -9,61 +9,21 @@
 			<top>0</top>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			<texture>lumen/glow_page.png</texture>
 		</control>
-		<control type="group">
-			<visible>!Control.HasFocus(2)</visible>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture background="true">lumen/settings/profiles_art.png</texture>
-			</control>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
-			</control>
-		</control>
-		<control type="group">
-			<left>1464</left>
-			<top>100</top>
-			<width>416</width>
-			<height>416</height>
-			<visible>Control.HasFocus(2)</visible>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>416</width>
-				<height>416</height>
-				<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_Face2]</texture>
-				<include content="L_FadeTime">
-					<param name="time" value="200" />
-				</include>
-				<visible>String.IsEmpty(Container(2).ListItem.Icon) | String.StartsWith(Container(2).ListItem.Icon,default)</visible>
-			</control>
-			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>416</width>
-				<height>416</height>
-				<texture background="true" diffuse="lumen/mask_square.png">$INFO[Container(2).ListItem.Icon]</texture>
-				<aspectratio>scale</aspectratio>
-				<include content="L_FadeTime">
-					<param name="time" value="200" />
-				</include>
-				<visible>![String.IsEmpty(Container(2).ListItem.Icon) | String.StartsWith(Container(2).ListItem.Icon,default)]</visible>
-			</control>
+		<control type="image">
+			<left>1240</left>
+			<top>21</top>
+			<width>560</width>
+			<height>560</height>
+			<texture background="true">lumen/settings/profiles_art.png</texture>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(2) + !String.IsEqual(Container(2).ListItem.Label,$LOCALIZE[20058])</visible>
 			<control type="label">
 				<left>40</left>
-				<top>204</top>
-				<width>1240</width>
+				<top>114</top>
+				<width>1160</width>
 				<height>96</height>
 				<font>L_Title</font>
 				<textcolor>lumen_text</textcolor>
@@ -73,18 +33,18 @@
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>314</top>
-				<width>1240</width>
+				<top>218</top>
+				<width>1160</width>
 				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
+				<font>L_Menu</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
 				<label>$VAR[L_ProfileNow]$VAR[L_ProfileLock]</label>
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>362</top>
+				<top>266</top>
 				<width>900</width>
 				<height>76</height>
 				<font>L_Plot</font>
@@ -97,8 +57,8 @@
 			<visible>Control.HasFocus(2) + String.IsEqual(Container(2).ListItem.Label,$LOCALIZE[20058])</visible>
 			<control type="label">
 				<left>40</left>
-				<top>204</top>
-				<width>1240</width>
+				<top>114</top>
+				<width>1160</width>
 				<height>96</height>
 				<font>L_Title</font>
 				<textcolor>lumen_text</textcolor>
@@ -108,7 +68,7 @@
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>314</top>
+				<top>218</top>
 				<width>900</width>
 				<height>76</height>
 				<font>L_Plot</font>
@@ -121,8 +81,8 @@
 			<visible>Control.HasFocus(4)</visible>
 			<control type="label">
 				<left>40</left>
-				<top>204</top>
-				<width>1240</width>
+				<top>114</top>
+				<width>1160</width>
 				<height>96</height>
 				<font>L_Title</font>
 				<textcolor>lumen_text</textcolor>
@@ -132,18 +92,18 @@
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>314</top>
-				<width>1240</width>
+				<top>218</top>
+				<width>1160</width>
 				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
+				<font>L_Menu</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
 				<label>$VAR[L_AsksWho]</label>
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>362</top>
+				<top>266</top>
 				<width>900</width>
 				<height>76</height>
 				<font>L_Plot</font>
@@ -156,8 +116,8 @@
 			<visible>Control.HasFocus(5)</visible>
 			<control type="label">
 				<left>40</left>
-				<top>204</top>
-				<width>1240</width>
+				<top>114</top>
+				<width>1160</width>
 				<height>96</height>
 				<font>L_Title</font>
 				<textcolor>lumen_text</textcolor>
@@ -167,18 +127,18 @@
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>314</top>
-				<width>1240</width>
+				<top>218</top>
+				<width>1160</width>
 				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
+				<font>L_Menu</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
 				<label>$INFO[System.ProfileAutoLogin]</label>
 			</control>
 			<control type="label">
 				<left>40</left>
-				<top>362</top>
+				<top>266</top>
 				<width>900</width>
 				<height>76</height>
 				<font>L_Plot</font>
@@ -213,7 +173,7 @@
 		</control>
 		<control type="label">
 			<left>40</left>
-			<top>520</top>
+			<top>420</top>
 			<width>900</width>
 			<height>40</height>
 			<font>L_Header</font>
@@ -223,17 +183,17 @@
 			<label>$LOCALIZE[31115]</label>
 		</control>
 		<control type="list" id="2">
-			<left>20</left>
-			<top>560</top>
-			<width>1900</width>
-			<height>360</height>
+			<left>30</left>
+			<top>472</top>
+			<width>1890</width>
+			<height>372</height>
 			<orientation>horizontal</orientation>
 			<include content="L_Scroll">
 				<param name="time" value="200" />
 			</include>
 			<onup>2</onup>
 			<ondown>9000</ondown>
-			<itemlayout width="272" height="360">
+			<itemlayout width="304" height="372">
 				<control type="group">
 					<left>20</left>
 					<top>20</top>
@@ -244,52 +204,76 @@
 						<top>0</top>
 						<width>240</width>
 						<height>240</height>
-						<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_Face]</texture>
-						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)</visible>
+						<texture colordiffuse="$VAR[L_FaceDisc]">lumen/mask_face.png</texture>
 					</control>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
 						<width>240</width>
 						<height>240</height>
-						<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$INFO[ListItem.Icon]</texture>
-						<aspectratio>scale</aspectratio>
-						<visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]</visible>
+						<texture background="true" diffuse="lumen/mask_face.png" colordiffuse="D0FFFFFF">$VAR[L_FacePicture]</texture>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>240</width>
+						<height>240</height>
+						<font>L_Initial</font>
+						<textcolor>CCFFFFFF</textcolor>
+						<selectedcolor>CCFFFFFF</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$VAR[L_FaceInitial]</label>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>240</width>
+						<height>240</height>
+						<texture colordiffuse="38FFFFFF">$VAR[L_FaceNew]</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>84</top>
+						<width>72</width>
+						<height>72</height>
+						<texture colordiffuse="CCFFFFFF">$VAR[L_FacePlus]</texture>
 					</control>
 				</control>
 				<control type="label">
-					<left>20</left>
-					<top>278</top>
-					<width>240</width>
-					<height>36</height>
-					<font>L_Meta</font>
-					<textcolor>D0FFFFFF</textcolor>
-					<selectedcolor>D0FFFFFF</selectedcolor>
+					<left>0</left>
+					<top>286</top>
+					<width>280</width>
+					<height>40</height>
+					<font>L_MenuFocus</font>
+					<textcolor>C8FFFFFF</textcolor>
+					<selectedcolor>C8FFFFFF</selectedcolor>
+					<align>center</align>
 					<aligny>center</aligny>
 					<label>$VAR[L_ProfileName]</label>
 					<scroll>false</scroll>
 				</control>
 				<control type="label">
-					<left>20</left>
-					<top>312</top>
-					<width>240</width>
+					<left>0</left>
+					<top>326</top>
+					<width>280</width>
 					<height>32</height>
 					<font>L_Small</font>
 					<textcolor>lumen_text_dim</textcolor>
 					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>center</align>
 					<aligny>center</aligny>
 					<label>$VAR[L_ProfileUnder]</label>
 				</control>
 			</itemlayout>
-			<focusedlayout width="272" height="360">
+			<focusedlayout width="304" height="372">
 				<control type="group">
-					<animation type="Conditional" condition="!Control.HasFocus(2)" reversible="false">
-						<effect type="fade" start="100" end="82" time="1" />
-					</animation>
+					<visible>Control.HasFocus(2)</visible>
 					<control type="group">
 						<include content="L_CardFocus">
 							<param name="id" value="2" />
-							<param name="zoom" value="105" />
+							<param name="zoom" value="103" />
 							<param name="center" value="140,140" />
 						</include>
 						<control type="group">
@@ -302,103 +286,175 @@
 								<top>0</top>
 								<width>240</width>
 								<height>240</height>
-								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$VAR[L_Face]</texture>
-								<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)</visible>
+								<texture colordiffuse="$VAR[L_FaceDiscOn]">lumen/mask_face.png</texture>
 							</control>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
 								<width>240</width>
 								<height>240</height>
-								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture>
-								<aspectratio>scale</aspectratio>
-								<visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]</visible>
+								<texture background="true" diffuse="lumen/mask_face.png">$VAR[L_FacePicture]</texture>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+							</control>
+							<control type="label">
+								<left>0</left>
+								<top>0</top>
+								<width>240</width>
+								<height>240</height>
+								<font>L_Initial</font>
+								<textcolor>FF141418</textcolor>
+								<selectedcolor>FF141418</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$VAR[L_FaceInitial]</label>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>240</width>
+								<height>240</height>
+								<texture colordiffuse="FFFFFFFF">$VAR[L_FaceNew]</texture>
+							</control>
+							<control type="image">
+								<left>84</left>
+								<top>84</top>
+								<width>72</width>
+								<height>72</height>
+								<texture colordiffuse="FFFFFFFF">$VAR[L_FacePlus]</texture>
 							</control>
 						</control>
 						<include content="L_FocusRing">
 							<param name="id" value="2" />
 							<param name="w" value="260" />
 							<param name="h" value="260" />
-							<param name="texture" value="ring_square.png" />
+							<param name="texture" value="ring_face.png" />
 						</include>
 					</control>
 					<control type="label">
-						<left>20</left>
-						<top>278</top>
-						<width>240</width>
-						<height>36</height>
-						<font>L_Meta</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<selectedcolor>FFFFFFFF</selectedcolor>
+						<left>0</left>
+						<top>286</top>
+						<width>280</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<align>center</align>
 						<aligny>center</aligny>
 						<label>$VAR[L_ProfileName]</label>
 						<scroll>false</scroll>
 					</control>
 					<control type="label">
-						<left>20</left>
-						<top>312</top>
-						<width>240</width>
+						<left>0</left>
+						<top>326</top>
+						<width>280</width>
 						<height>32</height>
 						<font>L_Small</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$VAR[L_ProfileUnder]</label>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Control.HasFocus(2)</visible>
+					<control type="group">
+						<left>20</left>
+						<top>20</top>
+						<width>240</width>
+						<height>240</height>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="$VAR[L_FaceDisc]">lumen/mask_face.png</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>240</width>
+							<height>240</height>
+							<texture background="true" diffuse="lumen/mask_face.png" colordiffuse="D0FFFFFF">$VAR[L_FacePicture]</texture>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>0</top>
+							<width>240</width>
+							<height>240</height>
+							<font>L_Initial</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<selectedcolor>CCFFFFFF</selectedcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$VAR[L_FaceInitial]</label>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="38FFFFFF">$VAR[L_FaceNew]</texture>
+						</control>
+						<control type="image">
+							<left>84</left>
+							<top>84</top>
+							<width>72</width>
+							<height>72</height>
+							<texture colordiffuse="CCFFFFFF">$VAR[L_FacePlus]</texture>
+						</control>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>286</top>
+						<width>280</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>C8FFFFFF</textcolor>
+						<selectedcolor>C8FFFFFF</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$VAR[L_ProfileName]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>326</top>
+						<width>280</width>
+						<height>32</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>center</align>
 						<aligny>center</aligny>
 						<label>$VAR[L_ProfileUnder]</label>
 					</control>
 				</control>
 			</focusedlayout>
 		</control>
-		<control type="label">
-			<left>40</left>
-			<top>936</top>
-			<width>900</width>
-			<height>40</height>
-			<font>L_Header</font>
-			<textcolor>lumen_text</textcolor>
-			<selectedcolor>lumen_text</selectedcolor>
-			<aligny>center</aligny>
-			<label>$LOCALIZE[31116]</label>
-		</control>
 		<control type="grouplist" id="9000">
 			<left>40</left>
-			<top>996</top>
-			<width>1840</width>
-			<height>64</height>
-			<orientation>horizontal</orientation>
-			<itemgap>16</itemgap>
+			<top>866</top>
+			<width>1240</width>
+			<height>160</height>
+			<itemgap>4</itemgap>
 			<usecontrolcoords>true</usecontrolcoords>
 			<onup>2</onup>
 			<ondown>9000</ondown>
-			<control type="togglebutton" id="4">
-				<width min="140">auto</width>
-				<height>64</height>
-				<font>L_MenuFocus</font>
-				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32,0,64,0" colordiffuse="lumen_focus">lumen/pill_check_fo.png</alttexturefocus>
-				<alttexturenofocus border="32,0,64,0">lumen/pill_check_sel.png</alttexturenofocus>
-				<altlabel>$LOCALIZE[31117][COLOR 00FFFFFF]___[/COLOR]</altlabel>
+			<control type="radiobutton" id="4">
+				<include content="L_SettingToggle">
+					<param name="width" value="1240" />
+					<param name="switchx" value="1132" />
+				</include>
 				<label>$LOCALIZE[31117]</label>
 			</control>
 			<control type="button" id="5">
-				<width min="140">auto</width>
-				<height>64</height>
-				<font>L_MenuFocus</font>
-				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-				<label>$LOCALIZE[31118]: $INFO[System.ProfileAutoLogin]</label>
+				<include content="L_SettingRow">
+					<param name="width" value="1240" />
+				</include>
+				<label>$LOCALIZE[31118]</label>
+				<label2>$INFO[System.ProfileAutoLogin]</label2>
 				<visible>!System.HasLoginScreen + Integer.IsGreater(System.ProfileCount,1)</visible>
 			</control>
 		</control>

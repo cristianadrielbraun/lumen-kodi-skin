@@ -31,7 +31,7 @@ SECTIONS = (('tabs', 'Tabs'), ('cards', 'Posters, cards and panels'), ('buttons'
 # shared by two sections needs a copy under its own name for one of them (make_textures.py: panel.png, list_pill.png)
 SECTION_OF = (
 	('tabs', ('lumen/bar_', 'lumen/pill_l.png', 'lumen/pill_r.png', 'lumen/gear_fo.png', 'lumen/tab_pill.png')),
-	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/shadow_', 'lumen/chip9',
+	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/ring_face', 'lumen/shadow_', 'lumen/chip9',
 	           'lumen/grad_rank', 'lumen/skel_line', 'lumen/prog/', 'lumen/subs_chip', 'lumen/card', 'lumen/panel.png',
 	           'lumen/disc132')),
 	('lists', ('lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),

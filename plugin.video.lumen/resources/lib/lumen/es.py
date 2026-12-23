@@ -740,4 +740,17 @@ ES = {
 	# ---- the System info page (thisdevice.py) ---------------------------------------------------------------------
 	'This device': 'Este equipo',
 	'%s free of %s': '%s libres de %s',
+	'%s of %s': '%s de %s',
+	'Cable': 'Cable',
+	'%d cores': '%d núcleos',
+	'One core': 'Un núcleo',
+	'Warm': 'Tibio',
+	'Hot': 'Caliente',
+	'Up %s': 'Encendido hace %s',
+	'Working lightly': 'Trabaja sin esfuerzo',
+	'Working': 'Trabajando',
+	'Working hard': 'Trabaja a pleno',
+	'%s, with %s free.': '%s, con %s libres.',
+	# ---- the file manager (openpages.py) ---------------------------------------------------------------------------
+	'%s free': '%s libres',
 }

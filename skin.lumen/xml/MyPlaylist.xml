@@ -15,7 +15,7 @@
 				<top>0</top>
 				<width>1920</width>
 				<height>1080</height>
-				<texture colordiffuse="lumen_page">lumen/white.png</texture>
+				<texture>lumen/glow_page.png</texture>
 			</control>
 			<control type="label" id="12">
 				<left>0</left>
@@ -382,14 +382,7 @@
 					<top>304</top>
 					<width>500</width>
 					<height>500</height>
-					<texture background="true">lumen/settings/playlist_art.png</texture>
-				</control>
-				<control type="image">
-					<left>1278</left>
-					<top>304</top>
-					<width>500</width>
-					<height>500</height>
-					<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
+					<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/playlist_art.png</texture>
 				</control>
 			</control>
 			<control type="group">

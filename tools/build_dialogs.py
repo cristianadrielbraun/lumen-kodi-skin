@@ -943,7 +943,7 @@ def source_vars():
 	        E('variable', E('value', ' ', condition='String.StartsWith(Control.GetLabel(412),thumb://) | String.StartsWith(Control.GetLabel(412),image://)'), E('value', '$INFO[Control.GetLabel(412)]'), name='L_BrowsedPath'),
 	        # a row of files: Kodi's way back out of a folder is called '..'
 	        # (without an icon when it is all there is: an empty list)
-	        E('variable', E('value', '$LOCALIZE[31149]', condition='String.IsEqual(ListItem.Label,..) + String.IsEmpty(ListItem.Icon)'), E('value', '$LOCALIZE[31111]', condition='String.IsEqual(ListItem.Label,..)'), E('value', '$INFO[ListItem.Label]'), name='L_FileName')]
+	        E('variable', E('value', '$LOCALIZE[31149]', condition='String.IsEqual(ListItem.Label,..) + String.IsEmpty(ListItem.Icon)'), E('value', '$LOCALIZE[31167]', condition='String.IsEqual(ListItem.Label,..)'), E('value', '$INFO[ListItem.Label]'), name='L_FileName')]
 
 
 # --- FileBrowser.xml -----------------------------------------------------------------------------------------------

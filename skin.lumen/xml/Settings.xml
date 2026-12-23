@@ -10,7 +10,7 @@
 			<top>0</top>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(9001)</visible>
@@ -19,17 +19,10 @@
 				<top>84</top>
 				<width>640</width>
 				<height>640</height>
-				<texture background="true">$INFO[Container(9001).ListItem.Property(art)]</texture>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9001).ListItem.Property(art)]</texture>
 				<include content="L_FadeTime">
 					<param name="time" value="200" />
 				</include>
-			</control>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -71,17 +64,10 @@
 				<top>84</top>
 				<width>640</width>
 				<height>640</height>
-				<texture background="true">$INFO[Container(9002).ListItem.Property(art)]</texture>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9002).ListItem.Property(art)]</texture>
 				<include content="L_FadeTime">
 					<param name="time" value="200" />
 				</include>
-			</control>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -123,17 +109,10 @@
 				<top>84</top>
 				<width>640</width>
 				<height>640</height>
-				<texture background="true">$INFO[Container(9003).ListItem.Property(art)]</texture>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9003).ListItem.Property(art)]</texture>
 				<include content="L_FadeTime">
 					<param name="time" value="200" />
 				</include>
-			</control>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
 			</control>
 			<control type="label">
 				<left>40</left>

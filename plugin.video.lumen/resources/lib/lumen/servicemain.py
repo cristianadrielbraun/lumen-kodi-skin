@@ -36,6 +36,7 @@ RETRY_AFTER = 30 * 60  # after a network error
 RETRY_ROWS = 120  # rows that could not be fetched (no network yet when Kodi started), then twice as long each time
 RETRY_TELL = 30  # what MDBList couldn't be told (history.send), then twice as long each time
 BACK = 5  # seconds before the place a video stopped at that it goes on from, as POV does
+PAGES = ('system_values', 'page_events', 'page_files')  # what a settings page asks for as it opens (NotifyAll): tell_page
 AFTER_STOP = 1.5  # seconds after a video before Continue Watching has it: the page under it comes back first
 AFTER_PLAYBACK = 20  # and before the other rows that follow what you watch are made again
 SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
@@ -345,7 +346,8 @@ class Service(xbmc.Monitor):
 		self.dl_signature = None
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.font = None  # Kodi's font set and the interface's size: the rows' plots are broken into lines for them (wrap.py)
-		self.dl_watcher = self.values_thread = self.system_thread = None
+		self.dl_watcher = self.values_thread = None
+		self.page_threads = {}  # what a page that is open has going on, by its message
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
 		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
@@ -616,8 +618,8 @@ class Service(xbmc.Monitor):
 			self.watch_downloads()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
 			self.show_kodi_values()
-		elif sender == 'plugin.video.lumen' and method.endswith('system_values'):
-			self.show_system_values()
+		elif sender == 'plugin.video.lumen' and method.endswith(PAGES):
+			self.tell_page(method.rpartition('.')[2])
 		elif sender == 'plugin.video.lumen' and method.endswith('addon_settings'):
 			try:
 				from lumen import kodivalues
@@ -640,19 +642,19 @@ class Service(xbmc.Monitor):
 		self.values_thread = threading.Thread(target=ask, name='lumen-kodi-values', daemon=True)
 		self.values_thread.start()
 
-	def show_system_values(self):
-		"""What Kodi doesn't tell a skin about the device, for the System info page (lumen/thisdevice.py). On a thread: a disk
+	def tell_page(self, page):
+		"""What Kodi doesn't tell a skin, for a page that has just opened and for as long as it is open. On a thread of its own: a disk
 		that was asleep takes seconds to say how full it is."""
-		if self.system_thread and self.system_thread.is_alive():
+		if page in self.page_threads and self.page_threads[page].is_alive():
 			return
-		def ask():
-			from lumen import thisdevice
+		def tell():
+			from lumen import openpages, thisdevice
 			try:
-				thisdevice.show()
-			except Exception as e:  # the page keeps Kodi's lines
-				refresh.log('The device not read: %s' % e, xbmc.LOGWARNING)
-		self.system_thread = threading.Thread(target=ask, name='lumen-this-device', daemon=True)
-		self.system_thread.start()
+				{'system_values': thisdevice.show, 'page_events': openpages.events, 'page_files': openpages.files}[page](self.pause)
+			except Exception as e:  # the page does without
+				refresh.log('%s not told: %s' % (page, e), xbmc.LOGWARNING)
+		self.page_threads[page] = threading.Thread(target=tell, name='lumen-' + page.replace('_', '-'), daemon=True)
+		self.page_threads[page].start()
 
 	def watch_downloads(self):
 		"""Live download progress on an open info page: a thread that wakes only when such a page opens (the page

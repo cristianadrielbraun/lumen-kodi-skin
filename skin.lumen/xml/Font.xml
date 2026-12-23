@@ -130,6 +130,16 @@
 			<style>uppercase</style>
 		</font>
 		<font>
+			<name>L_Initial</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>100</size>
+		</font>
+		<font>
+			<name>L_InitialLarge</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>144</size>
+		</font>
+		<font>
 			<name>L_Mono</name>
 			<filename>NotoMono-Regular.ttf</filename>
 			<size>26</size>
@@ -277,6 +287,18 @@
 			<filename>arial.ttf</filename>
 			<size>20</size>
 			<style>bold uppercase</style>
+		</font>
+		<font>
+			<name>L_Initial</name>
+			<filename>arial.ttf</filename>
+			<size>100</size>
+			<style>bold</style>
+		</font>
+		<font>
+			<name>L_InitialLarge</name>
+			<filename>arial.ttf</filename>
+			<size>144</size>
+			<style>bold</style>
 		</font>
 		<font>
 			<name>L_Mono</name>

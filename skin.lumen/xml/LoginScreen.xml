@@ -9,7 +9,63 @@
 			<top>0</top>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			<texture colordiffuse="FF000000">lumen/white.png</texture>
+		</control>
+		<control type="group">
+			<left>40</left>
+			<top>0</top>
+			<width>1840</width>
+			<height>1080</height>
+			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,1)">
+				<effect type="slide" start="0,0" end="696,0" time="1" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,2)">
+				<effect type="slide" start="0,0" end="522,0" time="1" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,3)">
+				<effect type="slide" start="0,0" end="348,0" time="1" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,4)">
+				<effect type="slide" start="0,0" end="174,0" time="1" />
+			</animation>
+			<control type="image">
+				<left>-672</left>
+				<top>-164</top>
+				<width>1792</width>
+				<height>1408</height>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,0)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="280" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,0)] + Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="1" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,1)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="280" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,1)] + Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="1" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,2)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="280" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,2)] + Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="1" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,3)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="280" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="[Integer.IsGreater(Container(52).Position,3)] + Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,0" end="348,0" time="1" tween="cubic" easing="out" />
+				</animation>
+				<texture>lumen/glow_face.png</texture>
+			</control>
+		</control>
+		<control type="image">
+			<left>40</left>
+			<top>32</top>
+			<width>76</width>
+			<height>76</height>
+			<texture>lumen/mark.png</texture>
 		</control>
 		<control type="label">
 			<left>1380</left>
@@ -26,7 +82,7 @@
 		</control>
 		<control type="label">
 			<left>0</left>
-			<top>210</top>
+			<top>172</top>
 			<width>1920</width>
 			<height>96</height>
 			<font>L_Title</font>
@@ -37,21 +93,21 @@
 			<label>$LOCALIZE[31114]</label>
 		</control>
 		<control type="list" id="52">
-			<left>160</left>
-			<top>372</top>
-			<width>1600</width>
-			<height>400</height>
+			<left>40</left>
+			<top>340</top>
+			<width>1840</width>
+			<height>520</height>
 			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,1)">
-				<effect type="slide" start="0,0" end="640,0" time="1" />
+				<effect type="slide" start="0,0" end="696,0" time="1" />
 			</animation>
 			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,2)">
-				<effect type="slide" start="0,0" end="480,0" time="1" />
+				<effect type="slide" start="0,0" end="522,0" time="1" />
 			</animation>
 			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,3)">
-				<effect type="slide" start="0,0" end="320,0" time="1" />
+				<effect type="slide" start="0,0" end="348,0" time="1" />
 			</animation>
 			<animation type="Conditional" condition="Integer.IsEqual(Container(52).NumItems,4)">
-				<effect type="slide" start="0,0" end="160,0" time="1" />
+				<effect type="slide" start="0,0" end="174,0" time="1" />
 			</animation>
 			<orientation>horizontal</orientation>
 			<include content="L_Scroll">
@@ -59,93 +115,126 @@
 			</include>
 			<ondown>9100</ondown>
 			<onup>52</onup>
-			<itemlayout height="400" width="320">
+			<itemlayout height="520" width="348">
 				<control type="group">
-					<left>32</left>
-					<top>20</top>
-					<width>256</width>
-					<height>256</height>
+					<left>44</left>
+					<top>70</top>
+					<width>260</width>
+					<height>260</height>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>256</width>
-						<height>256</height>
-						<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_Face]</texture>
-						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)</visible>
+						<width>260</width>
+						<height>260</height>
+						<texture colordiffuse="$VAR[L_FaceDisc]">lumen/mask_face.png</texture>
 					</control>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>256</width>
-						<height>256</height>
-						<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$INFO[ListItem.Icon]</texture>
-						<aspectratio>scale</aspectratio>
-						<visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]</visible>
+						<width>260</width>
+						<height>260</height>
+						<texture background="true" diffuse="lumen/mask_face.png" colordiffuse="D0FFFFFF">$VAR[L_FacePicture]</texture>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>260</height>
+						<font>L_Initial</font>
+						<textcolor>CCFFFFFF</textcolor>
+						<selectedcolor>CCFFFFFF</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$VAR[L_FaceInitial]</label>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>260</height>
+						<texture colordiffuse="38FFFFFF">$VAR[L_FaceNew]</texture>
+					</control>
+					<control type="image">
+						<left>91</left>
+						<top>91</top>
+						<width>78</width>
+						<height>78</height>
+						<texture colordiffuse="CCFFFFFF">$VAR[L_FacePlus]</texture>
 					</control>
 				</control>
 				<control type="label">
-					<left>8</left>
-					<top>300</top>
-					<width>304</width>
+					<left>0</left>
+					<top>352</top>
+					<width>348</width>
 					<height>44</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
+					<font>L_MenuFocus</font>
+					<textcolor>C8FFFFFF</textcolor>
+					<selectedcolor>C8FFFFFF</selectedcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label]</label>
 					<scroll>false</scroll>
 				</control>
 			</itemlayout>
-			<focusedlayout height="400" width="320">
+			<focusedlayout height="520" width="448">
 				<control type="group">
-					<animation type="Conditional" condition="!Control.HasFocus(52)" reversible="false">
-						<effect type="fade" start="100" end="82" time="1" />
-					</animation>
 					<control type="group">
-						<include content="L_CardFocus">
-							<param name="id" value="52" />
-							<param name="zoom" value="105" />
-							<param name="center" value="160,148" />
-						</include>
+						<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="80" end="100" time="220" tween="cubic" easing="out" center="224,200" />
+						</animation>
 						<control type="group">
-							<left>32</left>
+							<left>44</left>
 							<top>20</top>
-							<width>256</width>
-							<height>256</height>
+							<width>360</width>
+							<height>360</height>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
-								<width>256</width>
-								<height>256</height>
-								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$VAR[L_Face]</texture>
-								<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)</visible>
+								<width>360</width>
+								<height>360</height>
+								<texture colordiffuse="$VAR[L_FaceDiscOn]">lumen/mask_face.png</texture>
 							</control>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
-								<width>256</width>
-								<height>256</height>
-								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture>
-								<aspectratio>scale</aspectratio>
-								<visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]</visible>
+								<width>360</width>
+								<height>360</height>
+								<texture background="true" diffuse="lumen/mask_face.png">$VAR[L_FacePicture]</texture>
+								<aspectratio scalediffuse="false">scale</aspectratio>
 							</control>
-						</control>
-						<control type="group">
-							<left>12</left>
-							<top>0</top>
-							<include content="L_FocusRing">
-								<param name="id" value="52" />
-								<param name="w" value="276" />
-								<param name="h" value="276" />
-								<param name="texture" value="ring_square.png" />
-							</include>
+							<control type="label">
+								<left>0</left>
+								<top>0</top>
+								<width>360</width>
+								<height>360</height>
+								<font>L_InitialLarge</font>
+								<textcolor>FF141418</textcolor>
+								<selectedcolor>FF141418</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$VAR[L_FaceInitial]</label>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>360</width>
+								<height>360</height>
+								<texture colordiffuse="FFFFFFFF">$VAR[L_FaceNew]</texture>
+							</control>
+							<control type="image">
+								<left>126</left>
+								<top>126</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="FFFFFFFF">$VAR[L_FacePlus]</texture>
+							</control>
 						</control>
 					</control>
 					<control type="label">
-						<left>8</left>
-						<top>300</top>
-						<width>304</width>
+						<left>0</left>
+						<top>402</top>
+						<width>448</width>
 						<height>44</height>
 						<font>L_MenuFocus</font>
 						<textcolor>lumen_text</textcolor>
@@ -157,8 +246,8 @@
 					</control>
 					<control type="textbox">
 						<left>0</left>
-						<top>346</top>
-						<width>320</width>
+						<top>448</top>
+						<width>448</width>
 						<height>54</height>
 						<font>L_Small</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -170,7 +259,7 @@
 		</control>
 		<control type="grouplist" id="9101">
 			<left>0</left>
-			<top>936</top>
+			<top>930</top>
 			<width>1920</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>

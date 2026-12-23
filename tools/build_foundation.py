@@ -104,6 +104,7 @@ FONTS = [
 	('L_SrcChip', 'Bold', 18), ('L_SrcHead', 'SemiBold', 27), ('L_SrcTitle', 'Bold', 64), ('L_Rank', 'Bold', 110),
 	('L_SrcNum', 'Bold', 52), ('L_OSDTitle', 'Bold', 56), ('L_OSDTime', 'SemiBold', 25), ('L_PageTitle', 'Bold', 44),
 	('L_Caps', 'SemiBold', 20, 'uppercase'),  # a card's group titles
+	('L_Initial', 'Bold', 100), ('L_InitialLarge', 'Bold', 144),  # a profile without a picture
 ]
 MONO = ('L_Mono', 'NotoMono-Regular.ttf', 26)
 

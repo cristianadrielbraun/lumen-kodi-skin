@@ -168,31 +168,25 @@
 		<value condition="!String.IsEmpty(ListItem.AddonNews)">$INFO[ListItem.AddonNews]</value>
 		<value condition="!String.IsEmpty(ListItem.AddonSummary) + !String.IsEmpty(ListItem.AddonDescription) + !String.IsEqual(ListItem.AddonSummary,ListItem.AddonDescription)">$INFO[ListItem.AddonDescription]</value>
 	</variable>
-	<variable name="L_Face">
-		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">lumen/avatars/add.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,2)">lumen/avatars/2.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,3)">lumen/avatars/3.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,4)">lumen/avatars/4.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,5)">lumen/avatars/5.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,6)">lumen/avatars/6.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,7)">lumen/avatars/1.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,8)">lumen/avatars/2.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,9)">lumen/avatars/3.png</value>
-		<value condition="String.EndsWith(ListItem.CurrentItem,0)">lumen/avatars/4.png</value>
-		<value>lumen/avatars/1.png</value>
+	<variable name="L_FaceDisc">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058]) | ![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]">00FFFFFF</value>
+		<value>FF2C2C33</value>
 	</variable>
-	<variable name="L_Face2">
-		<value condition="String.IsEqual(Container(2).ListItem.Label,$LOCALIZE[20058])">lumen/avatars/add.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,2)">lumen/avatars/2.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,3)">lumen/avatars/3.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,4)">lumen/avatars/4.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,5)">lumen/avatars/5.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,6)">lumen/avatars/6.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,7)">lumen/avatars/1.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,8)">lumen/avatars/2.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,9)">lumen/avatars/3.png</value>
-		<value condition="String.EndsWith(Container(2).ListItem.CurrentItem,0)">lumen/avatars/4.png</value>
-		<value>lumen/avatars/1.png</value>
+	<variable name="L_FaceDiscOn">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058]) | ![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]">00FFFFFF</value>
+		<value>FFEADBC0</value>
+	</variable>
+	<variable name="L_FacePicture">
+		<value condition="!String.IsEqual(ListItem.Label,$LOCALIZE[20058]) + ![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]">$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="L_FaceInitial">
+		<value condition="!String.IsEqual(ListItem.Label,$LOCALIZE[20058]) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]">$INFO[ListItem.SortLetter]</value>
+	</variable>
+	<variable name="L_FaceNew">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">lumen/ring_face_new.png</value>
+	</variable>
+	<variable name="L_FacePlus">
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">lumen/menu_plus.png</value>
 	</variable>
 	<variable name="L_ProfileName">
 		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])">$LOCALIZE[31119]</value>
@@ -200,12 +194,14 @@
 	</variable>
 	<variable name="L_ProfileUnder">
 		<value condition="String.IsEqual(ListItem.Label,System.ProfileName)">$LOCALIZE[31120]</value>
-		<value> </value>
+		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058])"> </value>
+		<value condition="String.IsEmpty(ListItem.Label2)">$LOCALIZE[31122]</value>
+		<value>$INFO[ListItem.Label2]</value>
 	</variable>
 	<variable name="L_ProfileNow">
-		<value condition="String.IsEqual(Container(2).ListItem.Label,System.ProfileName)">$LOCALIZE[31120]</value>
-		<value condition="!String.IsEmpty(Container(2).ListItem.Label2)">$INFO[Container(2).ListItem.Label2,$LOCALIZE[31121]: ]</value>
-		<value>$LOCALIZE[31122]</value>
+		<value condition="String.IsEqual(Container(2).ListItem.Label,System.ProfileName)">[COLOR lumen_text_dim]$LOCALIZE[31120][/COLOR]   $INFO[Container(2).ListItem.Label2,$LOCALIZE[31162] ]</value>
+		<value condition="!String.IsEmpty(Container(2).ListItem.Label2)">[COLOR lumen_text_dim]$LOCALIZE[31121][/COLOR]   $INFO[Container(2).ListItem.Label2]</value>
+		<value>[COLOR lumen_text_dim]$LOCALIZE[31122][/COLOR]</value>
 	</variable>
 	<variable name="L_ProfileLock">
 		<value condition="String.Contains(Container(2).ListItem.Overlay,lock)">  •  $LOCALIZE[31123]</value>
@@ -224,6 +220,14 @@
 		<value condition="String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$LOCALIZE[31129]</value>
 		<value>$INFO[Control.GetLabel(101)]</value>
 	</variable>
+	<variable name="L_FilesOn20">
+		<value condition="Container(20).ListItem.IsParentFolder">$LOCALIZE[31167]</value>
+		<value>$INFO[Container(20).ListItem.Label]</value>
+	</variable>
+	<variable name="L_FilesCount20">
+		<value condition="Control.HasFocus(20)">$INFO[Control.GetLabel(12)]</value>
+		<value>$INFO[Control.GetLabel(12)]$INFO[Window(Home).Property(lumen.files.1),  •  ]</value>
+	</variable>
 	<variable name="L_FilesDo20">
 		<value condition="Control.HasFocus(20) + String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])">$LOCALIZE[31131]</value>
 		<value condition="Control.HasFocus(20)">$LOCALIZE[31130]</value>
@@ -233,6 +237,14 @@
 	<variable name="L_FilesIn21">
 		<value condition="String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])">$LOCALIZE[31129]</value>
 		<value>$INFO[Control.GetLabel(102)]</value>
+	</variable>
+	<variable name="L_FilesOn21">
+		<value condition="Container(21).ListItem.IsParentFolder">$LOCALIZE[31167]</value>
+		<value>$INFO[Container(21).ListItem.Label]</value>
+	</variable>
+	<variable name="L_FilesCount21">
+		<value condition="Control.HasFocus(21)">$INFO[Control.GetLabel(13)]</value>
+		<value>$INFO[Control.GetLabel(13)]$INFO[Window(Home).Property(lumen.files.2),  •  ]</value>
 	</variable>
 	<variable name="L_FilesDo21">
 		<value condition="Control.HasFocus(21) + String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])">$LOCALIZE[31131]</value>
@@ -244,11 +256,33 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.os))">$INFO[Window(Home).Property(lumen.sys.os)]</value>
 		<value>$INFO[System.OSVersionInfo]</value>
 	</variable>
-	<variable name="L_SysRoom">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.room))">$INFO[Window(Home).Property(lumen.sys.room)]</value>
-		<value>$INFO[System.FreeSpace]</value>
+	<variable name="L_SysTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.name))">$INFO[Window(Home).Property(lumen.sys.name)]</value>
+		<value>$LOCALIZE[31055]</value>
+	</variable>
+	<variable name="L_SysCrumbs">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.name))">$LOCALIZE[5]  /  $LOCALIZE[31055]</value>
+		<value>$LOCALIZE[5]</value>
+	</variable>
+	<variable name="L_SysLine">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.name))">Kodi $INFO[System.BuildVersionShort]$INFO[Window(Home).Property(lumen.sys.screen.short),  •  ]$INFO[Window(Home).Property(lumen.sys.up),  •  ]</value>
+		<value>Kodi $INFO[System.BuildVersionShort]</value>
+	</variable>
+	<variable name="L_SysUp">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.uptime))">$INFO[Window(Home).Property(lumen.sys.uptime)]</value>
+		<value>$INFO[System.Uptime]</value>
+	</variable>
+	<variable name="L_SysTotal">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.total))">$INFO[Window(Home).Property(lumen.sys.total)]</value>
+		<value>$INFO[System.TotalUptime]</value>
+	</variable>
+	<variable name="L_SysScreen">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.screen))">$INFO[Window(Home).Property(lumen.sys.screen)]</value>
+		<value>$INFO[System.ScreenResolution]</value>
 	</variable>
 	<variable name="L_SysLink">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.link)) + String.IsEqual(Network.LinkState,$LOCALIZE[151] $LOCALIZE[15207])">$INFO[Window(Home).Property(lumen.sys.link),,: ]$LOCALIZE[15207]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.link))">$INFO[Window(Home).Property(lumen.sys.link),,: ]$LOCALIZE[15208]</value>
 		<value condition="String.IsEqual(Network.LinkState,$LOCALIZE[151] $LOCALIZE[15207])">$LOCALIZE[15207]</value>
 		<value>$LOCALIZE[15208]</value>
 	</variable>
@@ -260,21 +294,143 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.gpu))">$INFO[Window(Home).Property(lumen.sys.gpu)]</value>
 		<value>$INFO[System.VideoEncoderInfo]</value>
 	</variable>
+	<variable name="L_SysMemory">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.sys.ram))">$INFO[Window(Home).Property(lumen.sys.ram)]</value>
+		<value>$INFO[System.Memory(total)]</value>
+	</variable>
 	<variable name="L_SysHeat">
 		<value condition="String.Contains(System.CPUTemperature,°)">$INFO[System.CPUTemperature]</value>
 	</variable>
+	<variable name="L_EventOrder">
+		<value condition="Container(50).SortDirection(ascending)">$LOCALIZE[31166]</value>
+		<value>$LOCALIZE[31165]</value>
+	</variable>
 	<variable name="L_EventRow">
 		<value condition="ListItem.IsParentFolder">$LOCALIZE[31149]</value>
-		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(Event.Description),[COLOR lumen_text_dim]  •  ,[/COLOR]]</value>
+		<value>$INFO[ListItem.Label]</value>
 	</variable>
-	<variable name="L_EventRowOn">
-		<value condition="ListItem.IsParentFolder">$LOCALIZE[31149]</value>
-		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(Event.Description),  •  ,]</value>
+	<variable name="L_EventText">
+		<value condition="ListItem.IsParentFolder"> </value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),error)">[COLOR FFD93D42]$LOCALIZE[14118][/COLOR]  •  $INFO[ListItem.Property(Event.Description)]</value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),warning)">[COLOR FFE0A030]$LOCALIZE[14117][/COLOR]  •  $INFO[ListItem.Property(Event.Description)]</value>
+		<value>$INFO[ListItem.Property(Event.Description)]</value>
 	</variable>
-	<variable name="L_EventWhen">
-		<value condition="String.IsEqual(ListItem.Property(Event.Level),error)">[COLOR FFD93D42]$LOCALIZE[14118][/COLOR]  •  $INFO[ListItem.Label2]</value>
-		<value condition="String.IsEqual(ListItem.Property(Event.Level),warning)">[COLOR FFE0A030]$LOCALIZE[14117][/COLOR]  •  $INFO[ListItem.Label2]</value>
-		<value condition="!ListItem.IsParentFolder">$INFO[ListItem.Label2]</value>
+	<variable name="L_EventTextOn">
+		<value condition="ListItem.IsParentFolder"> </value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),error)">$LOCALIZE[14118]  •  $INFO[ListItem.Property(Event.Description)]</value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),warning)">$LOCALIZE[14117]  •  $INFO[ListItem.Property(Event.Description)]</value>
+		<value>$INFO[ListItem.Property(Event.Description)]</value>
+	</variable>
+	<variable name="L_EventDot">
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),error)">FFD93D42</value>
+		<value condition="String.IsEqual(ListItem.Property(Event.Level),warning)">FFE0A030</value>
+		<value>FF4A4A54</value>
+	</variable>
+	<variable name="L_EventTime">
+		<value condition="String.Contains(ListItem.Label2,:)">$VAR[L_EventHour]$VAR[L_EventMinute]$VAR[L_EventHalf]</value>
+		<value> </value>
+	</variable>
+	<variable name="L_EventHour">
+		<value condition="String.Contains(ListItem.Label2,10:) + [![String.Contains(ListItem.Label2,:10:)] | String.Contains(ListItem.Label2,10:10:)]">10</value>
+		<value condition="String.Contains(ListItem.Label2,11:) + [![String.Contains(ListItem.Label2,:11:)] | String.Contains(ListItem.Label2,11:11:)]">11</value>
+		<value condition="String.Contains(ListItem.Label2,12:) + [![String.Contains(ListItem.Label2,:12:)] | String.Contains(ListItem.Label2,12:12:)]">12</value>
+		<value condition="String.Contains(ListItem.Label2,13:) + [![String.Contains(ListItem.Label2,:13:)] | String.Contains(ListItem.Label2,13:13:)]">13</value>
+		<value condition="String.Contains(ListItem.Label2,14:) + [![String.Contains(ListItem.Label2,:14:)] | String.Contains(ListItem.Label2,14:14:)]">14</value>
+		<value condition="String.Contains(ListItem.Label2,15:) + [![String.Contains(ListItem.Label2,:15:)] | String.Contains(ListItem.Label2,15:15:)]">15</value>
+		<value condition="String.Contains(ListItem.Label2,16:) + [![String.Contains(ListItem.Label2,:16:)] | String.Contains(ListItem.Label2,16:16:)]">16</value>
+		<value condition="String.Contains(ListItem.Label2,17:) + [![String.Contains(ListItem.Label2,:17:)] | String.Contains(ListItem.Label2,17:17:)]">17</value>
+		<value condition="String.Contains(ListItem.Label2,18:) + [![String.Contains(ListItem.Label2,:18:)] | String.Contains(ListItem.Label2,18:18:)]">18</value>
+		<value condition="String.Contains(ListItem.Label2,19:) + [![String.Contains(ListItem.Label2,:19:)] | String.Contains(ListItem.Label2,19:19:)]">19</value>
+		<value condition="String.Contains(ListItem.Label2,20:) + [![String.Contains(ListItem.Label2,:20:)] | String.Contains(ListItem.Label2,20:20:)]">20</value>
+		<value condition="String.Contains(ListItem.Label2,21:) + [![String.Contains(ListItem.Label2,:21:)] | String.Contains(ListItem.Label2,21:21:)]">21</value>
+		<value condition="String.Contains(ListItem.Label2,22:) + [![String.Contains(ListItem.Label2,:22:)] | String.Contains(ListItem.Label2,22:22:)]">22</value>
+		<value condition="String.Contains(ListItem.Label2,23:) + [![String.Contains(ListItem.Label2,:23:)] | String.Contains(ListItem.Label2,23:23:)]">23</value>
+		<value condition="String.Contains(ListItem.Label2,00:) + [![String.Contains(ListItem.Label2,:00:)] | String.Contains(ListItem.Label2,00:00:)]">00</value>
+		<value condition="String.Contains(ListItem.Label2,01:) + [![String.Contains(ListItem.Label2,:01:)] | String.Contains(ListItem.Label2,01:01:)]">01</value>
+		<value condition="String.Contains(ListItem.Label2,02:) + [![String.Contains(ListItem.Label2,:02:)] | String.Contains(ListItem.Label2,02:02:)]">02</value>
+		<value condition="String.Contains(ListItem.Label2,03:) + [![String.Contains(ListItem.Label2,:03:)] | String.Contains(ListItem.Label2,03:03:)]">03</value>
+		<value condition="String.Contains(ListItem.Label2,04:) + [![String.Contains(ListItem.Label2,:04:)] | String.Contains(ListItem.Label2,04:04:)]">04</value>
+		<value condition="String.Contains(ListItem.Label2,05:) + [![String.Contains(ListItem.Label2,:05:)] | String.Contains(ListItem.Label2,05:05:)]">05</value>
+		<value condition="String.Contains(ListItem.Label2,06:) + [![String.Contains(ListItem.Label2,:06:)] | String.Contains(ListItem.Label2,06:06:)]">06</value>
+		<value condition="String.Contains(ListItem.Label2,07:) + [![String.Contains(ListItem.Label2,:07:)] | String.Contains(ListItem.Label2,07:07:)]">07</value>
+		<value condition="String.Contains(ListItem.Label2,08:) + [![String.Contains(ListItem.Label2,:08:)] | String.Contains(ListItem.Label2,08:08:)]">08</value>
+		<value condition="String.Contains(ListItem.Label2,09:) + [![String.Contains(ListItem.Label2,:09:)] | String.Contains(ListItem.Label2,09:09:)]">09</value>
+		<value condition="String.Contains(ListItem.Label2,0:) + [![String.Contains(ListItem.Label2,:00:) | String.Contains(ListItem.Label2,:10:) | String.Contains(ListItem.Label2,:20:) | String.Contains(ListItem.Label2,:30:) | String.Contains(ListItem.Label2,:40:) | String.Contains(ListItem.Label2,:50:)] | String.Contains(ListItem.Label2,0:00:) | String.Contains(ListItem.Label2,0:10:) | String.Contains(ListItem.Label2,0:20:) | String.Contains(ListItem.Label2,0:30:) | String.Contains(ListItem.Label2,0:40:) | String.Contains(ListItem.Label2,0:50:)]">0</value>
+		<value condition="String.Contains(ListItem.Label2,1:) + [![String.Contains(ListItem.Label2,:01:) | String.Contains(ListItem.Label2,:11:) | String.Contains(ListItem.Label2,:21:) | String.Contains(ListItem.Label2,:31:) | String.Contains(ListItem.Label2,:41:) | String.Contains(ListItem.Label2,:51:)] | String.Contains(ListItem.Label2,1:01:) | String.Contains(ListItem.Label2,1:11:) | String.Contains(ListItem.Label2,1:21:) | String.Contains(ListItem.Label2,1:31:) | String.Contains(ListItem.Label2,1:41:) | String.Contains(ListItem.Label2,1:51:)]">1</value>
+		<value condition="String.Contains(ListItem.Label2,2:) + [![String.Contains(ListItem.Label2,:02:) | String.Contains(ListItem.Label2,:12:) | String.Contains(ListItem.Label2,:22:) | String.Contains(ListItem.Label2,:32:) | String.Contains(ListItem.Label2,:42:) | String.Contains(ListItem.Label2,:52:)] | String.Contains(ListItem.Label2,2:02:) | String.Contains(ListItem.Label2,2:12:) | String.Contains(ListItem.Label2,2:22:) | String.Contains(ListItem.Label2,2:32:) | String.Contains(ListItem.Label2,2:42:) | String.Contains(ListItem.Label2,2:52:)]">2</value>
+		<value condition="String.Contains(ListItem.Label2,3:) + [![String.Contains(ListItem.Label2,:03:) | String.Contains(ListItem.Label2,:13:) | String.Contains(ListItem.Label2,:23:) | String.Contains(ListItem.Label2,:33:) | String.Contains(ListItem.Label2,:43:) | String.Contains(ListItem.Label2,:53:)] | String.Contains(ListItem.Label2,3:03:) | String.Contains(ListItem.Label2,3:13:) | String.Contains(ListItem.Label2,3:23:) | String.Contains(ListItem.Label2,3:33:) | String.Contains(ListItem.Label2,3:43:) | String.Contains(ListItem.Label2,3:53:)]">3</value>
+		<value condition="String.Contains(ListItem.Label2,4:) + [![String.Contains(ListItem.Label2,:04:) | String.Contains(ListItem.Label2,:14:) | String.Contains(ListItem.Label2,:24:) | String.Contains(ListItem.Label2,:34:) | String.Contains(ListItem.Label2,:44:) | String.Contains(ListItem.Label2,:54:)] | String.Contains(ListItem.Label2,4:04:) | String.Contains(ListItem.Label2,4:14:) | String.Contains(ListItem.Label2,4:24:) | String.Contains(ListItem.Label2,4:34:) | String.Contains(ListItem.Label2,4:44:) | String.Contains(ListItem.Label2,4:54:)]">4</value>
+		<value condition="String.Contains(ListItem.Label2,5:) + [![String.Contains(ListItem.Label2,:05:) | String.Contains(ListItem.Label2,:15:) | String.Contains(ListItem.Label2,:25:) | String.Contains(ListItem.Label2,:35:) | String.Contains(ListItem.Label2,:45:) | String.Contains(ListItem.Label2,:55:)] | String.Contains(ListItem.Label2,5:05:) | String.Contains(ListItem.Label2,5:15:) | String.Contains(ListItem.Label2,5:25:) | String.Contains(ListItem.Label2,5:35:) | String.Contains(ListItem.Label2,5:45:) | String.Contains(ListItem.Label2,5:55:)]">5</value>
+		<value condition="String.Contains(ListItem.Label2,6:) + [![String.Contains(ListItem.Label2,:06:) | String.Contains(ListItem.Label2,:16:) | String.Contains(ListItem.Label2,:26:) | String.Contains(ListItem.Label2,:36:) | String.Contains(ListItem.Label2,:46:) | String.Contains(ListItem.Label2,:56:)] | String.Contains(ListItem.Label2,6:06:) | String.Contains(ListItem.Label2,6:16:) | String.Contains(ListItem.Label2,6:26:) | String.Contains(ListItem.Label2,6:36:) | String.Contains(ListItem.Label2,6:46:) | String.Contains(ListItem.Label2,6:56:)]">6</value>
+		<value condition="String.Contains(ListItem.Label2,7:) + [![String.Contains(ListItem.Label2,:07:) | String.Contains(ListItem.Label2,:17:) | String.Contains(ListItem.Label2,:27:) | String.Contains(ListItem.Label2,:37:) | String.Contains(ListItem.Label2,:47:) | String.Contains(ListItem.Label2,:57:)] | String.Contains(ListItem.Label2,7:07:) | String.Contains(ListItem.Label2,7:17:) | String.Contains(ListItem.Label2,7:27:) | String.Contains(ListItem.Label2,7:37:) | String.Contains(ListItem.Label2,7:47:) | String.Contains(ListItem.Label2,7:57:)]">7</value>
+		<value condition="String.Contains(ListItem.Label2,8:) + [![String.Contains(ListItem.Label2,:08:) | String.Contains(ListItem.Label2,:18:) | String.Contains(ListItem.Label2,:28:) | String.Contains(ListItem.Label2,:38:) | String.Contains(ListItem.Label2,:48:) | String.Contains(ListItem.Label2,:58:)] | String.Contains(ListItem.Label2,8:08:) | String.Contains(ListItem.Label2,8:18:) | String.Contains(ListItem.Label2,8:28:) | String.Contains(ListItem.Label2,8:38:) | String.Contains(ListItem.Label2,8:48:) | String.Contains(ListItem.Label2,8:58:)]">8</value>
+		<value condition="String.Contains(ListItem.Label2,9:) + [![String.Contains(ListItem.Label2,:09:) | String.Contains(ListItem.Label2,:19:) | String.Contains(ListItem.Label2,:29:) | String.Contains(ListItem.Label2,:39:) | String.Contains(ListItem.Label2,:49:) | String.Contains(ListItem.Label2,:59:)] | String.Contains(ListItem.Label2,9:09:) | String.Contains(ListItem.Label2,9:19:) | String.Contains(ListItem.Label2,9:29:) | String.Contains(ListItem.Label2,9:39:) | String.Contains(ListItem.Label2,9:49:) | String.Contains(ListItem.Label2,9:59:)]">9</value>
+	</variable>
+	<variable name="L_EventMinute">
+		<value condition="String.Contains(ListItem.Label2,:00:)">:00</value>
+		<value condition="String.Contains(ListItem.Label2,:01:)">:01</value>
+		<value condition="String.Contains(ListItem.Label2,:02:)">:02</value>
+		<value condition="String.Contains(ListItem.Label2,:03:)">:03</value>
+		<value condition="String.Contains(ListItem.Label2,:04:)">:04</value>
+		<value condition="String.Contains(ListItem.Label2,:05:)">:05</value>
+		<value condition="String.Contains(ListItem.Label2,:06:)">:06</value>
+		<value condition="String.Contains(ListItem.Label2,:07:)">:07</value>
+		<value condition="String.Contains(ListItem.Label2,:08:)">:08</value>
+		<value condition="String.Contains(ListItem.Label2,:09:)">:09</value>
+		<value condition="String.Contains(ListItem.Label2,:10:)">:10</value>
+		<value condition="String.Contains(ListItem.Label2,:11:)">:11</value>
+		<value condition="String.Contains(ListItem.Label2,:12:)">:12</value>
+		<value condition="String.Contains(ListItem.Label2,:13:)">:13</value>
+		<value condition="String.Contains(ListItem.Label2,:14:)">:14</value>
+		<value condition="String.Contains(ListItem.Label2,:15:)">:15</value>
+		<value condition="String.Contains(ListItem.Label2,:16:)">:16</value>
+		<value condition="String.Contains(ListItem.Label2,:17:)">:17</value>
+		<value condition="String.Contains(ListItem.Label2,:18:)">:18</value>
+		<value condition="String.Contains(ListItem.Label2,:19:)">:19</value>
+		<value condition="String.Contains(ListItem.Label2,:20:)">:20</value>
+		<value condition="String.Contains(ListItem.Label2,:21:)">:21</value>
+		<value condition="String.Contains(ListItem.Label2,:22:)">:22</value>
+		<value condition="String.Contains(ListItem.Label2,:23:)">:23</value>
+		<value condition="String.Contains(ListItem.Label2,:24:)">:24</value>
+		<value condition="String.Contains(ListItem.Label2,:25:)">:25</value>
+		<value condition="String.Contains(ListItem.Label2,:26:)">:26</value>
+		<value condition="String.Contains(ListItem.Label2,:27:)">:27</value>
+		<value condition="String.Contains(ListItem.Label2,:28:)">:28</value>
+		<value condition="String.Contains(ListItem.Label2,:29:)">:29</value>
+		<value condition="String.Contains(ListItem.Label2,:30:)">:30</value>
+		<value condition="String.Contains(ListItem.Label2,:31:)">:31</value>
+		<value condition="String.Contains(ListItem.Label2,:32:)">:32</value>
+		<value condition="String.Contains(ListItem.Label2,:33:)">:33</value>
+		<value condition="String.Contains(ListItem.Label2,:34:)">:34</value>
+		<value condition="String.Contains(ListItem.Label2,:35:)">:35</value>
+		<value condition="String.Contains(ListItem.Label2,:36:)">:36</value>
+		<value condition="String.Contains(ListItem.Label2,:37:)">:37</value>
+		<value condition="String.Contains(ListItem.Label2,:38:)">:38</value>
+		<value condition="String.Contains(ListItem.Label2,:39:)">:39</value>
+		<value condition="String.Contains(ListItem.Label2,:40:)">:40</value>
+		<value condition="String.Contains(ListItem.Label2,:41:)">:41</value>
+		<value condition="String.Contains(ListItem.Label2,:42:)">:42</value>
+		<value condition="String.Contains(ListItem.Label2,:43:)">:43</value>
+		<value condition="String.Contains(ListItem.Label2,:44:)">:44</value>
+		<value condition="String.Contains(ListItem.Label2,:45:)">:45</value>
+		<value condition="String.Contains(ListItem.Label2,:46:)">:46</value>
+		<value condition="String.Contains(ListItem.Label2,:47:)">:47</value>
+		<value condition="String.Contains(ListItem.Label2,:48:)">:48</value>
+		<value condition="String.Contains(ListItem.Label2,:49:)">:49</value>
+		<value condition="String.Contains(ListItem.Label2,:50:)">:50</value>
+		<value condition="String.Contains(ListItem.Label2,:51:)">:51</value>
+		<value condition="String.Contains(ListItem.Label2,:52:)">:52</value>
+		<value condition="String.Contains(ListItem.Label2,:53:)">:53</value>
+		<value condition="String.Contains(ListItem.Label2,:54:)">:54</value>
+		<value condition="String.Contains(ListItem.Label2,:55:)">:55</value>
+		<value condition="String.Contains(ListItem.Label2,:56:)">:56</value>
+		<value condition="String.Contains(ListItem.Label2,:57:)">:57</value>
+		<value condition="String.Contains(ListItem.Label2,:58:)">:58</value>
+		<value condition="String.Contains(ListItem.Label2,:59:)">:59</value>
+	</variable>
+	<variable name="L_EventHalf">
+		<value condition="String.EndsWith(ListItem.Label2,am)"> AM</value>
+		<value condition="String.EndsWith(ListItem.Label2,pm)"> PM</value>
 	</variable>
 	<variable name="L_EventLevel">
 		<value condition="String.IsEqual(Container(50).ListItem.Property(Event.Level),error)">[COLOR FFD93D42]$LOCALIZE[14118][/COLOR]</value>

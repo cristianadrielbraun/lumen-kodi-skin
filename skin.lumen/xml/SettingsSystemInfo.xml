@@ -10,21 +10,14 @@
 			<top>0</top>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="lumen_page">lumen/white.png</texture>
+			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="image">
-			<left>1278</left>
-			<top>304</top>
-			<width>500</width>
-			<height>500</height>
+			<left>1240</left>
+			<top>-6</top>
+			<width>510</width>
+			<height>510</height>
 			<texture background="true">lumen/settings/sysinfo_art.png</texture>
-		</control>
-		<control type="image">
-			<left>1278</left>
-			<top>304</top>
-			<width>500</width>
-			<height>500</height>
-			<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
 		</control>
 		<control type="label">
 			<left>40</left>
@@ -35,7 +28,7 @@
 			<textcolor>lumen_text_dim</textcolor>
 			<selectedcolor>lumen_text_dim</selectedcolor>
 			<aligny>center</aligny>
-			<label>$LOCALIZE[5]</label>
+			<label>$VAR[L_SysCrumbs]</label>
 		</control>
 		<control type="label">
 			<left>1380</left>
@@ -52,18 +45,40 @@
 		</control>
 		<control type="label">
 			<left>40</left>
-			<top>114</top>
+			<top>146</top>
 			<width>1160</width>
 			<height>96</height>
 			<font>L_Title</font>
 			<textcolor>lumen_text</textcolor>
 			<selectedcolor>lumen_text</selectedcolor>
 			<aligny>center</aligny>
-			<label>$LOCALIZE[31055]</label>
+			<label>$VAR[L_SysTitle]</label>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>258</top>
+			<width>1160</width>
+			<height>36</height>
+			<font>L_Meta</font>
+			<textcolor>CCFFFFFF</textcolor>
+			<selectedcolor>CCFFFFFF</selectedcolor>
+			<aligny>center</aligny>
+			<label>$VAR[L_SysLine]</label>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>304</top>
+			<width>1160</width>
+			<height>40</height>
+			<font>L_Plot</font>
+			<textcolor>lumen_text_dim</textcolor>
+			<selectedcolor>lumen_text_dim</selectedcolor>
+			<aligny>center</aligny>
+			<label>$INFO[Window(Home).Property(lumen.sys.says)]</label>
 		</control>
 		<control type="grouplist" id="9000">
 			<left>40</left>
-			<top>232</top>
+			<top>418</top>
 			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
@@ -327,341 +342,698 @@
 				<aligny>center</aligny>
 			</control>
 		</control>
-		<control type="grouplist">
+		<control type="group" id="104">
 			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+			<top>562</top>
+			<width>1840</width>
+			<height>140</height>
 			<visible>Control.HasFocus(95)</visible>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>Lumen</label>
+			<control type="grouplist">
+				<left>0</left>
+				<top>0</top>
+				<width>1840</width>
+				<height>140</height>
+				<orientation>horizontal</orientation>
+				<itemgap>80</itemgap>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.use))</visible>
+				<control type="group">
+					<width>400</width>
+					<height>132</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.use))</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>132</width>
+						<height>132</height>
+						<texture>$INFO[Window(Home).Property(lumen.sys.use.moon),lumen/moon/,.png]</texture>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>1</top>
+						<width>240</width>
+						<height>32</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31994]</label>
+					</control>
+					<control type="grouplist">
+						<left>160</left>
+						<top>34</top>
+						<width>240</width>
+						<height>64</height>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>64</height>
+							<font>L_SrcNum</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.use)]</label>
+						</control>
+						<control type="label">
+							<width>90</width>
+							<height>76</height>
+							<font>L_Header</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.use.unit)]</label>
+						</control>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>99</top>
+						<width>260</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.use.about)]</label>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.AddonVersion(skin.lumen)]  •  $LOCALIZE[31146] $INFO[System.AddonVersion(plugin.video.lumen)]</label>
+				<control type="group">
+					<width>400</width>
+					<height>132</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.memory))</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>132</width>
+						<height>132</height>
+						<texture>$INFO[Window(Home).Property(lumen.sys.memory.moon),lumen/moon/,.png]</texture>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>1</top>
+						<width>240</width>
+						<height>32</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31145]</label>
+					</control>
+					<control type="grouplist">
+						<left>160</left>
+						<top>34</top>
+						<width>240</width>
+						<height>64</height>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>64</height>
+							<font>L_SrcNum</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.memory)]</label>
+						</control>
+						<control type="label">
+							<width>90</width>
+							<height>76</height>
+							<font>L_Header</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.memory.unit)]</label>
+						</control>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>99</top>
+						<width>260</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.memory.about)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<width>400</width>
+					<height>132</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.storage))</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>132</width>
+						<height>132</height>
+						<texture>$INFO[Window(Home).Property(lumen.sys.storage.moon),lumen/moon/,.png]</texture>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>1</top>
+						<width>240</width>
+						<height>32</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[154]</label>
+					</control>
+					<control type="grouplist">
+						<left>160</left>
+						<top>34</top>
+						<width>240</width>
+						<height>64</height>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>64</height>
+							<font>L_SrcNum</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.storage)]</label>
+						</control>
+						<control type="label">
+							<width>90</width>
+							<height>76</height>
+							<font>L_Header</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.storage.unit)]</label>
+						</control>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>99</top>
+						<width>260</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.storage.about)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<width>400</width>
+					<height>132</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.heat))</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>132</width>
+						<height>132</height>
+						<texture>$INFO[Window(Home).Property(lumen.sys.heat.moon),lumen/moon/,.png]</texture>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>1</top>
+						<width>240</width>
+						<height>32</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31141]</label>
+					</control>
+					<control type="grouplist">
+						<left>160</left>
+						<top>34</top>
+						<width>240</width>
+						<height>64</height>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>64</height>
+							<font>L_SrcNum</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.heat)]</label>
+						</control>
+						<control type="label">
+							<width>90</width>
+							<height>76</height>
+							<font>L_Header</font>
+							<textcolor>lumen_text</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.sys.heat.unit)]</label>
+						</control>
+					</control>
+					<control type="label">
+						<left>160</left>
+						<top>99</top>
+						<width>260</width>
+						<height>30</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.heat.about)]</label>
+					</control>
 				</control>
 			</control>
 			<control type="group">
-				<height>60</height>
+				<visible>!!String.IsEmpty(Window(Home).Property(lumen.sys.use))</visible>
 				<control type="label">
 					<left>0</left>
 					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>Kodi</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
+					<width>300</width>
+					<height>40</height>
+					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[System.BuildVersion]</label>
+					<label>$LOCALIZE[31994]</label>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
 				<control type="label">
+					<left>460</left>
+					<top>0</top>
+					<width>400</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+					<label>$VAR[L_SysHeat]</label>
+				</control>
+				<control type="progress">
 					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31136]</label>
+					<top>48</top>
+					<width>860</width>
+					<height>10</height>
+					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
+					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
+					<info>System.CPUUsage</info>
 				</control>
 				<control type="label">
-					<left>410</left>
+					<left>940</left>
 					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
+					<width>300</width>
+					<height>40</height>
+					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$VAR[L_SysSystem]</label>
+					<label>$LOCALIZE[31145]</label>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.kernel))</visible>
 				<control type="label">
-					<left>0</left>
+					<left>1400</left>
 					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
+					<width>400</width>
+					<height>40</height>
+					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
 					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>right</align>
 					<aligny>center</aligny>
-					<label>Kernel</label>
+					<label>$INFO[System.Memory(used.percent)] / $INFO[System.Memory(total)]</label>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.kernel)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31137]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.ScreenResolution]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[150]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.IPAddress]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31138]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$VAR[L_SysRoom]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31147]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.Uptime]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31148]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.TotalUptime]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>Integer.IsGreater(System.BatteryLevel,0)</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[12395]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.BatteryLevel]</label>
+				<control type="progress">
+					<left>940</left>
+					<top>48</top>
+					<width>860</width>
+					<height>10</height>
+					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
+					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
+					<info>System.Memory(used)</info>
 				</control>
 			</control>
 		</control>
-		<control type="list">
+		<control type="group">
+			<visible>Control.HasFocus(95)</visible>
+			<control type="grouplist">
+				<left>40</left>
+				<top>774</top>
+				<width>610</width>
+				<height>288</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>186</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>Kodi</label>
+					</control>
+					<control type="label">
+						<left>196</left>
+						<top>0</top>
+						<width>414</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.BuildVersionShort]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>186</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31139]</label>
+					</control>
+					<control type="label">
+						<left>196</left>
+						<top>0</top>
+						<width>414</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysLink]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>186</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>Lumen</label>
+					</control>
+					<control type="label">
+						<left>196</left>
+						<top>0</top>
+						<width>414</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.AddonVersion(skin.lumen)] • $LOCALIZE[31146] $INFO[System.AddonVersion(plugin.video.lumen)]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+			</control>
+			<control type="grouplist">
+				<left>690</left>
+				<top>774</top>
+				<width>550</width>
+				<height>288</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31137]</label>
+					</control>
+					<control type="label">
+						<left>190</left>
+						<top>0</top>
+						<width>360</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysScreen]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[150]</label>
+					</control>
+					<control type="label">
+						<left>190</left>
+						<top>0</top>
+						<width>360</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.IPAddress]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31164]</label>
+					</control>
+					<control type="label">
+						<left>190</left>
+						<top>0</top>
+						<width>360</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.BuildVersionGit]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<visible>Integer.IsGreater(System.BatteryLevel,0)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[12395]</label>
+					</control>
+					<control type="label">
+						<left>190</left>
+						<top>0</top>
+						<width>360</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.BatteryLevel]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+			</control>
+			<control type="grouplist">
+				<left>1280</left>
+				<top>774</top>
+				<width>600</width>
+				<height>288</height>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.kernel))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>240</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>Kernel</label>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>350</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.kernel)]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>240</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31147]</label>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>350</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysUp]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>240</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31148]</label>
+					</control>
+					<control type="label">
+						<left>250</left>
+						<top>0</top>
+						<width>350</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysTotal]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+			</control>
+		</control>
+		<control type="panel">
 			<left>40</left>
-			<top>322</top>
-			<width>1240</width>
-			<height>672</height>
+			<top>562</top>
+			<width>1840</width>
+			<height>492</height>
 			<orientation>vertical</orientation>
 			<enable>false</enable>
 			<visible>Control.HasFocus(94) + !String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
-			<itemlayout height="112" width="1240">
-				<control type="label">
+			<itemlayout height="164" width="920">
+				<control type="image">
 					<left>0</left>
 					<top>0</top>
-					<width>760</width>
-					<height>48</height>
-					<font>L_Menu</font>
+					<width>132</width>
+					<height>132</height>
+					<texture>$INFO[ListItem.Property(moon),lumen/moon/,.png]</texture>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>8</top>
+					<width>710</width>
+					<height>44</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label]$INFO[ListItem.Property(path),   [COLOR lumen_text_dim],[/COLOR]]</label>
+					<label>$INFO[ListItem.Label]</label>
 					<scroll>false</scroll>
 				</control>
 				<control type="label">
-					<left>780</left>
-					<top>0</top>
-					<width>460</width>
-					<height>48</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<align>right</align>
+					<left>160</left>
+					<top>50</top>
+					<width>710</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text</textcolor>
+					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label2]</label>
 				</control>
-				<control type="progress">
-					<left>0</left>
-					<top>58</top>
-					<width>1240</width>
-					<height>10</height>
-					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
-					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
-					<info>ListItem.Property(used)</info>
+				<control type="label">
+					<left>160</left>
+					<top>86</top>
+					<width>710</width>
+					<height>34</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Property(path)]</label>
+					<scroll>false</scroll>
 				</control>
 			</itemlayout>
-			<focusedlayout height="112" width="1240">
-				<control type="label">
+			<focusedlayout height="164" width="920">
+				<control type="image">
 					<left>0</left>
 					<top>0</top>
-					<width>760</width>
-					<height>48</height>
-					<font>L_Menu</font>
+					<width>132</width>
+					<height>132</height>
+					<texture>$INFO[ListItem.Property(moon),lumen/moon/,.png]</texture>
+				</control>
+				<control type="label">
+					<left>160</left>
+					<top>8</top>
+					<width>710</width>
+					<height>44</height>
+					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$INFO[ListItem.Label]$INFO[ListItem.Property(path),   [COLOR lumen_text_dim],[/COLOR]]</label>
+					<label>$INFO[ListItem.Label]</label>
 					<scroll>false</scroll>
 				</control>
 				<control type="label">
-					<left>780</left>
-					<top>0</top>
-					<width>460</width>
-					<height>48</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<align>right</align>
+					<left>160</left>
+					<top>50</top>
+					<width>710</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text</textcolor>
+					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label2]</label>
 				</control>
-				<control type="progress">
-					<left>0</left>
-					<top>58</top>
-					<width>1240</width>
-					<height>10</height>
-					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
-					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
-					<info>ListItem.Property(used)</info>
+				<control type="label">
+					<left>160</left>
+					<top>86</top>
+					<width>710</width>
+					<height>34</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Property(path)]</label>
+					<scroll>false</scroll>
 				</control>
 			</focusedlayout>
 			<content>
@@ -670,7 +1042,7 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.1.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.1.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.1.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.1.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.1.name))</visible>
 				</item>
 				<item>
@@ -678,7 +1050,7 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.2.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.2.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.2.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.2.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.2.name))</visible>
 				</item>
 				<item>
@@ -686,7 +1058,7 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.3.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.3.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.3.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.3.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.3.name))</visible>
 				</item>
 				<item>
@@ -694,7 +1066,7 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.4.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.4.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.4.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.4.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.4.name))</visible>
 				</item>
 				<item>
@@ -702,7 +1074,7 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.5.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.5.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.5.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.5.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.5.name))</visible>
 				</item>
 				<item>
@@ -710,866 +1082,952 @@
 					<label2>$INFO[Window(Home).Property(lumen.sys.disk.6.room)]</label2>
 					<onclick>noop</onclick>
 					<property name="path">$INFO[Window(Home).Property(lumen.sys.disk.6.path)]</property>
-					<property name="used">$INFO[Window(Home).Property(lumen.sys.disk.6.used)]</property>
+					<property name="moon">$INFO[Window(Home).Property(lumen.sys.disk.6.moon)]</property>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.6.name))</visible>
 				</item>
 			</content>
 		</control>
-		<control type="grouplist">
-			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+		<control type="group">
 			<visible>Control.HasFocus(96)</visible>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>Internet</label>
+			<control type="grouplist">
+				<left>40</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>Internet</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.InternetState]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.InternetState]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31139]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysLink]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31139]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[150]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.IPAddress]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$VAR[L_SysLink]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[150]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.IPAddress]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[13160]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.GatewayAddress]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[13159]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.SubnetMask]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[149]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.MacAddress]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[13161]</label>
+			<control type="grouplist">
+				<left>980</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[13160]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.GatewayAddress]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.DNS1Address]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[13159]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.SubnetMask]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[20307]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[13161]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.DNS1Address]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.DNS2Address]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[149]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Network.MacAddress]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[20307]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Network.DNS2Address]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
 		</control>
-		<control type="grouplist">
-			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+		<control type="group">
 			<visible>Control.HasFocus(97)</visible>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31137]</label>
+			<control type="grouplist">
+				<left>40</left>
+				<top>562</top>
+				<width>1800</width>
+				<height>462</height>
+				<control type="group">
+					<height>66</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31137]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.ScreenResolution]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.ScreenResolution]</label>
+				<control type="group">
+					<height>66</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>HDR</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysHDR]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>HDR</label>
+				<control type="group">
+					<height>66</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31140]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysGraphics]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$VAR[L_SysHDR]</label>
+				<control type="group">
+					<height>66</height>
+					<visible>String.Contains(System.GPUTemperature,°)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31141]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.GPUTemperature]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31140]</label>
+				<control type="group">
+					<height>66</height>
+					<visible>!String.IsEmpty(Control.GetLabel(4))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31142]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Control.GetLabel(4)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$VAR[L_SysGraphics]</label>
+				<control type="group">
+					<height>66</height>
+					<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Control.GetLabel(5)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>String.Contains(System.GPUTemperature,°)</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31141]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.GPUTemperature]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Control.GetLabel(4))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31142]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Control.GetLabel(4)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Control.GetLabel(5)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Control.GetLabel(6)) + !String.StartsWith(Control.GetLabel(6),$LOCALIZE[22010])</visible>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Control.GetLabel(6)]</label>
+				<control type="group">
+					<height>66</height>
+					<visible>!String.IsEmpty(Control.GetLabel(6)) + !String.StartsWith(Control.GetLabel(6),$LOCALIZE[22010])</visible>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>1530</width>
+						<height>66</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Control.GetLabel(6)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
 		</control>
-		<control type="grouplist">
-			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+		<control type="group">
 			<visible>Control.HasFocus(98) + !String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.cpu))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31994]</label>
+			<control type="grouplist">
+				<left>40</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.hardware))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>Hardware</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.hardware)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.cpu)]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.cpu))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31994]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.cpu)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.soc))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>SoC</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.soc))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>SoC</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.soc)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.soc)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.hardware))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>Hardware</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.hardware)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.revision))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31152]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.revision)]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.StartsWith(System.CPUFrequency,0) + !String.IsEmpty(System.CPUFrequency)</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31143]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.CPUFrequency]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.revision))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31152]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.revision)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>String.Contains(System.CPUTemperature,°)</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31141]</label>
+			<control type="grouplist">
+				<left>980</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.StartsWith(System.CPUFrequency,0) + !String.IsEmpty(System.CPUFrequency)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31143]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.CPUFrequency]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.CPUTemperature]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>String.Contains(System.CPUTemperature,°)</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31141]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[System.CPUTemperature]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31145]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31145]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysMemory]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[System.Memory(total)]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.serial))</visible>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31144]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.sys.serial)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.serial))</visible>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31144]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.sys.serial)]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31136]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$VAR[L_SysSystem]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
 		</control>
-		<control type="grouplist">
-			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+		<control type="group">
 			<visible>Control.HasFocus(99)</visible>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19012]</label>
+			<control type="grouplist">
+				<left>40</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19012]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendName]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendName]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19114]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendVersion]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19114]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19115]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendHost]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendVersion]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19116]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendDiskSpace]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19115]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendHost]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19116]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendDiskSpace]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19120]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendNumber]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19019]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendChannels]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19120]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendNumber]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Control.GetLabel(9))</visible>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Control.GetLabel(9)]</label>
+			<control type="grouplist">
+				<left>980</left>
+				<top>562</top>
+				<width>900</width>
+				<height>432</height>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19019]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendChannels]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<visible>!String.IsEmpty(Control.GetLabel(8))</visible>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Control.GetLabel(8)]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Control.GetLabel(9))</visible>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Control.GetLabel(9)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19163]</label>
+				<control type="group">
+					<height>72</height>
+					<visible>!String.IsEmpty(Control.GetLabel(8))</visible>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Control.GetLabel(8)]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendRecordings]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19163]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendRecordings]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31151]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31151]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendDeletedRecordings]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendDeletedRecordings]</label>
-				</control>
-			</control>
-			<control type="group">
-				<height>60</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
-					<width>390</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[19025]</label>
-				</control>
-				<control type="label">
-					<left>410</left>
-					<top>0</top>
-					<width>830</width>
-					<height>56</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[PVR.BackendTimers]</label>
+				<control type="group">
+					<height>72</height>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>260</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[19025]</label>
+					</control>
+					<control type="label">
+						<left>270</left>
+						<top>0</top>
+						<width>630</width>
+						<height>72</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[PVR.BackendTimers]</label>
+						<scroll>false</scroll>
+					</control>
 				</control>
 			</control>
 		</control>
 		<control type="grouplist">
 			<left>40</left>
-			<top>318</top>
-			<width>1240</width>
-			<height>720</height>
+			<top>562</top>
+			<width>1840</width>
+			<height>480</height>
 			<visible>[Control.HasFocus(94) | Control.HasFocus(98)] + String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(2))</visible>
 				<font>L_Menu</font>
@@ -1578,7 +2036,7 @@
 				<label>$INFO[Control.GetLabel(2)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(3))</visible>
 				<font>L_Menu</font>
@@ -1587,7 +2045,7 @@
 				<label>$INFO[Control.GetLabel(3)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(4))</visible>
 				<font>L_Menu</font>
@@ -1596,7 +2054,7 @@
 				<label>$INFO[Control.GetLabel(4)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
 				<font>L_Menu</font>
@@ -1605,7 +2063,7 @@
 				<label>$INFO[Control.GetLabel(5)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(6))</visible>
 				<font>L_Menu</font>
@@ -1614,7 +2072,7 @@
 				<label>$INFO[Control.GetLabel(6)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(7))</visible>
 				<font>L_Menu</font>
@@ -1623,7 +2081,7 @@
 				<label>$INFO[Control.GetLabel(7)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(8))</visible>
 				<font>L_Menu</font>
@@ -1632,7 +2090,7 @@
 				<label>$INFO[Control.GetLabel(8)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(9))</visible>
 				<font>L_Menu</font>
@@ -1641,7 +2099,7 @@
 				<label>$INFO[Control.GetLabel(9)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(10))</visible>
 				<font>L_Menu</font>
@@ -1650,7 +2108,7 @@
 				<label>$INFO[Control.GetLabel(10)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(11))</visible>
 				<font>L_Menu</font>
@@ -1659,7 +2117,7 @@
 				<label>$INFO[Control.GetLabel(11)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(12))</visible>
 				<font>L_Menu</font>
@@ -1668,7 +2126,7 @@
 				<label>$INFO[Control.GetLabel(12)]</label>
 			</control>
 			<control type="label">
-				<width>1240</width>
+				<width>1840</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(13))</visible>
 				<font>L_Menu</font>
@@ -1679,9 +2137,9 @@
 		</control>
 		<control type="textbox" id="30">
 			<left>40</left>
-			<top>318</top>
+			<top>562</top>
 			<width>1240</width>
-			<height>716</height>
+			<height>478</height>
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<pagecontrol>60</pagecontrol>
@@ -1690,9 +2148,9 @@
 			<visible>Control.IsVisible(30)</visible>
 			<control type="scrollbar" id="60">
 				<left>1300</left>
-				<top>322</top>
+				<top>566</top>
 				<width>8</width>
-				<height>708</height>
+				<height>470</height>
 				<texturesliderbackground border="0,4,0,4" colordiffuse="lumen_soft">lumen/scrollbar.png</texturesliderbackground>
 				<texturesliderbar border="0,4,0,4" colordiffuse="lumen_disabled">lumen/scrollbar.png</texturesliderbar>
 				<texturesliderbarfocus border="0,4,0,4" colordiffuse="lumen_focus">lumen/scrollbar.png</texturesliderbarfocus>
@@ -1704,9 +2162,9 @@
 		</control>
 		<control type="group" id="102">
 			<left>40</left>
-			<top>318</top>
+			<top>562</top>
 			<width>1240</width>
-			<height>716</height>
+			<height>400</height>
 			<control type="label">
 				<left>0</left>
 				<top>0</top>
@@ -1726,76 +2184,6 @@
 				<font>L_Plot</font>
 				<textcolor>lumen_text_dim</textcolor>
 				<label>$LOCALIZE[12397]</label>
-			</control>
-		</control>
-		<control type="group" id="104">
-			<left>1340</left>
-			<top>630</top>
-			<width>540</width>
-			<height>200</height>
-			<control type="label">
-				<left>0</left>
-				<top>0</top>
-				<width>300</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$LOCALIZE[31145]</label>
-			</control>
-			<control type="label">
-				<left>200</left>
-				<top>0</top>
-				<width>340</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<align>right</align>
-				<aligny>center</aligny>
-				<label>$INFO[System.Memory(used.percent)] / $INFO[System.Memory(total)]</label>
-			</control>
-			<control type="progress">
-				<left>0</left>
-				<top>48</top>
-				<width>540</width>
-				<height>10</height>
-				<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
-				<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
-				<info>System.Memory(used)</info>
-			</control>
-			<control type="label">
-				<left>0</left>
-				<top>96</top>
-				<width>300</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$LOCALIZE[31994]</label>
-			</control>
-			<control type="label">
-				<left>200</left>
-				<top>96</top>
-				<width>340</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<align>right</align>
-				<aligny>center</aligny>
-				<label>$VAR[L_SysHeat]</label>
-			</control>
-			<control type="progress">
-				<left>0</left>
-				<top>144</top>
-				<width>540</width>
-				<height>10</height>
-				<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
-				<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
-				<info>System.CPUUsage</info>
 			</control>
 		</control>
 	</controls>

@@ -1,8 +1,9 @@
 """The drawings of the settings (Settings.xml, SettingsCategory.xml): one per section, a few flat shapes with one of them lit
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
-side. build_pages.py uses them by these names. And avatars(), a light of the sky for each profile that has no picture
-(LoginScreen.xml, SettingsProfile.xml), and scene(), the picture Lumen's Subtitles page shows the look of subtitles on.
+side. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
+(SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
+subtitles on.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
@@ -13,7 +14,7 @@ from PIL import Image
 
 L = '#EADBC0'  # the light in Lumen's mark
 G1, G2, G3, G4 = '#4A4A54', '#3A3A42', '#2C2C33', '#212127'
-BG = 'GAP'  # what a gap between two shapes shows: the poster's or the page's colour
+BG = 'GAP'  # a gap between two shapes: the poster's colour, and nothing at all in a drawing that lies on a page (sheet)
 
 
 def r(x, y, w, h, rx, f, extra=''):
@@ -94,24 +95,6 @@ PAGES = {
 }
 
 
-# The profiles' pictures, in 200 x 200, on a lighter tile than the posters': the page behind them is darker still.
-SKY = (
- # a moon
- '<g transform="rotate(-24 100 100)">' + c(100, 100, 58, G2) + p(moon(100, 100, 58, .3), L) + '</g>' + c(38, 52, 4.5, G1) + c(166, 40, 6, G1) + c(158, 158, 4.5, G1),
- # a sun
- c(100, 100, 36, L) + rays(100, 100, 56, 72, 12, 9, G1),
- # a planet with its ring, which goes behind it at the top
- '<g transform="rotate(-22 100 100)">' + p('M28 100a72 20 0 0 1 144 0', 'none', 'stroke="%s" stroke-width="9" stroke-linecap="round"' % G2) + c(100, 100, 42, L)
- + p('M28 100a72 20 0 0 0 144 0', 'none', 'stroke="%s" stroke-width="19"' % BG) + p('M28 100a72 20 0 0 0 144 0', 'none', 'stroke="%s" stroke-width="9" stroke-linecap="round"' % G1) + '</g>',
- # the sun on the sea
- p('M48 108a52 52 0 0 1 104 0z', L) + r(24, 118, 152, 10, 5, G1) + r(46, 138, 108, 10, 5, G2) + r(70, 158, 60, 10, 5, G2),
- # a world going round another
- c(100, 100, 66, 'none', 'stroke="%s" stroke-width="8"' % G2) + c(100, 100, 26, G1) + c(146.7, 53.3, 29, BG) + c(146.7, 53.3, 21, L),
- # a comet
- '<g transform="rotate(-38 100 100)">' + r(26, 80, 88, 11, 5.5, G2) + r(8, 97, 104, 11, 5.5, G1) + r(40, 114, 74, 11, 5.5, G2) + c(134, 102, 37, BG) + c(134, 102, 29, L) + '</g>',
-)
-
-
 GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222229"/>'
             '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
@@ -121,31 +104,50 @@ def render(svg):
 	return Image.open(io.BytesIO(png)).convert('RGBA')
 
 
-def sheet(drawings, w, h, view, gap, back=''):
-	"""{name: image}. One SVG with every drawing side by side, then cut up: ImageMagick takes about a second for each file."""
-	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (i * w, w, h, view, back, d.replace(BG, gap))
-	                for i, d in enumerate(drawings.values()))
-	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(drawings) * w, h, GRADIENT, cells))
-	if whole.size != (len(drawings) * w, h):
-		raise ValueError('the drawings rendered at %d x %d' % whole.size)
+def sheet(drawings, w, h, view, gap=None, back=''):
+	"""{name: image}. One SVG with every drawing side by side, then cut up: ImageMagick takes about a second for each file. gap: the
+	colour of the gaps between shapes; None: they are holes, so what is under the drawing shows through them. SVG has no such paint: they
+	are drawn once in black and once in white, and what differs between the two is how much of each pixel is gap."""
+	def draw(colour):
+		cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (i * w, w, h, view, back, d.replace(BG, colour))
+		                for i, d in enumerate(drawings.values()))
+		whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(drawings) * w, h, GRADIENT, cells))
+		if whole.size != (len(drawings) * w, h):
+			raise ValueError('the drawings rendered at %d x %d' % whole.size)
+		return whole
+	whole = draw(gap) if gap else holes(draw('#000000'), draw('#FFFFFF'))
 	return {k: whole.crop((i * w, 0, (i + 1) * w, h)) for i, k in enumerate(drawings)}
+
+
+def holes(black, white):
+	"""The drawing without its gaps, from the two it was drawn with."""
+	import numpy as np
+	b, w = (np.asarray(i, dtype=np.float64) / 255 for i in (black, white))
+	solid = b[..., 3:]
+	b, w = b[..., :3] * solid, w[..., :3] * solid
+	left = np.clip(solid - (w - b).mean(-1, keepdims=True), 0, 1)
+	colour = np.clip(np.divide(b, left, out=np.zeros_like(b), where=left > 1 / 512), 0, 1)
+	return Image.fromarray(np.round(255 * np.concatenate([colour, left], -1)).astype(np.uint8), 'RGBA')
 
 
 def pictures():
 	"""{path under media/lumen/: image}"""
 	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
-	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200', '#0B0B0E')
-	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()}}
+	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200')
+	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()},
+	        **moons(), 'mark.png': mark(152)}
 
 
-def avatars():
-	"""{path under media/lumen/: image}, 1.png to 6.png, and add.png for a new one: square, their corners come from the mask they are
-	drawn with."""
-	s, tile = 416, '#1E1E24'
-	all_ = {**{str(i + 1): d for i, d in enumerate(SKY)}, 'add': r(94, 58, 12, 84, 6, L) + r(58, 94, 84, 12, 6, L)}
-	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="0 0 200 200">%s%s</svg>' % (i * s, s, s, r(0, 0, 200, 200, 0, tile), d.replace(BG, tile)) for i, d in enumerate(all_.values()))
-	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s</svg>' % (len(all_) * s, s, cells))
-	return {'avatars/%s.png' % k: whole.crop((i * s, 0, (i + 1) * s, s)) for i, k in enumerate(all_)}
+def moons(size=132):
+	"""moon/0.png to moon/100.png: a moon of which that many percent are lit, 5 apart."""
+	steps = {'moon/%d.png' % k: c(66, 66, 64, '#26262C') + (c(66, 66, 64, L) if k == 100 else p(moon(66, 66, 64, k / 100), L) if k else '') for k in range(0, 101, 5)}
+	return sheet(steps, size, size, '0 0 132 132')
+
+
+def mark(size):
+	"""Lumen's mark as make_brand.py draws it, in this page's greys."""
+	return sheet({'mark': p('M155 192.990A82 82 0 1 0 71.290 60H131A24 24 0 0 1 155 84Z', L)
+	              + p('M55 70H131A14 14 0 0 1 145 84V212A14 14 0 0 1 131 226H55A14 14 0 0 1 41 212V84A14 14 0 0 1 55 70Z', G1)}, size, size, '0 0 256 256')['mark']
 
 
 def scene(w, h):

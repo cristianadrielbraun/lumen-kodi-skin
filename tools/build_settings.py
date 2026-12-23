@@ -9,7 +9,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, label, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, ROWS_H, ROWS_W, ROWS_Y, beside, category_pill, help_beside, pill_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, ROWS_H, ROWS_W, ROWS_Y, background, beside, category_pill, help_beside, pill_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -537,7 +537,7 @@ def look(x, y, w_, h):
                    control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
 
 
-put(image(0, 0, 1920, 1080, 'lumen/white.png', 'lumen_page'),
+put(background(),
     control('group', vis('!%s | %s' % (here(SUBTITLES), LOOK)), *beside('$VAR[LumenCategoryArt]')),
     look(BESIDE_X, ROWS_Y, BESIDE_W, 248),
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', loc('Lumen settings')), CLOCK,

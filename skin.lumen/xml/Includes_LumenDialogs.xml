@@ -1491,7 +1491,7 @@
 	</variable>
 	<variable name="L_FileName">
 		<value condition="String.IsEqual(ListItem.Label,..) + String.IsEmpty(ListItem.Icon)">$LOCALIZE[31149]</value>
-		<value condition="String.IsEqual(ListItem.Label,..)">$LOCALIZE[31111]</value>
+		<value condition="String.IsEqual(ListItem.Label,..)">$LOCALIZE[31167]</value>
 		<value>$INFO[ListItem.Label]</value>
 	</variable>
 </includes>

@@ -10,6 +10,7 @@ first of all), and unpacking a bundle's raw pixels is quicker than decoding a PN
 PNGs stay in the repository as the bundle's sources (hand-drawn ones included: KEEP_ROUND); build_repo.py and
 deploy.sh leave the packed ones out of the skin.
 Icons are drawn as SVG in tools/icons/ and rendered by ImageMagick (librsvg): see icon()."""
+import functools
 import io
 import os
 import subprocess
@@ -137,8 +138,8 @@ def gradient(w, h, horizontal, stops):
 
 
 def fade_down(w, h, top, bottom):
-	"""White: nothing above top, solid from bottom down."""
-	img = gradient(w, h, False, [(0, 0), (top / h, 0), (bottom / h, 255), (1, 255)])
+	"""White: solid down to top, nothing from bottom down."""
+	img = gradient(w, h, False, [(0, 255), (top / h, 255), (bottom / h, 0), (1, 0)])
 	white = Image.new('RGBA', (w, h), (255, 255, 255, 0))
 	white.putalpha(img.getchannel('A'))
 	return white
@@ -333,6 +334,32 @@ def shade_base():
 	return dithered(np.stack([v * keep for v in PAGE], -1))
 
 
+WARM = (0xEA, 0xDB, 0xC0)  # the light in Lumen's mark
+
+
+def glow_page():
+	"""The page of the settings, the library and the TV: black, with Lumen's light on its right side, behind the drawing."""
+	import numpy as np
+	x, y = base_grid()
+	away = np.sqrt(((x[None, :] - 1505) / 900) ** 2 + ((y[:, None] - 300) / 620) ** 2)
+	light = .10 * np.clip(1 - away, 0, 1) * smooth(np.clip((x - 806) / 346, 0, 1))[None, :]
+	return dithered(np.stack([v * light for v in WARM], -1))
+
+
+def glow_face(w=896, h=704):
+	"""The light behind a face, for a picture of twice its size, on black as the page is: blended over it, its colours would come out in
+	bands."""
+	import numpy as np
+	x, y = ((np.arange(n) + .5) / n * 2 - 1 for n in (w, h))
+	away = np.sqrt(x[None, :] ** 2 + y[:, None] ** 2)
+	light = np.interp(away, (0, .48, 1), (.20, .07, 0))
+	return dithered(np.stack([v * light for v in WARM], -1))
+
+
+def face_r(size):
+	return {'round': size / 2, 'soft': round(size * .34), 'square': 0}[SHAPE]
+
+
 WIDE = 16  # a picture Kodi stretches across has a width that is a multiple of this. Kodi widens the others to one, and fills
 # the new columns of every row with the last pixel of the first row (21.3, CTexture::ClampToEdge): stretched, a gradient that
 # begins see-through is lost in its last part
@@ -432,6 +459,12 @@ def spinner(size, spokes=12):
 ICONS = os.path.join(os.path.dirname(__file__), 'icons')
 
 
+@functools.lru_cache(maxsize=None)  # the three shapes draw the same icons, and each takes ImageMagick a moment
+def rendered(svg):
+	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'png:-'], input=svg.encode(), capture_output=True, check=True).stdout
+	return Image.open(io.BytesIO(png)).convert('RGBA')
+
+
 def icon(name, size, color=(255, 255, 255, 255), stroke=None, box=None):
 	"""tools/icons/<name>.svg as a size x size image (box: the drawing's size inside it, centred; default: all of it),
 	in color. stroke: another line width, in grid units."""
@@ -440,9 +473,7 @@ def icon(name, size, color=(255, 255, 255, 255), stroke=None, box=None):
 		svg = svg.replace('stroke-width="1.75"', 'stroke-width="%s"' % stroke, 1)
 	px = box or size
 	svg = svg.replace('<svg ', '<svg width="%d" height="%d" ' % (px, px), 1)
-	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'png:-'], input=svg.encode(), capture_output=True,
-	                     check=True).stdout
-	art = Image.open(io.BytesIO(png)).convert('RGBA')
+	art = rendered(svg)
 	if art.size != (px, px):
 		raise ValueError('%s.svg rendered at %s, not %d px' % (name, art.size, px))
 	out = Image.new('RGBA', (size, size), color[:3] + (0,))
@@ -726,6 +757,13 @@ def generate(shape):
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
 	save(shade_base(), 'shade_base.png')  # Home and Lumen's pages: lumen_page with the darkening in
+	save(glow_page(), 'glow_page.png')  # the settings, the library and the TV's pages
+	save(glow_face(), 'glow_face.png')  # LoginScreen: behind the profile with the focus
+	# a profile's face (LoginScreen, SettingsProfile): Corners' shapes at their fullest, a circle, a squircle or a square; its ring, and
+	# the outline of the one that isn't there yet
+	save(rounded(360, 360, face_r(360), exact=True), 'mask_face.png')
+	save(ring(260, 260, face_r(240) and face_r(240) + 10, 4, exact=True), 'ring_face.png')
+	save(ring(240, 240, face_r(240), 2, exact=True), 'ring_face_new.png')
 	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
 	gx, gy, gw, gh = GLASS
@@ -769,10 +807,10 @@ def generate(shape):
 	scene = setting_art.scene(540, 248)
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
-	if SHAPE == 'round':  # the settings' posters and drawings, the profiles' pictures: no corners of their own
-		DONE.update({**setting_art.pictures(), **setting_art.avatars()})
-	# over a drawing: into the page above the rows (white: each page gives it its own colour). A list at the right (DialogSelect):
-	# the page it came from, dim, and nearly black under the list; 256 wide, Kodi stretches it
+	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
+		DONE.update(setting_art.pictures())
+	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and
+	# nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')
 	save(gradient(256, 16, True, [(0, 168), (0.3, 168), (0.62, 253), (1, 253)]), 'veil.png')
 	# the same column over a video or a picture that fills the screen: only its side of it (build_dialogs.veil_side)

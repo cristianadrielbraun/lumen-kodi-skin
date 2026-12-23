@@ -12,9 +12,9 @@ posters and one of wide pictures, both over the focused item's fanart. The cards
 Includes_Lumen.xml).
 """
 from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
-                           column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
+                           column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
 from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
-                         CLOCK, DOT, STILL, INVALID, long_name)
+                         CLOCK, DOT, STILL, INVALID, background, long_name)
 
 ENABLED = 'Control.IsEnabled(%d)'
 ROW, ROWS_SHOWN = 80, 9  # a list's rows: a pill 76 high and the gap to the next one
@@ -51,10 +51,6 @@ def filters():
 def page_head(crumbs, title, width=SCREEN_W - 80):
 	"""The top of a page: where it is, what it is called, the time."""
 	return [label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', crumbs), CLOCK, label(40, 114, width, 96, 'L_Title', 'lumen_text', title)]
-
-
-def background():
-	return image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page')
 
 
 def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), crumbs='$VAR[L_MediaCrumbs]', default=50, hidden=(12,)):
