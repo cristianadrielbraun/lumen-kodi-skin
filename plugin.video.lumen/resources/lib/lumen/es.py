@@ -149,6 +149,13 @@ ES = {
 	'No tv shows lists found there': 'No se encontraron listas de series ahí',
 	'%s items · %s': '%s títulos · %s',
 
+	# ---- refresh.py: when the lists were last refreshed (the gear menu) ---------------------------------------------
+	'Just now': 'Recién',
+	'%d min ago': 'Hace %d min',
+	'%d h ago': 'Hace %d h',
+	'1 day ago': 'Hace 1 día',
+	'%d days ago': 'Hace %d días',
+
 	# ---- mylist.py / movie.py ---------------------------------------------------------------------------------------
 	'Added to My List': 'Agregado a Mi lista',
 	'Removed from My List': 'Quitado de Mi lista',

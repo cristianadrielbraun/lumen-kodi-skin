@@ -210,6 +210,7 @@
 			<textoffsetx>36</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 			<texturenofocus />
+			<invalidcolor>FFD93D42</invalidcolor>
 		</control>
 		<control type="sliderex" id="13">
 			<width>1240</width>

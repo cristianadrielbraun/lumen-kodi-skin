@@ -492,9 +492,9 @@ def sym_key(kind, size=96):
 # Lumen's icon textures: file -> (drawing, size[, box]). size: twice the largest the skin shows it at; box: the drawing's
 # size inside it, when the skin wants a margin around it (the player's buttons: the icon sits inside a disc).
 ICON_FILES = {
-	# Home's top bar (36) and the gear menu's rows (manager.main_menu: 36; menu_reload also marks calibration: 64)
+	# Home's top bar (36) and the gear menu's (rows 36, round buttons 44, its gear 52; menu_reload also marks calibration: 64)
 	'icon_search.png': ('search', 72, 64), 'icon_download.png': ('download', 72, 64), 'icon_dice.png': ('dice', 72, 64),
-	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sun', 'gear', 'reload', 'exit', 'restart',
+	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sliders', 'gear', 'reload', 'exit', 'restart',
 	                                         'moon', 'power',
 	                                         # the card menu (Custom_1156)
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
@@ -791,7 +791,9 @@ def generate(shape):
 	# over a drawing: into the page above the rows (white: each page gives it its own colour). A list at the right (DialogSelect):
 	# the page it came from, dim, and nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')
-	save(gradient(256, 16, True, [(0, 168), (0.3, 168), (0.62, 250), (1, 250)]), 'veil.png')
+	save(gradient(256, 16, True, [(0, 168), (0.3, 168), (0.62, 253), (1, 253)]), 'veil.png')
+	# the same column over a video or a picture that fills the screen: only its side of it (build_dialogs.veil_side)
+	save(gradient(256, 16, True, [(0, 0), (0.375, 244), (1, 252)]), 'veil_side.png')
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')

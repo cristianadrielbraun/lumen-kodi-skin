@@ -570,6 +570,10 @@ class Service(xbmc.Monitor):
 				refresh.tell_quota(self.player.isPlaying())  # MDBList's calls for today ran out: once, wherever the user is
 			except Exception as e:
 				refresh.log('quota notice: %s' % e, xbmc.LOGWARNING)
+			try:
+				refresh.publish_refreshed()  # the gear menu's "20 min ago"
+			except Exception as e:
+				refresh.log('last refresh not published: %s' % e, xbmc.LOGWARNING)
 			self.dl_flags()  # again after this pass's slow part: a setting changed meanwhile shows now
 			if dl_on and not self.player.isPlaying():
 				try:

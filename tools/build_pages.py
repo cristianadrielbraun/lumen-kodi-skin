@@ -10,13 +10,16 @@ The settings' first page is built as Home is (rows of posters, the focused one's
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
 from build_dialogs import (E, Comment, write, control, box, card, item_icon, include, use, vis, label, image, pill, heading, nav,
-                           dialog, button, pill_button, buttons_row, anim, effect, fitted, counts, rows, row_list, LITE,
-                           SCREEN_W, SCREEN_H)
+                           dialog, button, pill_button, buttons_row, anim, effect, fitted, counts, rows, row_list, column,
+                           column_opening, column_title, veil, veil_side, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 
 ROW = 76  # a setting's row (SkinSettings: the same)
 # An on/off row's label2: blank, as wide as the switch. Kodi draws a radiobutton's label across the whole row, over the
 # switch; a label2 makes it shorten the label where the two would meet (CGUIButtonControl::ProcessText).
 SWITCH_ROOM = '\u2003' * 3
+# an edit whose text Kodi doesn't take, as a profile's empty name: its label in this red, which reads on the page and on the white pill.
+# Without it Kodi keeps the text's own white, on the pill too
+INVALID = E('invalidcolor', 'FFD93D42')
 CAT_ROW = 72  # a category's pill, 8 px apart (SkinSettings: 80 per row)
 
 
@@ -30,10 +33,11 @@ def row_look(width, height=ROW):
 	        E('texturenofocus')]
 
 
-def setting_templates(width, caps=True, title_h=60):
+def setting_templates(width, caps=True, title_h=60, slider=None, value=150):
 	"""The controls CGUIDialogSettingsBase (xbmc/settings/dialogs/GUIDialogSettingsBase.cpp) copies into grouplist 5,
 	one per setting: 7 button, 8 radiobutton, 9 spincontrolex, 11 separator, 12 edit, 13 sliderex (settings slider),
-	14 group title, 15 colorbutton. Kodi hides the templates and sets each copy's width to the grouplist's."""
+	14 group title, 15 colorbutton. Kodi hides the templates and sets each copy's width to the grouplist's. slider, value: a
+	slider's own width, and the room for its value beside it."""
 	switch = []
 	for state in ('on', 'off'):
 		for when, colour in (('focus', 'lumen_focus_text'), ('nofocus', 'lumen_text'), ('disabled', 'lumen_disabled')):
@@ -44,16 +48,17 @@ def setting_templates(width, caps=True, title_h=60):
 		arrows += [E('texture%s' % kind, 'lumen/%s.png' % name, colordiffuse='FF7C7C84'),
 		           E('texture%sfocus' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_focus_text'),
 		           E('texture%sdisabled' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_disabled')]
+	slider = slider or min(360, width // 3)
 	return [
 		control('button', *row_look(width), id=7),
 		control('radiobutton', *row_look(width), *switch, E('radioposx', width - 36 - 72), E('radioposy', (ROW - 40) // 2),
 		        E('radiowidth', 72), E('radioheight', 40), E('label2', SWITCH_ROOM), id=8),
 		control('spincontrolex', *row_look(width), *arrows, E('spinwidth', 40), E('spinheight', 40), E('spinposx', 24), id=9),
 		control('image', E('width', width), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), id=11),
-		control('edit', *row_look(width), id=12),
+		control('edit', *row_look(width), INVALID, id=12),
 		# the slider takes up to a third of the row; the label stops short of the value Kodi draws left of the slider
-		control('sliderex', *row_look(width), E('sliderwidth', min(360, width // 3)), E('sliderheight', 40),
-		        E('textwidth', width - 2 * 36 - min(360, width // 3) - 150),
+		control('sliderex', *row_look(width), E('sliderwidth', slider), E('sliderheight', 40),
+		        E('textwidth', width - 2 * 36 - slider - value),
 		        E('texturesliderbar', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='FF6E6E76'),
 		        E('texturesliderbardisabled', 'lumen/slider_bar.png', border='8,0,8,0', colordiffuse='lumen_disabled'),
 		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),
@@ -332,28 +337,28 @@ def settings_category():
 
 # --- DialogSettings.xml: the settings dialogs ------------------------------------------------------------------------
 
-SHEET_X, SHEET_W = 1096, 800
+FULLSCREEN = 'VideoPlayer.IsFullscreen'  # a video, or a game
+SETTINGS_ROW = ROW + 4  # with the gap to the next one
 
 
 def dialog_settings():
 	"""DialogSettings.xml: the settings dialogs Kodi builds on CGUIDialogSettingsBase (WindowIDs.dox: the player's
 	video, audio, subtitle and colour settings, content, profile, lock, library export, network, peripherals, PVR
 	timers and recordings, media filter, info providers). 2 heading, grouplist 5 (templates 7-15), 6 description, 28
-	OK, 29 Cancel, 30 a third button: Kodi labels or hides those three per dialog. Lumen: a sheet on the right, over the
-	video during playback (no dim then), the buttons at the foot."""
-	x, w = SHEET_X, SHEET_W
-	inner = w - 48
-	return E('window', E('include', 'L_WinSlideRight'),
-	         E('controls',
-	           control('group', vis('!Player.HasVideo'), E('include', 'L_Dim')),
-	           use('L_Panel', left=str(x), top='24', width=str(w), height='1032'),
-	           heading(x + 48, 64, w - 96, 2),
-	           control('grouplist', *box(x + 24, 132, inner, 720), E('itemgap', 4), E('pagecontrol', 60),
+	OK, 29 Cancel, 30 a third button: Kodi labels or hides those three per dialog. Lumen: a column at the right, as a list to
+	choose from opens; over a video the picture stays in sight, as many of these change it. What the focused setting does is
+	under the rows, above the buttons."""
+	w, top = WIDE_W, 184
+	h = 8 * SETTINGS_ROW + 28 - 4  # eight rows and a line between two of them, as most of these have
+	return E('window', column_opening(),
+	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN), column(
+	           column_title(48, 2, width=w),
+	           control('grouplist', *box(0, top, w, h), E('itemgap', 4), E('pagecontrol', 60),
 	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5),
-	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='136', height='712'),
-	           help_text(6, x + 60, 870, w - 120, 66),
-	           buttons_row(9001, x + 48, 960, w - 96, [28, 29, 30], E('onup', 5), E('ondown', 5)),
-	           *setting_templates(inner)),
+	           use('L_ScrollBar', of='5', left=str(w + 14), top=str(top + 4), height=str(h - 8)),
+	           help_text(6, 36, top + h + 14, w - 72, 96),
+	           buttons_row(9001, 0, 976, w, [28, 29, 30], E('onup', 5), E('ondown', 5), align='left'),
+	           *setting_templates(w, title_h=44, slider=150, value=160), x=WIDE_X)),
 	         type='dialog')
 
 
@@ -605,7 +610,7 @@ def dialog_addon_info():
 def settings_list():
 	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD and GameOSD after setting
 	Window(Home).Property(lumen.menu): osd, 3d or games. Each item closes the menu and opens Kodi's window or runs
-	Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp)."""
+	Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp). A column at the right, as the panels it opens."""
 	is_ = lambda c: 'String.IsEqual(Window(Home).Property(lumen.menu),%s)' % c
 	stereo_on = 'Integer.IsGreater(System.StereoscopicMode,0)'
 	entries = [
@@ -628,53 +633,78 @@ def settings_list():
 		('games', 35226, 'ActivateWindow(gameadvancedsettings)', None)]
 	items = [E('item', E('label', '$LOCALIZE[%d]' % s), E('onclick', 'Dialog.Close(1101,true)'), E('onclick', action),
 	           vis(is_(c) + (' + ' + cond if cond else ''))) for c, s, action, cond in entries]
-	W, RW, R = 680, 632, 76
-	variants = [(cond, 40 + 44 + 20 + n * R + 24) for n, cond in counts(9000, 7, 1)]
-	lst = control('list', *box(24, 104, RW, 7 * R), E('orientation', 'vertical'), E('scrolltime', 200),
-	              *rows(9000, RW, R, 'plain'), E('content', *items), id=9000)
-	return E('window', E('defaultcontrol', 9000, always='true'), E('include', 'L_DialogOpen'),
-	         E('onunload', 'ClearProperty(lumen.menu,home)'),
-	         E('controls', E('include', 'L_Dim'),
-	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 40, W - 96, None, '$VAR[L_MenuHeading]'), lst])),
+	W, R, top = WIDE_W, 80, 184  # where the panels it opens have theirs
+	return E('window', E('defaultcontrol', 9000, always='true'), column_opening(),
+	         E('onunload', 'ClearProperty(lumen.menu,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN), column(
+	           column_title(48, None, '$VAR[L_MenuHeading]', W),
+	           control('list', *box(0, top, W, 7 * R), E('orientation', 'vertical'), E('onup', 9000), E('ondown', 9000), E('scrolltime', 200),
+	                   *rows(9000, W, R, 'plain'), E('content', *items), id=9000), x=WIDE_X)),
 	         type='dialog', id='1101')
 
 
 # --- Custom_1103_LumenMenu.xml: the gear menu ----------------------------------------------------------------------
 
+def round_button(id, icon, cond, *more, size=76, drawn=44):
+	"""A round button of the gear menu: its icon is a radiobutton's radio picture, which goes dark with the focus."""
+	glyphs = [E('textureradio%s%s' % (state, when), 'lumen/menu_%s.png' % icon, colordiffuse=colour)
+	          for state in ('on', 'off') for when, colour in (('focus', 'lumen_focus_text'), ('nofocus', 'lumen_text'))]
+	return control('radiobutton', E('width', size), E('height', size), E('label', ''), E('texturefocus', 'lumen/disc.png', colordiffuse='lumen_focus'),
+	               E('texturenofocus', 'lumen/disc.png', colordiffuse='lumen_button'), *glyphs, E('radioposx', (size - drawn) // 2),
+	               E('radioposy', (size - drawn) // 2), E('radiowidth', drawn), E('radioheight', drawn), *more, vis(cond), id=id)
+
+
 def gear_menu():
-	"""Custom_1103_LumenMenu.xml: the gear menu (Home's top bar, top right), the skin's own so it opens at once: run
-	by the plugin it waited for a Python start, seconds on the box while Lumen's service refreshed rows. Lumen's own
-	actions still run plugin.video.lumen, after the choice. CoreELEC (it ships service.coreelec.settings) starts Kodi
-	again when it quits, so there quitting is a restart, and the device's own entries follow (each only where Kodi
-	can). An item closes the menu at once (force) before its action: ReloadSkin under an open custom dialog once
-	crashed Kodi."""
+	"""Custom_1103_LumenMenu.xml: the gear menu, under the gear of Home's top bar, which stays lit while it is open. The skin's
+	own, so it opens at once: run by the plugin it waited for a Python start, seconds on the box while Lumen's service refreshed
+	rows. Lumen's own actions still run plugin.video.lumen, after the choice. List 3: the settings (Lumen's are the first row of posters there) and
+	Lumen's actions, with how things are on the right (lumen.refreshed: the service, lumen/refresh.py publish_refreshed). Buttons
+	in 9001: what stops or starts something. CoreELEC (it ships service.coreelec.settings) starts Kodi again when it quits, so
+	there quitting is a restart, and the device's own follow (each only where Kodi can). Each closes the menu at once (force)
+	before its action: ReloadSkin under an open custom dialog once crashed Kodi."""
 	box_ = 'System.HasAddon(service.coreelec.settings)'
-	lite = 'Skin.HasSetting(lumen_lite)'
 	plugin = '$VAR[L_Run]action=%s)'
-	entries = [('$LOCALIZE[31690]', 'refresh', plugin % 'refresh_now', None),
-	           ('$LOCALIZE[31691]', 'upload', plugin % 'send_history', None),
-	           ('$LOCALIZE[31914]: $LOCALIZE[31916]', 'gauge', plugin % 'display_mode', lite),
-	           ('$LOCALIZE[31914]: $LOCALIZE[31917]', 'gauge', plugin % 'display_mode', '!' + lite),
-	           ('$LOCALIZE[31905]', 'sun', 'ActivateWindow(SkinSettings)', None),
-	           ('$LOCALIZE[31692]', 'gear', 'ActivateWindow(Settings)', None),
-	           ('$LOCALIZE[31693]', 'reload', 'ReloadSkin()', None),
-	           ('$LOCALIZE[31695]', 'exit', 'Quit()', box_),
-	           ('$LOCALIZE[31694]', 'exit', 'Quit()', '!' + box_),
-	           ('$LOCALIZE[31696]', 'restart', 'Reboot()', box_ + ' + System.CanReboot'),
-	           ('$LOCALIZE[31697]', 'moon', 'Suspend()', box_ + ' + System.CanSuspend'),
-	           ('$LOCALIZE[31698]', 'power', 'Powerdown()', box_ + ' + System.CanPowerDown')]
-	items = [E('item', E('label', text), E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'),
-	           E('onclick', 'Dialog.Close(1103,true)'), E('onclick', action), *([vis(cond)] if cond else []))
-	         for text, icon, action, cond in entries]
-	W, top, R, N = 680, 116, 76, 10
-	variants = [(cond, top + n * R + 40) for n, cond in counts(3, N, least=1)]
-	lst = control('list', *box(28, top, W - 56, N * R), E('orientation', 'vertical'), E('onup', 3), E('ondown', 3),
-	              E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W - 56, R, 'menu'), E('content', *items), id=3)
-	return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'),
+	close = E('onclick', 'Dialog.Close(1103,true)')
+	entries = [(5, 'sliders', 'ActivateWindow(Settings)', None),
+	           (31690, 'refresh', plugin % 'refresh_now', '$INFO[Window(Home).Property(lumen.refreshed)]'),
+	           (31691, 'upload', plugin % 'send_history', None),
+	           (31914, 'gauge', plugin % 'display_mode', '$VAR[L_PerformanceNow]')]
+	items = [E('item', E('label', '$LOCALIZE[%d]' % text), E('label2', now) if now else None,
+	           E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'), close, E('onclick', action))
+	         for text, icon, action, now in entries]
+	stops = [(31693, 'reload', 'ReloadSkin()', None),
+	         (31695, 'exit', 'Quit()', box_),
+	         (31694, 'exit', 'Quit()', '!' + box_),
+	         (31696, 'restart', 'Reboot()', box_ + ' + System.CanReboot'),
+	         (31697, 'moon', 'Suspend()', box_ + ' + System.CanSuspend'),
+	         (31698, 'power', 'Powerdown()', box_ + ' + System.CanPowerDown')]
+	W, R, top = 640, 80, 140
+	slot, size = W // 5, 76  # five on the box: a button in the middle of each fifth, its name under it in one or two lines
+	below = top + len(items) * R + 36
+	back = E('onup', 'SetFocus(3,%d,absolute)' % (len(items) - 1)), E('ondown', 'SetFocus(3,0,absolute)')  # to the nearest row
+	return E('window', E('defaultcontrol', 3, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
 	         E('onload', 'SetFocus(3,0,absolute)'),  # from the top each time, as a select dialog does
-	         E('controls', E('include', 'L_Dim'),
-	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 44, W - 96, None, 'Lumen'), lst])),
+	         E('controls', veil(),
+	           # Home's gear and clock, where they are there, above the dark: tools/build_home.py
+	           image(1816, 40, 64, 64, 'lumen/disc.png', 'FFEADBC0'),
+	           image(1822, 46, 52, 52, 'lumen/menu_gear.png', 'FF141418'),
+	           label(1430, 40, 350, 64, 'L_Clock', 'B3FFFFFF', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)')),
+	           column(
+	             control('list', *box(0, top, W, len(items) * R), E('orientation', 'vertical'), E('onup', 9001), E('ondown', 9001),
+	                     E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W, R, 'entry'), E('content', *items), id=3),
+	             control('grouplist', *box((slot - size) // 2, below, W, size), E('orientation', 'horizontal'), E('itemgap', slot - size),
+	                     *back, *[round_button(9010 + i, icon, cond, close, E('onclick', action))
+	                                          for i, (_, icon, action, cond) in enumerate(stops)], id=9001),
+	             control('grouplist', *box(8, below + size + 8, W, 64), E('orientation', 'horizontal'), E('itemgap', 16),
+	                     *[control('label', E('width', slot - 16), E('height', 64), E('font', 'L_Small'), E('textcolor', 'lumen_text_dim'),
+	                               E('align', 'center'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[%d]' % text), vis(cond))
+	                       for text, _, _, cond in stops]),
+	             x=SCREEN_W - 40 - W, start='0,-24', time=180)),
 	         type='dialog', id='1103')
+
+
+def gear_menu_vars():
+	return [E('variable', E('value', '$LOCALIZE[31916]', condition=LITE), E('value', '$LOCALIZE[31917]'), name='L_PerformanceNow')]
 
 
 # --- Custom_1156_LumenCardMenu.xml: a card's menu ---------------------------------------------------------------
@@ -839,7 +869,7 @@ def settings_list_vars():
 
 
 if __name__ == '__main__':
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *hub_vars(), *settings_list_vars(), *addon_row_vars(), *card_menu_vars()), 'variables of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *hub_vars(), *settings_list_vars(), *gear_menu_vars(), *addon_row_vars(), *card_menu_vars()), 'variables of the settings pages')
 	for name, build, about in (
 			('Settings.xml', settings_hub, 'the settings hub'),
 			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),

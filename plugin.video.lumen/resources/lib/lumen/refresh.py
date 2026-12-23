@@ -274,12 +274,41 @@ def check_quota(force=False):
 	publish_quota()
 
 
+REFRESHED = 'lumen.refreshed'  # Home property: how long ago the lists were asked for, beside the gear menu's Refresh lists now
+
+
+def ago(seconds):
+	"""'20 min ago', for how long ago something was."""
+	from lumen.lang import t
+	minutes = int(seconds // 60)
+	if minutes < 1:
+		return t('Just now')
+	if minutes < 60:
+		return t('%d min ago') % minutes
+	if minutes < 24 * 60:
+		return t('%d h ago') % (minutes // 60)
+	days = minutes // (24 * 60)
+	return t('1 day ago') if days == 1 else t('%d days ago') % days
+
+
+def publish_refreshed():
+	"""When the lists were last asked for: the latest of the rows that don't follow what you watch (those are, after every video),
+	or of any when there are no others. The service, every tick; nothing when no row was ever fetched."""
+	checked, spec = store().read_checked(), widgets()
+	lists = [checked[k] for k, v in spec.items() if v['source'] not in config.PERSONAL and checked.get(k)] or \
+		[checked[k] for k in spec if checked.get(k)]
+	text, home = ago(max(0, time.time() - max(lists))) if lists else '', xbmcgui.Window(10000)
+	if home.getProperty(REFRESHED) != text:
+		home.setProperty(REFRESHED, text)
+
+
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
-	"""_refresh, then the MDBList usage it leaves (Lumen settings > Rows) is published."""
+	"""_refresh, then the MDBList usage it leaves (Lumen settings > Rows) is published, and when this was."""
 	try:
 		return _refresh(keys, reserve, max_age)
 	finally:
 		publish_quota()
+		publish_refreshed()
 
 
 def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):

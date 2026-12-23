@@ -512,9 +512,9 @@ def keys(pid):
 			key('Back', 1, 1)
 			builtin('ActivateWindow(1103)')
 			time.sleep(1)
-			builtin('SetFocus(3,3,absolute)')  # Lumen settings
+			builtin('SetFocus(3,0,absolute)')  # Settings (until skin 0.8.0: Lumen settings, the fourth)
 			time.sleep(0.5)
-			press('ok', 'Window.IsActive(SkinSettings)', 't_item')
+			press('ok', 'Window.IsActive(Settings)', 't_item')
 			builtin('ActivateWindow(Home)')
 			time.sleep(1)
 		result = {k: middle(v) for k, v in took.items()}

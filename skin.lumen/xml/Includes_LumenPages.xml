@@ -72,6 +72,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),3d)">$LOCALIZE[36501]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),games)">$LOCALIZE[15016]</value>
 	</variable>
+	<variable name="L_PerformanceNow">
+		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31916]</value>
+		<value>$LOCALIZE[31917]</value>
+	</variable>
 	<variable name="L_AddonIcon">
 		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + System.AddonIsEnabled(plugin.video.pov)">$INFO[System.AddonIcon(plugin.video.pov)]</value>
 		<value>$INFO[ListItem.Icon]</value>

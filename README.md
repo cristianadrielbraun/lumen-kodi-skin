@@ -38,7 +38,7 @@ The zips don't update themselves; the repository does.
 - **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites.
   - Your OpenSubtitles account (free) raises how many subtitles you can download a day: enter it in the same place.
 
-Lumen's own settings are in the gear menu > Lumen settings, or Settings > Interface > Skin > Configure skin.
+Lumen's own settings are the first row of Settings (gear menu > Settings), or Settings > Interface > Skin > Configure skin.
 
 ## What Lumen changes outside itself
 

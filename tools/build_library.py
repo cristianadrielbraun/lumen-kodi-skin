@@ -7,9 +7,10 @@ control ids Kodi's code fills and reads, noted in each function's docstring with
 (github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; where only one of them has an id it says so).
 """
 from build_dialogs import (E, Comment, write, control, box, item_icon, use, vis, label, image, pill, heading, button, pill_button,
-                           buttons_row, rows, row_list, dialog, LITE, SCREEN_W, SCREEN_H)
+                           buttons_row, rows, row_list, dialog, column, column_opening, column_title, veil, veil_side, WIDE_X, WIDE_W, LITE,
+                           SCREEN_W, SCREEN_H)
 from build_media import media_page, opt, opt_toggle, sort_options, still, view_list, card_focus, watched_marks, TOP, ENABLED
-from build_pages import row_look, ROW, SHEET_X, SHEET_W, side_toggle, page
+from build_pages import row_look, ROW, SETTINGS_ROW, INVALID, side_toggle, page
 from build_player import disc, osd_pill, play_pause_disc, scrub_bar
 
 PVR_TOP = 180
@@ -305,16 +306,26 @@ def dialog_music_info():
 
 def dialog_picture_info():
 	"""DialogPictureInfo.xml: a picture's details during the slideshow (WINDOW_DIALOG_PICTURE_INFO;
-	GUIDialogPictureInfo.cpp): 5 the list, one row per detail, the value in label2. A sheet on the right, over the
-	picture."""
-	x, w = SHEET_X, SHEET_W
-	return E('window', E('defaultcontrol', 5, always='true'), E('include', 'L_WinSlideRight'),
-	         E('controls',
-	           use('L_Panel', left=str(x), top='24', width=str(w), height='1032'),
-	           heading(x + 48, 64, w - 96, None, '$LOCALIZE[13406]'),
-	           label(x + 48, 112, w - 96, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Slideshow.Filename]'),
-	           row_list(5, x + 24, 172, w - 48, 72, 12, 'plain', E('pagecontrol', 60), E('onright', 60)),
-	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='176', height='856')),
+	GUIDialogPictureInfo.cpp): 5 the list, one row per detail, the value in label2. A column at the right, over the
+	picture: the detail's name dim, its value beside it."""
+	W, RH, top, n = WIDE_W, 72, 184, 11
+	NAME = 250  # the names' width
+
+	def row(on):
+		return [label(28, 4, NAME - 28, RH - 8, 'L_Meta', 'lumen_focus_text' if on else 'lumen_text_dim', '$INFO[ListItem.Label]'),
+		        label(NAME + 16, 4, W - NAME - 44, RH - 8, 'L_MenuFocus' if on else 'L_Menu', 'lumen_focus_text' if on else 'lumen_text',
+		              '$INFO[ListItem.Label2]', None, None, E('scroll', 'true') if on else None)]
+	details = control('list', *box(0, top, W, RH * n), E('orientation', 'vertical'), E('pagecontrol', 60), E('onright', 60),
+	                  E('scrolltime', 200, tween='cubic', easing='out'), E('itemlayout', *row(False), height=RH, width=W),
+	                  E('focusedlayout', pill(0, 4, W, RH - 8, 'lumen_focus', 'Control.HasFocus(5)'),
+	                    pill(0, 4, W, RH - 8, 'lumen_soft', '!Control.HasFocus(5)'),
+	                    control('group', vis('Control.HasFocus(5)'), *row(True)), control('group', vis('!Control.HasFocus(5)'), *row(False)),
+	                    height=RH, width=W), id=5)
+	return E('window', E('defaultcontrol', 5, always='true'), column_opening(),
+	         E('controls', veil_side(), column(
+	           label(28, 44, W - 56, 40, 'L_Meta', 'lumen_text_dim', '$INFO[Slideshow.Filename]'),
+	           column_title(68, None, '$LOCALIZE[13406]', W), details,
+	           use('L_ScrollBar', of='5', left=str(W + 14), top=str(top + 4), height=str(RH * n - 8)), x=WIDE_X)),
 	         type='dialog')
 
 
@@ -491,7 +502,7 @@ def spin_row(id, text, width, cond=None):
 
 
 def edit_row(id, text, width, cond=None):
-	return control('edit', *row_look(width), E('label', text), vis(cond), id=id)
+	return control('edit', *row_look(width), INVALID, E('label', text), vis(cond), id=id)
 
 
 KODI22 = 'String.StartsWith(System.BuildVersion,22)'
@@ -503,10 +514,9 @@ def dialog_pvr_guide_search():
 	20 unknown genres too, 22 free to air only, 24 not those with a timer, 27 not those recorded, 19 no repeats,
 	30 not finished ones, 31 not future ones, and in Kodi 22 only 32 start and 33 end at any time; spins 18 genre,
 	12 / 13 shortest and longest, 21 group, 23 channel (Kodi fills them); edits 14 / 15 first and last day,
-	16 / 17 from and until what time; buttons 26 search, 29 save, 28 defaults, 25 cancel. A sheet on the right, as
+	16 / 17 from and until what time; buttons 26 search, 29 save, 28 defaults, 25 cancel. A column at the right, as
 	Kodi's settings dialogs."""
-	x, w = SHEET_X, SHEET_W
-	inner = w - 48
+	inner = WIDE_W
 	rows_ = [edit_row(9, '$LOCALIZE[804]', inner),
 	         toggle_row(10, '$LOCALIZE[19134]', inner), toggle_row(11, '$LOCALIZE[19135]', inner),
 	         spin_row(18, '$LOCALIZE[515]', inner), toggle_row(20, '$LOCALIZE[19132]', inner),
@@ -519,16 +529,18 @@ def dialog_pvr_guide_search():
 	         spin_row(21, '$LOCALIZE[19141]', inner), spin_row(23, '$LOCALIZE[19148]', inner),
 	         toggle_row(22, '$LOCALIZE[19123]', inner), toggle_row(24, '$LOCALIZE[19124]', inner),
 	         toggle_row(27, '$LOCALIZE[19125]', inner), toggle_row(19, '$LOCALIZE[19121]', inner)]
-	return E('window', E('defaultcontrol', 9, always='true'), E('include', 'L_WinSlideRight'),
-	         E('controls', E('include', 'L_Dim'),
-	           use('L_Panel', left=str(x), top='24', width=str(w), height='1032'),
-	           heading(x + 48, 64, w - 96, None, '$LOCALIZE[19142]'),
-	           control('grouplist', *box(x + 24, 132, inner, 800), E('itemgap', 4), E('pagecontrol', 60),
-	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), *rows_, id=5),
-	           use('L_ScrollBar', of='5', left=str(x + w - 20), top='136', height='792'),
-	           buttons_row(9001, x + 24, 960, w - 48, [pill_button(26, '$LOCALIZE[137]'), pill_button(29, '$LOCALIZE[190]'),
-	                                                   pill_button(28, '$LOCALIZE[409]'), pill_button(25, '$LOCALIZE[222]')],
-	                       E('onup', 5), E('ondown', 5))),
+	top, h = 184, 8 * SETTINGS_ROW - 4
+	return E('window', E('defaultcontrol', 9, always='true'), column_opening(),
+	         E('controls', veil(), column(
+	           column_title(48, None, '$LOCALIZE[19142]', inner),
+	           control('grouplist', *box(0, top, inner, h), E('itemgap', 4), E('pagecontrol', 60),
+	                   E('onright', 60), E('ondown', 9001), E('onup', 9002), *rows_, id=5),
+	           use('L_ScrollBar', of='5', left=str(inner + 14), top=str(top + 4), height=str(h - 8)),
+	           # in two rows: in some languages three of them fill one
+	           buttons_row(9001, 0, 896, inner, [pill_button(26, '$LOCALIZE[137]'), pill_button(29, '$LOCALIZE[190]')],
+	                       E('onup', 5), E('ondown', 9002), align='left'),
+	           buttons_row(9002, 0, 976, inner, [pill_button(28, '$LOCALIZE[409]'), pill_button(25, '$LOCALIZE[222]')],
+	                       E('onup', 9001), E('ondown', 5), align='left'), x=WIDE_X)),
 	         type='dialog')
 
 

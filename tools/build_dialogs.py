@@ -378,6 +378,40 @@ def fitted(x, w, variants, children):
 	return control('group', *box(x, (SCREEN_H - total) // 2), *anims, *panels, *children)
 
 
+# What opens at the right, over what it was opened from: a list to choose from (DialogSelect) and, wider, as their rows have a name
+# and a value, the settings dialogs and a picture's details. No panel: the page goes dark towards it (veil.png); a video or a
+# picture that fills the screen stays as it is, but for the side the column is on (veil_side.png)
+COLUMN_X, COLUMN_W = 1200, 680
+WIDE_X, WIDE_W = 1120, 760
+
+
+def column_opening():
+	"""For the window: it fades in and out (the column also slides in: column())."""
+	return E('include', E('param', name='open', value='160'), E('param', name='close', value='100'), content='L_WinFade')
+
+
+def column(*controls, x=COLUMN_X, start='60,0', time=280):
+	"""The column's controls, placed from its own left edge. time: once it has faded in (160), each frame it still moves for lays its
+	texts out again, which the box feels: no longer than the way it goes needs."""
+	return control('group', *box(x, 0),
+	               E('animation', 'WindowOpen', effect='slide', start=start, end='0,0', time=time, tween='cubic', easing='out', condition='!' + LITE),
+	               *controls)
+
+
+def column_title(top=0, id=None, text=None, width=COLUMN_W):
+	"""Its title: 120 high, room for two lines."""
+	return control('label', *box(28, top, width - 56, 120), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'), E('aligny', 'center'),
+	               E('wrapmultiline', 'true'), E('label', text) if text else None, id=id)
+
+
+def veil(cond=None):
+	return image(0, 0, SCREEN_W, SCREEN_H, 'lumen/veil.png', cond=cond)
+
+
+def veil_side(cond=None):
+	return image(WIDE_X - 480, 0, SCREEN_W - WIDE_X + 480, SCREEN_H, 'lumen/veil_side.png', cond=cond)
+
+
 def counts(list_id, most, least=0, also=None):
 	"""Conditions 'the list has n items' for n = least..most (most: that many or more)."""
 	out = []
@@ -398,9 +432,10 @@ def rows(list_id, width, row, kind):
 	"""itemlayout and focusedlayout for a list of rows. kind:
 	- 'plain': the label, and label2 on the right;
 	- 'detailed': the item's icon (when it has one), the label, label2 under it;
-	- 'menu': an icon from ListItem property lumen.icon (the gear menu, Custom_1103), the label.
+	- 'menu': an icon from ListItem property lumen.icon (a card's menu, Custom_1156), the label;
+	- 'entry': the same with label2 on the right (the gear menu, Custom_1103: its labels leave it the room), none of it ever dimmed.
 	A row with ListItem property lumen.dim is greyed (it can't be chosen now); a selected row (multi-select) shows a
-	tick. The focused row is a white pill while the list has the focus, a soft one while it doesn't."""
+	tick. The focused row is a white pill while the list has the focus, a soft one while it doesn't (an 'entry': none)."""
 	has = 'Control.HasFocus(%d)' % list_id
 	ph = row - 8  # the pill: the row less 4 px above and below
 
@@ -414,6 +449,10 @@ def rows(list_id, width, row, kind):
 			for undim, colour in ((True, text), (False, 'lumen_disabled')):
 				d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')
 				out.append(label(80, 4, width - 108, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis(d)))
+		elif kind == 'entry':
+			out.append(image(26, 4 + (ph - 36) // 2, 36, 36, '$INFO[ListItem.Property(lumen.icon)]', 'lumen_focus_text' if on else 'DDFFFFFF'))
+			out.append(label(88, 4, width - 116, ph, font, text, '$INFO[ListItem.Label]'))
+			out.append(label(width - 228, 4, 200, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
 		elif kind == 'file':
 			out.append(item_icon(20, 4 + (ph - 44) // 2, 44, 44, on))
 			out.append(label(84, 4, width - 380, ph, font, text, '$INFO[ListItem.Label]'))
@@ -442,7 +481,7 @@ def rows(list_id, width, row, kind):
 		return out
 
 	return (E('itemlayout', *content(False), height=row, width=width),
-	        E('focusedlayout', pill(0, 4, width, ph, 'lumen_focus', has), pill(0, 4, width, ph, 'lumen_soft', '!' + has),
+	        E('focusedlayout', pill(0, 4, width, ph, 'lumen_focus', has), None if kind == 'entry' else pill(0, 4, width, ph, 'lumen_soft', '!' + has),
 	          control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	          height=row, width=width))
 
@@ -471,7 +510,7 @@ def dialog_select():
 
 	# plain: a column at the right over the page it came from, which goes dark towards it (veil.png), in the middle of the height; no
 	# panel. 680 wide; rows 76 (10 shown), or 104 with details (7 shown). The buttons follow the last row
-	W, X, top = 680, 1200, 136
+	W, top = COLUMN_W, 136
 	ends = [(c, top + n * row) for lid, row, most in ((3, 76, 10), (6, 104, 7)) for n, c in counts(lid, most, also='Control.IsVisible(%d)' % lid)]
 	place = lambda h: max(0, (SCREEN_H - h) // 2 - 20)
 	down = lambda by: [E('animation', 'Conditional', effect='slide', end='0,%d' % by(h), time='1', condition=c) for c, h in ends if by(h)]
@@ -480,11 +519,9 @@ def dialog_select():
 	to_list = [(3, 'Control.IsVisible(3)'), 6]
 	list_nav = lambda lid: [*nav('onup', (9001, any_button), lid), *nav('ondown', (9001, any_button), lid)]
 	bar = lambda of, id, rows_, row: control('group', vis('Control.IsVisible(%s)' % of), use('L_ScrollBar', of=of, id=id, left=str(W + 14), top=str(top + 4), height=str(rows_ * row - 8)))
-	plain_group = control('group', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/veil.png'), control('group', *box(X, 0),
-		E('animation', 'WindowOpen', effect='slide', start='60,0', end='0,0', time='280', tween='cubic', easing='out', condition='!' + LITE),
+	plain_group = control('group', veil(), column(
 		control('group', *box(0, 0), *down(place),
-			control('label', *box(28, 0, W - 56, 120), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'), E('aligny', 'center'),
-			        E('wrapmultiline', 'true'), id=1),
+			column_title(id=1),
 			row_list(3, 0, top, W, 76, 10, 'plain', *list_nav(3), E('pagecontrol', 60)),
 			row_list(6, 0, top, W, 104, 7, 'detailed', *list_nav(6), E('pagecontrol', 61)),
 			bar('3', '60', 10, 76), bar('6', '61', 7, 104),
