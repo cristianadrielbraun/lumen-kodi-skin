@@ -304,9 +304,6 @@ def glow():
 	return dithered(out)
 
 
-TOP_EDGE = True  # Backdrop size Large fades towards the top too, over the picture's whole height
-
-
 def smooth(t):
 	return t * t * (3 - 2 * t)  # smoothstep: no visible banding edge
 
@@ -382,8 +379,7 @@ def large_edges(across, down):
 	"""Backdrop size Large (1440 x 810 in the top right corner): its left 420 px and its bottom 300 fade into the page."""
 	left = fade(across / 419, [(0, 255), (1, 0)])
 	bottom = fade((down - 510) / 299, [(0, 0), (1, 255)])
-	top = fade(1 - down / 1079, [(0, 0), (1, 255)]) if TOP_EDGE else 0 * down
-	return ((1 - bottom) * (1 - top))[:, None] * (1 - left)[None, :]
+	return (1 - bottom)[:, None] * (1 - left)[None, :]
 
 
 def more_card(w, h):

@@ -46,7 +46,7 @@ BOX = '/storage/.lumen'
 QUICK = 'home_scroll,info_page,row_calls'
 ORDER = ('cpu', 'cpu_max', 'cpu_s', 'gui', 'gui_max', 'gui_s', 'rest_gui', 'rest_max', 'restless', 'frame_ms', 'frame_p95', 'frame_max', 'late', 'frames', 'draws',
          'binds', 'layers', 'upload', 'holds', 'held_ms', 'fps', 'fps_min', 'rss', 'avail_min', 'key_median',
-         'key_max', 'pythons', 't_window', 't_row', 't_data', 't_episodes', 't_page2', 't_filter', 't_menu', 't_item', 't_held', 't_back', 'call_avg', 'call_median', 'call_max')
+         'key_max', 'pythons', 't_window', 't_row', 't_data', 't_episodes', 't_page2', 't_filter', 't_menu', 't_item', 't_held', 't_back', 'twice', 'call_avg', 'call_median', 'call_max')
 HIGHER_IS_BETTER = {'fps', 'fps_min', 'avail_min'}
 
 

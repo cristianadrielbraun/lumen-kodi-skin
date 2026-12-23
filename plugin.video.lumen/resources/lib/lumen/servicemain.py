@@ -302,6 +302,7 @@ class Service(xbmc.Monitor):
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
 		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
+		self.held_keys = None  # on the box: tells a held OK or Back from a second press (heldkeys.py)
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 
 	def pause(self, seconds):
@@ -311,6 +312,8 @@ class Service(xbmc.Monitor):
 	def stop(self):
 		self.stopped.set()
 		lane.stop(self.abortRequested())
+		if self.held_keys:
+			self.held_keys.stop()
 		self.downloader(False)
 		for name in ('osd', 'upnext', 'buffering'):
 			watcher = getattr(self.player, name, None)
@@ -358,6 +361,12 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		if paths.COREELEC:
+			try:
+				from lumen import heldkeys
+				self.held_keys = heldkeys.Watcher()
+			except Exception as e:
+				refresh.log('held keys: %s' % e, xbmc.LOGWARNING)
 		try:
 			from lumen import checkgate
 			checkgate.migrate()

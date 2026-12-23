@@ -12,7 +12,7 @@ the person page, Custom_1157).
 	<defaultcontrol always="true">1190</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<onunload>Skin.TimerStart(lumen_let_go)</onunload>  <!-- a Back still held is not meant for the page under this -->
+	<onunload>Skin.TimerStart(lumen_let_go)</onunload>  <!-- an OK still held is not meant for the card under this -->
 	<include content="L_WinFade"><param name="open" value="200" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
 		<control type="group">  <!-- the whole page -->

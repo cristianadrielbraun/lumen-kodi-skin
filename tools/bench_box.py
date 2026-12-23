@@ -456,11 +456,30 @@ def menus(pid):
 	return result
 
 
+def back_twice(board, n):
+	"""Back held a little too long on a person's page over a film's: it went past the film's."""
+	if not cond('Window.IsActive(1154)'):
+		builtin('ActivateWindow(Home)')
+		time.sleep(1)
+		builtin('SetFocus(%d,1,absolute)' % ROW)
+		time.sleep(1)
+		key('Select', 1, 1.5)
+	builtin('SetFocus(1181,1,absolute)')
+	time.sleep(1)
+	key('Select', 1, 1.5 + n * 0.007)  # not always at the same point of Kodi's own rhythm
+	board.event('back', True)
+	time.sleep(0.27)
+	board.event('back', False)
+	time.sleep(0.8)
+	return not cond('Window.IsActive(1154)')
+
+
 def keys(pid):
 	"""Real key presses, let go after 0.1 s as with a remote (bench_keys.py): how long from a key going down until a card's page is
 	there (t_window), a person's from its cast (t_page2), Back is on the page before (t_back), the menu key has opened a card's
 	menu (t_menu), OK has done what an item of the gear menu says (t_item), and until OK held has opened the card's menu
-	(t_held). The medians of five."""
+	(t_held). The medians of five. On the box, whose made-up keyboard repeats after 250 ms as most Bluetooth remotes do, also how
+	many of eight Backs held for 0.27 s went two pages back (twice): none should (plugin.video.lumen lumen/heldkeys.py)."""
 	board = bench_keys.keyboard()
 	if not board:
 		return {'error': 'no keyboard to press'}
@@ -499,7 +518,10 @@ def keys(pid):
 			press('ok', 'Window.IsActive(SkinSettings)', 't_item')
 			builtin('ActivateWindow(Home)')
 			time.sleep(1)
-		return {k: middle(v) for k, v in took.items()}
+		result = {k: middle(v) for k, v in took.items()}
+		if isinstance(board, bench_keys.Uinput):
+			result['twice'] = sum(back_twice(board, n) for n in range(8))
+		return result
 	try:
 		return measure(pid, body)
 	finally:

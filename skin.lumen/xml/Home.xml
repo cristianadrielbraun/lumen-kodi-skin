@@ -10,6 +10,7 @@
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
 	<onload>SetProperty(lumen.started,1,home)</onload>
 	<onload>ClearProperty(lumen.nav,home)</onload>
+	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
 	<include>L_PageFade</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->

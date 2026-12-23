@@ -403,28 +403,17 @@
 	</include>
 	<!-- A plot. Its text comes broken into the lines it takes at this width (lumen/wrap.py), and a label draws them as they are: a
 	     text box finds the breaks itself by measuring the line anew after each character, which held up every step along a row.
-	     Once nobody has pressed a key for 4 s a text box takes the label's place, and scrolls a plot that is longer: a line every
-	     3 s, round and round (Lite: two lines at a time, L_PlotScroll). Kodi redraws the whole screen on every frame of that, so it
-	     stops after a minute without a key and while a menu is open; the next plot, or this one on the way back to its page, is a
-	     label again, at its first line.
+	     Once nobody has pressed a key for 4 s a text box takes the label's place, and moves a plot that is longer: two lines up
+	     every 5 s, then still, round and round. Kodi redraws the whole screen on every frame that moves, and a crawl, which never
+	     is still, took four times as many. The two lines start in the first second of every five (0.6 s each: a third would start
+	     after it). It stops after a minute without a key and while a menu is open; the next plot, or this one on the way back to
+	     its page, is a label again, at its first line.
 	     $PARAM[top], $PARAM[width]; $PARAM[plot], and $PARAM[scrolled], a variable with the same text that is empty until $PARAM[rest]
 	     (a hidden text box measures too). $PARAM[height]: 33 for each line, what Inter takes, and 3 more, or the last one's g and
 	     p are cut off; $PARAM[lines]: 31 for each, what Arial takes, as a label draws every line it has some room for -->
 	<expression name="L_Rest">System.IdleTime(4) + !System.IdleTime(60) + !System.HasActiveModalDialog</expression>
 	<expression name="L_RestEpisode">System.IdleTime(4) + !System.IdleTime(60) + Window.IsModalDialogTopmost(1155)</expression>  <!-- a dialog itself -->
 	<expression name="L_RestSources">System.IdleTime(4) + !System.IdleTime(60)</expression>  <!-- the source list, a dialog too -->
-	<!-- How a plot that is longer than its place goes on. Lite: two lines up every 5 s, then still, a quarter of the frames of a
-	     crawl. The two lines start in the first second of every five (0.6 s each: a third would start after it) -->
-	<include name="L_PlotScroll">
-		<include content="L_PlotCrawl" condition="!Skin.HasSetting(lumen_lite)" />
-		<include content="L_PlotSteps" condition="Skin.HasSetting(lumen_lite)" />
-	</include>
-	<include name="L_PlotCrawl">
-		<autoscroll delay="2000" time="3000" repeat="4000">true</autoscroll>
-	</include>
-	<include name="L_PlotSteps">
-		<autoscroll delay="0" time="600">System.IdleTime(8) + [String.EndsWith(System.Time(ss),0) | String.EndsWith(System.Time(ss),5)]</autoscroll>
-	</include>
 	<include name="L_PlotText">
 		<param name="left">0</param>
 		<param name="width">900</param>
@@ -450,7 +439,7 @@
 				<width>$PARAM[width]</width>
 				<height>$PARAM[height]</height>
 				<font>$PARAM[font]</font>
-				<include>L_PlotScroll</include>
+				<autoscroll delay="0" time="600">System.IdleTime(8) + [String.EndsWith(System.Time(ss),0) | String.EndsWith(System.Time(ss),5)]</autoscroll>
 				<textcolor>$PARAM[color]</textcolor>
 				<label>$PARAM[scrolled]</label>
 				<visible>$PARAM[visible] + $PARAM[rest]</visible>

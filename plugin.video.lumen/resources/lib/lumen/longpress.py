@@ -13,13 +13,15 @@ So while the setting is anything but Kodi's menu, Lumen keeps a keymap in the pr
   key does what it always did.
 - Where holding OK is of no use, it gets no long press ("noop", which Kodi takes for none) and OK works as it goes down: Lumen's
   other pages (PAGES) and menus (MENUS), Kodi's settings, questions and pickers, the player's controls (OTHERS). Holding it does
-  nothing more there. So does Back on Lumen's menus and the episode page, where holding it did nothing. Not in dialogs that can open
-  over a video: a Back held a little too long would reach the video next, and stop it.
-- On the pages holding Back goes Home, as in all of Kodi, so there it waits.
+  nothing more there.
+- So does Back on all of Lumen's pages and menus: holding it no longer goes Home, as it does in the rest of Kodi. Not in dialogs
+  that can open over a video: a Back held a little too long would reach the video next, and stop it.
 
 A key that worked as it went down is still down when its menu has closed, and held on for a quarter of a second it would count as a
-long press on the page under it: the menu would open again, or Back go Home. So long presses there (LONG_OK, LONG_BACK) do nothing in
-the first second after a dialog has gone (tools/build_foundation.py let_go_timer), and the source list looks out for it itself.
+long press on what is then in front: a card's menu would open again, or the video that Back on Home returns to would stop. So long
+presses there (LONG_OK, LONG_STOP) do nothing in the first second after a dialog or Home has gone (tools/build_foundation.py
+let_go_timers), and the source list looks out for it itself. A remote that repeats early needs more, or a long press counts twice: on
+the box (watched) both keys go by way of windows of the skin's that know (OK_ONCE, BACK_ONCE; heldkeys.py).
 
 Kodi's <remote> sections (TV remotes through HDMI-CEC, LIRC) know no long press, and take a line that has one for the key itself:
 nothing about OK there. OK works at once on those anyway.
@@ -32,10 +34,10 @@ import os
 import xbmc
 import xbmcvfs
 
-from lumen import config
+from lumen import config, paths
 
 FILE = 'special://profile/keymaps/lumen_longpress.xml'
-CARD_MENU, INFO, LONG_OK, LONG_BACK = ('ActivateWindow(%d)' % window for window in (1158, 1159, 1160, 1161))
+CARD_MENU, INFO, LONG_OK, BACK_ONCE, OK_ONCE, LONG_STOP = ('ActivateWindow(%d)' % window for window in range(1158, 1164))
 CARDS = ('home', 'window1153')
 MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156')
 PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
@@ -45,7 +47,7 @@ OTHERS = ('window1101', 'settings', 'systemsettings', 'servicesettings', 'player
           'gamesettings', 'addonsettings', 'addoninformation', 'movieinformation', 'selectdialog', 'yesnodialog', 'okdialog', 'sliderdialog',
           'textviewer', 'shutdownmenu', 'videoosd', 'musicosd', 'fullscreeninfo', 'osdvideosettings', 'osdaudiosettings', 'osdsubtitlesettings')
 OK, BACK, MENU, INFO_KEYS = ('return', 'enter'), ('browser_back', 'escape'), ('menu', 'c'), ('i', 'info')  # as keyboard.xml names them
-ESCAPE = BACK[1:]  # held, it goes back as well: nothing is lost on a page
+VIDEO = ('fullscreenvideo', 'visualisation')
 
 
 def _section(window, **devices):
@@ -61,18 +63,20 @@ def _press(keys, action):
 	return ['<%s>%s</%s>' % (k, action, k) for k in keys]
 
 
-def keymap(setting):
+def keymap(setting, watched):
 	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too)."""
-	home = _held(BACK[:1], LONG_BACK)
-	keys = _held(OK, 'noop' if setting == 'off' else LONG_OK) + home + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
+	def once(keys, action):
+		return _held(keys) + (_press(keys, action) if watched else [])
+	ok, back = once(OK, OK_ONCE), once(BACK, BACK_ONCE)
+	keys = (ok if setting == 'off' else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
 	remote = _press(('menu', 'title'), CARD_MENU) + _press(('info',), INFO)
 	return ('<?xml version="1.0" encoding="UTF-8"?>\n'
 	        '<!-- Written by Lumen (plugin.video.lumen lumen/longpress.py): a long OK press or the menu key on a card does what\n'
-	        '     Lumen\'s settings > General > Long press a title says, Info opens its page, and OK works as soon as it is pressed\n'
-	        '     where holding it has no use. Set it to Kodi\'s menu there to remove this file. -->\n<keymap>\n%s</keymap>\n') % ''.join(
-		[_section(w, keyboard=keys + (_held(ESCAPE) if w != 'home' else []), remote=remote) for w in CARDS] +
+	        '     Lumen\'s settings > General > Long press a title says, Info opens its page, and OK and Back work as soon as they are\n'
+	        '     pressed where holding them has no use. Set it to Kodi\'s menu there to remove this file. -->\n<keymap>\n%s</keymap>\n') % ''.join(
+		[_section(w, keyboard=keys, remote=remote) for w in CARDS] +
 		[_section(w, keyboard=lines) for windows, lines in (
-			(MENUS, _held(OK + BACK)), (PAGES, _held(OK + MENU + ESCAPE) + home), (OTHERS, _held(OK))) for w in windows])
+			(MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows])
 
 
 def old_keymap():
@@ -90,7 +94,7 @@ def wanted():
 	setting = xbmc.getInfoLabel('Skin.String(lumen_longpress)')
 	if not config.lumen_skin() or setting == 'kodi':
 		return None
-	return old_keymap() if config.old_skin() else keymap(setting)
+	return old_keymap() if config.old_skin() else keymap(setting, paths.COREELEC)
 
 
 def sync():

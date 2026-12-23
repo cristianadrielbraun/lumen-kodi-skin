@@ -46,12 +46,18 @@
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_peek),2)</stop>
 		<onstart>ClearProperty(lumen.peek,home)</onstart>
 	</timer>
-	<!-- A key still held after its dialog has gone is not a long press on the page under it (Custom_1160, Custom_1161) -->
+	<!-- A key still held after what it was pressed on has gone is no long press on what comes to the front (Custom_1160, Custom_1163) -->
 	<timer>
 		<name>lumen_let_go</name>
 		<description>Counts the first second after a dialog has gone</description>
 		<start reset="true">false</start>
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_let_go),1)</stop>
+	</timer>
+	<timer>
+		<name>lumen_to_video</name>
+		<description>Counts the first second after Home has gone while something plays</description>
+		<start reset="true">false</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_to_video),1)</stop>
 	</timer>
 	<!-- What the page behind a card needs is fetched once the focus has rested on it for a second (plugin.video.lumen lumen/warm.py) -->
 	<timer>

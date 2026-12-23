@@ -52,6 +52,8 @@ While it is installed, Lumen's service:
 - **Writes a keymap** (`userdata/keymaps/lumen_longpress.xml`). It is removed when you set Lumen settings > General > Long press a title to Kodi's menu, or switch to another skin.
   - On Home and the full-list page, a long OK press or the menu key on a card does what that setting says, and Info opens its page.
   - On Lumen's other pages, in menus, Kodi's settings and questions, and on the player's controls, OK works as soon as you press it, not when you let go. Holding it does nothing more there.
+  - Back works as soon as you press it on all of Lumen's pages and menus. Holding it no longer goes Home there. In the source list and the player's controls, which open over a video, it still works when you let go.
+- **CoreELEC: waits for OK and Back on some remotes.** Many Bluetooth and USB remotes repeat a key before Kodi can tell that it is held, and a press a little too long would count twice. So Lumen's service waits for those two keys on such remotes (`/dev/input`). It reads no other key, and changes nothing there.
 
 To uninstall cleanly:
 1. Switch to another skin first, and wait about 10 seconds.

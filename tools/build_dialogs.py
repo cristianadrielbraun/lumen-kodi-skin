@@ -120,7 +120,7 @@ def components():
 	                 anim('WindowClose', effect('fade', '100', '0', '100'),
 	                      effect('slide', '0,0', '-60,0', '120', tween='cubic', easing='in'), reversible='false')))
 	# A dialog: fades in growing from a little smaller; fades out
-	# a key still held as the dialog goes is not meant for what comes to the front (build_foundation.py let_go_timer)
+	# a key still held as the dialog goes is not meant for what comes to the front (build_foundation.py let_go_timers)
 	c.append(include('L_DialogOpen', E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
 	c.append(include('L_DialogOpen_Anim',
 	                 anim('WindowOpen', effect('fade', '0', '100', '160'),

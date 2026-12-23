@@ -638,8 +638,9 @@ CARD = ('ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),
         'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)]')
 
 
-# a long press began before what is in front now was there: tools/build_foundation.py let_go_timer
-HELD_BEFORE = 'Skin.TimerIsRunning(lumen_let_go) + Integer.IsEqual(Skin.TimerElapsedSecs(lumen_let_go),0)'
+def held_before(timer='lumen_let_go'):
+	"""A long press that began before what is in front now was there: tools/build_foundation.py let_go_timers."""
+	return 'Skin.TimerIsRunning(%s) + Integer.IsEqual(Skin.TimerElapsedSecs(%s),0)' % (timer, timer)
 
 
 def key_window(id, *actions):
@@ -659,6 +660,12 @@ def card_key(id, means, action, unless=None):
 	                  E('onload', 'Action(Select)', condition=when(CARD)),
 	                  E('onload', 'Action(%s)' % action, condition=when('![%s]' % CARD)),
 	                  E('onload', 'ClearProperty(lumen.longpress,home)'))
+
+
+def once_key(id, name, action):
+	"""OK or Back where it works as it goes down, on the box: a remote can repeat a key before Kodi takes it for a held one, but the
+	service says so (plugin.video.lumen lumen/heldkeys.py)."""
+	return key_window(id, E('onload', 'Action(%s)' % action, condition='!String.IsEqual(Window(Home).Property(lumen.held),%s)' % name))
 
 
 def card_menu_vars():
@@ -698,8 +705,10 @@ if __name__ == '__main__':
 			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu"),
 			('Custom_1158_LumenMenuKey.xml', lambda: card_key(1158, '1', 'ContextMenu'), 'the menu key on a card'),
 			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
-			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', HELD_BEFORE), 'a long OK press on a card'),
-			('Custom_1161_LumenHeldBack.xml', lambda: key_window(1161, E('onload', 'ActivateWindow(Home)', condition='![%s]' % HELD_BEFORE)),
-			 'a long Back press on a page')):
+			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
+			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
+			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
+			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'Action(Stop)', condition='![%s]' % held_before('lumen_to_video'))),
+			 'a long Back press on the video')):
 		write(name, build(), about)
 	print('ok')

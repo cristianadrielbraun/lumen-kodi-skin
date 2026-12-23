@@ -151,7 +151,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *peek_timer(), *let_go_timer(), *warm_timer())
+	         *focus_timers(), *peek_timer(), *let_go_timers(), *warm_timer())
 
 
 def focus_timers():
@@ -201,13 +201,16 @@ def peek_timer():
 	          E('onstart', 'ClearProperty(lumen.peek,home)'))]
 
 
-def let_go_timer():
+def let_go_timers():
 	"""Where OK or Back works as it goes down (plugin.video.lumen lumen/longpress.py), it may still be held once its dialog has gone or
-	its page has opened, and what is then in front would take it for a long press of its own. Dialogs start this timer as they go, the
-	full-list page as it comes; for a second a long press does nothing on Lumen's pages (LET_GO: Custom_1160, Custom_1161)."""
-	return [Comment('A key still held after its dialog has gone is not a long press on the page under it (Custom_1160, Custom_1161)'),
-	        E('timer', E('name', 'lumen_let_go'), E('description', 'Counts the first second after a dialog has gone'),
-	          E('start', 'false', reset='true'), E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_let_go),1)'))]
+	its page has opened, and what is then in front would take it for a long press of its own. So for a second it is none: on a card
+	after a dialog has gone or the full-list page has come (lumen_let_go: Custom_1160), and on the video that Back on Home returns to
+	(lumen_to_video: Custom_1163; not after the player's controls, which Back often closes just before it stops the video)."""
+	return [Comment('A key still held after what it was pressed on has gone is no long press on what comes to the front (Custom_1160, Custom_1163)'),
+	        *[E('timer', E('name', name), E('description', about), E('start', 'false', reset='true'),
+	            E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1)' % name))
+	          for name, about in (('lumen_let_go', 'Counts the first second after a dialog has gone'),
+	                              ('lumen_to_video', 'Counts the first second after Home has gone while something plays'))]]
 
 
 def warm_timer():
