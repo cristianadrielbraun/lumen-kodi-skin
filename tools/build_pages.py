@@ -6,11 +6,11 @@ Like build_dialogs.py (whose helpers it uses), every window is written from Kodi
 the control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
 (github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; the ids are the same in both).
 
-The settings pages follow Lumen's own settings page (build_settings.py: SkinSettings.xml): categories as pills on the
-left, the rows on the right in the same 1300 px column, the focused setting's help under them.
+The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
+show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
 from build_dialogs import (E, Comment, write, control, box, card, item_icon, include, use, vis, label, image, pill, heading, nav,
-                           dialog, button, pill_button, buttons_row, fitted, counts, rows, row_list, LITE,
+                           dialog, button, pill_button, buttons_row, anim, effect, fitted, counts, rows, row_list, LITE,
                            SCREEN_W, SCREEN_H)
 
 ROW = 76  # a setting's row (SkinSettings: the same)
@@ -30,7 +30,7 @@ def row_look(width, height=ROW):
 	        E('texturenofocus')]
 
 
-def setting_templates(width, caps=True):
+def setting_templates(width, caps=True, title_h=60):
 	"""The controls CGUIDialogSettingsBase (xbmc/settings/dialogs/GUIDialogSettingsBase.cpp) copies into grouplist 5,
 	one per setting: 7 button, 8 radiobutton, 9 spincontrolex, 11 separator, 12 edit, 13 sliderex (settings slider),
 	14 group title, 15 colorbutton. Kodi hides the templates and sets each copy's width to the grouplist's."""
@@ -58,7 +58,7 @@ def setting_templates(width, caps=True):
 		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),
 		        E('textureslidernibfocus', 'lumen/osd_nib.png', colordiffuse='lumen_focus_text'), id=13),
 		# caps: small capitals, as a card's group titles (L_Caps)
-		control('label', E('width', width), E('height', 60), E('font', 'L_Caps' if caps else 'L_Meta'),
+		control('label', E('width', width), E('height', title_h), E('font', 'L_Caps' if caps else 'L_Meta'),
 		        E('textcolor', '80FFFFFF' if caps else 'lumen_text_dim'), E('aligny', 'bottom'), E('textoffsetx', 36), id=14),
 		control('colorbutton', *row_look(width), E('colorwidth', 40), E('colorheight', 40), E('colorposx', width - 36 - 40),
 		        E('colorposy', (ROW - 40) // 2), E('texturecolormask', 'lumen/swatch.png'),
@@ -77,14 +77,16 @@ def category_template(width):
 	               E('texturenofocus'), id=10)
 
 
-SECTION_ICONS = (('systemsettings', 'chip'), ('servicesettings', 'network'), ('pvrsettings', 'tv'),
-                 ('playersettings', 'play'), ('mediasettings', 'folder'), ('interfacesettings', 'sliders'),
-                 ('gamesettings', 'gamepad'))
+SECTIONS = {'systemsettings': 'system', 'servicesettings': 'services', 'pvrsettings': 'tv', 'playersettings': 'player',
+            'mediasettings': 'media', 'interfacesettings': 'interface', 'gamesettings': 'games'}  # Kodi's windows: their drawings
 
 
 def category_vars():
-	return [E('variable', *[E('value', 'lumen/set_%s.png' % icon, condition='Window.IsActive(%s)' % window)
-	                        for window, icon in SECTION_ICONS], name='L_SectionIcon'),
+	return [E('variable', *[E('value', 'lumen/settings/%s_art.png' % art, condition='Window.IsActive(%s)' % window)
+	                        for window, art in SECTIONS.items()], name='L_SectionArt'),
+	        # not ControlGroup(3).HasFocus(): Kodi gives the current category's button the focus too, so that is always true
+	        E('variable', E('value', 'lumen_text', condition='ControlGroup(5).HasFocus() | Control.HasFocus(20)'), E('value', 'lumen_focus_text'),
+	          name='L_CategoryNow'),
 	        E('variable', E('value', 'lumen_focus', condition='ControlGroup(3).HasFocus()'), E('value', '3DFFFFFF'),
 	          name='L_CategoryPill'),
 	        E('variable', E('value', 'lumen_focus_text', condition='ControlGroup(3).HasFocus()'), E('value', 'lumen_text'),
@@ -129,54 +131,184 @@ def side_toggle(id, text=None, *more, width=400, back=None, height=CAT_ROW):
 
 # --- Settings.xml: the hub ----------------------------------------------------------------------------------------
 
+# Its rows: (name, [(section, name, window, its place in Lumen's settings page or None, description, condition)]). A section's name is
+# its drawing's too (setting_art.py). The descriptions are Lumen's own: Kodi has one for a few sections only
+OF_DOWNLOADS = '!String.IsEmpty(Window(Home).Property(lumen.dl.available))'  # that page's condition in build_settings.py: CATS
+HUB = (
+	('Lumen', (
+		('general', 31900, 'skinsettings', 0, 31056, None),
+		('metadata', 31749, 'skinsettings', 1, 31057, None),
+		('appearance', 31750, 'skinsettings', 2, 31058, None),
+		('rows', 31901, 'skinsettings', 3, 31059, None),
+		('surprise', 31902, 'skinsettings', 4, 31060, None),
+		('playback', 31903, 'skinsettings', 5, 31061, None),
+		('sources', 31751, 'skinsettings', 6, 31062, None),
+		('subtitles', 31950, 'skinsettings', 7, 31063, None),
+		('downloads', 31904, 'skinsettings', 8, 31064, OF_DOWNLOADS),
+		('advanced', 31894, 'skinsettings', 9, 31065, None))),
+	('Kodi', (
+		('player', 14200, 'playersettings', None, 31066, None),
+		('media', 14211, 'mediasettings', None, 31067, None),
+		('interface', 14206, 'interfacesettings', None, 31068, None),
+		('system', 13000, 'systemsettings', None, 31069, None),
+		('services', 14036, 'servicesettings', None, 31070, None),
+		('tv', 19020, 'pvrsettings', None, 31071, None),
+		('games', 15016, 'gamesettings', None, 31072, None))),
+	('$LOCALIZE[31054]', (
+		('addons', 24001, 'addonbrowser', None, 31073, None),
+		('files', 744, 'filemanager', None, 31074, None),
+		('profiles', 13200, 'profiles', None, 31075, None),
+		('sysinfo', 31055, 'systeminfo', None, 31076, None),
+		('eventlog', 14111, 'eventlog', None, 31077, 'System.GetBool(eventlog.enabled)'))),
+)
+DOT = '  •  '
+
+
+def set_to(name, row):
+	"""'Corners: Round': a row of Lumen's settings page (LumenSettingNNN: build_settings.py) and how it is set."""
+	return '$LOCALIZE[%d]: $VAR[LumenSetting%d]' % (name, row)
+
+
+def on_off(name, off):
+	"""The same for a switch, which has no words of its own there: [(condition, text)]."""
+	return [(off, '$LOCALIZE[%d]: $LOCALIZE[31079]' % name), (None, '$LOCALIZE[%d]: $LOCALIZE[31078]' % name)]
+
+
+# What the first page says a section is set to now: {section: [(condition, text)]}, the first that holds. Kodi's own sections are
+# written by Lumen's service (plugin.video.lumen lumen/kodivalues.py): a skin can't ask Kodi for most of those values
+NO_PILLOW = 'String.IsEmpty(Window(Home).Property(lumen.pillow))'  # build_settings.py: the same
+HUB_VALUES = {
+	'general': [(None, '$LOCALIZE[31910]: $VAR[LumenLanguageName]' + DOT + set_to(31914, 802))],
+	'metadata': [(None, set_to(31742, 863) + DOT + set_to(31961, 874))],
+	'appearance': [(None, set_to(31726, 808) + DOT + set_to(31778, 809))],
+	'rows': [(None, '$VAR[LumenSetting816,$LOCALIZE[31907]: ,%s]' % DOT + set_to(31932, 815))],
+	'surprise': [('Skin.HasSetting(lumen_no_surprise)', '$LOCALIZE[31081]'), (None, set_to(31942, 822))],
+	'playback': [('Skin.HasSetting(lumen_upnext_off)', '$LOCALIZE[31964]: $LOCALIZE[31079]'),
+	             (None, set_to(31970, 836) + DOT + set_to(31966, 834))],
+	'sources': [(c, text + DOT + set_to(31866, 828)) for c, text in on_off(31080, 'Skin.HasSetting(lumen_precheck_off) | ' + LITE)],
+	'subtitles': [(None, '$VAR[LumenSetting843]$INFO[Skin.String(lumen_subsites_label),%s]' % DOT)],
+	'downloads': [('String.IsEmpty(Window(Home).Property(lumen.dl.enabled))', '$LOCALIZE[31084]'),
+	              (None, '$LOCALIZE[31752]: $INFO[Window(Home).Property(lumen.dl.root)]')],
+	'advanced': on_off(31895, 'Skin.HasSetting(lumen_blur_builtin) | ' + NO_PILLOW),
+	'addons': [('Integer.IsGreater(System.AddonUpdateCount,0)', '$LOCALIZE[31082]: $INFO[System.AddonUpdateCount]'), (None, '$LOCALIZE[31083]')],
+	'files': [(None, '$INFO[System.FreeSpace]')],
+	'profiles': [(None, '$INFO[System.ProfileName]')],
+	'sysinfo': [(None, 'Kodi $INFO[System.BuildVersionShort]$INFO[System.Uptime,%s$LOCALIZE[12390]: ]' % DOT)],
+	**{k: [(None, '$INFO[Window(Home).Property(lumen.kodi.%s)]' % k)] for k in ('player', 'media', 'interface', 'system', 'services', 'tv', 'games')},
+}
+CLOCK = label(1380, 48, 500, 40, 'L_Clock', 'lumen_text_dim', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)'))
+OTHERS = 'D0FFFFFF'  # the posters without the focus
+HUB_ROW = 440  # as Home's: tools/build_home.py ROW_HEIGHT
+
+
+def hub_vars():
+	"""L_HubValues1..3: how the section focused in a row is set; L_HubPoster1..3: that section's poster, bright or not."""
+	out = []
+	for n, (_, items) in enumerate(HUB):
+		values = []
+		for key, *_ in items:
+			here = 'String.IsEqual(Container(%d).ListItem.Property(key),%s)' % (9001 + n, key)
+			values += [E('value', text, condition=here + (' + [%s]' % c if c else '')) for c, text in HUB_VALUES.get(key, ())]
+		# the poster a row left off at: as bright as the others while the focus is in another row
+		out.append(E('variable', E('value', 'FFFFFFFF', condition='Control.HasFocus(%d)' % (9001 + n)), E('value', OTHERS), name='L_HubPoster%d' % (n + 1)))
+		out.append(E('variable', *values, name='L_HubValues%d' % (n + 1)))
+	return out
+
+
+def moves(kind, end, condition, start=None):
+	"""A part of a page that moves or fades while a condition holds; at once in Lite (1 ms: Kodi never ends one of 0)."""
+	step = lambda time, on: anim('Conditional', effect(kind, start or ('0,0' if kind == 'slide' else '100'), end, time, tween='cubic', easing='out'),
+	                             condition='[%s] + %s' % (condition, on))
+	return [step('280', '!' + LITE), step('1', LITE)]
+
+
+def drawing(x, y, size, texture, page, *more):
+	"""A section's drawing at a page's right, going into the page (its colour) above what is under it."""
+	return [control('image', *box(x, y, size, size), E('texture', texture, background='true'), *more),
+	        image(x, y, size, size, 'lumen/settings/fade.png', page)]
+
+
 def settings_hub():
 	"""Settings.xml (WINDOW_SETTINGS_MENU, 10004): Kodi drives no control in it (xbmc/settings/windows/
-	GUIWindowSettings.cpp); the skin links to the settings sections and the windows next to them. Lumen: a grid of
-	tiles with line icons."""
-	tiles = [(14200, 'play', 'playersettings'), (14211, 'folder', 'mediasettings'), (14206, 'sliders', 'interfacesettings'),
-	         (13000, 'chip', 'systemsettings'), (14036, 'network', 'servicesettings'), (14204, 'tv', 'pvrsettings'),
-	         (15016, 'gamepad', 'gamesettings'), (13200, 'user', 'profiles'), (24001, 'box', 'addonbrowser'),
-	         (130, 'info', 'systeminfo'), (10050, 'log', 'eventlog', 'System.GetBool(eventlog.enabled)'),
-	         (744, 'files', 'filemanager'), (31905, 'sun', 'skinsettings')]
-	items = [E('item', E('label', '$LOCALIZE[%d]' % t[0]), E('icon', 'lumen/set_%s.png' % t[1]),
-	           E('onclick', 'ActivateWindow(%s)' % t[2]), vis(t[3] if len(t) > 3 else None)) for t in tiles]
-	TW, TH, GAP, COLS = 300, 210, 24, 5
-	x = (SCREEN_W - COLS * TW - (COLS - 1) * GAP) // 2
+	GUIWindowSettings.cpp); the skin links to the settings sections and the windows next to them. Lumen: as Home, rows of posters,
+	one drawn for each section (setting_art.py), under what the focused one is and how it is set now."""
+	ids = [9001 + n for n in range(len(HUB))]
+	focus_in = lambda some: ' | '.join('Control.HasFocus(%d)' % i for i in some)
+	heroes, rows_ = [], []
+	for n, (name, items) in enumerate(HUB):
+		here, of = 'Control.HasFocus(%d)' % ids[n], 'Container(%d).ListItem' % ids[n]
+		heroes.append(control('group', vis(here),
+			*drawing(1130, 84, 640, '$INFO[%s.Property(art)]' % of, 'lumen_page', use('L_FadeTime', time='200')),
+			label(40, 204, 1040, 96, 'L_Title', 'lumen_text', '$INFO[%s.Label]' % of),
+			label(40, 314, 1080, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_HubValues%d]' % (n + 1)),
+			control('label', *box(40, 362, 860, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
+			        E('label', '$INFO[%s.Property(about)]' % of))))
+		content = []
+		for key, title, window, at, about, cond in items:
+			# a page of Lumen's settings: by its place there, one less past Downloads where that isn't shown
+			places = [] if at is None else [E('onclick', 'SetFocus(9000,%d,absolute)' % at)] if at < 9 else [
+				E('onclick', 'SetFocus(9000,%d,absolute)' % (at - m), condition=('' if not m else '!') + '[%s]' % OF_DOWNLOADS) for m in (0, 1)]
+			content.append(E('item', E('label', '$LOCALIZE[%d]' % title), E('icon', 'lumen/settings/%s.png' % key), E('property', key, name='key'),
+			                 E('property', 'lumen/settings/%s_art.png' % key, name='art'), E('property', '$LOCALIZE[%d]' % about, name='about'),
+			                 E('onclick', 'ActivateWindow(%s)' % window), *places, vis(cond)))
 
-	def tile(on):
-		return [image(0, 0, TW, TH, 'lumen/panel.png', 'lumen_focus' if on else 'lumen_panel', '32'),
-		        image((TW - 80) // 2, 40, 80, 80, '$INFO[ListItem.Icon]', 'lumen_focus_text' if on else 'DDFFFFFF'),
-		        label(16, 132, TW - 32, 64, 'L_MenuFocus' if on else 'L_Menu', 'lumen_focus_text' if on else 'lumen_text',
-		              '$INFO[ListItem.Label]', None, 'center')]
+		lit = '$VAR[L_HubPoster%d]' % (n + 1)
 
-	grid = control('panel', *box(x, 200, COLS * (TW + GAP), 3 * (TH + GAP)), E('orientation', 'vertical'),
-	               E('scrolltime', 200), E('itemlayout', *tile(False), width=TW + GAP, height=TH + GAP),
-	               E('focusedlayout', *tile(True), width=TW + GAP, height=TH + GAP), E('content', *items), id=9000)
-	return page(grid, title='$LOCALIZE[5]', default=9000)
+		def poster(on):  # placed as Home's posters: Includes_Lumen.xml L_PosterLayouts
+			return [control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Icon]', diffuse='lumen/mask_poster.png', colordiffuse=lit if on else OTHERS)),
+			        label(34, 280, 196, 40, 'L_SrcL1', lit if on else OTHERS, '$INFO[ListItem.Label]')]
+		up, down = ids[max(0, n - 1)], ids[min(len(ids) - 1, n + 1)]
+		rows_.append(control('group', *box(0, n * HUB_ROW, SCREEN_W, HUB_ROW),
+			*(moves('fade', '0', focus_in(ids[n + 1:])) if ids[n + 1:] else ()),
+			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name),
+			control('list', *box(20, 40, 1900, 370), E('orientation', 'horizontal'), use('L_Scroll', time='200'),
+			        E('onup', up), E('ondown', down), E('itemlayout', *poster(False), width=248, height=370),
+			        E('focusedlayout', control('group', use('L_CardFocus', id=str(ids[n]), zoom='105', center='130,100'), *poster(True),
+			                                   use('L_FocusRing', id=str(ids[n]), w='240', h='350', texture='ring_poster.png')), width=248, height=370),
+			        E('content', *content), id=ids[n])))
+	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('include', 'L_PageOpen'),
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), *heroes,
+	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
+	           control('group', *box(0, 520, SCREEN_W, len(HUB) * HUB_ROW),
+	                   *[m for n in range(1, len(ids)) for m in moves('slide', '0,-%d' % HUB_ROW, focus_in(ids[n:]))], *rows_)))
 
 
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
+
+PILL_H, PILLS_Y, ROWS_Y, ROWS_W = 64, 384, 470, 1240
+
+
+def category_pill():
+	"""Button 10 as a pill as wide as its name, for the categories in a line. A toggle button: while the focus is on the rows Kodi
+	draws the current category's copy of a plain button at half alpha, but selects a toggle button instead (CGUIDialogSettingsBase::
+	DoProcess), so its second look is the current category's."""
+	look = lambda name, colour: E(name, 'lumen/pill.png', border='32', colordiffuse=colour)
+	return control('togglebutton', E('width', 'auto', min='110'), E('height', PILL_H), E('font', 'L_Menu'), E('textcolor', 'lumen_text_dim'),
+	               E('focusedcolor', '$VAR[L_CategoryNow]'), E('disabledcolor', 'lumen_disabled'), E('align', 'center'), E('aligny', 'center'),
+	               E('textoffsetx', 34), look('texturefocus', 'lumen_focus'), look('texturenofocus', 'FF1E1E23'),
+	               look('alttexturefocus', 'FF55555C'), look('alttexturenofocus', 'FF55555C'), id=10)
+
 
 def settings_category():
 	"""SettingsCategory.xml (Kodi's settings sections: System, Services, PVR, Player, Media, Interface, Games;
 	xbmc/settings/windows/GUIWindowSettingsCategory.cpp on CGUIDialogSettingsBase): 2 heading, grouplist 3 the
 	categories (template button 10), grouplist 5 the settings (templates 7-15), 6 description, 20 the settings level
-	button (Kodi sets its label). Lumen: the section's icon by the title; the categories, the settings and the focused
-	setting's help each in a card, over the pages' glow."""
-	return page(
-		image(80, 64, 40, 40, '$VAR[L_SectionIcon]', 'lumen_text'),
-		# down to 64 px from the bottom, as the sides; the help: three lines
-		card(64, 144, 432, 872), card(528, 144, 1328, 708), card(528, 876, 1328, 140),
-		control('grouplist', *box(80, 160, 400, 760), E('itemgap', 8), E('onright', 5), E('ondown', 20), E('onup', 3),
-		        E('pagecontrol', 61), id=3),
-		use('L_ScrollBar', of='3', id='61', left='508', top='164', height='752'),  # more categories than fit: in the cards' gap
-		button(20, 80, 936, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
-		control('grouplist', *box(542, 156, 1300, 684), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
-		        E('onright', 60), E('onup', 5), E('ondown', 5), id=5),
-		use('L_ScrollBar', of='5', left='1872', top='160', height='676'),
-		help_text(6, 572, 895, 1240, 96),  # three lines: 28 px of card above and below their ink
-		category_template(400), *setting_templates(1300),
-		title_id=2, title_x=136)
+	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the focused setting's help where the plot goes, the
+	categories in a line as its seasons, and the settings under them; the section's drawing at the right."""
+	return E('window', E('include', 'L_PageOpen'),
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'),
+	           *drawing(1300, 36, 560, '$VAR[L_SectionArt]', 'lumen_page'),
+	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
+	           label(40, 114, 1160, 96, 'L_Title', 'lumen_text', None, 2),
+	           control('textbox', *box(40, 232, 1000, 104), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	                   E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6),
+	           control('grouplist', *box(40, PILLS_Y, SCREEN_W - 80, PILL_H), E('orientation', 'horizontal'), E('itemgap', 14),
+	                   use('L_Scroll', time='200'), E('ondown', 5), E('onup', 3), id=3),
+	           control('grouplist', *box(40, ROWS_Y, ROWS_W, 580), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
+	                   E('onright', 9001), id=5),
+	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height='572'),
+	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3)),
+	           category_pill(), *setting_templates(ROWS_W, title_h=44)))
 
 
 # --- DialogSettings.xml: the settings dialogs ------------------------------------------------------------------------
@@ -219,7 +351,7 @@ def dialog_addon_settings():
 		control('grouplist', *box(X + 40, Y + 130, 400, 640), E('itemgap', 8), E('onright', 5), E('ondown', 20),
 		        E('onup', 9001), E('pagecontrol', 61), id=3),
 		use('L_ScrollBar', of='3', id='61', left=str(X + 454), top=str(Y + 134), height='632'),  # POV has more categories than fit
-		button(20, X + 40, Y + H - 104, 400, 64, None, E('onup', 3), E('onright', 5), align='left'),
+		button(20, X + 40, Y + H - 104, 400, 64, None, E('onclick', 'SettingsLevelChange'), E('onup', 3), E('onright', 5), align='left'),
 		control('grouplist', *box(X + 480, Y + 130, W - 544, 640), E('itemgap', 4), E('pagecontrol', 60), E('onleft', 3),
 		        E('onright', 60), E('onup', 9001), E('ondown', 9001), id=5),
 		use('L_ScrollBar', of='5', left=str(X + W - 40), top=str(Y + 134), height='632'),
@@ -688,7 +820,7 @@ def settings_list_vars():
 
 
 if __name__ == '__main__':
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *settings_list_vars(), *addon_row_vars(), *card_menu_vars()), 'variables of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *hub_vars(), *settings_list_vars(), *addon_row_vars(), *card_menu_vars()), 'variables of the settings pages')
 	for name, build, about in (
 			('Settings.xml', settings_hub, 'the settings hub'),
 			('SettingsCategory.xml', settings_category, "Kodi's settings sections"),

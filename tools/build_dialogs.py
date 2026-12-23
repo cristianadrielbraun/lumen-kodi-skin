@@ -459,8 +459,8 @@ def dialog_select():
 	extras in Kodi 21, the audio / video / subtitle stream pickers in Kodi 22, peripherals, visualisation presets).
 	Kodi's ids (xbmc/dialogs/GUIDialogSelect.cpp): 1 heading, 3 the plain list, 6 the list with details (Kodi shows
 	one of the two and binds the items to it), 5 and 8 extra buttons (5 is OK in a multi-select; Kodi hides them when
-	unused), 7 cancel. Lumen: the buttons sit right of the heading; Cancel shows only beside another button or when
-	there is nothing to pick; the panel fits the rows. Variants, chosen when the dialog opens (Includes_LumenDialogs):
+	unused), 7 cancel. Lumen: the choices in a column at the right, the buttons under them; Cancel shows only beside another
+	button or when there is nothing to pick. Variants, chosen when the dialog opens (Includes_LumenDialogs):
 	- the game video dialogs (filter, stretch mode, rotation: xbmc/games/dialogs/osd/DialogGameVideoSelect.cpp, ids in
 	  xbmc/games/dialogs/DialogGameDefines.h): 10810 heading, 10811 a row of pictures, 10812 the focused one's text;
 	- the game saves (DialogGameSaves.cpp): 10820 heading, 3 the list, 10822 description, 10823 emulator name,
@@ -468,30 +468,28 @@ def dialog_select():
 	game_video = 'Window.IsActive(gamevideofilter) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)'
 	game_saves = 'Window.IsActive(gamesaves) | Window.IsActive(ingamesaves)'
 	plain = '![%s] + ![%s]' % (game_video, game_saves)
-	top = 116  # the lists' top, under the heading
 
-	# plain: 1040 wide; rows 72 (8 shown), or 104 with details (6 shown)
-	W = 1040
-	inner = W - 96
-	variants = []
-	for lid, row, most in ((3, 72, 8), (6, 104, 6)):
-		variants += [(c, top + n * row + 44) for n, c in counts(lid, most, also='Control.IsVisible(%d)' % lid)]
+	# plain: a column at the right over the page it came from, which goes dark towards it (veil.png), in the middle of the height; no
+	# panel. 680 wide; rows 76 (10 shown), or 104 with details (7 shown). The buttons follow the last row
+	W, X, top = 680, 1200, 136
+	ends = [(c, top + n * row) for lid, row, most in ((3, 76, 10), (6, 104, 7)) for n, c in counts(lid, most, also='Control.IsVisible(%d)' % lid)]
+	place = lambda h: max(0, (SCREEN_H - h) // 2 - 20)
+	down = lambda by: [E('animation', 'Conditional', effect='slide', end='0,%d' % by(h), time='1', condition=c) for c, h in ends if by(h)]
 	nothing = 'Integer.IsEqual(Container(3).NumItems,0) + Integer.IsEqual(Container(6).NumItems,0)'
-	other = 'Control.IsVisible(5) | Control.IsVisible(8)'
-	any_button = '%s | [%s]' % (other, nothing)
+	any_button = 'Control.IsVisible(5) | Control.IsVisible(8) | [%s]' % nothing
 	to_list = [(3, 'Control.IsVisible(3)'), 6]
-	buttons = buttons_row(9001, 48, 34, inner, [8, 5, pill_button(7, None, '%s | [%s]' % (other, nothing))],
-	                      *nav('ondown', *to_list), *nav('onup', *to_list))
 	list_nav = lambda lid: [*nav('onup', (9001, any_button), lid), *nav('ondown', (9001, any_button), lid)]
-	plain_group = fitted((SCREEN_W - W) // 2, W, variants, [
-		label(48, 44, inner, 44, 'L_Header', 'lumen_text', None, 1),
-		buttons,
-		row_list(3, 48, top, inner, 72, 8, 'plain', *list_nav(3), E('pagecontrol', 60)),
-		row_list(6, 48, top, inner, 104, 6, 'detailed', *list_nav(6), E('pagecontrol', 61)),
-		# more rows than fit: a bar in the panel's right margin (L_ScrollBar hides while all fit)
-		control('group', vis('Control.IsVisible(3)'), use('L_ScrollBar', of='3', id='60', left=str(W - 34), top=str(top + 4), height=str(8 * 72 - 8))),
-		control('group', vis('Control.IsVisible(6)'), use('L_ScrollBar', of='6', id='61', left=str(W - 34), top=str(top + 4), height=str(6 * 104 - 8))),
-	])
+	bar = lambda of, id, rows_, row: control('group', vis('Control.IsVisible(%s)' % of), use('L_ScrollBar', of=of, id=id, left=str(W + 14), top=str(top + 4), height=str(rows_ * row - 8)))
+	plain_group = control('group', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/veil.png'), control('group', *box(X, 0),
+		E('animation', 'WindowOpen', effect='slide', start='60,0', end='0,0', time='280', tween='cubic', easing='out', condition='!' + LITE),
+		control('group', *box(0, 0), *down(place),
+			control('label', *box(28, 0, W - 56, 120), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'), E('aligny', 'center'),
+			        E('wrapmultiline', 'true'), id=1),
+			row_list(3, 0, top, W, 76, 10, 'plain', *list_nav(3), E('pagecontrol', 60)),
+			row_list(6, 0, top, W, 104, 7, 'detailed', *list_nav(6), E('pagecontrol', 61)),
+			bar('3', '60', 10, 76), bar('6', '61', 7, 104),
+			control('group', *box(0, 24), *down(lambda h: h),
+			        buttons_row(9001, 0, 0, W, [8, 5, pill_button(7, None, any_button)], *nav('ondown', *to_list), *nav('onup', *to_list), align='left')))))
 
 	# game video dialogs: a row of pictures (Kodi renders each choice into the item's art)
 	VW, VH = 1600, 580
@@ -524,8 +522,10 @@ def dialog_select():
 	                                  [pill_button(10825, '$LOCALIZE[31989]'), pill_button(10826, '$LOCALIZE[222]')],
 	                                  E('onleft', 3), E('onright', 3)))
 
-	window = E('window', E('defaultcontrol', 3), E('include', 'L_DialogOpen'),
-	           E('controls', E('include', 'L_Dim'),
+	window = E('window', E('defaultcontrol', 3), E('include', 'L_DialogOpen', condition='![%s]' % plain),
+	           E('onunload', 'Skin.TimerStart(lumen_let_go)', condition=plain),  # as L_DialogOpen's
+	           E('include', E('param', name='open', value='160'), E('param', name='close', value='100'), content='L_WinFade', condition=plain),
+	           E('controls', E('include', 'L_Dim', condition='![%s]' % plain),
 	             E('include', 'L_SelectPlain', condition=plain),
 	             E('include', 'L_SelectGameVideo', condition=game_video), E('include', 'L_SelectGameSaves', condition=game_saves)),
 	           type='dialog')

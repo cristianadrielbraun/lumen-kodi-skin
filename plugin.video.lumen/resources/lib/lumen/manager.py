@@ -46,8 +46,8 @@ def display_mode():
 	"""Standard or Lite: lite trades artwork sharpness and some polish for speed on weak devices."""
 	lite = config.lite()
 	options = [
-		xbmcgui.ListItem(t('Standard'), t('Sharp artwork, frosted glass top bar, 40 titles per row')),
-		xbmcgui.ListItem(t('Lite'), t('Smaller artwork, plain cards and glass, 20 titles per row, no animations, no checking sources ahead. For weak devices')),
+		xbmcgui.ListItem(t('Standard'), t('Sharp artwork, frosted glass, 40 titles per row')),
+		xbmcgui.ListItem(t('Lite'), t('For weak devices: lighter, without animations')),
 	]
 	choice = dialog.select(t('Performance'), options, preselect=1 if lite else 0, useDetails=True)
 	if choice < 0 or choice == int(lite):

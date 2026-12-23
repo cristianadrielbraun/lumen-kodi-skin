@@ -73,6 +73,7 @@
 			<textoffsetx>28</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 			<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+			<onclick>SettingsLevelChange</onclick>
 			<onup>3</onup>
 			<onright>5</onright>
 		</control>

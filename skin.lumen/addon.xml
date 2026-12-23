@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.6.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.7.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.10.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.6.2: A window to sign in to MDBList: scan its code with your phone, or enter it on mdblist.com. Lumen settings > Rows shows whose account it is.
+		<news>0.7.0: New settings pages, the first three of them. Settings opens on rows of posters, as the home page does: Lumen's settings, Kodi's and this device's, each with what it is for and how it is set now. Inside a section of Kodi's settings the categories are a line at the top. Lists to choose from open at the right, over the page you came from. The button for the settings level (Basic, Standard, Advanced, Expert) works. Lumen settings and the other settings windows still look as before; they follow.
+0.6.2: A window to sign in to MDBList: scan its code with your phone, or enter it on mdblist.com. Lumen settings > Rows shows whose account it is.
 0.6.1: Resting on a card of Continue Watching for 3 seconds finds its sources ahead (Lumen settings > Sources > Find sources ahead), so Play from there opens the source list sooner.
 0.6.0: Quicker everywhere, above all on slow boxes. Pages and menus open at once, moving through rows and lists is smoother, and a page that only shows something no longer keeps the processor busy. OK acts as soon as you press it in menus, settings, info pages and the player's controls, and so does Back on all of Lumen's pages; holding Back no longer goes Home there. Long descriptions move up two lines at a time. Fixed: the large picture on the home page is bright again; the cursor no longer jumps to the top bar when a button or a row goes away; Start on: TV Shows; the dark strip behind the player's bar reaches the right edge of the screen.
 0.5.3: The Lumen repository's list shows POV's icon when POV is installed.

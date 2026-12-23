@@ -16,6 +16,130 @@ msgctxt "#31053"
 msgid "More languages (Arial)"
 msgstr "Más idiomas (Arial)"
 
+msgctxt "#31054"
+msgid "This device"
+msgstr "Este equipo"
+
+msgctxt "#31055"
+msgid "System info"
+msgstr "Info del equipo"
+
+msgctxt "#31056"
+msgid "The language, the page Lumen opens on, and what OK and a long press do on a title."
+msgstr "El idioma, la página en la que abre Lumen, y qué hace OK en un título, también al mantenerlo pulsado."
+
+msgctxt "#31057"
+msgid "The language of titles and plots, whether a title keeps its original name, and your own TMDb key."
+msgstr "El idioma de títulos y sinopsis, si un título conserva su nombre original, y tu propia clave de TMDb."
+
+msgctxt "#31058"
+msgid "Corners, the pictures behind the pages, the clock, and what a card does when you reach it."
+msgstr "Las esquinas, las imágenes detrás de las páginas, el reloj, y qué hace una tarjeta al llegar a ella."
+
+msgctxt "#31059"
+msgid "Which rows Home shows and in what order, and the MDBList account they come from."
+msgstr "Qué filas muestra el inicio y en qué orden, y la cuenta de MDBList de la que salen."
+
+msgctxt "#31060"
+msgid "What the dice may pick for you: the lowest rating it accepts, and whether you may have seen it."
+msgstr "Qué puede elegir el dado por ti: la calificación más baja que acepta, y si puede ser algo que ya has visto."
+
+msgctxt "#31061"
+msgid "The controls over a video, Skip Intro, and how the next episode starts and from which source."
+msgstr "Los controles sobre el vídeo, Saltar intro, y cómo empieza el siguiente episodio y desde qué fuente."
+
+msgctxt "#31062"
+msgid "What Lumen checks before you press Play, and what it does when a source keeps buffering."
+msgstr "Qué revisa Lumen antes de que pulses Reproducir, y qué hace cuando una fuente se detiene a cargar."
+
+msgctxt "#31063"
+msgid "Your language, the sites Lumen searches, and how subtitles look on the screen."
+msgstr "Tu idioma, los sitios donde busca Lumen, y cómo se ven los subtítulos en la pantalla."
+
+msgctxt "#31064"
+msgid "Where movies and episodes are kept, when they download, and when they are deleted."
+msgstr "Dónde se guardan películas y episodios, cuándo se descargan, y cuándo se borran."
+
+msgctxt "#31065"
+msgid "How Lumen blurs pictures. There is rarely a reason to change it."
+msgstr "Cómo desenfoca Lumen las imágenes. Casi nunca hay motivo para cambiarlo."
+
+msgctxt "#31066"
+msgid "How videos, music, discs and pictures play, and the audio and subtitles Kodi prefers."
+msgstr "Cómo se reproducen vídeos, música, discos e imágenes, y qué audio y subtítulos prefiere Kodi."
+
+msgctxt "#31067"
+msgid "Your own files: where they are, how they are listed, and what the library keeps."
+msgstr "Tus propios archivos: dónde están, cómo se muestran, y qué guarda la biblioteca."
+
+msgctxt "#31068"
+msgid "The skin, the region and its formats, the screensaver, and the lock."
+msgstr "El skin, la región y sus formatos, el protector de pantalla, y el bloqueo."
+
+msgctxt "#31069"
+msgid "The screen, the sound, the remote, internet access and Kodi's log."
+msgstr "La pantalla, el sonido, el mando, el acceso a internet y el registro de Kodi."
+
+msgctxt "#31070"
+msgid "How other devices reach this one: control over the network, UPnP and AirPlay. And the weather."
+msgstr "Cómo llegan otros equipos a este: control por la red, UPnP y AirPlay. Y el tiempo."
+
+msgctxt "#31071"
+msgid "Channels, the guide, recordings and reminders. It needs a TV add-on first."
+msgstr "Canales, la guía, grabaciones y recordatorios. Antes hace falta un complemento de TV."
+
+msgctxt "#31072"
+msgid "Saving, rewind and achievements for the games Kodi can run."
+msgstr "Guardado, rebobinado y logros de los juegos que Kodi puede ejecutar."
+
+msgctxt "#31073"
+msgid "What is installed, what is new, and where to get more."
+msgstr "Qué hay instalado, qué hay de nuevo, y dónde conseguir más."
+
+msgctxt "#31074"
+msgid "Copy, move, rename and delete, from one folder to another."
+msgstr "Copiar, mover, renombrar y borrar, de una carpeta a otra."
+
+msgctxt "#31075"
+msgid "One Kodi for each person at home, with their own library and settings."
+msgstr "Un Kodi para cada persona de la casa, con su propia biblioteca y sus ajustes."
+
+msgctxt "#31076"
+msgid "What this device is, how much room it has left, and how hard it is working."
+msgstr "Qué es este equipo, cuánto espacio le queda, y cuánto está trabajando."
+
+msgctxt "#31077"
+msgid "What Kodi installed, what it updated, and what it could not do."
+msgstr "Qué ha instalado Kodi, qué ha actualizado, y qué no ha podido hacer."
+
+msgctxt "#31078"
+msgid "On"
+msgstr "Sí"
+
+msgctxt "#31079"
+msgid "Off"
+msgstr "No"
+
+msgctxt "#31080"
+msgid "Find sources ahead"
+msgstr "Buscar fuentes por adelantado"
+
+msgctxt "#31081"
+msgid "Tab hidden"
+msgstr "Pestaña oculta"
+
+msgctxt "#31082"
+msgid "Updates waiting"
+msgstr "Actualizaciones pendientes"
+
+msgctxt "#31083"
+msgid "All up to date"
+msgstr "Todo al día"
+
+msgctxt "#31084"
+msgid "Downloads are off"
+msgstr "Las descargas están desactivadas"
+
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
 msgctxt "#31800"
 msgid "Movies"

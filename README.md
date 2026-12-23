@@ -113,6 +113,9 @@ The icons are drawn as SVG in `tools/icons/` (a 24 unit grid, one line width) an
 at twice the size the skin shows it, so they stay sharp at 4K. Kodi only draws bitmaps. Rendering needs ImageMagick
 with librsvg (`magick`) and Pillow.
 
+The settings' posters (`media/lumen/settings/`, one per section) are drawn in `tools/setting_art.py`; `make_textures.py`
+renders those too.
+
 To deploy to a box over SSH:
 1. Write the box's address to `tools/box.env` as `KODI_HOST=root@<box ip>`. Git ignores that file.
 2. Run `KODI_PASS=... tools/deploy.sh [--hot | --reinstall] plugin.video.lumen skin.lumen`.

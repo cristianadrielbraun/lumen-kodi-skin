@@ -136,6 +136,14 @@ def gradient(w, h, horizontal, stops):
 	return img
 
 
+def fade_down(w, h, top, bottom):
+	"""White: nothing above top, solid from bottom down."""
+	img = gradient(w, h, False, [(0, 0), (top / h, 0), (bottom / h, 255), (1, 255)])
+	white = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+	white.putalpha(img.getchannel('A'))
+	return white
+
+
 def ring(w, h, r, width, exact=False):
 	"""Focus ring: white outline of the given width, drawn at the very edge of a w x h image. exact: r is already the
 	shape's radius (around())."""
@@ -491,11 +499,8 @@ ICON_FILES = {
 	                                         # the card menu (Custom_1156)
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
 	                                         'search', 'stack', 'clock')},
-	# the settings page's tiles (80); the names are the tiles' old drawings
-	**{'set_%s.png' % k: (v, 160) for k, v in (('play', 'player'), ('folder', 'media'), ('files', 'folder'),
-	                                           ('sliders', 'sliders'), ('chip', 'chip'), ('network', 'services'),
-	                                           ('tv', 'tv'), ('gamepad', 'gamepad'), ('user', 'user'), ('box', 'box'),
-	                                           ('info', 'info'), ('log', 'log'), ('sun', 'sun'))},
+	# the icon by a page's title: system info, Lumen's settings
+	'set_info.png': ('info', 160), 'set_sun.png': ('sun', 160),
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
@@ -757,7 +762,7 @@ def generate(shape):
 	pill = rounded(64, 64, 32)
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')
 	save(pill.crop((32, 0, 64, 64)), 'pill_r.png')
-	icons()  # every icon: Home's top bar, the gear menu, settings tiles, player, volume, keyboard, ticks
+	icons()  # every icon: Home's top bar, the gear menu, page titles, player, volume, keyboard, ticks
 	# Player: seek bar track (9-slice, border="4", tinted in the skin), position dots
 	save(rounded(24, 8, 4), 'osd_track.png')
 	save(nib(40, 22, 150), 'osd_nib.png')
@@ -776,6 +781,13 @@ def generate(shape):
 	save(sep, 'separator.png')
 	for kind in ('tl', 'br', 'sub', 'ratio'):
 		save(calibration(kind), 'calib_%s.png' % kind)
+	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
+		import setting_art
+		DONE.update(setting_art.pictures())
+	# over a drawing: into the page above the rows (white: each page gives it its own colour). A list at the right (DialogSelect):
+	# the page it came from, dim, and nearly black under the list; 256 wide, Kodi stretches it
+	save(fade_down(16, 640, 190, 420), 'settings/fade.png')
+	save(gradient(256, 16, True, [(0, 168), (0.3, 168), (0.62, 250), (1, 250)]), 'veil.png')
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')

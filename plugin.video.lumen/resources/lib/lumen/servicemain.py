@@ -39,6 +39,7 @@ BACK = 5  # seconds before the place a video stopped at that it goes on from, as
 AFTER_STOP = 1.5  # seconds after a video before Continue Watching has it: the page under it comes back first
 AFTER_PLAYBACK = 20  # and before the other rows that follow what you watch are made again
 SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
+VALUES_AFTER = 25  # after the start: how Kodi's settings are set (lumen/kodivalues.py)
 PILLOW_AFTER = 15  # after the start: does Pillow load here? That takes the box 0.13 s, which Home needs more at first
 CALM_AFTER = 20  # after the start, and after a video once its row is up to date: sources may be looked for ahead (ahead.rested)
 
@@ -344,7 +345,7 @@ class Service(xbmc.Monitor):
 		self.dl_signature = None
 		self.language = None  # TMDb language the rows were built in (lang.py); a change rebuilds them
 		self.font = None  # Kodi's font set and the interface's size: the rows' plots are broken into lines for them (wrap.py)
-		self.dl_watcher = None
+		self.dl_watcher = self.values_thread = None
 		self.dl_thread = self.dl_stop = None  # the downloader, on a Kodi other than the CoreELEC box
 		self.autodelete_due = time.time() + 120  # Delete watched downloads: checked every 10 minutes
 		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
@@ -426,6 +427,7 @@ class Service(xbmc.Monitor):
 		lists_due = renew_due = patch_due = account_due = 0
 		pillow_due = time.time() + PILLOW_AFTER
 		sweep_due = time.time() + SWEEP_AFTER
+		values_due = time.time() + VALUES_AFTER
 		stored = refresh.store()
 		first = not any(stored.stamp(key) for key in refresh.widgets())  # Lumen's first start: Home is empty
 		version = code_version()
@@ -493,6 +495,9 @@ class Service(xbmc.Monitor):
 					xbmc.executebuiltin('SetProperty(%s,%s,home)' % (blur.PROPERTY, '1' if blur.installed() else ''))
 				except Exception as e:
 					refresh.log('pillow check: %s' % e, xbmc.LOGWARNING)
+			if values_due and now >= values_due:  # so the settings' first page has them the first time it opens
+				values_due = 0
+				self.show_kodi_values()
 			try:  # the settings page's Preferred language, and the language chips' code (ES, EN...)
 				from lumen import sublang
 				sublang.publish()
@@ -605,6 +610,22 @@ class Service(xbmc.Monitor):
 	def onNotification(self, sender, method, data):
 		if sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
+		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
+			self.show_kodi_values()
+
+	def show_kodi_values(self):
+		"""How Kodi's settings are set, for the settings' first page (lumen/kodivalues.py). On a thread: the service may be waiting
+		for the internet, and Kodi takes a moment to answer."""
+		if self.values_thread and self.values_thread.is_alive():
+			return
+		def ask():
+			from lumen import kodivalues
+			try:
+				kodivalues.show()
+			except Exception as e:
+				refresh.log("Kodi's settings not read: %s" % e, xbmc.LOGWARNING)
+		self.values_thread = threading.Thread(target=ask, name='lumen-kodi-values', daemon=True)
+		self.values_thread.start()
 
 	def watch_downloads(self):
 		"""Live download progress on an open info page: a thread that wakes only when such a page opens (the page
