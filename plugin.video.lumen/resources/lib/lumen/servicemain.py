@@ -614,14 +614,15 @@ class Service(xbmc.Monitor):
 			self.show_kodi_values()
 
 	def show_kodi_values(self):
-		"""How Kodi's settings are set, for the settings' first page (lumen/kodivalues.py). On a thread: the service may be waiting
-		for the internet, and Kodi takes a moment to answer."""
+		"""How Kodi's settings are set, for the settings' first page (lumen/kodivalues.py) and Lumen's Subtitles page. On a
+		thread: the service may be waiting for the internet, and Kodi takes a moment to answer."""
 		if self.values_thread and self.values_thread.is_alive():
 			return
 		def ask():
-			from lumen import kodivalues
+			from lumen import kodivalues, subsstyle
 			try:
 				kodivalues.show()
+				subsstyle.publish()  # Lumen's Subtitles page opens with the look on its picture
 			except Exception as e:
 				refresh.log("Kodi's settings not read: %s" % e, xbmc.LOGWARNING)
 		self.values_thread = threading.Thread(target=ask, name='lumen-kodi-values', daemon=True)

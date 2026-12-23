@@ -126,13 +126,17 @@ def _reset():
 
 
 def publish():
-	"""What the rows show, as Home properties: lumen.subst.<row> (text), .bold / .styled / .box ('1' or '')."""
+	"""What the rows show, as Home properties: lumen.subst.<row> (text), .bold / .styled / .box ('1' or ''). And for the picture beside
+	them that shows the look (tools/build_settings.py: look()) the values as numbers: .argb, .px, .up (percent), .back and .edge."""
 	home = xbmcgui.Window(10000)
 	values = {row: get(spec[0]) for row, spec in PRESETS.items()}
 	shown = {row: _label(row, v) for row, v in values.items()}
 	shown['bold'] = '1' if int(get(STYLE) or 0) & 1 else ''
 	shown['styled'] = '1' if int(get(OVERRIDE) or 0) in (2, 3) else ''
 	shown['box'] = '1' if values['background'] in (2, 3) else ''
+	shown.update({key: '' if values[row] is None else str(values[row]) for key, row in (
+		('argb', 'color'), ('px', 'size'), ('back', 'background'), ('edge', 'outline'))})
+	shown['up'] = '' if values['position'] is None else '%.0f' % float(values['position'])
 	for key, text in shown.items():
 		if home.getProperty(PROP + key) != text:
 			home.setProperty(PROP + key, text)

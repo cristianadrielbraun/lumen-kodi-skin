@@ -1,7 +1,7 @@
 """The drawings of the settings (Settings.xml, SettingsCategory.xml): one per section, a few flat shapes with one of them lit
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
-side. build_pages.py uses them by these names.
+side. build_pages.py uses them by these names. And scene(), the picture Lumen's Subtitles page shows the look of subtitles on.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
@@ -66,7 +66,7 @@ ART = {
  'metadata': c(56, 74, 30, L) + r(98, 56, 76, 14, 7, G1) + r(98, 80, 48, 14, 7, G2) + r(26, 122, 148, 11, 5.5, G2) + r(26, 144, 132, 11, 5.5, G2)
           + r(26, 166, 142, 11, 5.5, G3) + r(26, 188, 78, 11, 5.5, G3),
  'appearance': p('M100 44a68 68 0 0 0 0 136z', L) + r(108, 44, 68, 136, 0, G3) ,
- 'rows': ''.join(r(24 + 48 * i, 38 + 66 * j, 38, 56, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(4) for j in range(3)),
+ 'rows': ''.join(r(33 + 48 * i, 38 + 66 * j, 38, 56, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
  'surprise': '<g transform="rotate(-12 100 114)">' + r(38, 52, 124, 124, 28, G3) + c(68, 82, 11, G1) + c(132, 82, 11, G1) + c(68, 146, 11, G1) + c(132, 146, 11, G1)
           + c(100, 114, 19, L) + '</g>',
  'playback': c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
@@ -84,13 +84,16 @@ GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offs
             '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
 
+def render(svg):
+	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'PNG32:-'], input=svg.encode(), capture_output=True, check=True).stdout
+	return Image.open(io.BytesIO(png)).convert('RGBA')
+
+
 def sheet(w, h, view, gap, back=''):
 	"""{section: image}. One SVG with every drawing side by side, then cut up: ImageMagick takes about a second for each file."""
 	cells = ''.join('<svg x="%d" y="0" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (i * w, w, h, view, back, ART[k].replace(BG, gap))
 	                for i, k in enumerate(ART))
-	svg = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(ART) * w, h, GRADIENT, cells)
-	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'PNG32:-'], input=svg.encode(), capture_output=True, check=True).stdout
-	whole = Image.open(io.BytesIO(png)).convert('RGBA')
+	whole = render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s%s</svg>' % (len(ART) * w, h, GRADIENT, cells))
 	if whole.size != (len(ART) * w, h):
 		raise ValueError('the drawings rendered at %d x %d' % whole.size)
 	return {k: whole.crop((i * w, 0, (i + 1) * w, h)) for i, k in enumerate(ART)}
@@ -101,3 +104,10 @@ def pictures():
 	posters = sheet(220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
 	arts = sheet(640, 640, '0 26 200 200', '#0B0B0E')
 	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()}}
+
+
+def scene(w, h):
+	"""A night by the sea. The moon's light on the water ends above where the words usually are."""
+	return render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 44 560 256" preserveAspectRatio="xMidYMid slice">' % (w, h)
+		+ r(0, 0, 560, 315, 0, '#3B4152') + c(372, 122, 58, L) + p('M0 176L92 118l70 44 84-70 106 84 62-34 146 70v127H0z', '#23262F') + r(0, 206, 560, 109, 0, '#2B313D')
+		+ p('M318 218h108M334 230h76M348 242h48', 'none', 'stroke="%s" stroke-width="6" stroke-linecap="round" opacity=".45"' % L) + '</svg>')

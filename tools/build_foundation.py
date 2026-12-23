@@ -46,7 +46,7 @@ def switch():
 def arrows():
 	out = []
 	for kind, name in (('up', 'spin_right'), ('down', 'spin_left')):
-		out += [tex('texture%s' % kind, name, 'lumen_text_dim'), tex('texture%sfocus' % kind, name, 'lumen_focus_text'),
+		out += [tex('texture%s' % kind, name, 'FF7C7C84'), tex('texture%sfocus' % kind, name, 'lumen_focus_text'),
 		        tex('texture%sdisabled' % kind, name, 'lumen_disabled')]
 	return out + [E('spinwidth', 40), E('spinheight', 40)]
 

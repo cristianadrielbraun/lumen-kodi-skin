@@ -303,7 +303,7 @@
 							<property name="art">lumen/settings/general_art.png</property>
 							<property name="about">$LOCALIZE[31056]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,0,absolute)</onclick>
+							<onclick>SetFocus(9010)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31749]</label>
@@ -312,7 +312,7 @@
 							<property name="art">lumen/settings/metadata_art.png</property>
 							<property name="about">$LOCALIZE[31057]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,1,absolute)</onclick>
+							<onclick>SetFocus(9011)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31750]</label>
@@ -321,7 +321,7 @@
 							<property name="art">lumen/settings/appearance_art.png</property>
 							<property name="about">$LOCALIZE[31058]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,2,absolute)</onclick>
+							<onclick>SetFocus(9012)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31901]</label>
@@ -330,7 +330,7 @@
 							<property name="art">lumen/settings/rows_art.png</property>
 							<property name="about">$LOCALIZE[31059]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,3,absolute)</onclick>
+							<onclick>SetFocus(9013)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31902]</label>
@@ -339,7 +339,7 @@
 							<property name="art">lumen/settings/surprise_art.png</property>
 							<property name="about">$LOCALIZE[31060]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,4,absolute)</onclick>
+							<onclick>SetFocus(9014)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31903]</label>
@@ -348,7 +348,7 @@
 							<property name="art">lumen/settings/playback_art.png</property>
 							<property name="about">$LOCALIZE[31061]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,5,absolute)</onclick>
+							<onclick>SetFocus(9015)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31751]</label>
@@ -357,7 +357,7 @@
 							<property name="art">lumen/settings/sources_art.png</property>
 							<property name="about">$LOCALIZE[31062]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,6,absolute)</onclick>
+							<onclick>SetFocus(9016)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31950]</label>
@@ -366,7 +366,7 @@
 							<property name="art">lumen/settings/subtitles_art.png</property>
 							<property name="about">$LOCALIZE[31063]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,7,absolute)</onclick>
+							<onclick>SetFocus(9017)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31904]</label>
@@ -375,7 +375,7 @@
 							<property name="art">lumen/settings/downloads_art.png</property>
 							<property name="about">$LOCALIZE[31064]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9000,8,absolute)</onclick>
+							<onclick>SetFocus(9018)</onclick>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible>
 						</item>
 						<item>
@@ -385,8 +385,7 @@
 							<property name="art">lumen/settings/advanced_art.png</property>
 							<property name="about">$LOCALIZE[31065]</property>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick condition="[!String.IsEmpty(Window(Home).Property(lumen.dl.available))]">SetFocus(9000,9,absolute)</onclick>
-							<onclick condition="![!String.IsEmpty(Window(Home).Property(lumen.dl.available))]">SetFocus(9000,8,absolute)</onclick>
+							<onclick>SetFocus(9019)</onclick>
 						</item>
 					</content>
 				</control>

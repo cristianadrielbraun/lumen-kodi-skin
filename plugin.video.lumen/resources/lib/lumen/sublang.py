@@ -134,7 +134,8 @@ def _rpc(method, **params):
 
 
 def kodi_names():
-	"""Kodi's language names, as its own subtitle-language setting lists them (English names)."""
+	"""Kodi's language names, as its own subtitle-language setting lists them (English names). GetSettings can change a setting while
+	it lists its choices (kodivalues.py); this category's lists don't (LangInfo.cpp)."""
 	if _cache['names'] is None:
 		res = _rpc('Settings.GetSettings', level='expert', filter={'section': 'player', 'category': 'language'}) or {}
 		setting = next((s for s in res.get('settings') or [] if s.get('id') == 'locale.subtitlelanguage'), {})

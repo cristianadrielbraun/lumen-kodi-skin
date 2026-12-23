@@ -446,9 +446,8 @@ def menus(pid):
 		builtin('ActivateWindow(SkinSettings)')
 		settings = wait_for('Window.IsActive(SkinSettings)', step=0.01)
 		time.sleep(0.8)
-		key('Down', 6, 0.3)
-		key('Right', 1, 0.3)
-		key('Down', 8)
+		key('Right', 6, 0.3)
+		key('Down', 9, 0.3)
 		return {'t_window': middle(card), 't_page2': middle(gear), 't_data': settings}
 	result = measure(pid, body)
 	builtin('ActivateWindow(Home)')

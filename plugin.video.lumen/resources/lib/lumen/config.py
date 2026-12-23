@@ -143,9 +143,13 @@ def place():
 	"""The page and the row of Lumen settings under the cursor, for come_back(); None when it isn't in front."""
 	import xbmc
 	if in_front(SETTINGS_WINDOW):
-		pos, row = xbmc.getInfoLabel('Container(9000).CurrentItem'), xbmc.getInfoLabel('System.CurrentControlId')
-		if pos.isdigit() and row.isdigit():
-			return int(pos) - 1, int(row)
+		row, pos = xbmc.getInfoLabel('System.CurrentControlId'), xbmc.getInfoLabel('Container(9000).CurrentItem')
+		if row.isdigit():
+			if pos.isdigit():  # skins before 0.8.0: the pages in a list
+				return int(pos) - 1, int(row)
+			for n in range(10):  # a line of buttons, 9010 on (tools/build_settings.py)
+				if xbmc.getCondVisibility('ControlGroup(9000).HasFocus(%d)' % (9010 + n)):
+					return n, int(row)
 
 
 def come_back(to):

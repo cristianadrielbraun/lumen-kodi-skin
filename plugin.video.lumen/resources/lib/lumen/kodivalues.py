@@ -2,11 +2,17 @@
 
 A skin can ask Kodi whether a setting is on, but not for the value of any other. show() asks for two or three of each section and
 writes a line per section on Home, as 'Refresh rate: Always  •  Audio: Original language': lumen.kodi.player, .media, .interface,
-.system, .services, .tv and .games. The names are Lumen's, short (Kodi's own can take a whole line); the values are in Kodi's words
-(JSON-RPC Settings.GetSettings has them, in its language). The service calls it a while after it starts and each time the page opens
-(the page sends NotifyAll kodi_values), so a value changed in a section shows as you come back.
+.system, .services, .tv and .games. The names are Lumen's, short (Kodi's own can take a whole line); the values are in Kodi's words.
+The service calls it a while after it starts and each time the page opens (the page sends NotifyAll kodi_values), so a value changed
+in a section shows as you come back.
+
+One setting at a time, with Settings.GetSettingValue: it only reads. Settings.GetSettings, which has the values' names too, makes Kodi
+list each setting's choices again, and a value that isn't among them at that moment is CHANGED (Setting.cpp, UpdateDynamicOptions):
+the audio device goes to the first one while the receiver is off, the screen can switch, and Kodi can freeze if its settings close
+meanwhile. So never here, whatever it would save.
 """
 import json
+import re
 
 import xbmc
 import xbmcgui
@@ -14,16 +20,21 @@ import xbmcgui
 from lumen.lang import t
 
 DOT = '  \u2022  '
-# section: what its line says, in order: (Lumen's name for it, Kodi's section, its category, the setting). Not every Kodi has them all
+# section: what its line says, in order: (Lumen's name for it, the setting). Not every Kodi has them all
 SHOWN = {
-	'player': (('Refresh rate', 'player', 'videoplayer', 'videoplayer.adjustrefreshrate'), ('Audio', 'player', 'language', 'locale.audiolanguage')),
-	'media': (('Update at startup', 'media', 'library', 'videolibrary.updateonstartup'), ('Hidden files', 'media', 'filelists', 'filelists.showhidden')),
-	'interface': (('Skin', 'interface', 'skin', 'lookandfeel.skin'), ('Screensaver', 'interface', 'screensaver', 'screensaver.mode')),
-	'system': (('Screen', 'system', 'display', 'videoscreen.resolution'), ('Audio passthrough', 'system', 'audio', 'audiooutput.passthrough')),
-	'services': (('Web control', 'services', 'control', 'services.webserver'), ('UPnP', 'services', 'upnp', 'services.upnp'),
-	             ('AirPlay', 'services', 'airplay', 'services.airplay')),
-	'games': (('Autosave', 'games', 'gamesgeneral', 'gamesgeneral.enableautosave'), ('Rewind', 'games', 'gamesgeneral', 'gamesgeneral.enablerewind')),
+	'player': (('Refresh rate', 'videoplayer.adjustrefreshrate'), ('Audio', 'locale.audiolanguage')),
+	'media': (('Update at startup', 'videolibrary.updateonstartup'), ('Hidden files', 'filelists.showhidden')),
+	'interface': (('Skin', 'lookandfeel.skin'), ('Screensaver', 'screensaver.mode')),
+	'system': (('Audio passthrough', 'audiooutput.passthrough'),),
+	'services': (('Web control', 'services.webserver'), ('UPnP', 'services.upnp'), ('AirPlay', 'services.airplay')),
+	'games': (('Autosave', 'gamesgeneral.enableautosave'), ('Rewind', 'gamesgeneral.enablerewind')),
 }
+# values Kodi has a name for: the number of its text (system/settings/settings.xml, LangInfo.cpp). A language is its own name
+NAMES = {
+	'videoplayer.adjustrefreshrate': {0: 351, 1: 36035, 2: 36036, 3: 36050},
+	'locale.audiolanguage': {'mediadefault': 307, 'original': 308, 'default': 309},
+}
+ADDONS = ('lookandfeel.skin', 'screensaver.mode')  # the value is an add-on
 
 
 def _rpc(method, **params):
@@ -33,38 +44,39 @@ def _rpc(method, **params):
 		return {}
 
 
-def text(setting):
-	"""A setting's value in words, as its row in Kodi shows it; '' when there are none (a switch: said())."""
-	value = setting.get('value')
-	for option in setting.get('options') or ():
-		if option.get('value') == value:
-			return (option.get('label') or '').strip()
-	if setting.get('type') == 'addon':
+def text(setting, value):
+	"""A setting's value in words, as its row in Kodi shows it."""
+	if setting in ADDONS:
 		found = _rpc('Addons.GetAddonDetails', addonid=value, properties=['name']) if value else {}
 		return (found.get('addon') or {}).get('name') or t('None')
-	return '' if value is None else str(value).strip()
+	names = NAMES.get(setting, {})
+	if value in names:
+		return xbmc.getLocalizedString(names[value]).strip()
+	return '' if isinstance(value, int) else str(value).strip()  # a number Lumen has no name for: nothing
 
 
 def said(name, setting):
 	"""'Refresh rate: Always'; '' for a setting this Kodi doesn't have."""
-	if (setting or {}).get('type') == 'boolean':
-		return (t('%s: On') if setting.get('value') else t('%s: Off')) % t(name)
-	value = text(setting or {})
+	value = _rpc('Settings.GetSettingValue', setting=setting).get('value')
+	if value is None:
+		return ''
+	if isinstance(value, bool):
+		return (t('%s: On') if value else t('%s: Off')) % t(name)
+	value = text(setting, value)
 	return value and '%s: %s' % (t(name), value)
+
+
+def screen():
+	"""'Screen: 3840x2160, 60 Hz': what is on now (Kodi says '3840x2160 @ 60.00 Hz - Full screen')"""
+	now = re.match(r'(\d+)\s*x\s*(\d+)\s*@\s*([\d.]+)', xbmc.getInfoLabel('System.ScreenResolution'))
+	return now and '%s: %sx%s, %g Hz' % (t('Screen'), now[1], now[2], round(float(now[3]), 2))
 
 
 def lines():
 	"""{section: its line}"""
-	asked = {}
-
-	def setting(section, category, name):
-		if (section, category) not in asked:
-			got = _rpc('Settings.GetSettings', level='expert', filter={'section': section, 'category': category}).get('settings')
-			asked[section, category] = {s['id']: s for s in got or ()}
-		return asked[section, category].get(name)
-	out = {}
-	for page, wanted in SHOWN.items():
-		out[page] = DOT.join(filter(None, (said(name, setting(*where)) for name, *where in wanted)))
+	out = {page: [said(*one) for one in wanted] for page, wanted in SHOWN.items()}
+	out['system'].insert(0, screen())
+	out = {page: DOT.join(filter(None, said_)) for page, said_ in out.items()}
 	clients = _rpc('Addons.GetAddons', type='xbmc.pvrclient', enabled=True, properties=['name']).get('addons') or ()
 	out['tv'] = ', '.join(c['name'] for c in clients) or t('No TV add-on yet')
 	return out

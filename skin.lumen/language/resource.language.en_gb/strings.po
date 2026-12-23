@@ -147,6 +147,10 @@ msgctxt "#31084"
 msgid "Downloads are off"
 msgstr ""
 
+msgctxt "#31085"
+msgid "The sea was never this quiet."
+msgstr ""
+
 #empty strings from id 31059 to 31060
 
 #empty string with id 31064
@@ -471,10 +475,6 @@ msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#31906"
-msgid "Lumen's settings. Kodi's own are under Settings in the gear menu."
-msgstr ""
-
 #: /xml/SkinSettings.xml
 msgctxt "#31910"
 msgid "Language"

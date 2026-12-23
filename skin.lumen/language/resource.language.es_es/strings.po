@@ -140,6 +140,10 @@ msgctxt "#31084"
 msgid "Downloads are off"
 msgstr "Las descargas están desactivadas"
 
+msgctxt "#31085"
+msgid "The sea was never this quiet."
+msgstr "El mar nunca estuvo tan quieto."
+
 #: /xml/Home.xml, /xml/Includes_Lumen.xml, /xml/SkinSettings.xml
 msgctxt "#31800"
 msgid "Movies"
@@ -444,10 +448,6 @@ msgstr "Ajustes de Lumen"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#31906"
-msgid "Lumen's settings. Kodi's own are under Settings in the gear menu."
-msgstr "Ajustes de Lumen. Los de Kodi están en Ajustes, en el menú del engranaje."
-
 #: /xml/SkinSettings.xml
 msgctxt "#31910"
 msgid "Language"

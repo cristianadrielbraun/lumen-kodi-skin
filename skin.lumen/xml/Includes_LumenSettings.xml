@@ -382,6 +382,39 @@
 		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>
 		<value condition="Control.HasFocus(879)">$LOCALIZE[31896]</value>
 		<value condition="Control.HasFocus(880)">$LOCALIZE[31896]</value>
-		<value condition="Control.HasFocus(9000)">$LOCALIZE[31906]</value>
+		<value condition="ControlGroup(9000).HasFocus(9010)">$LOCALIZE[31056]</value>
+		<value condition="ControlGroup(9000).HasFocus(9011)">$LOCALIZE[31057]</value>
+		<value condition="ControlGroup(9000).HasFocus(9012)">$LOCALIZE[31058]</value>
+		<value condition="ControlGroup(9000).HasFocus(9013)">$LOCALIZE[31059]</value>
+		<value condition="ControlGroup(9000).HasFocus(9014)">$LOCALIZE[31060]</value>
+		<value condition="ControlGroup(9000).HasFocus(9015)">$LOCALIZE[31061]</value>
+		<value condition="ControlGroup(9000).HasFocus(9016)">$LOCALIZE[31062]</value>
+		<value condition="ControlGroup(9000).HasFocus(9017)">$LOCALIZE[31063]</value>
+		<value condition="ControlGroup(9000).HasFocus(9018)">$LOCALIZE[31064]</value>
+		<value condition="ControlGroup(9000).HasFocus(9019)">$LOCALIZE[31065]</value>
+	</variable>
+	<variable name="LumenCategoryName">
+		<value condition="ControlGroup(9000).HasFocus(9010)">$LOCALIZE[31900]</value>
+		<value condition="ControlGroup(9000).HasFocus(9011)">$LOCALIZE[31749]</value>
+		<value condition="ControlGroup(9000).HasFocus(9012)">$LOCALIZE[31750]</value>
+		<value condition="ControlGroup(9000).HasFocus(9013)">$LOCALIZE[31901]</value>
+		<value condition="ControlGroup(9000).HasFocus(9014)">$LOCALIZE[31902]</value>
+		<value condition="ControlGroup(9000).HasFocus(9015)">$LOCALIZE[31903]</value>
+		<value condition="ControlGroup(9000).HasFocus(9016)">$LOCALIZE[31751]</value>
+		<value condition="ControlGroup(9000).HasFocus(9017)">$LOCALIZE[31950]</value>
+		<value condition="ControlGroup(9000).HasFocus(9018)">$LOCALIZE[31904]</value>
+		<value condition="ControlGroup(9000).HasFocus(9019)">$LOCALIZE[31894]</value>
+	</variable>
+	<variable name="LumenCategoryArt">
+		<value condition="ControlGroup(9000).HasFocus(9010)">lumen/settings/general_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9011)">lumen/settings/metadata_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9012)">lumen/settings/appearance_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9013)">lumen/settings/rows_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9014)">lumen/settings/surprise_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9015)">lumen/settings/playback_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9016)">lumen/settings/sources_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9017)">lumen/settings/subtitles_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9018)">lumen/settings/downloads_art.png</value>
+		<value condition="ControlGroup(9000).HasFocus(9019)">lumen/settings/advanced_art.png</value>
 	</variable>
 </includes>

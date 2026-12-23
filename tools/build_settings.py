@@ -1,8 +1,15 @@
 """Generates skin.lumen/xml/SkinSettings.xml (Lumen's settings page: Configure skin, and the gear menu) and
 Includes_LumenSettings.xml (its label2 and help variables). Every value is a skin setting, read by the skin, the
-plugin (lumen/config.py) and the service alike."""
+plugin (lumen/config.py) and the service alike.
+
+The page looks as a section of Kodi's settings does (build_pages.py: settings_category), and takes its measures from there: the
+category's name and drawing, the focused row's help, the categories in a line, the rows. A category is a button, 9010 on in the
+order of CATS: the first page (Settings.xml) opens the page on one of them, and lumen_return_cat comes back to one."""
 import os
 from xml.sax.saxutils import escape
+
+from build_dialogs import E, control, box, image, label, use, vis
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, ROWS_H, ROWS_W, ROWS_Y, beside, category_pill, help_beside, pill_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -54,7 +61,7 @@ STRINGS = {
     "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.": 31784,
     'Full screen': 31785,
     'Lumen settings': 31905,
-    "Lumen's settings. Kodi's own are under Settings in the gear menu.": 31906,
+    'The sea was never this quiet.': 31085,
     'Language': 31910,
     "Lumen's menus and Kodi's. Titles and plots follow Metadata language.": 31911,
     'Start on': 31912,
@@ -472,67 +479,86 @@ w('\t<defaultcontrol always="true">9000</defaultcontrol>')
 w('\t<onload>%s</onload>' % (PLUGIN % 'subs_style&amp;row=show'))
 w('\t<onload>%s</onload>' % (PLUGIN % 'mdblist_quota'))  # Rows > MDBList usage: up to date when older than 10 minutes
 # after a change that reloads the skin (Backdrop size, Performance, Corners): back on the page and row it was made on
-w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(9000,$INFO[Skin.String(lumen_return_cat)],absolute)</onload>')
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(%d$INFO[Skin.String(lumen_return_cat)])</onload>' % (LUMEN_PILLS // 10))
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>')
 # only when there is something to reset: Kodi writes all of its settings to disk each time, before the page shows
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>')
 w('\t<include>L_PageOpen</include>')
 w('\t<controls>')
-w('\t\t<include>L_PageBackground</include>')
-w('\t\t<include>L_PageClock</include>')
-# the page's icon and title, the categories, the rows and the focused row's help each in a card (as Kodi's settings
-# pages: build_pages.settings_category)
-w('\t\t<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>')
-w('\t\t<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>%s</label></control>' % loc('Lumen settings'))
-for c in ((64, 144, 432, 872), (528, 144, 1328, 708), (528, 876, 1328, 140)):  # down to 64 px from the bottom, as the sides; the help: three lines
-    w('\t\t<include content="L_Card"><param name="left" value="%d" /><param name="top" value="%d" /><param name="width" value="%d" /><param name="height" value="%d" /></include>' % c)
-# categories: the focused one a white pill while the list has focus, a soft one while the rows do
-CAT = dict(left=80, top=160, width=400, row=80)
-item = '<control type="label"><left>36</left><width>%d</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>%%s</textcolor><label>$INFO[ListItem.Label]</label>%%s</control>' % (CAT['width'] - 60)
-pill = '<control type="image"><top>4</top><width>%d</width><height>72</height><texture border="32" colordiffuse="%%s">lumen/list_pill.png</texture><visible>%%s</visible></control>' % CAT['width']
-w('''		<control type="list" id="9000">
-			<left>%(left)d</left>
-			<top>%(top)d</top>
-			<width>%(width)d</width>
-			<height>800</height>
-			<pagecontrol>61</pagecontrol>
-			<onright>10000</onright>
-			<onleft>10000</onleft>
-			<onup>9000</onup>
-			<ondown>9000</ondown>
-			<scrolltime>0</scrolltime>
-			<itemlayout height="%(row)d" width="%(width)d">''' % CAT)
-w('\t\t\t\t' + item % ('lumen_text_dim', ''))
-w('\t\t\t</itemlayout>')
-w('\t\t\t<focusedlayout height="%(row)d" width="%(width)d">' % CAT)
-w('\t\t\t\t' + pill % ('lumen_focus', 'Control.HasFocus(9000)'))
-w('\t\t\t\t' + pill % ('lumen_soft', '!Control.HasFocus(9000)'))
-w('\t\t\t\t' + item % ('lumen_focus_text', '<visible>Control.HasFocus(9000)</visible>'))
-w('\t\t\t\t' + item % ('lumen_text', '<visible>!Control.HasFocus(9000)</visible>'))
-w('\t\t\t</focusedlayout>')
-w('\t\t\t<content>')
-for cid, name, vis, _ in CATS:
-    w('\t\t\t\t\t<item id="%d"><label>%s</label><onclick>SetFocus(10000)</onclick>%s</item>' % (cid, loc(name), '<visible>%s</visible>' % escape(vis) if vis else ''))
-w('''			</content>
-		</control>''')
-# a bar beside a list that has more than it shows (L_ScrollBar: hidden while all of it fits): the categories', in the
-# gap between the cards; each page's own (a shared one keeps the last page's length), right of their card, where
-# Kodi's settings pages have theirs
-BAR = '\t\t<include content="L_ScrollBar"><param name="id" value="%d" /><param name="of" value="%d" /><param name="left" value="%d" /><param name="top" value="%d" /><param name="height" value="%d" /></include>'
-w(BAR % (61, 9000, 508, 164, 792))
+
+
+def put(*elements, depth=2):
+    for e in elements:
+        L.extend(e.lines(depth))
+
+
+# the first page's posters of Lumen's settings are these pages: its names, its descriptions, their order
+POSTERS = HUB[0][1]
+assert [(STRINGS[name], vis_) for _, name, vis_, _ in CATS] == [(title, cond) for _, title, _, _, _, cond in POSTERS], 'build_pages.py: HUB and CATS'
+assert len(CATS) <= 10, 'lumen_return_cat is one digit'
+here = lambda n: 'ControlGroup(9000).HasFocus(%d)' % (LUMEN_PILLS + n)  # the group keeps its last button while the rows have the focus
+SUBTITLES = [c[0] for c in CATS].index(6)
+LOOK = 'String.IsEmpty(Window(Home).Property(lumen.subst.argb))'  # the add-on hasn't said how subtitles look yet
+
+
+def look(x, y, w_, h):
+    """How subtitles look now, on a picture: the bottom middle of the screen at 0.6 of its size (plugin.video.lumen
+    lumen/subsstyle.py writes the values). Kodi's font for them is another; the size, colour, weight, edge and place are theirs."""
+    prop = lambda name: 'Window(Home).Property(lumen.subst.%s)' % name
+    snap = lambda effect, end, cond, **more: E('animation', 'Conditional', effect=effect, end=end, time='1', condition=cond, **more)
+
+    def bands(name, steps):
+        """[(below this value or None, what then)] as [(condition, what then)]"""
+        out, floor = [], None
+        for top, then in steps:
+            cond = [] if floor is None else ['!Integer.IsLess(%s,%d)' % (prop(name), floor)]
+            out.append((' + '.join(cond + ([] if top is None else ['Integer.IsLess(%s,%d)' % (prop(name), top)])), then))
+            floor = top
+        return out
+    colour = '$INFO[%s]' % prop('argb')
+    back = lambda *values: ' | '.join('String.IsEqual(%s,%d)' % (prop('back'), v) for v in values)
+    kinds = []
+    for bold, font, size in ((False, 'L_Search', 34), (True, 'L_PageTitle', 44)):
+        # wider than the picture: they are drawn at full size and then zoomed out
+        text = lambda dx, dy, col, cond=None: label(dx - 200, h - 44 + dy, w_ + 400, 60, font, col, loc('The sea was never this quiet.'), None, 'center', vis(cond))
+        edges = [control('group', vis(cond), *[text(dx * d * size / 34, dy * d * size / 34, 'FF000000') for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy])
+                 for cond, d in bands('edge', [(20, 1), (32, 2), (None, 3)])]
+        kinds.append(control('group', vis(('!' if bold else '') + 'String.IsEmpty(%s)' % prop('bold')),
+            *[snap('zoom', '%d' % round(100 * px / 58 * 34 / size), cond, start='100', center='%d,%d' % (w_ // 2, h)) for cond, px in bands('px', [(38, 34), (46, 42), (54, 50), (None, 58)])],
+            control('group', vis(back(0)), *edges),
+            text(3, 3, 'C0000000', back(1)),
+            control('grouplist', *box(-200, h - 40, w_ + 400, 52), E('orientation', 'horizontal'), E('align', 'center'), vis(back(2, 3)),
+                    control('button', E('width', 'auto'), E('height', 52), E('font', font), E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 14),
+                            E('textcolor', '00FFFFFF'), E('texturefocus'), E('texturenofocus', 'lumen/white.png', colordiffuse='D9000000'),
+                            E('label', loc('The sea was never this quiet.')), E('enable', 'true'))),
+            text(0, 0, colour)))
+    return control('group', *box(x, y, w_, h), vis('%s + !%s' % (here(SUBTITLES), LOOK)), image(0, 0, w_, h, 'lumen/card_scene.png'),
+                   control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
+
+
+put(image(0, 0, 1920, 1080, 'lumen/white.png', 'lumen_page'),
+    control('group', vis('!%s | %s' % (here(SUBTITLES), LOOK)), *beside('$VAR[LumenCategoryArt]')),
+    look(BESIDE_X, ROWS_Y, BESIDE_W, 248),
+    label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', loc('Lumen settings')), CLOCK,
+    label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenCategoryName]'),
+    help_beside('$VAR[LumenSettingHelp]'),
+    pill_line(9000, 10000, *[category_pill(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
+                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)'), vis(vis_))
+                             for n, (_, name, vis_, _) in enumerate(CATS)]))
+# each page of rows has its own bar (a shared one keeps the last page's length), right of them
 for cid, _, _, _ in CATS:
-    w(BAR % (group_id(cid) + 9, group_id(cid), 1872, 160, 676))
-ROWS = dict(left=542, width=1300)  # the rows' column; a row's switch sits 36 px in from its right end
+    put(use('L_ScrollBar', id=str(group_id(cid) + 9), of=str(group_id(cid)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)))
+ROWS = dict(left=40, top=ROWS_Y, width=ROWS_W)  # a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
-w('\t\t\t<left>%(left)d</left>' % ROWS)
+w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
 helps = []
 for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
     gid = group_id(cid)
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
-    w('\t\t\t\t<top>156</top><left>0</left><width>%(width)d</width><height>684</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, bar=gid + 9))
-    w('\t\t\t\t<onleft>9000</onleft><onright>9000</onright><onup>%d</onup><ondown>%d</ondown>' % (gid, gid))
-    w('\t\t\t\t<visible>Container(9000).HasFocus(%d)</visible>' % cid)
+    w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
+    w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)
+    w('\t\t\t\t<visible>%s</visible>' % here(pos))
     w('\t\t\t\t<include>L_SwapIn</include>')
     for iid, kind, label, help_, spec in items:
         helps.append((iid, loc(help_) + spec.get('help_more', '')))
@@ -618,14 +644,7 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
             w('\t\t\t\t</control>')
     w('\t\t\t</control>')
 w('\t\t</control>')
-w('''		<include content="L_HelpText">
-			<param name="left" value="%d" />
-			<param name="top" value="895" />
-			<param name="width" value="%d" />
-			<param name="height" value="96" />
-			<param name="label" value="$VAR[LumenSettingHelp]" />
-		</include>
-	</controls>''' % (ROWS['left'] + 30, ROWS['width'] - 60))
+w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)
 # label2 values and the help line are <variable>s, which live in an includes file
@@ -653,8 +672,14 @@ var.append('\t</variable>')
 var.append('\t<variable name="LumenSettingHelp">')
 for iid, h in helps:
     var.append('\t\t<value condition="Control.HasFocus(%d)">%s</value>' % (iid, h))
-var.append('\t\t<value condition="Control.HasFocus(9000)">%s</value>' % loc("Lumen's settings. Kodi's own are under Settings in the gear menu."))
+for n, (_, _, _, _, about, _) in enumerate(POSTERS):  # on the categories: what this one is for
+    var.append('\t\t<value condition="%s">$LOCALIZE[%d]</value>' % (here(n), about))
 var.append('\t</variable>')
+for variable, texts in (('LumenCategoryName', [loc(c[1]) for c in CATS]), ('LumenCategoryArt', ['lumen/settings/%s_art.png' % p[0] for p in POSTERS])):
+    var.append('\t<variable name="%s">' % variable)
+    for n, text in enumerate(texts):
+        var.append('\t\t<value condition="%s">%s</value>' % (here(n), text))
+    var.append('\t</variable>')
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')
 open(os.path.join(OUT, 'Includes_LumenSettings.xml'), 'w').write('\n'.join(var) + '\n')

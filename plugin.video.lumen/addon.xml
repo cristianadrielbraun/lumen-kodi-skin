@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.13.0" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.14.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.13.0: Reads how Kodi's settings are set, for the skin's new settings page.
+		<news>0.14.0: Fixes 0.13.0, which could change some of Kodi's own settings while it only meant to read them: the audio output device when the receiver or TV was off, and the screen resolution. If you had 0.13.0, check both in Settings, System. Kodi could also freeze in its settings.
+0.13.0: Reads how Kodi's settings are set, for the skin's new settings page.
 0.12.1: The QR code to sign in to MDBList is drawn another way, for TVs where its square stayed blank.
 0.12.0: MDBList has its own sign-in in Lumen now: Lumen settings > Rows > MDBList account, once. POV's MDBList sign-in is no longer used, so after this update the rows from your MDBList account stop updating until you sign in; the home page says so. Watched marks and My List change at once, Continue Watching is up to date a moment after you stop a video, and what you mark without internet is sent later. Lumen tells MDBList what you watch, and POV keeps its own watched list meanwhile, until you sign out. If you use Trakt in POV, that works as before.
 0.11.0: Less waiting for the internet. A page you opened before shows at once with what Lumen saved then, and is brought up to date behind it. The posters of titles that are new in a row are downloaded before you get to them. Resting on a card of Continue Watching finds its sources ahead, as an info page does, and Play waits for a search that is already running instead of starting another.

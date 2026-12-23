@@ -116,10 +116,10 @@
 			<textoffsetx>36</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 			<texturenofocus />
-			<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
+			<textureup colordiffuse="FF7C7C84">lumen/spin_right.png</textureup>
 			<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
 			<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
-			<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
+			<texturedown colordiffuse="FF7C7C84">lumen/spin_left.png</texturedown>
 			<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
 			<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 			<spinwidth>40</spinwidth>

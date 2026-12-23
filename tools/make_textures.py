@@ -781,8 +781,12 @@ def generate(shape):
 	save(sep, 'separator.png')
 	for kind in ('tl', 'br', 'sub', 'ratio'):
 		save(calibration(kind), 'calib_%s.png' % kind)
+	import setting_art
+	# the picture under the subtitles' look (SkinSettings.xml), with the cards' corners: hence card_
+	scene = setting_art.scene(540, 248)
+	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
+	save(scene, 'card_scene.png')
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
-		import setting_art
 		DONE.update(setting_art.pictures())
 	# over a drawing: into the page above the rows (white: each page gives it its own colour). A list at the right (DialogSelect):
 	# the page it came from, dim, and nearly black under the list; 256 wide, Kodi stretches it

@@ -11,17 +11,17 @@
 			<texture colordiffuse="lumen_page">lumen/white.png</texture>
 		</control>
 		<control type="image">
-			<left>1300</left>
-			<top>36</top>
-			<width>560</width>
-			<height>560</height>
+			<left>1278</left>
+			<top>304</top>
+			<width>500</width>
+			<height>500</height>
 			<texture background="true">$VAR[L_SectionArt]</texture>
 		</control>
 		<control type="image">
-			<left>1300</left>
-			<top>36</top>
-			<width>560</width>
-			<height>560</height>
+			<left>1278</left>
+			<top>304</top>
+			<width>500</width>
+			<height>500</height>
 			<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
 		</control>
 		<control type="label">
@@ -59,21 +59,21 @@
 			<aligny>center</aligny>
 		</control>
 		<control type="textbox" id="6">
-			<left>40</left>
-			<top>232</top>
-			<width>1000</width>
-			<height>104</height>
+			<left>1340</left>
+			<top>630</top>
+			<width>540</width>
+			<height>330</height>
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 		</control>
 		<control type="grouplist" id="3">
 			<left>40</left>
-			<top>384</top>
+			<top>232</top>
 			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
-			<itemgap>14</itemgap>
+			<itemgap>8</itemgap>
 			<include content="L_Scroll">
 				<param name="time" value="200" />
 			</include>
@@ -82,9 +82,9 @@
 		</control>
 		<control type="grouplist" id="5">
 			<left>40</left>
-			<top>470</top>
+			<top>318</top>
 			<width>1240</width>
-			<height>580</height>
+			<height>716</height>
 			<itemgap>4</itemgap>
 			<pagecontrol>60</pagecontrol>
 			<onup>3</onup>
@@ -94,8 +94,8 @@
 		<include content="L_ScrollBar">
 			<param name="of" value="5" />
 			<param name="left" value="1300" />
-			<param name="top" value="474" />
-			<param name="height" value="572" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
 		</include>
 		<control type="grouplist" id="9001">
 			<left>1340</left>
@@ -132,7 +132,7 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<align>center</align>
 			<aligny>center</aligny>
-			<textoffsetx>34</textoffsetx>
+			<textoffsetx>22</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 			<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
 			<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
@@ -184,10 +184,10 @@
 			<textoffsetx>36</textoffsetx>
 			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 			<texturenofocus />
-			<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
+			<textureup colordiffuse="FF7C7C84">lumen/spin_right.png</textureup>
 			<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
 			<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
-			<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
+			<texturedown colordiffuse="FF7C7C84">lumen/spin_left.png</texturedown>
 			<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
 			<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 			<spinwidth>40</spinwidth>

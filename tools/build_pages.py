@@ -40,7 +40,8 @@ def setting_templates(width, caps=True, title_h=60):
 			switch.append(E('textureradio%s%s' % (state, when), 'lumen/switch_%s.png' % state, colordiffuse=colour))
 	arrows = []
 	for kind, name in (('up', 'spin_right'), ('down', 'spin_left')):
-		arrows += [E('texture%s' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_text_dim'),
+		# the arrow last used is the focused one; the other keeps this grey, which reads on the light bar and on the page
+		arrows += [E('texture%s' % kind, 'lumen/%s.png' % name, colordiffuse='FF7C7C84'),
 		           E('texture%sfocus' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_focus_text'),
 		           E('texture%sdisabled' % kind, 'lumen/%s.png' % name, colordiffuse='lumen_disabled')]
 	return [
@@ -110,7 +111,7 @@ def page(*controls, title=None, title_id=None, default=None, more=(), kind='wind
 
 
 def side_button(id, text=None, *more, width=400):
-	"""A pill row in a page's left column (as SkinSettings' categories)."""
+	"""A pill row in a page's left column."""
 	return control('button', *row_look(width, CAT_ROW), E('label', text) if text else None, *more, id=id)
 
 
@@ -133,6 +134,7 @@ def side_toggle(id, text=None, *more, width=400, back=None, height=CAT_ROW):
 
 # Its rows: (name, [(section, name, window, its place in Lumen's settings page or None, description, condition)]). A section's name is
 # its drawing's too (setting_art.py). The descriptions are Lumen's own: Kodi has one for a few sections only
+LUMEN_PILLS = 9010  # Lumen's settings page: its categories' buttons, in this order (build_settings.py)
 OF_DOWNLOADS = '!String.IsEmpty(Window(Home).Property(lumen.dl.available))'  # that page's condition in build_settings.py: CATS
 HUB = (
 	('Lumen', (
@@ -245,12 +247,11 @@ def settings_hub():
 			        E('label', '$INFO[%s.Property(about)]' % of))))
 		content = []
 		for key, title, window, at, about, cond in items:
-			# a page of Lumen's settings: by its place there, one less past Downloads where that isn't shown
-			places = [] if at is None else [E('onclick', 'SetFocus(9000,%d,absolute)' % at)] if at < 9 else [
-				E('onclick', 'SetFocus(9000,%d,absolute)' % (at - m), condition=('' if not m else '!') + '[%s]' % OF_DOWNLOADS) for m in (0, 1)]
 			content.append(E('item', E('label', '$LOCALIZE[%d]' % title), E('icon', 'lumen/settings/%s.png' % key), E('property', key, name='key'),
 			                 E('property', 'lumen/settings/%s_art.png' % key, name='art'), E('property', '$LOCALIZE[%d]' % about, name='about'),
-			                 E('onclick', 'ActivateWindow(%s)' % window), *places, vis(cond)))
+			                 E('onclick', 'ActivateWindow(%s)' % window),
+			                 None if at is None else E('onclick', 'SetFocus(%d)' % (LUMEN_PILLS + at)),  # Lumen's settings: that page of them
+			                 vis(cond)))
 
 		lit = '$VAR[L_HubPoster%d]' % (n + 1)
 
@@ -275,40 +276,58 @@ def settings_hub():
 
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
 
-PILL_H, PILLS_Y, ROWS_Y, ROWS_W = 64, 384, 470, 1240
+PILL_H, PILLS_Y, ROWS_Y, ROWS_W, ROWS_H = 64, 232, 318, 1240, 716  # nine of Lumen's rows
+BESIDE_X, BESIDE_W = 1340, 540  # beside the rows: the drawing, and under it what the focused setting does
 
 
-def category_pill():
-	"""Button 10 as a pill as wide as its name, for the categories in a line. A toggle button: while the focus is on the rows Kodi
-	draws the current category's copy of a plain button at half alpha, but selects a toggle button instead (CGUIDialogSettingsBase::
-	DoProcess), so its second look is the current category's."""
+def category_pill(id, *more, focused='lumen_focus_text'):
+	"""A category as a pill as wide as its name, in a line of them (pill_line). A toggle button: its second look is the current
+	category's while the focus is in the rows."""
 	look = lambda name, colour: E(name, 'lumen/pill.png', border='32', colordiffuse=colour)
 	return control('togglebutton', E('width', 'auto', min='110'), E('height', PILL_H), E('font', 'L_Menu'), E('textcolor', 'lumen_text_dim'),
-	               E('focusedcolor', '$VAR[L_CategoryNow]'), E('disabledcolor', 'lumen_disabled'), E('align', 'center'), E('aligny', 'center'),
-	               E('textoffsetx', 34), look('texturefocus', 'lumen_focus'), look('texturenofocus', 'FF1E1E23'),
-	               look('alttexturefocus', 'FF55555C'), look('alttexturenofocus', 'FF55555C'), id=10)
+	               E('focusedcolor', focused), E('disabledcolor', 'lumen_disabled'), E('align', 'center'), E('aligny', 'center'),
+	               E('textoffsetx', 22), look('texturefocus', 'lumen_focus'), look('texturenofocus', 'FF1E1E23'),
+	               look('alttexturefocus', 'FF55555C'), look('alttexturenofocus', 'FF55555C'), *more, id=id)
+
+
+def pill_line(id, down, *pills):
+	"""The categories in a line, over the rows; it scrolls when they don't all fit (Lumen's ten do, in Spanish too)."""
+	return control('grouplist', *box(40, PILLS_Y, SCREEN_W - 80, PILL_H), E('orientation', 'horizontal'), E('itemgap', 8),
+	               use('L_Scroll', time='200'), E('ondown', down), E('onup', id), *pills, id=id)
+
+
+def beside(texture):
+	"""A settings page's drawing, beside its rows. The shapes start about 70 px in: they line up with the words under them."""
+	return drawing(BESIDE_X - 62, ROWS_Y - 14, 500, texture, 'lumen_page')
+
+
+def help_beside(text=None, id=None, lines=12):
+	"""What the focused setting does, beside the rows; a text longer than this scrolls up."""
+	return control('textbox', *box(BESIDE_X, ROWS_Y + 312, BESIDE_W, 33 * lines), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	               E('label', text) if text else None,
+	               E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=id)
 
 
 def settings_category():
 	"""SettingsCategory.xml (Kodi's settings sections: System, Services, PVR, Player, Media, Interface, Games;
 	xbmc/settings/windows/GUIWindowSettingsCategory.cpp on CGUIDialogSettingsBase): 2 heading, grouplist 3 the
 	categories (template button 10), grouplist 5 the settings (templates 7-15), 6 description, 20 the settings level
-	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the focused setting's help where the plot goes, the
-	categories in a line as its seasons, and the settings under them; the section's drawing at the right."""
+	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the categories in a line as its
+	seasons, and the settings under them; beside those, the section's drawing and the focused setting's help."""
 	return E('window', E('include', 'L_PageOpen'),
 	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'),
-	           *drawing(1300, 36, 560, '$VAR[L_SectionArt]', 'lumen_page'),
+	           *beside('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
 	           label(40, 114, 1160, 96, 'L_Title', 'lumen_text', None, 2),
-	           control('textbox', *box(40, 232, 1000, 104), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                   E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6),
-	           control('grouplist', *box(40, PILLS_Y, SCREEN_W - 80, PILL_H), E('orientation', 'horizontal'), E('itemgap', 14),
-	                   use('L_Scroll', time='200'), E('ondown', 5), E('onup', 3), id=3),
-	           control('grouplist', *box(40, ROWS_Y, ROWS_W, 580), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
+	           help_beside(id=6, lines=10),
+	           pill_line(3, 5),
+	           control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
 	                   E('onright', 9001), id=5),
-	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height='572'),
+	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3)),
-	           category_pill(), *setting_templates(ROWS_W, title_h=44)))
+	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
+	           # button at half alpha, but selects a toggle button's (CGUIDialogSettingsBase::DoProcess)
+	           category_pill(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)))
 
 
 # --- DialogSettings.xml: the settings dialogs ------------------------------------------------------------------------

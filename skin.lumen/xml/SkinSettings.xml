@@ -4,213 +4,1233 @@
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<onload>$VAR[L_Run]action=subs_style&amp;row=show)</onload>
 	<onload>$VAR[L_Run]action=mdblist_quota)</onload>
-	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(9000,$INFO[Skin.String(lumen_return_cat)],absolute)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(901$INFO[Skin.String(lumen_return_cat)])</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>
 	<include>L_PageOpen</include>
 	<controls>
-		<include>L_PageBackground</include>
-		<include>L_PageClock</include>
-		<control type="image"><left>80</left><top>64</top><width>40</width><height>40</height><texture colordiffuse="lumen_text">lumen/set_sun.png</texture></control>
-		<control type="label"><left>136</left><top>52</top><width>1200</width><height>64</height><font>L_PageTitle</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>$LOCALIZE[31905]</label></control>
-		<include content="L_Card"><param name="left" value="64" /><param name="top" value="144" /><param name="width" value="432" /><param name="height" value="872" /></include>
-		<include content="L_Card"><param name="left" value="528" /><param name="top" value="144" /><param name="width" value="1328" /><param name="height" value="708" /></include>
-		<include content="L_Card"><param name="left" value="528" /><param name="top" value="876" /><param name="width" value="1328" /><param name="height" value="140" /></include>
-		<control type="list" id="9000">
-			<left>80</left>
-			<top>160</top>
-			<width>400</width>
-			<height>800</height>
-			<pagecontrol>61</pagecontrol>
-			<onright>10000</onright>
-			<onleft>10000</onleft>
-			<onup>9000</onup>
-			<ondown>9000</ondown>
-			<scrolltime>0</scrolltime>
-			<itemlayout height="80" width="400">
-				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_text_dim</textcolor><label>$INFO[ListItem.Label]</label></control>
-			</itemlayout>
-			<focusedlayout height="80" width="400">
-				<control type="image"><top>4</top><width>400</width><height>72</height><texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture><visible>Control.HasFocus(9000)</visible></control>
-				<control type="image"><top>4</top><width>400</width><height>72</height><texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture><visible>!Control.HasFocus(9000)</visible></control>
-				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_focus_text</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000)</visible></control>
-				<control type="label"><left>36</left><width>340</width><height>72</height><top>4</top><font>L_Menu</font><aligny>center</aligny><textcolor>lumen_text</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(9000)</visible></control>
-			</focusedlayout>
-			<content>
-					<item id="1"><label>$LOCALIZE[31900]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="7"><label>$LOCALIZE[31749]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="8"><label>$LOCALIZE[31750]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="2"><label>$LOCALIZE[31901]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="3"><label>$LOCALIZE[31902]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="4"><label>$LOCALIZE[31903]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="9"><label>$LOCALIZE[31751]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="6"><label>$LOCALIZE[31950]</label><onclick>SetFocus(10000)</onclick></item>
-					<item id="5"><label>$LOCALIZE[31904]</label><onclick>SetFocus(10000)</onclick><visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible></item>
-					<item id="10"><label>$LOCALIZE[31894]</label><onclick>SetFocus(10000)</onclick></item>
-			</content>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="lumen_page">lumen/white.png</texture>
 		</control>
-		<include content="L_ScrollBar"><param name="id" value="61" /><param name="of" value="9000" /><param name="left" value="508" /><param name="top" value="164" /><param name="height" value="792" /></include>
-		<include content="L_ScrollBar"><param name="id" value="719" /><param name="of" value="710" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="779" /><param name="of" value="770" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="789" /><param name="of" value="780" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="729" /><param name="of" value="720" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="739" /><param name="of" value="730" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="749" /><param name="of" value="740" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="799" /><param name="of" value="790" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="769" /><param name="of" value="760" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="759" /><param name="of" value="750" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
-		<include content="L_ScrollBar"><param name="id" value="609" /><param name="of" value="600" /><param name="left" value="1872" /><param name="top" value="160" /><param name="height" value="676" /></include>
+		<control type="group">
+			<visible>!ControlGroup(9000).HasFocus(9017) | String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
+			<control type="image">
+				<left>1278</left>
+				<top>304</top>
+				<width>500</width>
+				<height>500</height>
+				<texture background="true">$VAR[LumenCategoryArt]</texture>
+			</control>
+			<control type="image">
+				<left>1278</left>
+				<top>304</top>
+				<width>500</width>
+				<height>500</height>
+				<texture colordiffuse="lumen_page">lumen/settings/fade.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>1340</left>
+			<top>318</top>
+			<width>540</width>
+			<height>248</height>
+			<visible>ControlGroup(9000).HasFocus(9017) + !String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>540</width>
+				<height>248</height>
+				<texture>lumen/card_scene.png</texture>
+			</control>
+			<control type="group">
+				<animation effect="slide" end="0,-13" time="1" condition="Integer.IsLess(Window(Home).Property(lumen.subst.up),4)">Conditional</animation>
+				<animation effect="slide" end="0,-32" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.up),4) + Integer.IsLess(Window(Home).Property(lumen.subst.up),8)">Conditional</animation>
+				<animation effect="slide" end="0,-65" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.up),8) + Integer.IsLess(Window(Home).Property(lumen.subst.up),13)">Conditional</animation>
+				<animation effect="slide" end="0,-104" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.up),13)">Conditional</animation>
+				<control type="group">
+					<visible>String.IsEmpty(Window(Home).Property(lumen.subst.bold))</visible>
+					<animation effect="zoom" end="59" time="1" condition="Integer.IsLess(Window(Home).Property(lumen.subst.px),38)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="72" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),38) + Integer.IsLess(Window(Home).Property(lumen.subst.px),46)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="86" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),46) + Integer.IsLess(Window(Home).Property(lumen.subst.px),54)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="100" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),54)" start="100" center="270,248">Conditional</animation>
+					<control type="group">
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),0)</visible>
+						<control type="group">
+							<visible>Integer.IsLess(Window(Home).Property(lumen.subst.edge),20)</visible>
+							<control type="label">
+								<left>-201.0</left>
+								<top>203.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-201.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-201.0</left>
+								<top>205.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>203.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>205.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-199.0</left>
+								<top>203.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-199.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-199.0</left>
+								<top>205.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Integer.IsLess(Window(Home).Property(lumen.subst.edge),20) + Integer.IsLess(Window(Home).Property(lumen.subst.edge),32)</visible>
+							<control type="label">
+								<left>-202.0</left>
+								<top>202.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-202.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-202.0</left>
+								<top>206.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>202.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>206.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.0</left>
+								<top>202.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.0</left>
+								<top>206.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Integer.IsLess(Window(Home).Property(lumen.subst.edge),32)</visible>
+							<control type="label">
+								<left>-203.0</left>
+								<top>201.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-203.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-203.0</left>
+								<top>207.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>201.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>207.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.0</left>
+								<top>201.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.0</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.0</left>
+								<top>207.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_Search</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+					</control>
+					<control type="label">
+						<left>-197</left>
+						<top>207</top>
+						<width>940</width>
+						<height>60</height>
+						<font>L_Search</font>
+						<textcolor>C0000000</textcolor>
+						<selectedcolor>C0000000</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31085]</label>
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),1)</visible>
+					</control>
+					<control type="grouplist">
+						<left>-200</left>
+						<top>208</top>
+						<width>940</width>
+						<height>52</height>
+						<orientation>horizontal</orientation>
+						<align>center</align>
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),2) | String.IsEqual(Window(Home).Property(lumen.subst.back),3)</visible>
+						<control type="button">
+							<width>auto</width>
+							<height>52</height>
+							<font>L_Search</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>14</textoffsetx>
+							<textcolor>00FFFFFF</textcolor>
+							<texturefocus />
+							<texturenofocus colordiffuse="D9000000">lumen/white.png</texturenofocus>
+							<label>$LOCALIZE[31085]</label>
+							<enable>true</enable>
+						</control>
+					</control>
+					<control type="label">
+						<left>-200</left>
+						<top>204</top>
+						<width>940</width>
+						<height>60</height>
+						<font>L_Search</font>
+						<textcolor>$INFO[Window(Home).Property(lumen.subst.argb)]</textcolor>
+						<selectedcolor>$INFO[Window(Home).Property(lumen.subst.argb)]</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31085]</label>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.subst.bold))</visible>
+					<animation effect="zoom" end="45" time="1" condition="Integer.IsLess(Window(Home).Property(lumen.subst.px),38)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="56" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),38) + Integer.IsLess(Window(Home).Property(lumen.subst.px),46)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="67" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),46) + Integer.IsLess(Window(Home).Property(lumen.subst.px),54)" start="100" center="270,248">Conditional</animation>
+					<animation effect="zoom" end="77" time="1" condition="!Integer.IsLess(Window(Home).Property(lumen.subst.px),54)" start="100" center="270,248">Conditional</animation>
+					<control type="group">
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),0)</visible>
+						<control type="group">
+							<visible>Integer.IsLess(Window(Home).Property(lumen.subst.edge),20)</visible>
+							<control type="label">
+								<left>-201.2941176470588</left>
+								<top>202.7058823529412</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-201.2941176470588</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-201.2941176470588</left>
+								<top>205.2941176470588</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>202.7058823529412</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>205.2941176470588</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.7058823529412</left>
+								<top>202.7058823529412</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.7058823529412</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-198.7058823529412</left>
+								<top>205.2941176470588</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Integer.IsLess(Window(Home).Property(lumen.subst.edge),20) + Integer.IsLess(Window(Home).Property(lumen.subst.edge),32)</visible>
+							<control type="label">
+								<left>-202.58823529411765</left>
+								<top>201.41176470588235</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-202.58823529411765</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-202.58823529411765</left>
+								<top>206.58823529411765</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>201.41176470588235</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>206.58823529411765</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.41176470588235</left>
+								<top>201.41176470588235</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.41176470588235</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-197.41176470588235</left>
+								<top>206.58823529411765</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Integer.IsLess(Window(Home).Property(lumen.subst.edge),32)</visible>
+							<control type="label">
+								<left>-203.88235294117646</left>
+								<top>200.11764705882354</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-203.88235294117646</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-203.88235294117646</left>
+								<top>207.88235294117646</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>200.11764705882354</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-200.0</left>
+								<top>207.88235294117646</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-196.11764705882354</left>
+								<top>200.11764705882354</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-196.11764705882354</left>
+								<top>204.0</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+							<control type="label">
+								<left>-196.11764705882354</left>
+								<top>207.88235294117646</top>
+								<width>940</width>
+								<height>60</height>
+								<font>L_PageTitle</font>
+								<textcolor>FF000000</textcolor>
+								<selectedcolor>FF000000</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31085]</label>
+							</control>
+						</control>
+					</control>
+					<control type="label">
+						<left>-197</left>
+						<top>207</top>
+						<width>940</width>
+						<height>60</height>
+						<font>L_PageTitle</font>
+						<textcolor>C0000000</textcolor>
+						<selectedcolor>C0000000</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31085]</label>
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),1)</visible>
+					</control>
+					<control type="grouplist">
+						<left>-200</left>
+						<top>208</top>
+						<width>940</width>
+						<height>52</height>
+						<orientation>horizontal</orientation>
+						<align>center</align>
+						<visible>String.IsEqual(Window(Home).Property(lumen.subst.back),2) | String.IsEqual(Window(Home).Property(lumen.subst.back),3)</visible>
+						<control type="button">
+							<width>auto</width>
+							<height>52</height>
+							<font>L_PageTitle</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>14</textoffsetx>
+							<textcolor>00FFFFFF</textcolor>
+							<texturefocus />
+							<texturenofocus colordiffuse="D9000000">lumen/white.png</texturenofocus>
+							<label>$LOCALIZE[31085]</label>
+							<enable>true</enable>
+						</control>
+					</control>
+					<control type="label">
+						<left>-200</left>
+						<top>204</top>
+						<width>940</width>
+						<height>60</height>
+						<font>L_PageTitle</font>
+						<textcolor>$INFO[Window(Home).Property(lumen.subst.argb)]</textcolor>
+						<selectedcolor>$INFO[Window(Home).Property(lumen.subst.argb)]</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31085]</label>
+					</control>
+				</control>
+			</control>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>48</top>
+			<width>900</width>
+			<height>40</height>
+			<font>L_Header</font>
+			<textcolor>lumen_text_dim</textcolor>
+			<selectedcolor>lumen_text_dim</selectedcolor>
+			<aligny>center</aligny>
+			<label>$LOCALIZE[31905]</label>
+		</control>
+		<control type="label">
+			<left>1380</left>
+			<top>48</top>
+			<width>500</width>
+			<height>40</height>
+			<font>L_Clock</font>
+			<textcolor>lumen_text_dim</textcolor>
+			<selectedcolor>lumen_text_dim</selectedcolor>
+			<align>right</align>
+			<aligny>center</aligny>
+			<label>$INFO[System.Time]</label>
+			<visible>!Skin.HasSetting(lumen_no_clock)</visible>
+		</control>
+		<control type="label">
+			<left>40</left>
+			<top>114</top>
+			<width>1160</width>
+			<height>96</height>
+			<font>L_Title</font>
+			<textcolor>lumen_text</textcolor>
+			<selectedcolor>lumen_text</selectedcolor>
+			<aligny>center</aligny>
+			<label>$VAR[LumenCategoryName]</label>
+		</control>
+		<control type="textbox">
+			<left>1340</left>
+			<top>630</top>
+			<width>540</width>
+			<height>396</height>
+			<font>L_Plot</font>
+			<textcolor>lumen_text_dim</textcolor>
+			<label>$VAR[LumenSettingHelp]</label>
+			<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
+		</control>
+		<control type="grouplist" id="9000">
+			<left>40</left>
+			<top>232</top>
+			<width>1840</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<itemgap>8</itemgap>
+			<include content="L_Scroll">
+				<param name="time" value="200" />
+			</include>
+			<ondown>10000</ondown>
+			<onup>9000</onup>
+			<control type="togglebutton" id="9010">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31900]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31900][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9010) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9011">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31749]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31749][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9011) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9012">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31750]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31750][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9012) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9013">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31901]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31901][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9013) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9014">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31902]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31902][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9014) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9015">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31903]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31903][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9015) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9016">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31751]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31751][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9016) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9017">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31950]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31950][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9017) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+			<control type="togglebutton" id="9018">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31904]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31904][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9018) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible>
+			</control>
+			<control type="togglebutton" id="9019">
+				<width min="110">auto</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>22</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
+				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
+				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<label>$LOCALIZE[31894]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31894][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9019) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+			</control>
+		</control>
+		<include content="L_ScrollBar">
+			<param name="id" value="719" />
+			<param name="of" value="710" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="779" />
+			<param name="of" value="770" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="789" />
+			<param name="of" value="780" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="729" />
+			<param name="of" value="720" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="739" />
+			<param name="of" value="730" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="749" />
+			<param name="of" value="740" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="799" />
+			<param name="of" value="790" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="769" />
+			<param name="of" value="760" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="759" />
+			<param name="of" value="750" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
+		<include content="L_ScrollBar">
+			<param name="id" value="609" />
+			<param name="of" value="600" />
+			<param name="left" value="1300" />
+			<param name="top" value="322" />
+			<param name="height" value="708" />
+		</include>
 		<control type="group" id="10000">
-			<left>542</left>
+			<left>40</left><top>318</top>
 			<control type="grouplist" id="710">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>710</onup><ondown>710</ondown>
-				<visible>Container(9000).HasFocus(1)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
+				<onup>9000</onup><ondown>710</ondown>
+				<visible>ControlGroup(9000).HasFocus(9010)</visible>
 				<include>L_SwapIn</include>
 				<control type="button" id="800">
 					<label>$LOCALIZE[31910]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
 				<control type="button" id="801">
 					<label>$LOCALIZE[31912]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_start,$VAR[LumenNext801])</onclick>
 					<label2>$VAR[LumenSetting801]</label2>
 				</control>
 				<control type="button" id="802">
 					<label>$LOCALIZE[31914]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
 				</control>
 				<control type="button" id="875">
 					<label>$LOCALIZE[31869]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_click,$VAR[LumenNext875])</onclick>
 					<label2>$VAR[LumenSetting875]</label2>
 				</control>
 				<control type="button" id="876">
 					<label>$LOCALIZE[31871]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_longpress,$VAR[LumenNext876])</onclick>
 					<onclick>$VAR[L_Run]action=longpress)</onclick>
 					<label2>$VAR[LumenSetting876]</label2>
 				</control>
 				<control type="button" id="877">
 					<label>$LOCALIZE[31876]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_show_play,$VAR[LumenNext877])</onclick>
 					<label2>$VAR[LumenSetting877]</label2>
 					<enable>String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)</enable>
 				</control>
 				<control type="radiobutton" id="878">
 					<label>$LOCALIZE[31891]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>Skin.HasSetting(lumen_spoilers)</selected>
 					<onclick>Skin.ToggleSetting(lumen_spoilers)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="770">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>770</onup><ondown>770</ondown>
-				<visible>Container(9000).HasFocus(7)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>
+				<onup>9000</onup><ondown>770</ondown>
+				<visible>ControlGroup(9000).HasFocus(9011)</visible>
 				<include>L_SwapIn</include>
 				<control type="button" id="863">
 					<label>$LOCALIZE[31742]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=meta_language)</onclick>
 					<label2>$VAR[LumenSetting863]</label2>
 				</control>
 				<control type="radiobutton" id="864">
 					<label>$LOCALIZE[31745]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>Skin.HasSetting(lumen_original_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
 				</control>
 				<control type="radiobutton" id="865">
 					<label>$LOCALIZE[31747]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>Skin.HasSetting(lumen_translated_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_translated_titles)</onclick>
 					<visible>Skin.HasSetting(lumen_original_titles)</visible>
 				</control>
 				<control type="button" id="874">
 					<label>$LOCALIZE[31961]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=tmdb_key)</onclick>
 					<label2>$VAR[LumenSetting874]</label2>
 				</control>
 			</control>
 			<control type="grouplist" id="780">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>789</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>780</onup><ondown>780</ondown>
-				<visible>Container(9000).HasFocus(8)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>789</pagecontrol>
+				<onup>9000</onup><ondown>780</ondown>
+				<visible>ControlGroup(9000).HasFocus(9012)</visible>
 				<include>L_SwapIn</include>
 				<control type="button" id="808">
 					<label>$LOCALIZE[31726]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=corners)</onclick>
 					<label2>$VAR[LumenSetting808]</label2>
 				</control>
 				<control type="radiobutton" id="858">
 					<label>$LOCALIZE[31731]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>Skin.HasSetting(lumen_corners_custom)</selected>
 					<onclick>$VAR[L_Run]action=corners_custom)</onclick>
 				</control>
 				<control type="button" id="859">
 					<label>$LOCALIZE[31733]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=tabs)</onclick>
 					<label2>$VAR[LumenSetting859]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="860">
 					<label>$LOCALIZE[31735]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=cards)</onclick>
 					<label2>$VAR[LumenSetting860]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="861">
 					<label>$LOCALIZE[31737]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=buttons)</onclick>
 					<label2>$VAR[LumenSetting861]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="862">
 					<label>$LOCALIZE[31739]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=lists)</onclick>
 					<label2>$VAR[LumenSetting862]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="radiobutton" id="803">
 					<label>$LOCALIZE[31918]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_no_clock)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_clock)</onclick>
 				</control>
 				<control type="radiobutton" id="806">
 					<label>$LOCALIZE[31922]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>[!Skin.HasSetting(lumen_no_zoom)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_no_zoom)</onclick>
 				</control>
 				<control type="radiobutton" id="807">
 					<label>$LOCALIZE[31924]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
 				</control>
 				<control type="button" id="809">
 					<label>$LOCALIZE[31778]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_backdrop,$VAR[LumenNext809])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,809)</onclick>
@@ -219,7 +1239,7 @@
 				</control>
 				<control type="button" id="810">
 					<label>$LOCALIZE[31783]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_info_backdrop,$VAR[LumenNext810])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,2)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,810)</onclick>
@@ -228,38 +1248,38 @@
 				</control>
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>[Skin.HasSetting(slide_animations)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(slide_animations)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="720">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>720</onup><ondown>720</ondown>
-				<visible>Container(9000).HasFocus(2)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
+				<onup>9000</onup><ondown>720</ondown>
+				<visible>ControlGroup(9000).HasFocus(9013)</visible>
 				<include>L_SwapIn</include>
 				<control type="button" id="816">
 					<label>$LOCALIZE[31907]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=mdblist)</onclick>
 					<label2>$VAR[LumenSetting816]</label2>
 				</control>
 				<control type="button" id="817">
 					<label>$LOCALIZE[31851]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=mdblist_quota&amp;force=1)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.mdblist.quota)]</label2>
 					<visible>String.IsEqual(Window(Home).Property(lumen.mdblist),in)</visible>
 				</control>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=manage)</onclick>
 				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">$VAR[L_Run]action=publish)</onclick>
@@ -267,158 +1287,158 @@
 				</control>
 				<control type="button" id="813">
 					<label>$LOCALIZE[31935]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_refresh_hours,$VAR[LumenNext813])</onclick>
 					<label2>$VAR[LumenSetting813]</label2>
 				</control>
 				<control type="button" id="812">
 					<label>$LOCALIZE[31930]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=refresh_now)</onclick>
 				</control>
 				<control type="button" id="814">
 					<label>$LOCALIZE[31938]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=send_history)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="730">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>730</onup><ondown>730</ondown>
-				<visible>Container(9000).HasFocus(3)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
+				<onup>9000</onup><ondown>730</ondown>
+				<visible>ControlGroup(9000).HasFocus(9014)</visible>
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="805">
 					<label>$LOCALIZE[31920]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_no_surprise)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_surprise)</onclick>
 				</control>
 				<control type="radiobutton" id="821">
 					<label>$LOCALIZE[31940]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_surprise_seen)</selected>
 					<onclick>Skin.ToggleSetting(lumen_surprise_seen)</onclick>
 				</control>
 				<control type="button" id="822">
 					<label>$LOCALIZE[31942]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_surprise_min,$VAR[LumenNext822])</onclick>
 					<label2>$VAR[LumenSetting822]</label2>
 				</control>
 			</control>
 			<control type="grouplist" id="740">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>740</onup><ondown>740</ondown>
-				<visible>Container(9000).HasFocus(4)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
+				<onup>9000</onup><ondown>740</ondown>
+				<visible>ControlGroup(9000).HasFocus(9015)</visible>
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="831">
 					<label>$LOCALIZE[31944]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>Skin.HasSetting(OSDAutoClose)</selected>
 					<onclick>Skin.ToggleSetting(OSDAutoClose)</onclick>
 				</control>
 				<control type="button" id="832">
 					<label>$LOCALIZE[31946]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(OSDAutoCloseTime,$VAR[LumenNext832])</onclick>
 					<label2>$VAR[LumenSetting832]</label2>
 					<enable>Skin.HasSetting(OSDAutoClose)</enable>
 				</control>
 				<control type="radiobutton" id="845">
 					<label>$LOCALIZE[31984]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
 					<onclick>$VAR[L_Run]action=backstop)</onclick>
 				</control>
 				<control type="radiobutton" id="837">
 					<label>$LOCALIZE[31974]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
 				</control>
 				<control type="radiobutton" id="838">
 					<label>$LOCALIZE[31976]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
 				<control type="radiobutton" id="855">
 					<label>$LOCALIZE[31720]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_origaudio_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_origaudio_off)</onclick>
 					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
 				</control>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_off)</onclick>
 				</control>
 				<control type="button" id="834">
 					<label>$LOCALIZE[31966]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_upnext_time,$VAR[LumenNext834])</onclick>
 					<label2>$VAR[LumenSetting834]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="radiobutton" id="835">
 					<label>$LOCALIZE[31968]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_noauto)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_noauto)</onclick>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="button" id="836">
 					<label>$LOCALIZE[31970]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.ToggleSetting(lumen_upnext_auto)</onclick>
 					<label2>$VAR[LumenSetting836]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 			</control>
 			<control type="grouplist" id="790">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>799</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>790</onup><ondown>790</ondown>
-				<visible>Container(9000).HasFocus(9)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>799</pagecontrol>
+				<onup>9000</onup><ondown>790</ondown>
+				<visible>ControlGroup(9000).HasFocus(9016)</visible>
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="819">
 					<label>$LOCALIZE[31856]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_srcsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_srcsubs_off)</onclick>
 				</control>
 				<control type="button" id="818">
 					<label>$LOCALIZE[31853]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_look)</onclick>
 					<label2>$VAR[LumenSetting818]</label2>
 					<enable>!Skin.HasSetting(lumen_srcsubs_off)</enable>
 				</control>
 				<control type="radiobutton" id="823">
 					<label>$LOCALIZE[31786]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_srcaudio_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_srcaudio_off)</onclick>
 				</control>
 				<control type="button" id="824">
 					<label>$LOCALIZE[31788]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=audio_look)</onclick>
 					<label2>$VAR[LumenSetting824]</label2>
 					<enable>!Skin.HasSetting(lumen_srcaudio_off)</enable>
 				</control>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31864]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>[!Skin.HasSetting(lumen_precheck_off)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
 				</control>
 				<control type="button" id="826">
 					<label>$LOCALIZE[31722]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_ahead_look,$VAR[LumenNext826])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite) + [[String.IsEqual(Skin.String(lumen_ahead_look),6) | String.IsEmpty(Skin.String(lumen_ahead_look)) | String.IsEqual(Skin.String(lumen_ahead_look),8)]]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
@@ -427,7 +1447,7 @@
 				</control>
 				<control type="button" id="825">
 					<label>$LOCALIZE[31858]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_list_look,$VAR[LumenNext825])</onclick>
 					<onclick condition="[String.IsEqual(Skin.String(lumen_list_look),6) | String.IsEqual(Skin.String(lumen_list_look),8)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
 					<label2>$VAR[LumenSetting825]</label2>
@@ -435,7 +1455,7 @@
 				</control>
 				<control type="button" id="828">
 					<label>$LOCALIZE[31866]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_check_budget,$VAR[LumenNext828])</onclick>
 					<onclick condition="[String.IsEqual(Skin.String(lumen_check_budget),40) | String.IsEmpty(Skin.String(lumen_check_budget)) | String.IsEqual(Skin.String(lumen_check_budget),60)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
 					<label2>$VAR[LumenSetting828]</label2>
@@ -443,180 +1463,180 @@
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_buffer_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="760">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>760</onup><ondown>760</ondown>
-				<visible>Container(9000).HasFocus(6)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
+				<onup>9000</onup><ondown>760</ondown>
+				<visible>ControlGroup(9000).HasFocus(9017)</visible>
 				<include>L_SwapIn</include>
 				<control type="button" id="843">
 					<label>$LOCALIZE[31952]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_lang)</onclick>
 					<label2>$VAR[LumenSetting843]</label2>
 				</control>
 				<control type="button" id="857">
 					<label>$LOCALIZE[31724]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subsites)</onclick>
 					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
 				</control>
 				<control type="radiobutton" id="839">
 					<label>$LOCALIZE[31978]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
 				</control>
 				<control type="radiobutton" id="840">
 					<label>$LOCALIZE[31980]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
 				</control>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=size)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.size)]</label2>
 				</control>
 				<control type="button" id="847">
 					<label>$LOCALIZE[31704]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=color)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.color)]</label2>
 				</control>
 				<control type="radiobutton" id="848">
 					<label>$LOCALIZE[31706]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.bold))</selected>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=bold)</onclick>
 				</control>
 				<control type="button" id="849">
 					<label>$LOCALIZE[31708]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=background)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.background)]</label2>
 				</control>
 				<control type="button" id="850">
 					<label>$LOCALIZE[31710]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=outline)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.outline)]</label2>
 					<enable>String.IsEmpty(Window(Home).Property(lumen.subst.box))</enable>
 				</control>
 				<control type="button" id="851">
 					<label>$LOCALIZE[31712]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=position)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.position)]</label2>
 					<enable>!Player.HasVideo</enable>
 				</control>
 				<control type="radiobutton" id="852">
 					<label>$LOCALIZE[31714]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.styled))</selected>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=styled)</onclick>
 				</control>
 				<control type="button" id="853">
 					<label>$LOCALIZE[31716]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=reset)</onclick>
 				</control>
 			</control>
 			<control type="grouplist" id="750">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>750</onup><ondown>750</ondown>
-				<visible>Container(9000).HasFocus(5)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
+				<onup>9000</onup><ondown>750</ondown>
+				<visible>ControlGroup(9000).HasFocus(9018)</visible>
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="841">
 					<label>$LOCALIZE[31754]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</selected>
 					<onclick>$VAR[L_Run]action=toggle_downloads)</onclick>
 				</control>
 				<control type="button" id="866">
 					<label>$LOCALIZE[31752]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=dl_folder)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="867">
 					<label>$LOCALIZE[31756]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>$VAR[L_Run]action=dl_folder&amp;kind=tv)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root_tv)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="842">
 					<label>$LOCALIZE[31755]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="868">
 					<label>$LOCALIZE[31758]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_dl_concurrent,$VAR[LumenNext868])</onclick>
 					<label2>$VAR[LumenSetting868]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="869">
 					<label>$LOCALIZE[31760]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_dl_limit,$VAR[LumenNext869])</onclick>
 					<label2>$VAR[LumenSetting869]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="870">
 					<label>$LOCALIZE[31763]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_keep_playing)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_keep_playing)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="871">
 					<label>$LOCALIZE[31765]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_dl_hours,$VAR[LumenNext871])</onclick>
 					<label2>$VAR[LumenSetting871]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="872">
 					<label>$LOCALIZE[31768]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_notify_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_notify_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="873">
 					<label>$LOCALIZE[31770]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
 					<label2>$VAR[LumenSetting873]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[31956]</label>
-					<include content="L_SettingRow"><param name="width" value="1300" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /></include>
 					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
 					<label2>$VAR[LumenSetting844]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 			</control>
 			<control type="grouplist" id="600">
-				<top>156</top><left>0</left><width>1300</width><height>684</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
-				<onleft>9000</onleft><onright>9000</onright><onup>600</onup><ondown>600</ondown>
-				<visible>Container(9000).HasFocus(10)</visible>
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
+				<onup>9000</onup><ondown>600</ondown>
+				<visible>ControlGroup(9000).HasFocus(9019)</visible>
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="879">
 					<label>$LOCALIZE[31895]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
 					<selected>!Skin.HasSetting(lumen_blur_builtin)</selected>
 					<onclick>Skin.ToggleSetting(lumen_blur_builtin)</onclick>
 					<onclick>$VAR[L_Run]action=glass)</onclick>
@@ -624,19 +1644,12 @@
 				</control>
 				<control type="radiobutton" id="880">
 					<label>$LOCALIZE[31895]</label>
-					<include content="L_SettingToggle"><param name="width" value="1300" /><param name="switchx" value="1192" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>
 					<selected>false</selected>
 					<onclick>Notification(Lumen,$LOCALIZE[31897],4000)</onclick>
 					<visible>String.IsEmpty(Window(Home).Property(lumen.pillow))</visible>
 				</control>
 			</control>
 		</control>
-		<include content="L_HelpText">
-			<param name="left" value="572" />
-			<param name="top" value="895" />
-			<param name="width" value="1240" />
-			<param name="height" value="96" />
-			<param name="label" value="$VAR[LumenSettingHelp]" />
-		</include>
 	</controls>
 </window>
