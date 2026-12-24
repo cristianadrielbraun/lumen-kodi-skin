@@ -3,21 +3,21 @@
 <window>
 	<defaultcontrol>20</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,page_files)</onload>
-	<include>L_PageOpen</include>
+	<include content="L_SettingsOpen">
+		<param name="other" value="![Window.Previous(settings)]" />
+	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow_page.png</texture>
-		</control>
+		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LightFiles</include>
 		<control type="image">
 			<left>1250</left>
 			<top>60</top>
 			<width>640</width>
 			<height>640</height>
 			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/files_art.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>40</left>
@@ -53,6 +53,9 @@
 			<selectedcolor>lumen_text</selectedcolor>
 			<aligny>center</aligny>
 			<label>$LOCALIZE[744]</label>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="0,90" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label" id="101">
 			<left>-900</left>
@@ -64,6 +67,10 @@
 			<selectedcolor />
 			<aligny>center</aligny>
 			<label></label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label" id="12">
 			<left>-900</left>
@@ -75,6 +82,10 @@
 			<selectedcolor />
 			<aligny>center</aligny>
 			<label></label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(20)</visible>
@@ -116,6 +127,10 @@
 				<label>$INFO[Container(20).ListItem.Size,,  •  ]$INFO[Container(20).ListItem.Date]</label>
 				<visible>!Container(20).ListItem.IsParentFolder</visible>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>66</left>
@@ -128,6 +143,10 @@
 			<scroll>true</scroll>
 			<label>$VAR[L_FilesIn20]</label>
 			<visible>Control.HasFocus(20) + !System.IdleTime(30)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>66</left>
@@ -140,6 +159,10 @@
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesIn20]</label>
 			<visible>Control.HasFocus(20) + System.IdleTime(30)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>66</left>
@@ -152,6 +175,10 @@
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesIn20]</label>
 			<visible>!Control.HasFocus(20)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>496</left>
@@ -164,6 +191,10 @@
 			<align>right</align>
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesCount20]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>66</left>
@@ -175,6 +206,10 @@
 			<selectedcolor>80FFFFFF</selectedcolor>
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesDo20]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="Control.HasFocus(21) + !Skin.HasSetting(lumen_lite)">
@@ -385,6 +420,10 @@
 				<param name="top" value="470" />
 				<param name="height" value="564" />
 			</include>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label" id="102">
 			<left>-900</left>
@@ -396,6 +435,10 @@
 			<selectedcolor />
 			<aligny>center</aligny>
 			<label></label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label" id="13">
 			<left>-900</left>
@@ -407,6 +450,10 @@
 			<selectedcolor />
 			<aligny>center</aligny>
 			<label></label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(21)</visible>
@@ -448,6 +495,10 @@
 				<label>$INFO[Container(21).ListItem.Size,,  •  ]$INFO[Container(21).ListItem.Date]</label>
 				<visible>!Container(21).ListItem.IsParentFolder</visible>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1050</left>
@@ -460,6 +511,10 @@
 			<scroll>true</scroll>
 			<label>$VAR[L_FilesIn21]</label>
 			<visible>Control.HasFocus(21) + !System.IdleTime(30)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1050</left>
@@ -472,6 +527,10 @@
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesIn21]</label>
 			<visible>Control.HasFocus(21) + System.IdleTime(30)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1050</left>
@@ -484,6 +543,10 @@
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesIn21]</label>
 			<visible>!Control.HasFocus(21)</visible>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1480</left>
@@ -496,6 +559,10 @@
 			<align>right</align>
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesCount21]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1050</left>
@@ -507,6 +574,10 @@
 			<selectedcolor>80FFFFFF</selectedcolor>
 			<aligny>center</aligny>
 			<label>$VAR[L_FilesDo21]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="Control.HasFocus(20) + !Skin.HasSetting(lumen_lite)">
@@ -717,6 +788,10 @@
 				<param name="top" value="470" />
 				<param name="height" value="564" />
 			</include>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="image">
 			<left>958</left>
@@ -724,6 +799,10 @@
 			<width>2</width>
 			<height>314</height>
 			<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="image">
 			<left>958</left>
@@ -731,6 +810,10 @@
 			<width>2</width>
 			<height>232</height>
 			<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<left>917</left>
@@ -752,6 +835,10 @@
 				<height>44</height>
 				<texture colordiffuse="FF141418">lumen/spin_right.png</texture>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<left>917</left>
@@ -773,6 +860,10 @@
 				<height>44</height>
 				<texture colordiffuse="80FFFFFF">lumen/spin_right.png</texture>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<left>917</left>
@@ -794,6 +885,10 @@
 				<height>44</height>
 				<texture colordiffuse="FF141418">lumen/spin_left.png</texture>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<left>917</left>
@@ -815,6 +910,10 @@
 				<height>44</height>
 				<texture colordiffuse="80FFFFFF">lumen/spin_left.png</texture>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 	</controls>
 </window>

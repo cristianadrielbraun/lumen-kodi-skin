@@ -1,16 +1,18 @@
 """The drawings of the settings (Settings.xml, SettingsCategory.xml): one per section, a few flat shapes with one of them lit
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
-side. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
+side. The sections' also as NAME_off.png and NAME_lit.png, that drawing with its light off and the lit part alone, which goes over it
+as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), and as NAME_on.png, the poster with some light behind the drawing. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
 (SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
 subtitles on.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
 import math
+import re
 import subprocess
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 L = '#EADBC0'  # the light in Lumen's mark
 G1, G2, G3, G4 = '#4A4A54', '#3A3A42', '#2C2C33', '#212127'
@@ -101,6 +103,21 @@ PAGES = {
 }
 
 
+# The middle of each section's lit part, in its drawing at 640 x 640 (NAME_art.png): where the page's light goes (build_pages.py
+# light()). pictures() checks them
+LIT_AT = {
+ 'general': (320, 275), 'home': (320, 275), 'appearance': (222, 275), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
+ 'player': (315, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
+ 'addons': (482, 275), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
+# What NAME_off.png and NAME_lit.png are of that drawing: left, top, width, height. Cut to what is in them, as each move in the settings loads two
+OFF_BOX = 88, 44, 464, 368
+LIT_BOX = {
+ 'player': (88, 44, 464, 366), 'media': (248, 44, 304, 285), 'interface': (326, 188, 176, 174), 'system': (227, 183, 192, 185), 'services': (89, 44, 144, 130), 'tv': (141, 233, 368, 177),
+ 'games': (392, 196, 160, 158), 'addons': (408, 208, 144, 135), 'files': (264, 44, 288, 190), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
+ 'general': (205, 160, 240, 230), 'appearance': (89, 44, 240, 366), 'home': (261, 205, 128, 140), 'playback': (88, 44, 464, 366), 'subtitles': (115, 44, 416, 270), 'downloads': (201, 156, 240, 238)}
+OUT = '#35322D'  # the lit part with its light off
+
+
 GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222229"/>'
             '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
@@ -136,7 +153,7 @@ def holes(black, white):
 	return Image.fromarray(np.round(255 * np.concatenate([colour, left], -1)).astype(np.uint8), 'RGBA')
 
 
-def pictures():
+def pictures(fade):
 	"""{path under media/lumen/: image}"""
 	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
 	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200')
@@ -144,8 +161,57 @@ def pictures():
 		box, scale = arts[k].getchannel('A').point(lambda a: 255 * (a > 40)).getbbox(), 640 / 200
 		if max(abs(a - b * scale) for a, b in zip(box, (LEFT, TOP - 26, LEFT + SIDE, TOP - 26 + SIDE))) > 1.5:
 			raise ValueError('the drawing %s takes %s, not the square of the others' % (k, [round(v / scale, 1) for v in box]))
-	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()},
-	        **moons(), 'mark.png': mark(152)}
+	off = sheet({k: d.replace(L, OUT) for k, d in ART.items()}, 640, 640, '0 26 200 200')
+	lit = sheet({k: re.sub('|'.join((G1, G2, G3, G4)), BG, d) for k, d in ART.items()}, 640, 640, '0 26 200 200')
+	for k, img in lit.items():
+		if max(abs(a - b) for a, b in zip(middle(img), LIT_AT[k])) > 2:
+			raise ValueError('the lit part of the drawing %s is around %s: write it in LIT_AT' % (k, middle(img)))
+	for k in ART:
+		off[k], lit[k] = faded(off[k], fade), faded(lit[k], fade)
+		need = lit_box(lit[k])
+		if LIT_BOX.get(k) != need:
+			raise ValueError('the lit part of the drawing %s is in %s: write it in LIT_BOX' % (k, need))
+		if not inside(off[k], OFF_BOX):
+			raise ValueError('the drawing %s is larger than OFF_BOX' % k)
+		off[k], lit[k] = (img.crop((x, y, x + w, y + h)) for img, (x, y, w, h) in ((off[k], OFF_BOX), (lit[k], need)))
+	named = {'': posters, '_art': arts, '_off': off, '_lit': lit, '_on': posters_on()}
+	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(), 'mark.png': mark(152)}
+
+
+def faded(img, fade):
+	"""With what the pages' drawings get from settings/fade.png already in it."""
+	img = img.copy()
+	img.putalpha(ImageChops.multiply(img.getchannel('A'), fade.getchannel('A')))
+	return img
+
+
+def lit_box(img):
+	"""Where there is something in it: left, top, width (of whole 16s, as Kodi keeps pictures) and height, inside OFF_BOX."""
+	x0, y0, x1, y1 = img.getchannel('A').point(lambda a: 255 * (a > 1)).getbbox()
+	w = -(-(x1 - x0) // 16) * 16
+	return min(x0, OFF_BOX[0] + OFF_BOX[2] - w), y0, w, y1 - y0
+
+
+def inside(img, box):
+	x, y, w, h = box
+	x0, y0, x1, y1 = img.getchannel('A').point(lambda a: 255 * (a > 1)).getbbox()
+	return x0 >= x and y0 >= y and x1 <= x + w and y1 <= y + h
+
+
+def middle(img):
+	import numpy as np
+	a = np.asarray(img.getchannel('A'), dtype=np.float64)
+	return tuple(round(float((a.sum(axis) * np.arange(n)).sum() / a.sum())) for axis, n in ((0, img.width), (1, img.height)))
+
+
+def posters_on():
+	"""The posters with a faint light behind the drawing, around its lit part: the focused one's. Its gaps show the light too."""
+	drawings = sheet(ART, 220, 330, '0 0 200 300')
+	light = ('<defs><radialGradient id="l"><stop offset="0" stop-color="%s" stop-opacity=".24"/><stop offset=".45" stop-color="%s" stop-opacity=".09"/>'
+	         '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>' % (L, L, L))
+	backs = sheet({k: light + c(x * 200 / 640, 26 + y * 200 / 640, 190, 'url(#l)') for k, (x, y) in LIT_AT.items()}, 220, 330, '0 0 200 300', '#18181D',
+	              '<rect width="200" height="300" fill="url(#g)"/>')
+	return {k: Image.alpha_composite(backs[k], img) for k, img in drawings.items()}
 
 
 def moons(size=132):

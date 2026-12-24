@@ -346,6 +346,15 @@ def glow_page():
 	return dithered(np.stack([v * light for v in WARM], -1))
 
 
+def glow_light(w=640, h=560):
+	"""The settings' own light, for a picture of some twice its size: it moves to the lit part of each section's drawing (build_pages.py
+	light()). On black, as the page is, and black at its edges."""
+	import numpy as np
+	x, y = ((np.arange(n) + .5) / n * 2 - 1 for n in (w, h))
+	light = .135 * smooth(np.clip(1 - np.sqrt(x[None, :] ** 2 + y[:, None] ** 2), 0, 1)) ** .9
+	return dithered(np.stack([v * light for v in WARM], -1))
+
+
 def glow_face(w=896, h=704):
 	"""The light behind a face, for a picture of twice its size, on black as the page is: blended over it, its colours would come out in
 	bands."""
@@ -758,6 +767,7 @@ def generate(shape):
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
 	save(shade_base(), 'shade_base.png')  # Home and Lumen's pages: lumen_page with the darkening in
 	save(glow_page(), 'glow_page.png')  # the settings, the library and the TV's pages
+	save(glow_light(), 'glow_light.png')  # the settings' pages, but in Lite
 	save(glow_face(), 'glow_face.png')  # LoginScreen: behind the profile with the focus
 	# a profile's face (LoginScreen, SettingsProfile): Corners' shapes at their fullest, a circle, a squircle or a square; its ring, and
 	# the outline of the one that isn't there yet
@@ -808,7 +818,7 @@ def generate(shape):
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
-		DONE.update(setting_art.pictures())
+		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and
 	# nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')

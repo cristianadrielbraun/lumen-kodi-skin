@@ -4,15 +4,12 @@
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50</views>
 	<onload>NotifyAll(plugin.video.lumen,page_events)</onload>
-	<include>L_PageOpen</include>
+	<include content="L_SettingsOpen">
+		<param name="other" value="![Window.Previous(settings)]" />
+	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow_page.png</texture>
-		</control>
+		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LightEvents</include>
 		<control type="group">
 			<animation type="Conditional" condition="Window.IsVisible(addoninformation)" reversible="false">
 				<effect type="fade" start="100" end="0" time="1" />
@@ -23,6 +20,9 @@
 				<width>640</width>
 				<height>640</height>
 				<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/eventlog_art.png</texture>
+				<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="group">
 				<visible>!Integer.IsEqual(Container(50).NumItems,0)</visible>
@@ -96,6 +96,10 @@
 					<textcolor>lumen_text_dim</textcolor>
 					<label>$LOCALIZE[31150]</label>
 				</control>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -131,6 +135,9 @@
 				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
 				<label>$LOCALIZE[14111]</label>
+				<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="0,90" end="0,0" time="320" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="grouplist" id="9000">
 				<left>40</left>
@@ -206,6 +213,10 @@
 					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[192]</label>
 				</control>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="group">
 				<left>1920</left>
@@ -564,13 +575,23 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
-			<include content="L_ScrollBar">
-				<param name="of" value="50" />
-				<param name="left" value="1300" />
-				<param name="top" value="322" />
-				<param name="height" value="692" />
-			</include>
+			<control type="group">
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
+				<include content="L_ScrollBar">
+					<param name="of" value="50" />
+					<param name="left" value="1300" />
+					<param name="top" value="322" />
+					<param name="height" value="692" />
+				</include>
+			</control>
 		</control>
 	</controls>
 </window>

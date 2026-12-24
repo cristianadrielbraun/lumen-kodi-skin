@@ -414,4 +414,25 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">lumen/settings/subtitles_art.png</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.settings),downloads)">lumen/settings/downloads_art.png</value>
 	</variable>
+	<include name="L_LightLumen">
+		<control type="image">
+			<left>910</left>
+			<top>-245</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.settings),appearance)]">
+				<effect type="slide" start="0,0" end="-98,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.settings),playback)]">
+				<effect type="slide" start="0,0" end="54,39" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.settings),subtitles)]">
+				<effect type="slide" start="0,0" end="0,-80" time="420" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
 </includes>

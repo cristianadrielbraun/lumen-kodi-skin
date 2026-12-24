@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, label, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, art_above, background, help_beside, tab, tab_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, lit_page, page_opens, page_title, tab, tab_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -512,7 +512,7 @@ w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus
 # only when there is something to reset: Kodi writes all of its settings to disk each time, before the page shows
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>')
-w('\t<include>L_PageOpen</include>')
+L.extend(page_opens(FROM_HUB).lines(1))
 w('\t<controls>')
 
 
@@ -570,21 +570,21 @@ def look(x, y, w_, h):
                    control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
 
 
-put(background(),
+put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
-    look(BESIDE_X, PILLS_Y, BESIDE_W, 248),  # it ends where the other tabs' drawing does
+    *arrives(FROM_HUB, look(BESIDE_X, PILLS_Y, BESIDE_W, 248)),  # it ends where the other tabs' drawing does
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
-    label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenPosterName]'),
-    help_beside('$VAR[LumenSettingHelp]'),
-    *tab_line(9000, 10000, 'ControlGroup(9000).HasFocus()', wide=True, *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
+    page_title('$VAR[LumenPosterName]'),
+    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *tab_line(9000, 10000, 'ControlGroup(9000).HasFocus()', wide=True, *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
                                                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), wide=True)
-                                                                      for n, (key, name, _, _) in enumerate(TABS)]))
+                                                                      for n, (key, name, _, _) in enumerate(TABS)])))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n in range(len(TABS)):
-    put(use('L_ScrollBar', id=str(group_id(n) + 9), of=str(group_id(n)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)))
+    put(*arrives(FROM_HUB, use('L_ScrollBar', id=str(group_id(n) + 9), of=str(group_id(n)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))))
 ROWS = dict(left=40, top=ROWS_Y, width=ROWS_W)  # a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
+L.extend(arrives(FROM_HUB, E('control', type='group'))[0].children[0].lines(3))
 helps = []
 for pos, (_, name, _, items) in enumerate(TABS):
     gid = group_id(pos)
@@ -715,6 +715,8 @@ for variable, texts in (('LumenPosterName', [(p[0], '$LOCALIZE[%d]' % p[1]) for 
     for key, text in texts:
         var.append('\t\t<value condition="%s">%s</value>' % (of_poster(key), text))
     var.append('\t</variable>')
+for one in LIGHTS.values():
+    var.extend(one.lines(1))
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')
 open(os.path.join(OUT, 'Includes_LumenSettings.xml'), 'w').write('\n'.join(var) + '\n')

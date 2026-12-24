@@ -4,15 +4,12 @@
 	<defaultcontrol always="true">9599</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
 	<views>50,51</views>
-	<include>L_PageOpen</include>
+	<include content="L_SettingsOpen">
+		<param name="other" value="![Window.Previous(settings)]" />
+	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow_page.png</texture>
-		</control>
+		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LightAddons</include>
 		<control type="group" id="9599">
 			<defaultcontrol>9509</defaultcontrol>
 			<animation type="Conditional" condition="Window.IsVisible(addoninformation) | Window.IsVisible(addonsettings)" reversible="false">
@@ -24,8 +21,11 @@
 				<width>640</width>
 				<height>640</height>
 				<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/addons_art.png</texture>
+				<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+					<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+				</animation>
 			</control>
-			<control type="group" id="9500">
+			<control type="group">
 				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
 				<control type="label">
 					<left>40</left>
@@ -48,7 +48,13 @@
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>$LOCALIZE[24001]</label>
+					<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
 				</control>
+			</control>
+			<control type="group" id="9500">
+				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
 				<control type="group">
 					<visible>!Control.HasFocus(9501)</visible>
 					<control type="textbox">
@@ -296,6 +302,10 @@
 					<param name="top" value="322" />
 					<param name="height" value="708" />
 				</include>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="group">
 				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
@@ -304,6 +314,10 @@
 					<param name="lit" value="!Control.HasFocus(9501)" />
 					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
 				</include>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="grouplist" id="9509">
 				<left>40</left>
@@ -498,6 +512,10 @@
 					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
 					<usealttexture>false</usealttexture>
 				</control>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="list" id="51">
 				<left>-200</left>
@@ -512,6 +530,10 @@
 				</animation>
 				<itemlayout width="100" height="10" />
 				<focusedlayout width="100" height="10" />
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="list" id="50">
 				<left>40</left>
@@ -645,6 +667,10 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="group" id="9502">
 				<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
@@ -847,6 +873,10 @@
 					<label>$LOCALIZE[2080]</label>
 					<visible>Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating</visible>
 				</control>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
 			</control>
 			<control type="label">
 				<left>1380</left>

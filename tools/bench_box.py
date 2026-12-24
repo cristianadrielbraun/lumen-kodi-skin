@@ -312,6 +312,25 @@ def kodi_pages(pid):
 	return measure(pid, body)
 
 
+def settings_scroll(pid):
+	"""Along the posters of Kodi's settings and down its rows, as fast as someone looking for one."""
+	home(pid)
+	settle(pid)
+	builtin('ActivateWindow(settings)')
+	wait_for('Window.IsActive(settings)')
+	builtin('SetFocus(9001,0,absolute)')
+	time.sleep(1.5)
+
+	def body():
+		for down in ('Down', 'Down', None):
+			key('Right', 4, 0.3)
+			key('Left', 4, 0.3)
+			if down:
+				key(down, 1, 0.6)
+		key('Up', 2, 0.6)
+	return measure(pid, body)
+
+
 def info_page(pid):
 	"""A title's page from the first poster row: until the window shows, until its data is in, then 4 s on it."""
 	home(pid)
@@ -757,7 +776,7 @@ def restart_box():
 			time.sleep(0.02)
 
 
-SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, info_page, title_pages, show_page, full_list,
+SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, info_page, title_pages, show_page, full_list,
              menus, source_list, row_calls, skin_reload]
 
 

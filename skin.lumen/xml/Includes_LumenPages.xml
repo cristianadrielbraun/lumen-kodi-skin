@@ -304,6 +304,25 @@
 		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),downloads) + [String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">$LOCALIZE[31084]</value>
 		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),downloads)">$LOCALIZE[31206]  •  $VAR[L_HubTogether]  •  $VAR[L_HubPause]</value>
 	</variable>
+	<variable name="L_HubValue_general">
+		<value>$VAR[LumenLanguageName]  •  $LOCALIZE[31186] $VAR[LumenSetting801]  •  $VAR[L_HubSpeed]</value>
+	</variable>
+	<variable name="L_HubValue_home">
+		<value>$VAR[L_HubMDBList,,  •  ]$VAR[L_HubRowSize] $LOCALIZE[31191]  •  $VAR[L_HubSurprise]</value>
+	</variable>
+	<variable name="L_HubValue_appearance">
+		<value>$VAR[L_HubCorners]  •  $VAR[L_HubBackdrop]  •  $VAR[L_HubClock]</value>
+	</variable>
+	<variable name="L_HubValue_playback">
+		<value>$VAR[L_HubAhead]  •  $VAR[L_HubSkip]  •  $VAR[L_HubUpNext]</value>
+	</variable>
+	<variable name="L_HubValue_subtitles">
+		<value>$VAR[LumenSetting843]$INFO[Skin.String(lumen_subsites_label),  •  ]</value>
+	</variable>
+	<variable name="L_HubValue_downloads">
+		<value condition="String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31084]</value>
+		<value>$LOCALIZE[31206]  •  $VAR[L_HubTogether]  •  $VAR[L_HubPause]</value>
+	</variable>
 	<variable name="L_HubPoster2">
 		<value condition="Control.HasFocus(9002)">FFFFFFFF</value>
 		<value>D0FFFFFF</value>
@@ -317,6 +336,27 @@
 		<value condition="String.IsEqual(Container(9002).ListItem.Property(key),tv)">$INFO[Window(Home).Property(lumen.kodi.tv)]</value>
 		<value condition="String.IsEqual(Container(9002).ListItem.Property(key),games)">$INFO[Window(Home).Property(lumen.kodi.games)]</value>
 	</variable>
+	<variable name="L_HubValue_player">
+		<value>$INFO[Window(Home).Property(lumen.kodi.player)]</value>
+	</variable>
+	<variable name="L_HubValue_media">
+		<value>$INFO[Window(Home).Property(lumen.kodi.media)]</value>
+	</variable>
+	<variable name="L_HubValue_interface">
+		<value>$INFO[Window(Home).Property(lumen.kodi.interface)]</value>
+	</variable>
+	<variable name="L_HubValue_system">
+		<value>$INFO[Window(Home).Property(lumen.kodi.system)]</value>
+	</variable>
+	<variable name="L_HubValue_services">
+		<value>$INFO[Window(Home).Property(lumen.kodi.services)]</value>
+	</variable>
+	<variable name="L_HubValue_tv">
+		<value>$INFO[Window(Home).Property(lumen.kodi.tv)]</value>
+	</variable>
+	<variable name="L_HubValue_games">
+		<value>$INFO[Window(Home).Property(lumen.kodi.games)]</value>
+	</variable>
 	<variable name="L_HubPoster3">
 		<value condition="Control.HasFocus(9003)">FFFFFFFF</value>
 		<value>D0FFFFFF</value>
@@ -328,6 +368,2791 @@
 		<value condition="String.IsEqual(Container(9003).ListItem.Property(key),profiles)">$INFO[System.ProfileName]</value>
 		<value condition="String.IsEqual(Container(9003).ListItem.Property(key),sysinfo)">Kodi $INFO[System.BuildVersionShort]$INFO[System.Uptime,  •  $LOCALIZE[12390]: ]</value>
 	</variable>
+	<variable name="L_HubValue_addons">
+		<value condition="Integer.IsGreater(System.AddonUpdateCount,0)">$LOCALIZE[31082]: $INFO[System.AddonUpdateCount]</value>
+		<value>$LOCALIZE[31083]</value>
+	</variable>
+	<variable name="L_HubValue_files">
+		<value>$INFO[System.FreeSpace]</value>
+	</variable>
+	<variable name="L_HubValue_profiles">
+		<value>$INFO[System.ProfileName]</value>
+	</variable>
+	<variable name="L_HubValue_sysinfo">
+		<value>Kodi $INFO[System.BuildVersionShort]$INFO[System.Uptime,  •  $LOCALIZE[12390]: ]</value>
+	</variable>
+	<variable name="L_HubValue_eventlog">
+		<value />
+	</variable>
+	<include name="L_PageGlow">
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>lumen/glow_page.png</texture>
+		</control>
+	</include>
+	<include name="L_SettingsOpen">
+		<param name="other" default="true" />
+		<definition>
+			<include content="L_SettingsOpen_Slide" condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(slide_animations)">
+				<param name="other" value="$PARAM[other]" />
+			</include>
+			<include content="L_SettingsOpen_Fade" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(slide_animations)">
+				<param name="other" value="$PARAM[other]" />
+			</include>
+		</definition>
+	</include>
+	<include name="L_SettingsOpen_Slide">
+		<animation type="WindowOpen" condition="$PARAM[other]" reversible="false">
+			<effect type="fade" start="40" end="100" time="200" />
+			<effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_SettingsOpen_Fade">
+		<animation type="WindowOpen" condition="$PARAM[other]">
+			<effect type="fade" start="40" end="100" time="200" />
+		</animation>
+	</include>
+	<include name="L_HubLight">
+		<control type="image">
+			<left>790</left>
+			<top>-221</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(2)]">
+				<effect type="slide" start="0,0" end="-98,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(3)]">
+				<effect type="slide" start="0,0" end="54,39" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(4)]">
+				<effect type="slide" start="0,0" end="0,-80" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(0)]">
+				<effect type="slide" start="0,0" end="-5,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(1)]">
+				<effect type="slide" start="0,0" end="101,-118" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(2)]">
+				<effect type="slide" start="0,0" end="92,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(4)]">
+				<effect type="slide" start="0,0" end="-167,-166" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(5)]">
+				<effect type="slide" start="0,0" end="0,62" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9002) + Container(9002).Position(6)]">
+				<effect type="slide" start="0,0" end="151,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(0)]">
+				<effect type="slide" start="0,0" end="162,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(1)]">
+				<effect type="slide" start="0,0" end="92,-138" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(2)]">
+				<effect type="slide" start="0,0" end="-61,-102" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(3)]">
+				<effect type="slide" start="0,0" end="125,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(4)]">
+				<effect type="slide" start="0,0" end="-186,0" time="420" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_HubHeroes">
+		<control type="group">
+			<visible>Control.HasFocus(9001)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="420" />
+			</animation>
+			<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+				<effect type="slide" start="0,0" end="0,-16" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+				<effect type="slide" start="0,-16" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+			</animation>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/general_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1335</left>
+						<top>244</top>
+						<width>240</width>
+						<height>230</height>
+						<texture background="true">lumen/settings/general_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31900]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_general]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31169]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(0)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(0)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(0)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(0)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/home_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1391</left>
+						<top>289</top>
+						<width>128</width>
+						<height>140</height>
+						<texture background="true">lumen/settings/home_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31168]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_home]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31170]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(3) | Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/appearance_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1219</left>
+						<top>128</top>
+						<width>240</width>
+						<height>366</height>
+						<texture background="true">lumen/settings/appearance_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31750]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_appearance]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31058]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(4) | Container(9001).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(4) | Container(9001).Position(5)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/playback_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>366</height>
+						<texture background="true">lumen/settings/playback_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31903]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_playback]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31061]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(5)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(5)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/subtitles_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1245</left>
+						<top>128</top>
+						<width>416</width>
+						<height>270</height>
+						<texture background="true">lumen/settings/subtitles_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31950]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_subtitles]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31063]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9001).Position(0) | Container(9001).Position(1) | Container(9001).Position(2) | Container(9001).Position(3) | Container(9001).Position(4)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9002) | Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9002) | Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/downloads_off.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1331</left>
+						<top>240</top>
+						<width>240</width>
+						<height>238</height>
+						<texture background="true">lumen/settings/downloads_lit.png</texture>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31904]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_downloads]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31064]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(9002)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="420" />
+			</animation>
+			<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+				<effect type="slide" start="0,0" end="0,16" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+				<effect type="slide" start="0,16" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+				<effect type="slide" start="0,0" end="0,-16" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+				<effect type="slide" start="0,-16" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+			</animation>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/player_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>366</height>
+						<texture background="true">lumen/settings/player_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[14200]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_player]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31066]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/media_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1378</left>
+						<top>128</top>
+						<width>304</width>
+						<height>285</height>
+						<texture background="true">lumen/settings/media_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[14211]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_media]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31067]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/interface_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1456</left>
+						<top>272</top>
+						<width>176</width>
+						<height>174</height>
+						<texture background="true">lumen/settings/interface_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[14206]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_interface]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31068]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(4) | Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/system_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1357</left>
+						<top>267</top>
+						<width>192</width>
+						<height>185</height>
+						<texture background="true">lumen/settings/system_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[13000]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_system]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31069]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(5) | Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(5) | Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/services_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1219</left>
+						<top>128</top>
+						<width>144</width>
+						<height>130</height>
+						<texture background="true">lumen/settings/services_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[14036]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_services]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31070]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(6)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(6)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(6)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(6)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/tv_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1271</left>
+						<top>317</top>
+						<width>368</width>
+						<height>177</height>
+						<texture background="true">lumen/settings/tv_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[19020]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_tv]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31071]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9002).Position(0) | Container(9002).Position(1) | Container(9002).Position(2) | Container(9002).Position(3) | Container(9002).Position(4) | Container(9002).Position(5)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9003)" reversible="false">
+						<effect type="slide" start="0,0" end="0,-24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9003)]" reversible="false">
+						<effect type="slide" start="0,-24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/games_off.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1522</left>
+						<top>280</top>
+						<width>160</width>
+						<height>158</height>
+						<texture background="true">lumen/settings/games_lit.png</texture>
+						<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[15016]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_games]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31072]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(9003)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="420" />
+			</animation>
+			<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+				<effect type="slide" start="0,0" end="0,16" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+				<effect type="slide" start="0,16" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+			</animation>
+			<control type="group">
+				<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/addons_off.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1538</left>
+						<top>292</top>
+						<width>144</width>
+						<height>135</height>
+						<texture background="true">lumen/settings/addons_lit.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[24001]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_addons]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31073]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(0)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(0)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(0)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(0)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(2) | Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/files_off.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1394</left>
+						<top>128</top>
+						<width>288</width>
+						<height>190</height>
+						<texture background="true">lumen/settings/files_lit.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[744]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_files]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31074]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(3) | Container(9003).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(3) | Container(9003).Position(4)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/profiles_off.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1290</left>
+						<top>157</top>
+						<width>208</width>
+						<height>199</height>
+						<texture background="true">lumen/settings/profiles_lit.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[13200]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_profiles]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31075]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(4)" reversible="false">
+					<effect type="slide" start="0,0" end="-16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(4)]" reversible="false">
+					<effect type="slide" start="-16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(4)" reversible="false">
+						<effect type="slide" start="0,0" end="-24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(4)]" reversible="false">
+						<effect type="slide" start="-24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/sysinfo_off.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1442</left>
+						<top>128</top>
+						<width>240</width>
+						<height>366</height>
+						<texture background="true">lumen/settings/sysinfo_lit.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31055]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_sysinfo]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31076]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="330" />
+				</animation>
+				<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3)" reversible="false">
+					<effect type="slide" start="0,0" end="16,0" time="320" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3)]" reversible="false">
+					<effect type="slide" start="16,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="180" delay="60" />
+						<effect type="zoom" start="96" end="100" time="320" delay="60" center="1450,404" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="150" />
+						<effect type="fade" start="100" end="100" time="240" />
+					</animation>
+					<animation type="Conditional" condition="Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3)" reversible="false">
+						<effect type="slide" start="0,0" end="24,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Container(9003).Position(0) | Container(9003).Position(1) | Container(9003).Position(2) | Container(9003).Position(3)]" reversible="false">
+						<effect type="slide" start="24,0" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Control.HasFocus(9001) | Control.HasFocus(9002)" reversible="false">
+						<effect type="slide" start="0,0" end="0,24" time="320" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Control.HasFocus(9001) | Control.HasFocus(9002)]" reversible="false">
+						<effect type="slide" start="0,24" end="0,0" time="320" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="120,-24" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<control type="image">
+						<left>1218</left>
+						<top>128</top>
+						<width>464</width>
+						<height>368</height>
+						<texture background="true">lumen/settings/eventlog_off.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1219</left>
+						<top>314</top>
+						<width>96</width>
+						<height>90</height>
+						<texture background="true">lumen/settings/eventlog_lit.png</texture>
+						<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Visible">
+							<effect type="fade" start="0" end="100" time="220" delay="180" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>204</top>
+					<width>1040</width>
+					<height>96</height>
+					<font>L_Title</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[14111]</label>
+					<animation type="WindowOpen" condition="Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog) + !Skin.HasSetting(lumen_lite)">
+						<effect type="slide" start="0,-90" end="0,0" time="320" tween="cubic" easing="out" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="60" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>314</top>
+					<width>1080</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_HubValue_eventlog]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="100" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>362</top>
+					<width>860</width>
+					<height>76</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31077]</label>
+					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="0" end="100" time="200" />
+					</animation>
+					<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="160" delay="140" />
+					</animation>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="0" time="80" />
+					</animation>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_HubHeroesLite">
+		<control type="group">
+			<visible>Control.HasFocus(9001)</visible>
+			<control type="image">
+				<left>1130</left>
+				<top>84</top>
+				<width>640</width>
+				<height>640</height>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9001).ListItem.Property(art)]</texture>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>204</top>
+				<width>1040</width>
+				<height>96</height>
+				<font>L_Title</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$INFO[Container(9001).ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>314</top>
+				<width>1080</width>
+				<height>40</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<selectedcolor>CCFFFFFF</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_HubValues1]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>362</top>
+				<width>860</width>
+				<height>76</height>
+				<font>L_Plot</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[Container(9001).ListItem.Property(about)]</label>
+			</control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(9002)</visible>
+			<control type="image">
+				<left>1130</left>
+				<top>84</top>
+				<width>640</width>
+				<height>640</height>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9002).ListItem.Property(art)]</texture>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>204</top>
+				<width>1040</width>
+				<height>96</height>
+				<font>L_Title</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$INFO[Container(9002).ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>314</top>
+				<width>1080</width>
+				<height>40</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<selectedcolor>CCFFFFFF</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_HubValues2]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>362</top>
+				<width>860</width>
+				<height>76</height>
+				<font>L_Plot</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[Container(9002).ListItem.Property(about)]</label>
+			</control>
+		</control>
+		<control type="group">
+			<visible>Control.HasFocus(9003)</visible>
+			<control type="image">
+				<left>1130</left>
+				<top>84</top>
+				<width>640</width>
+				<height>640</height>
+				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9003).ListItem.Property(art)]</texture>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>204</top>
+				<width>1040</width>
+				<height>96</height>
+				<font>L_Title</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$INFO[Container(9003).ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>314</top>
+				<width>1080</width>
+				<height>40</height>
+				<font>L_Meta</font>
+				<textcolor>CCFFFFFF</textcolor>
+				<selectedcolor>CCFFFFFF</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_HubValues3]</label>
+			</control>
+			<control type="label">
+				<left>40</left>
+				<top>362</top>
+				<width>860</width>
+				<height>76</height>
+				<font>L_Plot</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[Container(9003).ListItem.Property(about)]</label>
+			</control>
+		</control>
+	</include>
+	<include name="L_HubPosterOn">
+		<control type="image">
+			<left>20</left>
+			<top>20</top>
+			<width>220</width>
+			<height>330</height>
+			<texture diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(on)]</texture>
+			<visible>Control.HasFocus($PARAM[id])</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="240" delay="0" />
+			</animation>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="0" time="150" />
+			</animation>
+			<animation type="Focus">
+				<effect type="fade" start="0" end="100" time="240" delay="60" />
+			</animation>
+			<animation type="Unfocus">
+				<effect type="fade" start="100" end="0" time="180" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightCategory">
+		<control type="image">
+			<left>910</left>
+			<top>-245</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(servicesettings)]">
+				<effect type="slide" start="0,0" end="-167,-166" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(pvrsettings)]">
+				<effect type="slide" start="0,0" end="0,62" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(playersettings)]">
+				<effect type="slide" start="0,0" end="-5,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(mediasettings)]">
+				<effect type="slide" start="0,0" end="101,-118" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(interfacesettings)]">
+				<effect type="slide" start="0,0" end="92,0" time="420" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="[Window.IsActive(gamesettings)]">
+				<effect type="slide" start="0,0" end="151,0" time="420" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightProfiles">
+		<control type="image">
+			<left>849</left>
+			<top>-347</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightFiles">
+		<control type="image">
+			<left>1002</left>
+			<top>-383</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightSysinfo">
+		<control type="image">
+			<left>1035</left>
+			<top>-245</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightEvents">
+		<control type="image">
+			<left>724</left>
+			<top>-245</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_LightAddons">
+		<control type="image">
+			<left>1072</left>
+			<top>-245</top>
+			<width>1320</width>
+			<height>1160</height>
+			<texture>lumen/glow_light.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
+		</control>
+	</include>
 	<variable name="L_MenuHeading">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),osd)">$LOCALIZE[5]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.menu),3d)">$LOCALIZE[36501]</value>

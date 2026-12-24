@@ -4,150 +4,14 @@
 	<defaultcontrol>9001</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
 	<onload>ClearProperty(lumen.settings,home)</onload>
-	<include>L_PageOpen</include>
+	<include content="L_SettingsOpen">
+		<param name="other" value="![Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)]" />
+	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow_page.png</texture>
-		</control>
-		<control type="group">
-			<visible>Control.HasFocus(9001)</visible>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9001).ListItem.Property(art)]</texture>
-				<include content="L_FadeTime">
-					<param name="time" value="200" />
-				</include>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>204</top>
-				<width>1040</width>
-				<height>96</height>
-				<font>L_Title</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$INFO[Container(9001).ListItem.Label]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>314</top>
-				<width>1080</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_HubValues1]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>362</top>
-				<width>860</width>
-				<height>76</height>
-				<font>L_Plot</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$INFO[Container(9001).ListItem.Property(about)]</label>
-			</control>
-		</control>
-		<control type="group">
-			<visible>Control.HasFocus(9002)</visible>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9002).ListItem.Property(art)]</texture>
-				<include content="L_FadeTime">
-					<param name="time" value="200" />
-				</include>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>204</top>
-				<width>1040</width>
-				<height>96</height>
-				<font>L_Title</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$INFO[Container(9002).ListItem.Label]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>314</top>
-				<width>1080</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_HubValues2]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>362</top>
-				<width>860</width>
-				<height>76</height>
-				<font>L_Plot</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$INFO[Container(9002).ListItem.Property(about)]</label>
-			</control>
-		</control>
-		<control type="group">
-			<visible>Control.HasFocus(9003)</visible>
-			<control type="image">
-				<left>1130</left>
-				<top>84</top>
-				<width>640</width>
-				<height>640</height>
-				<texture background="true" diffuse="lumen/settings/fade.png">$INFO[Container(9003).ListItem.Property(art)]</texture>
-				<include content="L_FadeTime">
-					<param name="time" value="200" />
-				</include>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>204</top>
-				<width>1040</width>
-				<height>96</height>
-				<font>L_Title</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$INFO[Container(9003).ListItem.Label]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>314</top>
-				<width>1080</width>
-				<height>40</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_HubValues3]</label>
-			</control>
-			<control type="label">
-				<left>40</left>
-				<top>362</top>
-				<width>860</width>
-				<height>76</height>
-				<font>L_Plot</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$INFO[Container(9003).ListItem.Property(about)]</label>
-			</control>
-		</control>
+		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HubLight</include>
+		<include condition="Skin.HasSetting(lumen_lite)">L_HubHeroesLite</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HubHeroes</include>
 		<control type="label">
 			<left>40</left>
 			<top>48</top>
@@ -248,6 +112,9 @@
 								<height>330</height>
 								<texture diffuse="lumen/mask_poster.png" colordiffuse="$VAR[L_HubPoster1]">$INFO[ListItem.Icon]</texture>
 							</control>
+							<include content="L_HubPosterOn" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="id" value="9001" />
+							</include>
 							<control type="label">
 								<left>34</left>
 								<top>280</top>
@@ -274,6 +141,7 @@
 							<icon>lumen/settings/general.png</icon>
 							<property name="key">general</property>
 							<property name="art">lumen/settings/general_art.png</property>
+							<property name="on">lumen/settings/general_on.png</property>
 							<property name="about">$LOCALIZE[31169]</property>
 							<onclick>SetProperty(lumen.settings,general,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -284,6 +152,7 @@
 							<icon>lumen/settings/home.png</icon>
 							<property name="key">home</property>
 							<property name="art">lumen/settings/home_art.png</property>
+							<property name="on">lumen/settings/home_on.png</property>
 							<property name="about">$LOCALIZE[31170]</property>
 							<onclick>SetProperty(lumen.settings,home,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -294,6 +163,7 @@
 							<icon>lumen/settings/appearance.png</icon>
 							<property name="key">appearance</property>
 							<property name="art">lumen/settings/appearance_art.png</property>
+							<property name="on">lumen/settings/appearance_on.png</property>
 							<property name="about">$LOCALIZE[31058]</property>
 							<onclick>SetProperty(lumen.settings,appearance,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -304,6 +174,7 @@
 							<icon>lumen/settings/playback.png</icon>
 							<property name="key">playback</property>
 							<property name="art">lumen/settings/playback_art.png</property>
+							<property name="on">lumen/settings/playback_on.png</property>
 							<property name="about">$LOCALIZE[31061]</property>
 							<onclick>SetProperty(lumen.settings,playback,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -314,6 +185,7 @@
 							<icon>lumen/settings/subtitles.png</icon>
 							<property name="key">subtitles</property>
 							<property name="art">lumen/settings/subtitles_art.png</property>
+							<property name="on">lumen/settings/subtitles_on.png</property>
 							<property name="about">$LOCALIZE[31063]</property>
 							<onclick>SetProperty(lumen.settings,subtitles,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -324,6 +196,7 @@
 							<icon>lumen/settings/downloads.png</icon>
 							<property name="key">downloads</property>
 							<property name="art">lumen/settings/downloads_art.png</property>
+							<property name="on">lumen/settings/downloads_on.png</property>
 							<property name="about">$LOCALIZE[31064]</property>
 							<onclick>SetProperty(lumen.settings,downloads,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
@@ -396,6 +269,9 @@
 								<height>330</height>
 								<texture diffuse="lumen/mask_poster.png" colordiffuse="$VAR[L_HubPoster2]">$INFO[ListItem.Icon]</texture>
 							</control>
+							<include content="L_HubPosterOn" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="id" value="9002" />
+							</include>
 							<control type="label">
 								<left>34</left>
 								<top>280</top>
@@ -422,6 +298,7 @@
 							<icon>lumen/settings/player.png</icon>
 							<property name="key">player</property>
 							<property name="art">lumen/settings/player_art.png</property>
+							<property name="on">lumen/settings/player_on.png</property>
 							<property name="about">$LOCALIZE[31066]</property>
 							<onclick>ActivateWindow(playersettings)</onclick>
 						</item>
@@ -430,6 +307,7 @@
 							<icon>lumen/settings/media.png</icon>
 							<property name="key">media</property>
 							<property name="art">lumen/settings/media_art.png</property>
+							<property name="on">lumen/settings/media_on.png</property>
 							<property name="about">$LOCALIZE[31067]</property>
 							<onclick>ActivateWindow(mediasettings)</onclick>
 						</item>
@@ -438,6 +316,7 @@
 							<icon>lumen/settings/interface.png</icon>
 							<property name="key">interface</property>
 							<property name="art">lumen/settings/interface_art.png</property>
+							<property name="on">lumen/settings/interface_on.png</property>
 							<property name="about">$LOCALIZE[31068]</property>
 							<onclick>ActivateWindow(interfacesettings)</onclick>
 						</item>
@@ -446,6 +325,7 @@
 							<icon>lumen/settings/system.png</icon>
 							<property name="key">system</property>
 							<property name="art">lumen/settings/system_art.png</property>
+							<property name="on">lumen/settings/system_on.png</property>
 							<property name="about">$LOCALIZE[31069]</property>
 							<onclick>ActivateWindow(systemsettings)</onclick>
 						</item>
@@ -454,6 +334,7 @@
 							<icon>lumen/settings/services.png</icon>
 							<property name="key">services</property>
 							<property name="art">lumen/settings/services_art.png</property>
+							<property name="on">lumen/settings/services_on.png</property>
 							<property name="about">$LOCALIZE[31070]</property>
 							<onclick>ActivateWindow(servicesettings)</onclick>
 						</item>
@@ -462,6 +343,7 @@
 							<icon>lumen/settings/tv.png</icon>
 							<property name="key">tv</property>
 							<property name="art">lumen/settings/tv_art.png</property>
+							<property name="on">lumen/settings/tv_on.png</property>
 							<property name="about">$LOCALIZE[31071]</property>
 							<onclick>ActivateWindow(pvrsettings)</onclick>
 						</item>
@@ -470,6 +352,7 @@
 							<icon>lumen/settings/games.png</icon>
 							<property name="key">games</property>
 							<property name="art">lumen/settings/games_art.png</property>
+							<property name="on">lumen/settings/games_on.png</property>
 							<property name="about">$LOCALIZE[31072]</property>
 							<onclick>ActivateWindow(gamesettings)</onclick>
 						</item>
@@ -533,6 +416,9 @@
 								<height>330</height>
 								<texture diffuse="lumen/mask_poster.png" colordiffuse="$VAR[L_HubPoster3]">$INFO[ListItem.Icon]</texture>
 							</control>
+							<include content="L_HubPosterOn" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="id" value="9003" />
+							</include>
 							<control type="label">
 								<left>34</left>
 								<top>280</top>
@@ -559,6 +445,7 @@
 							<icon>lumen/settings/addons.png</icon>
 							<property name="key">addons</property>
 							<property name="art">lumen/settings/addons_art.png</property>
+							<property name="on">lumen/settings/addons_on.png</property>
 							<property name="about">$LOCALIZE[31073]</property>
 							<onclick>ActivateWindow(addonbrowser,addons://)</onclick>
 							<onclick>SetFocus(9510)</onclick>
@@ -568,6 +455,7 @@
 							<icon>lumen/settings/files.png</icon>
 							<property name="key">files</property>
 							<property name="art">lumen/settings/files_art.png</property>
+							<property name="on">lumen/settings/files_on.png</property>
 							<property name="about">$LOCALIZE[31074]</property>
 							<onclick>ActivateWindow(filemanager)</onclick>
 						</item>
@@ -576,6 +464,7 @@
 							<icon>lumen/settings/profiles.png</icon>
 							<property name="key">profiles</property>
 							<property name="art">lumen/settings/profiles_art.png</property>
+							<property name="on">lumen/settings/profiles_on.png</property>
 							<property name="about">$LOCALIZE[31075]</property>
 							<onclick>ActivateWindow(profiles)</onclick>
 						</item>
@@ -584,6 +473,7 @@
 							<icon>lumen/settings/sysinfo.png</icon>
 							<property name="key">sysinfo</property>
 							<property name="art">lumen/settings/sysinfo_art.png</property>
+							<property name="on">lumen/settings/sysinfo_on.png</property>
 							<property name="about">$LOCALIZE[31076]</property>
 							<onclick>ActivateWindow(systeminfo)</onclick>
 						</item>
@@ -592,6 +482,7 @@
 							<icon>lumen/settings/eventlog.png</icon>
 							<property name="key">eventlog</property>
 							<property name="art">lumen/settings/eventlog_art.png</property>
+							<property name="on">lumen/settings/eventlog_on.png</property>
 							<property name="about">$LOCALIZE[31077]</property>
 							<onclick>ActivateWindow(eventlog)</onclick>
 							<visible>System.GetBool(eventlog.enabled)</visible>
@@ -599,10 +490,20 @@
 					</content>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
-		<include content="L_GlidePosters">
-			<param name="top" value="560" />
-			<param name="shown" value="Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)" />
-		</include>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_GlidePosters">
+				<param name="top" value="560" />
+				<param name="shown" value="Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)" />
+			</include>
+		</control>
 	</controls>
 </window>

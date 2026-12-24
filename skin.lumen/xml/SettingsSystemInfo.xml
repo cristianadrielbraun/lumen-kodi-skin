@@ -3,21 +3,21 @@
 <window>
 	<defaultcontrol always="true">95</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,system_values)</onload>
-	<include>L_PageOpen</include>
+	<include content="L_SettingsOpen">
+		<param name="other" value="![Window.Previous(settings)]" />
+	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
-			<texture>lumen/glow_page.png</texture>
-		</control>
+		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LightSysinfo</include>
 		<control type="image">
 			<left>1250</left>
 			<top>60</top>
 			<width>640</width>
 			<height>640</height>
 			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/sysinfo_art.png</texture>
+			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>40</left>
@@ -53,6 +53,10 @@
 			<selectedcolor>lumen_text</selectedcolor>
 			<aligny>center</aligny>
 			<label>$VAR[L_SysTitle]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="textbox">
 			<left>1340</left>
@@ -62,11 +66,21 @@
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<label>[COLOR CCFFFFFF]$VAR[L_SysLine][/COLOR]$INFO[Window(Home).Property(lumen.sys.says),[CR]]</label>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
-		<include content="L_TabBar">
-			<param name="of" value="9000" />
-			<param name="lit" value="!Control.HasFocus(60)" />
-		</include>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_TabBar">
+				<param name="of" value="9000" />
+				<param name="lit" value="!Control.HasFocus(60)" />
+			</include>
+		</control>
 		<control type="grouplist" id="9000">
 			<left>40</left>
 			<top>232</top>
@@ -217,6 +231,10 @@
 				<alttexturenofocus />
 				<label>$LOCALIZE[12396]</label>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>false</visible>
@@ -340,6 +358,10 @@
 				<selectedcolor>lumen_text</selectedcolor>
 				<aligny>center</aligny>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group" id="104">
 			<left>40</left>
@@ -664,6 +686,10 @@
 					<info>System.Memory(used)</info>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(95)</visible>
@@ -947,6 +973,10 @@
 					</control>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="panel">
 			<left>40</left>
@@ -1094,6 +1124,10 @@
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.6.name))</visible>
 				</item>
 			</content>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(96)</visible>
@@ -1311,6 +1345,10 @@
 					</control>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(97)</visible>
@@ -1484,6 +1522,10 @@
 					</control>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(98) + !String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
@@ -1734,6 +1776,10 @@
 					</control>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(99)</visible>
@@ -2009,6 +2055,10 @@
 					</control>
 				</control>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="grouplist">
 			<left>40</left>
@@ -2124,6 +2174,10 @@
 				<aligny>center</aligny>
 				<label>$INFO[Control.GetLabel(13)]</label>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="textbox" id="30">
 			<left>40</left>
@@ -2133,6 +2187,10 @@
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<pagecontrol>60</pagecontrol>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group">
 			<visible>Control.IsVisible(30)</visible>
@@ -2149,6 +2207,10 @@
 				<onup>9000</onup>
 				<onleft>9000</onleft>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 		<control type="group" id="102">
 			<left>40</left>
@@ -2175,6 +2237,10 @@
 				<textcolor>lumen_text_dim</textcolor>
 				<label>$LOCALIZE[12397]</label>
 			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 		</control>
 	</controls>
 </window>
