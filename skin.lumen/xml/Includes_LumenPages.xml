@@ -14,6 +14,345 @@
 		<value condition="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()">lumen_text</value>
 		<value>lumen_focus_text</value>
 	</variable>
+	<include name="L_TabStays">
+		<animation type="Hidden">
+			<effect type="fade" start="100" end="100" time="200" />
+		</animation>
+	</include>
+	<include name="L_TabTravel5">
+		<param name="of" />
+		<param name="lit" />
+		<param name="shown" />
+		<param name="at1" default="false" />
+		<param name="at2" default="false" />
+		<param name="at3" default="false" />
+		<param name="at4" default="false" />
+		<param name="at5" default="false" />
+		<param name="at6" default="false" />
+		<param name="at7" default="false" />
+		<param name="at8" default="false" />
+		<definition>
+			<control type="group">
+				<left>40</left>
+				<top>232</top>
+				<width>1240</width>
+				<height>64</height>
+				<visible>$PARAM[shown]</visible>
+				<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+					<effect type="fade" start="100" end="0" time="1" delay="220" />
+				</animation>
+				<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="1" delay="220" />
+				</animation>
+				<control type="group">
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]]" />
+						<param name="by" value="0,86" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at1]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at2]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at3]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at4]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at5]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at6]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at7]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at8]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<control type="group">
+						<include content="L_TabGlide5">
+							<param name="of" value="$PARAM[of]" />
+							<param name="held" value="[$PARAM[lit]]" />
+						</include>
+						<control type="group">
+							<left>31</left>
+							<top>0</top>
+							<width>186</width>
+							<height>64</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>186</width>
+								<height>64</height>
+								<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+								<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+									<effect type="zoom" start="100" end="633.3333,118.7500" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+								<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+									<effect type="zoom" start="633.3333,118.7500" end="100" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+							</control>
+						</control>
+						<control type="group">
+							<left>0</left>
+							<top>31</top>
+							<width>248</width>
+							<height>2</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>248</width>
+								<height>2</height>
+								<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+								<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+									<effect type="zoom" start="100" end="500.0000,700.0000" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+								<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+									<effect type="zoom" start="500.0000,700.0000" end="100" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+							</control>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="0,12" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+						<control type="image">
+							<left>184</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="992,0" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+						<control type="image">
+							<left>184</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="992,0" />
+								<param name="time" value="180" />
+							</include>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="0,12" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_TabTravel4">
+		<param name="of" />
+		<param name="lit" />
+		<param name="shown" />
+		<param name="at1" default="false" />
+		<param name="at2" default="false" />
+		<param name="at3" default="false" />
+		<param name="at4" default="false" />
+		<param name="at5" default="false" />
+		<param name="at6" default="false" />
+		<param name="at7" default="false" />
+		<param name="at8" default="false" />
+		<definition>
+			<control type="group">
+				<left>40</left>
+				<top>232</top>
+				<width>1240</width>
+				<height>64</height>
+				<visible>$PARAM[shown]</visible>
+				<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+					<effect type="fade" start="100" end="0" time="1" delay="220" />
+				</animation>
+				<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="1" delay="220" />
+				</animation>
+				<control type="group">
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]]" />
+						<param name="by" value="0,86" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at1]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at2]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at3]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at4]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at5]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at6]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at7]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="![$PARAM[lit]] + [$PARAM[at8]]" />
+						<param name="by" value="0,80" />
+						<param name="time" value="180" />
+					</include>
+					<control type="group">
+						<include content="L_TabGlide4">
+							<param name="of" value="$PARAM[of]" />
+							<param name="held" value="[$PARAM[lit]]" />
+						</include>
+						<control type="group">
+							<left>31</left>
+							<top>0</top>
+							<width>248</width>
+							<height>64</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>248</width>
+								<height>64</height>
+								<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+								<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+									<effect type="zoom" start="100" end="475.0000,118.7500" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+								<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+									<effect type="zoom" start="475.0000,118.7500" end="100" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+							</control>
+						</control>
+						<control type="group">
+							<left>0</left>
+							<top>31</top>
+							<width>310</width>
+							<height>2</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>310</width>
+								<height>2</height>
+								<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+								<animation type="Conditional" condition="![$PARAM[lit]]" reversible="false">
+									<effect type="zoom" start="100" end="400.0000,700.0000" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+								<animation type="Conditional" condition="$PARAM[lit]" reversible="false">
+									<effect type="zoom" start="400.0000,700.0000" end="100" time="180" center="0,0" tween="cubic" easing="out" />
+								</animation>
+							</control>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="0,12" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+						<control type="image">
+							<left>246</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="930,0" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+						<control type="image">
+							<left>246</left>
+							<top>0</top>
+							<width>64</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="930,0" />
+								<param name="time" value="180" />
+							</include>
+							<include content="L_GlideStep">
+								<param name="at" value="![$PARAM[lit]]" />
+								<param name="by" value="0,12" />
+								<param name="time" value="180" />
+							</include>
+						</control>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
 	<include name="L_TabGlide5">
 		<include content="L_GlideStep">
 			<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
@@ -135,14 +474,18 @@
 			<control type="image">
 				<width>248</width>
 				<height>64</height>
-				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-				<visible>$PARAM[lit]</visible>
+				<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
+				<visible>![$PARAM[lit]]</visible>
+				<include condition="$PARAM[travels] + !Skin.HasSetting(lumen_lite)">L_TabStays</include>
 			</control>
 			<control type="image">
 				<width>248</width>
 				<height>64</height>
-				<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
-				<visible>![$PARAM[lit]]</visible>
+				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+				<visible>$PARAM[lit]</visible>
+				<include content="L_AfterTravel" condition="$PARAM[travels] + !Skin.HasSetting(lumen_lite)">
+					<param name="when" value="$PARAM[lit]" />
+				</include>
 			</control>
 		</control>
 	</include>
@@ -183,14 +526,18 @@
 			<control type="image">
 				<width>310</width>
 				<height>64</height>
-				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-				<visible>$PARAM[lit]</visible>
+				<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
+				<visible>![$PARAM[lit]]</visible>
+				<include condition="$PARAM[travels] + !Skin.HasSetting(lumen_lite)">L_TabStays</include>
 			</control>
 			<control type="image">
 				<width>310</width>
 				<height>64</height>
-				<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
-				<visible>![$PARAM[lit]]</visible>
+				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+				<visible>$PARAM[lit]</visible>
+				<include content="L_AfterTravel" condition="$PARAM[travels] + !Skin.HasSetting(lumen_lite)">
+					<param name="when" value="$PARAM[lit]" />
+				</include>
 			</control>
 		</control>
 	</include>
@@ -199,6 +546,7 @@
 		<param name="lit" default="true" />
 		<param name="held" default="true" />
 		<param name="wide" default="false" />
+		<param name="travels" default="false" />
 		<definition>
 			<control type="group">
 				<left>40</left>
@@ -209,11 +557,13 @@
 					<param name="of" value="$PARAM[of]" />
 					<param name="lit" value="$PARAM[lit]" />
 					<param name="held" value="$PARAM[held]" />
+					<param name="travels" value="$PARAM[travels]" />
 				</include>
 				<include content="L_TabBar4" condition="$PARAM[wide] | !String.StartsWith(System.Language,English)">
 					<param name="of" value="$PARAM[of]" />
 					<param name="lit" value="$PARAM[lit]" />
 					<param name="held" value="$PARAM[held]" />
+					<param name="travels" value="$PARAM[travels]" />
 				</include>
 				<control type="image">
 					<left>-40</left>

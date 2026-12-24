@@ -75,6 +75,45 @@
 			<include content="L_TabBar">
 				<param name="of" value="3" />
 				<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+				<param name="travels" value="true" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_TabTravel5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
+				<param name="of" value="3" />
+				<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+				<param name="shown" value="[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] | [ControlGroup(5).HasFocus()]" />
+				<param name="at1" value="Integer.IsGreater(Container(5).Position,0) | [Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)]" />
+				<param name="at2" value="Integer.IsGreater(Container(5).Position,1)" />
+				<param name="at3" value="Integer.IsGreater(Container(5).Position,2)" />
+				<param name="at4" value="Integer.IsGreater(Container(5).Position,3)" />
+				<param name="at5" value="Integer.IsGreater(Container(5).Position,4)" />
+				<param name="at6" value="Integer.IsGreater(Container(5).Position,5)" />
+				<param name="at7" value="Integer.IsGreater(Container(5).Position,6)" />
+				<param name="at8" value="Integer.IsGreater(Container(5).Position,7)" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_TabTravel4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
+				<param name="of" value="3" />
+				<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+				<param name="shown" value="[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] | [ControlGroup(5).HasFocus()]" />
+				<param name="at1" value="Integer.IsGreater(Container(5).Position,0) | [Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)]" />
+				<param name="at2" value="Integer.IsGreater(Container(5).Position,1)" />
+				<param name="at3" value="Integer.IsGreater(Container(5).Position,2)" />
+				<param name="at4" value="Integer.IsGreater(Container(5).Position,3)" />
+				<param name="at5" value="Integer.IsGreater(Container(5).Position,4)" />
+				<param name="at6" value="Integer.IsGreater(Container(5).Position,5)" />
+				<param name="at7" value="Integer.IsGreater(Container(5).Position,6)" />
+				<param name="at8" value="Integer.IsGreater(Container(5).Position,7)" />
 			</include>
 		</control>
 		<control type="grouplist" id="3">
@@ -107,6 +146,8 @@
 			<param name="colour" value="lumen_focus" />
 			<param name="border" value="32" />
 			<param name="shown" value="ControlGroup(5).HasFocus()" />
+			<param name="waits" value="true" />
+			<param name="comes" value="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()" />
 		</include>
 		<control type="grouplist" id="5">
 			<left>40</left>

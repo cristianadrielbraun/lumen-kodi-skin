@@ -90,15 +90,18 @@ def effect(kind, start, end, time, **more):
 ROW_LIGHT = ('lumen/list_pill.png', 'lumen_focus', '32')
 
 
-def row_light(of, x, y, w, h, *steps, shown, first='false', look=ROW_LIGHT):
+def row_light(of, x, y, w, h, *steps, shown, first='false', look=ROW_LIGHT, comes=None):
 	"""The light of the row that has the focus, one for the whole list and under it: it glides from row to row as the ring does over cards
 	(L_GlideStep: the same time and easing), and the rows scroll over it. Not in Lite, where each row lights up by itself
 	(L_RowLit, L_RowFocus). steps: (what counts the rows or columns, from one to the next). first: a condition that says 'not in the
-	first place' sooner than Kodi's count does."""
+	first place' sooner than Kodi's count does. comes: a condition, true from when the light comes from the tabs over the rows; another one is
+	seen on the way (build_pages.py: travel), and this one once that is over."""
 	texture, colour, border = look
 	params = dict(of=of, left=x, top=y, w=w, h=h, at=steps[0][0], by=steps[0][1], first=first, texture=texture, colour=colour, border=border, shown=shown)
 	if len(steps) > 1:
 		params.update(wall='true', right=steps[1][1])
+	if comes:
+		params.update(waits='true', comes=comes)
 	return use_if('!' + LITE, 'L_RowLight', **params)
 
 
@@ -175,12 +178,12 @@ def rows_light(c, beside):
 		k.children = [E('include', 'L_RowFocus') if getattr(f, 'tag', None) == 'texturefocus' else f for f in k.children]
 	h, of = heights.pop(), c.attrs['id']
 	return row_light(of, int(child(c, 'left') or 0), int(child(c, 'top') or 0), int(child(c, 'width')), h, ('Position', '0,%d' % (h + int(child(c, 'itemgap') or 0))),
-	                 shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'))
+	                 shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'), comes=getattr(c, 'comes', None))
 
 
-def copies(grouplist, *templates, first='false'):
+def copies(grouplist, *templates, first='false', comes=None):
 	"""A grouplist that Kodi fills with copies of the controls with these ids, which are next to it (rows_light)."""
-	grouplist.templates, grouplist.first = templates, first
+	grouplist.templates, grouplist.first, grouplist.comes = templates, first, comes
 	return grouplist
 
 
@@ -267,8 +270,10 @@ def components():
 	                 *[step(n, '$PARAM[at]', '$PARAM[by]', '' if n else ' | [$PARAM[first]]') for n in range(places)],
 	                 control('group', E('include', E('param', name='of', value='$PARAM[of]'), E('param', name='right', value='$PARAM[right]'), content='L_RowLightAcross', condition='$PARAM[wall]'),
 	                         # hidden by itself, not with its group: that goes on following the rows, and is in its place once they have the focus
-	                         image(0, 0, '$PARAM[w]', '$PARAM[h]', '$PARAM[texture]', '$PARAM[colour]', '$PARAM[border]', '$PARAM[shown]'))),
-	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'right': '0,0'}))
+	                         control('image', *box(0, 0, '$PARAM[w]', '$PARAM[h]'), E('texture', '$PARAM[texture]', border='$PARAM[border]', colordiffuse='$PARAM[colour]'), vis('$PARAM[shown]'),
+	                                 E('include', E('param', name='when', value='$PARAM[comes]'), content='L_AfterTravel', condition='$PARAM[waits]')))),
+	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'right': '0,0', 'waits': 'false', 'comes': 'true'}))
+	c.append(include('L_AfterTravel', E('animation', 'Conditional', effect='fade', start='0', end='100', delay='180', time='1', reversible='false', condition='$PARAM[when]'), params={'when': 'true'}))
 	c.append(include('L_RowLightAcross', *[step(n, 'Column', '$PARAM[right]') for n in range(across)], params={'of': '0', 'right': '0,0'}))
 	c.append(include('L_RowLit', image('$PARAM[left]', '$PARAM[top]', '$PARAM[w]', '$PARAM[h]', '$PARAM[texture]', '$PARAM[colour]', '$PARAM[border]', 'Control.HasFocus($PARAM[of])'),
 	                 params={k: '0' for k in ('left', 'top', 'w', 'h', 'texture', 'colour', 'border', 'of')}))

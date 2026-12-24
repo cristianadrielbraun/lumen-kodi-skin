@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
-from build_dialogs import (E, write, control, box, include, item_icon, use, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, write, control, box, include, item_icon, use, use_if, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, rows, column,
                            column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
@@ -88,6 +88,7 @@ SECTIONS = {'systemsettings': 'system', 'servicesettings': 'services', 'pvrsetti
 IN_ROWS = 'ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()'
 # not ControlGroup(3).HasFocus(): Kodi gives the current category's button the focus too, so that is always true
 IN_TABS = '![%s]' % IN_ROWS
+KODI_ROWS = ('ControlGroup(5).HasFocus()', lambda n: 'Integer.IsGreater(Container(5).Position,%d)' % (n - 1) + (' | [%s]' % UNDER_TITLE if n == 1 else ''))  # for tab_line
 
 
 def category_vars():
@@ -433,6 +434,7 @@ HELP_Y = 512  # where that starts: under the section's drawing, which is gone by
 BESIDE_ICON = 88  # there, the focused item's icon (beside_one)
 
 
+ROWS_SEEN = 9
 TAB_PLACES = {5: ROWS_W // 5, 4: ROWS_W // 4}  # the tabs' bar: how many places, and how wide each is
 ENGLISH = 'String.StartsWith(System.Language,English)'
 
@@ -460,15 +462,37 @@ def tab_includes():
 			pill_(places * w, 'FF1E1E23', vis('Integer.IsGreater(%s,%d)' % (count, places - 1))),
 			control('group', *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'held')], content='L_TabGlide%d%s' % (places, lite), condition=on)
 			                   for lite, on in (('', '!' + LITE), ('Lite', LITE))],
-			        pill_(w, 'lumen_focus', vis('$PARAM[lit]')), pill_(w, 'FF55555C', vis('![$PARAM[lit]]'))))
+			        # the grey one under the light, until that has come back from the rows
+			        pill_(w, 'FF55555C', vis('![$PARAM[lit]]'), E('include', 'L_TabStays', condition='$PARAM[travels] + !' + LITE)),
+			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE))))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
-	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held')]
-	return [*[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES],
+	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels')]
+
+	def travel_(places):
+		"""The light on its way between a tab and a row, as wide as either: its corners, which only slide, and what is between them, which
+		stretches. It is where the tab's or the row's own light is all the time, and seen for as long as the way takes, and a little more."""
+		w, corner = TAB_PLACES[places], lambda x, y, *more: control('image', *box(x, y, 64, 64), E('texture', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus'), *more)
+		rows = '![$PARAM[lit]]'
+		step = lambda by, at=rows: use('L_GlideStep', at=at, by=by, time='180')
+		wider, higher = step('%d,0' % (ROWS_W - w)), step('0,%d' % (ROW - PILL_H))
+
+		def between(x, y, w_, h, to_w, to_h):
+			end = '%.4f,%.4f' % (100 * to_w / w_, 100 * to_h / h)
+			return control('group', *box(x, y, w_, h), control('image', *box(0, 0, w_, h), E('texture', 'lumen/white.png', colordiffuse='lumen_focus'), *[
+				anim('Conditional', effect('zoom', a, b, '180', center='0,0', tween='cubic', easing='out'), reversible='false', condition=when) for a, b, when in (('100', end, rows), (end, '100', '$PARAM[lit]'))]))
+		return include('L_TabTravel%d' % places, control('group', *box(40, PILLS_Y, ROWS_W, PILL_H), vis('$PARAM[shown]'),
+			*[anim('Conditional', effect('fade', '100', '0', '1', delay='220'), reversible='false', condition=when) for when in ('$PARAM[lit]', rows)],
+			control('group', step('0,%d' % (ROWS_Y - PILLS_Y)), *[step('0,%d' % SETTINGS_ROW, '%s + [$PARAM[at%d]]' % (rows, n)) for n in range(1, ROWS_SEEN)],
+			        control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='[$PARAM[lit]]'),
+			                between(31, 0, w - 62, PILL_H, ROWS_W - 62, ROW), between(0, 31, w, PILL_H - 62, ROWS_W, ROW - 62),
+			                corner(0, 0), corner(0, 0, higher), corner(w - 64, 0, wider), corner(w - 64, 0, wider, higher)))),
+			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}})
+	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES],
 	        include('L_TabBar', control('group', *box(40, PILLS_Y, ROWS_W, PILL_H),
 	                                    E('include', *of, content='L_TabBar5', condition='!$PARAM[wide] + ' + ENGLISH),
 	                                    E('include', *of, content='L_TabBar4', condition='$PARAM[wide] | !' + ENGLISH),
 	                                    arrow(-40, 'left', 'HasPrevious'), arrow(ROWS_W + 2, 'right', 'HasNext')),
-	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false'}),
+	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false', 'travels': 'false'}),
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
@@ -481,10 +505,17 @@ def tab(id, *more, focused='lumen_focus_text', wide=False):
 	               E('textoffsetx', 5), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
 
 
-def tab_line(id, down, lit, *tabs, held=None, wide=False, left=()):
+def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None):
 	"""The tabs and their bar. lit: a condition, while the focus is in them, not in the rows. held: one for the pill to leave the first tab at all.
-	left: what down does, when it isn't just going to a control (down)."""
-	return [use('L_TabBar', of=str(id), lit=lit, **({'held': held} if held else {}), **({'wide': 'true'} if wide else {})),
+	left: what down does, when it isn't just going to a control (down). rows: when what is under them is rows that light up, (a condition,
+	while they have the focus; a function that gives one for 'the n-th in sight, from 0, or a later one, has the light'): the light then goes from the tab
+	to the row and back, as if it were one."""
+	travel = []
+	if rows:
+		has, reached = rows
+		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)})
+		travel = [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
+	return [use('L_TabBar', of=str(id), lit=lit, **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {})), *travel,
 	        control('grouplist', *box(40, PILLS_Y, ROWS_W, PILL_H), E('orientation', 'horizontal'), E('itemgap', 0),
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
 
@@ -544,9 +575,9 @@ def settings_category():
 	           *art_above('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
 	           help_beside(id=6, lines=13),
-	           *tab_line(3, 5, IN_TABS),
+	           *tab_line(3, 5, IN_TABS, rows=KODI_ROWS),
 	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
-	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE),
+	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS),
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))),
 	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
@@ -1276,9 +1307,9 @@ def dialog_addon_settings():
 	                   E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6),
 	           control('label', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
 	                   E('label', '$LOCALIZE[31108]'), vis('String.IsEmpty(Control.GetLabel(6))')),
-	           *tab_line(3, 5, IN_TABS),
+	           *tab_line(3, 5, IN_TABS, rows=KODI_ROWS),
 	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5),
-	                  *SETTING_ROWS, first=UNDER_TITLE),
+	                  *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS),
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           row(9002, 900, (20, 30), E('onup', 3), E('ondown', 9001)), row(9001, 976, (28, 29), E('onup', 9002), E('ondown', 3)),
 	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)),

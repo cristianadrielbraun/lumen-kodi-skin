@@ -570,12 +570,21 @@ def look(x, y, w_, h):
                    control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
 
 
+IN_TABS = 'ControlGroup(9000).HasFocus()'
+
+
+def reached(n):
+    """For tab_line: the n-th row in sight, or a later one, has the light, in whichever tab's rows are there."""
+    return ' | '.join('[Control.IsVisible(%d) + Integer.IsGreater(Container(%d).Position,%d)]' % (group_id(pos), group_id(pos), n - 1)
+                      for pos, (_, _, _, items) in enumerate(TABS) if len(items) > n) or 'false'
+
+
 put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
     *arrives(FROM_HUB, look(BESIDE_X, PILLS_Y, BESIDE_W, 248)),  # it ends where the other tabs' drawing does
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     page_title('$VAR[LumenPosterName]'),
-    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *tab_line(9000, 10000, 'ControlGroup(9000).HasFocus()', wide=True, *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
+    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *tab_line(9000, 10000, IN_TABS, wide=True, rows=('ControlGroup(10000).HasFocus()', reached), *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
                                                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), wide=True)
                                                                       for n, (key, name, _, _) in enumerate(TABS)])))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
@@ -588,7 +597,7 @@ L.extend(arrives(FROM_HUB, E('control', type='group'))[0].children[0].lines(3))
 helps = []
 for pos, (_, name, _, items) in enumerate(TABS):
     gid = group_id(pos)
-    L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid).lines(3))
+    L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid, comes='![%s]' % IN_TABS).lines(3))
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)

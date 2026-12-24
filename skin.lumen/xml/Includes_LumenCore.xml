@@ -164,6 +164,8 @@
 		<param name="first" default="false" />
 		<param name="wall" default="false" />
 		<param name="right" default="0,0" />
+		<param name="waits" default="false" />
+		<param name="comes" default="true" />
 		<definition>
 			<control type="group">
 				<left>$PARAM[left]</left>
@@ -236,9 +238,18 @@
 						<height>$PARAM[h]</height>
 						<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
 						<visible>$PARAM[shown]</visible>
+						<include content="L_AfterTravel" condition="$PARAM[waits]">
+							<param name="when" value="$PARAM[comes]" />
+						</include>
 					</control>
 				</control>
 			</control>
+		</definition>
+	</include>
+	<include name="L_AfterTravel">
+		<param name="when" default="true" />
+		<definition>
+			<animation effect="fade" start="0" end="100" delay="180" time="1" reversible="false" condition="$PARAM[when]">Conditional</animation>
 		</definition>
 	</include>
 	<include name="L_RowLightAcross">

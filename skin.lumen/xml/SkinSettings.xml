@@ -822,6 +822,26 @@
 				<param name="of" value="9000" />
 				<param name="lit" value="ControlGroup(9000).HasFocus()" />
 				<param name="wide" value="true" />
+				<param name="travels" value="true" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_TabTravel4" condition="!Skin.HasSetting(lumen_lite) + true">
+				<param name="of" value="9000" />
+				<param name="lit" value="ControlGroup(9000).HasFocus()" />
+				<param name="shown" value="[ControlGroup(9000).HasFocus()] | [ControlGroup(10000).HasFocus()]" />
+				<param name="at1" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,0)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,0)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,0)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,0)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,0)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,0)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,0)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,0)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,0)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,0)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,0)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,0)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,0)]" />
+				<param name="at2" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,1)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,1)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,1)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,1)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,1)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,1)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,1)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,1)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,1)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,1)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,1)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,1)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,1)]" />
+				<param name="at3" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,2)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,2)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,2)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,2)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,2)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,2)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,2)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,2)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,2)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,2)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,2)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,2)]" />
+				<param name="at4" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,3)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,3)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,3)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,3)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,3)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,3)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,3)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,3)]" />
+				<param name="at5" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,4)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,4)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,4)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,4)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,4)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,4)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,4)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,4)]" />
+				<param name="at6" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,5)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,5)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,5)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,5)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,5)]" />
+				<param name="at7" value="[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,6)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,6)]" />
+				<param name="at8" value="[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,7)]" />
 			</include>
 		</control>
 		<control type="grouplist" id="9000">
@@ -1322,6 +1342,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(600).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="600">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
@@ -1386,6 +1408,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(610).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="610">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>619</pagecontrol>
@@ -1431,6 +1455,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(620).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="620">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>629</pagecontrol>
@@ -1466,6 +1492,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(630).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="630">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>639</pagecontrol>
@@ -1528,6 +1556,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(640).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="640">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>649</pagecontrol>
@@ -1566,6 +1596,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(650).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="650">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>659</pagecontrol>
@@ -1630,6 +1662,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(660).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="660">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>669</pagecontrol>
@@ -1690,6 +1724,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(670).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="670">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>679</pagecontrol>
@@ -1774,6 +1810,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(680).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="680">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>689</pagecontrol>
@@ -1833,6 +1871,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(690).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="690">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>699</pagecontrol>
@@ -1880,6 +1920,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(700).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="700">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
@@ -1924,6 +1966,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(710).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="710">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
@@ -1993,6 +2037,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(720).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="720">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
@@ -2061,6 +2107,8 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(730).HasFocus()" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<control type="grouplist" id="730">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
