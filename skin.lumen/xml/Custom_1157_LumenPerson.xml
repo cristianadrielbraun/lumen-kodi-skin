@@ -131,6 +131,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<include content="L_PosterLayouts"><param name="id" value="1171" /></include>
 				<content target="videos">$VAR[L_Call]action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</content>
 			</control>
+			<include content="L_GlidePosters"><param name="top" value="640" /><param name="shown" value="Control.HasFocus(1171) + $EXP[L_PersonCards]" /></include>
 			<!-- the focused title: name (year)  ·  their role in it -->
 			<control type="label">
 				<left>40</left>

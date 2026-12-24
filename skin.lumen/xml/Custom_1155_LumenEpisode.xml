@@ -310,100 +310,10 @@ the person page, Custom_1157).
 			<onclick condition="Container(1192).ListItem.Property(person) + !Window.IsActive(1150) + !Window.IsActive(1153)">$VAR[L_Run]action=nav_push&amp;page=1155&amp;base=10000&amp;focus=1192&amp;pos=$INFO[Container(1192).CurrentItem])</onclick>
 			<include content="L_PersonOpen"><param name="id" value="1192" /><param name="dialog" value="true" /></include>
 			<onclick condition="!Container(1192).ListItem.Property(person)">SetFocus(1190)</onclick>
-			<itemlayout width="176" height="344">
-				<control type="group">
-					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
-					<control type="group">
-					<top>24</top>
-					<control type="image">
-						<left>20</left>
-						<width>150</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-					</control>
-					<control type="image">
-						<left>20</left>
-						<width>150</width>
-						<height>225</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
-					</control>
-					<control type="label">
-						<left>20</left>
-						<top>236</top>
-						<width>150</width>
-						<height>30</height>
-						<font>L_Small</font>
-						<textcolor>CCFFFFFF</textcolor>
-						<label>$INFO[ListItem.Label]</label>
-					</control>
-					<control type="label">
-						<left>20</left>
-						<top>266</top>
-						<width>150</width>
-						<height>30</height>
-						<font>L_Small</font>
-						<textcolor>80FFFFFF</textcolor>
-						<label>$INFO[ListItem.Property(label2)]</label>
-					</control>
-					</control>
-				</control>
-			</itemlayout>
-			<focusedlayout width="176" height="344">
-				<control type="group">
-					<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
-					<control type="group">
-					<top>24</top>
-					<control type="group">
-						<animation effect="zoom" start="100" end="106" center="95,112" time="180" tween="cubic" easing="out" reversible="false">Focus</animation>  <!-- not Conditional: see L_CardFocusOn -->
-						<animation effect="zoom" start="106" end="100" center="95,112" time="180" tween="cubic" easing="out" condition="!Control.HasFocus(1192)">Unfocus</animation>
-						<control type="image">
-							<left>20</left>
-							<width>150</width>
-							<height>225</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<width>150</width>
-							<height>225</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
-						</control>
-						<control type="image">
-							<left>14</left>
-							<top>-6</top>
-							<width>162</width>
-							<height>237</height>
-							<texture>lumen/ring_poster.png</texture>
-							<visible>Control.HasFocus(1192)</visible>
-						</control>
-					</control>
-					<control type="label">
-						<left>20</left>
-						<top>242</top>
-						<width>150</width>
-						<height>30</height>
-						<font>L_Small</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<scroll>true</scroll>
-						<label>$INFO[ListItem.Label]</label>
-					</control>
-					<control type="label">
-						<left>20</left>
-						<top>272</top>
-						<width>150</width>
-						<height>30</height>
-						<font>L_Small</font>
-						<textcolor>B3FFFFFF</textcolor>
-						<scroll>true</scroll>
-						<label>$INFO[ListItem.Property(label2)]</label>
-					</control>
-					</control>
-				</control>
-			</focusedlayout>
+			<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include>
 			<content target="videos">$VAR[L_Call]action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 		</control>
+		<include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1192) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include>
 		</control>
 	</controls>
 </window>

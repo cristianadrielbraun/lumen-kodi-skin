@@ -39,6 +39,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 				<param name="shown" value="true" />
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
+			<include content="L_GlidePosters"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
 		</control>
 		</control>
 	</controls>

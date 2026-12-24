@@ -515,17 +515,20 @@
 		<animation effect="zoom" start="$PARAM[zoom]" end="100" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_no_zoom)">Unfocus</animation>
 	</include>
 
-	<!-- Glide: one ring for a whole page (Home, the settings posters), over its rows, not one in each card. It slides to the card that
+	<!-- Glide: one ring for a whole page (Home, the settings posters, the info pages, the full list), over its rows, not one in each card. It slides to the card that
 	     gets the focus while that one grows and the one left shrinks, so there can never be two; the rows scroll under it.
 	     Where it is: Container.Position(n), without a number: the list with the focus, whichever it is. Only this yes or no
 	     answers that way in a page that isn't a media window (GUIControlsGUIInfo.cpp), not Position as a number: hence "n or more"
-	     as a list of them. A row shows seven posters at most. -->
-	<expression name="L_At1">Container.Position(1) | Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6)</expression>
-	<expression name="L_At2">Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6)</expression>
-	<expression name="L_At3">Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6)</expression>
-	<expression name="L_At4">Container.Position(4) | Container.Position(5) | Container.Position(6)</expression>
-	<expression name="L_At5">Container.Position(5) | Container.Position(6)</expression>
-	<expression name="L_At6">Container.Position(6)</expression>
+	     as a list of them. A row shows seven posters at most, or ten people. -->
+	<expression name="L_At1">Container.Position(1) | Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At2">Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At3">Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At4">Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At5">Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At6">Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At7">Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At8">Container.Position(8) | Container.Position(9)</expression>
+	<expression name="L_At9">Container.Position(9)</expression>
 	<!-- one card further, once the position is $PARAM[at] or more. A step for each card, all added up, so moving fast just adds steps.
 	     Two animations: Kodi plays one backwards on the way back, and it would start slowly there -->
 	<include name="L_GlideStep">
@@ -540,9 +543,16 @@
 		<include content="L_GlideStep"><param name="at" value="$EXP[L_At5]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
 		<include content="L_GlideStep"><param name="at" value="$EXP[L_At6]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
 	</include>
+	<include name="L_GlideStepsTen">
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At7]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At8]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At9]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
+	</include>
 	<!-- $PARAM[left], $PARAM[top]: where the rows' list is once its row has the focus; pitch: from one card to the next; w, h, texture,
-	     zoom, center: the ring's and the card's, as L_FocusRing and L_CardFocus in a card. Lite: at once, and no zoom -->
+	     zoom, center: the ring's and the card's, as L_FocusRing and L_CardFocus in a card; ten: the row shows up to ten cards, not seven. shown: a row has
+	     the focus and holds its cards (Kodi can focus an empty list while it loads). Lite: at once, and no zoom -->
 	<include name="L_GlideRing">
+		<param name="ten">false</param>
 		<definition>
 			<control type="group">
 				<left>$PARAM[left]</left>
@@ -552,7 +562,9 @@
 				<animation effect="fade" start="0" end="100" delay="60" time="100" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 				<control type="group">
 					<include content="L_GlideSteps" condition="!Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
+					<include content="L_GlideStepsTen" condition="$PARAM[ten] + !Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
 					<include content="L_GlideSteps" condition="Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
+					<include content="L_GlideStepsTen" condition="$PARAM[ten] + Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
 					<control type="image">
 						<left>10</left>
 						<top>10</top>
@@ -565,12 +577,15 @@
 			</control>
 		</definition>
 	</include>
-	<!-- Home's two: over rows of posters and over rows of wide cards -->
+	<!-- over rows of posters, of wide cards, and of people (L_PeopleLayouts: the row is at 20,716, a card's picture 24 lower) -->
 	<include name="L_GlidePosters">
 		<include content="L_GlideRing"><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="248" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="105" /><param name="center" value="130,100" /></include>
 	</include>
 	<include name="L_GlideWide">
 		<include content="L_GlideRing"><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="428" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
+	</include>
+	<include name="L_GlidePeople">
+		<include content="L_GlideRing"><param name="left" value="24" /><param name="top" value="724" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="176" /><param name="ten" value="true" /><param name="w" value="162" /><param name="h" value="237" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="106" /><param name="center" value="91,128" /></include>
 	</include>
 	<!-- the card under it: grows, and shrinks as it is left, also within the row (no ring in it that would show twice). Lite: neither -->
 	<include name="L_CardGlide">
@@ -652,9 +667,8 @@
 	</include>
 
 	<!-- A poster row's cards (L_PosterRow, the person page's Known for): poster, Top 10 number, badges, download
-	     badge; focused: zoom, shadow, ring. $PARAM[id]: the row -->
+	     badge; focused: zoom, shadow. The ring is the page's: L_GlidePosters. $PARAM[id]: the row -->
 	<include name="L_PosterLayouts">
-		<param name="glide">false</param>  <!-- the page has one ring for all its rows (L_GlideRing) -->
 		<definition>
 			<itemlayout width="248" height="370">
 				<control type="image">
@@ -684,12 +698,7 @@
 			</itemlayout>
 			<focusedlayout width="248" height="370">
 				<control type="group">
-					<include content="L_CardFocus" condition="!$PARAM[glide]">
-						<param name="id" value="$PARAM[id]" />
-						<param name="zoom" value="105" />
-						<param name="center" value="130,100" />  <!-- grows mostly downward: ring stays under the row title -->
-					</include>
-					<include content="L_CardGlide" condition="$PARAM[glide]"><param name="zoom" value="105" /><param name="center" value="130,100" /></include>
+					<include content="L_CardGlide"><param name="zoom" value="105" /><param name="center" value="130,100" /></include>  <!-- grows mostly downward: the ring stays under the row title -->
 					<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="300" /><param name="h" value="410" /><param name="texture" value="shadow_poster.png" /></include>
 					<control type="image">
 						<left>20</left>
@@ -711,9 +720,105 @@
 						<include>L_PosterExtras</include>
 						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
 					</control>
-					<include content="L_FocusRing" condition="!$PARAM[glide]"><param name="id" value="$PARAM[id]" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /></include>
-					<include content="L_CardSettle" condition="$PARAM[glide]"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="dark" value="47000000" /></include>
+					<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="dark" value="47000000" /></include>
 					</control>
+			</focusedlayout>
+		</definition>
+	</include>
+
+	<!-- A row of people (the cast on the film and episode pages): picture, name, role. $PARAM[mine]: the card is this title's (the list
+	     keeps the last one's until it reloads). Focused: it grows, and the names go down with it, and back as it is left. The ring is
+	     the page's: L_GlidePeople -->
+	<include name="L_PeopleLayouts">
+		<definition>
+			<itemlayout width="176" height="344">
+				<control type="group">
+					<visible>$PARAM[mine]</visible>
+					<control type="group">
+						<top>24</top>
+						<control type="image">
+							<left>20</left>
+							<width>150</width>
+							<height>225</height>
+							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<width>150</width>
+							<height>225</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>236</top>
+							<width>150</width>
+							<height>30</height>
+							<font>L_Small</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>266</top>
+							<width>150</width>
+							<height>30</height>
+							<font>L_Small</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$INFO[ListItem.Property(label2)]</label>
+						</control>
+					</control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="176" height="344">
+				<control type="group">
+					<visible>$PARAM[mine]</visible>
+					<control type="group">
+						<top>24</top>
+						<control type="group">
+							<include content="L_CardGlide"><param name="zoom" value="106" /><param name="center" value="95,112" /></include>
+							<control type="image">
+								<left>20</left>
+								<width>150</width>
+								<height>225</height>
+								<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<width>150</width>
+								<height>225</height>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
+							</control>
+						</control>
+						<control type="group">
+							<animation effect="slide" start="0,0" end="0,6" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Focus</animation>
+							<animation effect="slide" start="0,6" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Unfocus</animation>
+							<control type="label">
+								<left>20</left>
+								<top>236</top>
+								<width>150</width>
+								<height>30</height>
+								<font>L_Small</font>
+								<textcolor>FFFFFFFF</textcolor>
+								<scroll>true</scroll>
+								<label>$INFO[ListItem.Label]</label>
+								<animation effect="fade" start="100" end="80" time="180" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>266</top>
+								<width>150</width>
+								<height>30</height>
+								<font>L_Small</font>
+								<textcolor>B3FFFFFF</textcolor>
+								<scroll>true</scroll>
+								<label>$INFO[ListItem.Property(label2)]</label>
+								<animation effect="fade" start="100" end="72" time="180" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+							</control>
+						</control>
+					</control>
+				</control>
 			</focusedlayout>
 		</definition>
 	</include>
@@ -728,7 +833,6 @@
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
-		<param name="glide">false</param>  <!-- the page has one ring for all its rows (L_GlideRing) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
@@ -757,7 +861,7 @@
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
-					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /><param name="glide" value="$PARAM[glide]" /></include>
+					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
@@ -772,7 +876,6 @@
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
-		<param name="glide">false</param>  <!-- the page has one ring for all its rows (L_GlideRing) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
@@ -821,17 +924,11 @@
 					</itemlayout>
 					<focusedlayout width="428" height="310">
 						<control type="group">
-							<include content="L_CardFocus" condition="!$PARAM[glide]">
-								<param name="id" value="$PARAM[id]" />
-								<param name="zoom" value="104" />
-								<param name="center" value="220,132" />
-							</include>
-							<include content="L_CardGlide" condition="$PARAM[glide]"><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
+							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
 							<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 							<include content="L_LandscapeCard" />
 							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
-							<include content="L_FocusRing" condition="!$PARAM[glide]"><param name="id" value="$PARAM[id]" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /></include>
-							<include content="L_CardSettle" condition="$PARAM[glide]"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
+							<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
 							</control>
 					</focusedlayout>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
@@ -1059,7 +1156,7 @@
 				<param name="shown" value="true" />
 				<param name="up" value="1700" />
 				<param name="back" value="SetFocus(9005)" />
-				<param name="glide" value="true" />
+				
 			</include>
 			<include content="L_GlideWide"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1710)" /></include>
 		</control>
@@ -1132,11 +1229,14 @@
 	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
 	<variable name="L_MvMorePathgenre"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
 	<!-- The page slides up to the focused row: 960 to the first row, 480 more for each row above it that keeps its
-	     place (the slides add up) -->
+	     place (the slides add up). Each is two, or it would start slowly on its way back: see L_GlideStep -->
 	<include name="L_MvScroll">
-		<animation effect="slide" end="0,-960" time="300" tween="cubic" easing="out" condition="$EXP[L_MvInRows]">Conditional</animation>
-		<animation effect="slide" end="0,-480" time="300" tween="cubic" easing="out" condition="[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]">Conditional</animation>
-		<animation effect="slide" end="0,-480" time="300" tween="cubic" easing="out" condition="Control.HasFocus(1195) + $EXP[L_MvSlot2]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="0,-960" time="300" tween="cubic" easing="out" reversible="false" condition="$EXP[L_MvInRows]">Conditional</animation>
+		<animation effect="slide" start="0,-960" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![$EXP[L_MvInRows]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]">Conditional</animation>
+		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="Control.HasFocus(1195) + $EXP[L_MvSlot2]">Conditional</animation>
+		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1195) + $EXP[L_MvSlot2]]">Conditional</animation>
 	</include>
 	<!-- One row: its name (from its first card), the posters, the focused title under them. Kept drawn while it loads
 	     or is empty (an invisible list never loads), only faded out, with skeletons while it loads ($PARAM[slot]); a

@@ -87,7 +87,6 @@
 						<param name="passed" value="Control.HasFocus(1102) | Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(0).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -101,7 +100,6 @@
 						<param name="passed" value="Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(2).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -115,7 +113,6 @@
 						<param name="passed" value="Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(4).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -129,7 +126,6 @@
 						<param name="passed" value="Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(6).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -143,7 +139,6 @@
 						<param name="passed" value="Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(8).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -157,7 +152,6 @@
 						<param name="passed" value="Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(10).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -171,7 +165,6 @@
 						<param name="passed" value="Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(12).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -185,7 +178,6 @@
 						<param name="passed" value="Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(14).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -199,7 +191,6 @@
 						<param name="passed" value="Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(16).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -213,7 +204,6 @@
 						<param name="passed" value="Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(18).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -227,7 +217,6 @@
 						<param name="passed" value="Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(20).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -241,7 +230,6 @@
 						<param name="passed" value="Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(22).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -255,7 +243,6 @@
 						<param name="passed" value="Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(24).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -269,7 +256,6 @@
 						<param name="passed" value="Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(26).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -283,7 +269,6 @@
 						<param name="passed" value="Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(28).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -297,7 +282,6 @@
 						<param name="passed" value="Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(30).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -311,7 +295,6 @@
 						<param name="passed" value="Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(32).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -325,7 +308,6 @@
 						<param name="passed" value="Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(34).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -339,7 +321,6 @@
 						<param name="passed" value="Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(36).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -353,7 +334,6 @@
 						<param name="passed" value="Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(38).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -367,7 +347,6 @@
 						<param name="passed" value="Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="Control.HasFocus(1124)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(40).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -381,7 +360,6 @@
 						<param name="passed" value="Control.HasFocus(1123) | Control.HasFocus(1124)" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(42).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -395,7 +373,6 @@
 						<param name="passed" value="Control.HasFocus(1124)" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(44).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -409,7 +386,6 @@
 						<param name="passed" value="false" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(46).Property(hero)" />
 					</include>
 				</control>
@@ -438,7 +414,6 @@
 						<param name="passed" value="Control.HasFocus(1202) | Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(1).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -452,7 +427,6 @@
 						<param name="passed" value="Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(3).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -466,7 +440,6 @@
 						<param name="passed" value="Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(5).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -480,7 +453,6 @@
 						<param name="passed" value="Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(7).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -494,7 +466,6 @@
 						<param name="passed" value="Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(9).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -508,7 +479,6 @@
 						<param name="passed" value="Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(11).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -522,7 +492,6 @@
 						<param name="passed" value="Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(13).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -536,7 +505,6 @@
 						<param name="passed" value="Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(15).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -550,7 +518,6 @@
 						<param name="passed" value="Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(17).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -564,7 +531,6 @@
 						<param name="passed" value="Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(19).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -578,7 +544,6 @@
 						<param name="passed" value="Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(21).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -592,7 +557,6 @@
 						<param name="passed" value="Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(23).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -606,7 +570,6 @@
 						<param name="passed" value="Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(25).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -620,7 +583,6 @@
 						<param name="passed" value="Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(27).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -634,7 +596,6 @@
 						<param name="passed" value="Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(29).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -648,7 +609,6 @@
 						<param name="passed" value="Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(31).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -662,7 +622,6 @@
 						<param name="passed" value="Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(33).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -676,7 +635,6 @@
 						<param name="passed" value="Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(35).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -690,7 +648,6 @@
 						<param name="passed" value="Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(37).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -704,7 +661,6 @@
 						<param name="passed" value="Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(39).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -718,7 +674,6 @@
 						<param name="passed" value="Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="Control.HasFocus(1224)" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(41).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -732,7 +687,6 @@
 						<param name="passed" value="Control.HasFocus(1223) | Control.HasFocus(1224)" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(43).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -746,7 +700,6 @@
 						<param name="passed" value="Control.HasFocus(1224)" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(45).Property(hero)" />
 					</include>
 					<include content="L_PosterRow">
@@ -760,7 +713,6 @@
 						<param name="passed" value="false" />
 						<param name="far" value="false" />
 						<param name="search" value="false" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(47).Property(hero)" />
 					</include>
 				</control>
@@ -789,7 +741,6 @@
 						<param name="passed" value="Control.HasFocus(1302)" />
 						<param name="far" value="false" />
 						<param name="search" value="true" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="false" />
 					</include>
 					<include content="L_LandscapeRow">
@@ -803,7 +754,6 @@
 						<param name="passed" value="false" />
 						<param name="far" value="false" />
 						<param name="search" value="true" />
-						<param name="glide" value="true" />
 						<param name="autoscroll" value="false" />
 					</include>
 				</control>
@@ -823,7 +773,7 @@
 		</control>
 		<!-- the ring -->
 		<include content="L_GlidePosters"><param name="top" value="570" /><param name="shown" value="Control.HasFocus(1102) | Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | Control.HasFocus(1202) | Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224)" /></include>
-		<include content="L_GlideWide"><param name="top" value="570" /><param name="shown" value="Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1301) | Control.HasFocus(1302)" /></include>
+		<include content="L_GlideWide"><param name="top" value="570" /><param name="shown" value="Control.HasFocus(1101) | Control.HasFocus(1201) | [Control.HasFocus(1301) + Integer.IsGreater(Container(1301).NumItems,0)] | [Control.HasFocus(1302) + Integer.IsGreater(Container(1302).NumItems,0)]" /></include>
 		<!-- Top bar: search field that expands left, tabs, clock + settings -->
 		<control type="group" id="8999">
 			<control type="group"><animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">Conditional</animation><animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation><!-- search: moves right with the bar while tabs are hidden -->

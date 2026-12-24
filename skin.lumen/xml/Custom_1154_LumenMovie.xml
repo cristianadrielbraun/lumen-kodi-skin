@@ -312,100 +312,10 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<onclick condition="Container(1181).ListItem.Property(person)">$VAR[L_Run]action=nav_push&amp;page=1154&amp;focus=1181&amp;pos=$INFO[Container(1181).CurrentItem])</onclick>
 				<include content="L_PersonOpen"><param name="id" value="1181" /></include>
 				<onclick condition="!Container(1181).ListItem.Property(person)">SetFocus(1180)</onclick>
-				<itemlayout width="176" height="344">
-					<control type="group">
-						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
-						<control type="group">
-						<top>24</top>
-						<control type="image">
-							<left>20</left>
-							<width>150</width>
-							<height>225</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<width>150</width>
-							<height>225</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>236</top>
-							<width>150</width>
-							<height>30</height>
-							<font>L_Small</font>
-							<textcolor>CCFFFFFF</textcolor>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>266</top>
-							<width>150</width>
-							<height>30</height>
-							<font>L_Small</font>
-							<textcolor>80FFFFFF</textcolor>
-							<label>$INFO[ListItem.Property(label2)]</label>
-						</control>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout width="176" height="344">
-					<control type="group">
-						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
-						<control type="group">
-						<top>24</top>
-						<control type="group">
-							<animation effect="zoom" start="100" end="106" center="95,112" time="180" tween="cubic" easing="out" reversible="false">Focus</animation>  <!-- not Conditional: see L_CardFocusOn -->
-							<animation effect="zoom" start="106" end="100" center="95,112" time="180" tween="cubic" easing="out" condition="!Control.HasFocus(1181)">Unfocus</animation>
-							<control type="image">
-								<left>20</left>
-								<width>150</width>
-								<height>225</height>
-								<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-							</control>
-							<control type="image">
-								<left>20</left>
-								<width>150</width>
-								<height>225</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
-							</control>
-							<control type="image">
-								<left>14</left>
-								<top>-6</top>
-								<width>162</width>
-								<height>237</height>
-								<texture>lumen/ring_poster.png</texture>
-								<visible>Control.HasFocus(1181)</visible>
-							</control>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>242</top>
-							<width>150</width>
-							<height>30</height>
-							<font>L_Small</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<scroll>true</scroll>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>272</top>
-							<width>150</width>
-							<height>30</height>
-							<font>L_Small</font>
-							<textcolor>B3FFFFFF</textcolor>
-							<scroll>true</scroll>
-							<label>$INFO[ListItem.Property(label2)]</label>
-						</control>
-						</control>
-					</control>
-				</focusedlayout>
+				<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
 				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 			</control>
+			<include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
 			</control>
 
 			<!-- More like this, More from the director, the genres: under the cast, off screen until the focus moves down -->
@@ -433,6 +343,8 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<param name="up3_if" value="!$EXP[L_MvRow2] + !$EXP[L_MvRow1]" /><param name="up3" value="1181" />
 			</include>
 		</control>
+		<!-- the ring of the rows under the cast: 180 is where the focused one's posters come to (L_MvScroll) -->
+		<include content="L_GlidePosters"><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include>
 		</control>
 	</controls>
 </window>
