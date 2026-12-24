@@ -41,7 +41,7 @@ def rays(cx, cy, r0, r1, n, w, f):
 		for a in (2 * math.pi * i / n for i in range(n)))
 
 
-# where every section's drawing is in its poster: they are all exactly as wide, as tall and as high up as one another
+# where every drawing is, in its poster or alone: they are all exactly as wide, as tall and as high up as one another
 LEFT, TOP, SIDE = 28, 40, 144
 
 
@@ -86,15 +86,18 @@ ART = {
 
 
 # The same for the windows that aren't settings (build_media.py): the drawing alone, for beside a list's rows when a folder has no picture.
+# They fill the same square.
 STAR = 'M100 62l15.4 32.8 36 4.500-26.600 24.700 7 35.600L100 141.800 68.200 159.600l7-35.600-26.600-24.700 36-4.500z'
 PAGES = {
- 'videos': r(24, 50, 152, 124, 14, G3) + ''.join(r(36 + 23 * i, y, 13, 10, 3, BG) for i in range(6) for y in (58, 156)) + r(36, 76, 128, 72, 6, G2)
-           + '<clipPath id="v"><rect x="36" y="76" width="128" height="72" rx="6"/></clipPath><g clip-path="url(#v)">' + c(122, 108, 21, L) + p('M30 152l42-44 26 26 16-14 40 36z', G1) + '</g>',
- 'music': c(100, 112, 68, G3) + c(100, 112, 54, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 42, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 25, L) + c(100, 112, 5, BG),
- 'pictures': '<g transform="rotate(-9 90 100)">' + r(30, 48, 112, 92, 9, G1) + '</g>' + r(46, 70, 130, 108, 13, BG) + r(52, 76, 118, 96, 9, G3) + c(136, 106, 14, L)
-             + '<clipPath id="i"><rect x="52" y="76" width="118" height="96" rx="9"/></clipPath><g clip-path="url(#i)">' + p('M46 178l42-52 26 30 14-14 44 40z', G1) + '</g>',
- 'playlist': ''.join(r(30, y, w, 13, 6.5, col) for y, w, col in ((58, 140, G1), (86, 116, G2), (114, 74, G3), (142, 60, G3))) + c(134, 146, 40, BG) + c(134, 146, 33, L) + p('M125 130v32a3 3 0 0 0 4.600 2.500l24-16a3 3 0 0 0 0-5l-24-16A3 3 0 0 0 125 130z', BG),
- 'favourites': c(100, 112, 68, G3) + '<g transform="translate(20 22.4) scale(.8)">' + p(STAR, L, 'stroke="%s" stroke-width="9" stroke-linejoin="round"' % L) + '</g>',
+ 'videos': r(28, 40, 144, 144, 14, G3) + ''.join(r(round(40 + 21.4 * i, 1), y, 13, 10, 3, BG) for i in range(6) for y in (48, 166)) + r(40, 66, 120, 92, 6, G2)
+           + '<clipPath id="v"><rect x="40" y="66" width="120" height="92" rx="6"/></clipPath><g clip-path="url(#v)">' + c(121, 108, 23, L) + p('M34 162l40-52 25 31 15-17 40 42z', G1) + '</g>',
+ 'music': fit(32, 44, 136, 136, c(100, 112, 68, G3) + c(100, 112, 54, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 42, 'none', 'stroke="%s" stroke-width="3"' % G2) + c(100, 112, 25, L)
+          + c(100, 112, 5, BG)),
+ 'pictures': '<g transform="translate(4.2 -1.8) rotate(-9 90 100)">' + r(30, 48, 112, 100, 9, G1) + '</g>' + r(48, 72, 130, 118, 13, BG) + r(54, 78, 118, 106, 9, G3) + c(138, 109, 15, L)
+             + '<clipPath id="i"><rect x="54" y="78" width="118" height="106" rx="9"/></clipPath><g clip-path="url(#i)">' + p('M48 190l42-57 26 33 14-15 44 44z', G1) + '</g>',
+ 'playlist': ''.join(r(28, y, w, 14, 7, col) for y, w, col in ((40, 144, G1), (72, 119, G2), (104, 76, G3), (136, 62, G3))) + c(137, 149, 42, BG) + c(137, 149, 35, L)
+             + '<g transform="translate(137 149) scale(1.06) translate(-134 -146)">' + p('M125 130v32a3 3 0 0 0 4.600 2.500l24-16a3 3 0 0 0 0-5l-24-16A3 3 0 0 0 125 130z', BG) + '</g>',
+ 'favourites': fit(32, 44, 136, 136, c(100, 112, 68, G3) + '<g transform="translate(20 22.4) scale(.8)">' + p(STAR, L, 'stroke="%s" stroke-width="9" stroke-linejoin="round"' % L) + '</g>'),
 }
 
 
@@ -137,7 +140,7 @@ def pictures():
 	"""{path under media/lumen/: image}"""
 	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
 	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200')
-	for k in ART:  # all as wide, as tall and in the same place
+	for k in arts:  # all as wide, as tall and in the same place
 		box, scale = arts[k].getchannel('A').point(lambda a: 255 * (a > 40)).getbbox(), 640 / 200
 		if max(abs(a - b * scale) for a, b in zip(box, (LEFT, TOP - 26, LEFT + SIDE, TOP - 26 + SIDE))) > 1.5:
 			raise ValueError('the drawing %s takes %s, not the square of the others' % (k, [round(v / scale, 1) for v in box]))
