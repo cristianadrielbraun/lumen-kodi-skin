@@ -41,37 +41,47 @@ def rays(cx, cy, r0, r1, n, w, f):
 		for a in (2 * math.pi * i / n for i in range(n)))
 
 
-# One drawing per section, in a poster's 200 x 300; the name goes under it. One thing in each is lit.
+# where every section's drawing is in its poster: they are all exactly as wide, as tall and as high up as one another
+LEFT, TOP, SIDE = 28, 40, 144
+
+
+def fit(x, y, w, h, drawing):
+	"""A drawing that takes w x h from x, y, in the place of all. One that isn't square would be stretched: move its parts instead."""
+	return '<g transform="translate(%s %s) scale(%.5f %.5f) translate(%s %s)">%s</g>' % (LEFT, TOP, SIDE / w, SIDE / h, -x, -y, drawing)
+
+
+# One drawing per section, in a poster's 200 x 300; the name goes under it. One thing in each is lit. Each fills the square above, to the
+# pixel: pictures() checks it.
 ART = {
- 'player': c(100, 112, 64, L) + p('M82 80v64a5 5 0 0 0 7.6 4.3l52-32a5 5 0 0 0 0-8.6l-52-32A5 5 0 0 0 82 80z', BG),
- 'media': c(126, 84, 50, L) + r(26, 78, 72, 104, 9, BG) + r(30, 82, 64, 96, 7, G1) + r(54, 94, 72, 104, 9, BG) + r(58, 98, 64, 96, 7, G2)
-          + r(82, 110, 72, 104, 9, BG) + r(86, 114, 64, 96, 7, G3),
- 'interface': r(26, 62, 148, 16, 8, G2) + r(26, 108, 148, 16, 8, G2) + r(26, 154, 148, 16, 8, G2) + c(66, 70, 24, BG) + c(66, 70, 19, G1)
-          + c(130, 116, 32, BG) + c(130, 116, 27, L) + c(84, 162, 24, BG) + c(84, 162, 19, G1),
- 'system': ''.join(r(x, 38, 12, 150, 6, G1) for x in (68, 94, 120)) + ''.join(r(25, y, 150, 12, 6, G1) for y in (81, 107, 133))
-          + r(41, 54, 118, 118, 22, BG) + r(47, 60, 106, 106, 18, G3) + c(100, 113, 30, L),
- 'services': ''.join('<path d="M%d 60A%d %d 0 0 1 46 %d" fill="none" stroke="%s" stroke-width="15" stroke-linecap="round"/>' % (46 + q, q, q, 60 + q, col)
-          for q, col in ((50, G1), (84, G2), (118, G3))) + c(48, 62, 20, L),
- 'tv': r(22, 54, 156, 104, 14, G3) + p('M46 158a54 54 0 0 1 108 0z', L) + r(22, 158, 156, 6, 3, BG) + r(66, 176, 68, 11, 5.5, G1),
- 'games': c(100, 62, 27, G2) + c(48, 114, 27, G2) + c(100, 166, 27, G2) + c(152, 114, 27, L),
- 'addons': ''.join(r(28 + 51 * i, 42 + 51 * j, 42, 42, 10, (G1, G2, G3)[(i * 2 + j) % 3]) for i in range(3) for j in range(3) if (i, j) != (2, 1))
-          + c(151, 114, 21, L),
- 'files': c(134, 82, 46, L) + p('M22 86a12 12 0 0 1 12-12h40a12 12 0 0 1 8.500 3.500L94 89h72a12 12 0 0 1 12 12v80a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z', BG)
+ 'player': fit(36, 48, 128, 128, c(100, 112, 64, L) + p('M82 80v64a5 5 0 0 0 7.6 4.3l52-32a5 5 0 0 0 0-8.6l-52-32A5 5 0 0 0 82 80z', BG)),
+ 'media': c(125, 87, 47, L) + r(24, 74, 63, 88, 9, BG) + r(28, 78, 55, 80, 7, G1) + r(54, 87, 63, 88, 9, BG) + r(58, 91, 55, 80, 7, G2)
+          + r(84, 100, 63, 88, 9, BG) + r(88, 104, 55, 80, 7, G3),
+ 'interface': r(28, 51, 144, 16, 8, G2) + r(28, 104, 144, 16, 8, G2) + r(28, 157, 144, 16, 8, G2) + c(67, 59, 24, BG) + c(67, 59, 19, G1)
+          + c(129, 112, 32, BG) + c(129, 112, 27, L) + c(84, 165, 24, BG) + c(84, 165, 19, G1),
+ 'system': fit(25, 38, 150, 150, ''.join(r(x, 38, 12, 150, 6, G1) for x in (68, 94, 120)) + ''.join(r(25, y, 150, 12, 6, G1) for y in (81, 107, 133))
+          + r(41, 54, 118, 118, 22, BG) + r(47, 60, 106, 106, 18, G3) + c(100, 113, 30, L)),
+ 'services': fit(28, 42, 143.5, 143.5, ''.join('<path d="M%d 60A%d %d 0 0 1 46 %d" fill="none" stroke="%s" stroke-width="15" stroke-linecap="round"/>' % (46 + q, q, q, 60 + q, col)
+          for q, col in ((50, G1), (84, G2), (118, G3))) + c(48, 62, 20, L)),
+ 'tv': r(28, 40, 144, 115, 14, G3) + p('M44 155a56 56 0 0 1 112 0z', L) + r(67, 173, 66, 11, 5.5, G1),
+ 'games': fit(21, 35, 158, 158, c(100, 62, 27, G2) + c(48, 114, 27, G2) + c(100, 166, 27, G2) + c(152, 114, 27, L)),
+ 'addons': fit(28, 42, 144, 144, ''.join(r(28 + 51 * i, 42 + 51 * j, 42, 42, 10, (G1, G2, G3)[(i * 2 + j) % 3]) for i in range(3) for j in range(3) if (i, j) != (2, 1))
+          + c(151, 114, 21, L)),
+ 'files': fit(28, 36, 152, 150, c(134, 82, 46, L) + p('M22 86a12 12 0 0 1 12-12h40a12 12 0 0 1 8.500 3.500L94 89h72a12 12 0 0 1 12 12v80a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z', BG)
           + p('M28 92a10 10 0 0 1 10-10h34a10 10 0 0 1 7 3L90 96h72a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z', G2)
-          + r(28, 124, 144, 62, 10, G3),
- 'profiles': c(132, 80, 25, G1) + p('M88 178a44 44 0 0 1 88 0z', G3) + c(80, 92, 39, BG) + c(80, 92, 33, L) + p('M18 190a62 62 0 0 1 124 0z', BG)
-          + p('M24 190a56 56 0 0 1 112 0z', G2),
- 'sysinfo': c(100, 112, 66, G3) + p(moon(100, 112, 66, .36), L),
- 'eventlog': ''.join(r(60, y, w, 11, 5.5, col) + c(38, y + 5.5, 6, col) for y, w, col in ((52, 96, G3), (80, 116, G2), (136, 84, G2), (164, 108, G3)))
-          + r(60, 107, 104, 13, 6.5, G1) + c(38, 113.5, 14, L),
- 'general': c(100, 112, 38, L) + rays(100, 112, 57, 72, 12, 9, G1),
- 'appearance': p('M100 44a68 68 0 0 0 0 136z', L) + r(108, 44, 68, 136, 0, G3) ,
- 'home': ''.join(r(33 + 48 * i, 38 + 66 * j, 38, 56, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
- 'playback': c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
-          + p('M90 90l24 22-24 22', 'none', 'stroke="%s" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"' % G1),
- 'subtitles': c(100, 96, 60, L) + r(22, 112, 156, 60, 16, BG) + r(32, 120, 136, 18, 9, G1) + r(56, 148, 88, 18, 9, G2),
- 'downloads': r(94, 30, 12, 26, 6, G3) + r(62, 42, 12, 26, 6, G3) + r(126, 42, 12, 26, 6, G3) + c(100, 112, 40, L)
-          + p('M34 142v26a22 22 0 0 0 22 22h88a22 22 0 0 0 22-22v-26', 'none', 'stroke="%s" stroke-width="14" stroke-linecap="round"' % G1),
+          + r(28, 124, 144, 62, 10, G3)),
+ 'profiles': c(130, 64, 24, G1) + p('M88 172v-12a42 42 0 0 1 84 0v12z', G3) + c(81, 80, 37, BG) + c(81, 80, 31, L) + p('M22 184v-10a59 59 0 0 1 118 0v10z', BG)
+          + p('M28 184v-10a53 53 0 0 1 106 0v10z', G2),
+ 'sysinfo': fit(34, 46, 132, 132, c(100, 112, 66, G3) + p(moon(100, 112, 66, .36), L)),
+ 'eventlog': ''.join(r(64, y - 5.5, w, 11, 5.5, col) + c(42, y, 6, col) for y, w, col in ((46, 90, G3), (79, 108, G2), (145, 78, G2), (178, 100, G3)))
+          + r(64, 105.5, 97, 13, 6.5, G1) + c(42, 112, 14, L),
+ 'general': fit(23.5, 35.5, 153, 153, c(100, 112, 38, L) + rays(100, 112, 57, 72, 12, 9, G1)),
+ 'appearance': p('M100 40a72 72 0 0 0 0 144z', L) + r(108, 40, 64, 144, 0, G3),
+ 'home': ''.join(r(round(28 + 53.67 * i, 2), round(40 + 50.33 * j, 2), 36.66, 43.34, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
+ 'playback': fit(34.5, 46.5, 131, 131, c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
+          + p('M90 90l24 22-24 22', 'none', 'stroke="%s" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"' % G1)),
+ 'subtitles': p('M39.200 124A64 64 0 1 1 160.800 124z', L) + r(28, 132, 144, 20, 10, G1) + r(54, 164, 92, 20, 10, G2),
+ 'downloads': r(94, 40, 12, 22, 6, G3) + r(62, 50, 12, 22, 6, G3) + r(126, 50, 12, 22, 6, G3) + c(100, 112, 37, L)
+          + p('M35 142v13a22 22 0 0 0 22 22h86a22 22 0 0 0 22-22v-13', 'none', 'stroke="%s" stroke-width="14" stroke-linecap="round"' % G1),
 }
 
 
@@ -127,6 +137,10 @@ def pictures():
 	"""{path under media/lumen/: image}"""
 	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
 	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200')
+	for k in ART:  # all as wide, as tall and in the same place
+		box, scale = arts[k].getchannel('A').point(lambda a: 255 * (a > 40)).getbbox(), 640 / 200
+		if max(abs(a - b * scale) for a, b in zip(box, (LEFT, TOP - 26, LEFT + SIDE, TOP - 26 + SIDE))) > 1.5:
+			raise ValueError('the drawing %s takes %s, not the square of the others' % (k, [round(v / scale, 1) for v in box]))
 	return {**{'settings/%s.png' % k: img for k, img in posters.items()}, **{'settings/%s_art.png' % k: img for k, img in arts.items()},
 	        **moons(), 'mark.png': mark(152)}
 

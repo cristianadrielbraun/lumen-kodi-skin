@@ -214,6 +214,12 @@ def drawing(x, y, size, texture, *more, fade=True):
 	return [control('image', *box(x, y, size, size), E('texture', texture, background='true', diffuse='lumen/settings/fade.png' if fade else None), *more)]
 
 
+def whole(x, y, side, section):
+	"""A section's drawing, all of it: what is drawn fills this square exactly (setting_art.py: LEFT, TOP, SIDE of a picture 200 wide)."""
+	unit = side / 144
+	return drawing(round(x - 28 * unit), round(y - 14 * unit), round(200 * unit), 'lumen/settings/%s_art.png' % section, fade=False)
+
+
 def settings_hub():
 	"""Settings.xml (WINDOW_SETTINGS_MENU, 10004): Kodi drives no control in it (xbmc/settings/windows/
 	GUIWindowSettings.cpp); the skin links to the settings sections and the windows next to them. Lumen: as Home, rows of posters,
@@ -423,7 +429,7 @@ def settings_profile():
 	                 control('button', use('L_SettingRow', width=str(ROWS_W)), E('label', '$LOCALIZE[31118]'), E('label2', '$INFO[System.ProfileAutoLogin]'),
 	                         vis('!System.HasLoginScreen + Integer.IsGreater(System.ProfileCount,1)'), id=5), id=9000)
 	return E('window', E('defaultcontrol', 2, always='true'), E('include', 'L_PageOpen'),
-	         E('controls', background(), *drawing(1240, 21, 560, 'lumen/settings/profiles_art.png', fade=False),
+	         E('controls', background(), *whole(1330, 78, 390, 'profiles'),
 	           hero('%s + !%s' % (on % 2, new), '$INFO[Container(2).ListItem.Label]', '$VAR[L_ProfileNow]$VAR[L_ProfileLock]', '$VAR[L_ProfileAbout]'),
 	           hero('%s + %s' % (on % 2, new), '$LOCALIZE[31119]', None, '$LOCALIZE[31126]'),
 	           hero(on % 4, '$LOCALIZE[31117]', '$VAR[L_AsksWho]', '$LOCALIZE[31127]'),
@@ -518,7 +524,7 @@ def file_manager():
 			                     image(0, 0, disc, disc, 'lumen/disc.png', LIT if lit else UNLIT), image(20, 20, 44, 44, 'lumen/spin_%s.png' % way, INK if lit else '80FFFFFF')))
 	line = lambda y, h: image(middle - 1, y, 2, h, 'lumen/white.png', '24FFFFFF')
 	return E('window', E('defaultcontrol', 20), E('onload', 'NotifyAll(plugin.video.lumen,page_files)'), E('include', 'L_PageOpen'),
-	         E('controls', background(), *drawing(1290, 8, 430, 'lumen/settings/files_art.png', fade=False),
+	         E('controls', background(), *whole(1354, 34, 320, 'files'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$LOCALIZE[744]'), *cols,
 	           line(HEAD, centre - disc // 2 - 10 - HEAD), line(centre + disc // 2 + 10, TOP + N * R - 4 - (centre + disc // 2 + 10)), *arrow))
 
@@ -623,7 +629,7 @@ def settings_system_info():
 	thanks = control('group', *box(40, FACTS_Y, ROWS_W, 400), label(0, 0, ROWS_W, 64, 'L_PageTitle', 'lumen_text', '$LOCALIZE[12398]'),
 	                 control('textbox', *box(0, 84, 1000, plot(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$LOCALIZE[12397]')), id=102)
 	return E('window', E('defaultcontrol', 95, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,system_values)'), E('include', 'L_PageOpen'),
-	         E('controls', background(), *drawing(1240, -6, 510, 'lumen/settings/sysinfo_art.png', fade=False),
+	         E('controls', background(), *whole(1326, 44, 338, 'sysinfo'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$VAR[L_SysCrumbs]'), CLOCK,
 	           label(40, 146, 1160, 96, 'L_Title', 'lumen_text', '$VAR[L_SysTitle]'), label(40, 258, 1160, 36, 'L_Meta', 'CCFFFFFF', '$VAR[L_SysLine]'),
 	           label(40, 304, 1160, 40, 'L_Plot', 'lumen_text_dim', '$INFO[%s]' % SYS % 'says'),
@@ -721,7 +727,7 @@ def event_log():
 	                   control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=50)
 	return E('window', E('defaultcontrol', 50, always='true'), E('views', '50'), E('onload', 'NotifyAll(plugin.video.lumen,page_events)'), E('include', 'L_PageOpen'),
 	         E('controls', background(),
-	           control('group', under_page('addoninformation'), *drawing(1292, -8, 400, 'lumen/settings/eventlog_art.png', fade=False),
+	           control('group', under_page('addoninformation'), *whole(1340, 44, 248, 'eventlog'),
 	             control('group', vis(some), addon_icon(BESIDE_X, ROWS_Y + 4, 200, '50'),
 	                     label(BESIDE_X, ROWS_Y + 224, BESIDE_W, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_EventLevel]' + DOT + '$INFO[%s.Label2]' % one),
 	                     control('textbox', *box(BESIDE_X, ROWS_Y + 272, BESIDE_W, plot(10)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),

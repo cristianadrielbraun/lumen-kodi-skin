@@ -19,9 +19,9 @@
 			</animation>
 			<control type="image">
 				<left>1292</left>
-				<top>-8</top>
-				<width>400</width>
-				<height>400</height>
+				<top>20</top>
+				<width>344</width>
+				<height>344</height>
 				<texture background="true">lumen/settings/eventlog_art.png</texture>
 			</control>
 			<control type="group">

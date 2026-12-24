@@ -12,10 +12,10 @@
 			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="image">
-			<left>1240</left>
-			<top>21</top>
-			<width>560</width>
-			<height>560</height>
+			<left>1254</left>
+			<top>40</top>
+			<width>542</width>
+			<height>542</height>
 			<texture background="true">lumen/settings/profiles_art.png</texture>
 		</control>
 		<control type="group">
