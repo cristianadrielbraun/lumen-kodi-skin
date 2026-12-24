@@ -271,8 +271,7 @@
 				<control type="group">
 					<visible>Control.HasFocus(2)</visible>
 					<control type="group">
-						<include content="L_CardFocus">
-							<param name="id" value="2" />
+						<include content="L_CardGlide">
 							<param name="zoom" value="103" />
 							<param name="center" value="140,140" />
 						</include>
@@ -323,25 +322,80 @@
 								<texture colordiffuse="FFFFFFFF">$VAR[L_FacePlus]</texture>
 							</control>
 						</control>
-						<include content="L_FocusRing">
-							<param name="id" value="2" />
-							<param name="w" value="260" />
-							<param name="h" value="260" />
-							<param name="texture" value="ring_face.png" />
-						</include>
+						<control type="group">
+							<visible>!Skin.HasSetting(lumen_lite)</visible>
+							<animation type="Focus" reversible="false">
+								<effect type="fade" start="0" end="0" time="1" />
+							</animation>
+							<animation type="Unfocus" reversible="false">
+								<effect type="fade" start="0" end="100" time="180" />
+							</animation>
+							<control type="group">
+								<left>20</left>
+								<top>20</top>
+								<width>240</width>
+								<height>240</height>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>240</width>
+									<height>240</height>
+									<texture colordiffuse="$VAR[L_FaceDisc]">lumen/mask_face.png</texture>
+								</control>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>240</width>
+									<height>240</height>
+									<texture background="true" diffuse="lumen/mask_face.png" colordiffuse="D0FFFFFF">$VAR[L_FacePicture]</texture>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+								</control>
+								<control type="label">
+									<left>0</left>
+									<top>0</top>
+									<width>240</width>
+									<height>240</height>
+									<font>L_Initial</font>
+									<textcolor>CCFFFFFF</textcolor>
+									<selectedcolor>CCFFFFFF</selectedcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<label>$VAR[L_FaceInitial]</label>
+								</control>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>240</width>
+									<height>240</height>
+									<texture colordiffuse="38FFFFFF">$VAR[L_FaceNew]</texture>
+								</control>
+								<control type="image">
+									<left>84</left>
+									<top>84</top>
+									<width>72</width>
+									<height>72</height>
+									<texture colordiffuse="CCFFFFFF">$VAR[L_FacePlus]</texture>
+								</control>
+							</control>
+						</control>
 					</control>
-					<control type="label">
-						<left>0</left>
-						<top>286</top>
-						<width>280</width>
-						<height>40</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<label>$VAR[L_ProfileName]</label>
-						<scroll>false</scroll>
+					<control type="group">
+						<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite)">
+							<effect type="fade" start="100" end="78" time="180" />
+						</animation>
+						<control type="label">
+							<left>0</left>
+							<top>286</top>
+							<width>280</width>
+							<height>40</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$VAR[L_ProfileName]</label>
+							<scroll>false</scroll>
+						</control>
 					</control>
 					<control type="label">
 						<left>0</left>
@@ -433,6 +487,17 @@
 				</control>
 			</focusedlayout>
 		</control>
+		<include content="L_GlideRing">
+			<param name="left" value="30" />
+			<param name="top" value="472" />
+			<param name="pitch" value="304" />
+			<param name="w" value="260" />
+			<param name="h" value="260" />
+			<param name="texture" value="ring_face.png" />
+			<param name="zoom" value="103" />
+			<param name="center" value="140,140" />
+			<param name="shown" value="Control.HasFocus(2) + Integer.IsGreater(Container(2).NumItems,0)" />
+		</include>
 		<control type="grouplist" id="9000">
 			<left>40</left>
 			<top>866</top>

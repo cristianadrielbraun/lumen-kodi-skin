@@ -285,14 +285,19 @@
 						<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Thumb]</texture>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 					</control>
-					<include content="L_FocusRing">
-						<param name="id" value="50" />
-						<param name="w" value="340" />
-						<param name="h" value="200" />
-						<param name="texture" value="ring_landscape.png" />
-					</include>
 				</focusedlayout>
 			</control>
+			<include content="L_GlideRing">
+				<param name="left" value="20" />
+				<param name="top" value="820" />
+				<param name="pitch" value="340" />
+				<param name="w" value="340" />
+				<param name="h" value="200" />
+				<param name="texture" value="ring_landscape.png" />
+				<param name="zoom" value="100" />
+				<param name="center" value="0,0" />
+				<param name="shown" value="Control.HasFocus(50) + Integer.IsGreater(Container(50).NumItems,0)" />
+			</include>
 			<control type="grouplist">
 				<left>1120</left>
 				<top>568</top>

@@ -496,30 +496,12 @@
 		</definition>
 	</include>
 
-	<!-- Zoom + lift on the focused card, only while its row has focus. -->
-	<!-- Focused card: smooth grow. -->
-	<!-- Card pieces Lite does without are left out when a window loads (Lumen settings > Performance reloads the skin),
-	     not hidden: Kodi checks every control of every card on screen each frame, shown or not -->
-	<include name="L_CardFocus">
-		<include content="L_CardFocusOn" condition="!Skin.HasSetting(lumen_lite)"><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /><param name="id" value="$PARAM[id]" /></include>
-	</include>
-	<include name="L_CardFocusOn">
-		<!-- Focus/Unfocus, not Conditional on Control.HasFocus(row): Kodi keeps each item's focused layout once built and
-		     the row keeps focus while moving along it, so a Conditional zoom played only the first time an item was reached.
-		     Kodi unfocuses and refocuses the layout each time an item gets the focus, and when the row gets or loses it.
-		     The shrink plays only when the row loses the focus: while an Unfocus animation runs Kodi draws the card it
-		     left in its focused layout (ring, shadow, no spotlight dim), so within the row that card goes straight back.
-		     Focus is reversible="false" for the same reason: left before it ends, Kodi would play it backwards as an Unfocus,
-		     and moving fast along a row showed two rings. Every Focus animation in a list's focused layout needs it. -->
-		<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="240" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_no_zoom)">Focus</animation>  <!-- Lumen settings: no zoom -->
-		<animation effect="zoom" start="$PARAM[zoom]" end="100" center="$PARAM[center]" time="240" tween="cubic" easing="out" condition="!Control.HasFocus($PARAM[id]) + !Skin.HasSetting(lumen_no_zoom)">Unfocus</animation>
-	</include>
-
-	<!-- Glide: one ring for a whole page (Home, the settings posters, the info pages, the full list), over its rows, not one in each card. It slides to the card that
+	<!-- Glide: one white ring for a whole page, over its rows or its wall of cards, not one in each card. It slides to the card that
 	     gets the focus while that one grows and the one left shrinks, so there can never be two; the rows scroll under it.
 	     Where it is: Container.Position(n), without a number: the list with the focus, whichever it is. Only this yes or no
 	     answers that way in a page that isn't a media window (GUIControlsGUIInfo.cpp), not Position as a number: hence "n or more"
-	     as a list of them. A row shows seven posters at most, or ten people. -->
+	     as a list of them. A row shows seven posters at most, or ten people. A media window's Container is its view: there, and in
+	     a wall of cards, the list or the panel is named (L_GlideWallSteps). -->
 	<expression name="L_At1">Container.Position(1) | Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
 	<expression name="L_At2">Container.Position(2) | Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
 	<expression name="L_At3">Container.Position(3) | Container.Position(4) | Container.Position(5) | Container.Position(6) | Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
@@ -529,30 +511,44 @@
 	<expression name="L_At7">Container.Position(7) | Container.Position(8) | Container.Position(9)</expression>
 	<expression name="L_At8">Container.Position(8) | Container.Position(9)</expression>
 	<expression name="L_At9">Container.Position(9)</expression>
-	<!-- one card further, once the position is $PARAM[at] or more. A step for each card, all added up, so moving fast just adds steps.
+	<!-- one card further ($PARAM[by]: to the right, or down), once the position is $PARAM[at] or more. A step for each card, all added up, so moving fast just adds steps.
 	     Two animations: Kodi plays one backwards on the way back, and it would start slowly there -->
 	<include name="L_GlideStep">
-		<animation effect="slide" start="0,0" end="$PARAM[pitch],0" time="$PARAM[time]" tween="cubic" easing="out" reversible="false" condition="$PARAM[at]">Conditional</animation>
-		<animation effect="slide" start="$PARAM[pitch],0" end="0,0" time="$PARAM[time]" tween="cubic" easing="out" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="$PARAM[by]" time="$PARAM[time]" tween="cubic" easing="out" reversible="false" condition="$PARAM[at]">Conditional</animation>
+		<animation effect="slide" start="$PARAM[by]" end="0,0" time="$PARAM[time]" tween="cubic" easing="out" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
 	</include>
 	<include name="L_GlideSteps">
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At1]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At2]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At3]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At4]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At5]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At6]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At1]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At2]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At3]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At4]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At5]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At6]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
 	</include>
 	<include name="L_GlideStepsTen">
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At7]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At8]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At9]" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At7]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At8]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="$EXP[L_At9]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+	</include>
+	<!-- a wall of cards, up to eight across and three down (Kodi scrolls the rest under them): list or panel $PARAM[of]; drop: from one row to
+	     the next, 0 in a single row (a list says yes to every Row) -->
+	<include name="L_GlideWallSteps">
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(1) | Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Row(1) | Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
 	</include>
 	<!-- $PARAM[left], $PARAM[top]: where the rows' list is once its row has the focus; pitch: from one card to the next; w, h, texture,
-	     zoom, center: the ring's and the card's, as L_FocusRing and L_CardFocus in a card; ten: the row shows up to ten cards, not seven. shown: a row has
+	     zoom, center: the ring's, and the card's under it (L_CardGlide); ten: the row shows up to ten cards, not seven. shown: a row has
 	     the focus and holds its cards (Kodi can focus an empty list while it loads). Lite: at once, and no zoom -->
 	<include name="L_GlideRing">
 		<param name="ten">false</param>
+		<param name="wall">false</param><param name="of">0</param><param name="drop">0</param>  <!-- L_GlideWallSteps -->
 		<definition>
 			<control type="group">
 				<left>$PARAM[left]</left>
@@ -561,10 +557,12 @@
 				<!-- from the top bar it comes from the row's start: seen only once it is nearly there -->
 				<animation effect="fade" start="0" end="100" delay="60" time="100" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 				<control type="group">
-					<include content="L_GlideSteps" condition="!Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
+					<include content="L_GlideSteps" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
 					<include content="L_GlideStepsTen" condition="$PARAM[ten] + !Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
-					<include content="L_GlideSteps" condition="Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
+					<include content="L_GlideWallSteps" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+					<include content="L_GlideSteps" condition="!$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
 					<include content="L_GlideStepsTen" condition="$PARAM[ten] + Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
+					<include content="L_GlideWallSteps" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
 					<control type="image">
 						<left>10</left>
 						<top>10</top>
@@ -587,7 +585,13 @@
 	<include name="L_GlidePeople">
 		<include content="L_GlideRing"><param name="left" value="24" /><param name="top" value="724" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="176" /><param name="ten" value="true" /><param name="w" value="162" /><param name="h" value="237" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="106" /><param name="center" value="91,128" /></include>
 	</include>
-	<!-- the card under it: grows, and shrinks as it is left, also within the row (no ring in it that would show twice). Lite: neither -->
+	<!-- The card under it: grows, and shrinks as it is left. Lite: neither. Card pieces Lite does without are left out when a window loads
+	     (Lumen settings > Performance reloads the skin), not hidden: Kodi checks every control of every card on screen each frame.
+	     Focus/Unfocus, not Conditional on Control.HasFocus(row): Kodi keeps each item's focused layout once built and the row keeps the
+	     focus while moving along it, so a Conditional zoom played only the first time an item was reached.
+	     While an Unfocus animation runs Kodi draws the card it left in its focused layout, all of it. A Focus animation left before it
+	     ends is played backwards as an Unfocus: with a ring (or a light behind a row) in the layout, moving fast showed two. So a list
+	     whose focused layout has one needs reversible="false" on its Focus animations -->
 	<include name="L_CardGlide">
 		<include content="L_CardGlideOn" condition="!Skin.HasSetting(lumen_lite)"><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 	</include>
@@ -639,20 +643,6 @@
 			<texture diffuse="lumen/$PARAM[mask]" colordiffuse="47000000">lumen/white.png</texture>
 			<animation effect="fade" start="0" end="100" time="250" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
 		</control>
-	</include>
-
-	<!-- Focus ring: white outline with a small gap around the focused card (inside the zoom group, so it grows with it). -->
-	<include name="L_FocusRing">
-		<definition>
-			<control type="image">
-				<left>10</left>
-				<top>10</top>
-				<width>$PARAM[w]</width>
-				<height>$PARAM[h]</height>
-				<texture>lumen/$PARAM[texture]</texture>
-				<visible>Control.HasFocus($PARAM[id])</visible>
-			</control>
-		</definition>
 	</include>
 
 	<!-- Poster card extras: Top 10 number, an episode badge (New · S2 E4 / Fri 12 Dec · S2 E5), genre tiles. -->

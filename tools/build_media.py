@@ -13,7 +13,7 @@ Includes_Lumen.xml).
 """
 from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
                            column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
-from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
+from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, dims, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
                          CLOCK, DOT, STILL, INVALID, background, long_name)
 
 ENABLED = 'Control.IsEnabled(%d)'
@@ -69,13 +69,6 @@ def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), 
 
 
 # --- Views ---------------------------------------------------------------------------------------------------------
-
-def card_focus(id, w, h, ring, shadow, sw, sh, center):
-	"""Home's focused card: grows a little (not in Lite, nor with Lumen's 'no zoom'), a shadow under it, a ring."""
-	return [use('L_CardFocus', id=str(id), zoom='105', center=center),
-	        use('L_CardShadow', id=str(id), w=str(sw), h=str(sh), texture=shadow)], \
-	       use('L_FocusRing', id=str(id), w=str(w + 20), h=str(h + 20), texture=ring)
-
 
 def watched_marks(x, y, w, h):
 	"""On a card: a tick when watched, a thin bar of how far it was played."""
@@ -154,14 +147,16 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, row_extr
 	return [lst, scroll_bar(id), *[d for d in details if d is not None]]
 
 
-def wall(id, across, down, w, h, card, ring_, shadow, zoom_at, view, iw, ih, *more):
-	"""A wall of cards of w x h, `across` in a row and `down` rows: card(on) draws one. A little wider than its cards, for the last one's ring."""
-	focus, ring = card_focus(id, w, h, ring_, shadow, w + 80, h + 80, zoom_at)
+def wall(id, across, down, w, h, card, ring_, shadow, zoom_at, view, iw, ih, *more, shown='Integer.IsGreater(Container(%d).NumAllItems,0)'):
+	"""A wall of cards of w x h, `across` in a row and `down` rows: card(on) draws one. The focused one as Home's: it grows a little, a
+	shadow under it, and the wall's ring slides to it (Includes_Lumen.xml L_GlideRing). shown: the wall has cards."""
 	return [control('panel', *box(20, WALL_Y, iw * across + 24, ih * down), E('orientation', 'vertical'), E('onup', 9000),
 	                E('pagecontrol', 60), E('scrolltime', 240, tween='cubic', easing='out'), E('preloaditems', 2),
 	                E('viewtype', view[0], label=str(view[1])), *more,
 	                E('itemlayout', *card(False), height=ih, width=iw),
-	                E('focusedlayout', control('group', *focus, *card(True), ring), height=ih, width=iw), id=id)]
+	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center=zoom_at), use('L_CardShadow', id=str(id), w=str(w + 80), h=str(h + 80), texture=shadow), *card(True)), height=ih, width=iw), id=id),
+	        use('L_GlideRing', wall='true', of=str(id), left='20', top=str(WALL_Y), pitch=str(iw), drop=str(ih), w=str(w + 20), h=str(h + 20), texture=ring_, zoom='105', center=zoom_at,
+	            shown='Control.HasFocus(%d) + %s' % (id, shown % id))]
 
 
 def card_picture(w, h, texture, mask, icon):
@@ -174,7 +169,8 @@ def card_picture(w, h, texture, mask, icon):
 
 
 def card_name(y, w, on, text='$VAR[L_FileName]'):
-	return long_name(on, 20, y, w, 36, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', text)
+	name = long_name(on, 20, y, w, 36, 'L_Meta', 'lumen_text' if on else 'lumen_text_dim', text)
+	return [dims(70, *name)] if on else name
 
 
 def view_posters(id=51):
@@ -191,7 +187,7 @@ def view_wide(id=52):
 	return wall(id, 5, 3, W, H, card, 'ring_landscape.png', 'shadow_landscape.png', '188,114', ('panel', 539), 372, 250)
 
 
-def view_square(id=53, kept=False, under='$VAR[L_CardUnder]', *more):
+def view_square(id=53, kept=False, under='$VAR[L_CardUnder]', *more, **how):
 	"""Icons (Kodi 536): square cards, seven to a row, two rows, under each its name and a line more (`under`): albums, artists, games,
 	pictures, channels. Items without a picture show their icon. kept: pictures of any shape, whole, not cut to a square."""
 	W = 240
@@ -201,7 +197,7 @@ def view_square(id=53, kept=False, under='$VAR[L_CardUnder]', *more):
 		if kept:
 			picture = control('image', *box(20, 20, W, W), E('texture', '$VAR[L_CardPicture]', background='true', diffuse='lumen/mask_square.png'), E('aspectratio', 'keep'))
 		return [back, picture, icon, *watched_marks(20, 20, W, W), *card_name(276, W, on), label(20, 310, W, 34, 'L_Small', 'lumen_text_dim', under)]
-	return wall(id, 7, 2, W, W, card, 'ring_square.png', 'shadow_square.png', '140,140', ('icon', 536), 266, 366, *more)
+	return wall(id, 7, 2, W, W, card, 'ring_square.png', 'shadow_square.png', '140,140', ('icon', 536), 266, 366, *more, **how)
 
 
 def three_views():
@@ -270,7 +266,7 @@ def my_favourites():
 	some = 'Integer.IsGreater(Container(50).NumItems,0)'
 	# with none, Kodi puts a '..' in it: out of sight, as a view that is not visible never gets its items
 	away = E('animation', 'Conditional', effect='fade', start='100', end='0', time='0', condition='!' + some)
-	return media_page('$LOCALIZE[1036]', [], view_square(50, True, '$INFO[ListItem.Label2]', away),
+	return media_page('$LOCALIZE[1036]', [], view_square(50, True, '$INFO[ListItem.Label2]', away, shown='Integer.IsGreater(Container(%d).NumItems,0)'),
 	                  label(40, 232, 900, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31153]', None, None, vis(some)),
 	                  control('group', vis('!' + some), *beside('lumen/settings/favourites_art.png'), control('label', *box(40, ROWS_Y + 16, 1100, 90), E('font', 'L_Menu'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[31154]'))),
 	                  views_ids='50', walls=(), crumbs='$INFO[Control.GetLabel(12)]')

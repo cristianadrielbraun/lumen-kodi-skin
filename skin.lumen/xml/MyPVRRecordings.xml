@@ -513,8 +513,7 @@
 				</itemlayout>
 				<focusedlayout height="250" width="372">
 					<control type="group">
-						<include content="L_CardFocus">
-							<param name="id" value="52" />
+						<include content="L_CardGlide">
 							<param name="zoom" value="105" />
 							<param name="center" value="188,114" />
 						</include>
@@ -578,41 +577,54 @@
 							<midtexture border="3" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
 							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
 						</control>
-						<control type="label">
-							<left>20</left>
-							<top>213</top>
-							<width>336</width>
-							<height>36</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>!System.IdleTime(15)</visible>
-							<scroll>true</scroll>
+						<control type="group">
+							<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite)">
+								<effect type="fade" start="100" end="70" time="180" />
+							</animation>
+							<control type="label">
+								<left>20</left>
+								<top>213</top>
+								<width>336</width>
+								<height>36</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>!System.IdleTime(15)</visible>
+								<scroll>true</scroll>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>213</top>
+								<width>336</width>
+								<height>36</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>System.IdleTime(15)</visible>
+								<scroll>false</scroll>
+							</control>
 						</control>
-						<control type="label">
-							<left>20</left>
-							<top>213</top>
-							<width>336</width>
-							<height>36</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>System.IdleTime(15)</visible>
-							<scroll>false</scroll>
-						</control>
-						<include content="L_FocusRing">
-							<param name="id" value="52" />
-							<param name="w" value="356" />
-							<param name="h" value="209" />
-							<param name="texture" value="ring_landscape.png" />
-						</include>
 					</control>
 				</focusedlayout>
 			</control>
+			<include content="L_GlideRing">
+				<param name="wall" value="true" />
+				<param name="of" value="52" />
+				<param name="left" value="20" />
+				<param name="top" value="302" />
+				<param name="pitch" value="372" />
+				<param name="drop" value="250" />
+				<param name="w" value="356" />
+				<param name="h" value="209" />
+				<param name="texture" value="ring_landscape.png" />
+				<param name="zoom" value="105" />
+				<param name="center" value="188,114" />
+				<param name="shown" value="Control.HasFocus(52) + Integer.IsGreater(Container(52).NumAllItems,0)" />
+			</include>
 		</control>
 	</controls>
 </window>

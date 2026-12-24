@@ -424,12 +424,16 @@ def settings_profile():
 	def card_(lit):
 		picture = [face(20, 20, size, lit, 'L_Initial')]
 		if lit:
-			picture = [control('group', use('L_CardFocus', id='2', zoom='103', center='140,140'), *picture, use('L_FocusRing', id='2', w='260', h='260', texture='ring_face.png'))]
-		return [*picture, label(0, 286, size + 40, 40, 'L_MenuFocus', 'lumen_text' if lit else 'C8FFFFFF', '$VAR[L_ProfileName]', None, 'center', STILL),
+			# over it, as it is left: the one without the light
+			unlit = control('group', vis('!' + LITE), anim('Focus', effect('fade', '0', '0', '1'), reversible='false'), anim('Unfocus', effect('fade', '0', '100', '180'), reversible='false'), face(20, 20, size, False, 'L_Initial'))
+			picture = [control('group', use('L_CardGlide', zoom='103', center='140,140'), *picture, unlit)]
+		name = label(0, 286, size + 40, 40, 'L_MenuFocus', 'lumen_text' if lit else 'C8FFFFFF', '$VAR[L_ProfileName]', None, 'center', STILL)
+		return [*picture, dims(78, name) if lit else name,
 		        label(0, 326, size + 40, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_ProfileUnder]', None, 'center')]
 	people = control('list', *box(30, 472, SCREEN_W - 30, 372), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 2), E('ondown', 9000),
 	                 E('itemlayout', *card_(False), width=cell, height=372),
 	                 E('focusedlayout', control('group', vis(on % 2), *card_(True)), control('group', vis('!' + on % 2), *card_(False)), width=cell, height=372), id=2)
+	ring = use('L_GlideRing', left='30', top='472', pitch=str(cell), w='260', h='260', texture='ring_face.png', zoom='103', center='140,140', shown=on % 2 + ' + Integer.IsGreater(Container(2).NumItems,0)')
 	starts = control('grouplist', *box(40, 866, ROWS_W, 2 * SETTINGS_ROW), E('itemgap', 4), E('usecontrolcoords', 'true'), E('onup', 2), E('ondown', 9000),
 	                 control('radiobutton', use('L_SettingToggle', width=str(ROWS_W), switchx=str(ROWS_W - 36 - 72)), E('label', '$LOCALIZE[31117]'), id=4),
 	                 control('button', use('L_SettingRow', width=str(ROWS_W)), E('label', '$LOCALIZE[31118]'), E('label2', '$INFO[System.ProfileAutoLogin]'),
@@ -441,7 +445,7 @@ def settings_profile():
 	           hero(on % 4, '$LOCALIZE[31117]', '$VAR[L_AsksWho]', '$LOCALIZE[31127]'),
 	           hero(on % 5, '$LOCALIZE[31118]', '$INFO[System.ProfileAutoLogin]', '$LOCALIZE[31128]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]  /  $LOCALIZE[13200]'), CLOCK,
-	           label(40, 420, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31115]'), people, starts),
+	           label(40, 420, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31115]'), people, ring, starts),
 	         type='window')
 
 
@@ -455,7 +459,7 @@ def login_screen():
 	cell, wide, middle = small + gap, large + gap, 20 + large // 2
 	x, width = (SCREEN_W - (most - 1) * cell - wide) // 2, (most - 1) * cell + wide
 	grows = anim('Focus', effect('zoom', '80', '100', '220', tween='cubic', easing='out', center='%d,%d' % (wide // 2, middle)), condition='!%s + !Skin.HasSetting(lumen_no_zoom)' % LITE,
-	             reversible='false')  # see L_CardFocusOn
+	             reversible='false')  # see L_CardGlide
 	others = [face(gap // 2, middle - small // 2, small, False, 'L_Initial'),
 	          label(0, middle + small // 2 + 22, cell, 44, 'L_MenuFocus', 'C8FFFFFF', '$INFO[ListItem.Label]', None, 'center', STILL)]
 	chosen = [control('group', grows, face(gap // 2, middle - large // 2, large, True, 'L_InitialLarge')),
@@ -867,6 +871,12 @@ def long_name(on, *place):
 	return [label(*place, None, None, vis('!System.IdleTime(15)'), E('scroll', 'true')), label(*place, None, None, vis('System.IdleTime(15)'), STILL)]
 
 
+def dims(to, *controls):
+	"""Of a card that shrinks as the focus leaves it (L_CardGlide): what is dimmer without the focus gets there meanwhile (to: how much is left
+	of it, in %), not all at once at the end."""
+	return control('group', anim('Unfocus', effect('fade', '100', to, '180'), condition='!' + LITE), *controls)
+
+
 def left_at(id, *controls):
 	"""A row's focused card, as bright as the others (OTHERS) while the focus is elsewhere. Not a colour that changes: a list works those
 	out when a row changes, and one that changes while a dialog is open over the page would stay dim."""
@@ -918,14 +928,17 @@ def addon_browser():
 		colour = 'FFFFFFFF' if focused else OTHERS
 		icon = addon_icon(20, 20, 240, '', colour)
 		if focused:
-			icon = control('group', use('L_CardFocus', id='9501', zoom='105', center='140,140'), icon, use('L_FocusRing', id='9501', w='260', h='260', texture='ring_square.png'))
-		texts = [label(20, 278, 240, 36, 'L_Meta', colour, '$INFO[ListItem.Label]', None, None, STILL), label(20, 312, 240, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_AddonUnder]')]
+			icon = control('group', use('L_CardGlide', zoom='105', center='140,140'), icon, use('L_CardSettle', id='9501', w='240', h='240', mask='mask_square.png', dark=DARKER))
+		name = label(20, 278, 240, 36, 'L_Meta', colour, '$INFO[ListItem.Label]', None, None, STILL)
+		texts = [dims(82, name) if focused else name, label(20, 312, 240, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_AddonUnder]')]
 		if not focused:
 			return [icon, *texts]
 		return [left_at(9501, icon, *texts)]
 	installed = control('list', *box(20, 560, 1900, 360), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 9501), E('ondown', 51),
 	                    E('onclick', 'Action(Info)'), E('itemlayout', *card_(False), width=272, height=360), E('focusedlayout', *card_(True), width=272, height=360),
 	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), id=9501)
+	ring = use('L_GlideRing', wall='true', of='9501', left='20', top='560', pitch='272', w='260', h='260', texture='ring_square.png', zoom='105', center='140,140',
+	           shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
 	wide, step, check = 296, 308, 376
 
 	def folder(focused):
@@ -951,7 +964,7 @@ def addon_browser():
 		hero(on % 51, '$INFO[Container(51).ListItem.Label]', None, '$VAR[L_AddonFolderAbout]'),
 		hero(on % 9, '$LOCALIZE[24034]', '$LOCALIZE[31101]: $INFO[Window.Property(Updated)]', '$LOCALIZE[31100]'),
 		label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS),
-		label(40, 520, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31109]'), installed,
+		label(40, 520, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31109]'), installed, ring,
 		label(40, 936, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31086]'), updates, id=9500)
 
 	# a folder
@@ -1013,9 +1026,10 @@ def dialog_addon_info():
 	shots = 'Integer.IsGreater(Container(50).NumItems,0)'
 	text = lambda h, cond: control('textbox', *box(40, 616, 960, h), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonThen]'), vis(cond),
 	                               E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'))
-	shot = lambda *more: [control('image', *box(20, 20, 320, 180), E('texture', '$INFO[ListItem.Thumb]', background='true', diffuse='lumen/mask_landscape.png'), E('aspectratio', 'scale', scalediffuse='false')), *more]
+	shot = lambda: [control('image', *box(20, 20, 320, 180), E('texture', '$INFO[ListItem.Thumb]', background='true', diffuse='lumen/mask_landscape.png'), E('aspectratio', 'scale', scalediffuse='false'))]
 	shots_ = control('list', *box(20, 820, 1032, 220), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 9000), E('ondown', 50), vis(shots),
-	                 E('itemlayout', *shot(), width=340, height=220), E('focusedlayout', *shot(use('L_FocusRing', id='50', w='340', h='200', texture='ring_landscape.png')), width=340, height=220), id=50)
+	                 E('itemlayout', *shot(), width=340, height=220), E('focusedlayout', *shot(), width=340, height=220), id=50)
+	ring = use('L_GlideRing', left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', shown='Control.HasFocus(50) + ' + shots)
 	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
 	         E('controls', background(), control('group', under_page('addonsettings'),
 	           addon_icon(1580, 108, 300),
@@ -1024,7 +1038,7 @@ def dialog_addon_info():
 	           label(40, 216, 1500, 40, 'L_Meta', 'CCFFFFFF', '$INFO[ListItem.AddonVersion]' + DOT + '$VAR[L_AddonIs]$INFO[ListItem.AddonCreator,%s$LOCALIZE[31104] ]' % DOT),
 	           control('textbox', *box(40, 268, 1240, plot(4)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonFirst]'),
 	                   E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000')),
-	           buttons, label(40, 568, 960, 40, 'L_Header', 'lumen_text', '$VAR[L_AddonThenTitle]'), text(plot(5), shots), text(plot(12), '![%s]' % shots), shots_, *details, *unseen)),
+	           buttons, label(40, 568, 960, 40, 'L_Header', 'lumen_text', '$VAR[L_AddonThenTitle]'), text(plot(5), shots), text(plot(12), '![%s]' % shots), shots_, ring, *details, *unseen)),
 	         type='dialog')
 
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.14.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.15.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.18.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.14.0: The ring that slides from card to card is also on the pages of films, shows, episodes and people, and in full lists. On a film's page the rows under the cast come back up as quickly as they go down.
+		<news>0.15.0: The ring that slides from card to card is now everywhere: Kodi's film and music libraries, pictures, favourites, programs, games, the TV's channels, recordings and providers, installed add-ons, an add-on's screenshots and profiles. Where the cards fill the page it slides up and down too.
+0.14.0: The ring that slides from card to card is also on the pages of films, shows, episodes and people, and in full lists. On a film's page the rows under the cast come back up as quickly as they go down.
 0.13.0: On the home page and on the settings posters one ring moves with you: it slides to the next card while that one grows and the one you left shrinks, and it stays in place while the rows move under it. Going up a row is as quick as going down. Fixed: moving fast showed two rings for a moment, also on the pages of films, episodes and people, in full lists, in the library and in the source list.
 0.12.3: The drawings of videos, music, pictures, playlists and favourites are the same size as the ones on the settings posters.
 0.12.2: The drawings on the settings posters are all the same size, and in the same place on every poster. The designs are the same.

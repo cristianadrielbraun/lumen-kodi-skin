@@ -250,8 +250,7 @@
 								<effect type="fade" start="100" end="82" time="1" />
 							</animation>
 							<control type="group">
-								<include content="L_CardFocus">
-									<param name="id" value="9501" />
+								<include content="L_CardGlide">
 									<param name="zoom" value="105" />
 									<param name="center" value="140,140" />
 								</include>
@@ -284,24 +283,30 @@
 										<aspectratio>keep</aspectratio>
 									</control>
 								</control>
-								<include content="L_FocusRing">
+								<include content="L_CardSettle">
 									<param name="id" value="9501" />
-									<param name="w" value="260" />
-									<param name="h" value="260" />
-									<param name="texture" value="ring_square.png" />
+									<param name="w" value="240" />
+									<param name="h" value="240" />
+									<param name="mask" value="mask_square.png" />
+									<param name="dark" value="2F000000" />
 								</include>
 							</control>
-							<control type="label">
-								<left>20</left>
-								<top>278</top>
-								<width>240</width>
-								<height>36</height>
-								<font>L_Meta</font>
-								<textcolor>FFFFFFFF</textcolor>
-								<selectedcolor>FFFFFFFF</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label]</label>
-								<scroll>false</scroll>
+							<control type="group">
+								<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite)">
+									<effect type="fade" start="100" end="82" time="180" />
+								</animation>
+								<control type="label">
+									<left>20</left>
+									<top>278</top>
+									<width>240</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label]</label>
+									<scroll>false</scroll>
+								</control>
 							</control>
 							<control type="label">
 								<left>20</left>
@@ -318,6 +323,19 @@
 					</focusedlayout>
 					<content sortby="label" sortorder="ascending">addons://user/all/</content>
 				</control>
+				<include content="L_GlideRing">
+					<param name="wall" value="true" />
+					<param name="of" value="9501" />
+					<param name="left" value="20" />
+					<param name="top" value="560" />
+					<param name="pitch" value="272" />
+					<param name="w" value="260" />
+					<param name="h" value="260" />
+					<param name="texture" value="ring_square.png" />
+					<param name="zoom" value="105" />
+					<param name="center" value="140,140" />
+					<param name="shown" value="Control.HasFocus(9501) + Integer.IsGreater(Container(9501).NumItems,0)" />
+				</include>
 				<control type="label">
 					<left>40</left>
 					<top>936</top>
