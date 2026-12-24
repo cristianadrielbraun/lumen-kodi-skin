@@ -179,8 +179,9 @@ HUB_VALUES = {
 }
 CLOCK = label(1380, 48, 500, 40, 'L_Clock', 'lumen_text_dim', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)'))
 ART = 1130, 84, 640  # a page's large drawing, at its top right: left, top, size
-OTHERS = 'D0FFFFFF'  # the posters without the focus
-HUB_ROW = 440  # as Home's: tools/build_home.py ROW_HEIGHT
+OTHERS, DARKER = 'D0FFFFFF', '2F000000'  # the posters without the focus, and the black over one that makes it as dark
+HUB_TOP, HUB_ROW = 520, 440  # as Home's: tools/build_home.py ROWS_TOP, ROW_HEIGHT
+HUB_PEEK = SCREEN_H - HUB_TOP - HUB_ROW  # the top of the next row, under the focused one: Home's PEEK
 
 
 def hub_vars():
@@ -197,11 +198,12 @@ def hub_vars():
 	return out
 
 
-def moves(kind, end, condition, start=None):
-	"""A part of a page that moves or fades while a condition holds; at once in Lite (1 ms: Kodi never ends one of 0)."""
-	step = lambda time, on: anim('Conditional', effect(kind, start or ('0,0' if kind == 'slide' else '100'), end, time, tween='cubic', easing='out'),
+def moves(kind, end, condition, start=None, time='280', tween='cubic'):
+	"""A part of a page that moves or fades while a condition holds; at once in Lite (1 ms: Kodi never ends one of 0). When the condition
+	ends Kodi plays it backwards, so one that eases out starts slowly on its way back: tween None (an even speed) is the same both ways."""
+	step = lambda time, on: anim('Conditional', effect(kind, start or ('0,0' if kind == 'slide' else '100'), end, time, tween=tween, easing=tween and 'out'),
 	                             condition='[%s] + %s' % (condition, on))
-	return [step('280', '!' + LITE), step('1', LITE)]
+	return [step(time, '!' + LITE), step('1', LITE)]
 
 
 def background():
@@ -250,20 +252,24 @@ def settings_hub():
 			return [control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Icon]', diffuse='lumen/mask_poster.png', colordiffuse=lit if on else OTHERS)),
 			        label(34, 280, 196, 40, 'L_SrcL1', lit if on else OTHERS, '$INFO[ListItem.Label]')]
 		up, down = ids[max(0, n - 1)], ids[min(len(ids) - 1, n + 1)]
-		rows_.append(control('group', *box(0, n * HUB_ROW, SCREEN_W, HUB_ROW),
-			*(moves('fade', '0', focus_in(ids[n + 1:])) if ids[n + 1:] else ()),
+		rows_.append(control('group', E('height', HUB_ROW + HUB_PEEK),
+			*(moves('fade', '0', focus_in(ids[n + 1:]), time='150', tween=None) if ids[n + 1:] else ()),
 			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name),
 			control('list', *box(20, 40, 1900, 370), E('orientation', 'horizontal'), use('L_Scroll', time='200'),
 			        E('onup', up), E('ondown', down), E('itemlayout', *poster(False), width=248, height=370),
-			        E('focusedlayout', control('group', use('L_CardFocus', id=str(ids[n]), zoom='105', center='130,100'), *poster(True),
-			                                   use('L_FocusRing', id=str(ids[n]), w='240', h='350', texture='ring_poster.png')), width=248, height=370),
+			        E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'), *poster(True),
+			                                   use('L_CardSettle', id=str(ids[n]), w='220', h='330', mask='mask_poster.png', dark=DARKER)), width=248, height=370),
 			        E('content', *content), id=ids[n])))
+	scroll = lambda time, on: E('include', E('param', name='time', value=time), content='L_ScrollTime', condition=on)  # at once in Lite, as the fades
 	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'),
 	         E('onload', 'ClearProperty(%s,home)' % POSTER), E('include', 'L_PageOpen'),
 	         E('controls', background(), *heroes,
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
-	           control('group', *box(0, 520, SCREEN_W, len(HUB) * HUB_ROW),
-	                   *[m for n in range(1, len(ids)) for m in moves('slide', '0,-%d' % HUB_ROW, focus_in(ids[n:]))], *rows_)))
+	           # as Home's pages (tools/build_home.py): exactly one row and the peek high, and each row the peek higher than its place, so
+	           # Kodi's own scrolling puts the focused row in the same place, as fast up as down (a Conditional slide starts slowly on its way back)
+	           control('grouplist', *box(0, HUB_TOP, SCREEN_W, HUB_ROW + HUB_PEEK), E('itemgap', -HUB_PEEK), E('orientation', 'vertical'),
+	                   scroll('250', '!' + LITE), scroll('1', LITE), *rows_, id=9000),
+	           use('L_GlidePosters', top=str(HUB_TOP + 40), shown=focus_in(ids))))
 
 
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
@@ -448,7 +454,8 @@ def login_screen():
 	small, large, gap, most = 260, 360, 88, 5
 	cell, wide, middle = small + gap, large + gap, 20 + large // 2
 	x, width = (SCREEN_W - (most - 1) * cell - wide) // 2, (most - 1) * cell + wide
-	grows = anim('Focus', effect('zoom', '80', '100', '220', tween='cubic', easing='out', center='%d,%d' % (wide // 2, middle)), condition='!%s + !Skin.HasSetting(lumen_no_zoom)' % LITE)
+	grows = anim('Focus', effect('zoom', '80', '100', '220', tween='cubic', easing='out', center='%d,%d' % (wide // 2, middle)), condition='!%s + !Skin.HasSetting(lumen_no_zoom)' % LITE,
+	             reversible='false')  # see L_CardFocusOn
 	others = [face(gap // 2, middle - small // 2, small, False, 'L_Initial'),
 	          label(0, middle + small // 2 + 22, cell, 44, 'L_MenuFocus', 'C8FFFFFF', '$INFO[ListItem.Label]', None, 'center', STILL)]
 	chosen = [control('group', grows, face(gap // 2, middle - large // 2, large, True, 'L_InitialLarge')),

@@ -180,7 +180,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<height>80</height>
 						<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>
 						<visible>Control.HasFocus(3500)</visible>
-						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
+						<animation effect="fade" start="0" end="100" time="120" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 					</control>
 					<control type="image">
 						<width>732</width>

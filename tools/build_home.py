@@ -306,7 +306,7 @@ def build():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')),
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')), ('glide', 'true'),
 			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
@@ -327,6 +327,13 @@ def build():
 	w('\t\t\t<include>L_PageAnimation</include>')
 	w('\t\t\t<include>L_DownloadsBody</include>')
 	w('\t\t</control>')
+
+	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
+	w('\t\t<!-- the ring -->')
+	wide = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_LandscapeRow'])
+	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
+	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
+		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
 
 	x.extend(lite_snap(top_bar()))
 	w('\t\t</control>')

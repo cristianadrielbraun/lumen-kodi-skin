@@ -172,33 +172,26 @@
 			<label>$INFO[System.Time]</label>
 			<visible>!Skin.HasSetting(lumen_no_clock)</visible>
 		</control>
-		<control type="group">
+		<control type="grouplist" id="9000">
 			<left>0</left>
 			<top>520</top>
 			<width>1920</width>
-			<height>1320</height>
-			<animation type="Conditional" condition="[Control.HasFocus(9002) | Control.HasFocus(9003)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="slide" start="0,0" end="0,-440" time="280" tween="cubic" easing="out" />
-			</animation>
-			<animation type="Conditional" condition="[Control.HasFocus(9002) | Control.HasFocus(9003)] + Skin.HasSetting(lumen_lite)">
-				<effect type="slide" start="0,0" end="0,-440" time="1" tween="cubic" easing="out" />
-			</animation>
-			<animation type="Conditional" condition="[Control.HasFocus(9003)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="slide" start="0,0" end="0,-440" time="280" tween="cubic" easing="out" />
-			</animation>
-			<animation type="Conditional" condition="[Control.HasFocus(9003)] + Skin.HasSetting(lumen_lite)">
-				<effect type="slide" start="0,0" end="0,-440" time="1" tween="cubic" easing="out" />
-			</animation>
+			<height>560</height>
+			<itemgap>-120</itemgap>
+			<orientation>vertical</orientation>
+			<include content="L_ScrollTime" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="time" value="250" />
+			</include>
+			<include content="L_ScrollTime" condition="Skin.HasSetting(lumen_lite)">
+				<param name="time" value="1" />
+			</include>
 			<control type="group">
-				<left>0</left>
-				<top>0</top>
-				<width>1920</width>
-				<height>440</height>
+				<height>560</height>
 				<animation type="Conditional" condition="[Control.HasFocus(9002) | Control.HasFocus(9003)] + !Skin.HasSetting(lumen_lite)">
-					<effect type="fade" start="100" end="0" time="280" tween="cubic" easing="out" />
+					<effect type="fade" start="100" end="0" time="150" />
 				</animation>
 				<animation type="Conditional" condition="[Control.HasFocus(9002) | Control.HasFocus(9003)] + Skin.HasSetting(lumen_lite)">
-					<effect type="fade" start="100" end="0" time="1" tween="cubic" easing="out" />
+					<effect type="fade" start="100" end="0" time="1" />
 				</animation>
 				<control type="label">
 					<left>40</left>
@@ -244,8 +237,7 @@
 					</itemlayout>
 					<focusedlayout width="248" height="370">
 						<control type="group">
-							<include content="L_CardFocus">
-								<param name="id" value="9001" />
+							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
 							</include>
@@ -267,11 +259,12 @@
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
 							</control>
-							<include content="L_FocusRing">
+							<include content="L_CardSettle">
 								<param name="id" value="9001" />
-								<param name="w" value="240" />
-								<param name="h" value="350" />
-								<param name="texture" value="ring_poster.png" />
+								<param name="w" value="220" />
+								<param name="h" value="330" />
+								<param name="mask" value="mask_poster.png" />
+								<param name="dark" value="2F000000" />
 							</include>
 						</control>
 					</focusedlayout>
@@ -341,15 +334,12 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>0</left>
-				<top>440</top>
-				<width>1920</width>
-				<height>440</height>
+				<height>560</height>
 				<animation type="Conditional" condition="[Control.HasFocus(9003)] + !Skin.HasSetting(lumen_lite)">
-					<effect type="fade" start="100" end="0" time="280" tween="cubic" easing="out" />
+					<effect type="fade" start="100" end="0" time="150" />
 				</animation>
 				<animation type="Conditional" condition="[Control.HasFocus(9003)] + Skin.HasSetting(lumen_lite)">
-					<effect type="fade" start="100" end="0" time="1" tween="cubic" easing="out" />
+					<effect type="fade" start="100" end="0" time="1" />
 				</animation>
 				<control type="label">
 					<left>40</left>
@@ -395,8 +385,7 @@
 					</itemlayout>
 					<focusedlayout width="248" height="370">
 						<control type="group">
-							<include content="L_CardFocus">
-								<param name="id" value="9002" />
+							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
 							</include>
@@ -418,11 +407,12 @@
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
 							</control>
-							<include content="L_FocusRing">
+							<include content="L_CardSettle">
 								<param name="id" value="9002" />
-								<param name="w" value="240" />
-								<param name="h" value="350" />
-								<param name="texture" value="ring_poster.png" />
+								<param name="w" value="220" />
+								<param name="h" value="330" />
+								<param name="mask" value="mask_poster.png" />
+								<param name="dark" value="2F000000" />
 							</include>
 						</control>
 					</focusedlayout>
@@ -487,10 +477,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>0</left>
-				<top>880</top>
-				<width>1920</width>
-				<height>440</height>
+				<height>560</height>
 				<control type="label">
 					<left>40</left>
 					<top>0</top>
@@ -535,8 +522,7 @@
 					</itemlayout>
 					<focusedlayout width="248" height="370">
 						<control type="group">
-							<include content="L_CardFocus">
-								<param name="id" value="9003" />
+							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
 							</include>
@@ -558,11 +544,12 @@
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
 							</control>
-							<include content="L_FocusRing">
+							<include content="L_CardSettle">
 								<param name="id" value="9003" />
-								<param name="w" value="240" />
-								<param name="h" value="350" />
-								<param name="texture" value="ring_poster.png" />
+								<param name="w" value="220" />
+								<param name="h" value="330" />
+								<param name="mask" value="mask_poster.png" />
+								<param name="dark" value="2F000000" />
 							</include>
 						</control>
 					</focusedlayout>
@@ -612,5 +599,9 @@
 				</control>
 			</control>
 		</control>
+		<include content="L_GlidePosters">
+			<param name="top" value="560" />
+			<param name="shown" value="Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)" />
+		</include>
 	</controls>
 </window>

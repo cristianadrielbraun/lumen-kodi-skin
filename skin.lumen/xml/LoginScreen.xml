@@ -180,7 +180,7 @@
 			<focusedlayout height="520" width="448">
 				<control type="group">
 					<control type="group">
-						<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">
+						<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)" reversible="false">
 							<effect type="zoom" start="80" end="100" time="220" tween="cubic" easing="out" center="224,200" />
 						</animation>
 						<control type="group">
