@@ -561,6 +561,7 @@
 							<property name="art">lumen/settings/addons_art.png</property>
 							<property name="about">$LOCALIZE[31073]</property>
 							<onclick>ActivateWindow(addonbrowser,addons://)</onclick>
+							<onclick>SetFocus(9510)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[744]</label>

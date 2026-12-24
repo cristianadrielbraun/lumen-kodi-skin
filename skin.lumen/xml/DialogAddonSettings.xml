@@ -88,15 +88,19 @@
 			<label>$LOCALIZE[31108]</label>
 			<visible>String.IsEmpty(Control.GetLabel(6))</visible>
 		</control>
+		<include content="L_TabBar">
+			<param name="of" value="3" />
+			<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+		</include>
 		<control type="grouplist" id="3">
 			<left>40</left>
 			<top>232</top>
-			<width>1840</width>
+			<width>1240</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
-			<itemgap>8</itemgap>
+			<itemgap>0</itemgap>
 			<include content="L_Scroll">
-				<param name="time" value="200" />
+				<param name="time" value="180" />
 			</include>
 			<ondown>5</ondown>
 			<onup>3</onup>
@@ -198,7 +202,8 @@
 			</control>
 		</control>
 		<control type="togglebutton" id="10">
-			<width min="110">auto</width>
+			<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+			<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 			<height>64</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text_dim</textcolor>
@@ -206,11 +211,11 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<align>center</align>
 			<aligny>center</aligny>
-			<textoffsetx>22</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-			<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-			<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-			<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+			<textoffsetx>5</textoffsetx>
+			<texturefocus />
+			<texturenofocus />
+			<alttexturefocus />
+			<alttexturenofocus />
 		</control>
 		<control type="button" id="7">
 			<width>1240</width>

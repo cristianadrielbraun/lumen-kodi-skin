@@ -12,11 +12,11 @@
 			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="image">
-			<left>1254</left>
-			<top>40</top>
-			<width>542</width>
-			<height>542</height>
-			<texture background="true">lumen/settings/profiles_art.png</texture>
+			<left>1250</left>
+			<top>60</top>
+			<width>640</width>
+			<height>640</height>
+			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/profiles_art.png</texture>
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(2) + !String.IsEqual(Container(2).ListItem.Label,$LOCALIZE[20058])</visible>

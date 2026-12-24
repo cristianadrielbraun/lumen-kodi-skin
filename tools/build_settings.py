@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, label, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, art_above, background, category_pill, help_beside, pill_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, art_above, background, help_beside, tab, tab_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -576,9 +576,9 @@ put(background(),
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenPosterName]'),
     help_beside('$VAR[LumenSettingHelp]'),
-    pill_line(9000, 10000, *[category_pill(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
-                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)))
-                             for n, (key, name, _, _) in enumerate(TABS)]))
+    *tab_line(9000, 10000, 'ControlGroup(9000).HasFocus()', wide=True, *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
+                                                                          E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), wide=True)
+                                                                      for n, (key, name, _, _) in enumerate(TABS)]))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n in range(len(TABS)):
     put(use('L_ScrollBar', id=str(group_id(n) + 9), of=str(group_id(n)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)))

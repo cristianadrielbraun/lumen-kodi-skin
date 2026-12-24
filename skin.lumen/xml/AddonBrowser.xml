@@ -14,148 +14,19 @@
 			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="group" id="9599">
+			<defaultcontrol>9509</defaultcontrol>
 			<animation type="Conditional" condition="Window.IsVisible(addoninformation) | Window.IsVisible(addonsettings)" reversible="false">
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
+			<control type="image">
+				<left>1250</left>
+				<top>60</top>
+				<width>640</width>
+				<height>640</height>
+				<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/addons_art.png</texture>
+			</control>
 			<control type="group" id="9500">
 				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-				<control type="group">
-					<visible>!Control.HasFocus(9501)</visible>
-					<control type="image">
-						<left>1130</left>
-						<top>84</top>
-						<width>640</width>
-						<height>640</height>
-						<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/addons_art.png</texture>
-					</control>
-				</control>
-				<control type="group">
-					<left>1464</left>
-					<top>100</top>
-					<width>416</width>
-					<height>416</height>
-					<visible>Control.HasFocus(9501)</visible>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>416</width>
-						<height>416</height>
-						<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
-						<visible>String.StartsWith(Container(9501).ListItem.Icon,default)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>416</width>
-						<height>416</height>
-						<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture1]</texture>
-						<include content="L_FadeTime">
-							<param name="time" value="200" />
-						</include>
-					</control>
-					<control type="image">
-						<left>104</left>
-						<top>104</top>
-						<width>208</width>
-						<height>208</height>
-						<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph1]</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-				</control>
-				<control type="group">
-					<visible>Control.HasFocus(9501)</visible>
-					<control type="label">
-						<left>40</left>
-						<top>204</top>
-						<width>1240</width>
-						<height>96</height>
-						<font>L_Title</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[Container(9501).ListItem.Label]</label>
-					</control>
-					<control type="label">
-						<left>40</left>
-						<top>314</top>
-						<width>1240</width>
-						<height>40</height>
-						<font>L_Meta</font>
-						<textcolor>CCFFFFFF</textcolor>
-						<selectedcolor>CCFFFFFF</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_AddonNow]</label>
-					</control>
-					<control type="label">
-						<left>40</left>
-						<top>362</top>
-						<width>860</width>
-						<height>76</height>
-						<font>L_Plot</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<wrapmultiline>true</wrapmultiline>
-						<label>$VAR[L_AddonSays]</label>
-					</control>
-				</control>
-				<control type="group">
-					<visible>Control.HasFocus(51)</visible>
-					<control type="label">
-						<left>40</left>
-						<top>204</top>
-						<width>1240</width>
-						<height>96</height>
-						<font>L_Title</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[Container(51).ListItem.Label]</label>
-					</control>
-					<control type="label">
-						<left>40</left>
-						<top>314</top>
-						<width>860</width>
-						<height>76</height>
-						<font>L_Plot</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<wrapmultiline>true</wrapmultiline>
-						<label>$VAR[L_AddonFolderAbout]</label>
-					</control>
-				</control>
-				<control type="group">
-					<visible>Control.HasFocus(9)</visible>
-					<control type="label">
-						<left>40</left>
-						<top>204</top>
-						<width>1240</width>
-						<height>96</height>
-						<font>L_Title</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$LOCALIZE[24034]</label>
-					</control>
-					<control type="label">
-						<left>40</left>
-						<top>314</top>
-						<width>1240</width>
-						<height>40</height>
-						<font>L_Meta</font>
-						<textcolor>CCFFFFFF</textcolor>
-						<selectedcolor>CCFFFFFF</selectedcolor>
-						<aligny>center</aligny>
-						<label>$LOCALIZE[31101]: $INFO[Window.Property(Updated)]</label>
-					</control>
-					<control type="label">
-						<left>40</left>
-						<top>362</top>
-						<width>860</width>
-						<height>76</height>
-						<font>L_Plot</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<wrapmultiline>true</wrapmultiline>
-						<label>$LOCALIZE[31100]</label>
-					</control>
-				</control>
 				<control type="label">
 					<left>40</left>
 					<top>48</top>
@@ -165,65 +36,146 @@
 					<textcolor>lumen_text_dim</textcolor>
 					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
-					<label>$LOCALIZE[5]  /  $LOCALIZE[24001]</label>
+					<label>$LOCALIZE[5]</label>
 				</control>
 				<control type="label">
 					<left>40</left>
-					<top>520</top>
-					<width>900</width>
-					<height>40</height>
-					<font>L_Header</font>
+					<top>114</top>
+					<width>1160</width>
+					<height>96</height>
+					<font>L_Title</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
-					<label>$LOCALIZE[31109]</label>
+					<label>$LOCALIZE[24001]</label>
 				</control>
-				<control type="list" id="9501">
+				<control type="group">
+					<visible>!Control.HasFocus(9501)</visible>
+					<control type="textbox">
+						<left>1340</left>
+						<top>512</top>
+						<width>540</width>
+						<height>502</height>
+						<font>L_Plot</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<label>$VAR[L_AddonTabAbout]</label>
+						<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Control.HasFocus(9501)</visible>
+					<control type="group">
+						<left>1340</left>
+						<top>512</top>
+						<width>88</width>
+						<height>88</height>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>88</width>
+							<height>88</height>
+							<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+							<visible>String.StartsWith(Container(9501).ListItem.Icon,default)</visible>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>88</width>
+							<height>88</height>
+							<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture1]</texture>
+						</control>
+						<control type="image">
+							<left>22</left>
+							<top>22</top>
+							<width>44</width>
+							<height>44</height>
+							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph1]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+					</control>
+					<control type="label">
+						<left>1448</left>
+						<top>516</top>
+						<width>432</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Container(9501).ListItem.Label]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="label">
+						<left>1448</left>
+						<top>556</top>
+						<width>432</width>
+						<height>40</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Container(9501).ListItem.AddonCreator,$LOCALIZE[31104] ]</label>
+					</control>
+					<control type="textbox">
+						<left>1340</left>
+						<top>620</top>
+						<width>540</width>
+						<height>403</height>
+						<font>L_Plot</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<label>[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]</label>
+						<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
+					</control>
+				</control>
+				<control type="panel" id="9501">
 					<left>20</left>
-					<top>560</top>
-					<width>1900</width>
-					<height>360</height>
-					<orientation>horizontal</orientation>
+					<top>310</top>
+					<width>1280</width>
+					<height>704</height>
+					<orientation>vertical</orientation>
+					<onup>9510</onup>
+					<ondown>noop</ondown>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+					<pagecontrol>61</pagecontrol>
 					<include content="L_Scroll">
-						<param name="time" value="200" />
+						<param name="time" value="240" />
 					</include>
-					<onup>9501</onup>
-					<ondown>51</ondown>
 					<onclick>Action(Info)</onclick>
-					<itemlayout width="272" height="360">
+					<itemlayout width="256" height="352">
 						<control type="group">
 							<left>20</left>
 							<top>20</top>
-							<width>240</width>
-							<height>240</height>
+							<width>216</width>
+							<height>216</height>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
-								<width>240</width>
-								<height>240</height>
+								<width>216</width>
+								<height>216</height>
 								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
 								<visible>String.StartsWith(ListItem.Icon,default)</visible>
 							</control>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
-								<width>240</width>
-								<height>240</height>
+								<width>216</width>
+								<height>216</height>
 								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPicture]</texture>
 							</control>
 							<control type="image">
-								<left>60</left>
-								<top>60</top>
-								<width>120</width>
-								<height>120</height>
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
 								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
 						<control type="label">
 							<left>20</left>
-							<top>278</top>
-							<width>240</width>
+							<top>252</top>
+							<width>216</width>
 							<height>36</height>
 							<font>L_Meta</font>
 							<textcolor>D0FFFFFF</textcolor>
@@ -234,8 +186,8 @@
 						</control>
 						<control type="label">
 							<left>20</left>
-							<top>312</top>
-							<width>240</width>
+							<top>284</top>
+							<width>216</width>
 							<height>32</height>
 							<font>L_Small</font>
 							<textcolor>lumen_text_dim</textcolor>
@@ -244,7 +196,7 @@
 							<label>$VAR[L_AddonUnder]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="272" height="360">
+					<focusedlayout width="256" height="352">
 						<control type="group">
 							<animation type="Conditional" condition="!Control.HasFocus(9501)" reversible="false">
 								<effect type="fade" start="100" end="82" time="1" />
@@ -252,41 +204,41 @@
 							<control type="group">
 								<include content="L_CardGlide">
 									<param name="zoom" value="105" />
-									<param name="center" value="140,140" />
+									<param name="center" value="128,128" />
 								</include>
 								<control type="group">
 									<left>20</left>
 									<top>20</top>
-									<width>240</width>
-									<height>240</height>
+									<width>216</width>
+									<height>216</height>
 									<control type="image">
 										<left>0</left>
 										<top>0</top>
-										<width>240</width>
-										<height>240</height>
+										<width>216</width>
+										<height>216</height>
 										<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
 										<visible>String.StartsWith(ListItem.Icon,default)</visible>
 									</control>
 									<control type="image">
 										<left>0</left>
 										<top>0</top>
-										<width>240</width>
-										<height>240</height>
+										<width>216</width>
+										<height>216</height>
 										<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$VAR[L_AddonPicture]</texture>
 									</control>
 									<control type="image">
-										<left>60</left>
-										<top>60</top>
-										<width>120</width>
-										<height>120</height>
+										<left>54</left>
+										<top>54</top>
+										<width>108</width>
+										<height>108</height>
 										<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
 										<aspectratio>keep</aspectratio>
 									</control>
 								</control>
 								<include content="L_CardSettle">
 									<param name="id" value="9501" />
-									<param name="w" value="240" />
-									<param name="h" value="240" />
+									<param name="w" value="216" />
+									<param name="h" value="216" />
 									<param name="mask" value="mask_square.png" />
 									<param name="dark" value="2F000000" />
 								</include>
@@ -297,8 +249,8 @@
 								</animation>
 								<control type="label">
 									<left>20</left>
-									<top>278</top>
-									<width>240</width>
+									<top>252</top>
+									<width>216</width>
 									<height>36</height>
 									<font>L_Meta</font>
 									<textcolor>FFFFFFFF</textcolor>
@@ -310,8 +262,8 @@
 							</control>
 							<control type="label">
 								<left>20</left>
-								<top>312</top>
-								<width>240</width>
+								<top>284</top>
+								<width>216</width>
 								<height>32</height>
 								<font>L_Small</font>
 								<textcolor>lumen_text_dim</textcolor>
@@ -327,157 +279,239 @@
 					<param name="wall" value="true" />
 					<param name="of" value="9501" />
 					<param name="left" value="20" />
-					<param name="top" value="560" />
-					<param name="pitch" value="272" />
-					<param name="w" value="260" />
-					<param name="h" value="260" />
+					<param name="top" value="310" />
+					<param name="pitch" value="256" />
+					<param name="drop" value="352" />
+					<param name="w" value="236" />
+					<param name="h" value="236" />
 					<param name="texture" value="ring_square.png" />
 					<param name="zoom" value="105" />
-					<param name="center" value="140,140" />
+					<param name="center" value="128,128" />
 					<param name="shown" value="Control.HasFocus(9501) + Integer.IsGreater(Container(9501).NumItems,0)" />
 				</include>
-				<control type="label">
-					<left>40</left>
-					<top>936</top>
-					<width>900</width>
-					<height>40</height>
-					<font>L_Header</font>
-					<textcolor>lumen_text</textcolor>
-					<selectedcolor>lumen_text</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31086]</label>
-				</control>
-				<control type="radiobutton" id="9">
-					<left>40</left>
-					<top>996</top>
-					<width>376</width>
+				<include content="L_ScrollBar">
+					<param name="id" value="61" />
+					<param name="of" value="9501" />
+					<param name="left" value="1300" />
+					<param name="top" value="322" />
+					<param name="height" value="708" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+				<include content="L_TabBar">
+					<param name="of" value="9509" />
+					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+				</include>
+			</control>
+			<control type="grouplist" id="9509">
+				<left>40</left>
+				<top>232</top>
+				<width>1240</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<include content="L_Scroll">
+					<param name="time" value="180" />
+				</include>
+				<ondown>SetFocus(9510)</ondown>
+				<ondown>SetFocus(9501)</ondown>
+				<onup>9509</onup>
+				<control type="togglebutton" id="9510">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>24</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_refresh.png</textureradioonfocus>
-					<textureradioonnofocus colordiffuse="lumen_text">lumen/menu_refresh.png</textureradioonnofocus>
-					<textureradioondisabled colordiffuse="lumen_disabled">lumen/menu_refresh.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_refresh.png</textureradioofffocus>
-					<textureradiooffnofocus colordiffuse="lumen_text">lumen/menu_refresh.png</textureradiooffnofocus>
-					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/menu_refresh.png</textureradiooffdisabled>
-					<radioposx>28</radioposx>
-					<radioposy>14</radioposy>
-					<radiowidth>36</radiowidth>
-					<radioheight>36</radioheight>
-					<label>  $LOCALIZE[31110]</label>
-					<onup>9501</onup>
-					<ondown>9</ondown>
-					<onright>51</onright>
-					<onleft>9</onleft>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31109]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>Control.HasFocus(9501)</usealttexture>
+					<altlabel>[COLOR lumen_text]$LOCALIZE[31109][/COLOR]</altlabel>
+					<onclick>SetFocus(9501)</onclick>
+				</control>
+				<control type="togglebutton" id="9511">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31087]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://user/)</onclick>
+				</control>
+				<control type="togglebutton" id="9512">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31088]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://outdated/)</onclick>
+				</control>
+				<control type="togglebutton" id="9513">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31089]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://downloading/)</onclick>
+				</control>
+				<control type="togglebutton" id="9514">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31090]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://recently_updated/)</onclick>
+				</control>
+				<control type="togglebutton" id="9515">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31091]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://repos/)</onclick>
+				</control>
+				<control type="togglebutton" id="9516">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31092]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>InstallFromZip</onclick>
+				</control>
+				<control type="togglebutton" id="9517">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[137]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://search/)</onclick>
+				</control>
+				<control type="togglebutton" id="9">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31110]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
 				</control>
 			</control>
 			<control type="list" id="51">
-				<left>428</left>
-				<top>996</top>
-				<width>1492</width>
-				<height>64</height>
-				<orientation>horizontal</orientation>
-				<include content="L_Scroll">
-					<param name="time" value="200" />
-				</include>
+				<left>-200</left>
+				<top>-200</top>
+				<width>100</width>
+				<height>100</height>
+				<orientation>vertical</orientation>
 				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-				<onup>9501</onup>
-				<ondown>51</ondown>
-				<onleft>9</onleft>
-				<itemlayout width="308" height="64">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>296</width>
-						<height>64</height>
-						<texture border="32" colordiffuse="lumen_button">lumen/pill.png</texture>
-					</control>
-					<control type="image">
-						<left>28</left>
-						<top>14</top>
-						<width>36</width>
-						<height>36</height>
-						<texture colordiffuse="lumen_text">$INFO[ListItem.Icon]</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<left>78</left>
-						<top>0</top>
-						<width>198</width>
-						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_AddonFolder]</label>
-					</control>
-				</itemlayout>
-				<focusedlayout width="308" height="64">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>296</width>
-						<height>64</height>
-						<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-						<visible>Control.HasFocus(51)</visible>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>296</width>
-						<height>64</height>
-						<texture border="32" colordiffuse="lumen_button">lumen/pill.png</texture>
-						<visible>!Control.HasFocus(51)</visible>
-					</control>
-					<control type="image">
-						<left>28</left>
-						<top>14</top>
-						<width>36</width>
-						<height>36</height>
-						<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Icon]</texture>
-						<visible>Control.HasFocus(51)</visible>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<left>78</left>
-						<top>0</top>
-						<width>198</width>
-						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_AddonFolder]</label>
-						<visible>Control.HasFocus(51)</visible>
-					</control>
-					<control type="image">
-						<left>28</left>
-						<top>14</top>
-						<width>36</width>
-						<height>36</height>
-						<texture colordiffuse="lumen_text">$INFO[ListItem.Icon]</texture>
-						<visible>!Control.HasFocus(51)</visible>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<left>78</left>
-						<top>0</top>
-						<width>198</width>
-						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_AddonFolder]</label>
-						<visible>!Control.HasFocus(51)</visible>
-					</control>
-				</focusedlayout>
+				<onfocus>SetFocus(9509)</onfocus>
+				<animation type="Focus">
+					<effect type="fade" start="100" end="100" time="1" />
+				</animation>
+				<itemlayout width="100" height="10" />
+				<focusedlayout width="100" height="10" />
 			</control>
 			<control type="list" id="50">
 				<left>40</left>
@@ -628,7 +662,7 @@
 				<control type="label">
 					<left>40</left>
 					<top>114</top>
-					<width>1500</width>
+					<width>1160</width>
 					<height>96</height>
 					<font>L_Title</font>
 					<textcolor>lumen_text</textcolor>
@@ -637,62 +671,64 @@
 					<label>$INFO[Container.FolderName]</label>
 				</control>
 				<control type="group">
-					<visible>!!String.IsEmpty(Container(50).ListItem.AddonName)</visible>
-					<control type="image">
-						<left>1278</left>
-						<top>304</top>
-						<width>500</width>
-						<height>500</height>
-						<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/addons_art.png</texture>
-					</control>
-				</control>
-				<control type="group">
 					<visible>!String.IsEmpty(Container(50).ListItem.AddonName)</visible>
 					<control type="group">
 						<left>1340</left>
-						<top>322</top>
-						<width>256</width>
-						<height>256</height>
+						<top>512</top>
+						<width>88</width>
+						<height>88</height>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
-							<width>256</width>
-							<height>256</height>
+							<width>88</width>
+							<height>88</height>
 							<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
 							<visible>String.StartsWith(Container(50).ListItem.Icon,default)</visible>
 						</control>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
-							<width>256</width>
-							<height>256</height>
+							<width>88</width>
+							<height>88</height>
 							<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture50]</texture>
 						</control>
 						<control type="image">
-							<left>64</left>
-							<top>64</top>
-							<width>128</width>
-							<height>128</height>
+							<left>22</left>
+							<top>22</top>
+							<width>44</width>
+							<height>44</height>
 							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 					</control>
 					<control type="label">
-						<left>1340</left>
-						<top>598</top>
-						<width>540</width>
+						<left>1448</left>
+						<top>516</top>
+						<width>432</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Container(50).ListItem.Label]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="label">
+						<left>1448</left>
+						<top>556</top>
+						<width>432</width>
 						<height>40</height>
 						<font>L_Meta</font>
-						<textcolor>CCFFFFFF</textcolor>
-						<selectedcolor>CCFFFFFF</selectedcolor>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
 						<aligny>center</aligny>
 						<label>$INFO[Container(50).ListItem.AddonCreator,$LOCALIZE[31104] ]</label>
 					</control>
 					<control type="textbox">
 						<left>1340</left>
-						<top>646</top>
+						<top>620</top>
 						<width>540</width>
-						<height>370</height>
+						<height>403</height>
 						<font>L_Plot</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<label>$VAR[L_AddonAbout]</label>

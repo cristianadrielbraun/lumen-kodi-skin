@@ -136,10 +136,6 @@ msgctxt "#31085"
 msgid "The sea was never this quiet."
 msgstr "El mar nunca estuvo tan quieto."
 
-msgctxt "#31086"
-msgid "More"
-msgstr "Más"
-
 msgctxt "#31087"
 msgid "By kind"
 msgstr "Por tipo"
@@ -233,7 +229,7 @@ msgid "Installed"
 msgstr "Instalados"
 
 msgctxt "#31110"
-msgid "Check for updates"
+msgid "Check updates"
 msgstr "Buscar novedades"
 
 msgctxt "#31111"
@@ -496,7 +492,7 @@ msgstr "Qué y dónde"
 
 msgctxt "#31177"
 msgid "When and how fast"
-msgstr "Cuándo y a qué velocidad"
+msgstr "Horario y velocidad"
 
 msgctxt "#31178"
 msgid "The picture behind each page, the clock, and what the cards do when you reach them."
@@ -637,6 +633,10 @@ msgstr "Siguen mientras ves algo"
 msgctxt "#31212"
 msgid "Downloads are off. The switch is in What and where."
 msgstr "Las descargas están desactivadas. El interruptor está en Qué y dónde."
+
+msgctxt "#31213"
+msgid "Everything installed on this device. OK on one opens its page."
+msgstr "Todo lo que hay instalado en este equipo. OK sobre uno abre su página."
 
 msgctxt "#31800"
 msgid "Movies"

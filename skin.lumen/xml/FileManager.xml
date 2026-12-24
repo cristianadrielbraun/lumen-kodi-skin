@@ -13,11 +13,11 @@
 			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="image">
-			<left>1292</left>
-			<top>3</top>
-			<width>444</width>
-			<height>444</height>
-			<texture background="true">lumen/settings/files_art.png</texture>
+			<left>1250</left>
+			<top>60</top>
+			<width>640</width>
+			<height>640</height>
+			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/files_art.png</texture>
 		</control>
 		<control type="label">
 			<left>40</left>

@@ -18,57 +18,68 @@
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
 			<control type="image">
-				<left>1292</left>
-				<top>20</top>
-				<width>344</width>
-				<height>344</height>
-				<texture background="true">lumen/settings/eventlog_art.png</texture>
+				<left>1250</left>
+				<top>60</top>
+				<width>640</width>
+				<height>640</height>
+				<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/eventlog_art.png</texture>
 			</control>
 			<control type="group">
 				<visible>!Integer.IsEqual(Container(50).NumItems,0)</visible>
 				<control type="group">
 					<left>1340</left>
-					<top>322</top>
-					<width>200</width>
-					<height>200</height>
+					<top>512</top>
+					<width>88</width>
+					<height>88</height>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>200</width>
-						<height>200</height>
+						<width>88</width>
+						<height>88</height>
 						<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
 						<visible>String.StartsWith(Container(50).ListItem.Icon,default)</visible>
 					</control>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>200</width>
-						<height>200</height>
+						<width>88</width>
+						<height>88</height>
 						<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture50]</texture>
 					</control>
 					<control type="image">
-						<left>50</left>
-						<top>50</top>
-						<width>100</width>
-						<height>100</height>
+						<left>22</left>
+						<top>22</top>
+						<width>44</width>
+						<height>44</height>
 						<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 				</control>
 				<control type="label">
-					<left>1340</left>
-					<top>542</top>
-					<width>540</width>
+					<left>1448</left>
+					<top>516</top>
+					<width>432</width>
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
 					<selectedcolor>CCFFFFFF</selectedcolor>
 					<aligny>center</aligny>
-					<label>$VAR[L_EventLevel]  •  $INFO[Container(50).ListItem.Label2]</label>
+					<label>$VAR[L_EventLevel]</label>
+				</control>
+				<control type="label">
+					<left>1448</left>
+					<top>556</top>
+					<width>432</width>
+					<height>40</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Container(50).ListItem.Label2]</label>
 				</control>
 				<control type="textbox">
 					<left>1340</left>
-					<top>590</top>
+					<top>620</top>
 					<width>540</width>
 					<height>337</height>
 					<font>L_Plot</font>

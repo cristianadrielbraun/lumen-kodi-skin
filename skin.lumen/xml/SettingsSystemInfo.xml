@@ -13,11 +13,11 @@
 			<texture>lumen/glow_page.png</texture>
 		</control>
 		<control type="image">
-			<left>1260</left>
-			<top>11</top>
-			<width>469</width>
-			<height>469</height>
-			<texture background="true">lumen/settings/sysinfo_art.png</texture>
+			<left>1250</left>
+			<top>60</top>
+			<width>640</width>
+			<height>640</height>
+			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/sysinfo_art.png</texture>
 		</control>
 		<control type="label">
 			<left>40</left>
@@ -45,7 +45,7 @@
 		</control>
 		<control type="label">
 			<left>40</left>
-			<top>146</top>
+			<top>114</top>
 			<width>1160</width>
 			<height>96</height>
 			<font>L_Title</font>
@@ -54,42 +54,34 @@
 			<aligny>center</aligny>
 			<label>$VAR[L_SysTitle]</label>
 		</control>
-		<control type="label">
-			<left>40</left>
-			<top>258</top>
-			<width>1160</width>
-			<height>36</height>
-			<font>L_Meta</font>
-			<textcolor>CCFFFFFF</textcolor>
-			<selectedcolor>CCFFFFFF</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_SysLine]</label>
-		</control>
-		<control type="label">
-			<left>40</left>
-			<top>304</top>
-			<width>1160</width>
-			<height>40</height>
+		<control type="textbox">
+			<left>1340</left>
+			<top>512</top>
+			<width>540</width>
+			<height>139</height>
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
-			<selectedcolor>lumen_text_dim</selectedcolor>
-			<aligny>center</aligny>
-			<label>$INFO[Window(Home).Property(lumen.sys.says)]</label>
+			<label>[COLOR CCFFFFFF]$VAR[L_SysLine][/COLOR]$INFO[Window(Home).Property(lumen.sys.says),[CR]]</label>
 		</control>
+		<include content="L_TabBar">
+			<param name="of" value="9000" />
+			<param name="lit" value="!Control.HasFocus(60)" />
+		</include>
 		<control type="grouplist" id="9000">
 			<left>40</left>
-			<top>418</top>
-			<width>1840</width>
+			<top>232</top>
+			<width>1240</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
-			<itemgap>8</itemgap>
+			<itemgap>0</itemgap>
 			<include content="L_Scroll">
-				<param name="time" value="200" />
+				<param name="time" value="180" />
 			</include>
 			<ondown>60</ondown>
 			<onup>9000</onup>
 			<control type="togglebutton" id="95">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -97,15 +89,16 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[20037]</label>
 			</control>
 			<control type="togglebutton" id="94">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -113,15 +106,16 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[13277]</label>
 			</control>
 			<control type="togglebutton" id="96">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -129,15 +123,16 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[13279]</label>
 			</control>
 			<control type="togglebutton" id="97">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -145,15 +140,16 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[13280]</label>
 			</control>
 			<control type="togglebutton" id="98">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -161,15 +157,16 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[13281]</label>
 			</control>
 			<control type="togglebutton" id="99">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -177,16 +174,17 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[19191]</label>
 				<visible>Control.IsEnabled(99)</visible>
 			</control>
 			<control type="togglebutton" id="100">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -194,16 +192,17 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[12389]</label>
 				<selected>Control.HasFocus(60)</selected>
 			</control>
 			<control type="togglebutton" id="101">
-				<width min="110">auto</width>
+				<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+				<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
@@ -211,11 +210,11 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
-				<textoffsetx>22</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="FF1E1E23">lumen/pill.png</texturenofocus>
-				<alttexturefocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturefocus>
-				<alttexturenofocus border="32" colordiffuse="FF55555C">lumen/pill.png</alttexturenofocus>
+				<textoffsetx>5</textoffsetx>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
 				<label>$LOCALIZE[12396]</label>
 			</control>
 		</control>
@@ -344,17 +343,17 @@
 		</control>
 		<control type="group" id="104">
 			<left>40</left>
-			<top>562</top>
-			<width>1840</width>
-			<height>140</height>
+			<top>334</top>
+			<width>1240</width>
+			<height>328</height>
 			<visible>Control.HasFocus(95)</visible>
 			<control type="grouplist">
 				<left>0</left>
 				<top>0</top>
-				<width>1840</width>
+				<width>1240</width>
 				<height>140</height>
 				<orientation>horizontal</orientation>
-				<itemgap>80</itemgap>
+				<itemgap>250</itemgap>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.use))</visible>
 				<control type="group">
 					<width>400</width>
@@ -472,6 +471,15 @@
 						<label>$INFO[Window(Home).Property(lumen.sys.memory.about)]</label>
 					</control>
 				</control>
+			</control>
+			<control type="grouplist">
+				<left>0</left>
+				<top>164</top>
+				<width>1240</width>
+				<height>140</height>
+				<orientation>horizontal</orientation>
+				<itemgap>250</itemgap>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.use))</visible>
 				<control type="group">
 					<width>400</width>
 					<height>132</height>
@@ -594,7 +602,7 @@
 				<control type="label">
 					<left>0</left>
 					<top>0</top>
-					<width>300</width>
+					<width>250</width>
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
@@ -603,9 +611,9 @@
 					<label>$LOCALIZE[31994]</label>
 				</control>
 				<control type="label">
-					<left>460</left>
+					<left>250</left>
 					<top>0</top>
-					<width>400</width>
+					<width>340</width>
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -617,16 +625,16 @@
 				<control type="progress">
 					<left>0</left>
 					<top>48</top>
-					<width>860</width>
+					<width>590</width>
 					<height>10</height>
 					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
 					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
 					<info>System.CPUUsage</info>
 				</control>
 				<control type="label">
-					<left>940</left>
+					<left>650</left>
 					<top>0</top>
-					<width>300</width>
+					<width>250</width>
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
@@ -635,9 +643,9 @@
 					<label>$LOCALIZE[31145]</label>
 				</control>
 				<control type="label">
-					<left>1400</left>
+					<left>900</left>
 					<top>0</top>
-					<width>400</width>
+					<width>340</width>
 					<height>40</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -647,9 +655,9 @@
 					<label>$INFO[System.Memory(used.percent)] / $INFO[System.Memory(total)]</label>
 				</control>
 				<control type="progress">
-					<left>940</left>
+					<left>650</left>
 					<top>48</top>
-					<width>860</width>
+					<width>590</width>
 					<height>10</height>
 					<texturebg border="5" colordiffuse="lumen_soft">lumen/bar.png</texturebg>
 					<midtexture border="5" colordiffuse="lumen_focus">lumen/bar.png</midtexture>
@@ -661,7 +669,7 @@
 			<visible>Control.HasFocus(95)</visible>
 			<control type="grouplist">
 				<left>40</left>
-				<top>774</top>
+				<top>680</top>
 				<width>610</width>
 				<height>288</height>
 				<control type="group">
@@ -745,7 +753,7 @@
 			</control>
 			<control type="grouplist">
 				<left>690</left>
-				<top>774</top>
+				<top>680</top>
 				<width>550</width>
 				<height>288</height>
 				<control type="group">
@@ -856,7 +864,7 @@
 			</control>
 			<control type="grouplist">
 				<left>1280</left>
-				<top>774</top>
+				<top>680</top>
 				<width>600</width>
 				<height>288</height>
 				<control type="group">
@@ -942,13 +950,13 @@
 		</control>
 		<control type="panel">
 			<left>40</left>
-			<top>562</top>
-			<width>1840</width>
+			<top>334</top>
+			<width>1240</width>
 			<height>492</height>
 			<orientation>vertical</orientation>
 			<enable>false</enable>
 			<visible>Control.HasFocus(94) + !String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
-			<itemlayout height="164" width="920">
+			<itemlayout height="164" width="620">
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -959,7 +967,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>8</top>
-					<width>710</width>
+					<width>430</width>
 					<height>44</height>
 					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
@@ -971,7 +979,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>50</top>
-					<width>710</width>
+					<width>430</width>
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
@@ -982,7 +990,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>86</top>
-					<width>710</width>
+					<width>430</width>
 					<height>34</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -992,7 +1000,7 @@
 					<scroll>false</scroll>
 				</control>
 			</itemlayout>
-			<focusedlayout height="164" width="920">
+			<focusedlayout height="164" width="620">
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -1003,7 +1011,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>8</top>
-					<width>710</width>
+					<width>430</width>
 					<height>44</height>
 					<font>L_MenuFocus</font>
 					<textcolor>lumen_text</textcolor>
@@ -1015,7 +1023,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>50</top>
-					<width>710</width>
+					<width>430</width>
 					<height>36</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
@@ -1026,7 +1034,7 @@
 				<control type="label">
 					<left>160</left>
 					<top>86</top>
-					<width>710</width>
+					<width>430</width>
 					<height>34</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -1091,15 +1099,15 @@
 			<visible>Control.HasFocus(96)</visible>
 			<control type="grouplist">
 				<left>40</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
+				<top>318</top>
+				<width>1240</width>
+				<height>648</height>
 				<control type="group">
 					<height>72</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1108,9 +1116,9 @@
 						<label>Internet</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1125,7 +1133,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1134,9 +1142,9 @@
 						<label>$LOCALIZE[31139]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1151,7 +1159,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1160,9 +1168,9 @@
 						<label>$LOCALIZE[150]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1177,7 +1185,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1186,9 +1194,9 @@
 						<label>$LOCALIZE[149]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1198,18 +1206,12 @@
 						<scroll>false</scroll>
 					</control>
 				</control>
-			</control>
-			<control type="grouplist">
-				<left>980</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
 				<control type="group">
 					<height>72</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1218,9 +1220,9 @@
 						<label>$LOCALIZE[13160]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1235,7 +1237,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1244,9 +1246,9 @@
 						<label>$LOCALIZE[13159]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1261,7 +1263,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1270,9 +1272,9 @@
 						<label>$LOCALIZE[13161]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1287,7 +1289,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1296,9 +1298,9 @@
 						<label>$LOCALIZE[20307]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1314,16 +1316,16 @@
 			<visible>Control.HasFocus(97)</visible>
 			<control type="grouplist">
 				<left>40</left>
-				<top>562</top>
-				<width>1800</width>
-				<height>462</height>
+				<top>318</top>
+				<width>1240</width>
+				<height>648</height>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>66</height>
+						<width>320</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1331,10 +1333,10 @@
 						<label>$LOCALIZE[31137]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1344,12 +1346,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>66</height>
+						<width>320</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1357,10 +1359,10 @@
 						<label>HDR</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1370,12 +1372,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>66</height>
+						<width>320</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1383,10 +1385,10 @@
 						<label>$LOCALIZE[31140]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1396,13 +1398,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<visible>String.Contains(System.GPUTemperature,°)</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>66</height>
+						<width>320</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1410,10 +1412,10 @@
 						<label>$LOCALIZE[31141]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1423,13 +1425,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<visible>!String.IsEmpty(Control.GetLabel(4))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>66</height>
+						<width>320</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1437,10 +1439,10 @@
 						<label>$LOCALIZE[31142]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1450,13 +1452,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1466,13 +1468,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>66</height>
+					<height>72</height>
 					<visible>!String.IsEmpty(Control.GetLabel(6)) + !String.StartsWith(Control.GetLabel(6),$LOCALIZE[22010])</visible>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>1530</width>
-						<height>66</height>
+						<width>910</width>
+						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1487,16 +1489,16 @@
 			<visible>Control.HasFocus(98) + !String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
 			<control type="grouplist">
 				<left>40</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
+				<top>318</top>
+				<width>1240</width>
+				<height>648</height>
 				<control type="group">
 					<height>72</height>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.hardware))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1505,9 +1507,9 @@
 						<label>Hardware</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1523,7 +1525,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1532,9 +1534,9 @@
 						<label>$LOCALIZE[31994]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1550,7 +1552,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1559,9 +1561,9 @@
 						<label>SoC</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1577,7 +1579,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1586,9 +1588,9 @@
 						<label>$LOCALIZE[31152]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1598,19 +1600,13 @@
 						<scroll>false</scroll>
 					</control>
 				</control>
-			</control>
-			<control type="grouplist">
-				<left>980</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
 				<control type="group">
 					<height>72</height>
 					<visible>!String.StartsWith(System.CPUFrequency,0) + !String.IsEmpty(System.CPUFrequency)</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1619,9 +1615,9 @@
 						<label>$LOCALIZE[31143]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1637,7 +1633,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1646,9 +1642,9 @@
 						<label>$LOCALIZE[31141]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1663,7 +1659,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1672,9 +1668,9 @@
 						<label>$LOCALIZE[31145]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1690,7 +1686,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1699,9 +1695,9 @@
 						<label>$LOCALIZE[31144]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1716,7 +1712,7 @@
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
+						<width>320</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
@@ -1725,9 +1721,9 @@
 						<label>$LOCALIZE[31136]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
+						<width>910</width>
 						<height>72</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -1743,16 +1739,16 @@
 			<visible>Control.HasFocus(99)</visible>
 			<control type="grouplist">
 				<left>40</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
+				<top>318</top>
+				<width>1240</width>
+				<height>704</height>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1760,10 +1756,10 @@
 						<label>$LOCALIZE[19012]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1773,12 +1769,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1786,10 +1782,10 @@
 						<label>$LOCALIZE[19114]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1799,12 +1795,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1812,10 +1808,10 @@
 						<label>$LOCALIZE[19115]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1825,12 +1821,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1838,10 +1834,10 @@
 						<label>$LOCALIZE[19116]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1851,12 +1847,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1864,10 +1860,10 @@
 						<label>$LOCALIZE[19120]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1876,19 +1872,13 @@
 						<scroll>false</scroll>
 					</control>
 				</control>
-			</control>
-			<control type="grouplist">
-				<left>980</left>
-				<top>562</top>
-				<width>900</width>
-				<height>432</height>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1896,10 +1886,10 @@
 						<label>$LOCALIZE[19019]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1909,13 +1899,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<visible>!String.IsEmpty(Control.GetLabel(9))</visible>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1925,13 +1915,13 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<visible>!String.IsEmpty(Control.GetLabel(8))</visible>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1941,12 +1931,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1954,10 +1944,10 @@
 						<label>$LOCALIZE[19163]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1967,12 +1957,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -1980,10 +1970,10 @@
 						<label>$LOCALIZE[31151]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -1993,12 +1983,12 @@
 					</control>
 				</control>
 				<control type="group">
-					<height>72</height>
+					<height>64</height>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>260</width>
-						<height>72</height>
+						<width>320</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
 						<selectedcolor>lumen_text_dim</selectedcolor>
@@ -2006,10 +1996,10 @@
 						<label>$LOCALIZE[19025]</label>
 					</control>
 					<control type="label">
-						<left>270</left>
+						<left>330</left>
 						<top>0</top>
-						<width>630</width>
-						<height>72</height>
+						<width>910</width>
+						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
 						<selectedcolor>lumen_text</selectedcolor>
@@ -2022,12 +2012,12 @@
 		</control>
 		<control type="grouplist">
 			<left>40</left>
-			<top>562</top>
-			<width>1840</width>
-			<height>480</height>
+			<top>318</top>
+			<width>1240</width>
+			<height>716</height>
 			<visible>[Control.HasFocus(94) | Control.HasFocus(98)] + String.IsEmpty(Window(Home).Property(lumen.sys.ready))</visible>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(2))</visible>
 				<font>L_Menu</font>
@@ -2036,7 +2026,7 @@
 				<label>$INFO[Control.GetLabel(2)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(3))</visible>
 				<font>L_Menu</font>
@@ -2045,7 +2035,7 @@
 				<label>$INFO[Control.GetLabel(3)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(4))</visible>
 				<font>L_Menu</font>
@@ -2054,7 +2044,7 @@
 				<label>$INFO[Control.GetLabel(4)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
 				<font>L_Menu</font>
@@ -2063,7 +2053,7 @@
 				<label>$INFO[Control.GetLabel(5)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(6))</visible>
 				<font>L_Menu</font>
@@ -2072,7 +2062,7 @@
 				<label>$INFO[Control.GetLabel(6)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(7))</visible>
 				<font>L_Menu</font>
@@ -2081,7 +2071,7 @@
 				<label>$INFO[Control.GetLabel(7)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(8))</visible>
 				<font>L_Menu</font>
@@ -2090,7 +2080,7 @@
 				<label>$INFO[Control.GetLabel(8)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(9))</visible>
 				<font>L_Menu</font>
@@ -2099,7 +2089,7 @@
 				<label>$INFO[Control.GetLabel(9)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(10))</visible>
 				<font>L_Menu</font>
@@ -2108,7 +2098,7 @@
 				<label>$INFO[Control.GetLabel(10)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(11))</visible>
 				<font>L_Menu</font>
@@ -2117,7 +2107,7 @@
 				<label>$INFO[Control.GetLabel(11)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(12))</visible>
 				<font>L_Menu</font>
@@ -2126,7 +2116,7 @@
 				<label>$INFO[Control.GetLabel(12)]</label>
 			</control>
 			<control type="label">
-				<width>1840</width>
+				<width>1240</width>
 				<height>60</height>
 				<visible>!String.IsEmpty(Control.GetLabel(13))</visible>
 				<font>L_Menu</font>
@@ -2137,9 +2127,9 @@
 		</control>
 		<control type="textbox" id="30">
 			<left>40</left>
-			<top>562</top>
+			<top>318</top>
 			<width>1240</width>
-			<height>478</height>
+			<height>716</height>
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<pagecontrol>60</pagecontrol>
@@ -2148,9 +2138,9 @@
 			<visible>Control.IsVisible(30)</visible>
 			<control type="scrollbar" id="60">
 				<left>1300</left>
-				<top>566</top>
+				<top>322</top>
 				<width>8</width>
-				<height>470</height>
+				<height>708</height>
 				<texturesliderbackground border="0,4,0,4" colordiffuse="lumen_soft">lumen/scrollbar.png</texturesliderbackground>
 				<texturesliderbar border="0,4,0,4" colordiffuse="lumen_disabled">lumen/scrollbar.png</texturesliderbar>
 				<texturesliderbarfocus border="0,4,0,4" colordiffuse="lumen_focus">lumen/scrollbar.png</texturesliderbarfocus>
@@ -2162,7 +2152,7 @@
 		</control>
 		<control type="group" id="102">
 			<left>40</left>
-			<top>562</top>
+			<top>334</top>
 			<width>1240</width>
 			<height>400</height>
 			<control type="label">
