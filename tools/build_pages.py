@@ -178,6 +178,7 @@ HUB_VALUES = {
 	**{k: [(None, '$INFO[Window(Home).Property(lumen.kodi.%s)]' % k)] for k in ('player', 'media', 'interface', 'system', 'services', 'tv', 'games')},
 }
 CLOCK = label(1380, 48, 500, 40, 'L_Clock', 'lumen_text_dim', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)'))
+ART = 1130, 84, 640  # a page's large drawing, at its top right: left, top, size
 OTHERS = 'D0FFFFFF'  # the posters without the focus
 HUB_ROW = 440  # as Home's: tools/build_home.py ROW_HEIGHT
 
@@ -223,7 +224,7 @@ def settings_hub():
 	for n, (name, items) in enumerate(HUB):
 		here, of = 'Control.HasFocus(%d)' % ids[n], 'Container(%d).ListItem' % ids[n]
 		heroes.append(control('group', vis(here),
-			*drawing(1130, 84, 640, '$INFO[%s.Property(art)]' % of, use('L_FadeTime', time='200')),
+			*drawing(*ART, '$INFO[%s.Property(art)]' % of, use('L_FadeTime', time='200')),
 			label(40, 204, 1040, 96, 'L_Title', 'lumen_text', '$INFO[%s.Label]' % of),
 			label(40, 314, 1080, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_HubValues%d]' % (n + 1)),
 			control('label', *box(40, 362, 860, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
@@ -262,7 +263,8 @@ def settings_hub():
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
 
 PILL_H, PILLS_Y, ROWS_Y, ROWS_W, ROWS_H = 64, 232, 318, 1240, 716  # nine of Lumen's rows
-BESIDE_X, BESIDE_W = 1340, 540  # beside the rows: the drawing, and under it what the focused setting does
+BESIDE_X, BESIDE_W = 1340, 540  # beside the rows: what the focused setting does
+HELP_Y = 512  # where that starts: under the section's drawing, which is gone by 480
 
 
 def category_pill(id, *more, focused='lumen_focus_text'):
@@ -282,8 +284,15 @@ def pill_line(id, down, *pills):
 
 
 def beside(texture):
-	"""A settings page's drawing, beside its rows. The shapes start about 70 px in: they line up with the words under them."""
+	"""A list page's drawing, beside its rows, where the focused item's picture would be. The shapes start about 70 px in: they line up with
+	the words under them."""
 	return drawing(BESIDE_X - 62, ROWS_Y - 14, 500, texture)
+
+
+def art_above(texture):
+	"""A section's drawing on its own page: as large and nearly where it was on the first page (ART), behind the tabs. A little more to the
+	right, so that it doesn't touch the rows; its shapes start about 90 px in, over the words under them."""
+	return drawing(BESIDE_X - 90, 60, ART[2], texture)
 
 
 def plot(n):
@@ -291,9 +300,9 @@ def plot(n):
 	return 33 * n + 7
 
 
-def help_beside(text=None, id=None, lines=12):
+def help_beside(text=None, id=None, lines=15):
 	"""What the focused setting does, beside the rows; a text longer than this scrolls up."""
-	return control('textbox', *box(BESIDE_X, ROWS_Y + 312, BESIDE_W, plot(lines)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	return control('textbox', *box(BESIDE_X, HELP_Y, BESIDE_W, plot(lines)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	               E('label', text) if text else None,
 	               E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=id)
 
@@ -306,10 +315,10 @@ def settings_category():
 	seasons, and the settings under them; beside those, the section's drawing and the focused setting's help."""
 	return E('window', E('include', 'L_PageOpen'),
 	         E('controls', background(),
-	           *beside('$VAR[L_SectionArt]'),
+	           *art_above('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
 	           label(40, 114, 1160, 96, 'L_Title', 'lumen_text', None, 2),
-	           help_beside(id=6, lines=10),
+	           help_beside(id=6, lines=13),
 	           pill_line(3, 5),
 	           control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
 	                   E('onright', 9001), id=5),
@@ -923,7 +932,7 @@ def addon_browser():
 	folders = control('list', *box(40 + check + 12, 996, SCREEN_W - 40 - check - 12, 64), E('orientation', 'horizontal'), use('L_Scroll', time='200'), vis(AT_FIRST), E('onup', 9501), E('ondown', 51),
 	                  E('onleft', 9), E('itemlayout', *folder(False), width=step, height=64), E('focusedlayout', *folder(True), width=step, height=64), id=51)
 	first = control('group', vis(AT_FIRST),
-		control('group', vis('!' + on % 9501), *drawing(1130, 84, 640, 'lumen/settings/addons_art.png')),
+		control('group', vis('!' + on % 9501), *drawing(*ART, 'lumen/settings/addons_art.png')),
 		addon_icon(1464, 100, 416, '1', None, use('L_FadeTime', time='200'), cond=on % 9501),
 		hero(on % 9501, '$INFO[%s.Label]' % one, '$VAR[L_AddonNow]', '$VAR[L_AddonSays]'),
 		hero(on % 51, '$INFO[Container(51).ListItem.Label]', None, '$VAR[L_AddonFolderAbout]'),

@@ -22,16 +22,16 @@
 		<control type="group">
 			<visible>!ControlGroup(9000).HasFocus(9031) | String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
 			<control type="image">
-				<left>1278</left>
-				<top>304</top>
-				<width>500</width>
-				<height>500</height>
+				<left>1250</left>
+				<top>60</top>
+				<width>640</width>
+				<height>640</height>
 				<texture background="true" diffuse="lumen/settings/fade.png">$VAR[LumenPosterArt]</texture>
 			</control>
 		</control>
 		<control type="group">
 			<left>1340</left>
-			<top>318</top>
+			<top>232</top>
 			<width>540</width>
 			<height>248</height>
 			<visible>ControlGroup(9000).HasFocus(9031) + !String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
@@ -794,9 +794,9 @@
 		</control>
 		<control type="textbox">
 			<left>1340</left>
-			<top>630</top>
+			<top>512</top>
 			<width>540</width>
-			<height>403</height>
+			<height>502</height>
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<label>$VAR[LumenSettingHelp]</label>

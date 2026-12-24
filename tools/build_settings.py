@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, label, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, POSTER, ROWS_H, ROWS_W, ROWS_Y, background, beside, category_pill, help_beside, pill_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, art_above, background, category_pill, help_beside, pill_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -571,8 +571,8 @@ def look(x, y, w_, h):
 
 
 put(background(),
-    control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *beside('$VAR[LumenPosterArt]')),
-    look(BESIDE_X, ROWS_Y, BESIDE_W, 248),
+    control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
+    look(BESIDE_X, PILLS_Y, BESIDE_W, 248),  # it ends where the other tabs' drawing does
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenPosterName]'),
     help_beside('$VAR[LumenSettingHelp]'),
