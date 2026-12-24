@@ -1522,6 +1522,7 @@
 		<!-- more than fits: a bar beside each list (L_ScrollBar hides while all of it fits) -->
 		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="of" value="1160" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
 		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="of" value="1162" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /></include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /><param name="left" value="64" /><param name="top" value="286" /><param name="w" value="652" /><param name="h" value="128" /><param name="at" value="Position" /><param name="by" value="0,140" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1160) + Integer.IsGreater(Container(1160).NumAllItems,0)" /></include>
 		<control type="list" id="1160">
 			<left>60</left>
@@ -1594,47 +1595,72 @@
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
 				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
-				<control type="label">
-					<left>152</left>
-					<top>22</top>
-					<width>480</width>
-					<height>40</height>
-					<font>L_MenuFocus</font>
-					<textcolor>E6FFFFFF</textcolor>
-					<focusedcolor>FF141418</focusedcolor>
-					<label>$INFO[ListItem.Label]</label>
+				<!-- as it was without the focus, under the dark text while that fades in (build_dialogs.py: blend) -->
+				<control type="group">
+					<include content="L_InkUnder"><param name="of" value="1160" /></include>
+					<control type="label">
+						<left>152</left>
+						<top>22</top>
+						<width>480</width>
+						<height>40</height>
+						<font>L_Menu</font>
+						<textcolor>E6FFFFFF</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>112</left>
+						<top>70</top>
+						<width>520</width>
+						<height>34</height>
+						<font>L_Small</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(label2)]</label>
+					</control>
+				</control>
+				<control type="group">
+					<include content="L_InkOver"><param name="of" value="1160" /></include>
+					<control type="label">
+						<left>152</left>
+						<top>22</top>
+						<width>480</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>E6FFFFFF</textcolor>
+						<focusedcolor>FF141418</focusedcolor>
+						<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(1160)</visible>
+					</control>
+					<control type="label">
+						<left>152</left>
+						<top>22</top>
+						<width>480</width>
+						<height>40</height>
+						<font>L_MenuFocus</font>
+						<textcolor>FF141418</textcolor>
+						<focusedcolor>FF141418</focusedcolor>
+						<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(1160)</visible>
+					</control>
+					<control type="label">
+						<left>112</left>
+						<top>70</top>
+						<width>520</width>
+						<height>34</height>
+						<font>L_Small</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[ListItem.Property(label2)]</label>
 						<visible>!Control.HasFocus(1160)</visible>
-				</control>
-				<control type="label">
-					<left>152</left>
-					<top>22</top>
-					<width>480</width>
-					<height>40</height>
-					<font>L_MenuFocus</font>
-					<textcolor>FF141418</textcolor>
-					<focusedcolor>FF141418</focusedcolor>
-					<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>112</left>
+						<top>70</top>
+						<width>520</width>
+						<height>34</height>
+						<font>L_Small</font>
+						<textcolor>B3141418</textcolor>
+						<label>$INFO[ListItem.Property(label2)]</label>
 						<visible>Control.HasFocus(1160)</visible>
-				</control>
-				<control type="label">
-					<left>112</left>
-					<top>70</top>
-					<width>520</width>
-					<height>34</height>
-					<font>L_Small</font>
-					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[ListItem.Property(label2)]</label>
-					<visible>!Control.HasFocus(1160)</visible>
-				</control>
-				<control type="label">
-					<left>112</left>
-					<top>70</top>
-					<width>520</width>
-					<height>34</height>
-					<font>L_Small</font>
-					<textcolor>B3141418</textcolor>
-					<label>$INFO[ListItem.Property(label2)]</label>
-					<visible>Control.HasFocus(1160)</visible>
+					</control>
 				</control>
 			</focusedlayout>
 		</control>

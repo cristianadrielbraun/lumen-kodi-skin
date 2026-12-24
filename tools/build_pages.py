@@ -11,7 +11,7 @@ show's page (the name, a text, the categories in a line, the rows under them); e
 """
 from build_dialogs import (E, write, control, box, include, item_icon, use, use_if, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, rows, column,
-                           column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
+                           column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
 
 ROW = 76  # a setting's row (SkinSettings: the same)
@@ -94,8 +94,10 @@ KODI_ROWS = ('ControlGroup(5).HasFocus()', lambda n: 'Integer.IsGreater(Containe
 def category_vars():
 	return [E('variable', *[E('value', 'lumen/settings/%s_art.png' % art, condition='Window.IsActive(%s)' % window)
 	                        for window, art in SECTIONS.items()], name='L_SectionArt'),
-	        E('variable', E('value', 'lumen_text', condition=IN_ROWS),
-	          E('value', 'lumen_focus_text'), name='L_CategoryNow')]
+	        # Kodi leaves the current category's button the focus: in the rows its name is white, once the light has left it
+	        E('variable', E('value', 'lumen_text', condition='[%s] + [%s | Control.IsVisible(77002)]' % (IN_ROWS, LITE)),
+	          E('value', shade(2, (255, 255, 255)), condition='[%s] + Control.IsVisible(77001)' % IN_ROWS),
+	          E('value', 'lumen_focus_text', condition=IN_ROWS), E('value', '$VAR[L_InkTab]'), name='L_CategoryNow')]
 
 
 def help_text(id, x, y, w, h):
@@ -496,13 +498,13 @@ def tab_includes():
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
-def tab(id, *more, focused='lumen_focus_text', wide=False):
+def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
 	"""A tab's name, over the bar (tab_includes). A toggle button: its second look is the current tab's while the focus is in the rows; the pill
 	under it is the bar's."""
 	width = [E('width', TAB_PLACES[4])] if wide else [E('include', 'L_TabPlace5', condition=ENGLISH), E('include', 'L_TabPlace4', condition='!' + ENGLISH)]
 	return control('togglebutton', *width, E('height', PILL_H), E('font', 'L_Menu'), E('textcolor', 'lumen_text_dim'),
 	               E('focusedcolor', focused), E('disabledcolor', 'lumen_disabled'), E('align', 'center'), E('aligny', 'center'),
-	               E('textoffsetx', 5), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
+	               E('textoffsetx', 5), E('include', 'L_InkLeft', condition='!' + LITE), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
 
 
 def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None):
@@ -510,11 +512,12 @@ def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None):
 	left: what down does, when it isn't just going to a control (down). rows: when what is under them is rows that light up, (a condition,
 	while they have the focus; a function that gives one for 'the n-th in sight, from 0, or a later one, has the light'): the light then goes from the tab
 	to the row and back, as if it were one."""
-	travel = []
+	place = lambda which: in_place(id, '[%s]' % lit, which)
+	travel = [ink_clocks('8', lit, place('Odd'), place('Even'))]
 	if rows:
 		has, reached = rows
 		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)})
-		travel = [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
+		travel += [far_clocks('8', lit), far_clocks('0', '![%s]' % lit)] + [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
 	return [use('L_TabBar', of=str(id), lit=lit, **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {})), *travel,
 	        control('grouplist', *box(40, PILLS_Y, ROWS_W, PILL_H), E('orientation', 'horizontal'), E('itemgap', 0),
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
@@ -1200,7 +1203,7 @@ def addon_browser():
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)
 	# down from any of them: to the first, as what is under them is its, and from there to the wall. All in one frame, in which Kodi doesn't count the
 	# first one's place (Container.Position keeps the one that was left): so the pill is held while the first is the one the line would go back to
-	bar, names = tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)'), lit=on % 9501),
+	*bar, names = tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)'), lit=on % 9501),
 	                 # one that comes and goes is looked for where it can be in Kodi's list
 	                 *[folder(ADDON_TABS + n, name, opens(path), there=['String.StartsWith(Container(51).ListItemAbsolute(%d).FolderPath,addons://%s)' % (at, path) for at in places])
 	                   for n, (path, name, _, places) in enumerate(ADDON_FOLDERS, 1)], folder(9, 31110),
@@ -1239,7 +1242,7 @@ def addon_browser():
 	# Kodi's two views are beside the groups, not in them: it asks each for its own condition only, to tell which is on (GUIViewControl.cpp)
 	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('views', '50,51'), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightAddons', [('addons', None)]),
-	           control('group', E('defaultcontrol', ADDON_LINE), under_page('addoninformation', 'addonsettings'), *art_above('lumen/settings/addons_art.png'), head, *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), bar), names, folders, addons, inside), CLOCK, id=9599)))
+	           control('group', E('defaultcontrol', ADDON_LINE), under_page('addoninformation', 'addonsettings'), *art_above('lumen/settings/addons_art.png'), head, *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), *bar), names, folders, addons, inside), CLOCK, id=9599)))
 
 
 # --- DialogAddonInfo.xml -------------------------------------------------------------------------------------------------

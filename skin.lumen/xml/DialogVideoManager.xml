@@ -45,6 +45,9 @@
 			<textcolor>lumen_text</textcolor>
 			<aligny>center</aligny>
 		</control>
+		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="50" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="50" />
 			<param name="left" value="40" />
@@ -128,63 +131,10 @@
 					<param name="border" value="32" />
 					<param name="of" value="50" />
 				</include>
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1240</width>
-					<height>108</height>
-					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-					<visible>!Control.HasFocus(50)</visible>
-				</control>
 				<control type="group">
-					<visible>Control.HasFocus(50)</visible>
-					<control type="image">
-						<left>28</left>
-						<top>12</top>
-						<width>84</width>
-						<height>84</height>
-						<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<left>136</left>
-						<top>10</top>
-						<width>1068</width>
-						<height>48</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>!String.IsEmpty(ListItem.Label2)</visible>
-					</control>
-					<control type="label">
-						<left>136</left>
-						<top>10</top>
-						<width>1068</width>
-						<height>88</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>String.IsEmpty(ListItem.Label2)</visible>
-					</control>
-					<control type="label">
-						<left>136</left>
-						<top>56</top>
-						<width>1068</width>
-						<height>36</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label2]</label>
-						<scroll>false</scroll>
-					</control>
-				</control>
-				<control type="group">
-					<visible>!Control.HasFocus(50)</visible>
+					<include content="L_InkUnder">
+						<param name="of" value="50" />
+					</include>
 					<control type="image">
 						<left>28</left>
 						<top>12</top>
@@ -230,6 +180,113 @@
 						<scroll>false</scroll>
 					</control>
 				</control>
+				<control type="group">
+					<include content="L_InkOver">
+						<param name="of" value="50" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1240</width>
+						<height>108</height>
+						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+						<visible>!Control.HasFocus(50)</visible>
+					</control>
+					<control type="group">
+						<visible>Control.HasFocus(50)</visible>
+						<control type="image">
+							<left>28</left>
+							<top>12</top>
+							<width>84</width>
+							<height>84</height>
+							<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>10</top>
+							<width>1068</width>
+							<height>48</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!String.IsEmpty(ListItem.Label2)</visible>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>10</top>
+							<width>1068</width>
+							<height>88</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>String.IsEmpty(ListItem.Label2)</visible>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>56</top>
+							<width>1068</width>
+							<height>36</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label2]</label>
+							<scroll>false</scroll>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!Control.HasFocus(50)</visible>
+						<control type="image">
+							<left>28</left>
+							<top>12</top>
+							<width>84</width>
+							<height>84</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>10</top>
+							<width>1068</width>
+							<height>48</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!String.IsEmpty(ListItem.Label2)</visible>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>10</top>
+							<width>1068</width>
+							<height>88</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>String.IsEmpty(ListItem.Label2)</visible>
+						</control>
+						<control type="label">
+							<left>136</left>
+							<top>56</top>
+							<width>1068</width>
+							<height>36</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label2]</label>
+							<scroll>false</scroll>
+						</control>
+					</control>
+				</control>
 			</focusedlayout>
 		</control>
 		<include content="L_ScrollBar">
@@ -238,6 +295,11 @@
 			<param name="left" value="1300" />
 			<param name="top" value="256" />
 			<param name="height" value="660" />
+		</include>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="odd" value="[ControlGroup(9000).HasFocus() + Integer.IsOdd(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+			<param name="even" value="[ControlGroup(9000).HasFocus() + Integer.IsEven(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
 		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="9000" />
@@ -266,7 +328,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -279,7 +341,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -293,7 +355,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -307,7 +369,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -321,7 +383,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -335,7 +397,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -349,7 +411,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -363,7 +425,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -376,7 +438,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>

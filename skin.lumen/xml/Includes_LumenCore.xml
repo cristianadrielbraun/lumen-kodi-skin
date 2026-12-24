@@ -316,7 +316,174 @@
 	<include name="L_RowFocus">
 		<include condition="Skin.HasSetting(lumen_lite)">L_RowFocusLite</include>
 		<texturefocus />
+		<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 	</include>
+	<!-- The text of the focused row, from white to dark as the light gets to it (ink_vars in the script) -->
+	<include name="L_InkLeft">
+		<animation type="Unfocus" reversible="false">
+			<effect type="fade" start="20" end="100" time="180" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_InkClocks">
+		<param name="set" default="0" />
+		<param name="odd" default="true" />
+		<param name="even" default="true" />
+		<definition>
+			<control type="group" id="77$PARAM[set]11">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="5" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]12">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="16" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]13">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="30" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]14">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="45" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]15">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="67" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]16">
+				<visible>$PARAM[odd]</visible>
+				<animation effect="fade" start="100" end="100" delay="102" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]21">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="5" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]22">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="16" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]23">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="30" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]24">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="45" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]25">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="67" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]26">
+				<visible>$PARAM[even]</visible>
+				<animation effect="fade" start="100" end="100" delay="102" time="1">Visible</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="L_InkFarClocks">
+		<param name="set" default="0" />
+		<param name="when" default="true" />
+		<definition>
+			<control type="group" id="77$PARAM[set]01">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="25" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]02">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="37" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]03">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="49" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]04">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="61" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]05">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="75" time="1">Visible</animation>
+			</control>
+			<control type="group" id="77$PARAM[set]06">
+				<visible>$PARAM[when]</visible>
+				<animation effect="fade" start="100" end="100" delay="95" time="1">Visible</animation>
+			</control>
+		</definition>
+	</include>
+	<include name="L_InkUnder">
+		<param name="of" default="0" />
+		<definition>
+			<visible>!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)</visible>
+		</definition>
+	</include>
+	<include name="L_InkOver">
+		<param name="of" default="0" />
+		<definition>
+			<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
+				<effect type="fade" start="100" end="0" time="180" tween="cubic" easing="out" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_ListClocks">
+		<param name="of" default="0" />
+		<definition>
+			<control type="group" id="78$PARAM[of]1">
+				<visible>!Control.HasFocus($PARAM[of]) | Integer.IsOdd(Container($PARAM[of]).CurrentItem)</visible>
+				<animation effect="fade" start="100" end="100" delay="200" time="1">Visible</animation>
+			</control>
+			<control type="group" id="78$PARAM[of]2">
+				<visible>!Control.HasFocus($PARAM[of]) | Integer.IsEven(Container($PARAM[of]).CurrentItem)</visible>
+				<animation effect="fade" start="100" end="100" delay="200" time="1">Visible</animation>
+			</control>
+		</definition>
+	</include>
+	<variable name="L_Ink0">
+		<value condition="Skin.HasSetting(lumen_lite) | [Control.IsVisible(77016) | Control.IsVisible(77026)]">lumen_focus_text</value>
+		<value condition="[Control.IsVisible(77015) | Control.IsVisible(77025)]">FF3B3B3E</value>
+		<value condition="[Control.IsVisible(77014) | Control.IsVisible(77024)]">FF626265</value>
+		<value condition="[Control.IsVisible(77013) | Control.IsVisible(77023)]">FF8A8A8C</value>
+		<value condition="[Control.IsVisible(77012) | Control.IsVisible(77022)]">FFB1B1B2</value>
+		<value condition="[Control.IsVisible(77011) | Control.IsVisible(77021)]">FFD8D8D8</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="L_Ink1">
+		<value condition="Skin.HasSetting(lumen_lite) | [Control.IsVisible(77116) | Control.IsVisible(77126)]">lumen_focus_text</value>
+		<value condition="[Control.IsVisible(77115) | Control.IsVisible(77125)]">FF3B3B3E</value>
+		<value condition="[Control.IsVisible(77114) | Control.IsVisible(77124)]">FF626265</value>
+		<value condition="[Control.IsVisible(77113) | Control.IsVisible(77123)]">FF8A8A8C</value>
+		<value condition="[Control.IsVisible(77112) | Control.IsVisible(77122)]">FFB1B1B2</value>
+		<value condition="[Control.IsVisible(77111) | Control.IsVisible(77121)]">FFD8D8D8</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="L_InkFar">
+		<value condition="Skin.HasSetting(lumen_lite) | [Control.IsVisible(77016) | Control.IsVisible(77026)] + Control.IsVisible(77006)">lumen_focus_text</value>
+		<value condition="[Control.IsVisible(77015) | Control.IsVisible(77025)] + Control.IsVisible(77005)">FF3B3B3E</value>
+		<value condition="[Control.IsVisible(77014) | Control.IsVisible(77024)] + Control.IsVisible(77004)">FF626265</value>
+		<value condition="[Control.IsVisible(77013) | Control.IsVisible(77023)] + Control.IsVisible(77003)">FF8A8A8C</value>
+		<value condition="[Control.IsVisible(77012) | Control.IsVisible(77022)] + Control.IsVisible(77002)">FFB1B1B2</value>
+		<value condition="[Control.IsVisible(77011) | Control.IsVisible(77021)] + Control.IsVisible(77001)">FFD8D8D8</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="L_InkTab">
+		<value condition="Skin.HasSetting(lumen_lite) | [Control.IsVisible(77816) | Control.IsVisible(77826)] + Control.IsVisible(77806)">lumen_focus_text</value>
+		<value condition="[Control.IsVisible(77815) | Control.IsVisible(77825)] + Control.IsVisible(77805)">FF303033</value>
+		<value condition="[Control.IsVisible(77814) | Control.IsVisible(77824)] + Control.IsVisible(77804)">FF4B4B4E</value>
+		<value condition="[Control.IsVisible(77813) | Control.IsVisible(77823)] + Control.IsVisible(77803)">FF67676A</value>
+		<value condition="[Control.IsVisible(77812) | Control.IsVisible(77822)] + Control.IsVisible(77802)">FF838385</value>
+		<value condition="[Control.IsVisible(77811) | Control.IsVisible(77821)] + Control.IsVisible(77801)">FF9E9EA0</value>
+		<value>FFBABABB</value>
+	</variable>
+	<variable name="L_InkTabNear">
+		<value condition="Skin.HasSetting(lumen_lite) | [Control.IsVisible(77816) | Control.IsVisible(77826)]">lumen_focus_text</value>
+		<value condition="[Control.IsVisible(77815) | Control.IsVisible(77825)]">FF303033</value>
+		<value condition="[Control.IsVisible(77814) | Control.IsVisible(77824)]">FF4B4B4E</value>
+		<value condition="[Control.IsVisible(77813) | Control.IsVisible(77823)]">FF67676A</value>
+		<value condition="[Control.IsVisible(77812) | Control.IsVisible(77822)]">FF838385</value>
+		<value condition="[Control.IsVisible(77811) | Control.IsVisible(77821)]">FF9E9EA0</value>
+		<value>FFBABABB</value>
+	</variable>
 	<include name="L_RowFocusLite">
 		<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
 	</include>
@@ -332,12 +499,13 @@
 	<!-- Settings rows: inside a button (a value row) or a radiobutton (an on/off row) -->
 	<include name="L_SettingRow">
 		<param name="width" default="1300" />
+		<param name="ink" default="lumen_focus_text" />
 		<definition>
 			<width>$PARAM[width]</width>
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$PARAM[ink]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
@@ -349,22 +517,22 @@
 		<param name="width" default="1300" />
 		<param name="switchx" default="1192" />
 		<param name="textcolor" default="lumen_text" />
-		<param name="focusedcolor" default="lumen_focus_text" />
+		<param name="ink" default="lumen_focus_text" />
 		<definition>
 			<width>$PARAM[width]</width>
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>$PARAM[textcolor]</textcolor>
-			<focusedcolor>$PARAM[focusedcolor]</focusedcolor>
+			<focusedcolor>$PARAM[ink]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
 			<include>L_RowFocus</include>
 			<texturenofocus />
-			<textureradioonfocus colordiffuse="$PARAM[focusedcolor]">lumen/switch_on.png</textureradioonfocus>
+			<textureradioonfocus colordiffuse="$PARAM[ink]">lumen/switch_on.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_on.png</textureradioonnofocus>
 			<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-			<textureradioofffocus colordiffuse="$PARAM[focusedcolor]">lumen/switch_off.png</textureradioofffocus>
+			<textureradioofffocus colordiffuse="$PARAM[ink]">lumen/switch_off.png</textureradioofffocus>
 			<textureradiooffnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_off.png</textureradiooffnofocus>
 			<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 			<radioposx>$PARAM[switchx]</radioposx>

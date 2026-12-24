@@ -35,6 +35,9 @@
 					<wrapmultiline>true</wrapmultiline>
 					<label>$VAR[L_PlayingChannel]</label>
 				</control>
+				<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="11" />
+				</include>
 				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="of" value="11" />
 					<param name="left" value="0" />
@@ -103,48 +106,17 @@
 							<param name="of" value="11" />
 						</include>
 						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>760</width>
-							<height>76</height>
-							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(11)</visible>
+							<left>712</left>
+							<top>30</top>
+							<width>16</width>
+							<height>16</height>
+							<texture colordiffuse="FFE5484D">lumen/disc.png</texture>
+							<visible>ListItem.HasTimer | ListItem.IsRecording</visible>
 						</control>
 						<control type="group">
-							<visible>Control.HasFocus(11)</visible>
-							<control type="label">
-								<left>28</left>
-								<top>0</top>
-								<width>120</width>
-								<height>76</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.StartTime]</label>
-							</control>
-							<control type="label">
-								<left>156</left>
-								<top>0</top>
-								<width>532</width>
-								<height>76</height>
-								<font>L_MenuFocus</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Title]</label>
-							</control>
-							<control type="image">
-								<left>712</left>
-								<top>30</top>
-								<width>16</width>
-								<height>16</height>
-								<texture colordiffuse="FFE5484D">lumen/disc.png</texture>
-								<visible>ListItem.HasTimer | ListItem.IsRecording</visible>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(11)</visible>
+							<include content="L_InkUnder">
+								<param name="of" value="11" />
+							</include>
 							<control type="label">
 								<left>28</left>
 								<top>0</top>
@@ -167,13 +139,68 @@
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Title]</label>
 							</control>
+						</control>
+						<control type="group">
+							<include content="L_InkOver">
+								<param name="of" value="11" />
+							</include>
 							<control type="image">
-								<left>712</left>
-								<top>30</top>
-								<width>16</width>
-								<height>16</height>
-								<texture colordiffuse="FFE5484D">lumen/disc.png</texture>
-								<visible>ListItem.HasTimer | ListItem.IsRecording</visible>
+								<left>0</left>
+								<top>0</top>
+								<width>760</width>
+								<height>76</height>
+								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+								<visible>!Control.HasFocus(11)</visible>
+							</control>
+							<control type="group">
+								<visible>Control.HasFocus(11)</visible>
+								<control type="label">
+									<left>28</left>
+									<top>0</top>
+									<width>120</width>
+									<height>76</height>
+									<font>L_Meta</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.StartTime]</label>
+								</control>
+								<control type="label">
+									<left>156</left>
+									<top>0</top>
+									<width>532</width>
+									<height>76</height>
+									<font>L_MenuFocus</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Title]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Control.HasFocus(11)</visible>
+								<control type="label">
+									<left>28</left>
+									<top>0</top>
+									<width>120</width>
+									<height>76</height>
+									<font>L_Meta</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.StartTime]</label>
+								</control>
+								<control type="label">
+									<left>156</left>
+									<top>0</top>
+									<width>532</width>
+									<height>76</height>
+									<font>L_Menu</font>
+									<textcolor>lumen_text</textcolor>
+									<selectedcolor>lumen_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Title]</label>
+								</control>
 							</control>
 						</control>
 					</focusedlayout>

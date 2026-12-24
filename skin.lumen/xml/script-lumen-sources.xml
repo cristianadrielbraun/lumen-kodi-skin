@@ -142,6 +142,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 		<!-- more sources than fit: a bar between the list and the panel -->
 		<include content="L_ScrollBar"><param name="id" value="60" /><param name="of" value="3100" /><param name="left" value="1191" /><param name="top" value="294" /><param name="height" value="760" /></include>
 		<!-- the focused row's light, as large as the row is once it has grown (its focusedlayout: 101.5) -->
+		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3100" /></include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3100" /><param name="left" value="102" /><param name="top" value="289" /><param name="w" value="1086" /><param name="h" value="102" /><param name="at" value="Position" /><param name="by" value="0,110" /><param name="first" value="false" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="shown" value="Control.HasFocus(3100) + Integer.IsGreater(Container(3100).NumAllItems,0)" /></include>
 		<control type="list" id="3100">
 			<left>110</left>
@@ -166,17 +167,30 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<focusedlayout height="110" width="1070">
 				<control type="group">
 					<animation effect="zoom" start="100" end="101.5" center="535,50" time="140" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
+					<!-- as it is without the focus: its card only comes back as the light leaves, its texts are under the dark ones while those fade in (build_dialogs.py: blend) -->
 					<control type="group">
-						<visible>Control.HasFocus(3100)</visible>
-						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="1070" /><param name="h" value="100" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="of" value="3100" /></include>
-						<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="17000000">lumen/card14.png</texture></control>
-						<include content="L_SrcRow"><param name="text" value="FF141416" /><param name="dim" value="8C141416" /><param name="lane" value="FF08080A" /><param name="chiptext" value="FFFFFFFF" /><param name="ring" value="59141416" /></include>
+						<include content="L_InkUnder"><param name="of" value="3100" /></include>
+						<control type="image">
+							<width>1070</width>
+							<height>100</height>
+							<texture border="128,0,22,0">lumen/card_src.png</texture>
+						</control>
+						<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(3100)</visible>
-						<control type="image"><width>1070</width><height>100</height><texture border="22" colordiffuse="2EFFFFFF">lumen/card22.png</texture></control>
-						<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="14FFFFFF">lumen/card14.png</texture></control>
-						<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
+						<include content="L_InkOver"><param name="of" value="3100" /></include>
+						<control type="group">
+							<visible>Control.HasFocus(3100)</visible>
+							<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="1070" /><param name="h" value="100" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="of" value="3100" /></include>
+							<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="17000000">lumen/card14.png</texture></control>
+							<include content="L_SrcRow"><param name="text" value="FF141416" /><param name="dim" value="8C141416" /><param name="lane" value="FF08080A" /><param name="chiptext" value="FFFFFFFF" /><param name="ring" value="59141416" /></include>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(3100)</visible>
+							<control type="image"><width>1070</width><height>100</height><texture border="22" colordiffuse="2EFFFFFF">lumen/card22.png</texture></control>
+							<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="14FFFFFF">lumen/card14.png</texture></control>
+							<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>
+						</control>
 					</control>
 				</control>
 			</focusedlayout>

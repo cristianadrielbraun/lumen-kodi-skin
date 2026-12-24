@@ -830,6 +830,37 @@
 				<effect type="fade" start="0" end="100" time="200" />
 				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 			</animation>
+			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="8" />
+				<param name="odd" value="[[ControlGroup(9000).HasFocus()] + Integer.IsOdd(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+				<param name="even" value="[[ControlGroup(9000).HasFocus()] + Integer.IsEven(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_InkFarClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="8" />
+				<param name="when" value="ControlGroup(9000).HasFocus()" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+			<include content="L_InkFarClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="0" />
+				<param name="when" value="![ControlGroup(9000).HasFocus()]" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
 			<include content="L_TabTravel4" condition="!Skin.HasSetting(lumen_lite) + true">
 				<param name="of" value="9000" />
 				<param name="lit" value="ControlGroup(9000).HasFocus()" />
@@ -861,11 +892,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -881,11 +913,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -901,11 +934,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -921,11 +955,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -941,11 +976,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -961,11 +997,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -981,11 +1018,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1001,11 +1039,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1021,11 +1060,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1041,11 +1081,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1061,11 +1102,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1081,11 +1123,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1101,11 +1144,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1121,11 +1165,12 @@
 				<height>64</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 				<texturefocus />
 				<texturenofocus />
 				<alttexturefocus />
@@ -1329,6 +1374,11 @@
 				<effect type="fade" start="0" end="100" time="200" />
 				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 			</animation>
+			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="0" />
+				<param name="odd" value="[[ControlGroup(600).HasFocus() + Integer.IsOdd(Container(600).CurrentItem)] | [ControlGroup(610).HasFocus() + Integer.IsOdd(Container(610).CurrentItem)] | [ControlGroup(620).HasFocus() + Integer.IsOdd(Container(620).CurrentItem)] | [ControlGroup(630).HasFocus() + Integer.IsOdd(Container(630).CurrentItem)] | [ControlGroup(640).HasFocus() + Integer.IsOdd(Container(640).CurrentItem)] | [ControlGroup(650).HasFocus() + Integer.IsOdd(Container(650).CurrentItem)] | [ControlGroup(660).HasFocus() + Integer.IsOdd(Container(660).CurrentItem)] | [ControlGroup(670).HasFocus() + Integer.IsOdd(Container(670).CurrentItem)] | [ControlGroup(680).HasFocus() + Integer.IsOdd(Container(680).CurrentItem)] | [ControlGroup(690).HasFocus() + Integer.IsOdd(Container(690).CurrentItem)] | [ControlGroup(700).HasFocus() + Integer.IsOdd(Container(700).CurrentItem)] | [ControlGroup(710).HasFocus() + Integer.IsOdd(Container(710).CurrentItem)] | [ControlGroup(720).HasFocus() + Integer.IsOdd(Container(720).CurrentItem)] | [ControlGroup(730).HasFocus() + Integer.IsOdd(Container(730).CurrentItem)]] | [![ControlGroup(10000).HasFocus()] + ![ControlGroup(9000).HasFocus()]]" />
+				<param name="even" value="[[ControlGroup(600).HasFocus() + Integer.IsEven(Container(600).CurrentItem)] | [ControlGroup(610).HasFocus() + Integer.IsEven(Container(610).CurrentItem)] | [ControlGroup(620).HasFocus() + Integer.IsEven(Container(620).CurrentItem)] | [ControlGroup(630).HasFocus() + Integer.IsEven(Container(630).CurrentItem)] | [ControlGroup(640).HasFocus() + Integer.IsEven(Container(640).CurrentItem)] | [ControlGroup(650).HasFocus() + Integer.IsEven(Container(650).CurrentItem)] | [ControlGroup(660).HasFocus() + Integer.IsEven(Container(660).CurrentItem)] | [ControlGroup(670).HasFocus() + Integer.IsEven(Container(670).CurrentItem)] | [ControlGroup(680).HasFocus() + Integer.IsEven(Container(680).CurrentItem)] | [ControlGroup(690).HasFocus() + Integer.IsEven(Container(690).CurrentItem)] | [ControlGroup(700).HasFocus() + Integer.IsEven(Container(700).CurrentItem)] | [ControlGroup(710).HasFocus() + Integer.IsEven(Container(710).CurrentItem)] | [ControlGroup(720).HasFocus() + Integer.IsEven(Container(720).CurrentItem)] | [ControlGroup(730).HasFocus() + Integer.IsEven(Container(730).CurrentItem)]] | [![ControlGroup(10000).HasFocus()] + ![ControlGroup(9000).HasFocus()]]" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="600" />
 				<param name="left" value="0" />
@@ -1352,45 +1402,45 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="800">
 					<label>$LOCALIZE[31910]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=language)</onclick>
 					<label2>$VAR[LumenLanguageName]</label2>
 				</control>
 				<control type="button" id="801">
 					<label>$LOCALIZE[31912]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_start,$VAR[LumenNext801])</onclick>
 					<label2>$VAR[LumenSetting801]</label2>
 				</control>
 				<control type="button" id="802">
 					<label>$LOCALIZE[31914]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=display_mode)</onclick>
 					<label2>$VAR[LumenSetting802]</label2>
 				</control>
 				<control type="button" id="875">
 					<label>$LOCALIZE[31869]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_click,$VAR[LumenNext875])</onclick>
 					<label2>$VAR[LumenSetting875]</label2>
 				</control>
 				<control type="button" id="876">
 					<label>$LOCALIZE[31871]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_longpress,$VAR[LumenNext876])</onclick>
 					<onclick>$VAR[L_Run]action=longpress)</onclick>
 					<label2>$VAR[LumenSetting876]</label2>
 				</control>
 				<control type="button" id="877">
 					<label>$LOCALIZE[31876]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_show_play,$VAR[LumenNext877])</onclick>
 					<label2>$VAR[LumenSetting877]</label2>
 					<enable>String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)</enable>
 				</control>
 				<control type="radiobutton" id="878">
 					<label>$LOCALIZE[31891]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>Skin.HasSetting(lumen_spoilers)</selected>
 					<onclick>Skin.ToggleSetting(lumen_spoilers)</onclick>
 				</control>
@@ -1418,26 +1468,26 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="863">
 					<label>$LOCALIZE[31742]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=meta_language)</onclick>
 					<label2>$VAR[LumenSetting863]</label2>
 				</control>
 				<control type="radiobutton" id="864">
 					<label>$LOCALIZE[31745]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>Skin.HasSetting(lumen_original_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_original_titles)</onclick>
 				</control>
 				<control type="radiobutton" id="865">
 					<label>$LOCALIZE[31747]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>Skin.HasSetting(lumen_translated_titles)</selected>
 					<onclick>Skin.ToggleSetting(lumen_translated_titles)</onclick>
 					<visible>Skin.HasSetting(lumen_original_titles)</visible>
 				</control>
 				<control type="button" id="874">
 					<label>$LOCALIZE[31961]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=tmdb_key)</onclick>
 					<label2>$VAR[LumenSetting874]</label2>
 				</control>
@@ -1465,7 +1515,7 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="879">
 					<label>$LOCALIZE[31895]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_blur_builtin)</selected>
 					<onclick>Skin.ToggleSetting(lumen_blur_builtin)</onclick>
 					<onclick>$VAR[L_Run]action=glass)</onclick>
@@ -1473,7 +1523,7 @@
 				</control>
 				<control type="radiobutton" id="880">
 					<label>$LOCALIZE[31895]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="textcolor" value="lumen_disabled" /><param name="ink" value="lumen_focus_disabled" /></include>
 					<selected>false</selected>
 					<onclick>Notification(Lumen,$LOCALIZE[31897],4000)</onclick>
 					<visible>String.IsEmpty(Window(Home).Property(lumen.pillow))</visible>
@@ -1502,25 +1552,25 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="816">
 					<label>$LOCALIZE[31907]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=mdblist)</onclick>
 					<label2>$VAR[LumenSetting816]</label2>
 				</control>
 				<control type="button" id="817">
 					<label>$LOCALIZE[31851]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=mdblist_quota&amp;force=1)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.mdblist.quota)]</label2>
 					<visible>String.IsEqual(Window(Home).Property(lumen.mdblist),in)</visible>
 				</control>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=manage)</onclick>
 				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31777],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_row_size,$VAR[LumenNext815])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">$VAR[L_Run]action=publish)</onclick>
@@ -1528,18 +1578,18 @@
 				</control>
 				<control type="button" id="813">
 					<label>$LOCALIZE[31935]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_refresh_hours,$VAR[LumenNext813])</onclick>
 					<label2>$VAR[LumenSetting813]</label2>
 				</control>
 				<control type="button" id="812">
 					<label>$LOCALIZE[31930]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=refresh_now)</onclick>
 				</control>
 				<control type="button" id="814">
 					<label>$LOCALIZE[31938]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=send_history)</onclick>
 				</control>
 			</control>
@@ -1566,19 +1616,19 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="805">
 					<label>$LOCALIZE[31920]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_no_surprise)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_surprise)</onclick>
 				</control>
 				<control type="radiobutton" id="821">
 					<label>$LOCALIZE[31940]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_surprise_seen)</selected>
 					<onclick>Skin.ToggleSetting(lumen_surprise_seen)</onclick>
 				</control>
 				<control type="button" id="822">
 					<label>$LOCALIZE[31942]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_surprise_min,$VAR[LumenNext822])</onclick>
 					<label2>$VAR[LumenSetting822]</label2>
 				</control>
@@ -1606,7 +1656,7 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="809">
 					<label>$LOCALIZE[31778]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_backdrop,$VAR[LumenNext809])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,25)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,809)</onclick>
@@ -1615,7 +1665,7 @@
 				</control>
 				<control type="button" id="810">
 					<label>$LOCALIZE[31783]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_info_backdrop,$VAR[LumenNext810])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,25)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,810)</onclick>
@@ -1624,26 +1674,26 @@
 				</control>
 				<control type="radiobutton" id="803">
 					<label>$LOCALIZE[31918]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_no_clock)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_clock)</onclick>
 				</control>
 				<control type="radiobutton" id="806">
 					<label>$LOCALIZE[31922]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>[!Skin.HasSetting(lumen_no_zoom)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_no_zoom)</onclick>
 				</control>
 				<control type="radiobutton" id="807">
 					<label>$LOCALIZE[31924]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
 				</control>
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>[Skin.HasSetting(slide_animations)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(slide_animations)</onclick>
@@ -1672,40 +1722,40 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="808">
 					<label>$LOCALIZE[31726]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=corners)</onclick>
 					<label2>$VAR[LumenSetting808]</label2>
 				</control>
 				<control type="radiobutton" id="858">
 					<label>$LOCALIZE[31731]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>Skin.HasSetting(lumen_corners_custom)</selected>
 					<onclick>$VAR[L_Run]action=corners_custom)</onclick>
 				</control>
 				<control type="button" id="859">
 					<label>$LOCALIZE[31733]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=tabs)</onclick>
 					<label2>$VAR[LumenSetting859]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="860">
 					<label>$LOCALIZE[31735]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=cards)</onclick>
 					<label2>$VAR[LumenSetting860]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="861">
 					<label>$LOCALIZE[31737]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=buttons)</onclick>
 					<label2>$VAR[LumenSetting861]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 				<control type="button" id="862">
 					<label>$LOCALIZE[31739]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=corners_section&amp;section=lists)</onclick>
 					<label2>$VAR[LumenSetting862]</label2>
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
@@ -1734,40 +1784,40 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="819">
 					<label>$LOCALIZE[31856]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_srcsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_srcsubs_off)</onclick>
 				</control>
 				<control type="button" id="818">
 					<label>$LOCALIZE[31853]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_look)</onclick>
 					<label2>$VAR[LumenSetting818]</label2>
 					<enable>!Skin.HasSetting(lumen_srcsubs_off)</enable>
 				</control>
 				<control type="radiobutton" id="823">
 					<label>$LOCALIZE[31786]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_srcaudio_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_srcaudio_off)</onclick>
 				</control>
 				<control type="button" id="824">
 					<label>$LOCALIZE[31788]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=audio_look)</onclick>
 					<label2>$VAR[LumenSetting824]</label2>
 					<enable>!Skin.HasSetting(lumen_srcaudio_off)</enable>
 				</control>
 				<control type="radiobutton" id="856">
 					<label>$LOCALIZE[31864]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>[!Skin.HasSetting(lumen_precheck_off)] + !Skin.HasSetting(lumen_lite)</selected>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_precheck_off)</onclick>
 				</control>
 				<control type="button" id="826">
 					<label>$LOCALIZE[31722]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],4000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.SetString(lumen_ahead_look,$VAR[LumenNext826])</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite) + [[String.IsEqual(Skin.String(lumen_ahead_look),6) | String.IsEmpty(Skin.String(lumen_ahead_look)) | String.IsEqual(Skin.String(lumen_ahead_look),8)]]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
@@ -1776,7 +1826,7 @@
 				</control>
 				<control type="button" id="825">
 					<label>$LOCALIZE[31858]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_list_look,$VAR[LumenNext825])</onclick>
 					<onclick condition="[String.IsEqual(Skin.String(lumen_list_look),6) | String.IsEqual(Skin.String(lumen_list_look),8)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
 					<label2>$VAR[LumenSetting825]</label2>
@@ -1784,7 +1834,7 @@
 				</control>
 				<control type="button" id="828">
 					<label>$LOCALIZE[31866]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_check_budget,$VAR[LumenNext828])</onclick>
 					<onclick condition="[String.IsEqual(Skin.String(lumen_check_budget),40) | String.IsEmpty(Skin.String(lumen_check_budget)) | String.IsEqual(Skin.String(lumen_check_budget),60)]">Notification(Lumen,$LOCALIZE[31868],10000)</onclick>
 					<label2>$VAR[LumenSetting828]</label2>
@@ -1792,7 +1842,7 @@
 				</control>
 				<control type="radiobutton" id="854">
 					<label>$LOCALIZE[31718]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_buffer_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
 				</control>
@@ -1820,39 +1870,39 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="831">
 					<label>$LOCALIZE[31944]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>Skin.HasSetting(OSDAutoClose)</selected>
 					<onclick>Skin.ToggleSetting(OSDAutoClose)</onclick>
 				</control>
 				<control type="button" id="832">
 					<label>$LOCALIZE[31946]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(OSDAutoCloseTime,$VAR[LumenNext832])</onclick>
 					<label2>$VAR[LumenSetting832]</label2>
 					<enable>Skin.HasSetting(OSDAutoClose)</enable>
 				</control>
 				<control type="radiobutton" id="845">
 					<label>$LOCALIZE[31984]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_backstop_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_backstop_off)</onclick>
 					<onclick>$VAR[L_Run]action=backstop)</onclick>
 				</control>
 				<control type="radiobutton" id="837">
 					<label>$LOCALIZE[31974]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_skip_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_skip_off)</onclick>
 				</control>
 				<control type="radiobutton" id="838">
 					<label>$LOCALIZE[31976]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_audio_default)</selected>
 					<onclick>Skin.ToggleSetting(lumen_audio_default)</onclick>
 				</control>
 				<control type="radiobutton" id="855">
 					<label>$LOCALIZE[31720]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_origaudio_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_origaudio_off)</onclick>
 					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
@@ -1881,27 +1931,27 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_off)</onclick>
 				</control>
 				<control type="button" id="834">
 					<label>$LOCALIZE[31966]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_upnext_time,$VAR[LumenNext834])</onclick>
 					<label2>$VAR[LumenSetting834]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="radiobutton" id="835">
 					<label>$LOCALIZE[31968]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_upnext_noauto)</selected>
 					<onclick>Skin.ToggleSetting(lumen_upnext_noauto)</onclick>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 				<control type="button" id="836">
 					<label>$LOCALIZE[31970]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.ToggleSetting(lumen_upnext_auto)</onclick>
 					<label2>$VAR[LumenSetting836]</label2>
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
@@ -1930,25 +1980,25 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="843">
 					<label>$LOCALIZE[31952]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_lang)</onclick>
 					<label2>$VAR[LumenSetting843]</label2>
 				</control>
 				<control type="button" id="857">
 					<label>$LOCALIZE[31724]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subsites)</onclick>
 					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
 				</control>
 				<control type="radiobutton" id="839">
 					<label>$LOCALIZE[31978]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
 				</control>
 				<control type="radiobutton" id="840">
 					<label>$LOCALIZE[31980]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
 				</control>
@@ -1976,51 +2026,51 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=size)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.size)]</label2>
 				</control>
 				<control type="button" id="847">
 					<label>$LOCALIZE[31704]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=color)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.color)]</label2>
 				</control>
 				<control type="radiobutton" id="848">
 					<label>$LOCALIZE[31706]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.bold))</selected>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=bold)</onclick>
 				</control>
 				<control type="button" id="849">
 					<label>$LOCALIZE[31708]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=background)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.background)]</label2>
 				</control>
 				<control type="button" id="850">
 					<label>$LOCALIZE[31710]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=outline)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.outline)]</label2>
 					<enable>String.IsEmpty(Window(Home).Property(lumen.subst.box))</enable>
 				</control>
 				<control type="button" id="851">
 					<label>$LOCALIZE[31712]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=position)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.subst.position)]</label2>
 					<enable>!Player.HasVideo</enable>
 				</control>
 				<control type="radiobutton" id="852">
 					<label>$LOCALIZE[31714]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.subst.styled))</selected>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=styled)</onclick>
 				</control>
 				<control type="button" id="853">
 					<label>$LOCALIZE[31716]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=reset)</onclick>
 				</control>
 			</control>
@@ -2047,48 +2097,48 @@
 				<include>L_SwapIn</include>
 				<control type="radiobutton" id="841">
 					<label>$LOCALIZE[31754]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</selected>
 					<onclick>$VAR[L_Run]action=toggle_downloads)</onclick>
 				</control>
 				<control type="button" id="866">
 					<label>$LOCALIZE[31752]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=dl_folder)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="867">
 					<label>$LOCALIZE[31756]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=dl_folder&amp;kind=tv)</onclick>
 					<label2>$INFO[Window(Home).Property(lumen.dl.root_tv)]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="842">
 					<label>$LOCALIZE[31755]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_subs_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_subs_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="872">
 					<label>$LOCALIZE[31768]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_notify_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_notify_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="873">
 					<label>$LOCALIZE[31770]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
 					<label2>$VAR[LumenSetting873]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="844">
 					<label>$LOCALIZE[31956]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
 					<label2>$VAR[LumenSetting844]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
@@ -2117,28 +2167,28 @@
 				<include>L_SwapIn</include>
 				<control type="button" id="868">
 					<label>$LOCALIZE[31758]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_dl_concurrent,$VAR[LumenNext868])</onclick>
 					<label2>$VAR[LumenSetting868]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="869">
 					<label>$LOCALIZE[31760]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_dl_limit,$VAR[LumenNext869])</onclick>
 					<label2>$VAR[LumenSetting869]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="radiobutton" id="870">
 					<label>$LOCALIZE[31763]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /></include>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<selected>!Skin.HasSetting(lumen_dl_keep_playing)</selected>
 					<onclick>Skin.ToggleSetting(lumen_dl_keep_playing)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 				<control type="button" id="871">
 					<label>$LOCALIZE[31765]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /></include>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_dl_hours,$VAR[LumenNext871])</onclick>
 					<label2>$VAR[LumenSetting871]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>

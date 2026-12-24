@@ -93,6 +93,19 @@
 			<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
 			<param name="travels" value="true" />
 		</include>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="8" />
+			<param name="odd" value="[[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + Integer.IsOdd(Container(3).CurrentItem)] | [![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + true]" />
+			<param name="even" value="[[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + Integer.IsEven(Container(3).CurrentItem)] | [![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + true]" />
+		</include>
+		<include content="L_InkFarClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="8" />
+			<param name="when" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+		</include>
+		<include content="L_InkFarClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="when" value="![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]]" />
+		</include>
 		<include content="L_TabTravel5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
 			<param name="of" value="3" />
 			<param name="lit" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
@@ -132,6 +145,11 @@
 			<ondown>5</ondown>
 			<onup>3</onup>
 		</control>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="odd" value="[ControlGroup(5).HasFocus() + Integer.IsOdd(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+			<param name="even" value="[ControlGroup(5).HasFocus() + Integer.IsEven(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="5" />
 			<param name="left" value="40" />
@@ -255,6 +273,7 @@
 			<align>center</align>
 			<aligny>center</aligny>
 			<textoffsetx>5</textoffsetx>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 			<texturefocus />
 			<texturenofocus />
 			<alttexturefocus />
@@ -265,7 +284,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
@@ -277,16 +296,16 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
 			<include>L_RowFocus</include>
 			<texturenofocus />
-			<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+			<textureradioonfocus colordiffuse="$VAR[L_InkFar]">lumen/switch_on.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 			<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-			<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+			<textureradioofffocus colordiffuse="$VAR[L_InkFar]">lumen/switch_off.png</textureradioofffocus>
 			<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 			<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 			<radioposx>1132</radioposx>
@@ -300,17 +319,17 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
 			<include>L_RowFocus</include>
 			<texturenofocus />
 			<textureup colordiffuse="FF7C7C84">lumen/spin_right.png</textureup>
-			<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+			<textureupfocus colordiffuse="$VAR[L_InkFar]">lumen/spin_right.png</textureupfocus>
 			<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 			<texturedown colordiffuse="FF7C7C84">lumen/spin_left.png</texturedown>
-			<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+			<texturedownfocus colordiffuse="$VAR[L_InkFar]">lumen/spin_left.png</texturedownfocus>
 			<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 			<spinwidth>40</spinwidth>
 			<spinheight>40</spinheight>
@@ -327,7 +346,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
@@ -340,7 +359,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
@@ -352,7 +371,7 @@
 			<texturesliderbar border="8,0,8,0" colordiffuse="FF6E6E76">lumen/slider_bar.png</texturesliderbar>
 			<texturesliderbardisabled border="8,0,8,0" colordiffuse="lumen_disabled">lumen/slider_bar.png</texturesliderbardisabled>
 			<textureslidernib colordiffuse="lumen_text">lumen/osd_nib.png</textureslidernib>
-			<textureslidernibfocus colordiffuse="lumen_focus_text">lumen/osd_nib.png</textureslidernibfocus>
+			<textureslidernibfocus colordiffuse="$VAR[L_InkFar]">lumen/osd_nib.png</textureslidernibfocus>
 		</control>
 		<control type="label" id="14">
 			<width>1240</width>
@@ -371,7 +390,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_InkFar]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>

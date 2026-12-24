@@ -29,6 +29,11 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[19142]</label>
 			</control>
+			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="0" />
+				<param name="odd" value="[ControlGroup(5).HasFocus() + Integer.IsOdd(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + true]" />
+				<param name="even" value="[ControlGroup(5).HasFocus() + Integer.IsEven(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + true]" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="5" />
 				<param name="left" value="0" />
@@ -58,7 +63,7 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
@@ -72,16 +77,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -96,16 +101,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -120,17 +125,17 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+					<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 					<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 					<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-					<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+					<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 					<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 					<spinwidth>40</spinwidth>
 					<spinheight>40</spinheight>
@@ -142,16 +147,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -166,17 +171,17 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+					<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 					<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 					<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-					<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+					<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 					<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 					<spinwidth>40</spinwidth>
 					<spinheight>40</spinheight>
@@ -188,17 +193,17 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+					<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 					<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 					<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-					<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+					<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 					<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 					<spinwidth>40</spinwidth>
 					<spinheight>40</spinheight>
@@ -210,16 +215,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -235,7 +240,7 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
@@ -249,7 +254,7 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
@@ -263,16 +268,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -288,7 +293,7 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
@@ -302,7 +307,7 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
@@ -316,16 +321,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -340,16 +345,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -364,17 +369,17 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+					<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 					<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 					<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-					<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+					<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 					<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 					<spinwidth>40</spinwidth>
 					<spinheight>40</spinheight>
@@ -386,17 +391,17 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+					<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 					<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 					<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-					<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+					<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 					<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 					<spinwidth>40</spinwidth>
 					<spinheight>40</spinheight>
@@ -408,16 +413,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -432,16 +437,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -456,16 +461,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>
@@ -480,16 +485,16 @@
 					<height>76</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>

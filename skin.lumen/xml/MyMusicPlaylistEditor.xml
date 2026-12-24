@@ -156,6 +156,9 @@
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(100) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(100) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="50" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="50" />
 				<param name="left" value="40" />
@@ -228,66 +231,10 @@
 						<param name="border" value="32" />
 						<param name="of" value="50" />
 					</include>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>888</width>
-						<height>76</height>
-						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(50)</visible>
-					</control>
 					<control type="group">
-						<visible>Control.HasFocus(50)</visible>
-						<control type="image">
-							<left>28</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>96</left>
-							<top>0</top>
-							<width>562</width>
-							<height>76</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>!System.IdleTime(15)</visible>
-							<scroll>true</scroll>
-						</control>
-						<control type="label">
-							<left>96</left>
-							<top>0</top>
-							<width>562</width>
-							<height>76</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>System.IdleTime(15)</visible>
-							<scroll>false</scroll>
-						</control>
-						<control type="label">
-							<left>668</left>
-							<top>0</top>
-							<width>184</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label2]</label>
-							<scroll>false</scroll>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
+						<include content="L_InkUnder">
+							<param name="of" value="50" />
+						</include>
 						<control type="image">
 							<left>28</left>
 							<top>16</top>
@@ -319,6 +266,104 @@
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label2]</label>
 							<scroll>false</scroll>
+						</control>
+					</control>
+					<control type="group">
+						<include content="L_InkOver">
+							<param name="of" value="50" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>888</width>
+							<height>76</height>
+							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+							<visible>!Control.HasFocus(50)</visible>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(50)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>!System.IdleTime(15)</visible>
+								<scroll>true</scroll>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>System.IdleTime(15)</visible>
+								<scroll>false</scroll>
+							</control>
+							<control type="label">
+								<left>668</left>
+								<top>0</top>
+								<width>184</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label2]</label>
+								<scroll>false</scroll>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(50)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture>$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+							</control>
+							<control type="label">
+								<left>668</left>
+								<top>0</top>
+								<width>184</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text_dim</textcolor>
+								<selectedcolor>lumen_text_dim</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label2]</label>
+								<scroll>false</scroll>
+							</control>
 						</control>
 					</control>
 				</focusedlayout>
@@ -370,6 +415,9 @@
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(50) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(50) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="100" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="100" />
 				<param name="left" value="980" />
@@ -442,66 +490,10 @@
 						<param name="border" value="32" />
 						<param name="of" value="100" />
 					</include>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>888</width>
-						<height>76</height>
-						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(100)</visible>
-					</control>
 					<control type="group">
-						<visible>Control.HasFocus(100)</visible>
-						<control type="image">
-							<left>28</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>96</left>
-							<top>0</top>
-							<width>562</width>
-							<height>76</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>!System.IdleTime(15)</visible>
-							<scroll>true</scroll>
-						</control>
-						<control type="label">
-							<left>96</left>
-							<top>0</top>
-							<width>562</width>
-							<height>76</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_FileName]</label>
-							<visible>System.IdleTime(15)</visible>
-							<scroll>false</scroll>
-						</control>
-						<control type="label">
-							<left>668</left>
-							<top>0</top>
-							<width>184</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label2]</label>
-							<scroll>false</scroll>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(100)</visible>
+						<include content="L_InkUnder">
+							<param name="of" value="100" />
+						</include>
 						<control type="image">
 							<left>28</left>
 							<top>16</top>
@@ -533,6 +525,104 @@
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label2]</label>
 							<scroll>false</scroll>
+						</control>
+					</control>
+					<control type="group">
+						<include content="L_InkOver">
+							<param name="of" value="100" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>888</width>
+							<height>76</height>
+							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+							<visible>!Control.HasFocus(100)</visible>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(100)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>!System.IdleTime(15)</visible>
+								<scroll>true</scroll>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+								<visible>System.IdleTime(15)</visible>
+								<scroll>false</scroll>
+							</control>
+							<control type="label">
+								<left>668</left>
+								<top>0</top>
+								<width>184</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label2]</label>
+								<scroll>false</scroll>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(100)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture>$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>96</left>
+								<top>0</top>
+								<width>562</width>
+								<height>76</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+							</control>
+							<control type="label">
+								<left>668</left>
+								<top>0</top>
+								<width>184</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text_dim</textcolor>
+								<selectedcolor>lumen_text_dim</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label2]</label>
+								<scroll>false</scroll>
+							</control>
 						</control>
 					</control>
 				</focusedlayout>

@@ -314,6 +314,11 @@
 					<param name="lit" value="!Control.HasFocus(9501)" />
 					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
 				</include>
+				<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="8" />
+					<param name="odd" value="[[!Control.HasFocus(9501)] + Integer.IsOdd(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
+					<param name="even" value="[[!Control.HasFocus(9501)] + Integer.IsEven(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
+				</include>
 				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="0" end="100" time="200" />
 					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
@@ -338,11 +343,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -359,11 +365,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -379,11 +386,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -399,11 +407,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -419,11 +428,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -439,11 +449,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -459,11 +470,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -479,11 +491,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -499,11 +512,12 @@
 					<height>64</height>
 					<font>L_Menu</font>
 					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
 					<texturefocus />
 					<texturenofocus />
 					<alttexturefocus />
@@ -535,6 +549,9 @@
 					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 				</animation>
 			</control>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="50" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="50" />
 				<param name="left" value="40" />
@@ -606,50 +623,10 @@
 						<param name="border" value="32" />
 						<param name="of" value="50" />
 					</include>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1240</width>
-						<height>76</height>
-						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(50)</visible>
-					</control>
 					<control type="group">
-						<visible>Control.HasFocus(50)</visible>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>52</width>
-							<height>52</height>
-							<texture colordiffuse="$VAR[L_AddonIconColor]">$VAR[L_AddonIcon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>104</left>
-							<top>0</top>
-							<width>676</width>
-							<height>76</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_AddonRow]</label>
-						</control>
-						<control type="label">
-							<left>790</left>
-							<top>0</top>
-							<width>414</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$VAR[L_AddonState]</label>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
+						<include content="L_InkUnder">
+							<param name="of" value="50" />
+						</include>
 						<control type="image">
 							<left>28</left>
 							<top>12</top>
@@ -680,6 +657,87 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$VAR[L_AddonState]</label>
+						</control>
+					</control>
+					<control type="group">
+						<include content="L_InkOver">
+							<param name="of" value="50" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>1240</width>
+							<height>76</height>
+							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+							<visible>!Control.HasFocus(50)</visible>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(50)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>12</top>
+								<width>52</width>
+								<height>52</height>
+								<texture colordiffuse="$VAR[L_AddonIconColor]">$VAR[L_AddonIcon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>104</left>
+								<top>0</top>
+								<width>676</width>
+								<height>76</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_AddonRow]</label>
+							</control>
+							<control type="label">
+								<left>790</left>
+								<top>0</top>
+								<width>414</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$VAR[L_AddonState]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(50)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>12</top>
+								<width>52</width>
+								<height>52</height>
+								<texture>$VAR[L_AddonIcon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>104</left>
+								<top>0</top>
+								<width>676</width>
+								<height>76</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_AddonRow]</label>
+							</control>
+							<control type="label">
+								<left>790</left>
+								<top>0</top>
+								<width>414</width>
+								<height>76</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text_dim</textcolor>
+								<selectedcolor>lumen_text_dim</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$VAR[L_AddonState]</label>
+							</control>
 						</control>
 					</control>
 				</focusedlayout>

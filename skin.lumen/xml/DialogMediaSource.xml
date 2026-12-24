@@ -40,6 +40,9 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[1021]</label>
 			</control>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="10" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="10" />
 				<param name="left" value="0" />
@@ -89,30 +92,10 @@
 						<param name="border" value="32" />
 						<param name="of" value="10" />
 					</include>
-					<control type="image">
-						<left>0</left>
-						<top>4</top>
-						<width>760</width>
-						<height>68</height>
-						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(10)</visible>
-					</control>
 					<control type="group">
-						<visible>Control.HasFocus(10)</visible>
-						<control type="label">
-							<left>28</left>
-							<top>4</top>
-							<width>704</width>
-							<height>68</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_SourcePath]</label>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(10)</visible>
+						<include content="L_InkUnder">
+							<param name="of" value="10" />
+						</include>
 						<control type="label">
 							<left>28</left>
 							<top>4</top>
@@ -123,6 +106,47 @@
 							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$VAR[L_SourcePath]</label>
+						</control>
+					</control>
+					<control type="group">
+						<include content="L_InkOver">
+							<param name="of" value="10" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>4</top>
+							<width>760</width>
+							<height>68</height>
+							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+							<visible>!Control.HasFocus(10)</visible>
+						</control>
+						<control type="group">
+							<visible>Control.HasFocus(10)</visible>
+							<control type="label">
+								<left>28</left>
+								<top>4</top>
+								<width>704</width>
+								<height>68</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_SourcePath]</label>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!Control.HasFocus(10)</visible>
+							<control type="label">
+								<left>28</left>
+								<top>4</top>
+								<width>704</width>
+								<height>68</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_SourcePath]</label>
+							</control>
 						</control>
 					</control>
 				</focusedlayout>

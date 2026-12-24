@@ -43,6 +43,9 @@
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31982]</label>
 			</control>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="7401" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="7401" />
 				<param name="left" value="14" />
@@ -79,10 +82,16 @@
 						<param name="of" value="7401" />
 					</include>
 					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture><visible>!Control.HasFocus(7401)</visible></control>
+					<control type="group"><include content="L_InkUnder"><param name="of" value="7401" /></include>
+					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+					<control type="group"><include content="L_InkOver"><param name="of" value="7401" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7401)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7401)</visible></control>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(7401)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label2]</label><visible>Control.HasFocus(7401)</visible></control>
+					</control>
 				</focusedlayout>
 				<content>
 					<item>
@@ -423,6 +432,9 @@
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31982]</label>
 			</control>
+			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="7501" />
+			</include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="7501" />
 				<param name="left" value="14" />
@@ -459,10 +471,16 @@
 						<param name="of" value="7501" />
 					</include>
 					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture><visible>!Control.HasFocus(7501)</visible></control>
+					<control type="group"><include content="L_InkUnder"><param name="of" value="7501" /></include>
+					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+					<control type="group"><include content="L_InkOver"><param name="of" value="7501" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7501)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7501)</visible></control>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(7501)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label2]</label><visible>Control.HasFocus(7501)</visible></control>
+					</control>
 				</focusedlayout>
 				<content>
 					<item>

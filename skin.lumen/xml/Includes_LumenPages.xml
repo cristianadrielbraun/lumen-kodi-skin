@@ -11,8 +11,10 @@
 		<value condition="Window.IsActive(gamesettings)">lumen/settings/games_art.png</value>
 	</variable>
 	<variable name="L_CategoryNow">
-		<value condition="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()">lumen_text</value>
-		<value>lumen_focus_text</value>
+		<value condition="[ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()] + [Skin.HasSetting(lumen_lite) | Control.IsVisible(77002)]">lumen_text</value>
+		<value condition="[ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()] + Control.IsVisible(77001)">FFB1B1B2</value>
+		<value condition="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()">lumen_focus_text</value>
+		<value>$VAR[L_InkTab]</value>
 	</variable>
 	<include name="L_TabStays">
 		<animation type="Hidden">

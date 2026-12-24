@@ -15,7 +15,7 @@ Run after changing the layout: python3 tools/build_osd_tracks.py
 """
 import os
 
-from build_dialogs import LITE, row_light, use_if
+from build_dialogs import LITE, list_clocks, row_light, use_if
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'xml', 'Includes_LumenTracks.xml')
 ROWS = 40  # rows at most (the service fills up to this many)
@@ -61,6 +61,11 @@ def row_layout(tag, focused):
 		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
 		         '<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>'
 		         '<visible>!Control.HasFocus($PARAM[list])</visible></control>' % (w, ROW_H))  # the active track, cycling
+	if focused:  # its text before it had the focus, under the dark one while that fades in
+		x.append('\t\t\t\t\t<control type="group"><include content="L_InkUnder"><param name="of" value="$PARAM[list]" /></include>')
+		x += row_layout('itemlayout', False)[1:-1]
+		x.append('\t\t\t\t\t</control>')
+		x.append('\t\t\t\t\t<control type="group"><include content="L_InkOver"><param name="of" value="$PARAM[list]" /></include>')
 	for color, cond in looks:
 		vis = '<visible>%s</visible>' % cond if cond else ''
 		x.append('\t\t\t\t\t<control type="label"><left>22</left><width>%d</width><height>%d</height><aligny>center</aligny>'
@@ -69,6 +74,8 @@ def row_layout(tag, focused):
 		x.append('\t\t\t\t\t<control type="label"><right>22</right><width>40</width><height>%d</height><aligny>center</aligny>'
 		         '<align>right</align><font>L_Card</font><textcolor>%s</textcolor><label>$INFO[ListItem.Label2]</label>%s</control>'
 		         % (ROW_H, color, vis))
+	if focused:
+		x.append('\t\t\t\t\t</control>')
 	x.append('\t\t\t\t</%s>' % tag)
 	return x
 
@@ -110,6 +117,7 @@ def popover(kind):
 	x.append('\t\t\t\t<label>$LOCALIZE[31982]</label>')
 	x.append('\t\t\t</control>')
 	h = VISIBLE * (ROW_H + ROW_GAP)
+	x += list_clocks(lst).lines(3)
 	x += row_light(lst, PAD, HEAD - 8, WIDTH - 2 * PAD, ROW_H, ('Position', '0,%d' % (ROW_H + ROW_GAP)), look=LIGHT, shown='Control.HasFocus(%d)' % lst).lines(3)
 	x.append('\t\t\t<control type="list" id="%d">' % lst)
 	x.append('\t\t\t\t<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (PAD, HEAD - 8, WIDTH - 2 * PAD, h))

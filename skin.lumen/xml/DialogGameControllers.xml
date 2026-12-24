@@ -146,6 +146,11 @@
 				<label>$LOCALIZE[15067]</label>
 			</control>
 		</control>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="odd" value="[ControlGroup(3).HasFocus() + Integer.IsOdd(Container(3).CurrentItem)] | [![ControlGroup(3).HasFocus()] + true]" />
+			<param name="even" value="[ControlGroup(3).HasFocus() + Integer.IsEven(Container(3).CurrentItem)] | [![ControlGroup(3).HasFocus()] + true]" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="3" />
 			<param name="left" value="40" />
@@ -185,6 +190,11 @@
 			<textcolor>lumen_text_dim</textcolor>
 			<align>center</align>
 		</control>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="1" />
+			<param name="odd" value="[ControlGroup(5).HasFocus() + Integer.IsOdd(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + true]" />
+			<param name="even" value="[ControlGroup(5).HasFocus() + Integer.IsEven(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + true]" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="5" />
 			<param name="left" value="1200" />
@@ -220,7 +230,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
@@ -232,7 +242,7 @@
 			<height>76</height>
 			<font>L_Menu</font>
 			<textcolor>lumen_text</textcolor>
-			<focusedcolor>lumen_focus_text</focusedcolor>
+			<focusedcolor>$VAR[L_Ink1]</focusedcolor>
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>

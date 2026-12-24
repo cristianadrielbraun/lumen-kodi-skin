@@ -117,6 +117,9 @@
 				<visible>Control.IsEnabled(31)</visible>
 			</control>
 		</control>
+		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="20" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="20" />
 			<param name="left" value="40" />
@@ -222,83 +225,17 @@
 					<param name="of" value="20" />
 				</include>
 				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1080</width>
-					<height>76</height>
-					<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-					<visible>!Control.HasFocus(20)</visible>
+					<left>92</left>
+					<top>12</top>
+					<width>52</width>
+					<height>52</height>
+					<texture>$INFO[ListItem.Property(Icon)]</texture>
+					<aspectratio>keep</aspectratio>
 				</control>
 				<control type="group">
-					<visible>Control.HasFocus(20)</visible>
-					<control type="label">
-						<left>12</left>
-						<top>0</top>
-						<width>60</width>
-						<height>76</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<align>right</align>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Property(Number)]</label>
-					</control>
-					<control type="image">
-						<left>92</left>
-						<top>12</top>
-						<width>52</width>
-						<height>52</height>
-						<texture>$INFO[ListItem.Property(Icon)]</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<left>168</left>
-						<top>0</top>
-						<width>440</width>
-						<height>76</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!!ListItem.Property(ActiveChannel)</visible>
-					</control>
-					<control type="label">
-						<left>168</left>
-						<top>0</top>
-						<width>440</width>
-						<height>76</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_focus_disabled</textcolor>
-						<selectedcolor>lumen_focus_disabled</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Property(Name)]</label>
-						<visible>!ListItem.Property(ActiveChannel)</visible>
-					</control>
-					<control type="label">
-						<left>632</left>
-						<top>0</top>
-						<width>356</width>
-						<height>76</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_focus_text</textcolor>
-						<selectedcolor>lumen_focus_text</selectedcolor>
-						<align>right</align>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Property(ClientName)]</label>
-						<scroll>false</scroll>
-					</control>
-					<control type="image">
-						<left>1008</left>
-						<top>22</top>
-						<width>32</width>
-						<height>32</height>
-						<texture colordiffuse="lumen_focus_text">lumen/osd_lock.png</texture>
-						<visible>ListItem.Property(ParentalLocked)</visible>
-					</control>
-				</control>
-				<control type="group">
-					<visible>!Control.HasFocus(20)</visible>
+					<include content="L_InkUnder">
+						<param name="of" value="20" />
+					</include>
 					<control type="label">
 						<left>12</left>
 						<top>0</top>
@@ -310,14 +247,6 @@
 						<align>right</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Property(Number)]</label>
-					</control>
-					<control type="image">
-						<left>92</left>
-						<top>12</top>
-						<width>52</width>
-						<height>52</height>
-						<texture>$INFO[ListItem.Property(Icon)]</texture>
-						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
 						<left>168</left>
@@ -363,6 +292,139 @@
 						<height>32</height>
 						<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
 						<visible>ListItem.Property(ParentalLocked)</visible>
+					</control>
+				</control>
+				<control type="group">
+					<include content="L_InkOver">
+						<param name="of" value="20" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1080</width>
+						<height>76</height>
+						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+						<visible>!Control.HasFocus(20)</visible>
+					</control>
+					<control type="group">
+						<visible>Control.HasFocus(20)</visible>
+						<control type="label">
+							<left>12</left>
+							<top>0</top>
+							<width>60</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Number)]</label>
+						</control>
+						<control type="label">
+							<left>168</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Name)]</label>
+							<visible>!!ListItem.Property(ActiveChannel)</visible>
+						</control>
+						<control type="label">
+							<left>168</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_focus_disabled</textcolor>
+							<selectedcolor>lumen_focus_disabled</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Name)]</label>
+							<visible>!ListItem.Property(ActiveChannel)</visible>
+						</control>
+						<control type="label">
+							<left>632</left>
+							<top>0</top>
+							<width>356</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_focus_text</textcolor>
+							<selectedcolor>lumen_focus_text</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(ClientName)]</label>
+							<scroll>false</scroll>
+						</control>
+						<control type="image">
+							<left>1008</left>
+							<top>22</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="lumen_focus_text">lumen/osd_lock.png</texture>
+							<visible>ListItem.Property(ParentalLocked)</visible>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!Control.HasFocus(20)</visible>
+						<control type="label">
+							<left>12</left>
+							<top>0</top>
+							<width>60</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Number)]</label>
+						</control>
+						<control type="label">
+							<left>168</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Name)]</label>
+							<visible>!!ListItem.Property(ActiveChannel)</visible>
+						</control>
+						<control type="label">
+							<left>168</left>
+							<top>0</top>
+							<width>440</width>
+							<height>76</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_disabled</textcolor>
+							<selectedcolor>lumen_disabled</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(Name)]</label>
+							<visible>!ListItem.Property(ActiveChannel)</visible>
+						</control>
+						<control type="label">
+							<left>632</left>
+							<top>0</top>
+							<width>356</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Property(ClientName)]</label>
+							<scroll>false</scroll>
+						</control>
+						<control type="image">
+							<left>1008</left>
+							<top>22</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
+							<visible>ListItem.Property(ParentalLocked)</visible>
+						</control>
 					</control>
 				</control>
 			</focusedlayout>
@@ -418,6 +480,11 @@
 				<scroll>false</scroll>
 			</control>
 		</control>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="odd" value="[ControlGroup(9000).HasFocus() + Integer.IsOdd(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+			<param name="even" value="[ControlGroup(9000).HasFocus() + Integer.IsEven(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="9000" />
 			<param name="left" value="1200" />
@@ -446,16 +513,16 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
 				<include>L_RowFocus</include>
 				<texturenofocus />
-				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+				<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 				<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+				<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 				<radioposx>572</radioposx>
@@ -470,7 +537,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -484,7 +551,7 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
@@ -497,16 +564,16 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
 				<include>L_RowFocus</include>
 				<texturenofocus />
-				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+				<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 				<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+				<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 				<radioposx>572</radioposx>
@@ -521,17 +588,17 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
 				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
-				<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
+				<textureupfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_right.png</textureupfocus>
 				<textureupdisabled colordiffuse="lumen_disabled">lumen/spin_right.png</textureupdisabled>
 				<texturedown colordiffuse="lumen_text_dim">lumen/spin_left.png</texturedown>
-				<texturedownfocus colordiffuse="lumen_focus_text">lumen/spin_left.png</texturedownfocus>
+				<texturedownfocus colordiffuse="$VAR[L_Ink0]">lumen/spin_left.png</texturedownfocus>
 				<texturedowndisabled colordiffuse="lumen_disabled">lumen/spin_left.png</texturedowndisabled>
 				<spinwidth>40</spinwidth>
 				<spinheight>40</spinheight>
@@ -543,16 +610,16 @@
 				<height>76</height>
 				<font>L_Menu</font>
 				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
 				<include>L_RowFocus</include>
 				<texturenofocus />
-				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
+				<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 				<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-				<textureradioofffocus colordiffuse="lumen_focus_text">lumen/switch_off.png</textureradioofffocus>
+				<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
 				<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 				<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 				<radioposx>572</radioposx>

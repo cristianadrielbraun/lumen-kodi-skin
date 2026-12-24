@@ -9,7 +9,7 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, control, box, image, label, row_light, use, vis
+from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
 from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, lit_page, page_opens, page_title, tab, tab_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
@@ -585,7 +585,7 @@ put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     page_title('$VAR[LumenPosterName]'),
     *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *tab_line(9000, 10000, IN_TABS, wide=True, rows=('ControlGroup(10000).HasFocus()', reached), *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
-                                                                          E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), wide=True)
+                                                                          E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
                                                                       for n, (key, name, _, _) in enumerate(TABS)])))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n in range(len(TABS)):
@@ -594,6 +594,9 @@ ROWS = dict(left=40, top=ROWS_Y, width=ROWS_W)  # a row's switch sits 36 px in f
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
 L.extend(arrives(FROM_HUB, E('control', type='group'))[0].children[0].lines(3))
+# one set of clocks for all of them: only one is there at a time
+places = [' | '.join('[%s]' % in_place(gid, 'ControlGroup(%d).HasFocus()' % gid, which) for gid in map(group_id, range(len(TABS)))) for which in ('Odd', 'Even')]
+L.extend(ink_clocks('0', 'ControlGroup(10000).HasFocus()', *places, '![%s]' % IN_TABS).lines(3))
 helps = []
 for pos, (_, name, _, items) in enumerate(TABS):
     gid = group_id(pos)
@@ -609,10 +612,10 @@ for pos, (_, name, _, items) in enumerate(TABS):
         w('\t\t\t\t<control type="%s" id="%d">' % (ctype, iid))
         w('\t\t\t\t\t<label>%s</label>' % loc(label))
         if ctype == 'radiobutton':
-            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /></include>'
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="ink" value="$VAR[L_InkFar]" /></include>'
               % (ROWS['width'], ROWS['width'] - 36 - 72))
         else:
-            w('\t\t\t\t\t<include content="L_SettingRow"><param name="width" value="%d" /></include>' % ROWS['width'])
+            w('\t\t\t\t\t<include content="L_SettingRow"><param name="width" value="%d" /><param name="ink" value="$VAR[L_InkFar]" /></include>' % ROWS['width'])
         if kind == 'toggle' and spec.get('lite'):
             # turned off by Lite mode: shows Off there, and OK says why instead of changing it
             sel = ('!' if spec.get('invert') else '') + 'Skin.HasSetting(%s)' % spec['name']
@@ -679,7 +682,7 @@ for pos, (_, name, _, items) in enumerate(TABS):
             helps.append((hid, loc(help_)))
             w('\t\t\t\t<control type="radiobutton" id="%d">' % hid)
             w('\t\t\t\t\t<label>%s</label>' % loc(label))
-            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="textcolor" value="lumen_disabled" /><param name="focusedcolor" value="lumen_focus_disabled" /></include>'
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="textcolor" value="lumen_disabled" /><param name="ink" value="lumen_focus_disabled" /></include>'
               % (ROWS['width'], ROWS['width'] - 36 - 72))
             w('\t\t\t\t\t<selected>false</selected>')
             w('\t\t\t\t\t<onclick>Notification(Lumen,%s,4000)</onclick>' % loc(note))

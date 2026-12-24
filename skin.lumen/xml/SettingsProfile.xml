@@ -528,6 +528,11 @@
 				<param name="shown" value="Control.HasFocus(2) + Integer.IsGreater(Container(2).NumItems,0)" />
 			</include>
 		</control>
+		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="set" value="0" />
+			<param name="odd" value="[ControlGroup(9000).HasFocus() + Integer.IsOdd(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+			<param name="even" value="[ControlGroup(9000).HasFocus() + Integer.IsEven(Container(9000).CurrentItem)] | [![ControlGroup(9000).HasFocus()] + true]" />
+		</include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="9000" />
 			<param name="left" value="40" />
@@ -555,12 +560,14 @@
 				<include content="L_SettingToggle">
 					<param name="width" value="1240" />
 					<param name="switchx" value="1132" />
+					<param name="ink" value="$VAR[L_Ink0]" />
 				</include>
 				<label>$LOCALIZE[31117]</label>
 			</control>
 			<control type="button" id="5">
 				<include content="L_SettingRow">
 					<param name="width" value="1240" />
+					<param name="ink" value="$VAR[L_Ink0]" />
 				</include>
 				<label>$LOCALIZE[31118]</label>
 				<label2>$INFO[System.ProfileAutoLogin]</label2>
