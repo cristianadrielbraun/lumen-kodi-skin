@@ -67,7 +67,7 @@ def _watched(media):
 
 
 def min_rating():
-	"""Settings > Surprise: the rating a pick needs (only when too few qualify does it drop 0.5)."""
+	"""Settings > Home > Surprise: the rating a pick needs (only when too few qualify does it drop 0.5)."""
 	from lumen import config
 	return config.skin_num('lumen_surprise_min', 6.3)
 
@@ -130,7 +130,7 @@ def pick(media, roll, more=8):
 
 def _draw(media, candidates, recent, more, config):
 	"""The ids of a new roll."""
-	seen = set() if config.skin_bool('lumen_surprise_seen') else _watched(media)  # Settings > Surprise
+	seen = set() if config.skin_bool('lumen_surprise_seen') else _watched(media)  # Settings > Home > Surprise
 	floor = min_rating()
 	for strict in (True, False):
 		choices = {tid: weight(e, strict, floor) for tid, e in candidates.items() if tid not in seen and tid not in recent}

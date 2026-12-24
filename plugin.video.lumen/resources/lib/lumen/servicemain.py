@@ -492,7 +492,7 @@ class Service(xbmc.Monitor):
 					refresh.log("POV's Watched Status Provider not set: %s" % e, xbmc.LOGWARNING)
 			if pillow_due and (now >= pillow_due or config.in_front(config.SETTINGS_WINDOW)):
 				pillow_due = 0
-				try:  # Lumen settings > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
+				try:  # Lumen settings > General > Advanced > Blur with Pillow: greyed out where Pillow doesn't load
 					from lumen import blur
 					xbmc.executebuiltin('SetProperty(%s,%s,home)' % (blur.PROPERTY, '1' if blur.installed() else ''))
 				except Exception as e:
@@ -521,7 +521,7 @@ class Service(xbmc.Monitor):
 						refresh.personal_keys(), sources.RESERVE_CONTINUE), now, CONTINUE_EVERY)
 				elif now >= lists_due:
 					lists = [k for k, v in refresh.widgets().items() if v['source'] not in config.PERSONAL]
-					every = config.lists_every()  # Settings > Rows
+					every = config.lists_every()  # Settings > Home
 					lists_due = self.attempt(lambda: refresh.refresh(
 						lists, sources.RESERVE_LISTS, max_age=every - 600), now, every)
 				elif now >= renew_due:

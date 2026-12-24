@@ -1,5 +1,5 @@
 """Languages: Lumen's own text follows Kodi's interface language (Settings > Interface > Regional > Language); the
-metadata follows Lumen settings > Metadata > Metadata language, Kodi's language unless set.
+metadata follows Lumen settings > General > Metadata > Metadata language, Kodi's language unless set.
 
   - Lumen's own interface text, through t('English text'): Spanish Kodi (resource.language.es_*) looks it up in es.py
     by the English string itself, and falls back to the English when missing. Format after translating:
@@ -143,7 +143,7 @@ def drawn(text):
 
 def translated(d, movie, original):
 	"""With the original title shown: the title in the metadata language, when it reads differently ('' otherwise).
-	The skin shows it under the title logo when Lumen settings > Metadata > Translated title below is on."""
+	The skin shows it under the title logo when Lumen settings > General > Metadata > Translated title below is on."""
 	value = (d.get('title' if movie else 'name') or '').strip()
 	return value if original and value and value.casefold() != original.casefold() else ''
 

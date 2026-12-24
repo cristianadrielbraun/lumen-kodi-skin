@@ -112,7 +112,7 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 	"""GET (or POST with body) an MDBList API path, within the quota. Raises RateLimited instead of calling
 	when fewer than `reserve` calls would be left."""
 	if not token:
-		raise NoAccount(lang.t('Sign in to MDBList in Lumen settings > Rows to see this list.'))
+		raise NoAccount(lang.t('Sign in to MDBList in Lumen settings > Home to see this list.'))
 	state = rate_state()
 	if state['remaining'] is not None and state['remaining'] <= reserve:
 		raise RateLimited(quota_text(state['remaining'], state['reset']))
@@ -159,7 +159,7 @@ class Fetcher:
 
 	def tmdb(self, path, **params):
 		token = self.tmdb_token
-		if is_tmdb_api_key(token):  # your own key (Lumen settings > Metadata > TMDb key): sent as api_key
+		if is_tmdb_api_key(token):  # your own key (Lumen settings > General > Metadata > TMDb key): sent as api_key
 			params, token = dict(params, api_key=token), None
 		url = TMDB + path + ('?' + urllib.parse.urlencode(params) if params else '')
 		return self._get(url, token)

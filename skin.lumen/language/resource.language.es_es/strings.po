@@ -29,28 +29,28 @@ msgid "The language, the page Lumen opens on, and what OK and a long press do on
 msgstr "El idioma, la página en la que abre Lumen, y qué hace OK en un título, también al mantenerlo pulsado."
 
 msgctxt "#31057"
-msgid "The language of titles and plots, whether a title keeps its original name, and your own TMDb key."
-msgstr "El idioma de títulos y sinopsis, si un título conserva su nombre original, y tu propia clave de TMDb."
+msgid "The language of titles and plots, and your own TMDb key."
+msgstr "El idioma de títulos y sinopsis, y tu propia clave de TMDb."
 
 msgctxt "#31058"
-msgid "Corners, the pictures behind the pages, the clock, and what a card does when you reach it."
-msgstr "Las esquinas, las imágenes detrás de las páginas, el reloj, y qué hace una tarjeta al llegar a ella."
+msgid "Corners, the picture behind each page, the clock, and what the cards do when you reach them."
+msgstr "Las esquinas, la imagen detrás de cada página, el reloj, y qué hacen las tarjetas al llegar a ellas."
 
 msgctxt "#31059"
 msgid "Which rows Home shows and in what order, and the MDBList account they come from."
 msgstr "Qué filas muestra el inicio y en qué orden, y la cuenta de MDBList de la que salen."
 
 msgctxt "#31060"
-msgid "What the dice may pick for you: the lowest rating it accepts, and whether you may have seen it."
-msgstr "Qué puede elegir el dado por ti: la calificación más baja que acepta, y si puede ser algo que ya has visto."
+msgid "What the dice may pick for you."
+msgstr "Qué puede elegir el dado por ti."
 
 msgctxt "#31061"
-msgid "The controls over a video, Skip Intro, and how the next episode starts and from which source."
-msgstr "Los controles sobre el vídeo, Saltar intro, y cómo empieza el siguiente episodio y desde qué fuente."
+msgid "What Lumen checks before you press Play, the controls over a video, and the next episode."
+msgstr "Qué revisa Lumen antes de que pulses Reproducir, los controles sobre el vídeo, y el siguiente episodio."
 
 msgctxt "#31062"
-msgid "What Lumen checks before you press Play, and what it does when a source keeps buffering."
-msgstr "Qué revisa Lumen antes de que pulses Reproducir, y qué hace cuando una fuente se detiene a cargar."
+msgid "Before you press Play: what Lumen looks for inside the files, and how far ahead."
+msgstr "Antes de que pulses Reproducir: qué busca Lumen dentro de los archivos, y con cuánta antelación."
 
 msgctxt "#31063"
 msgid "Your language, the sites Lumen searches, and how subtitles look on the screen."
@@ -112,21 +112,13 @@ msgctxt "#31077"
 msgid "What Kodi installed, what it updated, and what it could not do."
 msgstr "Qué ha instalado Kodi, qué ha actualizado, y qué no ha podido hacer."
 
-msgctxt "#31078"
-msgid "On"
-msgstr "Sí"
-
-msgctxt "#31079"
-msgid "Off"
-msgstr "No"
-
 msgctxt "#31080"
-msgid "Find sources ahead"
-msgstr "Buscar fuentes por adelantado"
+msgid "Finds sources ahead"
+msgstr "Busca fuentes por adelantado"
 
 msgctxt "#31081"
-msgid "Tab hidden"
-msgstr "Pestaña oculta"
+msgid "Finds sources when you press Play"
+msgstr "Busca fuentes al pulsar Reproducir"
 
 msgctxt "#31082"
 msgid "Updates waiting"
@@ -466,6 +458,186 @@ msgctxt "#31167"
 msgid "Up one folder"
 msgstr "Subir una carpeta"
 
+msgctxt "#31168"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "#31169"
+msgid "The language, the page Lumen opens on, what OK does on a title, and where titles and plots come from."
+msgstr "El idioma, la página en la que abre Lumen, qué hace OK en un título, y de dónde salen títulos y sinopsis."
+
+msgctxt "#31170"
+msgid "Which rows Home shows and in what order, the MDBList account they come from, and the Surprise tab."
+msgstr "Qué filas muestra el inicio y en qué orden, la cuenta de MDBList de la que salen, y la pestaña Sorpresa."
+
+msgctxt "#31171"
+msgid "Basics"
+msgstr "Lo básico"
+
+msgctxt "#31172"
+msgid "Screen"
+msgstr "Pantalla"
+
+msgctxt "#31173"
+msgid "While watching"
+msgstr "Durante el vídeo"
+
+msgctxt "#31174"
+msgid "Finding them"
+msgstr "Cómo encontrarlos"
+
+msgctxt "#31175"
+msgid "How they look"
+msgstr "Cómo se ven"
+
+msgctxt "#31176"
+msgid "What and where"
+msgstr "Qué y dónde"
+
+msgctxt "#31177"
+msgid "When and how fast"
+msgstr "Cuándo y a qué velocidad"
+
+msgctxt "#31178"
+msgid "The picture behind each page, the clock, and what the cards do when you reach them."
+msgstr "La imagen detrás de cada página, el reloj, y qué hacen las tarjetas al llegar a ellas."
+
+msgctxt "#31179"
+msgid "Round, soft or square, for everything or for each part of the screen."
+msgstr "Redondeadas, suaves o rectas, para todo o para cada parte de la pantalla."
+
+msgctxt "#31180"
+msgid "The controls over the video, Skip Intro, and the language of the audio."
+msgstr "Los controles sobre el vídeo, Saltar intro, y el idioma del audio."
+
+msgctxt "#31181"
+msgid "When an episode ends: the card that offers the next one, and where that one comes from."
+msgstr "Cuando termina un episodio: la tarjeta que ofrece el siguiente, y de dónde sale ese."
+
+msgctxt "#31182"
+msgid "Your language, and the sites Lumen searches."
+msgstr "Tu idioma, y los sitios donde busca Lumen."
+
+msgctxt "#31183"
+msgid "The size, the colour and the place of the text. The picture above shows it."
+msgstr "El tamaño, el color y el lugar del texto. La imagen de arriba los muestra."
+
+msgctxt "#31184"
+msgid "The folders, what comes with a download, and when it is deleted."
+msgstr "Las carpetas, qué viene con una descarga, y cuándo se borra."
+
+msgctxt "#31185"
+msgid "How many at once, at what speed, and at what hours."
+msgstr "Cuántas a la vez, a qué velocidad, y a qué horas."
+
+msgctxt "#31186"
+msgid "Starts on"
+msgstr "Abre en"
+
+msgctxt "#31187"
+msgid "Standard performance"
+msgstr "Rendimiento estándar"
+
+msgctxt "#31188"
+msgid "Lite mode"
+msgstr "Modo Ligero"
+
+msgctxt "#31189"
+msgid "MDBList: signed in"
+msgstr "MDBList: con sesión iniciada"
+
+msgctxt "#31190"
+msgid "MDBList: not signed in"
+msgstr "MDBList: sin sesión iniciada"
+
+msgctxt "#31191"
+msgid "titles per row"
+msgstr "títulos por fila"
+
+msgctxt "#31192"
+msgid "Surprise on"
+msgstr "Con Sorpresa"
+
+msgctxt "#31193"
+msgid "Surprise off"
+msgstr "Sin Sorpresa"
+
+msgctxt "#31194"
+msgid "Round corners"
+msgstr "Esquinas redondeadas"
+
+msgctxt "#31195"
+msgid "Soft corners"
+msgstr "Esquinas suaves"
+
+msgctxt "#31196"
+msgid "Square corners"
+msgstr "Esquinas rectas"
+
+msgctxt "#31197"
+msgid "Large backdrop"
+msgstr "Fondo grande"
+
+msgctxt "#31198"
+msgid "Small backdrop"
+msgstr "Fondo pequeño"
+
+msgctxt "#31199"
+msgid "Card backdrop"
+msgstr "Fondo en tarjeta"
+
+msgctxt "#31200"
+msgid "Clock on"
+msgstr "Con reloj"
+
+msgctxt "#31201"
+msgid "Clock off"
+msgstr "Sin reloj"
+
+msgctxt "#31202"
+msgid "Skip Intro on"
+msgstr "Con Saltar intro"
+
+msgctxt "#31203"
+msgid "Skip Intro off"
+msgstr "Sin Saltar intro"
+
+msgctxt "#31204"
+msgid "Up Next on"
+msgstr "Ofrece el siguiente episodio"
+
+msgctxt "#31205"
+msgid "Up Next off"
+msgstr "No ofrece el siguiente episodio"
+
+msgctxt "#31206"
+msgid "On"
+msgstr "Activadas"
+
+msgctxt "#31207"
+msgid "One at a time"
+msgstr "De una en una"
+
+msgctxt "#31208"
+msgid "Two at a time"
+msgstr "De dos en dos"
+
+msgctxt "#31209"
+msgid "Three at a time"
+msgstr "De tres en tres"
+
+msgctxt "#31210"
+msgid "Paused while playing"
+msgstr "En pausa mientras ves algo"
+
+msgctxt "#31211"
+msgid "Keep going while playing"
+msgstr "Siguen mientras ves algo"
+
+msgctxt "#31212"
+msgid "Downloads are off. The switch is in What and where."
+msgstr "Las descargas están desactivadas. El interruptor está en Qué y dónde."
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"
@@ -763,10 +935,6 @@ msgstr "Descargas"
 
 #: /xml/SkinSettings.xml
 #. window title
-msgctxt "#31905"
-msgid "Lumen settings"
-msgstr "Ajustes de Lumen"
-
 #: /xml/Includes_LumenSettings.xml
 #. help
 #: /xml/SkinSettings.xml

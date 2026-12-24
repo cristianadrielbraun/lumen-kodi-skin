@@ -31,7 +31,7 @@ def toggle(params):
 		return
 	token = refresh.tokens()[0]
 	if not token:
-		xbmcgui.Dialog().notification('Lumen', t('Sign in to MDBList first, in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 3000)
+		xbmcgui.Dialog().notification('Lumen', t('Sign in to MDBList first, in Lumen settings > Home'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	try:
 		history.need(sources.RESERVE_USER)

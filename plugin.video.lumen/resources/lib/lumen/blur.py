@@ -2,7 +2,7 @@
 (spoilers.py).
 
 With Pillow where it's installed (CoreELEC's Python has it; Kodi's own on Android and Windows doesn't), unless Lumen
-settings > Advanced > Blur with Pillow is off; otherwise with Lumen's own plain-Python code (jpegthumb.py reads the
+settings > General > Advanced > Blur with Pillow is off; otherwise with Lumen's own plain-Python code (jpegthumb.py reads the
 JPEG, softpng.py softens and stretches it). The two look the same and take about as long: on the box Pillow takes 130 ms
 to load in each Kodi call and is about 3 times quicker per picture, so it's ahead from about 14 pictures at once.
 """

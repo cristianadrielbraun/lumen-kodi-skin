@@ -80,7 +80,7 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def enabled():
-	"""Lumen settings > Sources > Find sources ahead (lumen_precheck_off), not in Lite mode."""
+	"""Lumen settings > Playback > Sources > Find sources ahead (lumen_precheck_off), not in Lite mode."""
 	return not config.skin_bool('lumen_precheck_off') and not config.lite() \
 		and config.lumen_skin() and \
 		xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.pov)')

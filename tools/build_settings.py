@@ -3,13 +3,14 @@ Includes_LumenSettings.xml (its label2 and help variables). Every value is a ski
 plugin (lumen/config.py) and the service alike.
 
 The page looks as a section of Kodi's settings does (build_pages.py: settings_category), and takes its measures from there: the
-category's name and drawing, the focused row's help, the categories in a line, the rows. A category is a button, 9010 on in the
-order of CATS: the first page (Settings.xml) opens the page on one of them, and lumen_return_cat comes back to one."""
+section's name and drawing, the focused row's help, the tabs in a line, the rows. It is all of Lumen's sections in one window: the
+first page (Settings.xml) writes in a Home property which poster was pressed, and only that one's tabs are in the line. A tab is a
+button, 9020 on in the order of TABS: the first page opens the page on one of them, and lumen_return_cat comes back to one."""
 import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, label, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, ROWS_H, ROWS_W, ROWS_Y, background, beside, category_pill, help_beside, pill_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, POSTER, ROWS_H, ROWS_W, ROWS_Y, background, beside, category_pill, help_beside, pill_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -18,14 +19,29 @@ PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
 # the table below stays readable. A new text needs an id in en_gb, es_mx and es_es.
 STRINGS = {
     'Movies': 31800, 'TV Shows': 31801,
-    'General': 31900, 'Rows': 31901, 'Surprise': 31902, 'Playback': 31903, 'Downloads': 31904,
-    'Metadata': 31749,
+    # the tabs, and what each is for
+    'Basics': 31171, 'Metadata': 31749, 'Advanced': 31894, 'Rows': 31901, 'Surprise': 31902, 'Screen': 31172, 'Corners': 31726, 'Sources': 31751,
+    'While watching': 31173, 'Finding them': 31174, 'How they look': 31175, 'What and where': 31176, 'When and how fast': 31177,
+    'The language, the page Lumen opens on, and what OK and a long press do on a title.': 31056,
+    'The language of titles and plots, and your own TMDb key.': 31057,
+    'How Lumen blurs pictures. There is rarely a reason to change it.': 31065,
+    'Which rows Home shows and in what order, and the MDBList account they come from.': 31059,
+    'What the dice may pick for you.': 31060,
+    'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
+    'Round, soft or square, for everything or for each part of the screen.': 31179,
+    'Before you press Play: what Lumen looks for inside the files, and how far ahead.': 31062,
+    'The controls over the video, Skip Intro, and the language of the audio.': 31180,
+    'When an episode ends: the card that offers the next one, and where that one comes from.': 31181,
+    'Your language, and the sites Lumen searches.': 31182,
+    'The size, the colour and the place of the text. The picture above shows it.': 31183,
+    'The folders, what comes with a download, and when it is deleted.': 31184,
+    'How many at once, at what speed, and at what hours.': 31185,
+    'Downloads are off. The switch is in What and where.': 31212,
     'Hide episode spoilers': 31891,
-    'Advanced': 31894,
     'Blur with Pillow': 31895,
     "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.": 31896,
     'Pillow is not installed on this device': 31897,
-    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.": 31892, 'Appearance': 31750, 'Sources': 31751,
+    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.": 31892,
     'Download folder': 31752,
     'Where new downloads go: a folder on this device. Downloads already done stay where they are.': 31753,
     'Enable downloads': 31754,
@@ -60,7 +76,6 @@ STRINGS = {
     'Info page backdrop': 31783,
     "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.": 31784,
     'Full screen': 31785,
-    'Lumen settings': 31905,
     'The sea was never this quiet.': 31085,
     'Language': 31910,
     "Lumen's menus and Kodi's. Titles and plots follow Metadata language.": 31911,
@@ -119,7 +134,6 @@ STRINGS = {
     'Seconds without a key press before the player controls close.': 31947,
     'seconds': 31948,
     'Off hides the Downloads tab and every download option. Files already downloaded stay.': 31949,
-    'Subtitles': 31950,
     'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.': 31951,
     'Preferred language': 31952,
     "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
@@ -192,7 +206,6 @@ STRINGS = {
     "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.": 31721,
     "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.": 31719,
     "Kodi's defaults for size, colour, bold, background, outline and position.": 31717,
-    'Corners': 31726,
     'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.': 31727,
     'Round': 31728, 'Soft': 31729, 'Square': 31730,
     'Corners for each section': 31731,
@@ -270,8 +283,10 @@ def label2(name, values, default, fmt):
 # An action's label2 is a list of (condition, text key) or a plain label string.
 
 
-CATS = [
- (1, 'General', None, [
+# The tabs: (the poster they are under, name, what it is for, rows). A poster's tabs are together, in the order of the posters
+# (build_pages.py: HUB). At most nine rows, so that no tab scrolls.
+TABS = [
+ ('general', 'Basics', 'The language, the page Lumen opens on, and what OK and a long press do on a title.', [
   (800, 'action', 'Language', "Lumen's menus and Kodi's. Titles and plots follow Metadata language.",
      dict(onclick=PLUGIN % 'language', label2='$VAR[LumenLanguageName]')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
@@ -291,7 +306,7 @@ CATS = [
   (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.",
      dict(name='lumen_spoilers')),
  ]),
- (7, 'Metadata', None, [
+ ('general', 'Metadata', 'The language of titles and plots, and your own TMDb key.', [
   (863, 'action', 'Metadata language', "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise.",
      dict(onclick=PLUGIN % 'meta_language', label2=[('String.IsEqual(Skin.String(lumen_meta_lang),en)', 'English'),
                                                   ('String.IsEqual(Skin.String(lumen_meta_lang),es-MX)', 'Español (Latinoamérica)'),
@@ -305,31 +320,13 @@ CATS = [
      dict(onclick=PLUGIN % 'tmdb_key', label2=[('Skin.HasSetting(lumen_tmdb_own)', loc('Your own key')),
                                                 ('!Skin.HasSetting(lumen_tmdb_own)', loc("POV's shared key"))])),
  ]),
- (8, 'Appearance', None, [
-  (808, 'action', 'Corners', 'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.',
-     dict(onclick=PLUGIN % 'corners', label2=[('String.IsEqual(Skin.String(lumen_corners),soft)', loc('Soft')),
-                                             ('String.IsEqual(Skin.String(lumen_corners),square)', loc('Square')),
-                                             ('!String.IsEqual(Skin.String(lumen_corners),soft) + !String.IsEqual(Skin.String(lumen_corners),square)', loc('Round'))])),
-  (858, 'action_toggle', 'Corners for each section', 'Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all.',
-     dict(selected='Skin.HasSetting(lumen_corners_custom)', onclick=PLUGIN % 'corners_custom')),
-  (859, 'action', 'Tabs', "The top bar: the tabs' highlight, the search circle and the settings gear.", corners_row('tabs')),
-  (860, 'action', 'Posters, cards and panels', 'Posters and episode cards with their badges and progress bars, the downloads, dialogs and panels.', corners_row('cards')),
-  (861, 'action', 'Buttons and pills', "Buttons, pills and chips, the season pills, the player's buttons and its seek bar.", corners_row('buttons')),
-  (862, 'action', 'Settings lists', 'The highlight of setting rows and lists, and their on/off switches and sliders.', corners_row('lists')),
-  (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
-  (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Off in Lite mode.',
-     dict(name='lumen_no_zoom', invert=True, lite=True)),
-  (807, 'toggle', 'Top 10 rank numbers', 'The big 1 to 10 numbers on the Top 10 rows.', dict(name='lumen_no_rank', invert=True)),
-  (809, 'cycle', 'Home backdrop', 'The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.',
-     dict(name='lumen_backdrop', values=['large', 'small', 'card'], default='large', fmt=lambda v: loc({'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
-          also='ReloadSkin()', lite_values=['small', 'card'])),  # Home reads it when it loads (Includes_Lumen.xml: L_Backdrop)
-  (810, 'cycle', 'Info page backdrop', "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.",
-     dict(name='lumen_info_backdrop', values=['full', 'large', 'small', 'card'], default='full',
-          fmt=lambda v: loc({'full': 'Full screen', 'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
-          also='ReloadSkin()', lite_values=['small', 'card'])),  # the info pages read it when they load (L_InfoBackdrop)
-  (804, 'toggle', 'Slide animations', 'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
+ ('general', 'Advanced', 'How Lumen blurs pictures. There is rarely a reason to change it.', [
+  # plugin.video.lumen lumen/blur.py: the top bar's glass (bar.py) and the spoiler stills (spoilers.py); glass: made
+  # again the other way
+  (879, 'toggle', 'Blur with Pillow', "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.",
+     dict(name='lumen_blur_builtin', invert=True, also=PLUGIN % 'glass', held=(NO_PILLOW, 'Pillow is not installed on this device', 880))),
  ]),
- (2, 'Rows', None, [
+ ('home', 'Rows', 'Which rows Home shows and in what order, and the MDBList account they come from.', [
   (816, 'action', 'MDBList account', "Most rows come from your MDBList lists, and what you watch is kept there. OK shows a code to scan with your phone, or to enter on mdblist.com.",
      dict(onclick=PLUGIN % 'mdblist', label2=[('String.IsEqual(Window(Home).Property(lumen.mdblist),in) + !String.IsEmpty(Window(Home).Property(lumen.mdblist.user))', '$INFO[Window(Home).Property(lumen.mdblist.user)]'),
                                                ('String.IsEqual(Window(Home).Property(lumen.mdblist),in)', loc('Signed in')),
@@ -346,35 +343,39 @@ CATS = [
   (812, 'action', 'Refresh lists now', 'Fetch every row from MDBList right away.', dict(onclick=PLUGIN % 'refresh_now')),
   (814, 'action', 'Sync watch history to MDBList', 'Send MDBList the plays POV recorded only on this device.', dict(onclick=PLUGIN % 'send_history')),
  ]),
- (3, 'Surprise', None, [
+ ('home', 'Surprise', 'What the dice may pick for you.', [
   (805, 'toggle', 'Show the Surprise tab', 'The dice tab in the top bar, which picks a movie or show for you.', dict(name='lumen_no_surprise', invert=True)),
   (821, 'toggle', 'Skip titles I have watched', 'Leave out movies you have seen and shows you have started.', dict(name='lumen_surprise_seen', invert=True)),
   (822, 'cycle', 'Minimum rating', 'The TMDb rating a pick needs. If too few titles qualify, it goes half a point lower.',
      dict(name='lumen_surprise_min', values=['6.0', '6.3', '7.0', '7.5'], default='6.3', fmt=lambda v: v + '+')),
  ]),
- (4, 'Playback', None, [
-  (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),
-  (832, 'cycle', 'Hide after', 'Seconds without a key press before the player controls close.',
-     dict(name='OSDAutoCloseTime', values=['4', '6', '10', '15'], default='4', fmt=lambda v: '%s %s' % (v, loc('seconds')), enable='Skin.HasSetting(OSDAutoClose)')),
-  (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
-     dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
-  (837, 'toggle', 'Skip Intro button', "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.",
-     dict(name='lumen_skip_off', invert=True)),
-  (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
-     dict(name='lumen_audio_default', invert=True)),
-  (855, 'toggle', 'Warn when the original audio is missing', "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.",
-     dict(name='lumen_origaudio_off', invert=True, enable='!Skin.HasSetting(lumen_audio_default)')),
-  (833, 'toggle', 'Up Next card', 'Near the end of an episode, a card offers the next one. A downloaded episode plays its file.',
-     dict(name='lumen_upnext_off', invert=True)),
-  (834, 'cycle', 'Countdown', 'The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long.',
-     dict(name='lumen_upnext_time', values=['20', '30', '45', '60'], default='30', fmt=lambda v: '%s %s' % (v, loc('seconds')),
-          enable='!Skin.HasSetting(lumen_upnext_off)')),
-  (835, 'toggle', 'Play the next episode by itself', 'When the countdown ends. After three episodes in a row without a key press, the card waits for you.',
-     dict(name='lumen_upnext_noauto', invert=True, enable='!Skin.HasSetting(lumen_upnext_off)')),
-  (836, 'cycle', "Next episode's source", "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first.",
-     dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
+ ('appearance', 'Screen', 'The picture behind each page, the clock, and what the cards do when you reach them.', [
+  (809, 'cycle', 'Home backdrop', 'The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.',
+     dict(name='lumen_backdrop', values=['large', 'small', 'card'], default='large', fmt=lambda v: loc({'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
+          also='ReloadSkin()', lite_values=['small', 'card'])),  # Home reads it when it loads (Includes_Lumen.xml: L_Backdrop)
+  (810, 'cycle', 'Info page backdrop', "The picture behind a movie's, show's or episode's info page. Full screen: behind the whole page. Large, Small and Card: as on the home page. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.",
+     dict(name='lumen_info_backdrop', values=['full', 'large', 'small', 'card'], default='full',
+          fmt=lambda v: loc({'full': 'Full screen', 'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
+          also='ReloadSkin()', lite_values=['small', 'card'])),  # the info pages read it when they load (L_InfoBackdrop)
+  (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
+  (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Off in Lite mode.',
+     dict(name='lumen_no_zoom', invert=True, lite=True)),
+  (807, 'toggle', 'Top 10 rank numbers', 'The big 1 to 10 numbers on the Top 10 rows.', dict(name='lumen_no_rank', invert=True)),
+  (804, 'toggle', 'Slide animations', 'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
  ]),
- (9, 'Sources', None, [
+ ('appearance', 'Corners', 'Round, soft or square, for everything or for each part of the screen.', [
+  (808, 'action', 'Corners', 'Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them.',
+     dict(onclick=PLUGIN % 'corners', label2=[('String.IsEqual(Skin.String(lumen_corners),soft)', loc('Soft')),
+                                             ('String.IsEqual(Skin.String(lumen_corners),square)', loc('Square')),
+                                             ('!String.IsEqual(Skin.String(lumen_corners),soft) + !String.IsEqual(Skin.String(lumen_corners),square)', loc('Round'))])),
+  (858, 'action_toggle', 'Corners for each section', 'Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all.',
+     dict(selected='Skin.HasSetting(lumen_corners_custom)', onclick=PLUGIN % 'corners_custom')),
+  (859, 'action', 'Tabs', "The top bar: the tabs' highlight, the search circle and the settings gear.", corners_row('tabs')),
+  (860, 'action', 'Posters, cards and panels', 'Posters and episode cards with their badges and progress bars, the downloads, dialogs and panels.', corners_row('cards')),
+  (861, 'action', 'Buttons and pills', "Buttons, pills and chips, the season pills, the player's buttons and its seek bar.", corners_row('buttons')),
+  (862, 'action', 'Settings lists', 'The highlight of setting rows and lists, and their on/off switches and sliders.', corners_row('lists')),
+ ]),
+ ('playback', 'Sources', 'Before you press Play: what Lumen looks for inside the files, and how far ahead.', [
   (819, 'toggle', 'Check built-in subtitles', "The subtitles that come inside the file, not the ones from subtitle sites. Whenever Lumen looks inside a source, in the source list or from a title's info page (the two look inside rows below say when), it reads the file's subtitle tracks: a pill for each language you check. With this and Check audio tracks off, Lumen never looks inside files, in either place.",
      dict(name='lumen_srcsubs_off', invert=True)),
   (818, 'action', 'Show if files have subtitles in', 'Up to three languages to confirm among the subtitles that come inside each file. Nothing is downloaded: every source gets a pill per language, solid when the file has subtitles in it, and the line under Play on the info page counts the files with the first one. By default the Preferred language of the Subtitles section, the one Lumen turns on and downloads.',
@@ -399,7 +400,31 @@ CATS = [
   (854, 'toggle', 'Offer another source when buffering', "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.",
      dict(name='lumen_buffer_off', invert=True)),
  ]),
- (6, 'Subtitles', None, [
+ ('playback', 'While watching', 'The controls over the video, Skip Intro, and the language of the audio.', [
+  (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),
+  (832, 'cycle', 'Hide after', 'Seconds without a key press before the player controls close.',
+     dict(name='OSDAutoCloseTime', values=['4', '6', '10', '15'], default='4', fmt=lambda v: '%s %s' % (v, loc('seconds')), enable='Skin.HasSetting(OSDAutoClose)')),
+  (845, 'toggle', 'Back stops the video', "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.",
+     dict(name='lumen_backstop_off', invert=True, also=PLUGIN % 'backstop')),
+  (837, 'toggle', 'Skip Intro button', "While an episode's intro or recap plays, a button skips it. The times come from IntroDB and TheIntroDB, where someone has marked them. Replaces POV's Skip Intro, which Lumen switches off.",
+     dict(name='lumen_skip_off', invert=True)),
+  (838, 'toggle', 'Original language audio', "When a source has several audio tracks, play the one in the title's original language (from TMDb), not the file's default: English for Slow Horses even in an Italian release. Off: the file's default track.",
+     dict(name='lumen_audio_default', invert=True)),
+  (855, 'toggle', 'Warn when the original audio is missing', "When a source has no audio track in the title's original language (a dubbed-only release), say so as it starts. For sources played from Lumen's source list, a pill at Skip Intro's spot offers another source, with the original language first.",
+     dict(name='lumen_origaudio_off', invert=True, enable='!Skin.HasSetting(lumen_audio_default)')),
+ ]),
+ ('playback', 'Next episode', 'When an episode ends: the card that offers the next one, and where that one comes from.', [
+  (833, 'toggle', 'Up Next card', 'Near the end of an episode, a card offers the next one. A downloaded episode plays its file.',
+     dict(name='lumen_upnext_off', invert=True)),
+  (834, 'cycle', 'Countdown', 'The card shows when the credits start (from IntroDB / TheIntroDB), or this long before the end when they are not known. Then it counts down this long.',
+     dict(name='lumen_upnext_time', values=['20', '30', '45', '60'], default='30', fmt=lambda v: '%s %s' % (v, loc('seconds')),
+          enable='!Skin.HasSetting(lumen_upnext_off)')),
+  (835, 'toggle', 'Play the next episode by itself', 'When the countdown ends. After three episodes in a row without a key press, the card waits for you.',
+     dict(name='lumen_upnext_noauto', invert=True, enable='!Skin.HasSetting(lumen_upnext_off)')),
+  (836, 'cycle', "Next episode's source", "Choose from the list: Lumen's source list opens. Pick automatically: Lumen plays the top cached source, the release that had subtitles in your language in the last episode first.",
+     dict(name='lumen_upnext_auto', bool=True, labels=('Pick automatically', 'Choose from the list'), enable='!Skin.HasSetting(lumen_upnext_off)')),
+ ]),
+ ('subtitles', 'Finding them', 'Your language, and the sites Lumen searches.', [
   (843, 'action', 'Preferred language', "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.",
      dict(onclick=PLUGIN % 'subs_lang', label2=[('String.IsEmpty(Skin.String(lumen_subs_lang_label))', loc('Spanish (Latin America)')),
                                                 ('!String.IsEmpty(Skin.String(lumen_subs_lang_label))', '$INFO[Skin.String(lumen_subs_lang_label)]')])),
@@ -409,6 +434,8 @@ CATS = [
      dict(name='lumen_subs_pick_off', invert=True)),
   (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match.",
      dict(name='lumen_streamsubs_off', invert=True)),
+ ]),
+ ('subtitles', 'How they look', 'The size, the colour and the place of the text. The picture above shows it.', [
   (846, 'action', 'Size', "The size of the subtitle text. These rows set Kodi's own subtitle settings, so Kodi's dialogs show the same values.",
      dict(onclick=PLUGIN % 'subs_style&amp;row=size', label2='$INFO[Window(Home).Property(lumen.subst.size)]')),
   (847, 'action', 'Text colour', 'The colour of the subtitle text.',
@@ -427,7 +454,7 @@ CATS = [
   (853, 'action', 'Reset the subtitle look', "Kodi's defaults for size, colour, bold, background, outline and position.",
      dict(onclick=PLUGIN % 'subs_style&amp;row=reset')),
  ]),
- (5, 'Downloads', '!String.IsEmpty(Window(Home).Property(lumen.dl.available))', [
+ ('downloads', 'What and where', 'The folders, what comes with a download, and when it is deleted.', [
   (841, 'action_toggle', 'Enable downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (866, 'action', 'Download folder', 'Where new downloads go: a folder on this device. Downloads already done stay where they are.',
@@ -437,6 +464,16 @@ CATS = [
      dict(onclick=PLUGIN % 'dl_folder&amp;kind=tv', label2='$INFO[Window(Home).Property(lumen.dl.root_tv)]', enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (842, 'toggle', 'Download subtitles automatically', 'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.',
      dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (872, 'toggle', 'Notify when a download finishes', 'A short message when a download is ready. During a video it waits until playback stops.',
+     dict(name='lumen_dl_notify_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (873, 'cycle', 'Delete watched downloads', 'Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them.',
+     dict(name='lumen_dl_autodelete', values=['0', '1', '7', '30'], default='0',
+          fmt=lambda v: loc({'0': 'Never', '1': 'After 1 day', '7': 'After a week', '30': 'After a month'}[v]), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
+     dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
+          enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+ ]),
+ ('downloads', 'When and how fast', 'How many at once, at what speed, and at what hours.', [
   (868, 'cycle', 'Downloads at the same time', 'How many downloads run together. One finishes each title sooner; more use the connection better when a site is slow.',
      dict(name='lumen_dl_concurrent', values=['1', '2', '3'], default='1', fmt=lambda v: v, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (869, 'cycle', 'Speed limit', 'The most all downloads together may use, so streaming and the rest of the house keep their share.',
@@ -447,29 +484,16 @@ CATS = [
   (871, 'cycle', 'Download hours', 'Downloads only run between these hours; the rest wait in the queue. Mostly for a CoreELEC box or a device that keeps Kodi running: elsewhere Kodi has to be open then. Any time: whenever something is queued.',
      dict(name='lumen_dl_hours', values=['any', '22-07', '00-08', '01-07', '02-06'], default='any',
           fmt=lambda v: loc('Any time') if v == 'any' else '%s:00 – %s:00' % tuple(v.split('-')), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (872, 'toggle', 'Notify when a download finishes', 'A short message when a download is ready. During a video it waits until playback stops.',
-     dict(name='lumen_dl_notify_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (873, 'cycle', 'Delete watched downloads', 'Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them.',
-     dict(name='lumen_dl_autodelete', values=['0', '1', '7', '30'], default='0',
-          fmt=lambda v: loc({'0': 'Never', '1': 'After 1 day', '7': 'After a week', '30': 'After a month'}[v]), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
-     dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
-          enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
- ]),
- (10, 'Advanced', None, [
-  # plugin.video.lumen lumen/blur.py: the top bar's glass (bar.py) and the spoiler stills (spoilers.py); glass: made
-  # again the other way
-  (879, 'toggle', 'Blur with Pillow', "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.",
-     dict(name='lumen_blur_builtin', invert=True, also=PLUGIN % 'glass', held=(NO_PILLOW, 'Pillow is not installed on this device', 880))),
  ]),
 ]
 
 
-def group_id(cid):
-    """A page's grouplist (its scroll bar: + 9): 700 + 10 x its id, below the rows' 800s; from 10 on, 600 up."""
-    return 700 + cid * 10 if cid < 10 else 600 + (cid - 10) * 10
+def group_id(n):
+    """A tab's grouplist (its scroll bar: + 9): 600, 610... below the rows' 800s."""
+    return 600 + n * 10
 
 
+NO_POSTER = 'String.IsEmpty(Window(Home).Property(%s))' % POSTER
 L = []
 w = L.append
 w('<?xml version="1.0" encoding="UTF-8"?>')
@@ -478,8 +502,12 @@ w('<window>')
 w('\t<defaultcontrol always="true">9000</defaultcontrol>')
 w('\t<onload>%s</onload>' % (PLUGIN % 'subs_style&amp;row=show'))
 w('\t<onload>%s</onload>' % (PLUGIN % 'mdblist_quota'))  # Rows > MDBList usage: up to date when older than 10 minutes
-# after a change that reloads the skin (Backdrop size, Performance, Corners): back on the page and row it was made on
-w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(%d$INFO[Skin.String(lumen_return_cat)])</onload>' % (LUMEN_PILLS // 10))
+# opened from elsewhere (Configure skin, in Kodi's Interface section), so on no poster: to the posters
+w('\t<onload condition="%s">ReplaceWindow(settings)</onload>' % NO_POSTER)
+w('\t<onload condition="%s">SetFocus(%d,0,absolute)</onload>' % (NO_POSTER, 9001))
+# after a change that reloads the skin (Backdrop size, Performance, Corners): back on the tab and row it was made on. The two last
+# digits of the tab's button: plugin.video.lumen lumen/config.py come_back() writes them too
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(%d$INFO[Skin.String(lumen_return_cat)])</onload>' % (LUMEN_PILLS // 100))
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>')
 # only when there is something to reset: Kodi writes all of its settings to disk each time, before the page shows
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
@@ -493,12 +521,17 @@ def put(*elements, depth=2):
         L.extend(e.lines(depth))
 
 
-# the first page's posters of Lumen's settings are these pages: its names, its descriptions, their order
+# the first page's posters of Lumen's settings: each opens on the first of its tabs
 POSTERS = HUB[0][1]
-assert [(STRINGS[name], vis_) for _, name, vis_, _ in CATS] == [(title, cond) for _, title, _, _, _, cond in POSTERS], 'build_pages.py: HUB and CATS'
-assert len(CATS) <= 10, 'lumen_return_cat is one digit'
+KEYS = [tab[0] for tab in TABS]
+assert [(key, at) for key, _, _, at, _, _ in POSTERS] == [(key, KEYS.index(key)) for key in dict.fromkeys(KEYS)], 'build_pages.py: HUB and TABS'
+assert KEYS == sorted(KEYS, key=KEYS.index), "a poster's tabs are together"
+assert 10 <= LUMEN_PILLS % 100 and LUMEN_PILLS % 100 + len(TABS) <= 100, 'lumen_return_cat is two digits'
+of_poster = lambda key: 'String.IsEqual(Window(Home).Property(%s),%s)' % (POSTER, key)
 here = lambda n: 'ControlGroup(9000).HasFocus(%d)' % (LUMEN_PILLS + n)  # the group keeps its last button while the rows have the focus
-SUBTITLES = [c[0] for c in CATS].index(6)
+LOOKS = [tab[1] for tab in TABS].index('How they look')
+# while downloads are off every row of this tab is greyed out (the switch is in the other one): OK on it would leave the focus nowhere
+GREYED, DOWNLOADS_OFF = 'When and how fast', 'String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
 LOOK = 'String.IsEmpty(Window(Home).Property(lumen.subst.argb))'  # the add-on hasn't said how subtitles look yet
 
 
@@ -533,28 +566,28 @@ def look(x, y, w_, h):
                             E('textcolor', '00FFFFFF'), E('texturefocus'), E('texturenofocus', 'lumen/white.png', colordiffuse='D9000000'),
                             E('label', loc('The sea was never this quiet.')), E('enable', 'true'))),
             text(0, 0, colour)))
-    return control('group', *box(x, y, w_, h), vis('%s + !%s' % (here(SUBTITLES), LOOK)), image(0, 0, w_, h, 'lumen/card_scene.png'),
+    return control('group', *box(x, y, w_, h), vis('%s + !%s' % (here(LOOKS), LOOK)), image(0, 0, w_, h, 'lumen/card_scene.png'),
                    control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
 
 
 put(background(),
-    control('group', vis('!%s | %s' % (here(SUBTITLES), LOOK)), *beside('$VAR[LumenCategoryArt]')),
+    control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *beside('$VAR[LumenPosterArt]')),
     look(BESIDE_X, ROWS_Y, BESIDE_W, 248),
-    label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', loc('Lumen settings')), CLOCK,
-    label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenCategoryName]'),
+    label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
+    label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[LumenPosterName]'),
     help_beside('$VAR[LumenSettingHelp]'),
     pill_line(9000, 10000, *[category_pill(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
-                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)'), vis(vis_))
-                             for n, (_, name, vis_, _) in enumerate(CATS)]))
-# each page of rows has its own bar (a shared one keeps the last page's length), right of them
-for cid, _, _, _ in CATS:
-    put(use('L_ScrollBar', id=str(group_id(cid) + 9), of=str(group_id(cid)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)))
+                                           E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)))
+                             for n, (key, name, _, _) in enumerate(TABS)]))
+# each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
+for n in range(len(TABS)):
+    put(use('L_ScrollBar', id=str(group_id(n) + 9), of=str(group_id(n)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)))
 ROWS = dict(left=40, top=ROWS_Y, width=ROWS_W)  # a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
 helps = []
-for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in the list (all shown)
-    gid = group_id(cid)
+for pos, (_, name, _, items) in enumerate(TABS):
+    gid = group_id(pos)
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)
@@ -607,7 +640,7 @@ for pos, (cid, name, vis, items) in enumerate(CATS):  # pos: the page's place in
                 w('\t\t\t\t\t<onclick%s>Skin.SetString(%s,$VAR[LumenNext%d])</onclick>' % (only, spec['name'], iid))
                 if spec.get('also'):
                     if 'ReloadSkin' in spec['also']:  # come back to this row (the window's onload)
-                        w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_cat,%d)</onclick>' % (only, pos))
+                        w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_cat,%d)</onclick>' % (only, LUMEN_PILLS % 100 + pos))
                         w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_row,%d)</onclick>' % (only, iid))
                     w('\t\t\t\t\t<onclick%s>%s</onclick>' % (only, spec['also']))
                 if spec.get('warn'):  # a step that raises it past the default: say what it can cost
@@ -649,7 +682,7 @@ L.append('</window>')
 xml = '\n'.join(L)
 # label2 values and the help line are <variable>s, which live in an includes file
 var = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by tools/build_settings.py -->', '<includes>']
-for cid, name, vis, items in CATS:
+for _, _, _, items in TABS:
     for iid, kind, label, help_, spec in items:
         if spec.get('label2') and not isinstance(spec['label2'], str):
             var.append('\t<variable name="LumenSetting%d">' % iid)
@@ -672,13 +705,15 @@ var.append('\t</variable>')
 var.append('\t<variable name="LumenSettingHelp">')
 for iid, h in helps:
     var.append('\t\t<value condition="Control.HasFocus(%d)">%s</value>' % (iid, h))
-for n, (_, _, _, _, about, _) in enumerate(POSTERS):  # on the categories: what this one is for
-    var.append('\t\t<value condition="%s">$LOCALIZE[%d]</value>' % (here(n), about))
+for n, (key, name, about, _) in enumerate(TABS):  # on the tabs: what this one is for
+    if name == GREYED:
+        var.append('\t\t<value condition="%s + %s">%s</value>' % (here(n), DOWNLOADS_OFF, loc('Downloads are off. The switch is in What and where.')))
+    var.append('\t\t<value condition="%s">%s</value>' % (here(n), loc(about)))
 var.append('\t</variable>')
-for variable, texts in (('LumenCategoryName', [loc(c[1]) for c in CATS]), ('LumenCategoryArt', ['lumen/settings/%s_art.png' % p[0] for p in POSTERS])):
+for variable, texts in (('LumenPosterName', [(p[0], '$LOCALIZE[%d]' % p[1]) for p in POSTERS]), ('LumenPosterArt', [(p[0], 'lumen/settings/%s_art.png' % p[0]) for p in POSTERS])):
     var.append('\t<variable name="%s">' % variable)
-    for n, text in enumerate(texts):
-        var.append('\t\t<value condition="%s">%s</value>' % (here(n), text))
+    for key, text in texts:
+        var.append('\t\t<value condition="%s">%s</value>' % (of_poster(key), text))
     var.append('\t</variable>')
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')

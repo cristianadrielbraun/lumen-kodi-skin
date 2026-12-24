@@ -443,10 +443,12 @@ def menus(pid):
 			gear.append(wait_for('Window.IsActive(1103)', step=0.01))
 			key('Down', 3)
 			key('Back', 1, 0.8)
+		builtin('SetProperty(lumen.settings,playback,home)')  # its poster on the first page of Settings (tools/build_settings.py)
 		builtin('ActivateWindow(SkinSettings)')
 		settings = wait_for('Window.IsActive(SkinSettings)', step=0.01)
 		time.sleep(0.8)
-		key('Right', 6, 0.3)
+		key('Right', 2, 0.3)
+		key('Left', 2, 0.3)
 		key('Down', 9, 0.3)
 		return {'t_window': middle(card), 't_page2': middle(gear), 't_data': settings}
 	result = measure(pid, body)
@@ -633,6 +635,8 @@ def pages_rest(pid):
 		opened(1155, 'an episode')
 		key('Back', 2, 1.2)
 		for window, name in ((1103, 'the gear menu'), ('settings', "Kodi's settings"), ('SkinSettings', 'Lumen settings')):
+			if window == 'SkinSettings':
+				builtin('SetProperty(lumen.settings,general,home)')
 			builtin('ActivateWindow(%s)' % window)
 			opened(window, name)
 			key('Back', 1, 1.2)

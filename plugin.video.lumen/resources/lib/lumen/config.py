@@ -126,12 +126,12 @@ def skin_num(name, default):
 
 
 def lists_every():
-	"""Seconds between refreshes of the (non-personal) list rows. Settings > Rows."""
+	"""Seconds between refreshes of the (non-personal) list rows. Settings > Home."""
 	return int(skin_num('lumen_refresh_hours', 6) * 3600)
 
 
 def row_limit():
-	"""Titles per home row (Settings > Rows): 20 or 40 when chosen, otherwise all (up to sources.LIST_LIMIT, 40).
+	"""Titles per home row (Settings > Home): 20 or 40 when chosen, otherwise all (up to sources.LIST_LIMIT, 40).
 	Lite mode: 20 at most, whatever is chosen. None = no cut."""
 	n = int(skin_num('lumen_row_size', 0))
 	if lite():
@@ -140,20 +140,21 @@ def row_limit():
 
 
 def place():
-	"""The page and the row of Lumen settings under the cursor, for come_back(); None when it isn't in front."""
+	"""The tab and the row of Lumen settings under the cursor, for come_back(); None when it isn't in front."""
 	import xbmc
 	if in_front(SETTINGS_WINDOW):
 		row, pos = xbmc.getInfoLabel('System.CurrentControlId'), xbmc.getInfoLabel('Container(9000).CurrentItem')
 		if row.isdigit():
 			if pos.isdigit():  # skins before 0.8.0: the pages in a list
 				return int(pos) - 1, int(row)
-			for n in range(10):  # a line of buttons, 9010 on (tools/build_settings.py)
-				if xbmc.getCondVisibility('ControlGroup(9000).HasFocus(%d)' % (9010 + n)):
-					return n, int(row)
+			# a line of buttons, 9020 on (tools/build_settings.py); in skins before 0.12.0 9010 to 9019, and those count from 0
+			for n in range(10, 40):
+				if xbmc.getCondVisibility('ControlGroup(9000).HasFocus(%d)' % (9000 + n)):
+					return n if n >= 20 else n - 10, int(row)
 
 
 def come_back(to):
-	"""Before a change that reloads the skin: Lumen settings comes back on this page and row (SkinSettings.xml onload reads
+	"""Before a change that reloads the skin: Lumen settings comes back on this tab and row (SkinSettings.xml onload reads
 	lumen_return_cat / lumen_return_row and clears them: good for one reload)."""
 	if to:
 		import xbmc

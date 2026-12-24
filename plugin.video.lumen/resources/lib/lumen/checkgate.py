@@ -13,7 +13,7 @@ What is known about the limits (2026-12):
 The rules here:
   - one check at a time, in all: the source list's and the checks ahead together;
   - on Real-Debrid 20 seconds between checks;
-  - at most Lumen settings > Sources > Checks per 5 minutes on each service (AIOStreams sources count as theirs;
+  - at most Lumen settings > Playback > Sources > Checks per 5 minutes on each service (AIOStreams sources count as theirs;
     plain web streams: no limit).
 No pause after failed checks: through POV a refused call and a file it can't play (a Blu-ray disc copy, a torrent
 with no single video file) look the same, no link, and the top sources of a 4K film are often disc copies. The
@@ -44,7 +44,7 @@ def log(msg, level=xbmc.LOGINFO):
 	xbmc.log('[lumen] checks: %s' % msg, level)
 
 
-# settings (Lumen settings > Sources)
+# settings (Lumen settings > Playback > Sources)
 def _string(name):
 	return xbmc.getInfoLabel('Skin.String(%s)' % name)
 

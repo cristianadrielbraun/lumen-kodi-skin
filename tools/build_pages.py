@@ -108,22 +108,20 @@ def side_toggle(id, text=None, *more, width=400, back=None, height=CAT_ROW):
 
 # --- Settings.xml: the hub ----------------------------------------------------------------------------------------
 
-# Its rows: (name, [(section, name, window, its place in Lumen's settings page or None, description, condition)]). A section's name is
-# its drawing's too (setting_art.py). The descriptions are Lumen's own: Kodi has one for a few sections only
-LUMEN_PILLS = 9010  # Lumen's settings page: its categories' buttons, in this order (build_settings.py)
-OF_DOWNLOADS = '!String.IsEmpty(Window(Home).Property(lumen.dl.available))'  # that page's condition in build_settings.py: CATS
+# Its rows: (name, [(section, name, window, its first tab's place in Lumen's settings page or None, description, condition)]). A section's
+# name is its drawing's too (setting_art.py). The descriptions are Lumen's own: Kodi has one for a few sections only.
+# Lumen's sections are all one window (build_settings.py), which shows the tabs of the one POSTER names: this page writes it
+LUMEN_PILLS = 9020  # the buttons of that window's tabs, every section's, in the order of its TABS
+POSTER = 'lumen.settings'  # Home property: general, home...; empty while this page is open
+OF_DOWNLOADS = '!String.IsEmpty(Window(Home).Property(lumen.dl.available))'
 HUB = (
 	('Lumen', (
-		('general', 31900, 'skinsettings', 0, 31056, None),
-		('metadata', 31749, 'skinsettings', 1, 31057, None),
-		('appearance', 31750, 'skinsettings', 2, 31058, None),
-		('rows', 31901, 'skinsettings', 3, 31059, None),
-		('surprise', 31902, 'skinsettings', 4, 31060, None),
-		('playback', 31903, 'skinsettings', 5, 31061, None),
-		('sources', 31751, 'skinsettings', 6, 31062, None),
-		('subtitles', 31950, 'skinsettings', 7, 31063, None),
-		('downloads', 31904, 'skinsettings', 8, 31064, OF_DOWNLOADS),
-		('advanced', 31894, 'skinsettings', 9, 31065, None))),
+		('general', 31900, 'skinsettings', 0, 31169, None),
+		('home', 31168, 'skinsettings', 3, 31170, None),
+		('appearance', 31750, 'skinsettings', 5, 31058, None),
+		('playback', 31903, 'skinsettings', 7, 31061, None),
+		('subtitles', 31950, 'skinsettings', 10, 31063, None),
+		('downloads', 31904, 'skinsettings', 12, 31064, OF_DOWNLOADS))),
 	('Kodi', (
 		('player', 14200, 'playersettings', None, 31066, None),
 		('media', 14211, 'mediasettings', None, 31067, None),
@@ -142,32 +140,37 @@ HUB = (
 DOT = '  •  '
 
 
-def set_to(name, row):
-	"""'Corners: Round': a row of Lumen's settings page (LumenSettingNNN: build_settings.py) and how it is set."""
-	return '$LOCALIZE[%d]: $VAR[LumenSetting%d]' % (name, row)
-
-
-def on_off(name, off):
-	"""The same for a switch, which has no words of its own there: [(condition, text)]."""
-	return [(off, '$LOCALIZE[%d]: $LOCALIZE[31079]' % name), (None, '$LOCALIZE[%d]: $LOCALIZE[31078]' % name)]
+def loc(*ids):
+	"""Lumen's or Kodi's words, one after another."""
+	return ' '.join('$LOCALIZE[%d]' % i for i in ids)
 
 
 # What the first page says a section is set to now: {section: [(condition, text)]}, the first that holds. Kodi's own sections are
 # written by Lumen's service (plugin.video.lumen lumen/kodivalues.py): a skin can't ask Kodi for most of those values
-NO_PILLOW = 'String.IsEmpty(Window(Home).Property(lumen.pillow))'  # build_settings.py: the same
+is_set = lambda name, value: 'String.IsEqual(Skin.String(%s),%s)' % (name, value)
+DL = 'Window(Home).Property(lumen.dl.enabled)'
+# words that depend on one setting: {variable: [(condition, text)]}
+HUB_WORDS = {
+	'L_HubSpeed': [(LITE, loc(31188)), (None, loc(31187))],
+	'L_HubMDBList': [('String.IsEqual(Window(Home).Property(lumen.mdblist),in)', loc(31189)), ('String.IsEqual(Window(Home).Property(lumen.mdblist),out)', loc(31190))],
+	'L_HubRowSize': [(LITE + ' | ' + is_set('lumen_row_size', 20), '20'), (None, '40')],  # Automatic: 40 (lumen/config.py row_size)
+	'L_HubSurprise': [('Skin.HasSetting(lumen_no_surprise)', loc(31193)), (None, loc(31192))],
+	'L_HubCorners': [(is_set('lumen_corners', 'soft'), loc(31195)), (is_set('lumen_corners', 'square'), loc(31196)), (None, loc(31194))],
+	'L_HubBackdrop': [(is_set('lumen_backdrop', 'card'), loc(31199)), (is_set('lumen_backdrop', 'small') + ' | ' + LITE, loc(31198)), (None, loc(31197))],
+	'L_HubClock': [('Skin.HasSetting(lumen_no_clock)', loc(31201)), (None, loc(31200))],
+	'L_HubAhead': [('Skin.HasSetting(lumen_precheck_off) | ' + LITE, loc(31081)), (None, loc(31080))],
+	'L_HubSkip': [('Skin.HasSetting(lumen_skip_off)', loc(31203)), (None, loc(31202))],
+	'L_HubUpNext': [('Skin.HasSetting(lumen_upnext_off)', loc(31205)), (None, loc(31204))],
+	'L_HubTogether': [(is_set('lumen_dl_concurrent', 2), loc(31208)), (is_set('lumen_dl_concurrent', 3), loc(31209)), (None, loc(31207))],
+	'L_HubPause': [('Skin.HasSetting(lumen_dl_keep_playing)', loc(31211)), (None, loc(31210))],
+}
 HUB_VALUES = {
-	'general': [(None, '$LOCALIZE[31910]: $VAR[LumenLanguageName]' + DOT + set_to(31914, 802))],
-	'metadata': [(None, set_to(31742, 863) + DOT + set_to(31961, 874))],
-	'appearance': [(None, set_to(31726, 808) + DOT + set_to(31778, 809))],
-	'rows': [(None, '$VAR[LumenSetting816,$LOCALIZE[31907]: ,%s]' % DOT + set_to(31932, 815))],
-	'surprise': [('Skin.HasSetting(lumen_no_surprise)', '$LOCALIZE[31081]'), (None, set_to(31942, 822))],
-	'playback': [('Skin.HasSetting(lumen_upnext_off)', '$LOCALIZE[31964]: $LOCALIZE[31079]'),
-	             (None, set_to(31970, 836) + DOT + set_to(31966, 834))],
-	'sources': [(c, text + DOT + set_to(31866, 828)) for c, text in on_off(31080, 'Skin.HasSetting(lumen_precheck_off) | ' + LITE)],
+	'general': [(None, '$VAR[LumenLanguageName]' + DOT + loc(31186) + ' $VAR[LumenSetting801]' + DOT + '$VAR[L_HubSpeed]')],
+	'home': [(None, '$VAR[L_HubMDBList,,%s]' % DOT + '$VAR[L_HubRowSize] ' + loc(31191) + DOT + '$VAR[L_HubSurprise]')],
+	'appearance': [(None, '$VAR[L_HubCorners]' + DOT + '$VAR[L_HubBackdrop]' + DOT + '$VAR[L_HubClock]')],
+	'playback': [(None, '$VAR[L_HubAhead]' + DOT + '$VAR[L_HubSkip]' + DOT + '$VAR[L_HubUpNext]')],
 	'subtitles': [(None, '$VAR[LumenSetting843]$INFO[Skin.String(lumen_subsites_label),%s]' % DOT)],
-	'downloads': [('String.IsEmpty(Window(Home).Property(lumen.dl.enabled))', '$LOCALIZE[31084]'),
-	              (None, '$LOCALIZE[31752]: $INFO[Window(Home).Property(lumen.dl.root)]')],
-	'advanced': on_off(31895, 'Skin.HasSetting(lumen_blur_builtin) | ' + NO_PILLOW),
+	'downloads': [('String.IsEmpty(%s)' % DL, loc(31084)), (None, loc(31206) + DOT + '$VAR[L_HubTogether]' + DOT + '$VAR[L_HubPause]')],
 	'addons': [('Integer.IsGreater(System.AddonUpdateCount,0)', '$LOCALIZE[31082]: $INFO[System.AddonUpdateCount]'), (None, '$LOCALIZE[31083]')],
 	'files': [(None, '$INFO[System.FreeSpace]')],
 	'profiles': [(None, '$INFO[System.ProfileName]')],
@@ -181,7 +184,7 @@ HUB_ROW = 440  # as Home's: tools/build_home.py ROW_HEIGHT
 
 def hub_vars():
 	"""L_HubValues1..3: how the section focused in a row is set; L_HubPoster1..3: that section's poster, bright or not."""
-	out = []
+	out = [E('variable', *[E('value', text, condition=c) for c, text in words], name=name) for name, words in HUB_WORDS.items()]
 	for n, (_, items) in enumerate(HUB):
 		values = []
 		for key, *_ in items:
@@ -229,8 +232,9 @@ def settings_hub():
 		for key, title, window, at, about, cond in items:
 			content.append(E('item', E('label', '$LOCALIZE[%d]' % title), E('icon', 'lumen/settings/%s.png' % key), E('property', key, name='key'),
 			                 E('property', 'lumen/settings/%s_art.png' % key, name='art'), E('property', '$LOCALIZE[%d]' % about, name='about'),
+			                 None if at is None else E('onclick', 'SetProperty(%s,%s,home)' % (POSTER, key)),
 			                 E('onclick', 'ActivateWindow(%s)' % window),
-			                 None if at is None else E('onclick', 'SetFocus(%d)' % (LUMEN_PILLS + at)),  # Lumen's settings: that page of them
+			                 None if at is None else E('onclick', 'SetFocus(%d)' % (LUMEN_PILLS + at)),  # Lumen's: always on its first tab
 			                 vis(cond)))
 
 		lit = '$VAR[L_HubPoster%d]' % (n + 1)
@@ -247,7 +251,8 @@ def settings_hub():
 			        E('focusedlayout', control('group', use('L_CardFocus', id=str(ids[n]), zoom='105', center='130,100'), *poster(True),
 			                                   use('L_FocusRing', id=str(ids[n]), w='240', h='350', texture='ring_poster.png')), width=248, height=370),
 			        E('content', *content), id=ids[n])))
-	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('include', 'L_PageOpen'),
+	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'),
+	         E('onload', 'ClearProperty(%s,home)' % POSTER), E('include', 'L_PageOpen'),
 	         E('controls', background(), *heroes,
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
 	           control('group', *box(0, 520, SCREEN_W, len(HUB) * HUB_ROW),
@@ -271,7 +276,7 @@ def category_pill(id, *more, focused='lumen_focus_text'):
 
 
 def pill_line(id, down, *pills):
-	"""The categories in a line, over the rows; it scrolls when they don't all fit (Lumen's ten do, in Spanish too)."""
+	"""The categories in a line, over the rows; it scrolls when they don't all fit."""
 	return control('grouplist', *box(40, PILLS_Y, SCREEN_W - 80, PILL_H), E('orientation', 'horizontal'), E('itemgap', 8),
 	               use('L_Scroll', time='200'), E('ondown', down), E('onup', id), *pills, id=id)
 

@@ -70,7 +70,7 @@ def _longpress():
 
 
 def _glass():
-	"""Rebuild the top bar's blurred glass for every row (after its size changed, or Lumen settings > Advanced > Blur with Pillow
+	"""Rebuild the top bar's blurred glass for every row (after its size changed, or Lumen settings > General > Advanced > Blur with Pillow
 	was switched); Lite mode has none."""
 	from lumen import refresh
 	if not config.lite():

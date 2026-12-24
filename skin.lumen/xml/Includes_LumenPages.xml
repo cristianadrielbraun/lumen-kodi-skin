@@ -14,26 +14,69 @@
 		<value condition="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()">lumen_text</value>
 		<value>lumen_focus_text</value>
 	</variable>
+	<variable name="L_HubSpeed">
+		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31188]</value>
+		<value>$LOCALIZE[31187]</value>
+	</variable>
+	<variable name="L_HubMDBList">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),in)">$LOCALIZE[31189]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),out)">$LOCALIZE[31190]</value>
+	</variable>
+	<variable name="L_HubRowSize">
+		<value condition="Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_row_size),20)">20</value>
+		<value>40</value>
+	</variable>
+	<variable name="L_HubSurprise">
+		<value condition="Skin.HasSetting(lumen_no_surprise)">$LOCALIZE[31193]</value>
+		<value>$LOCALIZE[31192]</value>
+	</variable>
+	<variable name="L_HubCorners">
+		<value condition="String.IsEqual(Skin.String(lumen_corners),soft)">$LOCALIZE[31195]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_corners),square)">$LOCALIZE[31196]</value>
+		<value>$LOCALIZE[31194]</value>
+	</variable>
+	<variable name="L_HubBackdrop">
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),card)">$LOCALIZE[31199]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_backdrop),small) | Skin.HasSetting(lumen_lite)">$LOCALIZE[31198]</value>
+		<value>$LOCALIZE[31197]</value>
+	</variable>
+	<variable name="L_HubClock">
+		<value condition="Skin.HasSetting(lumen_no_clock)">$LOCALIZE[31201]</value>
+		<value>$LOCALIZE[31200]</value>
+	</variable>
+	<variable name="L_HubAhead">
+		<value condition="Skin.HasSetting(lumen_precheck_off) | Skin.HasSetting(lumen_lite)">$LOCALIZE[31081]</value>
+		<value>$LOCALIZE[31080]</value>
+	</variable>
+	<variable name="L_HubSkip">
+		<value condition="Skin.HasSetting(lumen_skip_off)">$LOCALIZE[31203]</value>
+		<value>$LOCALIZE[31202]</value>
+	</variable>
+	<variable name="L_HubUpNext">
+		<value condition="Skin.HasSetting(lumen_upnext_off)">$LOCALIZE[31205]</value>
+		<value>$LOCALIZE[31204]</value>
+	</variable>
+	<variable name="L_HubTogether">
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),2)">$LOCALIZE[31208]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),3)">$LOCALIZE[31209]</value>
+		<value>$LOCALIZE[31207]</value>
+	</variable>
+	<variable name="L_HubPause">
+		<value condition="Skin.HasSetting(lumen_dl_keep_playing)">$LOCALIZE[31211]</value>
+		<value>$LOCALIZE[31210]</value>
+	</variable>
 	<variable name="L_HubPoster1">
 		<value condition="Control.HasFocus(9001)">FFFFFFFF</value>
 		<value>D0FFFFFF</value>
 	</variable>
 	<variable name="L_HubValues1">
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),general)">$LOCALIZE[31910]: $VAR[LumenLanguageName]  •  $LOCALIZE[31914]: $VAR[LumenSetting802]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),metadata)">$LOCALIZE[31742]: $VAR[LumenSetting863]  •  $LOCALIZE[31961]: $VAR[LumenSetting874]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),appearance)">$LOCALIZE[31726]: $VAR[LumenSetting808]  •  $LOCALIZE[31778]: $VAR[LumenSetting809]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),rows)">$VAR[LumenSetting816,$LOCALIZE[31907]: ,  •  ]$LOCALIZE[31932]: $VAR[LumenSetting815]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),surprise) + [Skin.HasSetting(lumen_no_surprise)]">$LOCALIZE[31081]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),surprise)">$LOCALIZE[31942]: $VAR[LumenSetting822]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),playback) + [Skin.HasSetting(lumen_upnext_off)]">$LOCALIZE[31964]: $LOCALIZE[31079]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),playback)">$LOCALIZE[31970]: $VAR[LumenSetting836]  •  $LOCALIZE[31966]: $VAR[LumenSetting834]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),sources) + [Skin.HasSetting(lumen_precheck_off) | Skin.HasSetting(lumen_lite)]">$LOCALIZE[31080]: $LOCALIZE[31079]  •  $LOCALIZE[31866]: $VAR[LumenSetting828]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),sources)">$LOCALIZE[31080]: $LOCALIZE[31078]  •  $LOCALIZE[31866]: $VAR[LumenSetting828]</value>
+		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),general)">$VAR[LumenLanguageName]  •  $LOCALIZE[31186] $VAR[LumenSetting801]  •  $VAR[L_HubSpeed]</value>
+		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),home)">$VAR[L_HubMDBList,,  •  ]$VAR[L_HubRowSize] $LOCALIZE[31191]  •  $VAR[L_HubSurprise]</value>
+		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),appearance)">$VAR[L_HubCorners]  •  $VAR[L_HubBackdrop]  •  $VAR[L_HubClock]</value>
+		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),playback)">$VAR[L_HubAhead]  •  $VAR[L_HubSkip]  •  $VAR[L_HubUpNext]</value>
 		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),subtitles)">$VAR[LumenSetting843]$INFO[Skin.String(lumen_subsites_label),  •  ]</value>
 		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),downloads) + [String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">$LOCALIZE[31084]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),downloads)">$LOCALIZE[31752]: $INFO[Window(Home).Property(lumen.dl.root)]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),advanced) + [Skin.HasSetting(lumen_blur_builtin) | String.IsEmpty(Window(Home).Property(lumen.pillow))]">$LOCALIZE[31895]: $LOCALIZE[31079]</value>
-		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),advanced)">$LOCALIZE[31895]: $LOCALIZE[31078]</value>
+		<value condition="String.IsEqual(Container(9001).ListItem.Property(key),downloads)">$LOCALIZE[31206]  •  $VAR[L_HubTogether]  •  $VAR[L_HubPause]</value>
 	</variable>
 	<variable name="L_HubPoster2">
 		<value condition="Control.HasFocus(9002)">FFFFFFFF</value>

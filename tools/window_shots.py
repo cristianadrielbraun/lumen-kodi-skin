@@ -56,15 +56,16 @@ def win(name, window=None):
 	return (name, window or name, [b('ActivateWindow(%s)' % (window or name))])
 
 
+LUMEN = b('SetProperty(lumen.settings,general,home)')  # Lumen's settings page shows the tabs of one poster (tools/build_settings.py)
 SHOTS = {
 	'windows': [
 		win('home'),
 		win('settings'),
 		*[win(n) for n in ('systemsettings', 'servicesettings', 'playersettings', 'mediasettings', 'interfacesettings',
 		                   'pvrsettings', 'gamesettings')],
-		win('skinsettings'),
-		('skinsettings (rows)', 'skinsettings', [b('ActivateWindow(skinsettings)'), ('sleep', 1.5), b('Action(down)')]),
-		('skinsettings (switch)', 'skinsettings', [b('ActivateWindow(skinsettings)'), ('sleep', 1.5), b('Action(right)'),
+		('skinsettings', 'skinsettings', [LUMEN, b('ActivateWindow(skinsettings)')]),
+		('skinsettings (rows)', 'skinsettings', [LUMEN, b('ActivateWindow(skinsettings)'), ('sleep', 1.5), b('Action(down)')]),
+		('skinsettings (switch)', 'skinsettings', [LUMEN, b('ActivateWindow(skinsettings)'), ('sleep', 1.5), b('Action(right)'),
 		                                           ('sleep', 0.4), b('Action(right)'), ('sleep', 0.4), b('Action(down)'),
 		                                           ('sleep', 0.4), b('Action(down)')]),
 		win('profiles'),

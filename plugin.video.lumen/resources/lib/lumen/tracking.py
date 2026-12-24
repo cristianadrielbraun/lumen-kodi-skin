@@ -1,4 +1,4 @@
-"""What POV recorded by itself, brought into Lumen's history, and with that to MDBList (Lumen settings > Rows > Sync watch history to
+"""What POV recorded by itself, brought into Lumen's history, and with that to MDBList (Lumen settings > Home > Sync watch history to
 MDBList; and offered on signing in to someone whose POV kept its own list until then).
 
 POV has one database for each Watched Status Provider: its own list, and its copy of MDBList's, where plays stayed whose report never

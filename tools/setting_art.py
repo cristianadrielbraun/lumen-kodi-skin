@@ -65,20 +65,13 @@ ART = {
  'eventlog': ''.join(r(60, y, w, 11, 5.5, col) + c(38, y + 5.5, 6, col) for y, w, col in ((52, 96, G3), (80, 116, G2), (136, 84, G2), (164, 108, G3)))
           + r(60, 107, 104, 13, 6.5, G1) + c(38, 113.5, 14, L),
  'general': c(100, 112, 38, L) + rays(100, 112, 57, 72, 12, 9, G1),
- 'metadata': c(56, 74, 30, L) + r(98, 56, 76, 14, 7, G1) + r(98, 80, 48, 14, 7, G2) + r(26, 122, 148, 11, 5.5, G2) + r(26, 144, 132, 11, 5.5, G2)
-          + r(26, 166, 142, 11, 5.5, G3) + r(26, 188, 78, 11, 5.5, G3),
  'appearance': p('M100 44a68 68 0 0 0 0 136z', L) + r(108, 44, 68, 136, 0, G3) ,
- 'rows': ''.join(r(33 + 48 * i, 38 + 66 * j, 38, 56, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
- 'surprise': '<g transform="rotate(-12 100 114)">' + r(38, 52, 124, 124, 28, G3) + c(68, 82, 11, G1) + c(132, 82, 11, G1) + c(68, 146, 11, G1) + c(132, 146, 11, G1)
-          + c(100, 114, 19, L) + '</g>',
+ 'home': ''.join(r(33 + 48 * i, 38 + 66 * j, 38, 56, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
  'playback': c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
           + p('M90 90l24 22-24 22', 'none', 'stroke="%s" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"' % G1),
- 'sources': r(26, 46, 148, 26, 13, L) + r(26, 82, 124, 26, 13, G1) + r(26, 118, 100, 26, 13, G2) + r(26, 154, 76, 26, 13, G3) + r(26, 190, 52, 26, 13, G4),
  'subtitles': c(100, 96, 60, L) + r(22, 112, 156, 60, 16, BG) + r(32, 120, 136, 18, 9, G1) + r(56, 148, 88, 18, 9, G2),
  'downloads': r(94, 30, 12, 26, 6, G3) + r(62, 42, 12, 26, 6, G3) + r(126, 42, 12, 26, 6, G3) + c(100, 112, 40, L)
           + p('M34 142v26a22 22 0 0 0 22 22h88a22 22 0 0 0 22-22v-26', 'none', 'stroke="%s" stroke-width="14" stroke-linecap="round"' % G1),
- 'advanced': c(100, 112, 66, 'none', 'stroke="%s" stroke-width="13" stroke-dasharray="80 58.23" stroke-linecap="round"' % G3)
-          + c(100, 112, 42, 'none', 'stroke="%s" stroke-width="13" stroke-dasharray="52 35.96" stroke-linecap="round"' % G1) + c(100, 112, 17, L),
 }
 
 

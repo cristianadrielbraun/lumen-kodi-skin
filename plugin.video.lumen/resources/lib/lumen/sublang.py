@@ -17,7 +17,7 @@ title's own (TMDb, tracks.original_language): English subtitles for Slow Horses,
 on the title, so Lumen has to know which one: the video playing (Window(Home).Property(lumen.playing)), or the one a
 piece of work is about (title(): the source list, a download's subtitles). With none, there is no language.
 
-The source list looks inside files for its own languages, up to three (look_langs(): Lumen settings > Sources >
+The source list looks inside files for its own languages, up to three (look_langs(): Lumen settings > Playback > Sources >
 Built-in subtitle languages), which by default is this one.
 
 Skin string lumen_subs_lang: 'es-419' (Latin American, the default), 'es-ES', 'zh-Hans', 'zh-Hant', 'kodi', or a Kodi
@@ -529,7 +529,7 @@ def look_label():
 
 
 def pick_look():
-	"""action=subs_look (Lumen settings > Sources > Show if files have subtitles in, and the source list's More menu): up to
+	"""action=subs_look (Lumen settings > Playback > Sources > Show if files have subtitles in, and the source list's More menu): up to
 	LOOK_MAX languages. True when it changed."""
 	import xbmcgui
 	from lumen.lang import t
@@ -617,7 +617,7 @@ def audio_label():
 
 
 def pick_audio():
-	"""action=audio_look (Lumen settings > Sources > Show if files have audio in, and the source list's More menu): up to LOOK_MAX
+	"""action=audio_look (Lumen settings > Playback > Sources > Show if files have audio in, and the source list's More menu): up to LOOK_MAX
 	languages. True when it changed."""
 	import xbmcgui
 	from lumen.lang import t

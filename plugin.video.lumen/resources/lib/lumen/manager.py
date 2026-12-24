@@ -112,7 +112,7 @@ META_LANGUAGES = (('', None), ('en', 'English'), ('es-MX', 'Español (Latinoamé
 
 
 def meta_language():
-	"""Lumen settings > Metadata language: TMDb's titles, plots, genres and episode names in Kodi's language (empty)
+	"""Lumen settings > General > Metadata language: TMDb's titles, plots, genres and episode names in Kodi's language (empty)
 	or a fixed one (lang.META_SETTING). The service rebuilds the rows in it (servicemain, lang.signature())."""
 	from lumen import lang
 	now = lang.meta_setting()
@@ -152,7 +152,7 @@ def refresh_now():
 
 
 def mdblist_signin():
-	"""Lumen settings > Rows > MDBList account: sign in on this device (signin.py), or out. On a sign-in Lumen's history is filled
+	"""Lumen settings > Home > MDBList account: sign in on this device (signin.py), or out. On a sign-in Lumen's history is filled
 	(history.py) and the rows are fetched at once, instead of at the next refresh; signed out, what came from the account goes."""
 	from lumen import account, history, signin
 	if account.signed_in():
@@ -196,7 +196,7 @@ def _signed_in():
 
 
 def tmdb_key():
-	"""Lumen settings > Metadata > TMDb key. Optional: Lumen reads TMDb with POV's shared key and keeps doing so unless
+	"""Lumen settings > General > Metadata > TMDb key. Optional: Lumen reads TMDb with POV's shared key and keeps doing so unless
 	you add your own (free, themoviedb.org > Settings > API). A key is checked with TMDb before it is saved; removing it
 	goes back to POV's. Skin.HasSetting(lumen_tmdb_own) tells the settings row which one is in use."""
 	from lumen import sources
@@ -229,7 +229,7 @@ def send_history():
 	"""Send MDBList what POV recorded only locally (plays whose upload failed, older local history)."""
 	from lumen import history, sources, tracking
 	if not refresh.tokens()[0]:
-		notify(t('Sign in to MDBList first, in Lumen settings > Rows'))
+		notify(t('Sign in to MDBList first, in Lumen settings > Home'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
@@ -356,7 +356,7 @@ def add_list(page, rows):
 		path += '?%s=%s' % (query_param, quote_plus(query))
 	f = refresh.fetcher()
 	if not f.mdblist_token:
-		notify(t('Sign in to MDBList first, in Lumen settings > Rows'))
+		notify(t('Sign in to MDBList first, in Lumen settings > Home'))
 		return
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:

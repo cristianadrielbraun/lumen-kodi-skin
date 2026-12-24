@@ -1,4 +1,4 @@
-"""Lumen settings > Rows > MDBList account: sign in to MDBList on this device (account.py keeps the sign-in).
+"""Lumen settings > Home > MDBList account: sign in to MDBList on this device (account.py keeps the sign-in).
 
 MDBList gives a short code. The person approves Lumen on mdblist.com, on a phone or a computer, by scanning the QR code or by
 typing the short one; meanwhile Lumen asks MDBList every few seconds whether they have. A code works for half an hour, and a new one

@@ -426,7 +426,7 @@ def top_bar_background():
 
 
 DL_GAP = 76  # an icon tab's width + gap
-SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > Surprise > Show the Surprise tab
+SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > Home > Surprise > Show the Surprise tab
 HIDEABLE = (('downloads', DL_ON), ('surprise', SP_ON))  # icon tabs that can be hidden; the tabs after them slide over
 
 

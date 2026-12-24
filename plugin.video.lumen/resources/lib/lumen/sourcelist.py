@@ -13,10 +13,10 @@ The window (skin.lumen/xml/script-lumen-sources.xml):
   - the top sources may already be checked: precheck(), while Up Next gets the next episode ready or a title's
     page is open (ahead.py);
   - resting on a cached source for CHECK_AFTER seconds resolves it (as Play would) and reads its track list (MKV or MP4)
-    (with Lumen settings > Sources > In the source list, look inside: the one I stop on and the top N, those are also checked by themselves,
+    (with Lumen settings > Playback > Sources > In the source list, look inside: the one I stop on and the top N, those are also checked by themselves,
     from the top; checkgate.py paces every check, here and ahead, within each debrid service's limits)
     (probe.py): the row's second line becomes pills, one per language looked for among the subtitles inside (up to
-    three, sublang.look_langs(): Lumen settings > Sources > Show if files have subtitles in; by default the subtitle
+    three, sublang.look_langs(): Lumen settings > Playback > Sources > Show if files have subtitles in; by default the subtitle
     language), then one per audio language (sublang.audio_langs(): Show if files have audio in; by default the title's original
     language), and the panel has a section for each. A check keeps the file's tracks, so changing those languages
     needs no new checks. The resolved link is kept,
@@ -37,8 +37,8 @@ from lumen.lang import t
 from lumen.store import save
 
 CHECK_AFTER = 1.0
-SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Sources > Check built-in subtitles off: no chips
-AUDIO_OFF = 'lumen_srcaudio_off'  # Lumen settings > Sources > Check audio tracks off: no "Audio:" line. Both off: no checks
+SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Playback > Sources > Check built-in subtitles off: no chips
+AUDIO_OFF = 'lumen_srcaudio_off'  # Lumen settings > Playback > Sources > Check audio tracks off: no "Audio:" line. Both off: no checks
 CACHE = os.path.join(paths.STATE, 'srccheck.json')
 CACHE_MAX = 3000
 XML = 'script-lumen-sources.xml'
@@ -512,11 +512,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		one = lambda head, text='': {'in_one': '1', 'in_head': head, 'in_text': wrap.lines(text, *PANEL, most=4)}
 		res = row.get('check') or self.cache.get(check_key(row, self.meta))
 		if not self.inside:
-			props = one(t('Not checked'), t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Sources.'))
+			props = one(t('Not checked'), t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Playback > Sources.'))
 		elif row.get('waiting') and not res and not row.get('checking'):
 			name = DEBRIDS.get(checkgate.service(row['item']), t('your debrid service'))
 			props = one(t('Waiting to check'), {
-				'budget': t('Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. '
+				'budget': t('Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Playback > Sources allows. '
 				            'It checks this one as soon as it can.') % name,
 				'gap': t('%s takes one check every 20 seconds, so this one starts in a moment.') % name,
 				}.get(row['waiting'], t('It starts when the checks running now end.')))
@@ -534,7 +534,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			props = {'in_two': '1'}
 			for on, p, langs in ((self.subs_on, 's', self.look), (self.audio_on, 'a', self.alook)):
 				if not on:
-					props.update({p + '_off': '1', p + '_head': wrap.lines(t('Off: Lumen settings > Sources > %s') % (
+					props.update({p + '_off': '1', p + '_head': wrap.lines(t('Off: Lumen settings > Playback > Sources > %s') % (
 						t('Check built-in subtitles') if p == 's' else t('Check audio tracks')), *PANEL)})
 				elif row.get('checking') or not res:
 					props.update({p + '_reading': '1', p + '_head': t('Reading the file…')})
@@ -623,7 +623,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		return key not in self.checking_keys and not self.cache.get(key)
 
 	def _top(self):
-		"""The first rows of the list as shown that could be looked inside, as many as Lumen settings > Sources >
+		"""The first rows of the list as shown that could be looked inside, as many as Lumen settings > Playback > Sources >
 		In the source list, look inside says (the one I stop on and the top N)."""
 		rows = [r for r in self.view if not r.get('full') and r['state'] in CHECKABLE and not r.get('dead')]
 		return rows[:self.top]

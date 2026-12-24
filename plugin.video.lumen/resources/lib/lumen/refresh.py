@@ -113,7 +113,7 @@ def sweep():
 		log('%d old files deleted' % gone)
 
 
-TMDB_KEY = os.path.join(PROFILE, 'tmdb.json')  # your own TMDb key (Lumen settings > Metadata > TMDb key), optional
+TMDB_KEY = os.path.join(PROFILE, 'tmdb.json')  # your own TMDb key (Lumen settings > General > Metadata > TMDb key), optional
 
 
 def own_tmdb_key():
@@ -186,18 +186,18 @@ def more_path(spec, more):
 
 TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
-NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in."
-STOPPED = 'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Rows > MDBList account and they go on.'
-MDBLIST = 'lumen.mdblist'  # Home property: in (signed in to MDBList), out; empty until known (Lumen settings > Rows)
+NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Home > MDBList account and they fill in."
+STOPPED = 'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Home > MDBList account and they go on.'
+MDBLIST = 'lumen.mdblist'  # Home property: in (signed in to MDBList), out; empty until known (Lumen settings > Home)
 MDBLIST_USER = 'lumen.mdblist.user'  # Home property: who is
 
 
 def publish_account(token):
-	"""Whether Lumen is signed in to MDBList, and as whom: for Lumen settings > Rows, and Home when it isn't."""
+	"""Whether Lumen is signed in to MDBList, and as whom: for Lumen settings > Home, and Home when it isn't."""
 	from lumen import lang
 	home = xbmcgui.Window(10000)
 	if config.service and account.ended():
-		xbmcgui.Dialog().notification(lang.t('Your MDBList sign-in ended'), lang.t('Sign in again in Lumen settings > Rows'), xbmcgui.NOTIFICATION_WARNING, 8000)
+		xbmcgui.Dialog().notification(lang.t('Your MDBList sign-in ended'), lang.t('Sign in again in Lumen settings > Home'), xbmcgui.NOTIFICATION_WARNING, 8000)
 	if token:
 		home.setProperty(SETUP, '')
 	else:  # rows from an account all the same: Lumen's sign-in ended, or it is from when it used POV's
@@ -207,7 +207,7 @@ def publish_account(token):
 	home.setProperty(MDBLIST, 'in' if token else 'out')
 
 
-QUOTA, QUOTA_RESET = 'lumen.mdblist.quota', 'lumen.mdblist.reset'  # Home properties: Lumen settings > Rows > MDBList usage
+QUOTA, QUOTA_RESET = 'lumen.mdblist.quota', 'lumen.mdblist.reset'  # Home properties: Lumen settings > Home > MDBList usage
 QUOTA_FRESH = 10 * 60  # older than this, opening Lumen settings asks MDBList again (one call)
 
 
@@ -303,7 +303,7 @@ def publish_refreshed():
 
 
 def refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
-	"""_refresh, then the MDBList usage it leaves (Lumen settings > Rows) is published, and when this was."""
+	"""_refresh, then the MDBList usage it leaves (Lumen settings > Home) is published, and when this was."""
 	try:
 		return _refresh(keys, reserve, max_age)
 	finally:

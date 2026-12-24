@@ -12,12 +12,12 @@ ES = {
 	'%d left today': 'quedan %d hoy',
 	# ---- row titles (config.BUILTIN, Continue Watching, resources/widgets.json, sources.because_widget) ----------
 	'Continue Watching': 'Seguir viendo',
-	'Sign in to MDBList in Lumen settings > Rows to see this list.': 'Inicia sesión en MDBList en Ajustes de Lumen > Filas para ver esta lista.',
+	'Sign in to MDBList in Lumen settings > Home to see this list.': 'Inicia sesión en MDBList en Ajustes de Lumen > Inicio para ver esta lista.',
 	'The server answered with error %d.': 'El servidor respondió con el error %d.',
 	"No connection. Try again in a moment.": 'Sin conexión. Vuelve a intentarlo en un momento.',
 	"Lumen couldn't load this page.": 'Lumen no pudo cargar esta página.',
-	"Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Rows > MDBList account and they fill in.":
-		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en Ajustes de Lumen > Filas > Cuenta de MDBList y se llenan.',
+	"Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Home > MDBList account and they fill in.":
+		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en Ajustes de Lumen > Inicio > Cuenta de MDBList y se llenan.',
 	'Signed in to MDBList. Fetching your rows': 'Sesión iniciada en MDBList. Cargando tus filas',
 	'Signed out of MDBList': 'Sesión de MDBList cerrada',
 	'MDBList account': 'Cuenta de MDBList',
@@ -29,13 +29,13 @@ ES = {
 		'MDBList todavía no sabe todo lo que viste, y ahora no se puede conectar. Eso se perdería.',
 	'POV recorded titles on this device that MDBList does not have: %d watched, %d stopped halfway. Add them?':
 		'POV registró en este equipo títulos que MDBList no tiene: %d vistos, %d a medias. ¿Agregarlos?',
-	'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Rows > MDBList account and they go on.':
-		'Tus filas dejaron de actualizarse. Inicia sesión en MDBList en Ajustes de Lumen > Filas > Cuenta de MDBList y siguen.',
+	'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Home > MDBList account and they go on.':
+		'Tus filas dejaron de actualizarse. Inicia sesión en MDBList en Ajustes de Lumen > Inicio > Cuenta de MDBList y siguen.',
 	'Not signed in': 'Sin iniciar sesión',
 	'MDBList did not approve it.': 'MDBList no lo aprobó.',
 	'MDBList answered: %s': 'MDBList respondió: %s',
 	'Your MDBList sign-in ended': 'Tu sesión de MDBList terminó',
-	'Sign in again in Lumen settings > Rows': 'Vuelve a iniciarla en Ajustes de Lumen > Filas',
+	'Sign in again in Lumen settings > Home': 'Vuelve a iniciarla en Ajustes de Lumen > Inicio',
 	# ---- signin.py ----
 	'Sign in to MDBList': 'Iniciar sesión en MDBList',
 	'Scan this with your phone': 'Escanea esto con el teléfono',
@@ -94,7 +94,7 @@ ES = {
 	'Season %d': 'Temporada %d',
 	'Not now: %s': 'Ahora no: %s',
 	'Could not reach MDBList': 'No se pudo conectar con MDBList',
-	'Sign in to MDBList first, in Lumen settings > Rows': 'Primero inicia sesión en MDBList, en Ajustes de Lumen > Filas',
+	'Sign in to MDBList first, in Lumen settings > Home': 'Primero inicia sesión en MDBList, en Ajustes de Lumen > Inicio',
 
 	# ---- manager.py: the gear menu and the row manager ------------------------------------------------------------
 	'Refresh lists now': 'Actualizar listas ahora',
@@ -690,8 +690,8 @@ ES = {
 	"Subsource gives each account its own API key. Sign in at subsource.net, create a key in the API tab of your account dashboard (free keys are available) and enter it here.":
 		'Subsource da a cada cuenta su propia clave de API. Inicia sesión en subsource.net, crea una clave en la pestaña API del panel de tu cuenta (hay claves gratuitas) e ingrésala aquí.',
 	'Not checked': 'Sin revisar',
-	'Check built-in subtitles and Check audio tracks are off: Lumen settings > Sources.': 'Revisar subtítulos incluidos y Revisar pistas de audio están desactivados: Ajustes de Lumen > Fuentes.',
-	'Off: Lumen settings > Sources > %s': 'Desactivado: Ajustes de Lumen > Fuentes > %s',
+	'Check built-in subtitles and Check audio tracks are off: Lumen settings > Playback > Sources.': 'Revisar subtítulos incluidos y Revisar pistas de audio están desactivados: Ajustes de Lumen > Reproducción > Fuentes.',
+	'Off: Lumen settings > Playback > Sources > %s': 'Desactivado: Ajustes de Lumen > Reproducción > Fuentes > %s',
 	'Check built-in subtitles': 'Revisar subtítulos incluidos',
 	'Check audio tracks': 'Revisar pistas de audio',
 	'Reading the file…': 'Leyendo el archivo…',
@@ -704,8 +704,8 @@ ES = {
 	'No audio in your languages': 'Sin audio en tus idiomas',
 	# ---- source checks paced by checkgate (sourcelist.py) ----------------------------------------------------------
 	'Waiting to check': 'Esperando para revisar',
-	'Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Sources allows. It checks this one as soon as it can.':
-		'Lumen ya hizo en %s todas las revisiones que permite Ajustes de Lumen > Fuentes en los últimos 5 minutos. Revisa esta en cuanto pueda.',
+	'Lumen has made as many checks on %s in the last 5 minutes as Lumen settings > Playback > Sources allows. It checks this one as soon as it can.':
+		'Lumen ya hizo en %s todas las revisiones que permite Ajustes de Lumen > Reproducción > Fuentes en los últimos 5 minutos. Revisa esta en cuanto pueda.',
 	'%s takes one check every 20 seconds, so this one starts in a moment.':
 		'%s acepta una revisión cada 20 segundos, así que esta empieza en un momento.',
 	'It starts when the checks running now end.': 'Empieza cuando terminen las revisiones en curso.',
