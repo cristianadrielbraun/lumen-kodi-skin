@@ -41,6 +41,20 @@
 				<aligny>center</aligny>
 				<label>$LOCALIZE[21422]</label>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="9000" />
+				<param name="left" value="0" />
+				<param name="top" value="252" />
+				<param name="w" value="760" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(9000).HasFocus()" />
+			</include>
 			<control type="grouplist" id="9000">
 				<left>0</left>
 				<top>252</top>
@@ -58,7 +72,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 				</control>
 				<control type="button" id="16">
@@ -70,7 +84,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 				</control>
 				<control type="edit" id="17">
@@ -82,7 +96,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<hinttext>$LOCALIZE[21420]</hinttext>

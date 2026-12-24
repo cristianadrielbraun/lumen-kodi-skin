@@ -146,6 +146,20 @@
 				<label>$LOCALIZE[15067]</label>
 			</control>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="3" />
+			<param name="left" value="40" />
+			<param name="top" value="318" />
+			<param name="w" value="420" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="ControlGroup(3).HasFocus()" />
+		</include>
 		<control type="grouplist" id="3">
 			<left>40</left>
 			<top>318</top>
@@ -171,6 +185,20 @@
 			<textcolor>lumen_text_dim</textcolor>
 			<align>center</align>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="5" />
+			<param name="left" value="1200" />
+			<param name="top" value="318" />
+			<param name="w" value="640" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="ControlGroup(5).HasFocus()" />
+		</include>
 		<control type="grouplist" id="5">
 			<left>1200</left>
 			<top>318</top>
@@ -196,7 +224,7 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+			<include>L_RowFocus</include>
 			<texturenofocus />
 		</control>
 		<control type="button" id="7">
@@ -208,21 +236,26 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+			<include>L_RowFocus</include>
 			<texturenofocus />
 		</control>
 		<control type="label" id="8">
 			<width>640</width>
-			<height>44</height>
+			<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+				<param name="h" value="44" />
+			</include>
+			<height>76</height>
+			<include condition="Skin.HasSetting(lumen_lite)">L_HeadingLite</include>
+			<aligny>center</aligny>
 			<font>L_Caps</font>
 			<textcolor>80FFFFFF</textcolor>
-			<aligny>bottom</aligny>
 			<textoffsetx>36</textoffsetx>
 		</control>
 		<control type="image" id="9">
 			<width>640</width>
 			<height>24</height>
 			<texture colordiffuse="lumen_soft">lumen/separator.png</texture>
+			<visible>Skin.HasSetting(lumen_lite)</visible>
 		</control>
 	</controls>
 </window>

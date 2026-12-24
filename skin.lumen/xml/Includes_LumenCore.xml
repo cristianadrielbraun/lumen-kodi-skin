@@ -148,6 +148,176 @@
 			</control>
 		</definition>
 	</include>
+	<!-- The focused row: one light for the whole list, gliding under its rows (row_light in the script); in Lite each row its own -->
+	<include name="L_RowLight">
+		<param name="of" default="0" />
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="w" default="0" />
+		<param name="h" default="0" />
+		<param name="at" default="0" />
+		<param name="by" default="0" />
+		<param name="texture" default="0" />
+		<param name="colour" default="0" />
+		<param name="border" default="0" />
+		<param name="shown" default="0" />
+		<param name="first" default="false" />
+		<param name="wall" default="false" />
+		<param name="right" default="0,0" />
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<visible>Control.IsVisible($PARAM[of])</visible>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],0) | [$PARAM[first]]" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],1)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],2)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],3)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],4)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],5)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],6)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],7)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],8)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],9)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],10)" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="time" value="180" />
+				</include>
+				<control type="group">
+					<include content="L_RowLightAcross" condition="$PARAM[wall]">
+						<param name="of" value="$PARAM[of]" />
+						<param name="right" value="$PARAM[right]" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>$PARAM[w]</width>
+						<height>$PARAM[h]</height>
+						<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+						<visible>$PARAM[shown]</visible>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_RowLightAcross">
+		<param name="of" default="0" />
+		<param name="right" default="0,0" />
+		<definition>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,0)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,1)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,2)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,3)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,4)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,5)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="L_GlideStep">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,6)" />
+				<param name="by" value="$PARAM[right]" />
+				<param name="time" value="180" />
+			</include>
+		</definition>
+	</include>
+	<include name="L_RowLit">
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="w" default="0" />
+		<param name="h" default="0" />
+		<param name="texture" default="0" />
+		<param name="colour" default="0" />
+		<param name="border" default="0" />
+		<param name="of" default="0" />
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				<visible>Control.HasFocus($PARAM[of])</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_RowFocus">
+		<include condition="Skin.HasSetting(lumen_lite)">L_RowFocusLite</include>
+		<texturefocus />
+	</include>
+	<include name="L_RowFocusLite">
+		<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+	</include>
+	<include name="L_HeadingLite">
+		<aligny>bottom</aligny>
+	</include>
+	<include name="L_Height">
+		<param name="h" default="0" />
+		<definition>
+			<height>$PARAM[h]</height>
+		</definition>
+	</include>
 	<!-- Settings rows: inside a button (a value row) or a radiobutton (an on/off row) -->
 	<include name="L_SettingRow">
 		<param name="width" default="1300" />
@@ -160,7 +330,7 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+			<include>L_RowFocus</include>
 			<texturenofocus />
 		</definition>
 	</include>
@@ -178,7 +348,7 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>36</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+			<include>L_RowFocus</include>
 			<texturenofocus />
 			<textureradioonfocus colordiffuse="$PARAM[focusedcolor]">lumen/switch_on.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_on.png</textureradioonnofocus>

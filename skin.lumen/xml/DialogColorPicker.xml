@@ -74,6 +74,22 @@
 				<align>right</align>
 				<aligny>center</aligny>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="6" />
+				<param name="left" value="0" />
+				<param name="top" value="292" />
+				<param name="w" value="108" />
+				<param name="h" value="108" />
+				<param name="at" value="Row" />
+				<param name="by" value="0,108" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/ring_swatch.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="0" />
+				<param name="shown" value="Control.HasFocus(6) + Integer.IsGreater(Container(6).NumAllItems,0)" />
+				<param name="wall" value="true" />
+				<param name="right" value="108,0" />
+			</include>
 			<control type="panel" id="6">
 				<left>0</left>
 				<top>292</top>
@@ -94,14 +110,16 @@
 					</control>
 				</itemlayout>
 				<focusedlayout height="108" width="108">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>108</width>
-						<height>108</height>
-						<texture colordiffuse="lumen_focus">lumen/ring_swatch.png</texture>
-						<visible>Control.HasFocus(6)</visible>
-					</control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="108" />
+						<param name="h" value="108" />
+						<param name="texture" value="lumen/ring_swatch.png" />
+						<param name="colour" value="lumen_focus" />
+						<param name="border" value="0" />
+						<param name="of" value="6" />
+					</include>
 					<control type="image">
 						<left>12</left>
 						<top>12</top>

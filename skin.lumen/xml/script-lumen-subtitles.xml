@@ -73,6 +73,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 			</control>
 			<!-- more rows than fit: a bar in the panel's right margin -->
 			<include content="L_ScrollBar"><param name="id" value="60" /><param name="of" value="3500" /><param name="left" value="762" /><param name="top" value="178" /><param name="height" value="608" /></include>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3500" /><param name="left" value="24" /><param name="top" value="174" /><param name="w" value="732" /><param name="h" value="80" /><param name="at" value="Position" /><param name="by" value="0,88" /><param name="first" value="false" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFFFFFFF" /><param name="border" value="22" /><param name="shown" value="Control.HasFocus(3500) + Integer.IsGreater(Container(3500).NumAllItems,0)" /></include>
 			<control type="list" id="3500">
 				<left>24</left>
 				<top>174</top>
@@ -175,13 +176,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 					</control>
 				</itemlayout>
 				<focusedlayout height="88" width="732">
-					<control type="image">
-						<width>732</width>
-						<height>80</height>
-						<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>
-						<visible>Control.HasFocus(3500)</visible>
-						<animation effect="fade" start="0" end="100" time="120" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
-					</control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="732" /><param name="h" value="80" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFFFFFFF" /><param name="border" value="22" /><param name="of" value="3500" /></include>
 					<control type="image">
 						<width>732</width>
 						<height>80</height>

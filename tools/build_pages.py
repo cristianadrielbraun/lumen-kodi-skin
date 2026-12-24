@@ -11,7 +11,7 @@ show's page (the name, a text, the categories in a line, the rows under them); e
 """
 from build_dialogs import (E, write, control, box, include, item_icon, use, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, rows, column,
-                           column_opening, column_title, veil, veil_side, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
+                           column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
 
 ROW = 76  # a setting's row (SkinSettings: the same)
@@ -32,6 +32,12 @@ def row_look(width, height=ROW):
 	        E('focusedcolor', 'lumen_focus_text'), E('disabledcolor', 'lumen_disabled'), E('aligny', 'center'),
 	        E('textoffsetx', 36), E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus'),
 	        E('texturenofocus')]
+
+
+SETTING_ROWS = (7, 8, 9, 12, 13, 15)  # the templates that are rows
+# The first row that can have the focus is on it and there is a heading over it (Kodi numbers what it copies from -80 on). Kodi's own count of
+# the rows in sight only says so once the page has scrolled back to its top, and the light would go up a row and down again
+UNDER_TITLE = 'Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)'
 
 
 def setting_templates(width, caps=True, title_h=60, slider=None, value=150):
@@ -55,7 +61,9 @@ def setting_templates(width, caps=True, title_h=60, slider=None, value=150):
 		control('radiobutton', *row_look(width), *switch, E('radioposx', width - 36 - 72), E('radioposy', (ROW - 40) // 2),
 		        E('radiowidth', 72), E('radioheight', 40), E('label2', SWITCH_ROOM), id=8),
 		control('spincontrolex', *row_look(width), *arrows, E('spinwidth', 40), E('spinheight', 40), E('spinposx', 24), id=9),
-		control('image', E('width', width), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), id=11),
+		# the lines between groups in Lite only: the light that glides from row to row needs everything among them as high as they are, so a
+		# group starts with the room over its title there
+		control('image', E('width', width), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), vis(LITE), id=11),
 		control('edit', *row_look(width), INVALID, id=12),
 		# the slider takes up to a third of the row; the label stops short of the value Kodi draws left of the slider
 		control('sliderex', *row_look(width), E('sliderwidth', slider), E('sliderheight', 40),
@@ -65,8 +73,8 @@ def setting_templates(width, caps=True, title_h=60, slider=None, value=150):
 		        E('textureslidernib', 'lumen/osd_nib.png', colordiffuse='lumen_text'),
 		        E('textureslidernibfocus', 'lumen/osd_nib.png', colordiffuse='lumen_focus_text'), id=13),
 		# caps: small capitals, as a card's group titles (L_Caps)
-		control('label', E('width', width), E('height', title_h), E('font', 'L_Caps' if caps else 'L_Meta'),
-		        E('textcolor', '80FFFFFF' if caps else 'lumen_text_dim'), E('aligny', 'bottom'), E('textoffsetx', 36), id=14),
+		control('label', E('width', width), *heading_height(ROW, title_h), E('font', 'L_Caps' if caps else 'L_Meta'),
+		        E('textcolor', '80FFFFFF' if caps else 'lumen_text_dim'), E('textoffsetx', 36), id=14),
 		control('colorbutton', *row_look(width), E('colorwidth', 40), E('colorheight', 40), E('colorposx', width - 36 - 40),
 		        E('colorposy', (ROW - 40) // 2), E('texturecolormask', 'lumen/swatch.png'),
 		        E('texturecolordisabledmask', 'lumen/swatch.png', colordiffuse='lumen_disabled'), id=15),
@@ -537,8 +545,8 @@ def settings_category():
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
 	           help_beside(id=6, lines=13),
 	           *tab_line(3, 5, IN_TABS),
-	           control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
-	                   E('onright', 9001), id=5),
+	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
+	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE),
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))),
 	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
@@ -560,12 +568,12 @@ def dialog_settings():
 	choose from opens; over a video the picture stays in sight, as many of these change it. What the focused setting does is
 	under the rows, above the buttons."""
 	w, top = WIDE_W, 184
-	h = 8 * SETTINGS_ROW + 28 - 4  # eight rows and a line between two of them, as most of these have
+	h = 8 * SETTINGS_ROW + 28 - 4  # eight rows and, in Lite, a line between two of them, as most of these have
 	return E('window', column_opening(),
 	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN), column(
 	           column_title(48, 2, width=w),
-	           control('grouplist', *box(0, top, w, h), E('itemgap', 4), E('pagecontrol', 60),
-	                   E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5),
+	           copies(control('grouplist', *box(0, top, w), *height_of(8 * SETTINGS_ROW - 4, lite=h), E('itemgap', 4), E('pagecontrol', 60),
+	                          E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE),
 	           use('L_ScrollBar', of='5', left=str(w + 14), top=str(top + 4), height=str(h - 8)),
 	           help_text(6, 36, top + h + 14, w - 72, 96),
 	           buttons_row(9001, 0, 976, w, [28, 29, 30], E('onup', 5), E('ondown', 5), align='left'),
@@ -1269,7 +1277,8 @@ def dialog_addon_settings():
 	           control('label', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
 	                   E('label', '$LOCALIZE[31108]'), vis('String.IsEmpty(Control.GetLabel(6))')),
 	           *tab_line(3, 5, IN_TABS),
-	           control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5),
+	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5),
+	                  *SETTING_ROWS, first=UNDER_TITLE),
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           row(9002, 900, (20, 30), E('onup', 3), E('ondown', 9001)), row(9001, 976, (28, 29), E('onup', 9002), E('ondown', 3)),
 	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)),

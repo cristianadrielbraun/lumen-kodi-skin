@@ -156,6 +156,20 @@
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(100) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(100) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="50" />
+				<param name="left" value="40" />
+				<param name="top" value="376" />
+				<param name="w" value="888" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="Control.HasFocus(50) + Integer.IsGreater(Container(50).NumAllItems,0)" />
+			</include>
 			<control type="list" id="50">
 				<left>40</left>
 				<top>376</top>
@@ -204,14 +218,16 @@
 					</control>
 				</itemlayout>
 				<focusedlayout height="80" width="888">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>888</width>
-						<height>76</height>
-						<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-						<visible>Control.HasFocus(50)</visible>
-					</control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="888" />
+						<param name="h" value="76" />
+						<param name="texture" value="lumen/list_pill.png" />
+						<param name="colour" value="lumen_focus" />
+						<param name="border" value="32" />
+						<param name="of" value="50" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -354,6 +370,20 @@
 		<control type="group">
 			<animation effect="fade" start="100" end="40" time="160" condition="Control.HasFocus(50) + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="100" end="40" time="1" condition="Control.HasFocus(50) + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="100" />
+				<param name="left" value="980" />
+				<param name="top" value="376" />
+				<param name="w" value="888" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="Control.HasFocus(100) + Integer.IsGreater(Container(100).NumAllItems,0)" />
+			</include>
 			<control type="list" id="100">
 				<left>980</left>
 				<top>376</top>
@@ -402,14 +432,16 @@
 					</control>
 				</itemlayout>
 				<focusedlayout height="80" width="888">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>888</width>
-						<height>76</height>
-						<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-						<visible>Control.HasFocus(100)</visible>
-					</control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="888" />
+						<param name="h" value="76" />
+						<param name="texture" value="lumen/list_pill.png" />
+						<param name="colour" value="lumen_focus" />
+						<param name="border" value="32" />
+						<param name="of" value="100" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>

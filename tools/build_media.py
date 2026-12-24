@@ -395,7 +395,7 @@ def dialog_video_manager():
 	         E('controls', background(), label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[3]'), CLOCK,
 	           control('label', *box(40, 114, 1840, 96), E('font', 'L_Title'), E('textcolor', 'lumen_text'), E('aligny', 'center'), id=2),
 	           list_of(50, content, E('onright', 9000), E('onleft', 9000), y=PILLS_Y + 20, n=n, row=row, up=None), scroll_bar(50, y=PILLS_Y + 20, n=n, row=row),
-	           control('grouplist', *box(BESIDE_X, PILLS_Y + 20, BESIDE_W, 8 * ROW), E('itemgap', 4), E('onleft', 50), E('onright', 50),
+	           control('grouplist', *box(BESIDE_X, PILLS_Y + 20, BESIDE_W, 8 * ROW - 4), E('itemgap', 4), E('onleft', 50), E('onright', 50),
 	                   do(21, '$LOCALIZE[208]'), do(22, '$LOCALIZE[40014]', versions), do(23, '$LOCALIZE[40015]', extras),
 	                   do(24, '$LOCALIZE[118]', versions), do(28, '$LOCALIZE[118]', extras), do(25, '$LOCALIZE[40023]', versions),
 	                   do(29, '$LOCALIZE[40043]', versions + ' + !String.IsEmpty(Control.GetLabel(29))'), do(27, '$LOCALIZE[13511]'), do(26, '$LOCALIZE[1210]'), id=9000)),

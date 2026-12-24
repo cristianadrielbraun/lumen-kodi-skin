@@ -1522,6 +1522,7 @@
 		<!-- more than fits: a bar beside each list (L_ScrollBar hides while all of it fits) -->
 		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="of" value="1160" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
 		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="of" value="1162" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /><param name="left" value="64" /><param name="top" value="286" /><param name="w" value="652" /><param name="h" value="128" /><param name="at" value="Position" /><param name="by" value="0,140" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1160) + Integer.IsGreater(Container(1160).NumAllItems,0)" /></include>
 		<control type="list" id="1160">
 			<left>60</left>
 			<top>280</top>
@@ -1575,14 +1576,7 @@
 				</control>
 			</itemlayout>
 			<focusedlayout width="660" height="140">
-				<control type="image">
-					<left>4</left>
-					<top>6</top>
-					<width>652</width>
-					<height>128</height>
-					<texture border="32" colordiffuse="FFD4D4D8">lumen/panel.png</texture>  <!-- light grey, not full white -->
-					<visible>Control.HasFocus(1160)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="6" /><param name="w" value="652" /><param name="h" value="128" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="of" value="1160" /></include>  <!-- light grey, not full white -->
 				<control type="image">
 					<left>4</left>
 					<top>6</top>
@@ -1646,6 +1640,7 @@
 		</control>
 
 		<!-- Right: the selected entry's downloads -->
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1162" /><param name="left" value="744" /><param name="top" value="284" /><param name="w" value="1132" /><param name="h" value="120" /><param name="at" value="Position" /><param name="by" value="0,128" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1162) + Integer.IsGreater(Container(1162).NumAllItems,0)" /></include>
 		<control type="list" id="1162">
 			<left>740</left>
 			<top>280</top>
@@ -1665,14 +1660,7 @@
 				<include>L_DlPageItem</include>
 			</itemlayout>
 			<focusedlayout width="1140" height="128">
-				<control type="image">
-					<left>4</left>
-					<top>4</top>
-					<width>1132</width>
-					<height>120</height>
-					<texture border="32" colordiffuse="26FFFFFF">lumen/panel.png</texture>
-					<visible>Control.HasFocus(1162)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="4" /><param name="w" value="1132" /><param name="h" value="120" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="of" value="1162" /></include>
 				<include>L_DlPageItem</include>
 			</focusedlayout>
 		</control>

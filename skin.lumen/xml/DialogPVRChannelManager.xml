@@ -117,6 +117,20 @@
 				<visible>Control.IsEnabled(31)</visible>
 			</control>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="20" />
+			<param name="left" value="40" />
+			<param name="top" value="318" />
+			<param name="w" value="1080" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="Control.HasFocus(20) + Integer.IsGreater(Container(20).NumAllItems,0)" />
+		</include>
 		<control type="list" id="20">
 			<left>40</left>
 			<top>318</top>
@@ -197,14 +211,16 @@
 				</control>
 			</itemlayout>
 			<focusedlayout height="80" width="1080">
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1080</width>
-					<height>76</height>
-					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-					<visible>Control.HasFocus(20)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+					<param name="left" value="0" />
+					<param name="top" value="0" />
+					<param name="w" value="1080" />
+					<param name="h" value="76" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="of" value="20" />
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -402,6 +418,20 @@
 				<scroll>false</scroll>
 			</control>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="left" value="1200" />
+			<param name="top" value="478" />
+			<param name="w" value="680" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="ControlGroup(9000).HasFocus()" />
+		</include>
 		<control type="grouplist" id="9000">
 			<left>1200</left>
 			<top>478</top>
@@ -420,7 +450,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -444,7 +474,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<invalidcolor>FFD93D42</invalidcolor>
 				<label>$LOCALIZE[19201]</label>
@@ -458,7 +488,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<label>$LOCALIZE[19202]</label>
 			</control>
@@ -471,7 +501,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -495,7 +525,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 				<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -517,7 +547,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>

@@ -30,6 +30,20 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[298]</label>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="11" />
+				<param name="left" value="0" />
+				<param name="top" value="184" />
+				<param name="w" value="760" />
+				<param name="h" value="132" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,136" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/card14.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="14" />
+				<param name="shown" value="Control.HasFocus(11) + Integer.IsGreater(Container(11).NumAllItems,0)" />
+			</include>
 			<control type="list" id="11">
 				<left>0</left>
 				<top>184</top>
@@ -73,14 +87,16 @@
 					</control>
 				</itemlayout>
 				<focusedlayout height="136" width="760">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>760</width>
-						<height>132</height>
-						<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
-						<visible>Control.HasFocus(11)</visible>
-					</control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="760" />
+						<param name="h" value="132" />
+						<param name="texture" value="lumen/card14.png" />
+						<param name="colour" value="lumen_focus" />
+						<param name="border" value="14" />
+						<param name="of" value="11" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>

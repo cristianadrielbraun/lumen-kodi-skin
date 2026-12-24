@@ -10,20 +10,47 @@
 			<left>0</left>
 			<top>0</top>
 			<width>600</width>
-			<height>792</height>
+			<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+				<param name="h" value="792" />
+			</include>
+			<height>776</height>
 			<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="996" />
+			<param name="left" value="16" />
+			<param name="top" value="16" />
+			<param name="w" value="568" />
+			<param name="h" value="64" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,68" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="ControlGroup(996).HasFocus()" />
+		</include>
 		<control type="grouplist" id="996">
 			<left>16</left>
 			<top>16</top>
 			<width>568</width>
-			<height>760</height>
+			<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+				<param name="h" value="760" />
+			</include>
+			<height>744</height>
 			<itemgap>4</itemgap>
 			<onup>996</onup>
 			<ondown>996</ondown>
 			<pagecontrol>60</pagecontrol>
 		</control>
-		<include content="L_ScrollBar">
+		<include content="L_ScrollBar" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="996" />
+			<param name="id" value="60" />
+			<param name="left" value="588" />
+			<param name="top" value="20" />
+			<param name="height" value="736" />
+		</include>
+		<include content="L_ScrollBar" condition="Skin.HasSetting(lumen_lite)">
 			<param name="of" value="996" />
 			<param name="id" value="60" />
 			<param name="left" value="588" />
@@ -41,7 +68,7 @@
 			<disabledcolor>lumen_disabled</disabledcolor>
 			<aligny>center</aligny>
 			<textoffsetx>28</textoffsetx>
-			<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+			<include>L_RowFocus</include>
 			<texturenofocus />
 		</control>
 	</controls>

@@ -1309,6 +1309,20 @@
 				<effect type="fade" start="0" end="100" time="200" />
 				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 			</animation>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="600" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(600).HasFocus()" />
+			</include>
 			<control type="grouplist" id="600">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
 				<onup>9000</onup><ondown>600</ondown>
@@ -1359,6 +1373,20 @@
 					<onclick>Skin.ToggleSetting(lumen_spoilers)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="610" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(610).HasFocus()" />
+			</include>
 			<control type="grouplist" id="610">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>619</pagecontrol>
 				<onup>9000</onup><ondown>610</ondown>
@@ -1390,6 +1418,20 @@
 					<label2>$VAR[LumenSetting874]</label2>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="620" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(620).HasFocus()" />
+			</include>
 			<control type="grouplist" id="620">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>629</pagecontrol>
 				<onup>9000</onup><ondown>620</ondown>
@@ -1411,6 +1453,20 @@
 					<visible>String.IsEmpty(Window(Home).Property(lumen.pillow))</visible>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="630" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(630).HasFocus()" />
+			</include>
 			<control type="grouplist" id="630">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>639</pagecontrol>
 				<onup>9000</onup><ondown>630</ondown>
@@ -1459,6 +1515,20 @@
 					<onclick>$VAR[L_Run]action=send_history)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="640" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(640).HasFocus()" />
+			</include>
 			<control type="grouplist" id="640">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>649</pagecontrol>
 				<onup>9000</onup><ondown>640</ondown>
@@ -1483,6 +1553,20 @@
 					<label2>$VAR[LumenSetting822]</label2>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="650" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(650).HasFocus()" />
+			</include>
 			<control type="grouplist" id="650">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>659</pagecontrol>
 				<onup>9000</onup><ondown>650</ondown>
@@ -1533,6 +1617,20 @@
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(slide_animations)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="660" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(660).HasFocus()" />
+			</include>
 			<control type="grouplist" id="660">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>669</pagecontrol>
 				<onup>9000</onup><ondown>660</ondown>
@@ -1579,6 +1677,20 @@
 					<visible>Skin.HasSetting(lumen_corners_custom)</visible>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="670" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(670).HasFocus()" />
+			</include>
 			<control type="grouplist" id="670">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>679</pagecontrol>
 				<onup>9000</onup><ondown>670</ondown>
@@ -1649,6 +1761,20 @@
 					<onclick>Skin.ToggleSetting(lumen_buffer_off)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="680" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(680).HasFocus()" />
+			</include>
 			<control type="grouplist" id="680">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>689</pagecontrol>
 				<onup>9000</onup><ondown>680</ondown>
@@ -1694,6 +1820,20 @@
 					<enable>!Skin.HasSetting(lumen_audio_default)</enable>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="690" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(690).HasFocus()" />
+			</include>
 			<control type="grouplist" id="690">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>699</pagecontrol>
 				<onup>9000</onup><ondown>690</ondown>
@@ -1727,6 +1867,20 @@
 					<enable>!Skin.HasSetting(lumen_upnext_off)</enable>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="700" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(700).HasFocus()" />
+			</include>
 			<control type="grouplist" id="700">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
 				<onup>9000</onup><ondown>700</ondown>
@@ -1757,6 +1911,20 @@
 					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="710" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(710).HasFocus()" />
+			</include>
 			<control type="grouplist" id="710">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
 				<onup>9000</onup><ondown>710</ondown>
@@ -1812,6 +1980,20 @@
 					<onclick>$VAR[L_Run]action=subs_style&amp;row=reset)</onclick>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="720" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(720).HasFocus()" />
+			</include>
 			<control type="grouplist" id="720">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
 				<onup>9000</onup><ondown>720</ondown>
@@ -1866,6 +2048,20 @@
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="730" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(730).HasFocus()" />
+			</include>
 			<control type="grouplist" id="730">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
 				<onup>9000</onup><ondown>730</ondown>

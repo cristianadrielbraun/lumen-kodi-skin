@@ -331,6 +331,27 @@ def settings_scroll(pid):
 	return measure(pid, body)
 
 
+def rows_scroll(pid):
+	"""Down the rows of a settings page and back up, and the same in the gear menu: the light that goes from row to row."""
+	home(pid)
+	settle(pid)
+	builtin('ActivateWindow(interfacesettings)')
+	wait_for('Window.IsActive(interfacesettings)')
+	time.sleep(1.5)
+
+	def body():
+		for _ in range(2):
+			key('Down', 5, 0.25)
+			key('Up', 5, 0.25)
+		builtin('ActivateWindow(1103)')
+		wait_for('Window.IsActive(1103)')
+		for _ in range(3):
+			key('Down', 3, 0.25)
+			key('Up', 3, 0.25)
+		builtin('Dialog.Close(1103,true)')
+	return measure(pid, body)
+
+
 def info_page(pid):
 	"""A title's page from the first poster row: until the window shows, until its data is in, then 4 s on it."""
 	home(pid)
@@ -776,7 +797,7 @@ def restart_box():
 			time.sleep(0.02)
 
 
-SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, info_page, title_pages, show_page, full_list,
+SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, rows_scroll, info_page, title_pages, show_page, full_list,
              menus, source_list, row_calls, skin_reload]
 
 

@@ -15,6 +15,8 @@ Run after changing the layout: python3 tools/build_osd_tracks.py
 """
 import os
 
+from build_dialogs import LITE, row_light, use_if
+
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'xml', 'Includes_LumenTracks.xml')
 ROWS = 40  # rows at most (the service fills up to this many)
 VISIBLE = 8  # rows shown at once; more scroll
@@ -35,6 +37,9 @@ def height(n):
 	return HEAD + n * (ROW_H + ROW_GAP) - ROW_GAP + PAD
 
 
+LIGHT = ('lumen/card22.png', 'FFFFFFFF', '22')  # the focused row's
+
+
 def prop(kind, suffix=''):
 	return 'Window(Home).Property(lumen.osd.%s%s)' % (kind, suffix)
 
@@ -51,9 +56,7 @@ def row_layout(tag, focused):
 	x = ['\t\t\t\t<%s height="%d" width="%d">' % (tag, ROW_H + ROW_GAP, w)]
 	looks = [('FFFFFFFF', '!Control.HasFocus($PARAM[list])' if focused else '')]
 	if focused:
-		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
-		         '<texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture>'
-		         '<visible>Control.HasFocus($PARAM[list])</visible></control>' % (w, ROW_H))
+		x += use_if(LITE, 'L_RowLit', left=0, top=0, w=w, h=ROW_H, texture=LIGHT[0], colour=LIGHT[1], border=LIGHT[2], of='$PARAM[list]').lines(5)
 		looks.append(('FF141416', 'Control.HasFocus($PARAM[list])'))
 		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
 		         '<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>'
@@ -107,6 +110,7 @@ def popover(kind):
 	x.append('\t\t\t\t<label>$LOCALIZE[31982]</label>')
 	x.append('\t\t\t</control>')
 	h = VISIBLE * (ROW_H + ROW_GAP)
+	x += row_light(lst, PAD, HEAD - 8, WIDTH - 2 * PAD, ROW_H, ('Position', '0,%d' % (ROW_H + ROW_GAP)), look=LIGHT, shown='Control.HasFocus(%d)' % lst).lines(3)
 	x.append('\t\t\t<control type="list" id="%d">' % lst)
 	x.append('\t\t\t\t<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (PAD, HEAD - 8, WIDTH - 2 * PAD, h))
 	x.append('\t\t\t\t<orientation>vertical</orientation><pagecontrol>%d</pagecontrol>' % bar)

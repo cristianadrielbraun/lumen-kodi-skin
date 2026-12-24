@@ -36,11 +36,28 @@
 				<aligny>center</aligny>
 				<wrapmultiline>true</wrapmultiline>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="5" />
+				<param name="left" value="0" />
+				<param name="top" value="184" />
+				<param name="w" value="760" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(5).HasFocus()" />
+			</include>
 			<control type="grouplist" id="5">
 				<left>0</left>
 				<top>184</top>
 				<width>760</width>
-				<height>664</height>
+				<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+					<param name="h" value="664" />
+				</include>
+				<height>636</height>
 				<itemgap>4</itemgap>
 				<pagecontrol>60</pagecontrol>
 				<onright>60</onright>
@@ -92,7 +109,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 			</control>
 			<control type="radiobutton" id="8">
@@ -104,7 +121,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -127,7 +144,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<textureup colordiffuse="FF7C7C84">lumen/spin_right.png</textureup>
 				<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -143,6 +160,7 @@
 				<width>760</width>
 				<height>24</height>
 				<texture colordiffuse="lumen_soft">lumen/separator.png</texture>
+				<visible>Skin.HasSetting(lumen_lite)</visible>
 			</control>
 			<control type="edit" id="12">
 				<width>760</width>
@@ -153,7 +171,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<invalidcolor>FFD93D42</invalidcolor>
 			</control>
@@ -166,7 +184,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<sliderwidth>150</sliderwidth>
 				<sliderheight>40</sliderheight>
@@ -178,10 +196,14 @@
 			</control>
 			<control type="label" id="14">
 				<width>760</width>
-				<height>44</height>
+				<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+					<param name="h" value="44" />
+				</include>
+				<height>76</height>
+				<include condition="Skin.HasSetting(lumen_lite)">L_HeadingLite</include>
+				<aligny>center</aligny>
 				<font>L_Caps</font>
 				<textcolor>80FFFFFF</textcolor>
-				<aligny>bottom</aligny>
 				<textoffsetx>36</textoffsetx>
 			</control>
 			<control type="colorbutton" id="15">
@@ -193,7 +215,7 @@
 				<disabledcolor>lumen_disabled</disabledcolor>
 				<aligny>center</aligny>
 				<textoffsetx>36</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+				<include>L_RowFocus</include>
 				<texturenofocus />
 				<colorwidth>40</colorwidth>
 				<colorheight>40</colorheight>

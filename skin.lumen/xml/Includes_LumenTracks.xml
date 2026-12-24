@@ -43,6 +43,20 @@
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31982]</label>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="7401" />
+				<param name="left" value="14" />
+				<param name="top" value="62" />
+				<param name="w" value="572" />
+				<param name="h" value="56" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,60" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/card22.png" />
+				<param name="colour" value="FFFFFFFF" />
+				<param name="border" value="22" />
+				<param name="shown" value="Control.HasFocus(7401)" />
+			</include>
 			<control type="list" id="7401">
 				<left>14</left><top>62</top><width>572</width><height>480</height>
 				<orientation>vertical</orientation><pagecontrol>7402</pagecontrol>
@@ -54,7 +68,16 @@
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
 				</itemlayout>
 				<focusedlayout height="60" width="572">
-					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture><visible>Control.HasFocus(7401)</visible></control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="572" />
+						<param name="h" value="56" />
+						<param name="texture" value="lumen/card22.png" />
+						<param name="colour" value="FFFFFFFF" />
+						<param name="border" value="22" />
+						<param name="of" value="7401" />
+					</include>
 					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture><visible>!Control.HasFocus(7401)</visible></control>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7401)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7401)</visible></control>
@@ -400,6 +423,20 @@
 				<font>L_Small</font><textcolor>73FFFFFF</textcolor>
 				<label>$LOCALIZE[31982]</label>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="7501" />
+				<param name="left" value="14" />
+				<param name="top" value="62" />
+				<param name="w" value="572" />
+				<param name="h" value="56" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,60" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/card22.png" />
+				<param name="colour" value="FFFFFFFF" />
+				<param name="border" value="22" />
+				<param name="shown" value="Control.HasFocus(7501)" />
+			</include>
 			<control type="list" id="7501">
 				<left>14</left><top>62</top><width>572</width><height>480</height>
 				<orientation>vertical</orientation><pagecontrol>7502</pagecontrol>
@@ -411,7 +448,16 @@
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
 				</itemlayout>
 				<focusedlayout height="60" width="572">
-					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="FFFFFFFF">lumen/card22.png</texture><visible>Control.HasFocus(7501)</visible></control>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+						<param name="left" value="0" />
+						<param name="top" value="0" />
+						<param name="w" value="572" />
+						<param name="h" value="56" />
+						<param name="texture" value="lumen/card22.png" />
+						<param name="colour" value="FFFFFFFF" />
+						<param name="border" value="22" />
+						<param name="of" value="7501" />
+					</include>
 					<control type="image"><width>572</width><height>56</height><texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture><visible>!Control.HasFocus(7501)</visible></control>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7501)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7501)</visible></control>

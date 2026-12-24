@@ -191,6 +191,20 @@
 			<aligny>center</aligny>
 			<label>$LOCALIZE[31155]</label>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="13" />
+			<param name="left" value="40" />
+			<param name="top" value="400" />
+			<param name="w" value="584" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="Control.HasFocus(13) + Integer.IsGreater(Container(13).NumAllItems,0)" />
+		</include>
 		<control type="list" id="13">
 			<left>40</left>
 			<top>400</top>
@@ -218,14 +232,16 @@
 				</control>
 			</itemlayout>
 			<focusedlayout height="80" width="584">
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>584</width>
-					<height>76</height>
-					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-					<visible>Control.HasFocus(13)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+					<param name="left" value="0" />
+					<param name="top" value="0" />
+					<param name="w" value="584" />
+					<param name="h" value="76" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="of" value="13" />
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -292,6 +308,20 @@
 			<aligny>center</aligny>
 			<label>$LOCALIZE[31156]</label>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="12" />
+			<param name="left" value="668" />
+			<param name="top" value="400" />
+			<param name="w" value="584" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="Control.HasFocus(12) + Integer.IsGreater(Container(12).NumAllItems,0)" />
+		</include>
 		<control type="list" id="12">
 			<left>668</left>
 			<top>400</top>
@@ -339,14 +369,16 @@
 				</control>
 			</itemlayout>
 			<focusedlayout height="80" width="584">
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>584</width>
-					<height>76</height>
-					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-					<visible>Control.HasFocus(12)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+					<param name="left" value="0" />
+					<param name="top" value="0" />
+					<param name="w" value="584" />
+					<param name="h" value="76" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="of" value="12" />
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -453,6 +485,20 @@
 			<aligny>center</aligny>
 			<label>$LOCALIZE[31157]</label>
 		</control>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="11" />
+			<param name="left" value="1296" />
+			<param name="top" value="400" />
+			<param name="w" value="584" />
+			<param name="h" value="76" />
+			<param name="at" value="Position" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="texture" value="lumen/list_pill.png" />
+			<param name="colour" value="lumen_focus" />
+			<param name="border" value="32" />
+			<param name="shown" value="Control.HasFocus(11) + Integer.IsGreater(Container(11).NumAllItems,0)" />
+		</include>
 		<control type="list" id="11">
 			<left>1296</left>
 			<top>400</top>
@@ -500,14 +546,16 @@
 				</control>
 			</itemlayout>
 			<focusedlayout height="80" width="584">
-				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>584</width>
-					<height>76</height>
-					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
-					<visible>Control.HasFocus(11)</visible>
-				</control>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+					<param name="left" value="0" />
+					<param name="top" value="0" />
+					<param name="w" value="584" />
+					<param name="h" value="76" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="of" value="11" />
+				</include>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>

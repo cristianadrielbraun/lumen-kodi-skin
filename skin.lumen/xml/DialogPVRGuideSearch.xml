@@ -29,6 +29,20 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[19142]</label>
 			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="5" />
+				<param name="left" value="0" />
+				<param name="top" value="184" />
+				<param name="w" value="760" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(5).HasFocus()" />
+			</include>
 			<control type="grouplist" id="5">
 				<left>0</left>
 				<top>184</top>
@@ -48,7 +62,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<label>$LOCALIZE[804]</label>
@@ -62,7 +76,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -86,7 +100,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -110,7 +124,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -132,7 +146,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -156,7 +170,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -178,7 +192,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -200,7 +214,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -225,7 +239,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<label>$LOCALIZE[19128]</label>
@@ -239,7 +253,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<label>$LOCALIZE[19126]</label>
@@ -253,7 +267,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -278,7 +292,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<label>$LOCALIZE[19129]</label>
@@ -292,7 +306,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<invalidcolor>FFD93D42</invalidcolor>
 					<label>$LOCALIZE[19127]</label>
@@ -306,7 +320,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -330,7 +344,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -354,7 +368,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -376,7 +390,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureup colordiffuse="lumen_text_dim">lumen/spin_right.png</textureup>
 					<textureupfocus colordiffuse="lumen_focus_text">lumen/spin_right.png</textureupfocus>
@@ -398,7 +412,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -422,7 +436,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -446,7 +460,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
@@ -470,7 +484,7 @@
 					<disabledcolor>lumen_disabled</disabledcolor>
 					<aligny>center</aligny>
 					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+					<include>L_RowFocus</include>
 					<texturenofocus />
 					<textureradioonfocus colordiffuse="lumen_focus_text">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>

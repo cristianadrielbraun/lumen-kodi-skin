@@ -9,7 +9,7 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, control, box, image, label, use, vis
+from build_dialogs import E, control, box, image, label, row_light, use, vis
 from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, lit_page, page_opens, page_title, tab, tab_line
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
@@ -588,6 +588,7 @@ L.extend(arrives(FROM_HUB, E('control', type='group'))[0].children[0].lines(3))
 helps = []
 for pos, (_, name, _, items) in enumerate(TABS):
     gid = group_id(pos)
+    L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid).lines(3))
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)

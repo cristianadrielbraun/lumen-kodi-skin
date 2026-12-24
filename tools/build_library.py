@@ -6,7 +6,7 @@ As in build_dialogs.py and build_media.py, every window is written from Kodi's i
 control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
 (github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; where only one of them has an id it says so).
 """
-from build_dialogs import (E, Comment, write, control, box, item_icon, use, vis, fades, label, image, pill, pill_button,
+from build_dialogs import (E, Comment, write, copies, heading_height, control, box, item_icon, use, vis, fades, label, image, pill, pill_button,
                            buttons_row, column, column_opening, column_title, veil, veil_side, WIDE_X, WIDE_W, LITE,
                            SCREEN_W, SCREEN_H)
 from build_media import (media_page, opt, opt_toggle, filters, sort_options, still, view_list, view_square, view_wide, list_of, scroll_bar, background, page_head, ENABLED)
@@ -689,14 +689,14 @@ def dialog_game_controllers():
 	         E('controls', background(), *page_head('$LOCALIZE[15016]', '$LOCALIZE[35234]'),
 	           pill_line(9001, 3, opt(17, '$LOCALIZE[10043]'), opt(19, '$LOCALIZE[13007]'), opt(21, '$LOCALIZE[35019]'), opt(20, '$LOCALIZE[21452]', ENABLED % 20),
 	                     opt(22, '$LOCALIZE[35021]', ENABLED % 22), opt(18, '$LOCALIZE[15067]')),
-	           control('grouplist', *box(40, ROWS_Y, w, h), E('itemgap', 4), E('onright', 5), E('onup', 9001), id=3),
+	           copies(control('grouplist', *box(40, ROWS_Y, w, h), E('itemgap', 4), E('onright', 5), E('onup', 9001), id=3), 10),
 	           control('gamecontroller', *box(middle, ROWS_Y + 20, x - 40 - middle, 480), E('texture', ''), id=31),
 	           control('textbox', *box(middle, ROWS_Y + 520, x - 40 - middle, text_h(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('align', 'center'), id=32),
-	           control('grouplist', *box(x, ROWS_Y, inner, h), E('itemgap', 4), E('onleft', 3), E('onup', 9001), E('pagecontrol', 60), id=5),
+	           copies(control('grouplist', *box(x, ROWS_Y, inner, h), E('itemgap', 4), E('onleft', 3), E('onup', 9001), E('pagecontrol', 60), id=5), 7),
 	           use('L_ScrollBar', of='5', left=str(x + inner + 20), top=str(ROWS_Y + 4), height=str(h - 8)),
 	           control('button', *row_look(w), id=10), control('button', *row_look(inner), id=7),
-	           control('label', E('width', inner), E('height', 44), E('font', 'L_Caps'), E('textcolor', '80FFFFFF'), E('aligny', 'bottom'), E('textoffsetx', 36), id=8),
-	           control('image', E('width', inner), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), id=9)),
+	           control('label', E('width', inner), *heading_height(ROW, 44), E('font', 'L_Caps'), E('textcolor', '80FFFFFF'), E('textoffsetx', 36), id=8),
+	           control('image', E('width', inner), E('height', 24), E('texture', 'lumen/separator.png', colordiffuse='lumen_soft'), vis(LITE), id=9)),
 	         type='dialog')
 
 
