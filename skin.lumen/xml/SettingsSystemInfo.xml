@@ -3,6 +3,17 @@
 <window>
 	<defaultcontrol always="true">95</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,system_values)</onload>
+	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(0) + String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab5.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(1) + String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab5.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(2) + String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab5.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(3) + String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab5.3,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(4) + String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab5.4,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(0) + !String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(1) + !String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(2) + !String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(60)] + Container(9000).Position(3) + !String.StartsWith(System.Language,English)]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings)]" />
 	</include>
@@ -79,6 +90,7 @@
 			<include content="L_TabBar">
 				<param name="of" value="9000" />
 				<param name="lit" value="!Control.HasFocus(60)" />
+				<param name="lands" value="Window.Previous(settings)" />
 			</include>
 		</control>
 		<control type="group">
@@ -92,6 +104,20 @@
 				<param name="even" value="[[!Control.HasFocus(60)] + Integer.IsEven(Container(9000).CurrentItem)] | [![!Control.HasFocus(60)] + true]" />
 			</include>
 		</control>
+		<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
+			<param name="at0" value="Window.IsActive(addonbrowser)" />
+			<param name="at1" value="Window.IsActive(filemanager)" />
+			<param name="at2" value="Window.IsActive(profiles)" />
+			<param name="at3" value="Window.IsActive(systeminfo)" />
+			<param name="at4" value="Window.IsActive(eventlog)" />
+		</include>
+		<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
+			<param name="at0" value="Window.IsActive(addonbrowser)" />
+			<param name="at1" value="Window.IsActive(filemanager)" />
+			<param name="at2" value="Window.IsActive(profiles)" />
+			<param name="at3" value="Window.IsActive(systeminfo)" />
+			<param name="at4" value="Window.IsActive(eventlog)" />
+		</include>
 		<control type="grouplist" id="9000">
 			<left>40</left>
 			<top>232</top>
@@ -706,8 +732,8 @@
 				</control>
 			</control>
 			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				<effect type="fade" start="0" end="100" time="200" delay="50" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" delay="50" />
 			</animation>
 		</control>
 		<control type="group">
@@ -993,8 +1019,8 @@
 				</control>
 			</control>
 			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				<effect type="fade" start="0" end="100" time="200" delay="120" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" delay="120" />
 			</animation>
 		</control>
 		<control type="panel">
@@ -2261,5 +2287,6 @@
 				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 			</animation>
 		</control>
+		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

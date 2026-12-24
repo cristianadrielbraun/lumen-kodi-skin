@@ -13,6 +13,21 @@
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings)]" />
 	</include>
+	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
+	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(0)]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
+	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(1)]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
+	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(2)]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
+	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(3)]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,0)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,0)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,0)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,0)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,0)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,0)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,0)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,0)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,0)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,0)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,0)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,0)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,0)]]]">SetProperty(lumen.settings.light,row.0,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,0)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,0)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,0)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,0)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,0)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,0)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,0)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,0)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,0)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,0)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,0)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,0)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,0)]] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,1)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,1)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,1)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,1)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,1)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,1)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,1)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,1)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,1)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,1)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,1)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,1)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,1)]]]">SetProperty(lumen.settings.light,row.1,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,1)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,1)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,1)] | [Control.IsVisible(640) + Integer.IsGreater(Container(640).Position,1)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,1)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,1)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,1)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,1)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,1)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,1)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,1)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,1)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,1)]] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,2)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,2)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,2)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,2)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,2)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,2)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,2)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,2)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,2)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,2)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,2)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,2)]]]">SetProperty(lumen.settings.light,row.2,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,2)] | [Control.IsVisible(610) + Integer.IsGreater(Container(610).Position,2)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,2)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,2)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,2)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,2)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,2)] | [Control.IsVisible(690) + Integer.IsGreater(Container(690).Position,2)] | [Control.IsVisible(700) + Integer.IsGreater(Container(700).Position,2)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,2)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,2)] | [Control.IsVisible(730) + Integer.IsGreater(Container(730).Position,2)]] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,3)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,3)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,3)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,3)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,3)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,3)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,3)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,3)]]]">SetProperty(lumen.settings.light,row.3,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,3)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,3)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,3)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,3)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,3)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,3)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,3)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,3)]] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,4)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,4)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,4)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,4)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,4)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,4)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,4)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,4)]]]">SetProperty(lumen.settings.light,row.4,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,4)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,4)] | [Control.IsVisible(650) + Integer.IsGreater(Container(650).Position,4)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,4)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,4)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,4)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,4)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,4)]] + ![[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,5)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,5)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,5)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,5)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,5)]]]">SetProperty(lumen.settings.light,row.5,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,5)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,5)] | [Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,5)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,5)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,5)]] + ![[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,6)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,6)]]]">SetProperty(lumen.settings.light,row.6,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,6)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,6)]] + ![[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,7)]]]">SetProperty(lumen.settings.light,row.7,home)</onunload>
+	<onunload condition="[[ControlGroup(10000).HasFocus()] + [[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,7)]]]">SetProperty(lumen.settings.light,row.8,home)</onunload>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_LightLumen</include>
@@ -821,6 +836,7 @@
 			<include content="L_TabBar">
 				<param name="of" value="9000" />
 				<param name="lit" value="ControlGroup(9000).HasFocus()" />
+				<param name="lands" value="Window.Previous(settings)" />
 				<param name="wide" value="true" />
 				<param name="travels" value="true" />
 			</include>
@@ -874,317 +890,6 @@
 				<param name="at7" value="[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,6)] | [Control.IsVisible(710) + Integer.IsGreater(Container(710).Position,6)]" />
 				<param name="at8" value="[Control.IsVisible(670) + Integer.IsGreater(Container(670).Position,7)]" />
 			</include>
-		</control>
-		<control type="grouplist" id="9000">
-			<left>40</left>
-			<top>232</top>
-			<width>1240</width>
-			<height>64</height>
-			<orientation>horizontal</orientation>
-			<itemgap>0</itemgap>
-			<include content="L_Scroll">
-				<param name="time" value="180" />
-			</include>
-			<ondown>10000</ondown>
-			<onup>9000</onup>
-			<control type="togglebutton" id="9020">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31171]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31171][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9020) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
-			</control>
-			<control type="togglebutton" id="9021">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31749]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31749][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9021) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
-			</control>
-			<control type="togglebutton" id="9022">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31894]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31894][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9022) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
-			</control>
-			<control type="togglebutton" id="9023">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31901]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31901][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9023) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),home)</visible>
-			</control>
-			<control type="togglebutton" id="9024">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31902]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31902][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9024) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),home)</visible>
-			</control>
-			<control type="togglebutton" id="9025">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31172]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31172][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9025) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),appearance)</visible>
-			</control>
-			<control type="togglebutton" id="9026">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31726]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31726][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9026) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),appearance)</visible>
-			</control>
-			<control type="togglebutton" id="9027">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31751]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31751][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9027) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
-			</control>
-			<control type="togglebutton" id="9028">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31173]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31173][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9028) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
-			</control>
-			<control type="togglebutton" id="9029">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31878]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31878][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9029) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
-			</control>
-			<control type="togglebutton" id="9030">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31174]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31174][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9030) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),subtitles)</visible>
-			</control>
-			<control type="togglebutton" id="9031">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31175]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31175][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9031) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),subtitles)</visible>
-			</control>
-			<control type="togglebutton" id="9032">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31176]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31176][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9032) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick>SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),downloads)</visible>
-			</control>
-			<control type="togglebutton" id="9033">
-				<width>310</width>
-				<height>64</height>
-				<font>L_Menu</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
-				<disabledcolor>lumen_disabled</disabledcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-				<textoffsetx>5</textoffsetx>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-				<texturefocus />
-				<texturenofocus />
-				<alttexturefocus />
-				<alttexturenofocus />
-				<label>$LOCALIZE[31177]</label>
-				<altlabel>[COLOR lumen_text]$LOCALIZE[31177][/COLOR]</altlabel>
-				<usealttexture>ControlGroup(9000).HasFocus(9033) + !ControlGroup(9000).HasFocus()</usealttexture>
-				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">SetFocus(10000)</onclick>
-				<visible>String.IsEqual(Window(Home).Property(lumen.settings),downloads)</visible>
-			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
-			</animation>
 		</control>
 		<control type="group">
 			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
@@ -1372,7 +1077,8 @@
 			<left>40</left><top>318</top>
 			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				<effect type="slide" start="0,28" end="0,0" time="320" tween="cubic" easing="out" />
+				<effect type="zoom" start="100,112" end="100" time="320" center="40,318" tween="cubic" easing="out" />
 			</animation>
 			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="set" value="0" />
@@ -2195,5 +1901,326 @@
 				</control>
 			</control>
 		</control>
+		<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
+		<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + true">
+			<param name="at0" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)" />
+			<param name="at1" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)" />
+			<param name="at2" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)" />
+			<param name="at3" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)" />
+			<param name="at4" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)" />
+			<param name="at5" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)" />
+		</include>
+		<control type="grouplist" id="9000">
+			<left>40</left>
+			<top>232</top>
+			<width>1240</width>
+			<height>64</height>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<include content="L_Scroll">
+				<param name="time" value="180" />
+			</include>
+			<ondown>10000</ondown>
+			<onup>9000</onup>
+			<control type="togglebutton" id="9020">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31171]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31171][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9020) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
+			</control>
+			<control type="togglebutton" id="9021">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31749]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31749][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9021) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
+			</control>
+			<control type="togglebutton" id="9022">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31894]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31894][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9022) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),general)</visible>
+			</control>
+			<control type="togglebutton" id="9023">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31901]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31901][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9023) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),home)</visible>
+			</control>
+			<control type="togglebutton" id="9024">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31902]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31902][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9024) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),home)</visible>
+			</control>
+			<control type="togglebutton" id="9025">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31172]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31172][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9025) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),appearance)</visible>
+			</control>
+			<control type="togglebutton" id="9026">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31726]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31726][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9026) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),appearance)</visible>
+			</control>
+			<control type="togglebutton" id="9027">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31751]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31751][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9027) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
+			</control>
+			<control type="togglebutton" id="9028">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31173]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31173][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9028) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
+			</control>
+			<control type="togglebutton" id="9029">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31878]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31878][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9029) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),playback)</visible>
+			</control>
+			<control type="togglebutton" id="9030">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31174]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31174][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9030) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),subtitles)</visible>
+			</control>
+			<control type="togglebutton" id="9031">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31175]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31175][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9031) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),subtitles)</visible>
+			</control>
+			<control type="togglebutton" id="9032">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31176]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31176][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9032) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick>SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),downloads)</visible>
+			</control>
+			<control type="togglebutton" id="9033">
+				<width>310</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<focusedcolor>$VAR[L_InkTab]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>5</textoffsetx>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+				<texturefocus />
+				<texturenofocus />
+				<alttexturefocus />
+				<alttexturenofocus />
+				<label>$LOCALIZE[31177]</label>
+				<altlabel>[COLOR lumen_text]$LOCALIZE[31177][/COLOR]</altlabel>
+				<usealttexture>ControlGroup(9000).HasFocus(9033) + !ControlGroup(9000).HasFocus()</usealttexture>
+				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">SetFocus(10000)</onclick>
+				<visible>String.IsEqual(Window(Home).Property(lumen.settings),downloads)</visible>
+			</control>
+			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="0" end="100" time="200" />
+				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			</animation>
+		</control>
+		<include content="L_Leaves1" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, lit_page, page_opens, page_title, tab, tab_line
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, use_if
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -513,6 +513,7 @@ w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>')
 L.extend(page_opens(FROM_HUB).lines(1))
+AT_UNLOAD = len(L)  # light_left()'s, below
 w('\t<controls>')
 
 
@@ -579,21 +580,25 @@ def reached(n):
                       for pos, (_, _, _, items) in enumerate(TABS) if len(items) > n) or 'false'
 
 
+ROWS_LIT = 'ControlGroup(10000).HasFocus()', reached
+L[AT_UNLOAD:AT_UNLOAD] = [line for e in light_left(9000, IN_TABS, wide=True, rows=ROWS_LIT) for line in e.lines(1)]
+BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, row=0, *[
+    tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)), E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)),
+        E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
+    for n, (key, name, _, _) in enumerate(TABS)]))
 put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
     *arrives(FROM_HUB, look(BESIDE_X, PILLS_Y, BESIDE_W, 248)),  # it ends where the other tabs' drawing does
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     page_title('$VAR[LumenPosterName]'),
-    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *tab_line(9000, 10000, IN_TABS, wide=True, rows=('ControlGroup(10000).HasFocus()', reached), *[tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)),
-                                                                          E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)), E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
-                                                                      for n, (key, name, _, _) in enumerate(TABS)])))
+    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *BAR))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n in range(len(TABS)):
     put(*arrives(FROM_HUB, use('L_ScrollBar', id=str(group_id(n) + 9), of=str(group_id(n)), left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))))
 ROWS = dict(left=40, top=ROWS_Y, width=ROWS_W)  # a row's switch sits 36 px in from its right end
 w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
-L.extend(arrives(FROM_HUB, E('control', type='group'))[0].children[0].lines(3))
+L.extend(arrives(FROM_HUB, E('control', type='group'), spread=True)[0].children[0].lines(3))
 # one set of clocks for all of them: only one is there at a time
 places = [' | '.join('[%s]' % in_place(gid, 'ControlGroup(%d).HasFocus()' % gid, which) for gid in map(group_id, range(len(TABS)))) for which in ('Odd', 'Even')]
 L.extend(ink_clocks('0', 'ControlGroup(10000).HasFocus()', *places, '![%s]' % IN_TABS).lines(3))
@@ -690,6 +695,7 @@ for pos, (_, name, _, items) in enumerate(TABS):
             w('\t\t\t\t</control>')
     w('\t\t\t</control>')
 w('\t\t</control>')
+put(use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0))
 w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)

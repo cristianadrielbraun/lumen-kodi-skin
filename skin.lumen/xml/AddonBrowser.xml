@@ -4,6 +4,17 @@
 	<defaultcontrol always="true">9599</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
 	<views>50,51</views>
+	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.3,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(4) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.4,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings)]" />
 	</include>
@@ -312,6 +323,7 @@
 				<include content="L_TabBar">
 					<param name="of" value="9509" />
 					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="lands" value="Window.Previous(settings)" />
 					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
 				</include>
 				<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
@@ -319,213 +331,6 @@
 					<param name="odd" value="[[!Control.HasFocus(9501)] + Integer.IsOdd(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
 					<param name="even" value="[[!Control.HasFocus(9501)] + Integer.IsEven(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
 				</include>
-				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-					<effect type="fade" start="0" end="100" time="200" />
-					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
-				</animation>
-			</control>
-			<control type="grouplist" id="9509">
-				<left>40</left>
-				<top>232</top>
-				<width>1240</width>
-				<height>64</height>
-				<orientation>horizontal</orientation>
-				<itemgap>0</itemgap>
-				<include content="L_Scroll">
-					<param name="time" value="180" />
-				</include>
-				<ondown>SetFocus(9510)</ondown>
-				<ondown>SetFocus(9501)</ondown>
-				<onup>9509</onup>
-				<control type="togglebutton" id="9510">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31109]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>Control.HasFocus(9501)</usealttexture>
-					<altlabel>[COLOR lumen_text]$LOCALIZE[31109][/COLOR]</altlabel>
-					<onclick>SetFocus(9501)</onclick>
-				</control>
-				<control type="togglebutton" id="9511">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31087]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://user/)</onclick>
-				</control>
-				<control type="togglebutton" id="9512">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31088]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://outdated/)</onclick>
-				</control>
-				<control type="togglebutton" id="9513">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31089]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://downloading/)</onclick>
-				</control>
-				<control type="togglebutton" id="9514">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31090]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://recently_updated/)</onclick>
-				</control>
-				<control type="togglebutton" id="9515">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31091]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://repos/)</onclick>
-				</control>
-				<control type="togglebutton" id="9516">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31092]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>InstallFromZip</onclick>
-				</control>
-				<control type="togglebutton" id="9517">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[137]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>false</usealttexture>
-					<onclick>Container.Update(addons://search/)</onclick>
-				</control>
-				<control type="togglebutton" id="9">
-					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
-					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
-					<height>64</height>
-					<font>L_Menu</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>5</textoffsetx>
-					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
-					<texturefocus />
-					<texturenofocus />
-					<alttexturefocus />
-					<alttexturenofocus />
-					<label>$LOCALIZE[31110]</label>
-					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
-					<usealttexture>false</usealttexture>
-				</control>
 				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="0" end="100" time="200" />
 					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
@@ -952,6 +757,228 @@
 					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
 				</animation>
 			</control>
+			<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
+			<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
+				<param name="at0" value="Window.IsActive(addonbrowser)" />
+				<param name="at1" value="Window.IsActive(filemanager)" />
+				<param name="at2" value="Window.IsActive(profiles)" />
+				<param name="at3" value="Window.IsActive(systeminfo)" />
+				<param name="at4" value="Window.IsActive(eventlog)" />
+			</include>
+			<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
+				<param name="at0" value="Window.IsActive(addonbrowser)" />
+				<param name="at1" value="Window.IsActive(filemanager)" />
+				<param name="at2" value="Window.IsActive(profiles)" />
+				<param name="at3" value="Window.IsActive(systeminfo)" />
+				<param name="at4" value="Window.IsActive(eventlog)" />
+			</include>
+			<control type="grouplist" id="9509">
+				<left>40</left>
+				<top>232</top>
+				<width>1240</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>0</itemgap>
+				<include content="L_Scroll">
+					<param name="time" value="180" />
+				</include>
+				<ondown>SetFocus(9510)</ondown>
+				<ondown>SetFocus(9501)</ondown>
+				<onup>9509</onup>
+				<control type="togglebutton" id="9510">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31109]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>Control.HasFocus(9501)</usealttexture>
+					<altlabel>[COLOR lumen_text]$LOCALIZE[31109][/COLOR]</altlabel>
+					<onclick>SetFocus(9501)</onclick>
+				</control>
+				<control type="togglebutton" id="9511">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31087]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://user/)</onclick>
+				</control>
+				<control type="togglebutton" id="9512">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31088]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://outdated/)</onclick>
+				</control>
+				<control type="togglebutton" id="9513">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31089]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://downloading/)</onclick>
+				</control>
+				<control type="togglebutton" id="9514">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31090]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://recently_updated/)</onclick>
+				</control>
+				<control type="togglebutton" id="9515">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31091]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://repos/)</onclick>
+				</control>
+				<control type="togglebutton" id="9516">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31092]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>InstallFromZip</onclick>
+				</control>
+				<control type="togglebutton" id="9517">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[137]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+					<onclick>Container.Update(addons://search/)</onclick>
+				</control>
+				<control type="togglebutton" id="9">
+					<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
+					<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>
+					<height>64</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_InkLeft</include>
+					<texturefocus />
+					<texturenofocus />
+					<alttexturefocus />
+					<alttexturenofocus />
+					<label>$LOCALIZE[31110]</label>
+					<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+					<usealttexture>false</usealttexture>
+				</control>
+				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="0" end="100" time="200" />
+					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+				</animation>
+			</control>
 			<control type="label">
 				<left>1380</left>
 				<top>48</top>
@@ -966,5 +993,6 @@
 				<visible>!Skin.HasSetting(lumen_no_clock)</visible>
 			</control>
 		</control>
+		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

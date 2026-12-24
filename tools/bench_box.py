@@ -331,6 +331,23 @@ def settings_scroll(pid):
 	return measure(pid, body)
 
 
+def settings_open(pid):
+	"""Into sections of the settings from their posters with OK, down two rows, and back: what moves between the two pages."""
+	home(pid)
+	settle(pid)
+	builtin('ActivateWindow(settings)')
+	wait_for('Window.IsActive(settings)')
+
+	def body():
+		for row, place in ((9002, 2), (9002, 4), (9001, 3), (9003, 0)):  # Interface, Services, Lumen's Playback, Add-ons
+			builtin('SetFocus(%d,%d,absolute)' % (row, place))
+			time.sleep(0.8)
+			key('Select', 1, 1.0)
+			key('Down', 2, 0.3)
+			key('Back', 1, 1.0)
+	return measure(pid, body)
+
+
 def rows_scroll(pid):
 	"""Down the rows of a settings page and back up, and the same in the gear menu: the light that goes from row to row."""
 	home(pid)
@@ -797,7 +814,7 @@ def restart_box():
 			time.sleep(0.02)
 
 
-SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, rows_scroll, info_page, title_pages, show_page, full_list,
+SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, settings_open, rows_scroll, info_page, title_pages, show_page, full_list,
              menus, source_list, row_calls, skin_reload]
 
 

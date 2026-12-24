@@ -4,6 +4,8 @@
 	<defaultcontrol always="true">50</defaultcontrol>
 	<views>50</views>
 	<onload>NotifyAll(plugin.video.lumen,page_events)</onload>
+	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings)]" />
 	</include>
@@ -228,155 +230,37 @@
 					<font>L_Menu</font>
 				</control>
 			</control>
-			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="50" />
-			</include>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="50" />
-				<param name="left" value="234" />
-				<param name="top" value="318" />
-				<param name="w" value="1046" />
-				<param name="h" value="84" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,88" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(50) + Integer.IsGreater(Container(50).NumAllItems,0)" />
-			</include>
-			<control type="list" id="50">
-				<left>40</left>
-				<top>318</top>
-				<width>1240</width>
-				<height>704</height>
-				<orientation>vertical</orientation>
-				<onup>9000</onup>
-				<ondown>50</ondown>
-				<pagecontrol>60</pagecontrol>
-				<include content="L_Scroll">
-					<param name="time" value="200" />
+			<control type="group">
+				<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="50" />
 				</include>
-				<itemlayout height="88" width="1240">
-					<control type="group">
-						<visible>!ListItem.IsParentFolder</visible>
-						<control type="image">
-							<left>157</left>
-							<top>-4</top>
-							<width>2</width>
-							<height>28</height>
-							<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
-							<visible>!String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
-						</control>
-						<control type="image">
-							<left>157</left>
-							<top>60</top>
-							<width>2</width>
-							<height>24</height>
-							<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
-							<visible>!String.Contains(Window(Home).Property(lumen.events.last),ListItem.Property(Event.ID))</visible>
-						</control>
-						<control type="image">
-							<left>150</left>
-							<top>34</top>
-							<width>16</width>
-							<height>16</height>
-							<texture colordiffuse="$VAR[L_EventDot]">lumen/disc34.png</texture>
-						</control>
-						<control type="group">
-							<visible>String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
-							<control type="label">
-								<left>0</left>
-								<top>-7</top>
-								<width>156</width>
-								<height>34</height>
-								<font>L_OSDTime</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$LOCALIZE[33006]</label>
-								<scroll>false</scroll>
-								<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today))</visible>
-							</control>
-							<control type="label">
-								<left>0</left>
-								<top>-7</top>
-								<width>156</width>
-								<height>34</height>
-								<font>L_OSDTime</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$LOCALIZE[31163]</label>
-								<scroll>false</scroll>
-								<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
-							</control>
-							<control type="label">
-								<left>0</left>
-								<top>-7</top>
-								<width>156</width>
-								<height>34</height>
-								<font>L_OSDTime</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Date]</label>
-								<scroll>false</scroll>
-								<visible>!String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today)) + !String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
-							</control>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>26</top>
-							<width>136</width>
-							<height>34</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_EventTime]</label>
-						</control>
-					</control>
-					<control type="label">
-						<left>226</left>
-						<top>6</top>
-						<width>982</width>
-						<height>40</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_EventRow]</label>
-						<scroll>false</scroll>
-					</control>
-					<control type="label">
-						<left>226</left>
-						<top>44</top>
-						<width>982</width>
-						<height>32</height>
-						<font>L_Card</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<selectedcolor>lumen_text_dim</selectedcolor>
-						<aligny>center</aligny>
-						<label>$VAR[L_EventText]</label>
-						<scroll>false</scroll>
-					</control>
-				</itemlayout>
-				<focusedlayout height="88" width="1240">
-					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-						<param name="left" value="194" />
-						<param name="top" value="0" />
-						<param name="w" value="1046" />
-						<param name="h" value="84" />
-						<param name="texture" value="lumen/list_pill.png" />
-						<param name="colour" value="lumen_focus" />
-						<param name="border" value="32" />
-						<param name="of" value="50" />
+				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="50" />
+					<param name="left" value="234" />
+					<param name="top" value="318" />
+					<param name="w" value="1046" />
+					<param name="h" value="84" />
+					<param name="at" value="Position" />
+					<param name="by" value="0,88" />
+					<param name="first" value="false" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="shown" value="Control.HasFocus(50) + Integer.IsGreater(Container(50).NumAllItems,0)" />
+				</include>
+				<control type="list" id="50">
+					<left>40</left>
+					<top>318</top>
+					<width>1240</width>
+					<height>704</height>
+					<orientation>vertical</orientation>
+					<onup>9000</onup>
+					<ondown>50</ondown>
+					<pagecontrol>60</pagecontrol>
+					<include content="L_Scroll">
+						<param name="time" value="200" />
 					</include>
-					<control type="group">
-						<include content="L_InkUnder">
-							<param name="of" value="50" />
-						</include>
+					<itemlayout height="88" width="1240">
 						<control type="group">
 							<visible>!ListItem.IsParentFolder</visible>
 							<control type="image">
@@ -480,127 +364,22 @@
 							<label>$VAR[L_EventText]</label>
 							<scroll>false</scroll>
 						</control>
-					</control>
-					<control type="group">
-						<include content="L_InkOver">
+					</itemlayout>
+					<focusedlayout height="88" width="1240">
+						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+							<param name="left" value="194" />
+							<param name="top" value="0" />
+							<param name="w" value="1046" />
+							<param name="h" value="84" />
+							<param name="texture" value="lumen/list_pill.png" />
+							<param name="colour" value="lumen_focus" />
+							<param name="border" value="32" />
 							<param name="of" value="50" />
 						</include>
-						<control type="image">
-							<left>194</left>
-							<top>0</top>
-							<width>1046</width>
-							<height>84</height>
-							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(50)</visible>
-						</control>
 						<control type="group">
-							<visible>Control.HasFocus(50)</visible>
-							<control type="group">
-								<visible>!ListItem.IsParentFolder</visible>
-								<control type="image">
-									<left>157</left>
-									<top>-4</top>
-									<width>2</width>
-									<height>20</height>
-									<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
-									<visible>!String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
-								</control>
-								<control type="image">
-									<left>157</left>
-									<top>68</top>
-									<width>2</width>
-									<height>16</height>
-									<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
-									<visible>!String.Contains(Window(Home).Property(lumen.events.last),ListItem.Property(Event.ID))</visible>
-								</control>
-								<control type="image">
-									<left>142</left>
-									<top>26</top>
-									<width>32</width>
-									<height>32</height>
-									<texture colordiffuse="FFEADBC0">lumen/disc34.png</texture>
-								</control>
-								<control type="group">
-									<visible>String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
-									<control type="label">
-										<left>0</left>
-										<top>-7</top>
-										<width>156</width>
-										<height>34</height>
-										<font>L_OSDTime</font>
-										<textcolor>lumen_text</textcolor>
-										<selectedcolor>lumen_text</selectedcolor>
-										<aligny>center</aligny>
-										<label>$LOCALIZE[33006]</label>
-										<scroll>false</scroll>
-										<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today))</visible>
-									</control>
-									<control type="label">
-										<left>0</left>
-										<top>-7</top>
-										<width>156</width>
-										<height>34</height>
-										<font>L_OSDTime</font>
-										<textcolor>lumen_text</textcolor>
-										<selectedcolor>lumen_text</selectedcolor>
-										<aligny>center</aligny>
-										<label>$LOCALIZE[31163]</label>
-										<scroll>false</scroll>
-										<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
-									</control>
-									<control type="label">
-										<left>0</left>
-										<top>-7</top>
-										<width>156</width>
-										<height>34</height>
-										<font>L_OSDTime</font>
-										<textcolor>lumen_text</textcolor>
-										<selectedcolor>lumen_text</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Date]</label>
-										<scroll>false</scroll>
-										<visible>!String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today)) + !String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
-									</control>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>26</top>
-									<width>136</width>
-									<height>34</height>
-									<font>L_Meta</font>
-									<textcolor>E6FFFFFF</textcolor>
-									<selectedcolor>E6FFFFFF</selectedcolor>
-									<aligny>center</aligny>
-									<label>$VAR[L_EventTime]</label>
-								</control>
-							</control>
-							<control type="label">
-								<left>226</left>
-								<top>6</top>
-								<width>982</width>
-								<height>40</height>
-								<font>L_MenuFocus</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$VAR[L_EventRow]</label>
-								<scroll>false</scroll>
-							</control>
-							<control type="label">
-								<left>226</left>
-								<top>44</top>
-								<width>982</width>
-								<height>32</height>
-								<font>L_Card</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$VAR[L_EventTextOn]</label>
-								<scroll>false</scroll>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(50)</visible>
+							<include content="L_InkUnder">
+								<param name="of" value="50" />
+							</include>
 							<control type="group">
 								<visible>!ListItem.IsParentFolder</visible>
 								<control type="image">
@@ -705,8 +484,233 @@
 								<scroll>false</scroll>
 							</control>
 						</control>
-					</control>
-				</focusedlayout>
+						<control type="group">
+							<include content="L_InkOver">
+								<param name="of" value="50" />
+							</include>
+							<control type="image">
+								<left>194</left>
+								<top>0</top>
+								<width>1046</width>
+								<height>84</height>
+								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+								<visible>!Control.HasFocus(50)</visible>
+							</control>
+							<control type="group">
+								<visible>Control.HasFocus(50)</visible>
+								<control type="group">
+									<visible>!ListItem.IsParentFolder</visible>
+									<control type="image">
+										<left>157</left>
+										<top>-4</top>
+										<width>2</width>
+										<height>20</height>
+										<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+										<visible>!String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
+									</control>
+									<control type="image">
+										<left>157</left>
+										<top>68</top>
+										<width>2</width>
+										<height>16</height>
+										<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+										<visible>!String.Contains(Window(Home).Property(lumen.events.last),ListItem.Property(Event.ID))</visible>
+									</control>
+									<control type="image">
+										<left>142</left>
+										<top>26</top>
+										<width>32</width>
+										<height>32</height>
+										<texture colordiffuse="FFEADBC0">lumen/disc34.png</texture>
+									</control>
+									<control type="group">
+										<visible>String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$LOCALIZE[33006]</label>
+											<scroll>false</scroll>
+											<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$LOCALIZE[31163]</label>
+											<scroll>false</scroll>
+											<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Date]</label>
+											<scroll>false</scroll>
+											<visible>!String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today)) + !String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
+										</control>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>26</top>
+										<width>136</width>
+										<height>34</height>
+										<font>L_Meta</font>
+										<textcolor>E6FFFFFF</textcolor>
+										<selectedcolor>E6FFFFFF</selectedcolor>
+										<aligny>center</aligny>
+										<label>$VAR[L_EventTime]</label>
+									</control>
+								</control>
+								<control type="label">
+									<left>226</left>
+									<top>6</top>
+									<width>982</width>
+									<height>40</height>
+									<font>L_MenuFocus</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_EventRow]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>226</left>
+									<top>44</top>
+									<width>982</width>
+									<height>32</height>
+									<font>L_Card</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_EventTextOn]</label>
+									<scroll>false</scroll>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Control.HasFocus(50)</visible>
+								<control type="group">
+									<visible>!ListItem.IsParentFolder</visible>
+									<control type="image">
+										<left>157</left>
+										<top>-4</top>
+										<width>2</width>
+										<height>28</height>
+										<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+										<visible>!String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
+									</control>
+									<control type="image">
+										<left>157</left>
+										<top>60</top>
+										<width>2</width>
+										<height>24</height>
+										<texture colordiffuse="24FFFFFF">lumen/white.png</texture>
+										<visible>!String.Contains(Window(Home).Property(lumen.events.last),ListItem.Property(Event.ID))</visible>
+									</control>
+									<control type="image">
+										<left>150</left>
+										<top>34</top>
+										<width>16</width>
+										<height>16</height>
+										<texture colordiffuse="$VAR[L_EventDot]">lumen/disc34.png</texture>
+									</control>
+									<control type="group">
+										<visible>String.Contains(Window(Home).Property(lumen.events.first),ListItem.Property(Event.ID))</visible>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$LOCALIZE[33006]</label>
+											<scroll>false</scroll>
+											<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$LOCALIZE[31163]</label>
+											<scroll>false</scroll>
+											<visible>String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>-7</top>
+											<width>156</width>
+											<height>34</height>
+											<font>L_OSDTime</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Date]</label>
+											<scroll>false</scroll>
+											<visible>!String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.today)) + !String.IsEqual(ListItem.Date,Window(Home).Property(lumen.events.yesterday))</visible>
+										</control>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>26</top>
+										<width>136</width>
+										<height>34</height>
+										<font>L_Meta</font>
+										<textcolor>lumen_text_dim</textcolor>
+										<selectedcolor>lumen_text_dim</selectedcolor>
+										<aligny>center</aligny>
+										<label>$VAR[L_EventTime]</label>
+									</control>
+								</control>
+								<control type="label">
+									<left>226</left>
+									<top>6</top>
+									<width>982</width>
+									<height>40</height>
+									<font>L_MenuFocus</font>
+									<textcolor>lumen_text</textcolor>
+									<selectedcolor>lumen_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_EventRow]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>226</left>
+									<top>44</top>
+									<width>982</width>
+									<height>32</height>
+									<font>L_Card</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_EventText]</label>
+									<scroll>false</scroll>
+								</control>
+							</control>
+						</control>
+					</focusedlayout>
+				</control>
 				<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="0" end="100" time="200" />
 					<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
@@ -724,6 +728,8 @@
 					<param name="height" value="692" />
 				</include>
 			</control>
+			<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
 		</control>
+		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

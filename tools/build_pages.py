@@ -241,13 +241,19 @@ def carried(x, y, where):
 	return anim('WindowOpen', effect('slide', '%d,%d' % (x, y), '0,0', CARRY, tween='cubic', easing='out'), condition='%s + !%s' % (where, LITE))
 
 
-def arrives(where, *controls):
-	"""The rest of such a page: fades in as it rises a little. Without a delay, as Kodi gives no focus to what waits for one."""
+def arrives(where, *controls, spread=False, after=None):
+	"""The rest of such a page: fades in as it rises a little. Without a delay, as Kodi gives no focus to what waits for one; after: a delay, for
+	what never has the focus. spread: rows, the lower the longer their way, so that they open out."""
 	def rise():
-		return anim('WindowOpen', effect('fade', '0', '100', '200'), effect('slide', '0,28', '0,0', '280', tween='cubic', easing='out'), condition='[%s] + !%s' % (where, LITE))
+		wider = effect('zoom', '100,112', '100', FLIGHT, center='40,%d' % ROWS_Y, tween='cubic', easing='out') if spread else None
+		wait = {'delay': str(after)} if after else {}
+		return anim('WindowOpen', effect('fade', '0', '100', '200', **wait), effect('slide', '0,28', '0,0', FLIGHT if spread else '280', tween='cubic', easing='out', **wait), wider, condition='[%s] + !%s' % (where, LITE))
 	out = []
 	for c in controls:
 		if c is None:
+			continue
+		if getattr(c, 'flies', False):  # it has its own way there (tab_line)
+			out.append(c)
 			continue
 		if c.tag == 'control':
 			c.children.append(rise())
@@ -286,6 +292,166 @@ def lit_page(name, places):
 
 LIGHTS = {}  # {name: include}: lit_page()'s
 ART_X, ART_Y = 1250, 60  # a section's drawing on its own page (art_above)
+
+
+# Into a section and back: the row parts around the section's poster, whose light flies up and becomes the first tab's, and the rows come in a wave;
+# back, the light flies from the tab or the row it was on to the poster, and the row closes around it. Kodi has one page at a time, and waits for
+# a page that closes with an animation before it even loads the next one: so nothing waits, and each page draws for a moment what was on the
+# other one (visiting). Not in Lite.
+FLIGHT = '320'  # the light's, as long as the drawing's (CARRY)
+GOING, COMING = 340, 440  # how long a section draws the first page's posters, and that one its own before its lists take over
+OPENS = 'lumen.settings.opens'  # Home property: the first page closed and none of its sections has opened yet
+LIGHT_AT = 'lumen.settings.light'  # Home property: where the light was in the section that closes: tab5.0, tab4.2, row.3; empty: on neither
+CARD_X, CARD_Y, CARD_W, CARD_H = 34.5, 576, 231, 346.5  # the first poster of a row with the focus: it is drawn at 105 %
+
+
+def of_section(window_is, window, key, at):
+	"""window_is: Window.IsActive or Window.Previous; Lumen's sections are all one window."""
+	return '%s(%s)' % (window_is, window) + (' + String.IsEqual(Window(Home).Property(%s),%s)' % (POSTER, key) if at is not None else '')
+
+
+def sections_of(n, window_is):
+	"""[(place in the row, condition)] of a row's sections."""
+	return [(c, of_section(window_is, window.split(',')[0], key, at)) for c, (key, _, window, at, _, _) in enumerate(HUB[n][1])]
+
+
+def came(n):
+	"""Back from one of a row's sections."""
+	return ' | '.join('[%s]' % when for _, when in sections_of(n, 'Window.Previous'))
+
+
+def visiting(where, *controls):
+	"""What a page draws of the one before: there while it opens from the one where says, until GOING or COMING ms later, and never else. Its condition only
+	holds while Kodi prepares the page: a section's page then empties OPENS (section_page), and Kodi itself forgets the window it came back from."""
+	forth = where == FROM_HUB
+	return control('group', vis('%s + !String.IsEmpty(Window(Home).Property(%s))' % (where, OPENS) if forth else where),
+	               anim('Hidden', effect('fade', '100', '100', str(GOING if forth else COMING))), *controls)
+
+
+def on_opening(where, *effects):
+	"""A WindowOpen animation that Kodi never takes for one that waits, however late its effects: what waits can't have the focus, and isn't drawn."""
+	return anim('WindowOpen', effect('fade', '100', '100', '1'), *effects, condition=where)
+
+
+def parting(n, window_is, where, lit, back=False):
+	"""A row's posters as the row parts around the one of the section, or closes around it: the further from it, the longer the way and the later.
+	lit(c, condition): when the c-th is drawn as with the focus."""
+	at, out = sections_of(n, window_is), []
+	how = dict(tween='cubic', easing='out')
+	for c, (key, title, _, _, _, cond) in enumerate(HUB[n][1]):
+		moves_ = []
+		for p, when in at:
+			far, when = abs(c - p), '[%s] + %s' % (where, when)
+			by, late = '%d,0' % ((40 + 26 * far) * (1 if c > p else -1)), str(12 * (far - 1)) if not back else str(20 + 24 * far)
+			if not far:
+				big = dict(center='%d,%d' % (20 + 248 * c + 130, HUB_TOP + 40 + 185), **how)
+				moves_.append(anim('WindowOpen', effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140'), condition=when) if back else
+				              anim('WindowOpen', effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180'), condition=when))
+			elif back:
+				moves_.append(anim('WindowOpen', effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how), condition=when))
+			else:
+				moves_.append(on_opening(when, effect('fade', '100', '0', '140', delay=late), effect('slide', '0,0', by, '300', delay=late, **how)))
+		picture = lambda kind, colour=None: control('image', *box(20, 20, 220, 330), E('texture', 'lumen/settings/%s%s.png' % (key, kind), diffuse='lumen/mask_poster.png', colordiffuse=colour))
+		name = lambda colour: label(34, 280, 196, 40, 'L_SrcL1', colour, '$LOCALIZE[%d]' % title)
+		here = lit(c, at[c][1])
+		out.append(control('group', *box(20 + 248 * c, HUB_TOP + 40, 248, 370), vis(cond), *moves_,
+			control('group', vis('![%s]' % here), picture('', OTHERS), name(OTHERS)),
+			control('group', vis(here), anim('Conditional', effect('zoom', '100', '105', '1', center='130,100'), condition='!Skin.HasSetting(lumen_no_zoom)'),
+			        picture('', 'FFFFFFFF'), picture('_on'), name('FFFFFFFF'), None if back else image(10, 10, 240, 350, 'lumen/ring_poster.png'))))
+	return out
+
+
+def left_behind(n):
+	"""A section's page: what was on the first page and isn't here, on its way out. L_Leaves1..3: the row the section is in."""
+	how = dict(tween='cubic', easing='out')
+	gone = lambda time, *more: anim('WindowOpen', effect('fade', '100', '0', time), *more, condition=FROM_HUB)
+	up = lambda: gone('90', effect('slide', '0,0', '0,%d' % (TITLE_Y - 204), CARRY, **how))
+	name = lambda n: E('label', HUB[n][0])
+	below = []
+	if n + 1 < len(HUB):  # as much of the next row as was in sight
+		below = [control('group', *box(0, HUB_TOP + HUB_ROW), gone('140', effect('slide', '0,0', '0,60', '300', **how)), label(40, 0, 900, 40, 'L_Header', 'lumen_text', HUB[n + 1][0]),
+		                 *[control('image', *box(40 + 248 * c, 60, 220, 330), E('texture', 'lumen/settings/%s.png' % key, diffuse='lumen/mask_poster.png', colordiffuse=OTHERS), vis(cond)) for c, (key, *_, cond) in enumerate(HUB[n + 1][1])])]
+	return include('L_Leaves%d' % (n + 1), visiting(FROM_HUB,
+		label(40, 314, 1080, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_HereValue]', None, None, up()),
+		control('label', *box(40, 362, 860, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'), E('label', '$VAR[L_HereAbout]'), up()),
+		label(40, HUB_TOP, 900, 40, 'L_Header', 'lumen_text', HUB[n][0], None, None, gone('110')), *below,
+		*parting(n, 'Window.IsActive', FROM_HUB, lambda c, here: here)))
+
+
+def wave():
+	"""Over a section's rows, down to the page's end: black that slides off them, so that they come one after another. Kodi makes the rows of its own
+	settings from one template, so they can't each have their own time."""
+	top, soft = ROWS_Y + 90, 300  # it starts under the page's drawing
+	return include('L_Wave', visiting(FROM_HUB, control('group', *box(0, top), anim('WindowOpen', effect('slide', '0,0', '0,%d' % (SCREEN_H - top), str(GOING), tween='sine', easing='in'), condition=FROM_HUB),
+		image(0, 0, 1296, soft, 'lumen/grad_bottom.png'), image(0, soft, 1296, SCREEN_H - top - soft, 'lumen/white.png', 'FF000000'))))
+
+
+def light_goes():
+	"""The light between a poster and a tab or a row. L_LightIn4/5: a section's page, to its first tab; at0..: when it comes from the poster in that
+	place. L_LightOut: the first page, from where the section left it (LIGHT_AT), and there the poster's ring takes over. It is two pictures, as a
+	rounded one that is stretched has its corners stretched too: the poster's shape near the poster, the other's near the other."""
+	how = dict(tween='cubic', easing='out')
+	poster = lambda c: '%g,%d' % (CARD_X + 248 * c - 40, CARD_Y - PILLS_Y)
+	widest = max(len(items) for _, items in HUB)
+
+	def shape(w, h, own_w, own_h, texture, border, cond, out, *fades_):
+		"""A picture at the tabs' place that goes from w0, h0 to w1, h1 in all, own_w and own_h being its own."""
+		(w0, h0), (w1, h1) = ((w, h), (CARD_W, CARD_H)) if out else ((CARD_W, CARD_H), (w, h))
+		scale = lambda x, y: '%.2f,%.2f' % (100 * x / own_w, 100 * y / own_h)
+		return image(40, PILLS_Y, own_w, own_h, 'lumen/' + texture, 'lumen_focus', border, cond,
+		             anim('WindowOpen', effect('zoom', scale(w0, h0), scale(w1, h1), FLIGHT, center='40,%d' % PILLS_Y, **how), *fades_, condition=FROM_SECTION if out else FROM_HUB))
+	as_poster = lambda w, h, *more: shape(w, h, CARD_W, CARD_H, 'mask_poster.png', None, *more)
+	out = [include('L_LightIn%d' % places, visiting(FROM_HUB, control('group',
+			*[anim('WindowOpen', effect('slide', poster(c), '0,0', FLIGHT, **how), condition='%s + [$PARAM[at%d]]' % (FROM_HUB, c)) for c in range(widest)],
+			as_poster(w, PILL_H, None, False, effect('fade', '0', '100', '110'), effect('fade', '100', '0', '40', delay='120')),
+			shape(w, PILL_H, w, PILL_H, 'pill.png', '32', None, False, effect('fade', '0', '100', '50', delay='75')))),
+		params={'at%d' % c: 'false' for c in range(widest)}) for places, w in TAB_PLACES.items()]
+	was = 'Window(Home).Property(%s)' % LIGHT_AT
+	from_place = lambda c: ' | '.join('[%s]' % when for n in range(len(HUB)) for p, when in sections_of(n, 'Window.Previous') if p == c)
+	starts = [('tab%d.%d' % (places, k), k * w, 0) for places, w in TAB_PLACES.items() for k in range(1, places)] + [('row.%d' % n, 0, ROWS_Y - PILLS_Y + n * SETTINGS_ROW) for n in range(ROWS_SEEN)]
+	looks = [('tab%d.' % places, w, PILL_H, 'pill.png') for places, w in TAB_PLACES.items()] + [('row.', ROWS_W, ROW, 'list_pill.png')]
+	of = lambda name: 'String.StartsWith(%s,%s)' % (was, name)
+	out.append(include('L_LightOut', control('group',
+		*[anim('WindowOpen', effect('slide', '0,0', poster(c), FLIGHT, **how), condition=from_place(c)) for c in range(widest)],
+		control('group', *[anim('WindowOpen', effect('slide', '%d,%d' % (x, y), '0,0', FLIGHT, **how), condition='String.IsEqual(%s,%s)' % (was, name)) for name, x, y in starts],
+			# fainter as it grows, or it would be a white flash
+			*[control('group', anim('WindowOpen', effect('fade', '100', '0', '170' if name == 'row.' else '190'), condition=FROM_SECTION),
+				as_poster(w, h, of(name), True, effect('fade', '0', '100', '40', delay='30')), shape(w, h, w, h, texture, '32', of(name), True, effect('fade', '100', '0', '40', delay='60'))) for name, w, h, texture in looks]))))
+	return out
+
+
+def light_left(of, lit, wide=False, rows=None, also=None):
+	"""A section's page writes where its light is as it closes (LIGHT_AT). As tab_line: of, lit, wide, rows."""
+	put_ = lambda name, when: E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, name), condition=' + '.join('[%s]' % c for c in (when, also) if c))
+	out = section_page()
+	for places, on in ([(4, None)] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)]):
+		out += [put_('tab%d.%d' % (places, k), '[%s] + Container(%s).Position(%d)' % (lit, of, k) + (' + ' + on if on else '')) for k in range(places)]
+	if rows:
+		has, reached = rows
+		out += [put_('row.%d' % n, '[%s]' % has + (' + [%s]' % reached(n) if n else '') + (' + ![%s]' % reached(n + 1) if n + 1 < ROWS_SEEN else '')) for n in range(ROWS_SEEN)]
+	return out
+
+
+def section_page():
+	"""What every section's page does for these."""
+	return [E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT)]
+
+
+def over_rows(line):
+	"""A tab_line in two: the part that is under the rows, and the one over them: the poster's light on its way, and the names."""
+	n = next(n for n, e in enumerate(line) if getattr(e, 'flies', False))
+	return line[:n], line[n:]
+
+
+def left_vars():
+	"""L_HereValue, L_HereAbout: what the first page says of the section that is open."""
+	every = [(of_section('Window.IsActive', window.split(',')[0], key, at), key, about) for _, items in HUB for key, _, window, at, about, _ in items]
+	return [E('variable', *[E('value', '$VAR[L_HubValue_%s]' % key, condition=when) for when, key, _ in every], name='L_HereValue'),
+	        E('variable', *[E('value', '$LOCALIZE[%d]' % about, condition=when) for when, _, about in every], name='L_HereAbout')]
+
+
+def leaves(n):
+	return use_if('!' + LITE, 'L_Leaves%d' % (n + 1))
 
 
 def aside(before, after, x=0, y=0, delay=60):
@@ -374,6 +540,11 @@ def hub_includes():
 	        # passes goes dark from as bright as it got, instead of lighting up as it is left
 	        include('L_HubPosterOn', control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Property(on)]', diffuse='lumen/mask_poster.png'), *shows('Control.HasFocus($PARAM[id])', 0, 240, 150),
 	                                         anim('Focus', effect('fade', '0', '100', '240', delay='60')), anim('Unfocus', effect('fade', '100', '0', '180')))),
+	        *left_vars(), *[left_behind(n) for n in range(len(HUB))], wave(), *light_goes(),
+	        # the first page, back from a section: its row closes around the poster that was opened. Not from Kodi's 'Configure skin', which leads there
+	        # through Lumen's own settings without any of them opened
+	        include('L_Closes', *[visiting(came(n), control('group', vis('Control.HasFocus(%d)' % id), *parting(n, 'Window.Previous', FROM_SECTION, lambda c, _: 'Container(%d).Position(%d)' % (id, c), back=True)))
+		        for n, id in enumerate(ids)], visiting(' | '.join(came(n) for n in range(len(ids))), use('L_LightOut'))),
 	        *LIGHTS.values()]
 
 
@@ -401,6 +572,10 @@ def settings_hub():
 			                 vis(cond)))
 
 		lit = '$VAR[L_HubPoster%d]' % (n + 1)
+		# back from a section: its row is drawn by L_Closes until the posters are in place; the next one rises
+		from_here = came(n)
+		back = [on_opening('[%s] + !%s' % (from_here, LITE), effect('fade', '0', '100', '1', delay=str(COMING - 1))),
+		        on_opening('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200', delay='80'), effect('slide', '0,60', '0,0', '320', delay='80', tween='cubic', easing='out'))]
 
 		def poster(on):  # placed as Home's posters: Includes_Lumen.xml L_PosterLayouts
 			return [control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Icon]', diffuse='lumen/mask_poster.png', colordiffuse=lit if on else OTHERS)),
@@ -409,22 +584,24 @@ def settings_hub():
 		up, down = ids[max(0, n - 1)], ids[min(len(ids) - 1, n + 1)]
 		rows_.append(control('group', E('height', HUB_ROW + HUB_PEEK),
 			*(moves('fade', '0', focus_in(ids[n + 1:]), time='150', tween=None) if ids[n + 1:] else ()),
-			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name),
-			control('list', *box(20, 40, 1900, 370), E('orientation', 'horizontal'), use('L_Scroll', time='200'),
+			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name, None, None, anim('WindowOpen', effect('fade', '0', '100', '200'), condition='[%s] + !%s' % (FROM_SECTION, LITE))),
+			control('list', *box(20, 40, 1900, 370), *back, E('orientation', 'horizontal'), use('L_Scroll', time='200'),
 			        E('onup', up), E('ondown', down), E('itemlayout', *poster(False), width=248, height=370),
 			        E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'), *poster(True),
 			                                   use('L_CardSettle', id=str(ids[n]), w='220', h='330', mask='mask_poster.png', dark=DARKER)), width=248, height=370),
 			        E('content', *content), id=ids[n])))
 	scroll = lambda time, on: E('include', E('param', name='time', value=time), content='L_ScrollTime', condition=on)  # at once in Lite, as the fades
 	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'),
-	         E('onload', 'ClearProperty(%s,home)' % POSTER), page_opens(FROM_SECTION),
+	         E('onload', 'ClearProperty(%s,home)' % POSTER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS), page_opens(FROM_SECTION),
 	         E('controls', *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
 	           # as Home's pages (tools/build_home.py): exactly one row and the peek high, and each row the peek higher than its place, so
 	           # Kodi's own scrolling puts the focused row in the same place, as fast up as down (a Conditional slide starts slowly on its way back)
-	           *arrives(FROM_SECTION, control('grouplist', *box(0, HUB_TOP, SCREEN_W, HUB_ROW + HUB_PEEK), E('itemgap', -HUB_PEEK), E('orientation', 'vertical'),
-	                                          scroll('250', '!' + LITE), scroll('1', LITE), *rows_, id=9000),
-	                    use('L_GlidePosters', top=str(HUB_TOP + 40), shown=focus_in(ids)))))
+	           control('grouplist', *box(0, HUB_TOP, SCREEN_W, HUB_ROW + HUB_PEEK), E('itemgap', -HUB_PEEK), E('orientation', 'vertical'),
+	                   scroll('250', '!' + LITE), scroll('1', LITE), *rows_, id=9000),
+	           use_if('!' + LITE, 'L_Closes'),
+	           control('group', anim('WindowOpen', effect('fade', '0', '100', '120', delay='140'), condition='[%s] + !%s' % (FROM_SECTION, LITE)),
+	                   use('L_GlidePosters', top=str(HUB_TOP + 40), shown=focus_in(ids)))))
 
 
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
@@ -451,6 +628,7 @@ def tab_includes():
 	while the names slide (GUIControlGroupList.cpp Process)."""
 	at = lambda n: 'Container($PARAM[of]).Position(%d)' % n
 	count = 'Container($PARAM[of]).NumItems'
+	lands = anim('WindowOpen', effect('fade', '100', '100', '1', delay=FLIGHT), condition='[$PARAM[lands]] + !' + LITE)  # after the poster's light has come (L_LightIn)
 	pill_ = lambda w, colour, *more: control('image', E('width', w), E('height', PILL_H), E('texture', 'lumen/pill.png', border='32', colordiffuse=colour), *more)
 
 	def glide(places, time):
@@ -466,9 +644,9 @@ def tab_includes():
 			                   for lite, on in (('', '!' + LITE), ('Lite', LITE))],
 			        # the grey one under the light, until that has come back from the rows
 			        pill_(w, 'FF55555C', vis('![$PARAM[lit]]'), E('include', 'L_TabStays', condition='$PARAM[travels] + !' + LITE)),
-			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE))))
+			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE), lands)))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
-	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels')]
+	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels', 'lands')]
 
 	def travel_(places):
 		"""The light on its way between a tab and a row, as wide as either: its corners, which only slide, and what is between them, which
@@ -494,7 +672,7 @@ def tab_includes():
 	                                    E('include', *of, content='L_TabBar5', condition='!$PARAM[wide] + ' + ENGLISH),
 	                                    E('include', *of, content='L_TabBar4', condition='$PARAM[wide] | !' + ENGLISH),
 	                                    arrow(-40, 'left', 'HasPrevious'), arrow(ROWS_W + 2, 'right', 'HasNext')),
-	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false', 'travels': 'false'}),
+	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false', 'travels': 'false', 'lands': 'false'}),
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
@@ -507,8 +685,8 @@ def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
 	               E('textoffsetx', 5), E('include', 'L_InkLeft', condition='!' + LITE), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
 
 
-def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None):
-	"""The tabs and their bar. lit: a condition, while the focus is in them, not in the rows. held: one for the pill to leave the first tab at all.
+def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, row=None):
+	"""The tabs and their bar. row: the first page's row that this page's posters are in: the light comes from there (light_goes). lit: a condition, while the focus is in them, not in the rows. held: one for the pill to leave the first tab at all.
 	left: what down does, when it isn't just going to a control (down). rows: when what is under them is rows that light up, (a condition,
 	while they have the focus; a function that gives one for 'the n-th in sight, from 0, or a later one, has the light'): the light then goes from the tab
 	to the row and back, as if it were one."""
@@ -518,7 +696,12 @@ def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None):
 		has, reached = rows
 		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)})
 		travel += [far_clocks('8', lit), far_clocks('0', '![%s]' % lit)] + [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
-	return [use('L_TabBar', of=str(id), lit=lit, **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {})), *travel,
+	if row is not None:
+		come = [use_if('!%s + %s' % (LITE, on), 'L_LightIn%d' % places, **{'at%d' % c: when for c, when in sections_of(row, 'Window.IsActive')}) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
+		for e in come:
+			e.flies = True
+		travel += come
+	return [use('L_TabBar', of=str(id), lit=lit, **({'lands': FROM_HUB} if row is not None else {}), **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {})), *travel,
 	        control('grouplist', *box(40, PILLS_Y, ROWS_W, PILL_H), E('orientation', 'horizontal'), E('itemgap', 0),
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
 
@@ -573,16 +756,17 @@ def settings_category():
 	categories (template button 10), grouplist 5 the settings (templates 7-15), 6 description, 20 the settings level
 	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the categories in a line as its
 	seasons, and the settings under them; beside those, the section's drawing and the focused setting's help."""
-	return E('window', page_opens(FROM_HUB),
+	bar, names = over_rows(tab_line(3, 5, IN_TABS, rows=KODI_ROWS, row=1))
+	return E('window', *light_left(3, IN_TABS, rows=KODI_ROWS), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightCategory', [(art, 'Window.IsActive(%s)' % window) for window, art in SECTIONS.items()]),
 	           *art_above('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
 	           help_beside(id=6, lines=13),
-	           *tab_line(3, 5, IN_TABS, rows=KODI_ROWS),
+	           *bar), *arrives(FROM_HUB,
 	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
-	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS),
+	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), spread=True), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *names,
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
-	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))),
+	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))), leaves(1),
 	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
 	           # button at half alpha, but selects a toggle button's (CGUIDialogSettingsBase::DoProcess)
 	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)))
@@ -685,14 +869,14 @@ def settings_profile():
 	                 control('radiobutton', use('L_SettingToggle', width=str(ROWS_W), switchx=str(ROWS_W - 36 - 72)), E('label', '$LOCALIZE[31117]'), id=4),
 	                 control('button', use('L_SettingRow', width=str(ROWS_W)), E('label', '$LOCALIZE[31118]'), E('label2', '$INFO[System.ProfileAutoLogin]'),
 	                         vis('!System.HasLoginScreen + Integer.IsGreater(System.ProfileCount,1)'), id=5), id=9000)
-	return E('window', E('defaultcontrol', 2, always='true'), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 2, always='true'), *section_page(), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightProfiles', [('profiles', None)]), *art_above('lumen/settings/profiles_art.png'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]  /  $LOCALIZE[13200]'), CLOCK, *arrives(FROM_HUB,
 	           hero('%s + !%s' % (on % 2, new), '$INFO[Container(2).ListItem.Label]', '$VAR[L_ProfileNow]$VAR[L_ProfileLock]', '$VAR[L_ProfileAbout]'),
 	           hero('%s + %s' % (on % 2, new), '$LOCALIZE[31119]', None, '$LOCALIZE[31126]'),
 	           hero(on % 4, '$LOCALIZE[31117]', '$VAR[L_AsksWho]', '$LOCALIZE[31127]'),
 	           hero(on % 5, '$LOCALIZE[31118]', '$INFO[System.ProfileAutoLogin]', '$LOCALIZE[31128]'),
-	           label(40, 420, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31115]'), people, ring, starts)),
+	           label(40, 420, 900, 40, 'L_Header', 'lumen_text', '$LOCALIZE[31115]'), people, ring, starts), leaves(2)),
 	         type='window')
 
 
@@ -781,10 +965,10 @@ def file_manager():
 			arrow.append(control('group', *box(middle - disc // 2, centre - disc // 2, disc, disc), vis('Control.HasFocus(%d) + %s%s' % (lst, cond, AT_ROOT % to)),
 			                     image(0, 0, disc, disc, 'lumen/disc.png', LIT if lit else UNLIT), image(20, 20, 44, 44, 'lumen/spin_%s.png' % way, INK if lit else '80FFFFFF')))
 	line = lambda y, h: image(middle - 1, y, 2, h, 'lumen/white.png', '24FFFFFF')
-	return E('window', E('defaultcontrol', 20), E('onload', 'NotifyAll(plugin.video.lumen,page_files)'), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 20), E('onload', 'NotifyAll(plugin.video.lumen,page_files)'), *section_page(), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightFiles', [('files', None)]), *art_above('lumen/settings/files_art.png'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title('$LOCALIZE[744]'), *arrives(FROM_HUB, *cols,
-	           line(HEAD, centre - disc // 2 - 10 - HEAD), line(centre + disc // 2 + 10, TOP + N * R - 4 - (centre + disc // 2 + 10)), *arrow)))
+	           line(HEAD, centre - disc // 2 - 10 - HEAD), line(centre + disc // 2 + 10, TOP + N * R - 4 - (centre + disc // 2 + 10)), *arrow), leaves(2)))
 
 
 def file_manager_vars():
@@ -889,16 +1073,16 @@ def settings_system_info():
 	                  E('orientation', 'vertical'), E('showonepage', 'false'), E('onup', 9000), E('onleft', 9000), id=60))]
 	thanks = control('group', *box(40, ROWS_Y + 16, ROWS_W, 400), label(0, 0, ROWS_W, 64, 'L_PageTitle', 'lumen_text', '$LOCALIZE[12398]'),
 	                 control('textbox', *box(0, 84, 1000, plot(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$LOCALIZE[12397]')), id=102)
-	return E('window', E('defaultcontrol', 95, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,system_values)'), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 95, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,system_values)'), *light_left(9000, '!' + on % 60), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightSysinfo', [('sysinfo', None)]), *art_above('lumen/settings/sysinfo_art.png'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$VAR[L_SysCrumbs]'), CLOCK, *arrives(FROM_HUB,
 	           label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$VAR[L_SysTitle]'),
 	           control('textbox', *box(BESIDE_X, HELP_Y, BESIDE_W, plot(4)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	                   E('label', '[COLOR CCFFFFFF]$VAR[L_SysLine][/COLOR]$INFO[%s,[CR]]' % SYS % 'says')),
-	           *tab_line(9000, 60, '!' + on % 60, *tabs),
+	           *tab_line(9000, 60, '!' + on % 60, *tabs, row=2),
 	           # Kodi's lines, for line(). Not shown, instead of off the screen: the memory left changes in every frame, and each would be drawn
-	           control('group', vis('false'), *[label(0, 0, 100, 40, 'L_Small', 'lumen_text', None, n) for n in range(2, 14)]),
-	           moons, summary, storage, network, video, hardware, tv, as_kodi, *policy, thanks)))
+	           control('group', vis('false'), *[label(0, 0, 100, 40, 'L_Small', 'lumen_text', None, n) for n in range(2, 14)])),
+	           *arrives(FROM_HUB, moons, after=50), *arrives(FROM_HUB, summary, after=120), *arrives(FROM_HUB, storage, network, video, hardware, tv, as_kodi, *policy, thanks), leaves(2)))
 
 
 def usage(x, y, w, info):
@@ -987,7 +1171,7 @@ def event_log():
 	                 E('itemlayout', *row(False), height=R, width=W),
 	                 E('focusedlayout', pill(X, 0, W - X, R - 4, 'lumen_focus', has), pill(X, 0, W - X, R - 4, 'lumen_soft', '!' + has),
 	                   control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=50)
-	return E('window', E('defaultcontrol', 50, always='true'), E('views', '50'), E('onload', 'NotifyAll(plugin.video.lumen,page_events)'), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 50, always='true'), E('views', '50'), E('onload', 'NotifyAll(plugin.video.lumen,page_events)'), *section_page(), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightEvents', [('eventlog', None)]),
 	           control('group', under_page('addoninformation'), *art_above('lumen/settings/eventlog_art.png'),
 	             *arrives(FROM_HUB, control('group', vis(some), *beside_one(lambda *at: addon_icon(*at, '50'), ('L_Meta', 'CCFFFFFF', '$VAR[L_EventLevel]'), ('L_Meta', 'lumen_text_dim', '$INFO[%s.Label2]' % one),
@@ -999,7 +1183,8 @@ def event_log():
 	             *arrives(FROM_HUB, pill_line(9000, 50, round_pill(21), round_pill(9602, '$LOCALIZE[14120]', vis('Control.IsEnabled(22)'), E('selected', 'String.Contains(Control.GetLabel(22),*)'),
 	                                                            E('onclick', 'SendClick(22)'), on=True), round_pill(9603, '$VAR[L_EventOrder]', E('onclick', 'Container.SetSortDirection')), round_pill(20, '$LOCALIZE[192]'))),
 	             control('group', E('left', SCREEN_W), control('radiobutton', *box(0, 0, 100, 64), E('font', 'L_Menu'), id=22)),
-	             *arrives(FROM_HUB, events, use('L_ScrollBar', of='50', left='1300', top=str(ROWS_Y + 4), height=str(N * R - 12))))))
+	             # in a group: the light on the rows is put next to the list, and comes with it
+	             *arrives(FROM_HUB, control('group', events), use('L_ScrollBar', of='50', left='1300', top=str(ROWS_Y + 4), height=str(N * R - 12))), use_if('!' + LITE, 'L_Wave')), leaves(2)))
 
 
 def event_vars():
@@ -1203,11 +1388,11 @@ def addon_browser():
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)
 	# down from any of them: to the first, as what is under them is its, and from there to the wall. All in one frame, in which Kodi doesn't count the
 	# first one's place (Container.Position keeps the one that was left): so the pill is held while the first is the one the line would go back to
-	*bar, names = tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)'), lit=on % 9501),
+	bar, (*light_, names) = over_rows(tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)'), lit=on % 9501),
 	                 # one that comes and goes is looked for where it can be in Kodi's list
 	                 *[folder(ADDON_TABS + n, name, opens(path), there=['String.StartsWith(Container(51).ListItemAbsolute(%d).FolderPath,addons://%s)' % (at, path) for at in places])
 	                   for n, (path, name, _, places) in enumerate(ADDON_FOLDERS, 1)], folder(9, 31110),
-	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % id) for id in (ADDON_TABS, 9501)])
+	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % id) for id in (ADDON_TABS, 9501)], row=2))
 	# the animation does nothing, but without one Kodi doesn't run an <onfocus>
 	folders = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), vis(AT_FIRST), E('onfocus', 'SetFocus(%d)' % ADDON_LINE), anim('Focus', effect('fade', '100', '100', '1')),
 	                  E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), id=51)
@@ -1240,9 +1425,9 @@ def addon_browser():
 		use('L_ScrollBar', of='50', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 		label(40, ROWS_Y, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center', vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')), id=9502)
 	# Kodi's two views are beside the groups, not in them: it asks each for its own condition only, to tell which is on (GUIViewControl.cpp)
-	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('views', '50,51'), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightAddons', [('addons', None)]),
-	           control('group', E('defaultcontrol', ADDON_LINE), under_page('addoninformation', 'addonsettings'), *art_above('lumen/settings/addons_art.png'), head, *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), *bar), names, folders, addons, inside), CLOCK, id=9599)))
+	           control('group', E('defaultcontrol', ADDON_LINE), under_page('addoninformation', 'addonsettings'), *art_above('lumen/settings/addons_art.png'), head, *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), *bar), folders, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, names), CLOCK, id=9599), leaves(2)))
 
 
 # --- DialogAddonInfo.xml -------------------------------------------------------------------------------------------------
