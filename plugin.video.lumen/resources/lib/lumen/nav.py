@@ -30,14 +30,14 @@ DEPTH = 40  # frames kept: a long walk forgets its oldest pages
 # scores). A property missing here would show the last title's value after Back.
 FIELDS = {
 	'movie': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'runtime', 'path',
-	          'percent', 'verb', 'tagline', 'scores', 'director', 'writer', 'cert', 'watched', 'inlist', 'loaded',
+	          'percent', 'verb', 'tagline', 'scores', 'director', 'writer', 'cert', 'watched', 'inlist', 'loaded', 'rev',
 	          'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error', 'subs_state', 'subs_label', 'local',
 	          'more_similar', 'more_director', 'more_genre'),
 	'show': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'season', 'season_btn',
 	         'focus_index', 'inlist', 'scores', 'loaded', 'rev', 'seasons', 'next_label', 'next_path', 'next_own', 'air_head',
 	         'air_text', 'eps_id', 'eps_season', 'dl_total', 'dl_state', 'dl_label'),
 	'ep': ('key', 'path', 'code', 'title', 'plot', 'verb', 'season', 'number', 'from_show', 'still', 'spoiler', 'plot_full', 'still_full', 'aired', 'runtime',
-	       'rating', 'director', 'writer', 'watched', 'loaded', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
+	       'rating', 'director', 'writer', 'watched', 'loaded', 'rev', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
 	       'subs_state', 'subs_label', 'local'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
 	'list': ('title', 'query'),

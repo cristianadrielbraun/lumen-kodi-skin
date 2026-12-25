@@ -20,7 +20,7 @@ the person page, Custom_1157).
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverEpisode]" /></include>
-		<include>L_ShadedPage</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpBase</include><include>L_ShadedPage</include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
@@ -34,12 +34,14 @@ the person page, Custom_1157).
 			<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.ep.still)]" /></include>
 		</control>
 
+		<include condition="!Skin.HasSetting(lumen_lite)">L_EpGrows</include>  <!-- from the show's page: the still of the episode's card -->
 		<control type="group">
 			<left>40</left>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpTop</include>
 			<!-- Show logo, or the show title as text -->
 			<control type="image">
 				<top>70</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpLogo</include>
 				<width>560</width>
 				<height>170</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
@@ -47,6 +49,7 @@ the person page, Custom_1157).
 			</control>
 			<control type="textbox">
 				<top>100</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpName</include>
 				<width>1000</width>
 				<height>140</height>
 				<aligny>bottom</aligny>
@@ -57,6 +60,7 @@ the person page, Custom_1157).
 			<!-- S3 · E16  Episode title -->
 			<control type="label">
 				<top>262</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpHead</include>
 				<width>1400</width>
 				<height>50</height>
 				<font>L_Header</font>
@@ -66,6 +70,7 @@ the person page, Custom_1157).
 			<!-- Details line, then a "Watched" tag when POV has it as watched -->
 			<control type="grouplist">
 				<top>322</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpMeta</include>
 				<width>1700</width>
 				<height>36</height>
 				<orientation>horizontal</orientation>
@@ -98,6 +103,7 @@ the person page, Custom_1157).
 				</control>
 			</control>
 			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.plot))</visible>
 				<include>L_FadeVisible</include>
 				<include content="L_PlotText"><param name="top" value="372" /><param name="lines" value="124" /><param name="height" value="135" /><param name="plot" value="$INFO[Window(Home).Property(lumen.ep.plot)]" /><param name="scrolled" value="$VAR[L_EpPlotScrolled]" /><param name="rest" value="$EXP[L_RestEpisode]" /></include>
@@ -113,6 +119,7 @@ the person page, Custom_1157).
 			</control>
 			<!-- Show anyway: this time only (movie.py keeps the hidden plot and still in lumen.ep.plot_full / still_full) -->
 			<control type="button" id="1188">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1188" /></include>
 				<top>428</top>
 				<width>auto</width>
 				<height>52</height>
@@ -131,14 +138,18 @@ the person page, Custom_1157).
 				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.ep.still_full))">SetProperty(lumen.ep.still,$ESCINFO[Window(Home).Property(lumen.ep.still_full)],home)</onclick>
 				<onclick>ClearProperty(lumen.ep.spoiler,home)</onclick>
 			</control>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="464" /><param name="width" value="560" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="380" /><param name="width" value="880" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="422" /><param name="width" value="840" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="464" /><param name="width" value="560" /><param name="height" value="22" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.ep.plot)) + String.IsEmpty(Window(Home).Property(lumen.ep.spoiler)) + !$EXP[L_EpLoaded]" /></include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+			</control>
 			<!-- Credits -->
 			<control type="label">
 				<top>522</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
 				<width>1300</width>
 				<height>36</height>
 				<font>L_Meta</font>
@@ -161,6 +172,7 @@ the person page, Custom_1157).
 			<onup>1188</onup>  <!-- Show anyway, when Hide episode spoilers hid this episode -->
 			<ondown>1192</ondown>
 			<control type="button" id="1190">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlay</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1190" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$VAR[L_EpVerb]$INFO[Window(Home).Property(lumen.ep.code), ,]</label>
@@ -179,6 +191,7 @@ the person page, Custom_1157).
 			</control>
 			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1198" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$LOCALIZE[31825]</label>
@@ -195,6 +208,7 @@ the person page, Custom_1157).
 				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
 			</control>
 			<control type="button" id="1193">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton2</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1193" /></include>
 					<width>auto</width>
 					<height>64</height>
 					<label>$VAR[L_EpisodeWatchedLabel]</label>
@@ -208,6 +222,7 @@ the person page, Custom_1157).
 					<onclick>$VAR[L_Run]action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				</control>
 			<control type="button" id="1194">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1194" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$VAR[L_EpisodeDownload]</label>
@@ -223,6 +238,7 @@ the person page, Custom_1157).
 				<onclick condition="!$EXP[L_EpDownloading]">$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 			</control>
 			<control type="button" id="1196">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1196" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$LOCALIZE[31827]</label>
@@ -237,6 +253,7 @@ the person page, Custom_1157).
 				<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
 			</control>
 			<control type="button" id="1197">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1197" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$LOCALIZE[31828]</label>
@@ -252,6 +269,7 @@ the person page, Custom_1157).
 			</control>
 
 			<control type="button" id="1191">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1191" /></include>
 				<width>auto</width>
 				<height>64</height>
 				<label>$LOCALIZE[31830]</label>
@@ -309,7 +327,7 @@ the person page, Custom_1157).
 		<control type="label">
 			<left>40</left>
 			<top>690</top>
-			<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_EpLower</include>
 			<width>600</width>
 			<height>40</height>
 			<font>L_Menu</font>
@@ -317,9 +335,9 @@ the person page, Custom_1157).
 			<label>$LOCALIZE[31829]</label>
 			<visible>!$EXP[L_EpLoaded] | Integer.IsGreater(Container(1192).NumItems,0) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
 		</control>
-		<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpLower</include><include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include></control>
 		<control type="list" id="1192">
-			<include condition="!Skin.HasSetting(lumen_lite)">L_EpCast</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_EpCast</include><include condition="!Skin.HasSetting(lumen_lite)">L_EpLower</include><include condition="!Skin.HasSetting(lumen_lite)">L_EpCastLeft</include>
 			<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpLoaded]" /></include>
 			<left>20</left>
 			<top>716</top>
@@ -337,7 +355,7 @@ the person page, Custom_1157).
 			<include content="L_PersonOpen" condition="Skin.HasSetting(lumen_lite)"><param name="id" value="1192" /><param name="dialog" value="true" /></include>
 			<onclick condition="!Container(1192).ListItem.Property(person)">SetFocus(1190)</onclick>
 			<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include>
-			<content target="videos">$VAR[L_Call]action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
+			<content target="videos">$VAR[L_Call]action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.ep.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 		</control>
 		<control type="button" id="1187"><width>1</width><height>1</height><texturefocus /><texturenofocus /><include condition="!Skin.HasSetting(lumen_lite)">L_EpLeaves</include></control>  <!-- no looks: it keeps what is on this page for a person's, and opens theirs -->
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpCastRing</include><include content="L_GlidePeople"><param name="shown" value="[Control.HasFocus(1192) | Control.HasFocus(1187)] + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include></control>

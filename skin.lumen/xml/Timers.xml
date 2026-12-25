@@ -72,6 +72,7 @@
 		<onstart>SetProperty(lumen.movie.watched,$ESCINFO[Window(Home).Property(lumen.next.watched)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.inlist,$ESCINFO[Window(Home).Property(lumen.next.inlist)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.loaded,$ESCINFO[Window(Home).Property(lumen.next.loaded)],home)</onstart>
+		<onstart>SetProperty(lumen.movie.rev,$ESCINFO[Window(Home).Property(lumen.next.rev)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.dl_state,$ESCINFO[Window(Home).Property(lumen.next.dl_state)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.dl_label,$ESCINFO[Window(Home).Property(lumen.next.dl_label)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.dl_path,$ESCINFO[Window(Home).Property(lumen.next.dl_path)],home)</onstart>

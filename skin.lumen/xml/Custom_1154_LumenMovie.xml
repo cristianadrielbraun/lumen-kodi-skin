@@ -371,7 +371,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<include content="L_PersonOpen"><param name="id" value="1181" /></include>
 				<onclick condition="!Container(1181).ListItem.Property(person)">SetFocus(1180)</onclick>
 				<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
-				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
+				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.movie.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 			</control>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvCastRing</include><include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include></control>
 			</control>

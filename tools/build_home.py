@@ -286,7 +286,7 @@ def build():
 	w('\t\t<control type="group">' + moves('L_HomePicture'))
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
-	w('\t\t' + inc('L_PageArt') + inc('L_ListArtBack'))
+	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack'))
 	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
 	w('\t\t</control>')
@@ -381,7 +381,7 @@ def build():
 
 	x.extend(lite_snap(top_bar(moves)))
 	w('\t\t' + inc('L_Sunk'))
-	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft'))
+	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft') + inc('L_SomeoneLeft'))
 	w('\t\t</control>')
 	w('\t</controls>')
 	w('</window>')

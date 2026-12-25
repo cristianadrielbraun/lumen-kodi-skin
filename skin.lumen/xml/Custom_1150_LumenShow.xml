@@ -18,12 +18,12 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control><include condition="!Skin.HasSetting(lumen_lite)">L_ShShrinks</include>
 
 		<!-- Show details (while not browsing episodes) -->
 		<control type="group">
 			<left>40</left>
-			<visible>!Control.HasFocus(1152)</visible>
+			<visible>!$EXP[L_TripOnEpisode]</visible>
 			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<!-- Translated title below (original titles on): under the logo, which gets 40 px less height -->
 			<control type="image">
@@ -103,9 +103,10 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<!-- Episode details (while browsing episodes) -->
 		<control type="group">
 			<left>40</left>
-			<visible>Control.HasFocus(1152)</visible>
+			<visible>$EXP[L_TripOnEpisode]</visible>
 			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpLogo</include>  <!-- these: an episode's page over this one, tools/build_info_moves.py -->
 				<top>90</top>
 				<width>420</width>
 				<height>130</height>
@@ -114,6 +115,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<control type="label">
 				<top>170</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpName</include>
 				<width>1000</width>
 				<height>50</height>
 				<font>L_Header</font>
@@ -122,6 +124,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<control type="label">
 				<top>250</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpHead</include>
 				<width>1300</width>
 				<height>60</height>
 				<font>L_Search</font>
@@ -129,13 +132,17 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<control type="label">
 				<top>332</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpMeta</include>
 				<width>1300</width>
 				<height>36</height>
 				<font>L_Meta</font>
 				<textcolor>CCFFFFFF</textcolor>
 				<label>$VAR[L_EpisodeState]$INFO[Container(1152).ListItem.Property(premiered),,  •  ]$INFO[Container(1152).ListItem.Property(mins),, $LOCALIZE[31810]  •  ]$INFO[Container(1152).ListItem.Property(rating),TMDb ,]</label>
 			</control>
-			<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$VAR[L_EpisodePlot]" /><param name="scrolled" value="$VAR[L_EpisodePlotScrolled]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpPlot</include>
+				<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$VAR[L_EpisodePlot]" /><param name="scrolled" value="$VAR[L_EpisodePlotScrolled]" /></include>
+			</control>
 		</control>
 
 		<control type="group" id="1169">  <!-- the page's controls: L_NavBack's sink -->
@@ -2310,7 +2317,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<!-- Episodes of the selected season -->
 			<control type="list" id="1152">
-			<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShList</include>
 				<include content="L_NavBack"><param name="sink" value="1169" /></include>
 				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpisodesLoaded]" /></include>
 				<left>20</left>
@@ -2334,6 +2341,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.director,home)</onclick>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
+				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">SetProperty(lumen.ep.rev,$INFO[System.Time(hh)]$INFO[System.Time(mm)]$INFO[System.Time(ss)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.path,$ESCINFO[Container(1152).ListItem.FileNameAndPath],home)</onclick>
 				<onclick>SetProperty(lumen.ep.local,$INFO[Container(1152).ListItem.Property(local)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Property(season)],home)</onclick>
@@ -2347,6 +2355,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick condition="Container(1152).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Resume,home)</onclick>
 				<onclick condition="!Container(1152).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Play,home)</onclick>
 				<onclick>SetProperty(lumen.ep.key,$INFO[Container(1152).ListItem.Property(tmdb_id)]_$INFO[Container(1152).ListItem.Property(season)]_$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpisode</include>
 				<onclick>ActivateWindow(1155)</onclick>
 				<itemlayout width="428" height="310">
 					<control type="group">
@@ -2370,12 +2379,13 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				</focusedlayout>
 				<content target="videos">$VAR[L_EpisodesPath]</content>
 			</control>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ShCards</include>
 			<control type="group">
-				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShRing</include>
 				<include content="L_GlideWide"><param name="top" value="710" /><param name="shown" value="Control.HasFocus(1152) + String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.show.season))" /></include>
 			</control>
 		</control>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_ShTrip</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ShTrip</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShLight</include>
 		</control>
 	</controls>
 </window>

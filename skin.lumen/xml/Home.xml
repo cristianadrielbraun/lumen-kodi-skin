@@ -24,7 +24,7 @@
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePicture</include>
 		<include>L_ShadedPage</include>
 		<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->
-		<include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtBack</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ElseArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtBack</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include content="L_Backdrop"><param name="art" value="$VAR[L_Hero_fanart]" /></include></control>
 		<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.page),search)</visible></control>
 		</control>
@@ -914,7 +914,7 @@
 			</control>
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_Sunk</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_SomeoneLeft</include>
 		</control>
 	</controls>
 </window>
