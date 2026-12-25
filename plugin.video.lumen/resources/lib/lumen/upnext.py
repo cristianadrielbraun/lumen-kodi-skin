@@ -230,12 +230,8 @@ class Watcher(threading.Thread):
 		total = where[1]
 		if total < MIN_LENGTH:
 			return
-		try:
-			imdb = self.player.getVideoInfoTag().getUniqueID('imdb')
-		except RuntimeError:
-			imdb = ''
 		from lumen import segments
-		found = segments.lookup(play['tmdb'], play['season'], play['episode'], imdb, log)
+		found = segments.lookup(play['tmdb'], play['season'], play['episode'], play.get('imdb') or '', log)
 		times = segments.usable(found, total)
 		log('S%dE%d of %s: %s (from %s)' % (play['season'], play['episode'], play['tmdb'], times or 'no times', found or 'nothing'))
 		nxt = None

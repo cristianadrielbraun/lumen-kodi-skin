@@ -202,10 +202,13 @@ class Player(xbmc.Player):
 			refresh.log('track popovers not started: %s' % e, xbmc.LOGWARNING)
 		try:
 			tag = self.getVideoInfoTag()
-			media, tmdb = tag.getMediaType(), tag.getUniqueID('tmdb')
-			if media in ('movie', 'episode') and tmdb:
-				self.play = {'media': media, 'tmdb': tmdb, 'season': tag.getSeason(), 'episode': tag.getEpisode(),
-				             'title': tag.getTitle() if media == 'episode' else '', 'percent': 0.0}
+			media = tag.getMediaType()
+			if media in ('movie', 'episode'):
+				from lumen import library
+				tmdb, imdb = library.ids(tag)
+				if tmdb:
+					self.play = {'media': media, 'tmdb': tmdb, 'imdb': imdb, 'season': tag.getSeason(), 'episode': tag.getEpisode(),
+					             'title': tag.getTitle() if media == 'episode' else '', 'percent': 0.0}
 		except RuntimeError:
 			pass
 		if self.play:
