@@ -33,7 +33,7 @@ The zips don't update themselves; the repository does.
 ## First setup
 
 - **Accounts:** a debrid service, such as Real-Debrid, signed in from POV's My Services. This is how POV finds and plays sources.
-- **MDBList: sign in** from Lumen settings > Home > MDBList account: scan the code with your phone, or enter it on mdblist.com. Being signed in to MDBList in POV is not enough: Lumen has its own sign-in. Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account, and what you watch is kept there. Until you sign in, the home page says so, and only the rows that need TMDb alone show: Top 10, Under 100 Minutes and Browse by Genre.
+- **MDBList: sign in** from Lumen settings > Home > MDBList account: scan the code with your phone, or enter it on mdblist.com. Being signed in to MDBList in POV is not enough: Lumen has its own sign-in. Most of Lumen's rows, plus Continue Watching and My List, come from your MDBList account, and what you watch is kept there. Until you sign in, the home page says so, and only the rows that need no account show: Top 10, Under 100 Minutes, Browse by Genre, and those of your own files if you add them.
 - **TMDb (titles, plots, pictures): nothing to do.** Lumen uses POV's shared TMDb key. Your own free key (themoviedb.org > Settings > API) is optional, in Lumen settings > General > Metadata > TMDb key, for when the shared one is busy or stops working.
 - **Subtitles online:** OpenSubtitles works with no account. For more results, add your SubDL and Subsource API keys (free, from each site's account page) in Lumen settings > Subtitles > Subtitle sites.
   - Your OpenSubtitles account (free) raises how many subtitles you can download a day: enter it in the same place.
@@ -61,6 +61,13 @@ To uninstall cleanly:
 1. Sign out of MDBList in Lumen settings > Home, then switch to another skin, and wait about 10 seconds.
 2. Uninstall the skin, then the Lumen add-on.
 3. Reinstall POV if you want its original code back.
+
+## Your own files
+
+What you have in Kodi's library plays from your disk. On a film's, a show's or an episode's page, on the cards and in Up Next, Play plays your file, and **Search online** looks for sources as usual.
+- **Rows for the home page:** New in Your Library, Not Watched in Your Library and Your Library, for films and for shows. Add them from Manage rows > Add a list > Your library. They need no MDBList account.
+- **Watched marks:** what you mark in Lumen is marked in Kodi's library too. Not Watched in Your Library also leaves out what Kodi has as watched.
+- **Which titles count:** those Kodi's scan gave a TMDb, IMDb or TVDB number. Streams that add-ons put in the library (`.strm` files) don't.
 
 ## Downloads
 

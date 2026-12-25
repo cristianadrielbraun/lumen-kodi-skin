@@ -142,7 +142,7 @@ class Fetcher:
 		self.tmdb_token = tmdb_token
 		self.meta = meta_cache  # metadb.Meta, or a dict: 'movie:123' -> {'t': fetched_at, 'd': {...}}
 		self.log = log
-		self.more = {}  # list id -> True when MDBList had more titles than we fetched
+		self.more = {}  # list id (or a library row's key) -> True when there were more titles than the row holds
 		self.row_title = None  # set by builders whose row title depends on the data ("Because you watched X")
 		self.mine = mine  # history.py: what you watched, where you stopped, My List
 

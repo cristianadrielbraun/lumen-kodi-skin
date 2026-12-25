@@ -1627,7 +1627,7 @@ def gear_menu_vars():
 def card_menu():
 	"""Custom_1156_LumenCardMenu.xml: a movie's, show's or episode's menu, opened by a card's click or long press when
 	Lumen settings > General say Menu (Includes_Lumen.xml: L_RowClick). The card's click filled the info pages'
-	Home properties (lumen.movie.* / lumen.show.* / lumen.ep.*) and lumen.card.* (key, media, cw, dl, percent); on
+	Home properties (lumen.movie.* / lumen.show.* / lumen.ep.*) and lumen.card.* (key, media, cw, dl, local, percent); on
 	load plugin.video.lumen (lumen/cardmenu.py, action=card_state) reads what the card doesn't carry (My List,
 	watched, download, a show's next episode) and sets lumen.card.loaded to the key: the rows that need it show
 	then. The actions are the info pages' own. Every item closes the menu first (force, as the gear menu does)."""
@@ -1640,6 +1640,8 @@ def card_menu():
 	plugin = '$VAR[L_Run]action=%s)'
 	dl_on = '!' + empty('lumen.dl.enabled')
 	done = is_('lumen.card.dl', 'done')  # the card's badge: known before the state is read
+	local = '!%s + !%s' % (done, empty('lumen.card.local'))  # in Kodi's library, and not downloaded, which goes first
+	online = '!%s + %s' % (done, empty('lumen.card.local'))
 	ep_args = 'tmdb_id=%s&season=%s&episode=%s' % (prop('lumen.show.id'), prop('lumen.ep.season'), prop('lumen.ep.number'))
 	ep_dl_id = 'episode:%s:%s:%s' % (prop('lumen.show.id'), prop('lumen.ep.season'), prop('lumen.ep.number'))
 	per = {  # what differs between a movie and an episode: (prefix of its properties, media for the plugin, its args, card condition)
@@ -1647,27 +1649,27 @@ def card_menu():
 		'episode': ('lumen.ep', 'episode', ep_args, ep)}
 	entries = []  # (label, icon, [(condition or None, action)], visible)
 
-	# Play / Resume, as the info pages' Play: a downloaded title plays its file
+	# Play / Resume, as the info pages' Play: a title you have as a file plays that
 	entries.append(('$VAR[L_MovieVerb]%s' % '$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]', 'play',
 	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
 	                 (done, plugin % ('dl_play&id=movie:%s&percent=%s' % (prop('lumen.movie.id'), prop('lumen.movie.percent')))),
-	                 ('!' + done, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])')], mv))
+	                 (local, plugin % ('lib_play&media=movie&tmdb_id=%s' % prop('lumen.movie.id'))),
+	                 (online, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])')], mv))
 	entries.append(('$VAR[L_EpVerb] %s' % prop('lumen.ep.code'), 'play',
 	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
 	                 (done, plugin % ('dl_play&id=%s&percent=' % ep_dl_id)),
-	                 ('!' + done, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])')], ep))
+	                 (local, plugin % ('lib_play&media=episode&%s' % ep_args)),
+	                 (online, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])')], ep))
 	# a show: the episode its page's Play offers, once lumen/cardmenu.py knows it ("Play" until then, so the rows
 	# don't move under the cursor; chosen before, the plugin finds the episode itself)
 	entries.append(('$VAR[L_ShowPlayLabel]', 'play',
 	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
-	                 ('!' + empty('lumen.show.next_path'), 'PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])'),
-	                 (empty('lumen.show.next_path'), plugin % ('play_show&tmdb_id=%s' % prop('lumen.show.id')))], tv))
+	                 ('!%s + %s' % (empty('lumen.show.next_path'), empty('lumen.show.next_own')),
+	                  'PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])'),
+	                 ('%s | !%s' % (empty('lumen.show.next_path'), empty('lumen.show.next_own')), plugin % ('play_show&tmdb_id=%s' % prop('lumen.show.id')))], tv))
 	# Play from the beginning: past POV's "Resume from…?" question (lumen/cardmenu.py play_start)
-	for kind, (pre, media, args, cond) in per.items():
-		dl_id = 'movie:%s' % prop('lumen.movie.id') if kind == 'movie' else ep_dl_id
-		entries.append(('$LOCALIZE[31880]', 'reload',
-		                [(done, plugin % ('play_start&media=%s&%s&dl_id=%s' % (media, args, dl_id))),
-		                 ('!' + done, plugin % ('play_start&media=%s&%s' % (media, args)))],
+	for _, media, args, cond in per.values():
+		entries.append(('$LOCALIZE[31880]', 'reload', [(None, plugin % ('play_start&media=%s&%s' % (media, args)))],
 		                cond + ' + Integer.IsGreater(%s,0)' % home('lumen.card.percent')))
 	# the info pages; an episode's own page, and its show's
 	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1154)')], mv))
@@ -1697,7 +1699,7 @@ def card_menu():
 		                '%s + [%s | %s]' % (at, is_(state, 'downloading'), is_(state, 'queued'))))
 		entries.append(('$LOCALIZE[31825]', 'search', [(None, 'ClearProperty(lumen.dl.mode,home)'),
 		                                                (None, 'PlayMedia($ESCINFO[Window(Home).Property(%s.path)])' % pre)],
-		                '%s + %s' % (at, is_(state, 'done'))))
+		                '%s + [%s | !%s]' % (at, is_(state, 'done'), empty(pre + '.local'))))
 		entries.append(('$LOCALIZE[31828]', 'subs', [(None, plugin % ('subs_retry&id=' + dl_id))],
 		                '%s + %s + [%s | %s]' % (at, is_(state, 'done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
 		entries.append(('$LOCALIZE[31827]', 'trash', [(None, plugin % ('dl_cancel&id=' + dl_id))],

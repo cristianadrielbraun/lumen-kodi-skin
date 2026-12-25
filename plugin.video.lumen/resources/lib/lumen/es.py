@@ -66,6 +66,9 @@ ES = {
 	'Continue the Saga': 'Continúa la saga',
 	'Under 100 Minutes': 'Menos de 100 minutos',
 	'Browse by Genre': 'Explorar por género',
+	'New in Your Library': 'Nuevo en tu biblioteca',
+	'Not Watched in Your Library': 'Sin ver en tu biblioteca',
+	'Your Library': 'Tu biblioteca',
 	'New Episodes': 'Episodios nuevos',
 	'Coming Soon': 'Próximamente',
 	'Top Watched This Week': 'Lo más visto de la semana',
@@ -136,6 +139,18 @@ ES = {
 	'Every Lumen row is already on Movies': 'Todas las filas de Lumen ya están en Películas',
 	'Every Lumen row is already on TV Shows': 'Todas las filas de Lumen ya están en Series',
 	'Lumen rows': 'Filas de Lumen',
+	'Your library': 'Tu biblioteca',
+	'Your library (new, not watched, everything)': 'Tu biblioteca (lo nuevo, sin ver, todo)',
+	"Your library's rows are already on Movies": 'Las filas de tu biblioteca ya están en Películas',
+	"Your library's rows are already on TV Shows": 'Las filas de tu biblioteca ya están en Series',
+	"Kodi's library has no movies yet. Add the folder they are in, in %s, and Kodi scans it.":
+		'La biblioteca de Kodi aún no tiene películas. Agrega la carpeta donde están en %s, y Kodi la escanea.',
+	"Kodi's library has no shows yet. Add the folder they are in, in %s, and Kodi scans it.":
+		'La biblioteca de Kodi aún no tiene series. Agrega la carpeta donde están en %s, y Kodi la escanea.',
+	"Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. Scan them again with The Movie Database.":
+		'La biblioteca de Kodi tiene películas, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB. Vuelve a escanearlas con The Movie Database.',
+	"Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. Scan them again with The Movie Database.":
+		'La biblioteca de Kodi tiene series, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB. Vuelve a escanearlas con The Movie Database.',
 	'Added "%s"': 'Se agregó "%s"',
 	'Add a list to Movies': 'Agregar una lista a Películas',
 	'Add a list to TV Shows': 'Agregar una lista a Series',
@@ -574,12 +589,16 @@ ES = {
 	'The check failed (details in the log).': 'La revisión falló (detalles en el registro).',
 	'This source is a single episode.[CR]Pick a season or complete-series pack.': 'Esta fuente es un solo episodio.[CR]Elige un paquete de temporada o de la serie completa.',
 	'No episodes of season %d found in this source.[CR]Pick another pack.': 'No hay episodios de la temporada %d en esta fuente.[CR]Elige otro paquete.',
+	# ---- library.py: a file of Kodi's library ----------------------------------------------------------------------
+	"Your file isn't there now. If it is on another disk or computer, check that it is connected.":
+		'Tu archivo no está ahora. Si está en otro disco o equipo, revisa que esté conectado.',
 	# ---- upnext.py: the Up Next card ----------------------------------------------------------------------------
 	'Play now': 'Reproducir ahora',
 	'Next episode': 'Siguiente episodio',
 	'Next episode in %d': 'Siguiente episodio en %d',
 	'Still watching?': '¿Sigues viendo?',
 	'Downloaded': 'Descargado',
+	'In your library': 'En tu biblioteca',
 	'Skip intro': 'Saltar intro',
 	'Skip recap': 'Saltar resumen',
 	# ---- releases.py / sourcelist.py: the release that last had subtitles in the language --------------------------

@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, history, lane, lang, net, paths, refresh, sources
+from lumen import account, config, history, lane, lang, library, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -39,6 +39,8 @@ BACK = 5  # seconds before the place a video stopped at that it goes on from, as
 PAGES = ('system_values', 'page_events', 'page_files')  # what a settings page asks for as it opens (NotifyAll): tell_page
 AFTER_STOP = 1.5  # seconds after a video before Continue Watching has it: the page under it comes back first
 AFTER_PLAYBACK = 20  # and before the other rows that follow what you watch are made again
+LIBRARY_AFTER = 30  # after the start: did Kodi's library change meanwhile (library.py)? Then every LIBRARY_EVERY
+LIBRARY_EVERY = 3600
 SWEEP_AFTER = 15 * 60  # after the start, then once a day: old files deleted (refresh.sweep)
 VALUES_AFTER = 25  # after the start: how Kodi's settings are set (lumen/kodivalues.py)
 PILLOW_AFTER = 15  # after the start: does Pillow load here? That takes the box 0.13 s, which Home needs more at first
@@ -204,7 +206,6 @@ class Player(xbmc.Player):
 			tag = self.getVideoInfoTag()
 			media = tag.getMediaType()
 			if media in ('movie', 'episode'):
-				from lumen import library
 				tmdb, imdb = library.ids(tag)
 				if tmdb:
 					self.play = {'media': media, 'tmdb': tmdb, 'imdb': imdb, 'season': tag.getSeason(), 'episode': tag.getEpisode(),
@@ -356,6 +357,7 @@ class Service(xbmc.Monitor):
 		self.retry = None  # rows that could not be fetched: when they are tried again, and the wait before that
 		self.held_keys = None  # on the box: tells a held OK or Back from a second press (heldkeys.py)
 		self.stopped = threading.Event()  # restarting on new code: the threads end
+		self.library = library.keeper = library.Keeper(self.pause)  # what Kodi's library has
 
 	def pause(self, seconds):
 		"""Wait; True when the threads should end (Kodi closing, or a restart on new code)."""
@@ -431,6 +433,7 @@ class Service(xbmc.Monitor):
 			refresh.log('corners: %s' % e)
 		lists_due = renew_due = patch_due = account_due = 0
 		pillow_due = time.time() + PILLOW_AFTER
+		library_due = time.time() + LIBRARY_AFTER
 		sweep_due = time.time() + SWEEP_AFTER
 		values_due = time.time() + VALUES_AFTER
 		stored = refresh.store()
@@ -544,6 +547,12 @@ class Service(xbmc.Monitor):
 						refresh.log('old files: %s' % e, xbmc.LOGWARNING)
 				else:
 					self.retry_rows(now)
+			if now >= library_due and not self.player.isPlaying():
+				library_due = now + LIBRARY_EVERY
+				try:
+					self.library.check()
+				except Exception as e:
+					refresh.log("Kodi's library not looked at: %s" % e, xbmc.LOGWARNING)
 			net.close_idle()
 			if now >= patch_due:
 				patch_due = now + POV_PATCH_EVERY
@@ -617,7 +626,9 @@ class Service(xbmc.Monitor):
 			refresh.log('downloader stopped')
 
 	def onNotification(self, sender, method, data):
-		if sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
+		if method.startswith('VideoLibrary.'):
+			self.library.told(method, data)
+		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
 			self.show_kodi_values()

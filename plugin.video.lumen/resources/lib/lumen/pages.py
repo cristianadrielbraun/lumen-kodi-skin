@@ -63,6 +63,9 @@ def _page(action, params):
 		return Page(_titles(full_list(PROFILE, params['list_id'], media)), content)
 	if action == 'discover':
 		return Page(_titles(discover_list(PROFILE, params)), content)
+	if action == 'library':  # what Kodi's library has (a row's See all)
+		from lumen import library
+		return Page(_titles(library.full(media, params.get('mode') or 'all')), content)
 	if action == 'similar':  # the card menu's More like this
 		return Page(_titles(similar_list(PROFILE, media, params['tmdb_id'])), content)
 	if action == 'search':

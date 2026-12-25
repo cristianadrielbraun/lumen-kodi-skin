@@ -171,6 +171,9 @@ def build(f, spec):
 		return f.discover_widget(media, spec.get('params') or {})
 	if source == 'genres':
 		return f.genres_widget(media)
+	if source == 'library':
+		from lumen import library
+		return library.row(f, spec['key'], media, spec['mode'])
 	raise ValueError('unknown source %s' % source)
 
 
@@ -181,10 +184,13 @@ def more_path(spec, more):
 		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'list', 'list_id': spec['list_id'], 'media': spec['media']})
 	if spec['source'] == 'discover':
 		return 'plugin://plugin.video.lumen/?' + urlencode(dict({'action': 'discover', 'media': spec['media'], 'title': spec['title']}, **(spec.get('params') or {})))
+	if spec['source'] == 'library':
+		from lumen import library
+		return library.path(spec['mode'], spec['media'], spec['title'])
 	return ''
 
 
-TMDB_ONLY = ('top10', 'discover', 'genres')  # rows that need no MDBList account
+TMDB_ONLY = ('top10', 'discover', 'genres', 'library')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
 NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Home > MDBList account and they fill in."
 STOPPED = 'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Home > MDBList account and they go on.'
@@ -377,7 +383,7 @@ def _fetch(f, s, key, spec, lite):
 	if not lite:  # the blur is the costliest part of a refresh; lite mode shows plain glass
 		bar.attach([i for i in items if i.get('kind') != 'tile'], os.path.join(PROFILE, 'bar'), log)
 	old = s.read_widget(key)
-	more = bool(f.more.get(spec.get('list_id'))) or spec['source'] == 'discover'
+	more = bool(f.more.get(spec.get('list_id') or key)) or spec['source'] == 'discover'
 	title = f.row_title or spec['title']
 	new = not old or old.get('items') != items or old.get('more') != more or old.get('title') != title
 	if new:

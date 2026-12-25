@@ -16,7 +16,7 @@ calm = 0  # time.monotonic() from which the service may look for sources unasked
 PAGES = ('movie', 'tv')
 SLOTS = 24  # keep in sync with tools/build_home.py
 # Row sources refreshed hourly and after playback (they follow what you watch); the rest refresh every 6 hours.
-PERSONAL = ('continue', 'watchlist', 'because', 'saga', 'airing')
+PERSONAL = ('continue', 'watchlist', 'because', 'saga', 'airing', 'library')
 CONTINUE = {'movie': 'movies_continue', 'tv': 'tv_continue'}
 
 
@@ -223,7 +223,8 @@ def shrink(url, on=None):
 	return url
 
 
-# Rows Lumen builds itself (Manage rows > Add a list > Lumen rows). The rest come from MDBList lists.
+# Rows Lumen builds itself (Manage rows > Add a list > Lumen rows; those of Kodi's library under Your library). The rest come from
+# MDBList lists.
 BUILTIN = {
 	'movie': (
 		{'key': 'movie_top10', 'source': 'top10', 'title': 'Top 10 Movies Today'},
@@ -233,6 +234,9 @@ BUILTIN = {
 		{'key': 'movie_saga', 'source': 'saga', 'title': 'Continue the Saga'},
 		{'key': 'movie_short', 'source': 'discover', 'params': {'with_runtime.lte': 100, 'with_runtime.gte': 60}, 'title': 'Under 100 Minutes'},
 		{'key': 'movie_genres', 'source': 'genres', 'title': 'Browse by Genre'},
+		{'key': 'movie_library_recent', 'source': 'library', 'mode': 'recent', 'title': 'New in Your Library'},
+		{'key': 'movie_library_unwatched', 'source': 'library', 'mode': 'unwatched', 'title': 'Not Watched in Your Library'},
+		{'key': 'movie_library_all', 'source': 'library', 'mode': 'all', 'title': 'Your Library'},
 	),
 	'tv': (
 		{'key': 'tv_top10', 'source': 'top10', 'title': 'Top 10 Shows Today'},
@@ -242,6 +246,9 @@ BUILTIN = {
 		{'key': 'tv_because_1', 'source': 'because', 'n': 1, 'title': 'Because you watched...'},
 		{'key': 'tv_because_2', 'source': 'because', 'n': 2, 'title': 'Because you watched...'},
 		{'key': 'tv_genres', 'source': 'genres', 'title': 'Browse by Genre'},
+		{'key': 'tv_library_recent', 'source': 'library', 'mode': 'recent', 'title': 'New in Your Library'},
+		{'key': 'tv_library_unwatched', 'source': 'library', 'mode': 'unwatched', 'title': 'Not Watched in Your Library'},
+		{'key': 'tv_library_all', 'source': 'library', 'mode': 'all', 'title': 'Your Library'},
 	),
 }
 

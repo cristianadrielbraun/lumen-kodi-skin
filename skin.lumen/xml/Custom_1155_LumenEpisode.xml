@@ -166,9 +166,10 @@ the person page, Custom_1157).
 				<onclick>Dialog.Close(1155,true)</onclick>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)]&amp;percent=)</onclick>
-				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+				<onclick condition="$EXP[L_EpLocal]">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
 			</control>
-			<!-- a downloaded title: POV's search and source list anyway, as if it were not downloaded -->
+			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
 				<width>auto</width>
 				<height>64</height>
@@ -180,7 +181,7 @@ the person page, Custom_1157).
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
 				<onclick>Dialog.Close(1155,true)</onclick>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
@@ -280,7 +281,18 @@ the person page, Custom_1157).
 			<font>L_Small</font>
 			<textcolor>B3FFFFFF</textcolor>
 			<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
-			<visible>!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal] + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+		</control>
+		<!-- Play plays your own file -->
+		<control type="label">
+			<left>44</left>
+			<top>662</top>
+			<width>1500</width>
+			<height>28</height>
+			<font>L_Small</font>
+			<textcolor>B3FFFFFF</textcolor>
+			<label>$LOCALIZE[31898]</label>
+			<visible>$EXP[L_EpLocal]</visible>
 		</control>
 		<!-- Cast -->
 		<control type="label">

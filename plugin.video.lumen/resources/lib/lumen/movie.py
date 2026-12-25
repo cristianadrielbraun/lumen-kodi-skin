@@ -75,14 +75,15 @@ def _crew_items(crew, groups, owner, limit=3):
 def cast(profile, tmdb_id):
 	"""Cast & crew ribbon (directors, writers, then cast); also sets lumen.movie.tagline / director / writer / cert / watched /
 	inlist and the download's state on the Home window; the scores as soon as they are in."""
-	from lumen import downloads, mylist, scores
+	from lumen import downloads, library, mylist, scores
 	arriving = scores.start(profile, 'movie', tmdb_id)
 	data = details(profile, tmdb_id)
 	credits = data.get('credits') or {}
 	crew = credits.get('crew') or []
 	values = {'tagline': data.get('tagline'), 'director': _names(crew, ('Director',)),
 	          'writer': _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')), 'cert': _certification(data),
-	          'watched': '1' if is_watched(tmdb_id) else '', 'inlist': '1' if mylist.contains('movie', tmdb_id) else ''}
+	          'watched': '1' if is_watched(tmdb_id) else '', 'inlist': '1' if mylist.contains('movie', tmdb_id) else '',
+	          'local': '1' if library.find('movie', tmdb_id) else ''}
 	values.update(downloads.page_state('movie', tmdb_id))
 	publish('lumen.movie', values, ('lumen.movie.id', tmdb_id))
 	scores.wait(arriving)
@@ -108,7 +109,7 @@ def still(data):
 def episode(profile, tmdb_id, season, number):
 	"""Cast & crew ribbon for the episode page (directors, writers, guest stars, then the regular cast); also sets lumen.ep.title / plot / still /
 	aired / runtime / rating / director / writer on the Home window from TMDb's episode record."""
-	from lumen import downloads, lang, spoilers
+	from lumen import downloads, lang, library, spoilers
 	data = episode_record(profile, tmdb_id, season, number)
 	crew = data.get('crew') or []
 	plot = wrap.lines(data.get('overview'))
@@ -121,7 +122,8 @@ def episode(profile, tmdb_id, season, number):
 		'plot_full': plot if hide else '', 'still_full': picture if hide else '',
 		'aired': lang.date(data.get('air_date') or ''), 'runtime': str(data.get('runtime') or ''),
 		'rating': '%.1f' % data['vote_average'] if data.get('vote_average') else '', 'director': _names(crew, ('Director',)),
-		'writer': _names(crew, ('Writer', 'Screenplay', 'Teleplay', 'Story'))}
+		'writer': _names(crew, ('Writer', 'Screenplay', 'Teleplay', 'Story')),
+		'local': '1' if library.find('episode', tmdb_id, season, number) else ''}
 	if data.get('name'):
 		values['title'] = data['name']
 	if hide or picture:
@@ -309,7 +311,7 @@ def mark(params):
 	(history.py). Not signed in, or with POV on Trakt, POV does it."""
 	import time
 	import xbmc
-	from lumen import account, history, refresh, sources
+	from lumen import account, history, library, refresh, sources
 	media, tmdb_id = params.get('media'), params.get('tmdb_id')
 	season = params.get('season') if media == 'episode' else None
 	number = params.get('episode') if media == 'episode' else None
@@ -333,6 +335,7 @@ def mark(params):
 			history.unmark([title])
 	_page(media, tmdb_id, season, number, now)
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
+	library.mark(media, tmdb_id, season, number, now)
 	try:
 		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
 	except sources.RateLimited:

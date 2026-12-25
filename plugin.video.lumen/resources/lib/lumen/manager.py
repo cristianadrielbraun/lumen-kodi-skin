@@ -9,6 +9,14 @@ from lumen.lang import t
 TITLES = {'movie': 'Movies rows  (Continue Watching is always first)', 'tv': 'TV Shows rows  (Continue Watching is always first)'}
 REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
 ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
+ALL_LIBRARY = {'movie': "Your library's rows are already on Movies", 'tv': "Your library's rows are already on TV Shows"}
+NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, in %s, and Kodi scans it.",
+              'tv': "Kodi's library has no shows yet. Add the folder they are in, in %s, and Kodi scans it."}
+SOURCES_PATH = (5, 14211, 14202, 14242)  # Settings, Media, Library, Videos...: where Kodi adds them, by its own names
+UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. "
+                    'Scan them again with The Movie Database.',
+           'tv': "Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. "
+                 'Scan them again with The Movie Database.'}
 ADD_TO = {'movie': 'Add a list to Movies', 'tv': 'Add a list to TV Shows'}
 NONE_FOUND = {'movie': 'No movies lists found there', 'tv': 'No tv shows lists found there'}
 SOURCES = (
@@ -318,13 +326,30 @@ def row_menu(page, rows, index):
 	return index
 
 
-def add_builtin(page, rows):
-	have = {r['key'] for r in rows[page]}
-	free = [r for r in config.BUILTIN[page] if r['key'] not in have]
-	if not free:
-		notify(t(ALL_ADDED[page]))
+def _in_library(page):
+	"""Whether Kodi's library has movies, or shows; when it hasn't, how they get there is said."""
+	from lumen import library
+	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')  # the first time, the whole library is read
+	try:
+		has, known = library.titles(page)
+	finally:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	if not known:
+		dialog.ok(t('Your library'), t(UNKNOWN[page]) if has else t(NO_LIBRARY[page]) % ' > '.join(
+			xbmc.getLocalizedString(i).rstrip('.…') for i in SOURCES_PATH))
+	return bool(known)
+
+
+def add_builtin(page, rows, library=False):
+	"""A row Lumen builds itself. library: one of what Kodi's library has, which are offered apart."""
+	if library and not _in_library(page):
 		return
-	pick = dialog.select(t('Lumen rows'), [t(r['title']) for r in free])
+	have = {r['key'] for r in rows[page]}
+	free = [r for r in config.BUILTIN[page] if r['key'] not in have and (r['source'] == 'library') == library]
+	if not free:
+		notify(t((ALL_LIBRARY if library else ALL_ADDED)[page]))
+		return
+	pick = dialog.select(t('Your library') if library else t('Lumen rows'), [t(r['title']) for r in free])
 	if pick < 0:
 		return
 	row = config.builtin_row(page, free[pick]['key'])
@@ -342,12 +367,13 @@ def add_builtin(page, rows):
 
 
 def add_list(page, rows):
-	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)')] + [t(s[0]) for s in SOURCES])
+	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)'), t(
+		'Your library (new, not watched, everything)')] + [t(s[0]) for s in SOURCES])
 	if choice < 0:
 		return
-	if choice == 0:
-		return add_builtin(page, rows)
-	label, path, query_param = SOURCES[choice - 1]
+	if choice < 2:
+		return add_builtin(page, rows, library=choice == 1)
+	label, path, query_param = SOURCES[choice - 2]
 	if query_param:
 		query = dialog.input(t('Search MDBList lists'))
 		if not query:

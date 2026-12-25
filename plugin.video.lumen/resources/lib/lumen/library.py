@@ -1,34 +1,591 @@
-"""Kodi's own library: the movies and shows on your disks that Kodi has scanned (its VideoLibrary questions).
+"""Kodi's own library: the movies and shows on your disks that Kodi has scanned.
+
+Lumen goes by TMDb ids, and Kodi can't be asked for a title by one. So the service keeps an index (library.db in the profile;
+Keeper): the library's movies, shows and episodes with their TMDb id, when each was added, and whether and how far Kodi has played it.
+From it:
+  - the cards and the pages know that a title is a file of yours (have(): their "local" property), and Play plays that file (play());
+  - the rows New in Your Library, Not Watched in Your Library and Your Library, and their full lists (row(), full());
+  - Up Next goes on with the next episode's file (upnext.py), and no sources are looked for ahead (ahead.py).
+What an add-on put in the library as a stream (.strm files, plugin:// addresses) isn't a file: it is left out.
 
 An episode goes by its show's TMDb id everywhere in Lumen (history.py, show.py, Up Next, the subtitles), as POV and Lumen's downloads
 hand it to the player. A library episode comes with ids of its own instead, and the same number is some other show's: ids() has the
 show's.
 """
 import json
+import os
+import re
+import sqlite3
+import threading
+import time
+import unicodedata
+from urllib.parse import quote, unquote, urlencode
 
 import xbmc
+import xbmcgui
+import xbmcvfs
 
+from lumen import paths
+from lumen.lang import t
+
+FILE = os.path.join(paths.PROFILE, 'library.db')
+TABLES = ('movie (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, added TEXT, seen INTEGER, percent REAL)',
+          'show (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER)',
+          'episode (id INTEGER PRIMARY KEY, show INTEGER, season INTEGER, number INTEGER, added TEXT, seen INTEGER, percent REAL)',
+          'found (ids TEXT PRIMARY KEY, tmdb TEXT)',  # the TMDb id of a title that came with IMDb's or TVDB's only
+          'state (name TEXT PRIMARY KEY, value TEXT)')
+PAGE = 1000  # titles asked of Kodi at once
+WHOLE = 24 * 3600  # seconds after which the index is made anew, whatever Kodi said meanwhile
+SETTLE = 3  # seconds Keeper waits for more news: a scan, or a mark of a whole season, brings many
+SOME = 50  # more titles than this changed: the whole index is made anew
+FULL = 200  # titles of a full list TMDb is asked about while the user waits; the others show with what Kodi has until Keeper has them
+AHEAD = 40  # titles Keeper asks TMDb about at once
+REACHED = ('', 'file', 'special', 'smb', 'nfs', 'ftp', 'ftps', 'sftp', 'dav', 'davs')  # kinds of addresses that say whether a file is there
+
+
+def log(msg, level=xbmc.LOGINFO):
+	xbmc.log('[lumen] library: %s' % msg, level)
+
+
+# --- Kodi's answers -------------------------------------------------------------------------------------------------
 
 def _rpc(method, **params):
+	"""What Kodi answers; {} when it can't."""
 	try:
 		return json.loads(xbmc.executeJSONRPC(json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}))).get('result') or {}
 	except ValueError:
 		return {}
 
 
-def _show_ids(episode_id):
-	"""{'tmdb', 'imdb', 'tvdb'...: the id} of the show a library episode belongs to, those Kodi knows."""
-	episode = _rpc('VideoLibrary.GetEpisodeDetails', episodeid=episode_id, properties=['tvshowid']).get('episodedetails') or {}
-	if not episode.get('tvshowid'):
-		return {}
-	show = _rpc('VideoLibrary.GetTVShowDetails', tvshowid=episode['tvshowid'], properties=['uniqueid']).get('tvshowdetails') or {}
-	return show.get('uniqueid') or {}
+def _every(method, name, *properties):
+	"""Every title of a kind, a page at a time. LookupError when Kodi doesn't answer: half a library must not pass for all of it."""
+	at = 0
+	while True:
+		got = _rpc(method, properties=list(properties), limits={'start': at, 'end': at + PAGE})
+		if 'limits' not in got:
+			raise LookupError('%s: no answer' % method)
+		found = got.get(name) or []
+		yield from found
+		at += PAGE
+		if at >= got['limits'].get('total', 0) or not found:
+			return
 
+
+def _count(method):
+	return (_rpc(method, limits={'start': 0, 'end': 1}).get('limits') or {}).get('total', 0)
+
+
+def _now():
+	"""How many titles of each kind there are: it tells most changes made while nobody listened (another Kodi on the same library)."""
+	return [_count('VideoLibrary.Get' + kind) for kind in ('Movies', 'TVShows', 'Episodes')]
+
+
+def _file(path):
+	"""Whether a title is a file, not a stream some add-on put in the library."""
+	return bool(path) and not path.lower().endswith('.strm') and not path.startswith(('plugin://', 'pvr://'))
+
+
+def _halfway(resume):
+	"""Kodi's resume point as a percent."""
+	return 100.0 * resume['position'] / resume['total'] if resume and resume.get('total') else 0
+
+
+def _movie(m):
+	return (m['movieid'], _known(m.get('uniqueid')), m.get('title') or m.get('label') or '', m.get('year') or 0, m.get('dateadded') or '',
+	        int(bool(m.get('playcount'))), _halfway(m.get('resume')))
+
+
+def _episode(e):
+	return (e['episodeid'], e.get('tvshowid') or 0, e.get('season') or 0, e.get('episode') or 0, e.get('dateadded') or '',
+	        int(bool(e.get('playcount'))), _halfway(e.get('resume')))
+
+
+def _show(s):
+	return s['tvshowid'], _known(s.get('uniqueid')), s.get('title') or s.get('label') or '', s.get('year') or 0
+
+
+OF_MOVIE = ('title', 'year', 'uniqueid', 'dateadded', 'playcount', 'resume', 'file')
+OF_EPISODE = ('tvshowid', 'season', 'episode', 'dateadded', 'playcount', 'resume', 'file')
+OF_SHOW = ('title', 'year', 'uniqueid')
+
+
+def _known(ids):
+	"""The TMDb id among a title's, else those that TMDb can be asked by, as 'imdb=tt123 tvdb=456' (_resolve), else ''."""
+	ids = ids or {}
+	if str(ids.get('tmdb') or '').isdigit():
+		return str(ids['tmdb'])
+	imdb = next((i for i in (ids.get('imdb'), ids.get('unknown')) if str(i or '').startswith('tt')), '')
+	return ' '.join('%s=%s' % (k, v) for k, v in (('imdb', imdb), ('tvdb', ids.get('tvdb'))) if v)
+
+
+# --- The index ------------------------------------------------------------------------------------------------------
+
+def _run(work):
+	"""work(connection) in one transaction, on a connection of its own (it belongs to the thread that made it)."""
+	for again in (True, False):
+		con = None
+		try:
+			os.makedirs(paths.PROFILE, exist_ok=True)
+			con = sqlite3.connect(FILE, timeout=10)
+			con.execute('PRAGMA synchronous=OFF')  # Kodi has it all: after a power cut it is made anew
+			if not con.execute('PRAGMA user_version').fetchone()[0]:
+				for table in TABLES:
+					con.execute('CREATE TABLE IF NOT EXISTS ' + table)
+				con.execute('PRAGMA user_version = 1')
+				con.commit()
+			with con:
+				con.execute('BEGIN IMMEDIATE')
+				return work(con)
+		except sqlite3.DatabaseError as e:
+			if type(e) is not sqlite3.DatabaseError or not again:  # busy, no space...
+				raise
+			log('%s; starting anew' % e, xbmc.LOGWARNING)  # not a database (any more)
+			if con:
+				con.close()
+			con = None
+			for path in (FILE, FILE + '-journal'):
+				try:
+					os.remove(path)
+				except OSError:
+					pass
+		finally:
+			if con:
+				con.close()
+
+
+def _read(question, values=()):
+	"""The rows of an answer; none while there is no index."""
+	con = None
+	try:
+		con = sqlite3.connect('file:%s?mode=rw' % quote(FILE), uri=True, timeout=5)
+		return con.execute(question, values).fetchall()
+	except sqlite3.Error:
+		return []
+	finally:
+		if con:
+			con.close()
+
+
+def _state(name, missing=None):
+	found = _read('SELECT value FROM state WHERE name = ?', (name,))
+	return json.loads(found[0][0]) if found else missing
+
+
+def there():
+	"""The index has been made."""
+	return bool(_state('made'))
+
+
+def titles(media):
+	"""(how many movies or shows Kodi's library has, how many of them Lumen knows)."""
+	from lumen import refresh
+	has = _now()[0 if media == 'movie' else 1]
+	if has and not there():
+		build()
+		_resolve(refresh.fetcher())
+	return has, len(_pick(media, 'all')) if has else 0
+
+
+def build():
+	"""Make the index anew from all of Kodi's library."""
+	began = time.time()
+	now = _now()
+	movies = [_movie(m) for m in _every('VideoLibrary.GetMovies', 'movies', *OF_MOVIE) if _file(m.get('file'))]
+	shows = [_show(s) for s in _every('VideoLibrary.GetTVShows', 'tvshows', *OF_SHOW)]
+	episodes = [_episode(e) for e in _every('VideoLibrary.GetEpisodes', 'episodes', *OF_EPISODE) if _file(e.get('file'))]
+
+	def write(con):
+		for table, rows in (('movie', movies), ('show', shows), ('episode', episodes)):
+			con.execute('DELETE FROM ' + table)
+			if rows:
+				con.executemany('INSERT OR REPLACE INTO %s VALUES (%s)' % (table, ','.join('?' * len(rows[0]))), rows)
+		_remember(con)
+		con.executemany('INSERT OR REPLACE INTO state VALUES (?, ?)', [('made', json.dumps(int(began))), ('count', json.dumps(now))])
+	_run(write)
+	log('%d movies, %d shows, %d episodes in %.1fs' % (len(movies), len(shows), len(episodes), time.time() - began))
+
+
+def update(some):
+	"""Some titles changed: {(kind, Kodi's id)}. A show's own details only change with a scan (build)."""
+	ask = {'movie': ('VideoLibrary.GetMovieDetails', 'movieid', 'moviedetails', OF_MOVIE, _movie),
+	       'episode': ('VideoLibrary.GetEpisodeDetails', 'episodeid', 'episodedetails', OF_EPISODE, _episode),
+	       'show': ('VideoLibrary.GetTVShowDetails', 'tvshowid', 'tvshowdetails', OF_SHOW, _show)}
+	rows = []
+	for kind, number in some:
+		method, name, answer, properties, shape = ask[kind]
+		one = _rpc(method, properties=list(properties), **{name: number}).get(answer)
+		rows.append((kind, number, shape(one) if one and (kind == 'show' or _file(one.get('file'))) else None))
+	now = _now()
+
+	def write(con):
+		for kind, number, row in rows:
+			con.execute('DELETE FROM %s WHERE id = ?' % kind, (number,))
+			if row:
+				con.execute('INSERT INTO %s VALUES (%s)' % (kind, ','.join('?' * len(row))), row)
+		_remember(con)
+		con.execute('INSERT OR REPLACE INTO state VALUES (?, ?)', ('count', json.dumps(now)))
+	_run(write)
+
+
+def _remember(con):
+	"""The TMDb ids found earlier for titles that have others only."""
+	for table in ('movie', 'show'):
+		con.execute("UPDATE {0} SET tmdb = (SELECT tmdb FROM found WHERE ids = '{0} ' || {0}.tmdb) "
+		            "WHERE EXISTS (SELECT 1 FROM found WHERE ids = '{0} ' || {0}.tmdb)".format(table))
+
+
+def _resolve(f):
+	"""Ask TMDb which titles those are that Kodi knows by IMDb's or TVDB's id only. Whether any was found."""
+	from lumen import net
+	asked = [(table, ids) for table in ('movie', 'show') for ids, in _read("SELECT DISTINCT tmdb FROM %s WHERE tmdb LIKE '%%=%%'" % table)]
+	if not asked:
+		return False
+	with net.ThreadPoolExecutor(4) as pool:
+		tmdb = list(pool.map(lambda a: f.find_tmdb('movie' if a[0] == 'movie' else 'tv', dict(i.split('=', 1) for i in a[1].split())), asked))
+	found = [('%s %s' % title, str(i)) for title, i in zip(asked, tmdb) if i]
+	if found:
+		def write(con):
+			con.executemany('INSERT OR REPLACE INTO found VALUES (?, ?)', found)
+			_remember(con)
+		_run(write)
+	log('%d of %d titles without a TMDb id found there' % (len(found), len(asked)))
+	return bool(found)
+
+
+_have = (None, frozenset())  # (the index's file as it was read, the ids in it)
+
+
+def have():
+	"""{'movie:<tmdb>', 'episode:<show's tmdb>:<season>:<episode>'}: the titles in the library, named as downloads are (cards.job_id)."""
+	global _have
+	try:
+		st = os.stat(FILE)
+		stamp = st.st_mtime_ns, st.st_size
+	except OSError:
+		return frozenset()
+	if _have[0] != stamp:
+		_have = stamp, frozenset(
+			['movie:' + i for i, in _read("SELECT tmdb FROM movie WHERE tmdb GLOB '[0-9]*'")] +
+			['episode:%s:%d:%d' % e for e in _read(
+				"SELECT show.tmdb, season, number FROM episode JOIN show ON show.id = episode.show WHERE tmdb GLOB '[0-9]*'")])
+	return _have[1]
+
+
+def find(media, tmdb, season=None, episode=None):
+	"""Kodi's id of a movie or an episode in its library, the one added last when it is there twice; 0 when it isn't."""
+	if media == 'movie':
+		found = _read('SELECT id FROM movie WHERE tmdb = ? ORDER BY added DESC, id DESC LIMIT 1', (str(tmdb),))
+	else:
+		found = _read('SELECT episode.id FROM episode JOIN show ON show.id = episode.show WHERE tmdb = ? AND season = ? AND number = ? '
+		              'ORDER BY added DESC, episode.id DESC LIMIT 1', (str(tmdb), int(season or 0), int(episode or 0)))
+	return found[0][0] if found else 0
+
+
+# --- What plays -----------------------------------------------------------------------------------------------------
 
 def ids(tag):
 	"""(TMDb id, IMDb id) of the movie, or of the episode's show, that a video's details (an InfoTagVideo) are about; '' for one that
 	isn't known."""
-	if tag.getMediaType() == 'episode' and tag.getDbId() > 0:
-		of = _show_ids(tag.getDbId())
-		return of.get('tmdb') or '', of.get('imdb') or ''
-	return tag.getUniqueID('tmdb'), tag.getUniqueID('imdb')
+	kind, number = tag.getMediaType(), tag.getDbId()
+	if kind == 'episode' and number > 0:
+		show = _rpc('VideoLibrary.GetEpisodeDetails', episodeid=number, properties=['tvshowid']).get('episodedetails') or {}
+		if not show.get('tvshowid'):
+			return '', ''
+		of = _rpc('VideoLibrary.GetTVShowDetails', tvshowid=show['tvshowid'], properties=['uniqueid']).get('tvshowdetails') or {}
+		of = of.get('uniqueid') or {}
+		return of.get('tmdb') or _found('show', show['tvshowid']), of.get('imdb') or ''
+	return tag.getUniqueID('tmdb') or (_found('movie', number) if kind == 'movie' and number > 0 else ''), tag.getUniqueID('imdb')
+
+
+def _found(table, number):
+	"""The TMDb id Lumen found for a title that came without one, or ''."""
+	found = _read("SELECT tmdb FROM %s WHERE id = ? AND tmdb GLOB '[0-9]*'" % table, (number,))
+	return found[0][0] if found else ''
+
+
+def _reached(path):
+	"""Whether a title's file is there now, as far as that can be asked."""
+	if path.startswith('stack://'):  # a movie in parts: its first
+		path = path[8:].split(' , ')[0]
+	kind = path.partition('://')[0].lower() if '://' in path else ''
+	return kind not in REACHED or xbmcvfs.exists(path)
+
+
+def reached(media, tmdb, season=None, episode=None):
+	"""Kodi's id of a title in its library whose file is there now, else 0."""
+	number = find(media, tmdb, season, episode)
+	about = number and _rpc('VideoLibrary.Get%sDetails' % media.capitalize(), properties=['file'], **{media + 'id': number}).get(media + 'details')
+	return number if about and _reached(about['file']) else 0
+
+
+def _stopped(title, about):
+	"""(percent, seconds or 0) where the last play stopped: as Lumen has it for every title (downloads.resume_percent), else as Kodi has it."""
+	from lumen import downloads, show
+	resume = about.get('resume') or {}
+	kodi, seconds = _halfway(resume), resume.get('position') or 0
+	percent = downloads.resume_percent(title)
+	if not percent:
+		seen = show.is_watched(title['tmdb_id'], title.get('season'), title.get('episode'))
+		return (0, 0) if seen else (kodi, seconds)
+	if abs(percent - kodi) < 2:  # the same place: Kodi has it to the second
+		return kodi, seconds
+	return percent, percent * (resume.get('total') or about.get('runtime') or 0) / 100
+
+
+def play(params):
+	"""action=lib_play: media movie | episode, tmdb_id, season, episode: play the file Kodi's library has; start=1: from the beginning,
+	without asking."""
+	from lumen import downloads
+	media = 'movie' if params.get('media') == 'movie' else 'episode'
+	title = {k: params.get(k) for k in (('tmdb_id',) if media == 'movie' else ('tmdb_id', 'season', 'episode'))}
+	number = find(media, title['tmdb_id'], title.get('season'), title.get('episode'))
+	title['media'] = media
+	about = number and _rpc('VideoLibrary.Get%sDetails' % media.capitalize(), properties=['title', 'file', 'resume', 'runtime'],
+	                        **{media + 'id': number}).get(media + 'details')
+	if not about or not _reached(about['file']):
+		log('%s: %s' % (title, 'not there: ' + about['file'] if about else 'not in the library any more'), xbmc.LOGWARNING)
+		if xbmcgui.Dialog().yesno((about or {}).get('title') or 'Lumen', t("Your file isn't there now. If it is on another disk or computer, "
+		                          'check that it is connected.'), yeslabel=t('Search online'), nolabel=t('Cancel')):
+			downloads.search_online(title)
+		return
+	percent, seconds = (0, 0) if params.get('start') == '1' else _stopped(title, about)
+	if 0 < percent < 95:  # ask, like Kodi does
+		where = downloads._clock(seconds) if seconds else '%d%%' % percent
+		choice = xbmcgui.Dialog().contextmenu([t('Resume from %s') % where, t('Play from the beginning')])
+		if choice < 0:
+			return
+		if choice == 1:
+			percent = 0
+	resume = False
+	if 0 < percent < 95:
+		whole = int(seconds)
+		resume = {'hours': whole // 3600, 'minutes': whole % 3600 // 60, 'seconds': whole % 60} if seconds else float(percent)
+	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
+	_rpc('Player.Open', item={media + 'id': number}, options={'resume': resume})
+
+
+def mark(media, tmdb, season, episode, seen):
+	"""A title was marked as watched, or not, in Lumen: Kodi's library has it so too."""
+	number = find(media, tmdb, season, episode)
+	if not number:
+		return
+	name, kind = media + 'id', media.capitalize()
+	about = _rpc('VideoLibrary.Get%sDetails' % kind, properties=['playcount'], **{name: number}).get(media + 'details')
+	if about and bool(about.get('playcount')) != seen:
+		_rpc('VideoLibrary.Set%sDetails' % kind, playcount=int(seen), **{name: number})
+		update({(media, number)})  # now: the rows are made again right after this
+
+
+# --- The rows -------------------------------------------------------------------------------------------------------
+
+ARTICLES = re.compile(r'^(the|an?|el|la|los|las|una?)\s+(?=\S)')
+
+
+def _alphabetical(title):
+	plain = ''.join(c for c in unicodedata.normalize('NFD', title.casefold()) if not unicodedata.combining(c))
+	return ARTICLES.sub('', plain.lstrip('¿¡"\'([ '))
+
+
+def _pick(media, mode):
+	"""[(tmdb, title, year, Kodi's id, percent)] of the library's movies or shows. mode: recent (what was added last first), unwatched (the
+	same, without those watched: here, on another device, or in Kodi before Lumen), all (by title)."""
+	from lumen import history, show
+	seen, titles = show.watched_all() if mode == 'unwatched' or media == 'movie' else {}, {}
+	if media == 'movie':
+		halfway = {str(p[1]): p[5] for p in history.paused('movie')} if history.leads() else {}
+		for tmdb, title, year, added, played, percent, number in _read(
+				"SELECT tmdb, title, year, added, seen, percent, id FROM movie WHERE tmdb GLOB '[0-9]*' ORDER BY added, id"):
+			done = bool(played) or history.key('movie', tmdb) in seen
+			titles[tmdb] = (added, number), done, (tmdb, title, year, number, halfway.get(tmdb) or (0 if done else percent))
+	else:
+		for tmdb, title, year, number, season, episode, added, played in _read(
+				'SELECT tmdb, title, year, show.id, season, number, added, seen FROM episode JOIN show ON show.id = episode.show '
+				"WHERE tmdb GLOB '[0-9]*'"):
+			done = bool(played) or not season or history.key('episode', tmdb, season, episode) in seen  # specials don't count
+			last, all_done, _ = titles.get(tmdb) or (('', 0), True, None)
+			titles[tmdb] = max(last, (added, number)), all_done and done, (tmdb, title, year, number, 0)
+	found = [v for v in titles.values() if mode != 'unwatched' or not v[1]]
+	if mode == 'all':
+		found.sort(key=lambda v: _alphabetical(v[2][1]))
+	else:
+		found.sort(key=lambda v: v[0], reverse=True)
+	return [v[2] for v in found]
+
+
+def _address(picture):
+	"""Kodi's image:// address of a picture as the address itself, at the size Lumen's cards take when it is TMDb's."""
+	address = unquote(picture[8:].rstrip('/')) if picture.startswith('image://') and '@' not in picture else picture
+	return address.replace('/t/p/original/', '/t/p/w500/')
+
+
+def _own(media, title, whole=True):
+	"""A title's details from what Kodi has (as sources._meta makes them), while TMDb's aren't there. whole: ask Kodi for more than its name."""
+	tmdb, name, year, number, _ = title
+	about = {}
+	if whole:
+		kind = 'movie' if media == 'movie' else 'tvshow'
+		about = _rpc('VideoLibrary.Get%sDetails' % ('Movie' if media == 'movie' else 'TVShow'), properties=[
+			'plot', 'rating', 'genre', 'runtime', 'premiered', 'art'], **{kind + 'id': number}).get(kind + 'details') or {}
+	art = {k: _address(v) for k, v in (about.get('art') or {}).items()}
+	return {'media': media, 'tmdb_id': int(tmdb), 'title': name, 'translated': '', 'year': year, 'premiered': about.get('premiered') or '',
+	        'plot': about.get('plot') or '', 'rating': round(float(about.get('rating') or 0), 1), 'votes': 0, 'genres': about.get('genre') or [],
+	        'duration': about.get('runtime') or 0, 'status': '', 'seasons': 0, 'poster': art.get('poster', ''), 'fanart': art.get('fanart', ''),
+	        'clearlogo': art.get('clearlogo', ''), 'collection': None}
+
+
+def _item(meta, title):
+	from lumen import sources
+	item = sources._item(meta)
+	if title[4]:
+		item['resume'] = [title[4], 100]
+	return item
+
+
+def row(f, key, media, mode):
+	"""A row's titles (refresh.build); f.more[key]: there are more than it holds."""
+	from lumen import sources
+	if not there():  # just added, or the service hasn't come to it yet
+		build()
+		_resolve(f)
+	titles = _pick(media, mode)
+	f.more[key] = len(titles) > sources.LIST_LIMIT
+	titles = titles[:sources.LIST_LIMIT]
+	metas = f.details_many([(media, title[0]) for title in titles])
+	if keeper:
+		keeper.look()
+	return [_item(meta or _own(media, title), title) for meta, title in zip(metas, titles)]
+
+
+def full(media, mode):
+	"""A row's full list: every title, however many. Those whose details aren't kept yet, past FULL, show what Kodi has until Keeper has
+	fetched them."""
+	from lumen import refresh
+	f, titles = refresh.fetcher(), _pick(media, mode)
+	kept = _kept(f, media, titles)
+	missing = [title[0] for title in titles if title[0] not in kept][:FULL]
+	if missing:
+		kept.update((i, meta) for i, meta in zip(missing, f.details_many([(media, i) for i in missing])) if meta)
+		f.meta.save()
+	items = [_item(kept.get(title[0]) or _own(media, title, len(titles) <= FULL), title) for title in titles]
+	return sorted(items, key=lambda i: _alphabetical(i['label'])) if mode == 'all' else items  # as they are called here, not in Kodi
+
+
+def _kept(f, media, titles):
+	"""{tmdb: its details} of the titles whose details are on disk, however old."""
+	from lumen import lang
+	keys = {title[0]: lang.key('%s:%s' % (media, title[0]), titled=True) for title in titles}
+	f._load(keys.values())
+	return {i: hit['d'] for i, hit in ((i, f.meta.get(key)) for i, key in keys.items()) if hit}
+
+
+def path(mode, media, title):
+	"""The full list's address (the row's See all)."""
+	return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'library', 'media': media, 'mode': mode, 'title': title})
+
+
+# --- The service ----------------------------------------------------------------------------------------------------
+
+class Keeper:
+	"""Keeps the index as Kodi's library is: Kodi tells what changed (told()), and now and then it is asked whether something did (check()).
+	The work is a thread's, which ends when there is none left. Not while a video plays: that comes first."""
+
+	def __init__(self, pause):
+		self.pause = pause  # wait some seconds; true when the service ends
+		self.lock, self.busy = threading.Lock(), False
+		self.whole, self.some = False, set()  # what changed
+		self.looked, self.missing = None, []  # look(): the library as it was then; the titles to fetch, None: to be found out
+
+	def told(self, method, data):
+		"""A notification of Kodi's library (servicemain.onNotification)."""
+		what = method.partition('VideoLibrary.')[2]
+		if what in ('OnScanFinished', 'OnCleanFinished', 'OnRefresh'):
+			self.change(whole=True)
+		elif what in ('OnUpdate', 'OnRemove'):
+			try:
+				data = json.loads(data)
+				item = data.get('item') or data
+				kind, number = {'tvshow': 'show'}.get(item['type'], item['type']), int(item['id'])
+			except (KeyError, TypeError, ValueError, AttributeError):
+				return
+			if kind in ('movie', 'show', 'episode'):
+				self.change(some=(kind, number))
+
+	def check(self):
+		"""Has something changed that Kodi didn't tell? The service: some time after it starts, then every hour."""
+		if not there() or time.time() - _state('made') > WHOLE or _state('count') != _now():
+			self.change(whole=True)
+
+	def look(self):
+		"""A row of the library was made: every title's details are wanted on disk, for its full list to open at once."""
+		if self.looked != have():
+			self.looked, self.missing = have(), None
+			self.change()
+
+	def change(self, whole=False, some=None):
+		with self.lock:
+			self.whole = self.whole or whole
+			if some:
+				self.some.add(some)
+			if self.busy:
+				return
+			self.busy = True
+		threading.Thread(target=self._work, name='lumen-library', daemon=True).start()
+
+	def _work(self):
+		try:
+			while not self.pause(SETTLE):
+				if xbmc.getCondVisibility('Library.IsScanningVideo | Player.HasVideo'):
+					continue
+				with self.lock:
+					whole, some = self.whole or len(self.some) > SOME, self.some
+					self.whole, self.some = False, set()
+					if not (whole or some or self.missing or self.missing is None):
+						self.busy = False
+						return
+				if whole or some:
+					self._follow(whole, some)
+				else:
+					self._fetch()
+		except Exception:
+			import traceback
+			log('not followed: %s' % traceback.format_exc(), xbmc.LOGERROR)
+			with self.lock:
+				self.busy, self.missing = False, []
+
+	def _follow(self, whole, some):
+		"""The index, and what is made from it: the cards' "local", the open pages, the library's rows."""
+		from lumen import downloads, refresh
+		before = have()
+		if whole:
+			build()
+			self.looked = None  # details are forgotten after a month
+		else:
+			update(some)
+		_resolve(refresh.fetcher())
+		if have() != before:
+			refresh.publish()
+			downloads.bump()
+		rows = refresh.keys_for('library')
+		if rows:
+			refresh.refresh(rows)
+
+	def _fetch(self):
+		"""TMDb's details of a few of the titles that have none on disk."""
+		from lumen import refresh
+		f = refresh.fetcher()
+		if self.missing is None:
+			self.missing = []
+			for media in ('movie', 'tv') if f.tmdb_token else ():
+				titles = _pick(media, 'all')
+				kept = _kept(f, media, titles)
+				self.missing += [(media, title[0]) for title in titles if title[0] not in kept]
+			if self.missing:
+				log('fetching the details of %d titles' % len(self.missing))
+			return
+		some, self.missing = self.missing[:AHEAD], self.missing[AHEAD:]
+		if not any(f.details_many(some)):
+			self.missing = []  # no connection
+		f.meta.save()
+
+
+keeper = None  # the service's

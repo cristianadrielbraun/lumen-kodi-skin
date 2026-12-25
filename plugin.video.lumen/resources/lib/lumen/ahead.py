@@ -7,7 +7,7 @@ Play while the search is still at it waits for that one (sourcelist.kept_results
 The page: a movie's (Custom_1154_LumenMovie.xml, action=cast), an episode's (Custom_1155_LumenEpisode.xml,
 action=episode_cast), a show's (Custom_1150_LumenShow.xml, action=seasons: the episode its Play button offers).
 Up Next does the same for the next episode while the current one plays (upnext.prepare).
-Not while a video plays, not for a downloaded title, not again for the same title within AGAIN seconds.
+Not while a video plays, not for a title you have as a file (downloaded, or in Kodi's library), not again for the same title within AGAIN seconds.
 The line under the page's Play button says how it goes (status(), show(): Window(Home).Property(lumen.ahead.label)):
 "Finding sources…", "18 sources · looking inside 2 of 6…", "18 sources · looked inside 6: 3 with Spanish subtitles".
 Settings: Sources > Find sources ahead (lumen_precheck_off: the search), Look inside ahead (checkgate.ahead_top:
@@ -119,7 +119,7 @@ def rested():
 
 def _request(media, tmdb, season, episode, show=show):
 	"""show: tells the page which title's line it has."""
-	from lumen import downloads, fallback
+	from lumen import downloads, fallback, library
 	if not tmdb or (media == 'episode' and not (season and episode)):
 		show('')
 		return
@@ -127,8 +127,8 @@ def _request(media, tmdb, season, episode, show=show):
 	show(key if enabled() else '')
 	if not enabled() or xbmc.Player().isPlayingVideo():
 		return
-	if downloads.state_of(downloads.index(), media, tmdb, season, episode)[0] == 'done':
-		show('')  # downloaded: played from the file (its subtitle line has the spot)
+	if downloads.state_of(downloads.index(), media, tmdb, season, episode)[0] == 'done' or library.find(media, tmdb, season, episode):
+		show('')  # played from the file (a line about it has the spot)
 		return
 	home = xbmcgui.Window(10000)
 	from lumen import sourcelist

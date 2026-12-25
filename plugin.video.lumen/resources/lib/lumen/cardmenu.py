@@ -7,8 +7,9 @@ Here:
   - state(): what the menu needs that the card doesn't carry (My List, watched, download, a show's next episode),
     read from disk like the info pages do, then lumen.card.loaded = lumen.card.key.
   - play_show(): Play on a show card: the episode the show page's Play would offer (show.next_up).
+  - play_own(): the file you have of a title: its download, else the one in Kodi's library (library.py).
   - play_start(): Play from the beginning, past POV's "Resume from…?" (the lumen.resume hand-off of buffering.py,
-    read by the POV patch, at 0 %) or a download's question.
+    read by the POV patch, at 0 %) or the question about a file of your own.
   - hide(): Remove from Continue Watching. MDBList has no way to hide an up-next show, so Lumen keeps its own list
     (continue_hidden.json): a title stays out of the row until it is played again (newer activity than the removal).
 """
@@ -41,21 +42,24 @@ def state(params):
 	media, tmdb_id = params.get('media'), params.get('tmdb_id')
 	media = {'tvshow': 'tv'}.get(media, media)  # the skin passes the card's DBType
 	season, number = params.get('season'), params.get('episode')
-	from lumen import downloads, movie, mylist
+	from lumen import downloads, library, movie, mylist
 	try:
 		if media == 'movie':
 			home.setProperty('lumen.movie.watched', '1' if movie.is_watched(tmdb_id) else '')
 			mylist.publish('movie', tmdb_id)
 			downloads.publish_state('lumen.movie', 'movie', tmdb_id)
+			home.setProperty('lumen.movie.local', '1' if library.find('movie', tmdb_id) else '')
 		elif media == 'episode':
 			home.setProperty('lumen.ep.watched', '1' if movie.is_watched(tmdb_id, season, number) else '')
 			mylist.publish('tv', tmdb_id)
 			downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
+			home.setProperty('lumen.ep.local', '1' if library.find('episode', tmdb_id, season, number) else '')
 		elif media == 'tv':
 			mylist.publish('tv', tmdb_id)
 			from lumen import show
 			up = show.next_up(PROFILE, tmdb_id)  # the show's details from TMDb, cached a day: a moment the first time
 			if up:
+				home.setProperty('lumen.show.next_own', up['own'])
 				home.setProperty('lumen.show.next_label', up['label'])
 				home.setProperty('lumen.show.next_path', up['path'])
 	except Exception as e:  # the menu still offers what doesn't need it
@@ -64,6 +68,25 @@ def state(params):
 
 
 # --- playing from a card ------------------------------------------------------------------------------------------
+
+def has_own(media, tmdb_id, season=None, episode=None):
+	"""Where you have a title's file: 'download' or 'library' (Kodi's), else ''."""
+	from lumen import downloads, library
+	if downloads.state_of(downloads.index(), media, tmdb_id, season, episode)[0] == 'done':
+		return 'download'
+	return 'library' if library.find(media, tmdb_id, season, episode) else ''
+
+
+def play_own(media, tmdb_id, season=None, episode=None, start=''):
+	"""Play the file you have of a title, its download first; start='1': from the beginning, without asking. False when there is none."""
+	from lumen import downloads, library
+	where = has_own(media, tmdb_id, season, episode)
+	if where == 'download':
+		downloads.play({'id': downloads.job_id(media, tmdb_id, season, episode), 'start': start})
+	elif where:
+		library.play({'media': media, 'tmdb_id': tmdb_id, 'season': season, 'episode': episode, 'start': start})
+	return bool(where)
+
 
 def play_show(params):
 	"""action=play_show: play the episode the show page's Play offers."""
@@ -78,17 +101,17 @@ def play_show(params):
 		xbmcgui.Dialog().notification('Lumen', t('No episode to play yet'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
-	xbmc.executebuiltin('PlayMedia("%s")' % up['path'])
+	if not play_own('episode', tmdb_id, up['season'], up['episode']):
+		xbmc.executebuiltin('PlayMedia("%s")' % up['path'])
 
 
 def play_start(params):
-	"""action=play_start: media movie | episode, tmdb_id, season, episode, dl_id when downloaded. The path is POV's,
-	from the card (lumen.movie.path / lumen.ep.path, set by its click)."""
+	"""action=play_start: media movie | episode, tmdb_id, season, episode: your own file, else POV's path from the card
+	(lumen.movie.path / lumen.ep.path, set by its click)."""
 	home = xbmcgui.Window(10000)
 	home.clearProperty('lumen.dl.mode')
-	if params.get('dl_id'):
-		from lumen import downloads
-		return downloads.play({'id': params['dl_id'], 'start': '1'})
+	if play_own(*(params.get(k) for k in ('media', 'tmdb_id', 'season', 'episode')), start='1'):
+		return
 	from lumen import buffering, fallback
 	meta = {'media': params.get('media'), 'tmdb_id': params.get('tmdb_id'), 'season': params.get('season'),
 	        'episode': params.get('episode')}

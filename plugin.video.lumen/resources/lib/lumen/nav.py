@@ -28,14 +28,14 @@ DEPTH = 40  # frames kept: a long walk forgets its oldest pages
 FIELDS = {
 	'movie': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'runtime', 'path',
 	          'percent', 'verb', 'tagline', 'scores', 'director', 'writer', 'cert', 'watched', 'inlist', 'loaded',
-	          'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error', 'subs_state', 'subs_label',
+	          'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error', 'subs_state', 'subs_label', 'local',
 	          'more_similar', 'more_director', 'more_genre'),
 	'show': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'season', 'season_btn',
-	         'focus_index', 'inlist', 'scores', 'loaded', 'rev', 'seasons', 'next_label', 'next_path', 'air_head',
+	         'focus_index', 'inlist', 'scores', 'loaded', 'rev', 'seasons', 'next_label', 'next_path', 'next_own', 'air_head',
 	         'air_text', 'eps_id', 'eps_season', 'dl_total', 'dl_state', 'dl_label'),
 	'ep': ('key', 'path', 'code', 'title', 'plot', 'verb', 'season', 'number', 'from_show', 'still', 'spoiler', 'plot_full', 'still_full', 'aired', 'runtime',
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
-	       'subs_state', 'subs_label'),
+	       'subs_state', 'subs_label', 'local'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
 }
 MOVIE, SHOW, EPISODE, PERSON = 1154, 1150, 1155, 1157  # the windows (skin.lumen/xml/Custom_<id>_*.xml)

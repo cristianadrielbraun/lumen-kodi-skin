@@ -10,7 +10,7 @@ still seek. POV's own Skip Intro is switched off while Lumen's is on, and back o
 Up Next: the next episode comes from TMDb's season records (show.py's caches); one that has not aired yet, or a show
 that is caught up, gets no card. The card shows when the credits start (when known), else lead() seconds before the
 end, and counts down lead() seconds of playback (pausing pauses it; never past the end of the file).
-  - Downloaded next episode: plays the file (action=dl_play), straight over the current one.
+  - Downloaded next episode, or one in Kodi's library: plays the file (cardmenu.play_own), straight over the current one.
   - Otherwise POV plays it (mode=play_media). A while before the card, POV scrapes it in the background
     (background=true: nothing shows, the results land in POV's caches), so its source search is quick later.
     Settings > Playback chooses whether Lumen's source list opens or picks by itself (sourcelist.autopick: the
@@ -125,24 +125,29 @@ def next_episode(tmdb_id, season, episode):
 	if still and spoilers.on() and tuple(following) not in show._history(tmdb_id)[0]:  # Hide episode spoilers
 		still = spoilers.one(ep['still_path'], log)  # '' (the show's fanart) if it can't be made
 	nxt = {'tmdb': str(tmdb_id), 'season': following[0], 'episode': following[1], 'name': ep.get('name') or '',
-	       'runtime': ep.get('runtime') or 0, 'still': still, 'download': None}
-	from lumen import downloads
+	       'runtime': ep.get('runtime') or 0, 'still': still, 'download': None, 'library': None}
+	from lumen import downloads, library
 	if downloads.enabled():
 		job = downloads.index().get(downloads.job_id('episode', tmdb_id, following[0], following[1]))
 		if job and job.get('status') == 'done' and xbmcvfs.exists(downloads.local_path(job)):
 			nxt['download'] = job['id']
+	if not nxt['download']:
+		nxt['library'] = library.reached('episode', tmdb_id, following[0], following[1])
 	return nxt
 
 
 def play_url(nxt):
 	if nxt['download']:
 		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'dl_play', 'id': nxt['download'], 'percent': ''})
+	if nxt['library']:
+		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'lib_play', 'media': 'episode', 'tmdb_id': nxt['tmdb'],
+		                                                    'season': nxt['season'], 'episode': nxt['episode']})
 	return _pov(mode='play_media', mediatype='episode', tmdb_id=nxt['tmdb'], season=nxt['season'], episode=nxt['episode'])
 
 
 def prepare(nxt):
 	"""POV scrapes the next episode now, out of sight, so its source search is quick when it plays."""
-	if nxt['download']:
+	if nxt['download'] or nxt['library']:
 		return
 	log('preparing S%dE%d' % (nxt['season'], nxt['episode']))
 	xbmc.executebuiltin('RunPlugin(%s)' % _pov(mode='play_media', mediatype='episode', tmdb_id=nxt['tmdb'],
@@ -316,7 +321,7 @@ class Watcher(threading.Thread):
 		         'un.title': nxt['name'] or t('Episode %d') % nxt['episode'], 'un.play': t('Play now'),
 		         'un.cancel': t('Cancel'), 'un.counting': '' if waits else '1',
 		         'un.meta': '  •  '.join(x for x in (show_name, t('Downloaded') if nxt['download'] else
-		                                              (t('%d min') % nxt['runtime'] if nxt['runtime'] else '')) if x)}
+		                                              t('In your library') if nxt['library'] else (t('%d min') % nxt['runtime'] if nxt['runtime'] else '')) if x)}
 		for k, v in props.items():
 			card.setProperty(k, v)
 		outcome = {'end': None}
@@ -395,7 +400,7 @@ class Watcher(threading.Thread):
 		url = play_url(nxt)
 		log('playing %s' % url)
 		self.abort()
-		if nxt['download']:  # a file: it replaces the current video straight away
+		if nxt['download'] or nxt['library']:  # a file: it replaces the current video straight away
 			xbmc.executebuiltin('RunPlugin(%s)' % url)
 			return
 		# POV: stop first, as its own next-episode does, then play (POV's search, then the source list or its pick)

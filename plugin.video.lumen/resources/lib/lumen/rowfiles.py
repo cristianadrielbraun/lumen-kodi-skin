@@ -107,7 +107,8 @@ class _Publisher:
 
 	def sign(self, key, ids):
 		"""What a row's file depends on; ids: its titles' download ids."""
-		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs}]
+		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs},
+		                     [i for i in ids if i in self.look.own]]
 
 	def write(self, name, text):
 		"""Whole or not at all: Kodi may be reading."""

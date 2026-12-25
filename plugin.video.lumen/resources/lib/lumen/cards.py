@@ -11,6 +11,7 @@ makes cards sets the same ones. A stored title's (facts()):
   percent (how far it was watched), watched
   rank (Top 10), badge (New · S2 E4), download (done, downloading, queued, failed), subs_es, subs_code; tile (a genre):
     drawn over the picture; extra says that a card has one of them
+  local (in Kodi's library: Play plays that file: library.py)
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
   poster, fanart, clearlogo, bar (the slice of the backdrop behind Home's top bar, blurred): pictures
 The lists of the pages (movie.py, show.py, person.py, downloads.py) add their own: thumb (a person, an episode), owner...
@@ -67,15 +68,17 @@ def hidden_plots():
 
 class Look:
 	"""What cards depend on besides their titles, read once for all of them: Lite's smaller pictures, the downloads'
-	badges, Kodi's hidden plots."""
+	badges, what Kodi's library has, Kodi's hidden plots."""
 
 	def __init__(self):
+		from lumen import library
 		self.lite = config.lite()
 		self.jobs = downloads()
 		self.chips = {}  # downloads with subtitles in the subtitle language: {id: chip text}
 		if any(j.get('status') == 'done' for j in self.jobs.values()):  # the chips are for downloaded titles only
 			from lumen import subs
 			self.chips = subs.with_subtitles()
+		self.own = library.have()
 		self.hidden = hidden_plots()
 
 	def plot(self, text, kind):
@@ -158,7 +161,7 @@ def facts(it, look):
 		'rating': '%.1f' % m['rating'] if m['rating'] > 0 else '', 'mins': round((m['duration'] or 0) / 60),
 		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'rank': it.get('rank'), 'badge': it.get('badge'),
 		'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip,
-		'extra': '1' if state or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+		'local': '1' if job_id(it) in look.own else '', 'extra': '1' if state or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')

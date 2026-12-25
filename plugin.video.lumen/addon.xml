@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.18.1" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.19.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.18.1: Episodes played from Kodi's own library count for their own show. Lumen took them for another one, so MDBList could get the wrong show as watched or stopped halfway, and Up Next and Skip Intro could follow the wrong one. Marks MDBList already has stay: remove them there.
+		<news>0.19.0: Your own files. Lumen knows which films and episodes you have in Kodi's library, and Play plays them: on their pages, on the cards, in the card menu and in Up Next. The sources are one button away, in Search online. Three new rows for films and three for shows: New in Your Library, Not Watched in Your Library and Your Library. Add them from Manage rows, Add a list, Your library; they need no MDBList account. What you mark as watched in Lumen is marked in Kodi's library too. Lumen finds a title by the TMDb, IMDb or TVDB number that Kodi's scan gives it; what add-ons put in the library as streams isn't counted. The buttons on the pages come with skin 0.22.0.
+0.18.1: Episodes played from Kodi's own library count for their own show. Lumen took them for another one, so MDBList could get the wrong show as watched or stopped halfway, and Up Next and Skip Intro could follow the wrong one. Marks MDBList already has stay: remove them there.
 0.18.0: Goes with the new arrangement of Lumen's settings: messages that send you to a setting name its new place, and after changing the corners or the performance you are back on the same setting.
 0.17.0: Tells the skin how this device is doing while System info is open, where each day starts in Events, and how much room is left in the folders open in Files.
 0.16.0: Tells the skin what this device is (its system, processor, memory and the room left on its disks), for the System info page, and an add-on's name and picture, for the page with its settings.

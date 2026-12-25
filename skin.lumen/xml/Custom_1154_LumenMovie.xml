@@ -163,9 +163,10 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 					<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
-					<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+					<onclick condition="$EXP[L_MvLocal]">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
 				</control>
-				<!-- a downloaded title: POV's search and source list anyway, as if it were not downloaded -->
+				<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 				<control type="button" id="1187">
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
@@ -178,7 +179,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
 					<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 					<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
 				</control>
@@ -281,7 +282,18 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
-				<visible>!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal] + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+			</control>
+			<!-- Play plays your own file -->
+			<control type="label">
+				<left>44</left>
+				<top>662</top>
+				<width>1500</width>
+				<height>28</height>
+				<font>L_Small</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$LOCALIZE[31898]</label>
+				<visible>$EXP[L_MvLocal]</visible>
 			</control>
 			<!-- Cast -->
 			<control type="label">

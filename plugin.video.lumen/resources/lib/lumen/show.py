@@ -276,7 +276,9 @@ def _again(tmdb_id, season=None):
 def next_up(profile, tmdb_id, data=None):
 	"""The episode a show's Play offers: the one it goes on with (_continue_entry), else the episode after the
 	last one watched, else the very first episode. {label, path, season, episode, pov (POV plays it: its sources can
-	be checked ahead), entry, following}, or None for a show without episodes."""
+	be checked ahead), own (where you have its file, which plays instead: cardmenu.has_own), entry, following}, or None for a show
+	without episodes."""
+	from lumen import cardmenu
 	if data is None:
 		data = show_data(profile, tmdb_id)
 	numbered = [s for s in data.get('seasons') or [] if s.get('season_number')]
@@ -293,12 +295,12 @@ def next_up(profile, tmdb_id, data=None):
 	else:
 		return None
 	return {'label': label % (season, episode), 'path': path, 'season': season, 'episode': episode,
-	        'pov': 'plugin.video.pov' in path, 'entry': entry, 'following': following, 'watched': watched}
+	        'pov': 'plugin.video.pov' in path, 'own': cardmenu.has_own('episode', tmdb_id, season, episode), 'entry': entry, 'following': following, 'watched': watched}
 
 
 def seasons(profile, tmdb_id):
 	"""The show page's seasons, and the episode its Play offers when POV plays it (season, episode), else None. Also sets
-	lumen.show.next_label / next_path (Play), seasons, air_head / air_text, inlist, season (the one selected) and season_btn
+	lumen.show.next_label / next_path / next_own (Play), seasons, air_head / air_text, inlist, season (the one selected) and season_btn
 	on the Home window; the scores as soon as they are in."""
 	from lumen import mylist, scores
 	arriving = scores.start(profile, 'tv', tmdb_id)
@@ -314,7 +316,7 @@ def seasons(profile, tmdb_id):
 	values = {'seasons': t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered), 'air_head': head, 'air_text': text,
 	          'inlist': '1' if mylist.contains('tv', tmdb_id) else ''}
 	if up:
-		values.update(next_label=up['label'], next_path=up['path'])
+		values.update(next_label=up['label'], next_path=up['path'], next_own=up['own'])
 
 	# Season row (skin: auto-width buttons, ids SEASON_BUTTONS + 3*index, +2 for a fully watched season's selected
 	# look; tools/build_season_row.py).
@@ -450,7 +452,8 @@ def episodes(profile, tmdb_id, season):
 			'plot': '' if hide else wrap.lines(look.plot(e.get('overview'), '' if seen else 'episode')), 'premiered': lang.kodi_date(air),
 			'mins': runtime, 'rating': '%.1f' % e['vote_average'] if e.get('vote_average') else '', 'thumb': still, 'fanart': still,
 			'watched': '1' if seen else '', 'percent': cards.percent(resume) or '', 'spoiler': '1' if hide else '',  # the skin says why there is no plot
-			'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip}, {
+			'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip,
+			'local': '1' if downloads.job_id('episode', tmdb_id, season, num) in look.own else ''}, {
 			'mediatype': 'episode', 'meta': dict(media='tv', title='', status='', year=0, plot='' if hide else e.get('overview') or '', genres=[],
 			                                     premiered=air, rating=round(float(e.get('vote_average') or 0), 1), votes=int(e.get('vote_count') or 0),
 			                                     duration=runtime * 60, tmdb_id=''),

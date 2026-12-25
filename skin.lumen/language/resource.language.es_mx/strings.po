@@ -798,6 +798,12 @@ msgctxt "#31828"
 msgid "Find more subtitles"
 msgstr "Buscar más subtítulos"
 
+#: /xml/Custom_1150_LumenShow.xml, /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
+#. under Play, for a movie or episode Kodi's library has
+msgctxt "#31898"
+msgid "Plays your own file, from Kodi's library"
+msgstr "Reproduce tu propio archivo, de la biblioteca de Kodi"
+
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 msgctxt "#31829"
 msgid "Cast & Crew"

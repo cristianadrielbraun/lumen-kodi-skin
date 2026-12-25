@@ -157,6 +157,9 @@ def tmdb(path, query):
 		return _page(int(time.time() // 86400) % 100, p[1], page)
 	if p[0] == 'collection':
 		return {'parts': []}
+	if p[0] == 'find':  # by IMDb's or TVDB's number: the title of that number
+		number = FIRST + int(re.sub(r'\D', '', p[1]) or 0)
+		return {'movie_results': [_credit(number, 'movie')], 'tv_results': [_credit(number, 'tv')]}
 	if p[0] == 'configuration':
 		return {}
 	return None

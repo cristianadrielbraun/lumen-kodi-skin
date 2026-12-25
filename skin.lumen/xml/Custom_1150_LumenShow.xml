@@ -150,7 +150,9 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">ClearProperty(lumen.dl.mode,home)</onclick>
-					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
+					<!-- the episode is a file of yours (downloaded, or in Kodi's library): that one plays -->
+					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<control type="button" id="1161">
@@ -210,7 +212,18 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.ahead.label)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))</visible>
+			</control>
+			<!-- Play plays your own file -->
+			<control type="label">
+				<left>44</left>
+				<top>584</top>
+				<width>1500</width>
+				<height>28</height>
+				<font>L_Small</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$LOCALIZE[31898]</label>
+				<visible>String.IsEqual(Window(Home).Property(lumen.show.next_own),library)</visible>
 			</control>
 			<!-- Season buttons: auto width; fully watched seasons use a pill whose fixed right end holds the check badge
 			     (concentric with the end), and get invisible padding so the label clears it. Plain buttons, three ids per
@@ -2298,6 +2311,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.writer,home)</onclick>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.loaded,home)</onclick>
 				<onclick>SetProperty(lumen.ep.path,$ESCINFO[Container(1152).ListItem.FileNameAndPath],home)</onclick>
+				<onclick>SetProperty(lumen.ep.local,$INFO[Container(1152).ListItem.Property(local)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Property(season)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.number,$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.code,S$INFO[Container(1152).ListItem.Property(season)] · E$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
