@@ -348,6 +348,21 @@ def settings_open(pid):
 	return measure(pid, body)
 
 
+def home_settings(pid):
+	"""From Home to the settings by its gear menu, and back: what moves between the two pages."""
+	home(pid)
+	settle(pid)
+
+	def body():
+		for _ in range(4):
+			builtin('SetFocus(9010)')
+			time.sleep(0.5)
+			key('Select', 2, 0.8)  # the menu, its first row
+			time.sleep(0.4)
+			key('Back', 1, 1.2)
+	return measure(pid, body)
+
+
 def rows_scroll(pid):
 	"""Down the rows of a settings page and back up, and the same in the gear menu: the light that goes from row to row."""
 	home(pid)
@@ -814,7 +829,7 @@ def restart_box():
 			time.sleep(0.02)
 
 
-SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, settings_open, rows_scroll, info_page, title_pages, show_page, full_list,
+SCENARIOS = [home_idle, pages_rest, home_scroll, home_deep, home_tabs, key_delay, keys, home_open, kodi_pages, settings_scroll, settings_open, home_settings, rows_scroll, info_page, title_pages, show_page, full_list,
              menus, source_list, row_calls, skin_reload]
 
 

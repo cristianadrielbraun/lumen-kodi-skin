@@ -250,14 +250,21 @@ def build():
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
-	w('\t<include>L_PageFade</include>')
+	# to the settings and back (tools/build_pages.py: FROM_HOME)
+	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')
+	w('\t<onunload condition="Window.Next(settings)">SetProperty(lumen.settings.opens,1,home)</onunload>')
+	moves = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
+	w('\t' + moves('L_HomeOpens'))
 	w('\t<controls>')
 	w('\t\t<control type="group">  <!-- the whole page -->')
 	w('\t\t<include content="L_Covered">%s</include>' % param('by', '$EXP[L_OverPage]'))
+	w('\t\t<control type="group">' + moves('L_HomePicture'))
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
 	w('\t\t<include content="L_Backdrop">%s</include>' % param('art', '$VAR[L_Hero_fanart]'))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
+	w('\t\t</control>')
+	w('\t\t' + moves('L_SunkUnder'))
 
 	w('\t\t<!-- which file each row shows, and the rows\' titles (lumen/rowfiles.py); off the screen -->')
 	w('\t\t<control type="list" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><orientation>horizontal</orientation>'
@@ -273,8 +280,11 @@ def build():
 		w('\t\t\t<onfocus condition="%s">SetFocus(%d)</onfocus>' % (escape(on), tab))
 	w('\t\t</control>')
 
+	w('\t\t<control type="group">' + moves('L_HomeBar'))
 	x.extend(lite_snap(top_bar_background()))
+	w('\t\t</control>')
 
+	w('\t\t<control type="group">' + moves('L_HomeWords'))
 	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
@@ -287,7 +297,9 @@ def build():
 	w('\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>')
 	w('\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>')
 	w('\t\t</control>')
+	w('\t\t</control>')
 
+	w('\t\t<control type="group">' + moves('L_HomeRows'))
 	for p in ps:
 		rows = p['rows']
 		w('\t\t<!-- Page: %s -->' % p['page'])
@@ -335,8 +347,10 @@ def build():
 	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
 	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
 		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
+	w('\t\t</control>')
 
-	x.extend(lite_snap(top_bar()))
+	x.extend(lite_snap(top_bar(moves)))
+	w('\t\t' + moves('L_Sunk'))
 	w('\t\t</control>')
 	w('\t</controls>')
 	w('</window>')
@@ -514,10 +528,11 @@ def tab_highlight():
 	return out
 
 
-def top_bar():
+def top_bar(moves):
 	out = ['\t\t<!-- Top bar: search field that expands left, tabs, clock + settings -->',
 	       '\t\t<control type="group" id="8999">']
 	w = lambda line: out.append('\t\t\t' + line)
+	w('<control type="group">' + moves('L_HomeBar'))
 	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
 	w(image(696, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
@@ -571,10 +586,11 @@ def top_bar():
 			w('<control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><align>center</align><aligny>center</aligny>'
 			  '<font>L_Menu</font><textcolor>%s</textcolor><label>%s</label>%s%s</control>' % (left, width, color, label,
 			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"'), shift_right(page)))
-	w('<control type="label"><left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
+	w('</control>')
+	w('<control type="label">' + moves('L_HomeClock') + '<left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
 	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label>'
 	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > Appearance > Show clock
-	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label />'
+	w('<control type="button" id="9010">' + moves('L_HomeGear') + '<left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
 	  '<onclick>ActivateWindow(1103)</onclick><onleft>%d</onleft>' % TABS[-1][0])
 	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('downloads', 1160), ('search', 1300)):

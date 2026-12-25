@@ -3,11 +3,17 @@
 <window type="dialog" id="1103">
 	<defaultcontrol always="true">3</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
-	</include>
+	<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite)">
+		<effect type="fade" start="0" end="100" time="160" />
+	</animation>
+	<animation type="WindowClose" condition="![String.IsEqual(Window(Home).Property(lumen.settings.light),menu)] + !Skin.HasSetting(lumen_lite)">
+		<effect type="fade" start="100" end="0" time="100" />
+	</animation>
+	<animation type="WindowClose" condition="[String.IsEqual(Window(Home).Property(lumen.settings.light),menu)] + !Skin.HasSetting(lumen_lite)">
+		<effect type="fade" start="100" end="100" time="140" />
+	</animation>
 	<onload>SetFocus(3,0,absolute)</onload>
+	<onload>ClearProperty(lumen.settings.light,home)</onload>
 	<controls>
 		<control type="image">
 			<left>0</left>
@@ -16,19 +22,28 @@
 			<height>1080</height>
 			<texture>lumen/veil.png</texture>
 		</control>
-		<control type="image">
-			<left>1816</left>
-			<top>40</top>
-			<width>64</width>
-			<height>64</height>
-			<texture colordiffuse="FFEADBC0">lumen/disc.png</texture>
-		</control>
-		<control type="image">
-			<left>1822</left>
-			<top>46</top>
-			<width>52</width>
-			<height>52</height>
-			<texture colordiffuse="FF141418">lumen/menu_gear.png</texture>
+		<control type="group">
+			<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="90" />
+				<effect type="zoom" start="100" end="70" time="140" center="1848,72" tween="cubic" easing="in" />
+			</animation>
+			<control type="image">
+				<left>1816</left>
+				<top>40</top>
+				<width>64</width>
+				<height>64</height>
+				<texture colordiffuse="FFEADBC0">lumen/disc.png</texture>
+			</control>
+			<control type="image">
+				<left>1822</left>
+				<top>46</top>
+				<width>52</width>
+				<height>52</height>
+				<texture colordiffuse="FF141418">lumen/menu_gear.png</texture>
+				<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
+					<effect type="rotate" start="0" end="-60" time="140" center="1848,72" tween="cubic" easing="in" />
+				</animation>
+			</control>
 		</control>
 		<control type="label">
 			<left>1430</left>
@@ -43,10 +58,14 @@
 			<label>$INFO[System.Time]</label>
 			<visible>!Skin.HasSetting(lumen_no_clock)</visible>
 		</control>
+		<include content="L_MenuLight" condition="!Skin.HasSetting(lumen_lite)" />
 		<control type="group">
 			<left>1240</left>
 			<top>0</top>
 			<animation effect="slide" start="0,-24" end="0,0" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="90" />
+			</animation>
 			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="3" />
 			</include>
@@ -62,7 +81,7 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(3) + Integer.IsGreater(Container(3).NumAllItems,0)" />
+				<param name="shown" value="Control.HasFocus(3) + Integer.IsGreater(Container(3).NumAllItems,0) + ![String.IsEqual(Window(Home).Property(lumen.settings.light),menu)]" />
 			</include>
 			<control type="list" id="3">
 				<left>0</left>
@@ -311,7 +330,8 @@
 					<item>
 						<label>$LOCALIZE[5]</label>
 						<property name="lumen.icon">lumen/menu_sliders.png</property>
-						<onclick>Dialog.Close(1103,true)</onclick>
+						<onclick>SetProperty(lumen.settings.light,menu,home)</onclick>
+						<onclick>Dialog.Close(1103)</onclick>
 						<onclick>ActivateWindow(Settings)</onclick>
 					</item>
 					<item>

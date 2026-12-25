@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.22.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.23.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.19.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.22.0: Your own files. The pages of films, shows and episodes say when Play plays the file you have in Kodi's library, and Search online, beside it, looks for sources instead. A click on a card and the card menu play your file too. Your library's own rows are in Manage rows, Add a list, Your library.
+		<news>0.23.0: Going to the settings from the gear menu, and back to Home, is one movement. Home moves up and away with the menu, the light of the row you chose gathers into a disc and drops into the drawing of the section, which lights up, and the posters are dealt one by one. Going back, the posters sink while Home comes down into place, and the light flies up to the gear, which turns as it lands. In Lite nothing changes.
+0.22.0: Your own files. The pages of films, shows and episodes say when Play plays the file you have in Kodi's library, and Search online, beside it, looks for sources instead. A click on a card and the card menu play your file too. Your library's own rows are in Manage rows, Add a list, Your library.
 0.21.1: The movement into a settings section and back now starts once the page is there, so it plays whole on a slow device too: in Lumen's own sections most of it was over before the page appeared. Those sections also open sooner, as only the one you open is loaded. In Lite nothing changes, except that they open sooner too.
 0.21.0: Opening a section from the settings posters, and going back, is one movement. The poster you choose comes a little closer while the others part to both sides, its light flies up and becomes the pill on the section's first tab, and the rows appear from top to bottom. Going back, the light leaves the tab or the row you were on and returns to the poster, and the others close in around it. The pages of This device do the same; Files, Profiles and Events, which have no tabs, without the light. In Lite nothing changes.
 0.20.0: The text of the selected row or tab changes colour together with the light that glides to it, not before it, so there is no flash on the way: in menus, lists, settings and their tabs, dialogs, the source list, the subtitle search, downloads and the player's track lists. In Lite nothing changes.

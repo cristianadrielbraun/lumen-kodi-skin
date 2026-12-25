@@ -241,8 +241,9 @@ def list_light(c):
 		texts = next(k for k in c.children if getattr(k, 'tag', None) == 'itemlayout').children
 		focused.children[1:] = blend(of, focused.children[1:], texts)
 		clocks = [list_clocks(of)]
+	taken = getattr(c, 'taken', None)  # a condition: something else draws it now (build_pages.py: menu_light)
 	return clocks + [row_light(of, int(child(c, 'left') or 0) + x, int(child(c, 'top') or 0) + y, w, h, *steps, look=look,
-	                 shown='Control.HasFocus(%s) + Integer.IsGreater(Container(%s).NumAllItems,0)' % (of, of))]
+	                 shown='Control.HasFocus(%s) + Integer.IsGreater(Container(%s).NumAllItems,0)' % (of, of) + (' + ![%s]' % taken if taken else ''))]
 
 
 def rows_light(c, beside):
