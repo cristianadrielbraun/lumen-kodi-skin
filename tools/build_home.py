@@ -55,7 +55,10 @@ PRELOAD, PRELOAD_LITE = 2, 1
 GAP = 2
 # Rows more than KEEP above the focus: Kodi works on every visible row of a grouplist each frame, on screen or not, so
 # without this Home got slower with every row you went down. Only their list is hidden (the row keeps its place, or the
-# page would jump) and it keeps its titles; KEEP rows stay ready so that Up always finds one to focus.
+# page would jump) and it keeps its titles; KEEP rows stay ready so that Up finds one drawn. The hidden ones can have the focus all the
+# same (allowhiddenfocus in L_PosterRow and L_LandscapeRow): a grouplist scrolls to its top for the first row that can have it, so the
+# topmost row that wasn't hidden left the page blank, its ring around nothing, when Up reached it: past a row without cards, or
+# with two presses in one frame; and with no row left to go to, Up went to the top bar.
 KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')

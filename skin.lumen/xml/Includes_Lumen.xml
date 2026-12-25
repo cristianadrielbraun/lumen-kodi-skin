@@ -840,7 +840,7 @@
 		<param name="up">noop</param>
 		<param name="down">noop</param>
 		<param name="passed">false</param>
-		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
+		<param name="far">false</param>  <!-- the focus is rows below: the list is not drawn, but can have the focus (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
@@ -861,7 +861,7 @@
 				</control>
 				<control type="list" id="$PARAM[id]">
 					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
-					<visible>![$PARAM[far]]</visible>
+					<visible allowhiddenfocus="true">![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
@@ -886,7 +886,7 @@
 		<param name="down">noop</param>
 		<param name="passed">false</param>
 		<param name="search">false</param>  <!-- a row of search results: says so when it has none -->
-		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
+		<param name="far">false</param>  <!-- the focus is rows below: the list is not drawn, but can have the focus (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
@@ -917,7 +917,7 @@
 				</control>
 				<control type="list" id="$PARAM[id]">
 					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
-					<visible>![$PARAM[far]]</visible>
+					<visible allowhiddenfocus="true">![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
