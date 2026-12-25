@@ -3,9 +3,10 @@
 <window type="window">
 	<defaultcontrol always="true">2</defaultcontrol>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.Previous(settings)]" />
+		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
 	</include>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
@@ -16,8 +17,8 @@
 			<width>640</width>
 			<height>640</height>
 			<texture background="true" diffuse="lumen/settings/fade.png">lumen/settings/profiles_art.png</texture>
-			<animation type="WindowOpen" condition="Window.Previous(settings) + !Skin.HasSetting(lumen_lite)">
-				<effect type="slide" start="-120,24" end="0,0" time="320" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="slide" start="0,0" end="-120,24" time="320" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="label">
@@ -78,9 +79,9 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$VAR[L_ProfileAbout]</label>
 			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="group">
@@ -106,9 +107,9 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[31126]</label>
 			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="group">
@@ -145,9 +146,9 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[31127]</label>
 			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="group">
@@ -184,9 +185,9 @@
 				<wrapmultiline>true</wrapmultiline>
 				<label>$LOCALIZE[31128]</label>
 			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="label">
@@ -199,9 +200,9 @@
 			<selectedcolor>lumen_text</selectedcolor>
 			<aligny>center</aligny>
 			<label>$LOCALIZE[31115]</label>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="list" id="2">
@@ -508,15 +509,15 @@
 					</control>
 				</control>
 			</focusedlayout>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<control type="group">
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 			<include content="L_GlideRing">
 				<param name="left" value="30" />
@@ -575,9 +576,9 @@
 				<label2>$INFO[System.ProfileAutoLogin]</label2>
 				<visible>!System.HasLoginScreen + Integer.IsGreater(System.ProfileCount,1)</visible>
 			</control>
-			<animation type="WindowOpen" condition="[Window.Previous(settings)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="200" />
-				<effect type="slide" start="0,28" end="0,0" time="280" tween="cubic" easing="out" />
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
 		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />

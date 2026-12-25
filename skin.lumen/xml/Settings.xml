@@ -7,7 +7,7 @@
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)]" />
+		<param name="other" value="![[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
 	</include>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
@@ -69,8 +69,8 @@
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>Lumen</label>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="0" end="100" time="200" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="0" time="200" />
 					</animation>
 				</control>
 				<control type="list" id="9001">
@@ -78,14 +78,14 @@
 					<top>40</top>
 					<width>1900</width>
 					<height>370</height>
-					<animation type="WindowOpen" condition="[[Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)]] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="1" delay="439" />
+					<animation type="Conditional" condition="[[[Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)] | [Window.Previous(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)]] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="440" />
+						<effect type="fade" start="100" end="0" time="1" />
 					</animation>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="200" delay="80" />
-						<effect type="slide" start="0,60" end="0,0" time="320" delay="80" tween="cubic" easing="out" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="400" />
+						<effect type="fade" start="100" end="0" time="200" delay="120" />
+						<effect type="slide" start="0,0" end="0,60" time="320" tween="cubic" easing="in" />
 					</animation>
 					<orientation>horizontal</orientation>
 					<include content="L_Scroll">
@@ -238,8 +238,8 @@
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>Kodi</label>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="0" end="100" time="200" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="0" time="200" />
 					</animation>
 				</control>
 				<control type="list" id="9002">
@@ -247,14 +247,14 @@
 					<top>40</top>
 					<width>1900</width>
 					<height>370</height>
-					<animation type="WindowOpen" condition="[[Window.Previous(playersettings)] | [Window.Previous(mediasettings)] | [Window.Previous(interfacesettings)] | [Window.Previous(systemsettings)] | [Window.Previous(servicesettings)] | [Window.Previous(pvrsettings)] | [Window.Previous(gamesettings)]] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="1" delay="439" />
+					<animation type="Conditional" condition="[[[Window.Previous(playersettings)] | [Window.Previous(mediasettings)] | [Window.Previous(interfacesettings)] | [Window.Previous(systemsettings)] | [Window.Previous(servicesettings)] | [Window.Previous(pvrsettings)] | [Window.Previous(gamesettings)]] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="440" />
+						<effect type="fade" start="100" end="0" time="1" />
 					</animation>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="200" delay="80" />
-						<effect type="slide" start="0,60" end="0,0" time="320" delay="80" tween="cubic" easing="out" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="400" />
+						<effect type="fade" start="100" end="0" time="200" delay="120" />
+						<effect type="slide" start="0,0" end="0,60" time="320" tween="cubic" easing="in" />
 					</animation>
 					<orientation>horizontal</orientation>
 					<include content="L_Scroll">
@@ -397,8 +397,8 @@
 					<selectedcolor>lumen_text</selectedcolor>
 					<aligny>center</aligny>
 					<label>$LOCALIZE[31054]</label>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="0" end="100" time="200" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="0" time="200" />
 					</animation>
 				</control>
 				<control type="list" id="9003">
@@ -406,14 +406,14 @@
 					<top>40</top>
 					<width>1900</width>
 					<height>370</height>
-					<animation type="WindowOpen" condition="[[Window.Previous(addonbrowser)] | [Window.Previous(filemanager)] | [Window.Previous(profiles)] | [Window.Previous(systeminfo)] | [Window.Previous(eventlog)]] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="1" delay="439" />
+					<animation type="Conditional" condition="[[[Window.Previous(addonbrowser)] | [Window.Previous(filemanager)] | [Window.Previous(profiles)] | [Window.Previous(systeminfo)] | [Window.Previous(eventlog)]] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="440" />
+						<effect type="fade" start="100" end="0" time="1" />
 					</animation>
-					<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-						<effect type="fade" start="100" end="100" time="1" />
-						<effect type="fade" start="0" end="100" time="200" delay="80" />
-						<effect type="slide" start="0,60" end="0,0" time="320" delay="80" tween="cubic" easing="out" />
+					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="400" />
+						<effect type="fade" start="100" end="0" time="200" delay="120" />
+						<effect type="slide" start="0,0" end="0,60" time="320" tween="cubic" easing="in" />
 					</animation>
 					<orientation>horizontal</orientation>
 					<include content="L_Scroll">
@@ -531,8 +531,9 @@
 		</control>
 		<include content="L_Closes" condition="!Skin.HasSetting(lumen_lite)" />
 		<control type="group">
-			<animation type="WindowOpen" condition="[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="0" end="100" time="120" delay="140" />
+			<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="100" time="260" />
+				<effect type="fade" start="100" end="0" time="120" />
 			</animation>
 			<include content="L_GlidePosters">
 				<param name="top" value="560" />

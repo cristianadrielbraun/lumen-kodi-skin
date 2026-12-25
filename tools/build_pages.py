@@ -230,24 +230,49 @@ def background():
 
 # How the settings move (not in Lite): what is new comes from the side the focus went to, and a section opens as if one went into its
 # poster: its drawing, its name and the light behind them slide to their places there, and back again. All of it eases as the ring does.
-FROM_HUB = 'Window.Previous(settings)'
-FROM_SECTION = ' | '.join('Window.Previous(%s)' % window for window in (
-	'skinsettings', *SECTIONS, 'addonbrowser', 'filemanager', 'profiles', 'systeminfo', 'eventlog'))
+# Both hold only while Kodi prepares the page (from_there). Kodi itself remembers the window before for as long as the page is open, except after
+# Back: so each of these pages fills OPENS as it closes, and empties it as it opens.
+OPENS = 'lumen.settings.opens'
+OPENING = '!String.IsEmpty(Window(Home).Property(%s))' % OPENS
+FROM_HUB = 'Window.Previous(settings) + ' + OPENING
+FROM_SECTION = '[%s] + %s' % (' | '.join('Window.Previous(%s)' % window for window in (
+	'skinsettings', *SECTIONS, 'addonbrowser', 'filemanager', 'profiles', 'systeminfo', 'eventlog')), OPENING)
 CARRY = '320'  # how long that takes
 
 
+def from_there(where, *effects):
+	"""effects, as the page opens from the one where says (FROM_HUB, FROM_SECTION or a part of them). Not a WindowOpen animation: Kodi counts those from
+	before it loads the page, so on a slow box, or with a page that takes long to load, most of it was over at the first picture. Instead the page
+	is made as the effects start, by a Conditional animation that is already done when the page opens; where stops being true once it has been drawn, and
+	Kodi plays it backwards, from then on. So each effect is written the other way round: its end first, its delay counted from the end of them all, and
+	what eases out easing in. It also leaves the control free to have the focus meanwhile, whatever the delays."""
+	effects = [e for e in effects if e is not None]
+	ends = lambda e: int(e.attrs.get('delay', 0)) + int(e.attrs['time'])
+	whole, back = max(map(ends, effects)), []
+	if min(int(e.attrs.get('delay', 0)) for e in effects):  # Kodi would leave out what comes before the first one
+		back.append(effect('fade', '100', '100', str(whole)))
+	for e in effects:
+		more = {k: v for k, v in e.attrs.items() if k not in ('type', 'start', 'end', 'time', 'delay', 'easing')}
+		assert ('tween' in e.attrs) == ('easing' in e.attrs), e.attrs
+		if 'easing' in e.attrs:
+			more['easing'] = {'in': 'out', 'out': 'in', 'inout': 'inout'}[e.attrs['easing']]
+		if whole > ends(e):
+			more['delay'] = str(whole - ends(e))
+		back.append(effect(e.attrs['type'], e.attrs['end'], e.attrs['start'], e.attrs['time'], **more))
+	return anim('Conditional', *back, condition=where)
+
+
 def carried(x, y, where):
-	"""Slides here from x, y further when the page opens from the one where says. Kodi knows which it was only while a page opens."""
-	return anim('WindowOpen', effect('slide', '%d,%d' % (x, y), '0,0', CARRY, tween='cubic', easing='out'), condition='%s + !%s' % (where, LITE))
+	"""Slides here from x, y further when the page opens from the one where says."""
+	return from_there('[%s] + !%s' % (where, LITE), effect('slide', '%d,%d' % (x, y), '0,0', CARRY, tween='cubic', easing='out'))
 
 
 def arrives(where, *controls, spread=False, after=None):
-	"""The rest of such a page: fades in as it rises a little. Without a delay, as Kodi gives no focus to what waits for one; after: a delay, for
-	what never has the focus. spread: rows, the lower the longer their way, so that they open out."""
+	"""The rest of such a page: fades in as it rises a little; after: that late. spread: rows, the lower the longer their way, so that they open out."""
 	def rise():
 		wider = effect('zoom', '100,112', '100', FLIGHT, center='40,%d' % ROWS_Y, tween='cubic', easing='out') if spread else None
 		wait = {'delay': str(after)} if after else {}
-		return anim('WindowOpen', effect('fade', '0', '100', '200', **wait), effect('slide', '0,28', '0,0', FLIGHT if spread else '280', tween='cubic', easing='out', **wait), wider, condition='[%s] + !%s' % (where, LITE))
+		return from_there('[%s] + !%s' % (where, LITE), effect('fade', '0', '100', '200', **wait), effect('slide', '0,28', '0,0', FLIGHT if spread else '280', tween='cubic', easing='out', **wait), wider)
 	out = []
 	for c in controls:
 		if c is None:
@@ -300,7 +325,6 @@ ART_X, ART_Y = 1250, 60  # a section's drawing on its own page (art_above)
 # other one (visiting). Not in Lite.
 FLIGHT = '320'  # the light's, as long as the drawing's (CARRY)
 GOING, COMING = 340, 440  # how long a section draws the first page's posters, and that one its own before its lists take over
-OPENS = 'lumen.settings.opens'  # Home property: the first page closed and none of its sections has opened yet
 LIGHT_AT = 'lumen.settings.light'  # Home property: where the light was in the section that closes: tab5.0, tab4.2, row.3; empty: on neither
 CARD_X, CARD_Y, CARD_W, CARD_H = 34.5, 576, 231, 346.5  # the first poster of a row with the focus: it is drawn at 105 %
 
@@ -317,20 +341,12 @@ def sections_of(n, window_is):
 
 def came(n):
 	"""Back from one of a row's sections."""
-	return ' | '.join('[%s]' % when for _, when in sections_of(n, 'Window.Previous'))
+	return '[%s] + %s' % (' | '.join('[%s]' % when for _, when in sections_of(n, 'Window.Previous')), OPENING)
 
 
 def visiting(where, *controls):
-	"""What a page draws of the one before: there while it opens from the one where says, until GOING or COMING ms later, and never else. Its condition only
-	holds while Kodi prepares the page: a section's page then empties OPENS (section_page), and Kodi itself forgets the window it came back from."""
-	forth = where == FROM_HUB
-	return control('group', vis('%s + !String.IsEmpty(Window(Home).Property(%s))' % (where, OPENS) if forth else where),
-	               anim('Hidden', effect('fade', '100', '100', str(GOING if forth else COMING))), *controls)
-
-
-def on_opening(where, *effects):
-	"""A WindowOpen animation that Kodi never takes for one that waits, however late its effects: what waits can't have the focus, and isn't drawn."""
-	return anim('WindowOpen', effect('fade', '100', '100', '1'), *effects, condition=where)
+	"""What a page draws of the one before: there while it opens from the one where says, until GOING or COMING ms later, and never else."""
+	return control('group', vis(where), anim('Hidden', effect('fade', '100', '100', str(GOING if FROM_HUB in where else COMING))), *controls)
 
 
 def parting(n, window_is, where, lit, back=False):
@@ -345,12 +361,12 @@ def parting(n, window_is, where, lit, back=False):
 			by, late = '%d,0' % ((40 + 26 * far) * (1 if c > p else -1)), str(12 * (far - 1)) if not back else str(20 + 24 * far)
 			if not far:
 				big = dict(center='%d,%d' % (20 + 248 * c + 130, HUB_TOP + 40 + 185), **how)
-				moves_.append(anim('WindowOpen', effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140'), condition=when) if back else
-				              anim('WindowOpen', effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180'), condition=when))
+				moves_.append(from_there(when, effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140')) if back else
+				              from_there(when, effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180')))
 			elif back:
-				moves_.append(anim('WindowOpen', effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how), condition=when))
+				moves_.append(from_there(when, effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how)))
 			else:
-				moves_.append(on_opening(when, effect('fade', '100', '0', '140', delay=late), effect('slide', '0,0', by, '300', delay=late, **how)))
+				moves_.append(from_there(when, effect('fade', '100', '0', '140', delay=late), effect('slide', '0,0', by, '300', delay=late, **how)))
 		picture = lambda kind, colour=None: control('image', *box(20, 20, 220, 330), E('texture', 'lumen/settings/%s%s.png' % (key, kind), diffuse='lumen/mask_poster.png', colordiffuse=colour))
 		name = lambda colour: label(34, 280, 196, 40, 'L_SrcL1', colour, '$LOCALIZE[%d]' % title)
 		here = lit(c, at[c][1])
@@ -364,7 +380,7 @@ def parting(n, window_is, where, lit, back=False):
 def left_behind(n):
 	"""A section's page: what was on the first page and isn't here, on its way out. L_Leaves1..3: the row the section is in."""
 	how = dict(tween='cubic', easing='out')
-	gone = lambda time, *more: anim('WindowOpen', effect('fade', '100', '0', time), *more, condition=FROM_HUB)
+	gone = lambda time, *more: from_there(FROM_HUB, effect('fade', '100', '0', time), *more)
 	up = lambda: gone('90', effect('slide', '0,0', '0,%d' % (TITLE_Y - 204), CARRY, **how))
 	name = lambda n: E('label', HUB[n][0])
 	below = []
@@ -382,7 +398,7 @@ def wave():
 	"""Over a section's rows, down to the page's end: black that slides off them, so that they come one after another. Kodi makes the rows of its own
 	settings from one template, so they can't each have their own time."""
 	top, soft = ROWS_Y + 90, 300  # it starts under the page's drawing
-	return include('L_Wave', visiting(FROM_HUB, control('group', *box(0, top), anim('WindowOpen', effect('slide', '0,0', '0,%d' % (SCREEN_H - top), str(GOING), tween='sine', easing='in'), condition=FROM_HUB),
+	return include('L_Wave', visiting(FROM_HUB, control('group', *box(0, top), from_there(FROM_HUB, effect('slide', '0,0', '0,%d' % (SCREEN_H - top), str(GOING), tween='sine', easing='in')),
 		image(0, 0, 1296, soft, 'lumen/grad_bottom.png'), image(0, soft, 1296, SCREEN_H - top - soft, 'lumen/white.png', 'FF000000'))))
 
 
@@ -399,23 +415,23 @@ def light_goes():
 		(w0, h0), (w1, h1) = ((w, h), (CARD_W, CARD_H)) if out else ((CARD_W, CARD_H), (w, h))
 		scale = lambda x, y: '%.2f,%.2f' % (100 * x / own_w, 100 * y / own_h)
 		return image(40, PILLS_Y, own_w, own_h, 'lumen/' + texture, 'lumen_focus', border, cond,
-		             anim('WindowOpen', effect('zoom', scale(w0, h0), scale(w1, h1), FLIGHT, center='40,%d' % PILLS_Y, **how), *fades_, condition=FROM_SECTION if out else FROM_HUB))
+		             from_there(FROM_SECTION if out else FROM_HUB, effect('zoom', scale(w0, h0), scale(w1, h1), FLIGHT, center='40,%d' % PILLS_Y, **how), *fades_))
 	as_poster = lambda w, h, *more: shape(w, h, CARD_W, CARD_H, 'mask_poster.png', None, *more)
 	out = [include('L_LightIn%d' % places, visiting(FROM_HUB, control('group',
-			*[anim('WindowOpen', effect('slide', poster(c), '0,0', FLIGHT, **how), condition='%s + [$PARAM[at%d]]' % (FROM_HUB, c)) for c in range(widest)],
+			*[from_there('%s + [$PARAM[at%d]]' % (FROM_HUB, c), effect('slide', poster(c), '0,0', FLIGHT, **how)) for c in range(widest)],
 			as_poster(w, PILL_H, None, False, effect('fade', '0', '100', '110'), effect('fade', '100', '0', '40', delay='120')),
 			shape(w, PILL_H, w, PILL_H, 'pill.png', '32', None, False, effect('fade', '0', '100', '50', delay='75')))),
 		params={'at%d' % c: 'false' for c in range(widest)}) for places, w in TAB_PLACES.items()]
 	was = 'Window(Home).Property(%s)' % LIGHT_AT
-	from_place = lambda c: ' | '.join('[%s]' % when for n in range(len(HUB)) for p, when in sections_of(n, 'Window.Previous') if p == c)
+	from_place = lambda c: '[%s] + %s' % (' | '.join('[%s]' % when for n in range(len(HUB)) for p, when in sections_of(n, 'Window.Previous') if p == c), OPENING)
 	starts = [('tab%d.%d' % (places, k), k * w, 0) for places, w in TAB_PLACES.items() for k in range(1, places)] + [('row.%d' % n, 0, ROWS_Y - PILLS_Y + n * SETTINGS_ROW) for n in range(ROWS_SEEN)]
 	looks = [('tab%d.' % places, w, PILL_H, 'pill.png') for places, w in TAB_PLACES.items()] + [('row.', ROWS_W, ROW, 'list_pill.png')]
 	of = lambda name: 'String.StartsWith(%s,%s)' % (was, name)
 	out.append(include('L_LightOut', control('group',
-		*[anim('WindowOpen', effect('slide', '0,0', poster(c), FLIGHT, **how), condition=from_place(c)) for c in range(widest)],
-		control('group', *[anim('WindowOpen', effect('slide', '%d,%d' % (x, y), '0,0', FLIGHT, **how), condition='String.IsEqual(%s,%s)' % (was, name)) for name, x, y in starts],
+		*[from_there(from_place(c), effect('slide', '0,0', poster(c), FLIGHT, **how)) for c in range(widest)],
+		control('group', *[from_there('[%s] + String.IsEqual(%s,%s)' % (FROM_SECTION, was, name), effect('slide', '%d,%d' % (x, y), '0,0', FLIGHT, **how)) for name, x, y in starts],
 			# fainter as it grows, or it would be a white flash
-			*[control('group', anim('WindowOpen', effect('fade', '100', '0', '170' if name == 'row.' else '190'), condition=FROM_SECTION),
+			*[control('group', from_there(FROM_SECTION, effect('fade', '100', '0', '170' if name == 'row.' else '190')),
 				as_poster(w, h, of(name), True, effect('fade', '0', '100', '40', delay='30')), shape(w, h, w, h, texture, '32', of(name), True, effect('fade', '100', '0', '40', delay='60'))) for name, w, h, texture in looks]))))
 	return out
 
@@ -434,7 +450,7 @@ def light_left(of, lit, wide=False, rows=None, also=None):
 
 def section_page():
 	"""What every section's page does for these."""
-	return [E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT)]
+	return [E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS), E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT)]
 
 
 def over_rows(line):
@@ -495,7 +511,7 @@ def hub_heroes(ids):
 			before, after = (' | '.join(at(m) for m in some) for some in (range(c), range(c + 1, len(items))))
 			picture = lambda kind, at: [*box(x + at[0], y + at[1], *at[2:]), E('texture', 'lumen/settings/%s_%s.png' % (key, kind), background='true')]  # as they are drawn (size)
 			text = lambda delay, gone, *e: control('label', *e, *shows(here, delay, 160, gone))
-			from_poster = lambda: anim('WindowOpen', effect('fade', '0', '100', '200'), condition='[%s] + !%s' % (FROM_SECTION, LITE))
+			from_poster = lambda: from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200'))
 			value = HUB_VALUES.get(key, ())
 			heroes.append(control('group', *held(here, 330), *aside(before, after, x=16),
 				control('group', *shows(here, 60, 180, 150, hold=240, *[effect('zoom', '96', '100', CARRY, delay='60', center='%d,%d' % (x + size // 2, y + size // 2), tween='cubic', easing='out')]),
@@ -544,7 +560,7 @@ def hub_includes():
 	        # the first page, back from a section: its row closes around the poster that was opened. Not from Kodi's 'Configure skin', which leads there
 	        # through Lumen's own settings without any of them opened
 	        include('L_Closes', *[visiting(came(n), control('group', vis('Control.HasFocus(%d)' % id), *parting(n, 'Window.Previous', FROM_SECTION, lambda c, _: 'Container(%d).Position(%d)' % (id, c), back=True)))
-		        for n, id in enumerate(ids)], visiting(' | '.join(came(n) for n in range(len(ids))), use('L_LightOut'))),
+		        for n, id in enumerate(ids)], visiting(' | '.join('[%s]' % came(n) for n in range(len(ids))), use('L_LightOut'))),
 	        *LIGHTS.values()]
 
 
@@ -574,8 +590,8 @@ def settings_hub():
 		lit = '$VAR[L_HubPoster%d]' % (n + 1)
 		# back from a section: its row is drawn by L_Closes until the posters are in place; the next one rises
 		from_here = came(n)
-		back = [on_opening('[%s] + !%s' % (from_here, LITE), effect('fade', '0', '100', '1', delay=str(COMING - 1))),
-		        on_opening('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200', delay='80'), effect('slide', '0,60', '0,0', '320', delay='80', tween='cubic', easing='out'))]
+		back = [from_there('[%s] + !%s' % (from_here, LITE), effect('fade', '0', '100', '1', delay=str(COMING - 1))),
+		        from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200', delay='80'), effect('slide', '0,60', '0,0', '320', delay='80', tween='cubic', easing='out'))]
 
 		def poster(on):  # placed as Home's posters: Includes_Lumen.xml L_PosterLayouts
 			return [control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Icon]', diffuse='lumen/mask_poster.png', colordiffuse=lit if on else OTHERS)),
@@ -584,7 +600,7 @@ def settings_hub():
 		up, down = ids[max(0, n - 1)], ids[min(len(ids) - 1, n + 1)]
 		rows_.append(control('group', E('height', HUB_ROW + HUB_PEEK),
 			*(moves('fade', '0', focus_in(ids[n + 1:]), time='150', tween=None) if ids[n + 1:] else ()),
-			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name, None, None, anim('WindowOpen', effect('fade', '0', '100', '200'), condition='[%s] + !%s' % (FROM_SECTION, LITE))),
+			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name, None, None, from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200'))),
 			control('list', *box(20, 40, 1900, 370), *back, E('orientation', 'horizontal'), use('L_Scroll', time='200'),
 			        E('onup', up), E('ondown', down), E('itemlayout', *poster(False), width=248, height=370),
 			        E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'), *poster(True),
@@ -600,7 +616,7 @@ def settings_hub():
 	           control('grouplist', *box(0, HUB_TOP, SCREEN_W, HUB_ROW + HUB_PEEK), E('itemgap', -HUB_PEEK), E('orientation', 'vertical'),
 	                   scroll('250', '!' + LITE), scroll('1', LITE), *rows_, id=9000),
 	           use_if('!' + LITE, 'L_Closes'),
-	           control('group', anim('WindowOpen', effect('fade', '0', '100', '120', delay='140'), condition='[%s] + !%s' % (FROM_SECTION, LITE)),
+	           control('group', from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '120', delay='140')),
 	                   use('L_GlidePosters', top=str(HUB_TOP + 40), shown=focus_in(ids)))))
 
 
@@ -628,7 +644,7 @@ def tab_includes():
 	while the names slide (GUIControlGroupList.cpp Process)."""
 	at = lambda n: 'Container($PARAM[of]).Position(%d)' % n
 	count = 'Container($PARAM[of]).NumItems'
-	lands = anim('WindowOpen', effect('fade', '100', '100', '1', delay=FLIGHT), condition='[$PARAM[lands]] + !' + LITE)  # after the poster's light has come (L_LightIn)
+	lands = from_there('[$PARAM[lands]] + !' + LITE, effect('fade', '0', '100', '1', delay=FLIGHT))  # after the poster's light has come (L_LightIn)
 	pill_ = lambda w, colour, *more: control('image', E('width', w), E('height', PILL_H), E('texture', 'lumen/pill.png', border='32', colordiffuse=colour), *more)
 
 	def glide(places, time):
