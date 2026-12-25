@@ -443,7 +443,8 @@ def episodes(profile, tmdb_id, season):
 			still = blurred.get(e.get('still_path'), '')
 		else:
 			still = IMG + STILL + e['still_path'] if e.get('still_path') else ''
-		state, chip = look.badge(downloads.job_id('episode', tmdb_id, season, num)) or ('', '')
+		job_id = downloads.job_id('episode', tmdb_id, season, num)
+		(state, chip), local = look.badge(job_id) or ('', ''), job_id in look.own
 		name = e.get('name') or ''
 		items.append(cards.Card('%d. %s' % (num, name or t('Episode %d') % num), _pov(
 			mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=num), {
@@ -452,8 +453,8 @@ def episodes(profile, tmdb_id, season):
 			'plot': '' if hide else wrap.lines(look.plot(e.get('overview'), '' if seen else 'episode')), 'premiered': lang.kodi_date(air),
 			'mins': runtime, 'rating': '%.1f' % e['vote_average'] if e.get('vote_average') else '', 'thumb': still, 'fanart': still,
 			'watched': '1' if seen else '', 'percent': cards.percent(resume) or '', 'spoiler': '1' if hide else '',  # the skin says why there is no plot
-			'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip,
-			'local': '1' if downloads.job_id('episode', tmdb_id, season, num) in look.own else ''}, {
+			'download': state, 'mark': state or ('local' if local else ''), 'subs_es': '1' if chip else '', 'subs_code': chip,
+			'local': '1' if local else ''}, {
 			'mediatype': 'episode', 'meta': dict(media='tv', title='', status='', year=0, plot='' if hide else e.get('overview') or '', genres=[],
 			                                     premiered=air, rating=round(float(e.get('vote_average') or 0), 1), votes=int(e.get('vote_count') or 0),
 			                                     duration=runtime * 60, tmdb_id=''),

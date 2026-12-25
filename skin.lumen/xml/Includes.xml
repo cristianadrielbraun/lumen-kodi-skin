@@ -9,6 +9,7 @@
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenSrcPills.xml" />
 	<include file="Includes_LumenSlots.xml" />
+	<include file="Includes_LumenLibraryTab.xml" />
 	<include file="Includes_LumenSettings.xml" />
 	<include file="Includes_LumenSeasons.xml" />
 	<include file="Includes_LumenPlayer.xml" />

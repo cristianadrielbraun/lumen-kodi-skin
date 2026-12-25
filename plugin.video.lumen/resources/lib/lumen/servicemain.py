@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, history, lane, lang, library, net, paths, refresh, sources
+from lumen import account, config, history, lane, lang, library, mine, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -395,8 +395,8 @@ class Service(xbmc.Monitor):
 			pass
 
 	def dl_flags(self):
-		"""Home properties lumen.dl.available (Lumen settings shows its Downloads page) and lumen.dl.enabled (the
-		Downloads tab and buttons): cheap, so published first thing and at the top of every pass, before the row
+		"""Home properties lumen.dl.available (Lumen settings shows its Downloads page), lumen.dl.enabled (the downloads and their
+		buttons) and lumen.lib.tab (Home's Library tab): cheap, so published first thing and at the top of every pass, before the row
 		refreshes that can keep a pass busy for a while (once, Lumen settings opened without its Downloads page)."""
 		from lumen import downloads
 		dl_on = downloads.enabled()
@@ -404,7 +404,15 @@ class Service(xbmc.Monitor):
 		for prop, value in (('lumen.dl.available', '1' if downloads.available() else ''), ('lumen.dl.enabled', '1' if dl_on else '')):
 			if home.getProperty(prop) != value:
 				xbmc.executebuiltin('SetProperty(%s,%s,home)' % (prop, value))
+		mine.flag()
 		return dl_on
+
+	def library_tab(self):
+		"""What Home's Library tab has."""
+		try:
+			mine.publish()
+		except Exception as e:
+			refresh.log('Library tab: %s' % e, xbmc.LOGWARNING)
 
 	def run(self):
 		refresh.log('service started')
@@ -415,6 +423,7 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		self.library_tab()
 		if paths.COREELEC:
 			try:
 				from lumen import heldkeys
@@ -567,6 +576,7 @@ class Service(xbmc.Monitor):
 					refresh.publish()
 					xbmc.executebuiltin('SetProperty(lumen.dl.eps_rev,%d,home)' % (now * 10))  # the show page's episodes
 				self.dl_signature = signature
+			self.library_tab()
 			from lumen import downloads
 			dl_on = downloads.enabled()
 			try:  # Lumen settings > Downloads: to the downloader's config, the folder rows; finished / watched downloads
@@ -692,6 +702,7 @@ class Service(xbmc.Monitor):
 		from lumen import movie
 		try:
 			movie.played(play)
+			self.library_tab()
 			if self.pause(AFTER_STOP):
 				return
 			media = 'movie' if play['media'] == 'movie' else 'tv'

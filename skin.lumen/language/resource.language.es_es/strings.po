@@ -638,6 +638,58 @@ msgctxt "#31213"
 msgid "Everything installed on this device. OK on one opens its page."
 msgstr "Todo lo que hay instalado en este equipo. OK sobre uno abre su página."
 
+msgctxt "#31214"
+msgid "Library"
+msgstr "Biblioteca"
+
+msgctxt "#31215"
+msgid "How the Library tab shows what you have."
+msgstr "Cómo muestra lo que tienes la pestaña Biblioteca."
+
+msgctxt "#31216"
+msgid "Library view"
+msgstr "Vista de la biblioteca"
+
+msgctxt "#31217"
+msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
+msgstr "Cómo muestra la pestaña Biblioteca de la barra de arriba lo que tienes, en la biblioteca de Kodi y en tus descargas. Pestañas: un mural de pósteres para las películas, otro para las series, y las descargas. Filas: una debajo de la otra, como en Inicio. Lista: las secciones a la izquierda y sus pósteres al lado. Kodi recarga el skin al cambiarla."
+
+msgctxt "#31218"
+msgid "List"
+msgstr "Lista"
+
+msgctxt "#31219"
+msgid "Your library"
+msgstr "Tu biblioteca"
+
+msgctxt "#31220"
+msgid "Newest first"
+msgstr "Lo más nuevo"
+
+msgctxt "#31221"
+msgid "A to Z"
+msgstr "De la A a la Z"
+
+msgctxt "#31222"
+msgid "By year"
+msgstr "Por año"
+
+msgctxt "#31223"
+msgid "Not watched"
+msgstr "Sin ver"
+
+msgctxt "#31224"
+msgid "New in Your Library"
+msgstr "Nuevo en tu biblioteca"
+
+msgctxt "#31225"
+msgid "You have watched everything here."
+msgstr "Ya has visto todo lo que hay aquí."
+
+msgctxt "#31226"
+msgid "in your library"
+msgstr "en tu biblioteca"
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"
@@ -1163,8 +1215,8 @@ msgstr "segundos"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31949"
-msgid "Off hides the Downloads tab and every download option. Files already downloaded stay."
-msgstr "Apagado oculta la pestaña Descargas y todas las opciones de descarga. Los archivos ya descargados se conservan."
+msgid "Off hides your downloads and every download option. Files already downloaded stay."
+msgstr "Apagado oculta tus descargas y todas las opciones de descarga. Los archivos ya descargados se conservan."
 
 #: /xml/SkinSettings.xml
 msgctxt "#31950"

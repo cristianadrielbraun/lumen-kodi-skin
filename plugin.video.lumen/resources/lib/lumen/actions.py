@@ -106,6 +106,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'mark': lambda p: _m('movie').mark(p),
 	'dl_menu': lambda p: _m('downloads').item_menu(p),
 	'dl_group_menu': lambda p: _m('downloads').group_menu(p),
+	'mine_order': lambda p: _m('mine').order(p),  # Home's Library tab
 	'dl_pause': lambda p: _m('downloads').pause_toggle(p),
 	'dl_folder': lambda p: _m('downloads').pick_folder(tv=p.get('kind') == 'tv'),  # Lumen settings > Downloads > Download folder
 	'dl_add': lambda p: _m('downloads').add(p),

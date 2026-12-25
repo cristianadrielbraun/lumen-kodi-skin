@@ -27,6 +27,8 @@ STRINGS = {
     'How Lumen blurs pictures. There is rarely a reason to change it.': 31065,
     'Which rows Home shows and in what order, and the MDBList account they come from.': 31059,
     'What the dice may pick for you.': 31060,
+    'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
+    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
     'Round, soft or square, for everything or for each part of the screen.': 31179,
     'Before you press Play: what Lumen looks for inside the files, and how far ahead.': 31062,
@@ -133,7 +135,7 @@ STRINGS = {
     'Hide after': 31946,
     'Seconds without a key press before the player controls close.': 31947,
     'seconds': 31948,
-    'Off hides the Downloads tab and every download option. Files already downloaded stay.': 31949,
+    'Off hides your downloads and every download option. Files already downloaded stay.': 31949,
     'Look for subtitles in your subtitle language once a download finishes, on your subtitle sites.': 31951,
     'Preferred language': 31952,
     "The language of Lumen's subtitles: the track turned on at the start, the search online and the subtitles for downloads. Kodi's list, with Spanish split in two, Latin American and Spain, and Chinese in two, Simplified and Traditional; for those and Portuguese, the other variant when yours isn't there. Follow Kodi's setting: Kodi's preferred subtitle language; set to Original language, each title's own.": 31953,
@@ -349,6 +351,11 @@ TABS = [
   (822, 'cycle', 'Minimum rating', 'The TMDb rating a pick needs. If too few titles qualify, it goes half a point lower.',
      dict(name='lumen_surprise_min', values=['6.0', '6.3', '7.0', '7.5'], default='6.3', fmt=lambda v: v + '+')),
  ]),
+ ('home', 'Library', 'How the Library tab shows what you have.', [
+  (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
+     dict(name='lumen_library_view', values=['wall', 'shelves', 'columns'], default='wall', fmt=lambda v: loc({'wall': 'Tabs', 'shelves': 'Rows', 'columns': 'List'}[v]),
+          also='ReloadSkin()')),  # Home reads it when it loads (tools/build_library_tab.py)
+ ]),
  ('appearance', 'Screen', 'The picture behind each page, the clock, and what the cards do when you reach them.', [
   (809, 'cycle', 'Home backdrop', 'The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.',
      dict(name='lumen_backdrop', values=['large', 'small', 'card'], default='large', fmt=lambda v: loc({'large': 'Large', 'small': 'Small', 'card': 'Card'}[v]),
@@ -455,7 +462,7 @@ TABS = [
      dict(onclick=PLUGIN % 'subs_style&amp;row=reset')),
  ]),
  ('downloads', 'What and where', 'The folders, what comes with a download, and when it is deleted.', [
-  (841, 'action_toggle', 'Enable downloads', 'Off hides the Downloads tab and every download option. Files already downloaded stay.',
+  (841, 'action_toggle', 'Enable downloads', 'Off hides your downloads and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (866, 'action', 'Download folder', 'Where new downloads go: a folder on this device. Downloads already done stay where they are.',
      dict(onclick=PLUGIN % 'dl_folder', label2='$INFO[Window(Home).Property(lumen.dl.root)]',

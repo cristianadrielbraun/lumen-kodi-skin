@@ -8,6 +8,7 @@ size (softpng.py), the slice kept as a PNG of about 132 x 18 that Kodi stretches
 """
 import io
 import os
+import threading
 
 from lumen import blur, jpegthumb, net, softpng
 from lumen.store import save
@@ -68,8 +69,9 @@ def _make(url, dest, pil):
 	save(dest, data)
 
 
-def attach(items, folder, log=print):
-	"""Set art['bar'] on every item that has a backdrop, creating missing files in parallel."""
+def attach(items, folder, log=print, wait=True):
+	"""Set art['bar'] on every item that has a backdrop, creating missing files in parallel; without wait, in the background: until its file is
+	there, a title has plain glass."""
 	pil = blur.pillow()
 	os.makedirs(folder, exist_ok=True)
 	suffix = '_v%d.%s' % (VERSION, 'jpg' if pil else 'png')
@@ -95,6 +97,11 @@ def attach(items, folder, log=print):
 		except Exception as e:
 			log('bar blur failed for %s: %s' % (job[0], e))
 
-	if todo:
+	def make():
 		with net.ThreadPoolExecutor(6) as pool:
 			list(pool.map(run, todo))
+
+	if todo and wait:
+		make()
+	elif todo:
+		threading.Thread(target=make, name='lumen-bar').start()

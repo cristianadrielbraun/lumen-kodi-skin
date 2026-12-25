@@ -9,9 +9,9 @@ makes cards sets the same ones. A stored title's (facts()):
   label2, year, plot (broken into the lines it takes: wrap.py), genre, rating, mins, translated (the title in the metadata language, when the original one is shown)
   title, season, episode, ep_index (from 0): episodes
   percent (how far it was watched), watched
-  rank (Top 10), badge (New · S2 E4), download (done, downloading, queued, failed), subs_es, subs_code; tile (a genre):
-    drawn over the picture; extra says that a card has one of them
-  local (in Kodi's library: Play plays that file: library.py)
+  rank (Top 10), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
+    the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
+  download (as mark, without local), local (Play plays that file: library.py)
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
   poster, fanart, clearlogo, bar (the slice of the backdrop behind Home's top bar, blurred): pictures
 The lists of the pages (movie.py, show.py, person.py, downloads.py) add their own: thumb (a person, an episode), owner...
@@ -39,9 +39,9 @@ class Card:
 		self.art = art or {k: self.props[k] for k in ('poster', 'thumb', 'fanart') if k in self.props}
 
 
-def of(it, look, **more):
-	"""The card of a stored title, with more properties."""
-	label, props, art = facts(it, look)
+def of(it, look, mine=False, **more):
+	"""The card of a stored title, with more properties. mine: facts()."""
+	label, props, art = facts(it, look, mine)
 	return Card(label, it['path'], dict(props, **more), it, art)
 
 
@@ -141,9 +141,9 @@ def art(it, lite):
 	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
 
 
-def facts(it, look):
+def facts(it, look, mine=False):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
-	an empty property is left out."""
+	an empty property is left out. mine: a list of what you have, which needn't mark it so."""
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
@@ -154,14 +154,16 @@ def facts(it, look):
 		                         extra='1'), shown
 	m, kind = it['meta'], it['mediatype']
 	state, chip = look.badge(job_id(it)) or ('', '')
+	local = job_id(it) in look.own
+	mark = state or ('local' if local and not mine else '')
 	plot = wrap.lines(look.plot(m['plot'], kind))
 	props = {
 		'dbtype': kind, 'tmdb_id': m['tmdb_id'], 'label2': it.get('label2'),
 		'year': m['year'] or (m['premiered'] or '')[:4], 'plot': plot, 'genre': ' / '.join(m['genres']),
 		'rating': '%.1f' % m['rating'] if m['rating'] > 0 else '', 'mins': round((m['duration'] or 0) / 60),
 		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'rank': it.get('rank'), 'badge': it.get('badge'),
-		'download': state, 'subs_es': '1' if chip else '', 'subs_code': chip,
-		'local': '1' if job_id(it) in look.own else '', 'extra': '1' if state or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+		'download': state, 'mark': mark, 'subs_es': '1' if chip else '', 'subs_code': chip,
+		'local': '1' if local else '', 'extra': '1' if mark or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')

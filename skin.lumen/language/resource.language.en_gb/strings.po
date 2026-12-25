@@ -665,6 +665,58 @@ msgctxt "#31213"
 msgid "Everything installed on this device. OK on one opens its page."
 msgstr ""
 
+msgctxt "#31214"
+msgid "Library"
+msgstr ""
+
+msgctxt "#31215"
+msgid "How the Library tab shows what you have."
+msgstr ""
+
+msgctxt "#31216"
+msgid "Library view"
+msgstr ""
+
+msgctxt "#31217"
+msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
+msgstr ""
+
+msgctxt "#31218"
+msgid "List"
+msgstr ""
+
+msgctxt "#31219"
+msgid "Your library"
+msgstr ""
+
+msgctxt "#31220"
+msgid "Newest first"
+msgstr ""
+
+msgctxt "#31221"
+msgid "A to Z"
+msgstr ""
+
+msgctxt "#31222"
+msgid "By year"
+msgstr ""
+
+msgctxt "#31223"
+msgid "Not watched"
+msgstr ""
+
+msgctxt "#31224"
+msgid "New in Your Library"
+msgstr ""
+
+msgctxt "#31225"
+msgid "You have watched everything here."
+msgstr ""
+
+msgctxt "#31226"
+msgid "in your library"
+msgstr ""
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr ""
@@ -1190,7 +1242,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31949"
-msgid "Off hides the Downloads tab and every download option. Files already downloaded stay."
+msgid "Off hides your downloads and every download option. Files already downloaded stay."
 msgstr ""
 
 #: /xml/SkinSettings.xml

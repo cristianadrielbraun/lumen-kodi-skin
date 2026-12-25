@@ -30,7 +30,7 @@ import xbmcgui
 from lumen import cards, config, lang, nav
 from lumen.store import save
 
-VERSION = 1  # bump when what a file holds changes, so that every row is written again
+VERSION = 2  # bump when what a file holds changes, so that every row is written again
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows/'
 NONE = 'none'  # a folder in it with nothing inside: a list that is given it loses its cards (build_home.py EMPTY_DIR)
 PROPERTY = 'lumen.rows'
@@ -95,6 +95,7 @@ class _Publisher:
 	def __init__(self, rows, store):
 		self.folder = os.path.join(store.base, 'rows')
 		self.store = store
+		self.mine = {row['key'] for page in config.PAGES for row in rows[page] if row['source'] == 'library'}
 		self.pages = [rows[page][:config.SLOTS] for page in config.PAGES]
 		self.look = cards.Look()
 		self.limit = config.row_limit()
@@ -130,17 +131,17 @@ class _Publisher:
 		made['row'] = name = row_name(key, version)
 		if not self.plain:
 			try:
-				self.write(name + '.m3u8', self.text(row, name))
+				self.write(name + '.m3u8', self.text(row, name, key in self.mine))
 				return dict(made, path=FOLDER + name + '.m3u8')
 			except (OSError, ValueError) as e:
 				xbmc.log('[lumen] row %s not written: %s' % (key, e), xbmc.LOGWARNING)
 		return dict(made, path=PLUGIN % (key, version))
 
-	def text(self, row, name):
-		"""A row's file; name: row_name()."""
+	def text(self, row, name, mine):
+		"""A row's file; name: row_name(); mine: cards.facts()."""
 		out = ['#EXTM3U\n']
 		for it in row:
-			label, props, _ = cards.facts(it, self.look)
+			label, props, _ = cards.facts(it, self.look, mine)
 			path = it['path']
 			if it.get('mediatype') in ('movie', 'episode'):
 				props['isplayable'] = 'true'  # for the remote's Play key

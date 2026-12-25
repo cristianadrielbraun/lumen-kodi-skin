@@ -311,7 +311,7 @@ def mark(params):
 	(history.py). Not signed in, or with POV on Trakt, POV does it."""
 	import time
 	import xbmc
-	from lumen import account, history, library, refresh, sources
+	from lumen import account, history, library, mine as library_tab, refresh, sources
 	media, tmdb_id = params.get('media'), params.get('tmdb_id')
 	season = params.get('season') if media == 'episode' else None
 	number = params.get('episode') if media == 'episode' else None
@@ -336,6 +336,7 @@ def mark(params):
 	_page(media, tmdb_id, season, number, now)
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	library.mark(media, tmdb_id, season, number, now)
+	library_tab.publish()  # the Library tab, if it is what this was marked from
 	try:
 		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
 	except sources.RateLimited:

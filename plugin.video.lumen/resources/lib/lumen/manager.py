@@ -39,14 +39,13 @@ def warn(heading, msg):
 
 
 def toggle_downloads():
-	"""Off hides the Downloads tab, the Download buttons and the source list's download options. What is
-	already downloaded stays."""
-	from lumen import downloads
+	"""Off hides the downloads in the Library tab (and that tab, when Kodi's library has nothing), the Download buttons and the source list's
+	download options. What is already downloaded stays."""
+	from lumen import downloads, mine
 	on = not downloads.enabled()
 	downloads.set_enabled(on)
 	xbmc.executebuiltin('SetProperty(lumen.dl.enabled,%s,home)' % ('1' if on else ''))  # now, not at the service's next tick
-	if not on and xbmc.getCondVisibility('String.IsEqual(Window(Home).Property(lumen.page),downloads)'):
-		xbmc.executebuiltin('SetFocus(9002)')
+	mine.flag()
 	xbmcgui.Dialog().notification('Lumen', t('Downloads on') if on else t('Downloads off'), sound=False)
 
 

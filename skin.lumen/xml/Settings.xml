@@ -232,7 +232,7 @@
 							<property name="about">$LOCALIZE[31058]</property>
 							<onclick>SetProperty(lumen.settings,appearance,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9025)</onclick>
+							<onclick>SetFocus(9026)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31903]</label>
@@ -243,7 +243,7 @@
 							<property name="about">$LOCALIZE[31061]</property>
 							<onclick>SetProperty(lumen.settings,playback,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9027)</onclick>
+							<onclick>SetFocus(9028)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31950]</label>
@@ -254,7 +254,7 @@
 							<property name="about">$LOCALIZE[31063]</property>
 							<onclick>SetProperty(lumen.settings,subtitles,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9030)</onclick>
+							<onclick>SetFocus(9031)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31904]</label>
@@ -265,7 +265,7 @@
 							<property name="about">$LOCALIZE[31064]</property>
 							<onclick>SetProperty(lumen.settings,downloads,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9032)</onclick>
+							<onclick>SetFocus(9033)</onclick>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible>
 						</item>
 					</content>

@@ -55,7 +55,7 @@ def _page(action, params):
 		data = read_widget(params['key']) or {}
 		first = data.get('items', [{}])[0] if data.get('items') else {}
 		# row: which row they are from (build_home.py slot_var)
-		return Page(_titles(cards.row(data, params['key'], config.row_limit()), row=rowfiles.row_name(params['key'], params.get('v', ''))),
+		return Page(_titles(cards.row(data, params['key'], config.row_limit()), mine='_library_' in params['key'], row=rowfiles.row_name(params['key'], params.get('v', ''))),
 		            CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos'))
 	media = params.get('media', 'movie')
 	content = CONTENT.get(media, 'videos')
@@ -65,7 +65,10 @@ def _page(action, params):
 		return Page(_titles(discover_list(PROFILE, params)), content)
 	if action == 'library':  # what Kodi's library has (a row's See all)
 		from lumen import library
-		return Page(_titles(library.full(media, params.get('mode') or 'all')), content)
+		return Page(_titles(library.full(media, params.get('mode') or 'all'), mine=True), content)
+	if action in ('mine', 'mine_jobs'):  # Home's Library tab
+		from lumen import mine
+		return Page(mine.page(params) if action == 'mine' else mine.jobs(params), content if 'media' in params else 'videos')
 	if action == 'similar':  # the card menu's More like this
 		return Page(_titles(similar_list(PROFILE, media, params['tmdb_id'])), content)
 	if action == 'search':
@@ -107,9 +110,9 @@ def _page(action, params):
 	return Page(_root())
 
 
-def _titles(items, **more):
+def _titles(items, mine=False, **more):
 	look = cards.Look()
-	return [cards.of(it, look, **more) for it in items]
+	return [cards.of(it, look, mine, **more) for it in items]
 
 
 def _root():

@@ -521,12 +521,14 @@ def sym_key(kind, size=96):
 # size inside it, when the skin wants a margin around it (the player's buttons: the icon sits inside a disc).
 ICON_FILES = {
 	# Home's top bar (36) and the gear menu's (rows 36, round buttons 44, its gear 52; menu_reload also marks calibration: 64)
-	'icon_search.png': ('search', 72, 64), 'icon_download.png': ('download', 72, 64), 'icon_dice.png': ('dice', 72, 64),
+	'icon_search.png': ('search', 72, 64), 'icon_drive.png': ('drive', 72, 64), 'icon_dice.png': ('dice', 72, 64),
 	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sliders', 'gear', 'reload', 'exit', 'restart',
 	                                         'moon', 'power',
 	                                         # the card menu (Custom_1156)
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
 	                                         'search', 'stack', 'clock')},
+	# the sections of Home's Library tab, as a list (32)
+	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},

@@ -319,6 +319,11 @@ ES = {
 	'Queued': 'En cola',
 	'Downloading %d%%': 'Descargando %d%%',
 	'Downloading': 'Descargando',
+	'Waiting': 'En espera',
+	'The whole season…': 'Toda la temporada…',
+	'All the movies…': 'Todas las películas…',
+	'Pause downloads': 'Pausar las descargas',
+	'Resume downloads': 'Reanudar las descargas',
 	'getting a link': 'obteniendo un enlace',
 	'paused while playing': 'en pausa durante la reproducción',
 	'reconnecting': 'reconectando',
@@ -341,7 +346,7 @@ ES = {
 	'Downloads use %s  ·  %s free': 'Las descargas ocupan %s  ·  %s libres',
 	'low on space: new downloads need %s free': 'poco espacio: las nuevas descargas necesitan %s libres',
 
-	# ---- downloads.py: the Downloads tab's menus -------------------------------------------------------------------
+	# ---- downloads.py: the menus of the downloads in the Library tab -------------------------------------------------------------------
 	'Search online': 'Buscar en línea',
 	'Find more subtitles': 'Buscar más subtítulos',
 	'Stop and discard': 'Detener y descartar',

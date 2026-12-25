@@ -11,6 +11,8 @@ import os
 import re
 from xml.sax.saxutils import escape, quoteattr
 
+import build_library_tab as library
+
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 
@@ -20,8 +22,8 @@ GLASS_WIDE = (110, 30, 1210, 84)  # grown left while search is focused
 MOVIES, TV_SHOWS = '$LOCALIZE[31800]', '$LOCALIZE[31801]'  # skin strings (language/*/strings.po)
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
-TABS = ((9004, 770, 64, 'icon_download.png', 'downloads', 1160),  # icon tabs (a .png label). Downloads: hidden when
-        (9005, 846, 64, 'icon_dice.png', 'surprise', 1721),  # off or unavailable, the tabs after it shift left
+TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png label). Library (build_library_tab.py): hidden when there
+        (9005, 846, 64, 'icon_dice.png', 'surprise', 1721),  # is nothing for it, the tabs after it shift left
         (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
 # Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
 SURPRISE = 1710
@@ -30,8 +32,8 @@ ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
 PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
-# Set by the Lumen service when the download service exists (the CoreELEC box); elsewhere no Downloads tab.
-DL_ON = '!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
+# Set by the Lumen service when Kodi's library has something or downloads are on; else no Library tab.
+LIB_ON = library.TAB_ON
 # Home's default control. Kodi puts the cursor there when the control under it goes away (the last download removed); with a tab
 # there it would throw you onto that tab's page. This one, off the screen, passes it on to the tab of the page that shows. Kodi
 # runs onfocus in the middle of the change of focus, where a SetFocus is lost, but after a Focus animation it runs in the next frame.
@@ -59,6 +61,9 @@ LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (rowfiles.py): takes the cards off a list
 SEARCH_PATH = '$VAR[L_Call]action=search&media=%s&query=$INFO[Window(Home).Property(lumen.query)]'
+
+
+LIBRARY_ROWS = [{'id': id, 'include': name, 'needs': needs} for id, name, _, needs, _ in library.ROWS]
 
 
 def has_items(i):
@@ -104,7 +109,7 @@ HERO = (  # variable, what it takes from the card (its properties: lumen/cards.p
 	('fanart', ('ListItem.Property(fanart)',)), ('bar', ('ListItem.Property(bar)',)), ('logo', ('ListItem.Property(clearlogo)',)),
 	('title', ('ListItem.Label',)), ('translated', ('ListItem.Property(translated)',)), ('plot', ('ListItem.Property(plot)',)),
 	('meta', ('ListItem.Property(label2),,  •  ', 'ListItem.Property(genre),,  •  ', 'ListItem.Property(rating),TMDb ,',
-	          'ListItem.Property(mins),  •  , $LOCALIZE[31810]')))
+	          'ListItem.Property(mins),  •  , $LOCALIZE[31810]', 'ListItem.Property(size),  •  ,')))  # size: a download's
 
 
 def hero_cards(ps):
@@ -122,7 +127,8 @@ def hero_cards(ps):
 		else:
 			out.append(('%s + %s' % (top, has_items(rows[0]['id'])), str(rows[0]['id'])))
 			out.append(('%s + !%s' % (top, has_items(rows[0]['id'])), str(rows[1]['id'])))
-	return out
+	top = '%s + %s + %s' % (MENU, PAGE % 'library', library.SHELVES)
+	return out + [('%s + %s + %s' % (top, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
 
 
 def expression(name, condition):
@@ -132,7 +138,7 @@ def expression(name, condition):
 def hero_vars(ps):
 	"""The L_Hero_... variables, and the expressions they choose with."""
 	rows = [r for p in ps for r in p['rows']]
-	out = [expression('L_OnRow', on_rows(rows + [{'id': SURPRISE}]))]
+	out = [expression('L_OnRow', on_rows(rows + LIBRARY_ROWS + [{'id': SURPRISE}]))]
 	cards = []
 	for n, (cond, of) in enumerate(hero_cards(ps)):
 		if n:  # a name for each: seven variables ask them
@@ -249,12 +255,12 @@ def build():
 	start = 'String.IsEqual(Skin.String(lumen_start),tv)'  # Lumen settings > General > Start on
 	w('\t<onload condition="%s">SetProperty(lumen.page,movies,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + !' + start))
 	w('\t<onload condition="%s">SetProperty(lumen.page,tv,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + ' + start))
-	# the Surprise tab was hidden, or downloads turned off (Lumen settings), while it was the current page
-	gone = '[%s + %s] | [%s + %s]' % (PAGE % 'surprise', SP_ON[1:], PAGE % 'downloads', DL_ON[1:])
+	# the Surprise tab was hidden (Lumen settings), or there is no Library tab any more, while it was the current page
+	gone = '[%s + %s] | [%s + %s] | %s' % (PAGE % 'surprise', SP_ON[1:], PAGE % 'library', LIB_ON[1:], PAGE % 'downloads')  # downloads: its name before 0.25.0
 	w('\t<onload condition="%s">SetFocus(9002)</onload>' % escape(gone))  # Movies' onfocus sets the page
 	for tab, on in ((9003, start), (9002, '!' + start)):
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
-	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'downloads'))
+	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
@@ -289,7 +295,7 @@ def build():
 	w('\t\t<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->')
 	w('\t\t<control type="button" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus />'
 	  '<animation effect="fade" start="100" end="100" time="0">Focus</animation>' % LOST)
-	tabs = [(9001, PAGE % 'search'), (9003, PAGE % 'tv'), (9004, PAGE % 'downloads' + ' + ' + DL_ON), (9005, PAGE % 'surprise' + ' + ' + SP_ON)]
+	tabs = [(9001, PAGE % 'search'), (9003, PAGE % 'tv'), (9004, PAGE % 'library' + ' + ' + LIB_ON), (9005, PAGE % 'surprise' + ' + ' + SP_ON)]
 	tabs.append((9002, ' + '.join('![%s]' % on for _, on in tabs)))
 	for tab, on in tabs:
 		w('\t\t\t<onfocus condition="%s">SetFocus(%d)</onfocus>' % (escape(on), tab))
@@ -345,11 +351,12 @@ def build():
 	w('\t\t\t<include>L_SurpriseBody</include>')
 	w('\t\t</control>')
 
-	w('\t\t<!-- Page: downloads -->')
+	w('\t\t<!-- Page: library (build_library_tab.py), in the look that the settings say -->')
 	w('\t\t<control type="group">')
-	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'downloads'))
+	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'library'))
 	w('\t\t\t<include>L_PageAnimation</include>')
-	w('\t\t\t<include>L_DownloadsBody</include>')
+	for on, name in library.VIEWS:
+		w('\t\t\t<include condition="%s">%s</include>' % (escape(on), name))
 	w('\t\t</control>')
 
 	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
@@ -358,6 +365,8 @@ def build():
 	wide = ' | '.join(on_rows([r]) if 'n' in r else '[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
 	                  for p in ps for r in p['rows'] if r['include'] == 'L_LandscapeRow')
 	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
+	shelves = {name: ' | '.join('[%s + %s]' % (on_rows([r]), has_items(r['id'])) for r in LIBRARY_ROWS if r['include'] == name) for name in ('L_PosterRow', 'L_LibraryJobRow')}
+	posters, wide = '%s | %s' % (posters, shelves['L_PosterRow']), '%s | %s' % (wide, shelves['L_LibraryJobRow'])
 	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
 		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
 	w('\t\t</control>')
@@ -401,7 +410,10 @@ def image(left, top, width, height, texture, color='FFFFFFFF', extra='', border=
 
 
 def into(page, rows):
-	"""Click / Down on a top tab: into its page (Surprise: the selected Movies / TV Shows tab)."""
+	"""Click / Down on a top tab: into its page (Surprise: the selected Movies / TV Shows tab; Library: where the look it has begins)."""
+	if page == 'library':
+		return ''.join('<onclick condition="%s">SetFocus(%d)</onclick>' % (escape(on), id) for id, on in library.INTO) + ''.join(
+			'<ondown condition="%s">%d</ondown>' % (escape(on), id) for id, on in library.INTO)
 	if page != 'surprise':
 		return '<onclick>SetFocus(%d)</onclick><ondown>%d</ondown>' % (rows, rows)
 	tv = escape('String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)')
@@ -465,7 +477,7 @@ def top_bar_background():
 
 DL_GAP = 76  # an icon tab's width + gap
 SP_ON = '!Skin.HasSetting(lumen_no_surprise)'  # Lumen settings > Home > Surprise > Show the Surprise tab
-HIDEABLE = (('downloads', DL_ON), ('surprise', SP_ON))  # icon tabs that can be hidden; the tabs after them slide over
+HIDEABLE = (('library', LIB_ON), ('surprise', SP_ON))  # icon tabs that can be hidden; the tabs after them slide over
 
 
 def tab_on(page):
@@ -571,8 +583,8 @@ def top_bar(moves):
 	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
 	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
-	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(DL_ON), escape('%s + %s' % (DL_ON[1:], SP_ON)),
-	  escape('%s + %s' % (DL_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
+	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(LIB_ON), escape('%s + %s' % (LIB_ON[1:], SP_ON)),
+	  escape('%s + %s' % (LIB_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
 	w('</control>')
 	w('</control>')  # search group
 	out.extend(tab_highlight())
@@ -582,7 +594,7 @@ def top_bar(moves):
 	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
 	for tid, _, width, label, page, rows in TABS:
 		live = ('<visible>%s</visible>' % tab_on(page)) if tab_on(page) else ''
-		if page == 'downloads':
+		if page == 'library':
 			live += '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>'
 		if page == 'surprise':  # a fresh roll per Kodi session (nothing is picked before you come here), kept until Roll again
 			for media in ('movie', 'tv'):
@@ -609,13 +621,15 @@ def top_bar(moves):
 	w('<control type="button" id="9010">' + moves('L_HomeGear') + '<left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
 	  '<onclick>ActivateWindow(1103)</onclick><onleft>%d</onleft>' % TABS[-1][0])
-	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('downloads', 1160), ('search', 1300)):
+	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300)):
 		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
 		if page == 'surprise':  # land on the selected Movies / TV Shows tab
 			tv = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)'
 			w('\t<ondown condition="%s + %s">1722</ondown>' % (on, tv))
 			on += ' + !' + tv
 		w('\t<ondown condition="%s">%d</ondown>' % (on, rows))
+	for id, on in library.INTO:
+		w('\t<ondown condition="%s">%d</ondown>' % (escape('%s + %s' % (PAGE % 'library', on)), id))
 	w('</control>')
 	out.append('\t\t</control>')
 	return out

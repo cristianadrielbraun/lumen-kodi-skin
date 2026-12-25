@@ -582,36 +582,36 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(7).Property(poster)]</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster0">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p0.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p0.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p0.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p0.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster1">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p1.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p1.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p1.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p1.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster2">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p2.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p2.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p2.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p2.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster3">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p3.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p3.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p3.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p3.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster4">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p4.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p4.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p4.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p4.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster5">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p5.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p5.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p5.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p5.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster6">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p6.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p6.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p6.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p6.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster7">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p7.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p7.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p7.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.p7.mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip_kept_poster0">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p0.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -651,6 +651,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w0.download),downloading)">$INFO[Window(Home).Property(lumen.trip.w0.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w0.label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w0.download),queued)">$INFO[Window(Home).Property(lumen.trip.w0.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w0.label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w0.download),failed)">$INFO[Window(Home).Property(lumen.trip.w0.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w0.label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.dbtype),episode) + true + !String.IsEmpty(Window(Home).Property(lumen.trip.w0.local))">$INFO[Window(Home).Property(lumen.trip.w0.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w0.label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.dbtype),episode)">$INFO[Window(Home).Property(lumen.trip.w0.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w0.label2)][/COLOR]</value>
 		<value>$INFO[Window(Home).Property(lumen.trip.w0.label)]$INFO[Window(Home).Property(lumen.trip.w0.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -660,6 +661,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w1.download),downloading)">$INFO[Window(Home).Property(lumen.trip.w1.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w1.label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w1.download),queued)">$INFO[Window(Home).Property(lumen.trip.w1.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w1.label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w1.download),failed)">$INFO[Window(Home).Property(lumen.trip.w1.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w1.label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.dbtype),episode) + true + !String.IsEmpty(Window(Home).Property(lumen.trip.w1.local))">$INFO[Window(Home).Property(lumen.trip.w1.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w1.label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.dbtype),episode)">$INFO[Window(Home).Property(lumen.trip.w1.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w1.label2)][/COLOR]</value>
 		<value>$INFO[Window(Home).Property(lumen.trip.w1.label)]$INFO[Window(Home).Property(lumen.trip.w1.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -669,6 +671,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w2.download),downloading)">$INFO[Window(Home).Property(lumen.trip.w2.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w2.label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w2.download),queued)">$INFO[Window(Home).Property(lumen.trip.w2.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w2.label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w2.download),failed)">$INFO[Window(Home).Property(lumen.trip.w2.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w2.label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.dbtype),episode) + true + !String.IsEmpty(Window(Home).Property(lumen.trip.w2.local))">$INFO[Window(Home).Property(lumen.trip.w2.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w2.label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.dbtype),episode)">$INFO[Window(Home).Property(lumen.trip.w2.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w2.label2)][/COLOR]</value>
 		<value>$INFO[Window(Home).Property(lumen.trip.w2.label)]$INFO[Window(Home).Property(lumen.trip.w2.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -678,6 +681,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w3.download),downloading)">$INFO[Window(Home).Property(lumen.trip.w3.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w3.label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w3.download),queued)">$INFO[Window(Home).Property(lumen.trip.w3.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w3.label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w3.download),failed)">$INFO[Window(Home).Property(lumen.trip.w3.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w3.label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.dbtype),episode) + true + !String.IsEmpty(Window(Home).Property(lumen.trip.w3.local))">$INFO[Window(Home).Property(lumen.trip.w3.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w3.label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.dbtype),episode)">$INFO[Window(Home).Property(lumen.trip.w3.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w3.label2)][/COLOR]</value>
 		<value>$INFO[Window(Home).Property(lumen.trip.w3.label)]$INFO[Window(Home).Property(lumen.trip.w3.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -687,28 +691,29 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w4.download),downloading)">$INFO[Window(Home).Property(lumen.trip.w4.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w4.label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w4.download),queued)">$INFO[Window(Home).Property(lumen.trip.w4.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w4.label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.dbtype),episode) + true + String.IsEqual(Window(Home).Property(lumen.trip.w4.download),failed)">$INFO[Window(Home).Property(lumen.trip.w4.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w4.label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.dbtype),episode) + true + !String.IsEmpty(Window(Home).Property(lumen.trip.w4.local))">$INFO[Window(Home).Property(lumen.trip.w4.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w4.label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.dbtype),episode)">$INFO[Window(Home).Property(lumen.trip.w4.label)]  [COLOR 99FFFFFF]$INFO[Window(Home).Property(lumen.trip.w4.label2)][/COLOR]</value>
 		<value>$INFO[Window(Home).Property(lumen.trip.w4.label)]$INFO[Window(Home).Property(lumen.trip.w4.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
 	<variable name="L_DlIcon_kept_wide0">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w0.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w0.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_wide1">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w1.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w1.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w1.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_wide2">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w2.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w2.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w2.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_wide3">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w3.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w3.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w3.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_kept_wide4">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w4.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w4.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.w4.mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip_kept_wide0">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.w0.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -923,24 +928,24 @@
 		<value>$INFO[Window(Home).Property(lumen.trip.e4.label)]$INFO[Window(Home).Property(lumen.trip.e4.year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
 	<variable name="L_DlIcon_episode_wide0">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e0.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e0.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e0.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e0.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_episode_wide1">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e1.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e1.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e1.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e1.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_episode_wide2">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e2.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e2.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e2.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e2.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_episode_wide3">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e3.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e3.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e3.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e3.mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_episode_wide4">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e4.download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e4.download)].png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e4.mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.e4.mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip_episode_wide0">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.e0.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -987,36 +992,36 @@
 		<value>FFFFFFFF</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster0">
-		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(0).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(0).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster1">
-		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(1).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(1).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster2">
-		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(2).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(2).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster3">
-		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(3).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(3).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster4">
-		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(4).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(4).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster5">
-		<value condition="String.IsEqual(Container.ListItemPosition(5).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(5).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(5).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(5).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster6">
-		<value condition="String.IsEqual(Container.ListItemPosition(6).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(6).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(6).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(6).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_poster7">
-		<value condition="String.IsEqual(Container.ListItemPosition(7).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(7).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(7).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(7).Property(mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip_list_poster0">
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -1056,6 +1061,7 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(0).Property(download),downloading)">$INFO[Container.ListItemPosition(0).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(0).Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(0).Property(download),queued)">$INFO[Container.ListItemPosition(0).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(0).Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(0).Property(download),failed)">$INFO[Container.ListItemPosition(0).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(0).Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(dbtype),episode) + true + Container.ListItemPosition(0).Property(local)">$INFO[Container.ListItemPosition(0).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(0).Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(dbtype),episode)">$INFO[Container.ListItemPosition(0).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(0).Property(label2)][/COLOR]</value>
 		<value>$INFO[Container.ListItemPosition(0).Label]$INFO[Container.ListItemPosition(0).Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -1065,6 +1071,7 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(1).Property(download),downloading)">$INFO[Container.ListItemPosition(1).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(1).Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(1).Property(download),queued)">$INFO[Container.ListItemPosition(1).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(1).Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(1).Property(download),failed)">$INFO[Container.ListItemPosition(1).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(1).Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(dbtype),episode) + true + Container.ListItemPosition(1).Property(local)">$INFO[Container.ListItemPosition(1).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(1).Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(dbtype),episode)">$INFO[Container.ListItemPosition(1).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(1).Property(label2)][/COLOR]</value>
 		<value>$INFO[Container.ListItemPosition(1).Label]$INFO[Container.ListItemPosition(1).Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -1074,6 +1081,7 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(2).Property(download),downloading)">$INFO[Container.ListItemPosition(2).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(2).Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(2).Property(download),queued)">$INFO[Container.ListItemPosition(2).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(2).Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(2).Property(download),failed)">$INFO[Container.ListItemPosition(2).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(2).Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(dbtype),episode) + true + Container.ListItemPosition(2).Property(local)">$INFO[Container.ListItemPosition(2).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(2).Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(dbtype),episode)">$INFO[Container.ListItemPosition(2).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(2).Property(label2)][/COLOR]</value>
 		<value>$INFO[Container.ListItemPosition(2).Label]$INFO[Container.ListItemPosition(2).Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -1083,6 +1091,7 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(3).Property(download),downloading)">$INFO[Container.ListItemPosition(3).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(3).Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(3).Property(download),queued)">$INFO[Container.ListItemPosition(3).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(3).Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(3).Property(download),failed)">$INFO[Container.ListItemPosition(3).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(3).Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(dbtype),episode) + true + Container.ListItemPosition(3).Property(local)">$INFO[Container.ListItemPosition(3).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(3).Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(dbtype),episode)">$INFO[Container.ListItemPosition(3).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(3).Property(label2)][/COLOR]</value>
 		<value>$INFO[Container.ListItemPosition(3).Label]$INFO[Container.ListItemPosition(3).Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -1092,28 +1101,29 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(4).Property(download),downloading)">$INFO[Container.ListItemPosition(4).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(4).Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(4).Property(download),queued)">$INFO[Container.ListItemPosition(4).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(4).Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(dbtype),episode) + true + String.IsEqual(Container.ListItemPosition(4).Property(download),failed)">$INFO[Container.ListItemPosition(4).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(4).Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(dbtype),episode) + true + Container.ListItemPosition(4).Property(local)">$INFO[Container.ListItemPosition(4).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(4).Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(dbtype),episode)">$INFO[Container.ListItemPosition(4).Label]  [COLOR 99FFFFFF]$INFO[Container.ListItemPosition(4).Property(label2)][/COLOR]</value>
 		<value>$INFO[Container.ListItemPosition(4).Label]$INFO[Container.ListItemPosition(4).Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
 	<variable name="L_DlIcon_list_wide0">
-		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(0).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(0).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_wide1">
-		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(1).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(1).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_wide2">
-		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(2).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(2).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(2).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_wide3">
-		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(3).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(3).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(3).Property(mark)].png</value>
 	</variable>
 	<variable name="L_DlIcon_list_wide4">
-		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[Container.ListItemPosition(4).Property(download)].png</value>
+		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[Container.ListItemPosition(4).Property(mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip_list_wide0">
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -2996,8 +3006,8 @@
 						<width>30</width>
 						<height>30</height>
 						<texture>$VAR[L_DlIcon_kept_poster$PARAM[c]]</texture>
-						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].download))</visible>
-						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.p$PARAM[c].download),downloading)">Conditional</animation>
+						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].mark))</visible>
+						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.p$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>62</left>
@@ -3207,8 +3217,8 @@
 						<width>30</width>
 						<height>30</height>
 						<texture>$VAR[L_DlIcon_kept_wide$PARAM[c]]</texture>
-						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].download))</visible>
-						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].download),downloading)">Conditional</animation>
+						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].mark))</visible>
+						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>62</left>
@@ -3269,7 +3279,7 @@
 				<control type="group">
 					<left>686</left>
 					<top>30</top>
-					<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !Skin.HasSetting(lumen_no_surprise)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + !Skin.HasSetting(lumen_no_surprise)</visible>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -3293,7 +3303,7 @@
 				<control type="group">
 					<left>686</left>
 					<top>30</top>
-					<visible>[!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + Skin.HasSetting(lumen_no_surprise)] | [String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + Skin.HasSetting(lumen_no_surprise)] | [String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + !Skin.HasSetting(lumen_no_surprise)]</visible>
 					<control type="image">
 						<left>76</left>
 						<top>0</top>
@@ -3317,7 +3327,7 @@
 				<control type="group">
 					<left>686</left>
 					<top>30</top>
-					<visible>String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + Skin.HasSetting(lumen_no_surprise)</visible>
+					<visible>String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + Skin.HasSetting(lumen_no_surprise)</visible>
 					<control type="image">
 						<left>152</left>
 						<top>0</top>
@@ -3341,7 +3351,7 @@
 				<control type="group">
 					<control type="group">
 						<control type="group">
-							<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">Conditional</animation>
+							<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(lumen.lib.tab))">Conditional</animation>
 							<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
 							<control type="image">
 								<left>696</left>
@@ -3362,7 +3372,7 @@
 						<control type="group">
 							<animation effect="fade" start="100" end="0" time="150" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
 							<control type="group">
-								<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),downloads)]">Conditional</animation>
+								<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
 								<control type="image">
 									<left>770</left>
 									<top>40</top>
@@ -3402,8 +3412,8 @@
 							<top>54</top>
 							<width>36</width>
 							<height>36</height>
-							<texture colordiffuse="E6FFFFFF">lumen/icon_download.png</texture>
-							<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+							<texture colordiffuse="E6FFFFFF">lumen/icon_drive.png</texture>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.tab))</visible>
 							<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
 						</control>
 						<control type="image">
@@ -4664,8 +4674,8 @@
 						<width>30</width>
 						<height>30</height>
 						<texture>$VAR[L_DlIcon_episode_wide$PARAM[c]]</texture>
-						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].download))</visible>
-						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].download),downloading)">Conditional</animation>
+						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].mark))</visible>
+						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>62</left>
@@ -5858,8 +5868,8 @@
 						<width>30</width>
 						<height>30</height>
 						<texture>$VAR[L_DlIcon_list_poster$PARAM[c]]</texture>
-						<visible>true + Container.ListItemPosition($PARAM[c]).Property(download)</visible>
-						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(download),downloading)">Conditional</animation>
+						<visible>true + Container.ListItemPosition($PARAM[c]).Property(mark)</visible>
+						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>62</left>
@@ -5979,8 +5989,8 @@
 						<width>30</width>
 						<height>30</height>
 						<texture>$VAR[L_DlIcon_list_wide$PARAM[c]]</texture>
-						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(download)</visible>
-						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(download),downloading)">Conditional</animation>
+						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(mark)</visible>
+						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
 						<left>62</left>
@@ -6749,72 +6759,72 @@
 		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.n6,$ESCVAR[L_TripNext6],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.n7,$ESCVAR[L_TripNext7],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.badge,$ESCINFO[Container.ListItemPosition(0).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.download,$ESCINFO[Container.ListItemPosition(0).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p0.poster,$ESCINFO[Container.ListItemPosition(0).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.rank,$ESCINFO[Container.ListItemPosition(0).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.tile,$ESCINFO[Container.ListItemPosition(0).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.badge,$ESCINFO[Container.ListItemPosition(1).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.download,$ESCINFO[Container.ListItemPosition(1).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p1.poster,$ESCINFO[Container.ListItemPosition(1).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.rank,$ESCINFO[Container.ListItemPosition(1).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.p1.tile,$ESCINFO[Container.ListItemPosition(1).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.badge,$ESCINFO[Container.ListItemPosition(2).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.download,$ESCINFO[Container.ListItemPosition(2).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p2.extra,$ESCINFO[Container.ListItemPosition(2).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.label,$ESCINFO[Container.ListItemPosition(2).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p2.poster,$ESCINFO[Container.ListItemPosition(2).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.rank,$ESCINFO[Container.ListItemPosition(2).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.subs_code,$ESCINFO[Container.ListItemPosition(2).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.subs_es,$ESCINFO[Container.ListItemPosition(2).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.p2.tile,$ESCINFO[Container.ListItemPosition(2).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.badge,$ESCINFO[Container.ListItemPosition(3).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.download,$ESCINFO[Container.ListItemPosition(3).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p3.extra,$ESCINFO[Container.ListItemPosition(3).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.label,$ESCINFO[Container.ListItemPosition(3).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p3.poster,$ESCINFO[Container.ListItemPosition(3).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.rank,$ESCINFO[Container.ListItemPosition(3).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.subs_code,$ESCINFO[Container.ListItemPosition(3).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.subs_es,$ESCINFO[Container.ListItemPosition(3).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.p3.tile,$ESCINFO[Container.ListItemPosition(3).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.badge,$ESCINFO[Container.ListItemPosition(4).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.download,$ESCINFO[Container.ListItemPosition(4).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p4.extra,$ESCINFO[Container.ListItemPosition(4).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.label,$ESCINFO[Container.ListItemPosition(4).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p4.poster,$ESCINFO[Container.ListItemPosition(4).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.rank,$ESCINFO[Container.ListItemPosition(4).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.subs_code,$ESCINFO[Container.ListItemPosition(4).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.subs_es,$ESCINFO[Container.ListItemPosition(4).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.p4.tile,$ESCINFO[Container.ListItemPosition(4).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.badge,$ESCINFO[Container.ListItemPosition(5).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.download,$ESCINFO[Container.ListItemPosition(5).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p5.extra,$ESCINFO[Container.ListItemPosition(5).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.label,$ESCINFO[Container.ListItemPosition(5).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.mark,$ESCINFO[Container.ListItemPosition(5).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p5.poster,$ESCINFO[Container.ListItemPosition(5).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.rank,$ESCINFO[Container.ListItemPosition(5).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.subs_code,$ESCINFO[Container.ListItemPosition(5).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.subs_es,$ESCINFO[Container.ListItemPosition(5).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.p5.tile,$ESCINFO[Container.ListItemPosition(5).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.badge,$ESCINFO[Container.ListItemPosition(6).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.download,$ESCINFO[Container.ListItemPosition(6).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p6.extra,$ESCINFO[Container.ListItemPosition(6).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.label,$ESCINFO[Container.ListItemPosition(6).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.mark,$ESCINFO[Container.ListItemPosition(6).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p6.poster,$ESCINFO[Container.ListItemPosition(6).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.rank,$ESCINFO[Container.ListItemPosition(6).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.subs_code,$ESCINFO[Container.ListItemPosition(6).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.subs_es,$ESCINFO[Container.ListItemPosition(6).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.p6.tile,$ESCINFO[Container.ListItemPosition(6).Property(tile)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.badge,$ESCINFO[Container.ListItemPosition(7).Property(badge)],home)</onunload>
-		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.download,$ESCINFO[Container.ListItemPosition(7).Property(download)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p7.extra,$ESCINFO[Container.ListItemPosition(7).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.label,$ESCINFO[Container.ListItemPosition(7).Label],home)</onunload>
+		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.mark,$ESCINFO[Container.ListItemPosition(7).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.p7.poster,$ESCINFO[Container.ListItemPosition(7).Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.rank,$ESCINFO[Container.ListItemPosition(7).Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.p7.subs_code,$ESCINFO[Container.ListItemPosition(7).Property(subs_code)],home)</onunload>
@@ -6827,6 +6837,8 @@
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.fanart,$ESCINFO[Container.ListItemPosition(0).Property(fanart)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.label2,$ESCINFO[Container.ListItemPosition(0).Property(label2)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.local,$ESCINFO[Container.ListItemPosition(0).Property(local)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.w0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.percent,$ESCINFO[Container.ListItemPosition(0).Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onunload>
@@ -6839,6 +6851,8 @@
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.fanart,$ESCINFO[Container.ListItemPosition(1).Property(fanart)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.label2,$ESCINFO[Container.ListItemPosition(1).Property(label2)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.local,$ESCINFO[Container.ListItemPosition(1).Property(local)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.w1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.percent,$ESCINFO[Container.ListItemPosition(1).Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onunload>
@@ -6851,6 +6865,8 @@
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.fanart,$ESCINFO[Container.ListItemPosition(2).Property(fanart)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.label,$ESCINFO[Container.ListItemPosition(2).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.label2,$ESCINFO[Container.ListItemPosition(2).Property(label2)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.local,$ESCINFO[Container.ListItemPosition(2).Property(local)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.w2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.percent,$ESCINFO[Container.ListItemPosition(2).Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.subs_code,$ESCINFO[Container.ListItemPosition(2).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w2.subs_es,$ESCINFO[Container.ListItemPosition(2).Property(subs_es)],home)</onunload>
@@ -6863,6 +6879,8 @@
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.fanart,$ESCINFO[Container.ListItemPosition(3).Property(fanart)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.label,$ESCINFO[Container.ListItemPosition(3).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.label2,$ESCINFO[Container.ListItemPosition(3).Property(label2)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.local,$ESCINFO[Container.ListItemPosition(3).Property(local)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.w3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.percent,$ESCINFO[Container.ListItemPosition(3).Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.subs_code,$ESCINFO[Container.ListItemPosition(3).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w3.subs_es,$ESCINFO[Container.ListItemPosition(3).Property(subs_es)],home)</onunload>
@@ -6875,6 +6893,8 @@
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.fanart,$ESCINFO[Container.ListItemPosition(4).Property(fanart)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.label,$ESCINFO[Container.ListItemPosition(4).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.label2,$ESCINFO[Container.ListItemPosition(4).Property(label2)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.local,$ESCINFO[Container.ListItemPosition(4).Property(local)],home)</onunload>
+		<onunload condition="$EXP[L_TripWide] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.w4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.percent,$ESCINFO[Container.ListItemPosition(4).Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.subs_code,$ESCINFO[Container.ListItemPosition(4).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.w4.subs_es,$ESCINFO[Container.ListItemPosition(4).Property(subs_es)],home)</onunload>
@@ -6977,6 +6997,8 @@
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.fanart,$ESCINFO[Container(1152).ListItemPosition(0).Property(fanart)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.label,$ESCINFO[Container(1152).ListItemPosition(0).Label],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.label2,$ESCINFO[Container(1152).ListItemPosition(0).Property(label2)],home)</onunload>
+		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.local,$ESCINFO[Container(1152).ListItemPosition(0).Property(local)],home)</onunload>
+		<onunload condition="Window.Next(home) + Container(1152).ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.e0.mark,$ESCINFO[Container(1152).ListItemPosition(0).Property(mark)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.percent,$ESCINFO[Container(1152).ListItemPosition(0).Property(percent)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.subs_code,$ESCINFO[Container(1152).ListItemPosition(0).Property(subs_code)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e0.subs_es,$ESCINFO[Container(1152).ListItemPosition(0).Property(subs_es)],home)</onunload>
@@ -6989,6 +7011,8 @@
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.fanart,$ESCINFO[Container(1152).ListItemPosition(1).Property(fanart)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.label,$ESCINFO[Container(1152).ListItemPosition(1).Label],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.label2,$ESCINFO[Container(1152).ListItemPosition(1).Property(label2)],home)</onunload>
+		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.local,$ESCINFO[Container(1152).ListItemPosition(1).Property(local)],home)</onunload>
+		<onunload condition="Window.Next(home) + Container(1152).ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.e1.mark,$ESCINFO[Container(1152).ListItemPosition(1).Property(mark)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.percent,$ESCINFO[Container(1152).ListItemPosition(1).Property(percent)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.subs_code,$ESCINFO[Container(1152).ListItemPosition(1).Property(subs_code)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e1.subs_es,$ESCINFO[Container(1152).ListItemPosition(1).Property(subs_es)],home)</onunload>
@@ -7001,6 +7025,8 @@
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.fanart,$ESCINFO[Container(1152).ListItemPosition(2).Property(fanart)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.label,$ESCINFO[Container(1152).ListItemPosition(2).Label],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.label2,$ESCINFO[Container(1152).ListItemPosition(2).Property(label2)],home)</onunload>
+		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.local,$ESCINFO[Container(1152).ListItemPosition(2).Property(local)],home)</onunload>
+		<onunload condition="Window.Next(home) + Container(1152).ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.e2.mark,$ESCINFO[Container(1152).ListItemPosition(2).Property(mark)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.percent,$ESCINFO[Container(1152).ListItemPosition(2).Property(percent)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.subs_code,$ESCINFO[Container(1152).ListItemPosition(2).Property(subs_code)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e2.subs_es,$ESCINFO[Container(1152).ListItemPosition(2).Property(subs_es)],home)</onunload>
@@ -7013,6 +7039,8 @@
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.fanart,$ESCINFO[Container(1152).ListItemPosition(3).Property(fanart)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.label,$ESCINFO[Container(1152).ListItemPosition(3).Label],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.label2,$ESCINFO[Container(1152).ListItemPosition(3).Property(label2)],home)</onunload>
+		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.local,$ESCINFO[Container(1152).ListItemPosition(3).Property(local)],home)</onunload>
+		<onunload condition="Window.Next(home) + Container(1152).ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.e3.mark,$ESCINFO[Container(1152).ListItemPosition(3).Property(mark)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.percent,$ESCINFO[Container(1152).ListItemPosition(3).Property(percent)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.subs_code,$ESCINFO[Container(1152).ListItemPosition(3).Property(subs_code)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e3.subs_es,$ESCINFO[Container(1152).ListItemPosition(3).Property(subs_es)],home)</onunload>
@@ -7025,6 +7053,8 @@
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.fanart,$ESCINFO[Container(1152).ListItemPosition(4).Property(fanart)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.label,$ESCINFO[Container(1152).ListItemPosition(4).Label],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.label2,$ESCINFO[Container(1152).ListItemPosition(4).Property(label2)],home)</onunload>
+		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.local,$ESCINFO[Container(1152).ListItemPosition(4).Property(local)],home)</onunload>
+		<onunload condition="Window.Next(home) + Container(1152).ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.e4.mark,$ESCINFO[Container(1152).ListItemPosition(4).Property(mark)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.percent,$ESCINFO[Container(1152).ListItemPosition(4).Property(percent)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.subs_code,$ESCINFO[Container(1152).ListItemPosition(4).Property(subs_code)],home)</onunload>
 		<onunload condition="Window.Next(home)">SetProperty(lumen.trip.e4.subs_es,$ESCINFO[Container(1152).ListItemPosition(4).Property(subs_es)],home)</onunload>

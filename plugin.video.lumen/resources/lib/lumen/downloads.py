@@ -757,10 +757,13 @@ def refresh_open_pages():
 	more, so the updater can go back to sleep."""
 	home = xbmcgui.Window(10000)
 	active = False
-	if config.in_front(10000) and home.getProperty('lumen.page') == 'downloads':
-		# the Downloads tab: live while it is shown
-		publish_page()
-		active = True
+	if config.in_front(10000) and home.getProperty('lumen.page') in ('library', 'downloads'):  # downloads: a skin from before 0.25.0
+		# the Library tab: live while it is shown
+		from lumen import mine
+		mine.publish()
+		active = enabled()
+		if active:
+			publish_page()
 	if home.getProperty('lumen.show.dl_state') == 'active' and config.in_front(1150):
 		publish_season(home.getProperty('lumen.show.id'), home.getProperty('lumen.show.season') or 1, notify=False)
 		active = home.getProperty('lumen.show.dl_state') == 'active'
@@ -783,7 +786,7 @@ def refresh_open_pages():
 	return active
 
 
-# --- The Home Downloads tab (skin include L_DownloadsBody) ----------------------------------------------
+# --- The downloads in Home's Library tab (skin.lumen, tools/build_library_tab.py) ----------------------------------------------
 
 PROFILE = paths.PROFILE
 RUNNING = ('downloading', 'relink')
@@ -922,55 +925,81 @@ def page_groups():
 		if n_watched:
 			label2 += '  ·  ' + t('%d watched') % n_watched
 		items.append(cards.Card(title, cards.PLUGIN + urlencode({'action': 'dl_group_menu', 'group': g['key']}), {
-			'label2': label2, 'group': g['key'], 'download': group_state(jobs), 'poster': m.get('poster'), 'fanart': m.get('fanart')}))
+			'label2': label2, 'group': g['key'], 'download': group_state(jobs), 'mark': group_state(jobs), 'poster': m.get('poster'), 'fanart': m.get('fanart')}))
 	return items
 
 
 def page_items(key):
 	"""action=dl_items&group=: the Downloads tab's right column (one group's downloads)."""
-	from urllib.parse import urlencode
-	from lumen import cards, subs
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
-	es = subs.with_subtitles()
-	hold = paused()
-	seen = watched(jobs)
-	titles = _titles([('tv' if j['media'] == 'episode' else 'movie', j['tmdb_id']) for j in jobs])
-	episodes, guard, blurred = {}, False, {}
-	if key.startswith('tv:'):
-		_, tmdb_id, season = key.split(':')
-		episodes = _episodes(tmdb_id, season)
-		jobs.sort(key=lambda j: int(j['episode']))
-		from lumen import spoilers
-		guard = spoilers.on()  # Hide episode spoilers: the episodes not watched yet get a blurred still
-		if guard:
-			stills = (episodes.get(int(j['episode']), ('', ''))[1] for j in jobs if j['id'] not in seen)
-			blurred = spoilers.blurred([sp for sp in stills if sp])
-	else:
-		jobs = _order(jobs)
+	return job_cards(sorted(jobs, key=lambda j: int(j['episode'])) if key.startswith('tv:') else _order(jobs))
+
+
+def _step(done, size):
+	"""The picture of a bar this full, of those the skin has for every 2%."""
+	return 'p%d' % (max(0, min(100, 100 * done // size)) // 2 * 2) if size else 'p0'
+
+
+def job_cards(jobs, whole=False):
+	"""The cards of these downloads. whole: of every group together, for the Library tab (mine.py): an episode says which show it is of, a card
+	has what the page behind it shows (label2 is the year there, and status the download's line), and its menu does the whole group too."""
+	from urllib.parse import urlencode
+	from lumen import cards, sources, spoilers, subs
+	es, hold, seen = subs.with_subtitles(), paused(), watched(jobs)
+	titles = _titles({('tv' if j['media'] == 'episode' else 'movie', j['tmdb_id']) for j in jobs})
+	episodes = {season: _episodes(*season) for season in {(j['tmdb_id'], j['season']) for j in jobs if j['media'] == 'episode'}}
+	names = {j['id']: episodes[j['tmdb_id'], j['season']].get(int(j['episode']), ('', '')) for j in jobs if j['media'] == 'episode'}
+	guard = bool(names) and spoilers.on()  # Hide episode spoilers: the episodes not watched yet get a blurred still
+	blurred = spoilers.blurred([still for i, (_, still) in names.items() if still and i not in seen]) if guard else {}
+	if whole:
+		from lumen import bar, refresh, wrap
+		look, stored = cards.Look(), {title: sources._item(m) for title, m in titles.items() if m}
+		if not look.lite:
+			bar.attach(stored.values(), os.path.join(PROFILE, 'bar'), refresh.log, wait=False)
 	items = []
 	for j in jobs:
+		title = 'tv' if j['media'] == 'episode' else 'movie', j['tmdb_id']
+		m = titles[title]
+		size, done, over = int(j.get('size') or 0), int(j.get('done') or 0), j['status'] == 'done'
+		state = 'downloading' if j['status'] == 'relink' else j['status']
+		line = item_label(j, hold, j['id'] in seen)
 		if j['media'] == 'episode':
-			name, still_path = episodes.get(int(j['episode']), ('', ''))
-			label = 'E%d  ·  %s' % (int(j['episode']), name) if name else t('Episode %d') % int(j['episode'])
-			if guard and j['id'] not in seen:  # '' when it can't be made: the show's fanart
-				still = blurred.get(still_path, '')
+			name, still_path = names[j['id']]
+			if whole:
+				label = t('%s S%d E%d') % (m.get('title') or j['title'], int(j['season']), int(j['episode']))
 			else:
-				from lumen import sources
-				still = sources._img(sources.STILL, still_path)
-			thumb = still or titles['tv', j['tmdb_id']].get('fanart')
+				label = 'E%d  ·  %s' % (int(j['episode']), name) if name else t('Episode %d') % int(j['episode'])
+			# a blurred one can be missing, when it couldn't be made: the show's fanart
+			thumb = (blurred.get(still_path, '') if guard and j['id'] not in seen else sources._img(sources.STILL, still_path)) or m.get('fanart')
 		else:
-			m = titles['movie', j['tmdb_id']]
-			label = j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
+			label = m.get('title') or j['title'] if whole else j['title'] + ('  (%s)' % m['year'] if m.get('year') else '')
 			thumb = m.get('fanart') or m.get('poster')
-		size, done = int(j.get('size') or 0), int(j.get('done') or 0)
-		items.append(cards.Card(label, cards.PLUGIN + urlencode({'action': 'dl_menu', 'id': j['id']}), {
-			'label2': item_label(j, hold, j['id'] in seen), 'thumb': thumb, 'id': j['id'],
-			'download': 'downloading' if j['status'] == 'relink' else j['status'],
-			'subs_es': '1' if j['status'] == 'done' and j['id'] in es else '',
-			'subs_code': es.get(j['id'], '') if j['status'] == 'done' else '',
-			'watched': '1' if j['status'] == 'done' and j['id'] in seen else '',
-			'step': 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0'}))
+		query, props = {'action': 'dl_menu', 'id': j['id']}, {
+			'label2': line, 'thumb': thumb, 'id': j['id'], 'download': state, 'mark': state,
+			'subs_es': '1' if over and j['id'] in es else '', 'subs_code': es.get(j['id'], '') if over else '',
+			'watched': '1' if over and j['id'] in seen else '', 'step': _step(done, size)}
+		if whole:
+			query['whole'] = '1'
+			props.update(cards.art(stored[title], look.lite) if m else {})
+			props.update(
+				label2=m.get('year'), status=line, short=_short(j, hold), thumb=thumb,
+				genre=' / '.join(m.get('genres') or []), mins=round((m.get('duration') or 0) / 60) or '',
+				plot=wrap.lines(look.plot(m.get('plot'), 'movie') if j['media'] == 'movie' else m.get('plot')),
+				rating='%.1f' % m['rating'] if m.get('rating') else '', size=gb(size) if size else '')
+		items.append(cards.Card(label, cards.PLUGIN + urlencode(query), props))
 	return items
+
+
+def _short(job, hold):
+	"""A download in a word or two, for under its card (the running one is replaced live by the skin)."""
+	if job['status'] == 'done':
+		return gb(int(job.get('size') or 0))
+	if job['status'] == 'failed':
+		return t('Failed')
+	size, done = int(job.get('size') or 0), int(job.get('done') or 0)
+	if job['status'] in RUNNING:
+		return '%d%%' % (100 * done // size) if size else t('Downloading')
+	return t('Paused') if hold else t('Waiting')
 
 
 def _after(message=None):
@@ -982,7 +1011,8 @@ def _after(message=None):
 
 
 def item_menu(params):
-	"""action=dl_menu&id=: what can be done with one download."""
+	"""action=dl_menu&id=: what can be done with one download. whole=1: from a list that doesn't show the groups, so theirs is offered too, and
+	pausing the downloads."""
 	job = index().get(params.get('id'))
 	if not job:
 		return
@@ -1004,6 +1034,12 @@ def item_menu(params):
 		options.append((t('Try again'), lambda: (send('retry', id=job['id']), _after(t('Retrying'))), False))
 		options.append((t('Try again next'), lambda: (send('front', id=job['id']), _after(t('Retrying it next'))), False))
 		options.append((t('Remove'), lambda: cancel({'id': job['id']}), True))
+	if params.get('whole'):
+		key = group_key(job)
+		if sum(group_key(j) == key for j in status().get('jobs', [])) > 1:
+			options.append((t('The whole season…') if job['media'] == 'episode' else t('All the movies…'), lambda: group_menu({'group': key}), False))
+		if job['status'] != 'done':
+			options.append((t('Resume downloads') if paused() else t('Pause downloads'), pause_toggle, False))
 	choice = xbmcgui.Dialog().select(short_name(job), [o[0] for o in options])
 	if choice >= 0:
 		options[choice][1]()
@@ -1080,6 +1116,17 @@ def pause_toggle(params=None):
 
 
 _page = {'sig': None}
+_disk = {}  # {folder: the size of its disk}
+
+
+def _full(root, free):
+	"""How full the downloads' disk is, in percent; '' when its size isn't known."""
+	if root not in _disk:
+		try:
+			_disk[root] = shutil.disk_usage(root).total
+		except OSError:
+			return ''
+	return str(max(1, min(100, 100 * (_disk[root] - free) // _disk[root]))) if _disk[root] else ''
 
 
 def publish_page(force=False):
@@ -1114,12 +1161,17 @@ def publish_page(force=False):
 		disk += '  ·  [COLOR FFF59E0B]%s[/COLOR]' % (t('low on space: new downloads need %s free') % gb(keep_free()))
 	home.setProperty('lumen.dl.page.now', now)
 	home.setProperty('lumen.dl.page.disk', disk)
+	home.setProperty('lumen.dl.page.free', t('%s free') % gb(free))
+	home.setProperty('lumen.dl.page.full', _full(st.get('root') or paths.download_root(), free))
 	home.setProperty('lumen.dl.page.paused', 'true' if st.get('paused') else '')
 	home.setProperty('lumen.dl.page.queue', 'true' if st.get('paused') or waiting or running else '')
 	size, done = int((running or {}).get('size') or 0), int((running or {}).get('done') or 0)
 	home.setProperty('lumen.dl.active_id', running['id'] if running else '')
 	home.setProperty('lumen.dl.active_label', progress_label(running) if running else '')
-	home.setProperty('lumen.dl.active_step', 'p%d' % ((100 * done // size) // 2 * 2) if size else 'p0')
+	home.setProperty('lumen.dl.active_step', _step(done, size))
+	percent, speed = '%d%%' % (100 * done // size) if running and size else '', int((running or {}).get('speed') or 0)
+	home.setProperty('lumen.dl.active_percent', percent)
+	home.setProperty('lumen.dl.active_short', percent + ('  ·  %.0f MB/s' % (speed / 1048576.0) if speed and not running.get('error') else ''))
 	from lumen import show
 	sig = (refresh.downloads_signature(), show.watched_count())  # watched marks change after a play too
 	if force or sig != _page['sig']:

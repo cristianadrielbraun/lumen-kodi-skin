@@ -73,6 +73,7 @@
 		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),downloading)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FF3B82F6]· $LOCALIZE[31804][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),queued)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR 99FFFFFF]· $LOCALIZE[31805][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + String.IsEqual(ListItem.Property(download),failed)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]  [COLOR FFEF4444]· $LOCALIZE[31806][/COLOR]</value>
+		<value condition="String.IsEqual(ListItem.Property(dbtype),episode) + !Window.IsActive(1150) + ListItem.Property(local)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)]  · $LOCALIZE[31226][/COLOR]</value>
 		<value condition="String.IsEqual(ListItem.Property(dbtype),episode)">$INFO[ListItem.Label]  [COLOR 99FFFFFF]$INFO[ListItem.Property(label2)][/COLOR]</value>
 		<value>$INFO[ListItem.Label]$INFO[ListItem.Property(year),  [COLOR 99FFFFFF],[/COLOR]]</value>
 	</variable>
@@ -1460,8 +1461,8 @@
 		</definition>
 	</include>
 	<!-- Download state badge, drawn above the card's dim layer: green done (arrow into tray), blue pulsing downloading,
-	     dark with a clock queued, red "!" failed. Images: tools/make_badges.py -->
-	<!-- Body of the Home "Downloads" tab. Left: one entry per show season plus "Movies" (1160); right: that entry's
+	     dark with a clock queued, red "!" failed; dark glass with a drive: you have it in Kodi's library. Images: tools/make_badges.py -->
+	<!-- The downloads in Home's Library tab, under its tabs (tools/build_library_tab.py). Left: one entry per show season plus "Movies" (1160); right: that entry's
 	     downloads (1162); clicking either opens a menu of actions (plugin: dl_group_menu / dl_menu). Pause / resume
 	     all (1163). Live while the tab is open: the Lumen service sets lumen.dl.page.* and, for the running
 	     download, lumen.dl.active_id / active_label / active_step (a progress image: Kodi's progress control can't
@@ -1473,16 +1474,16 @@
 	</variable>
 	<!-- no path on the other pages, or Kodi would load both lists each time Home opens -->
 	<variable name="L_DlGroupsPath">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">$VAR[L_Call]action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)">$VAR[L_Call]action=dl_groups&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
 	</variable>
 	<variable name="L_DlItemsPath">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.page),downloads)">$VAR[L_Call]action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)">$VAR[L_Call]action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
 	</variable>
 	<include name="L_DownloadsBody">
 		<!-- Header: what is happening now (+ live bar), disk space -->
 		<control type="label">
 			<left>80</left>
-			<top>150</top>
+			<top>236</top>
 			<width>1300</width>
 			<height>36</height>
 			<font>L_Meta</font>
@@ -1491,7 +1492,7 @@
 		</control>
 		<control type="image">
 			<left>80</left>
-			<top>196</top>
+			<top>280</top>
 			<width>640</width>
 			<height>10</height>
 			<texture>lumen/prog/$INFO[Window(Home).Property(lumen.dl.active_step)].png</texture>
@@ -1499,7 +1500,7 @@
 		</control>
 		<control type="label">
 			<left>80</left>
-			<top>218</top>
+			<top>298</top>
 			<width>1300</width>
 			<height>32</height>
 			<font>L_Small</font>
@@ -1511,13 +1512,15 @@
 		     Its condition is its own, not the group's: Kodi leaves the cursor on a button whose group hides -->
 		<control type="grouplist" id="1165">
 			<left>1140</left>
-			<top>150</top>
+			<top>238</top>
 			<width>700</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<align>right</align>
-			<onup>9004</onup>
+			<onup>1403</onup>
 			<ondown>1160</ondown>
+			<onleft>1403</onleft>
+			<onback>SetFocus(1403)</onback>
 			<control type="button" id="1163">
 				<width>auto</width>
 				<height>64</height>
@@ -1537,7 +1540,7 @@
 		<!-- Nothing yet -->
 		<control type="label">
 			<left>80</left>
-			<top>310</top>
+			<top>372</top>
 			<width>1760</width>
 			<height>40</height>
 			<font>L_Meta</font>
@@ -1548,22 +1551,22 @@
 
 		<!-- Left: show seasons and Movies -->
 		<!-- more than fits: a bar beside each list (L_ScrollBar hides while all of it fits) -->
-		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="of" value="1160" /><param name="left" value="726" /><param name="top" value="284" /><param name="height" value="772" /></include>
-		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="of" value="1162" /><param name="left" value="1890" /><param name="top" value="284" /><param name="height" value="772" /></include>
+		<include content="L_ScrollBar"><param name="id" value="1168" /><param name="of" value="1160" /><param name="left" value="726" /><param name="top" value="356" /><param name="height" value="694" /></include>
+		<include content="L_ScrollBar"><param name="id" value="1169" /><param name="of" value="1162" /><param name="left" value="1890" /><param name="top" value="356" /><param name="height" value="694" /></include>
 		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /></include>
-		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /><param name="left" value="64" /><param name="top" value="286" /><param name="w" value="652" /><param name="h" value="128" /><param name="at" value="Position" /><param name="by" value="0,140" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1160) + Integer.IsGreater(Container(1160).NumAllItems,0)" /></include>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /><param name="left" value="64" /><param name="top" value="358" /><param name="w" value="652" /><param name="h" value="128" /><param name="at" value="Position" /><param name="by" value="0,140" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1160) + Integer.IsGreater(Container(1160).NumAllItems,0)" /></include>
 		<control type="list" id="1160">
 			<left>60</left>
-			<top>280</top>
+			<top>352</top>
 			<width>660</width>
-			<height>780</height>
+			<height>708</height>
 			<orientation>vertical</orientation>
 			<pagecontrol>1168</pagecontrol>
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onright>1162</onright>
-			<onback>SetFocus(9004)</onback>
+			<onback>SetFocus(1403)</onback>
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
-			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1403</onup>
 			<onclick>$VAR[L_Run]action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<content>$VAR[L_DlGroupsPath]</content>
@@ -1694,35 +1697,38 @@
 		</control>
 
 		<!-- Right: the selected entry's downloads -->
-		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1162" /><param name="left" value="744" /><param name="top" value="284" /><param name="w" value="1132" /><param name="h" value="120" /><param name="at" value="Position" /><param name="by" value="0,128" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1162) + Integer.IsGreater(Container(1162).NumAllItems,0)" /></include>
+		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1162" /><param name="left" value="744" /><param name="top" value="356" /><param name="w" value="1132" /><param name="h" value="120" /><param name="at" value="Position" /><param name="by" value="0,128" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1162) + Integer.IsGreater(Container(1162).NumAllItems,0)" /></include>
 		<control type="list" id="1162">
 			<left>740</left>
-			<top>280</top>
+			<top>352</top>
 			<width>1140</width>
-			<height>780</height>
+			<height>708</height>
 			<orientation>vertical</orientation>
 			<pagecontrol>1169</pagecontrol>
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onleft>1160</onleft>
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
-			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">9004</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1403</onup>
 			<onback>1160</onback>
 			<onclick>$VAR[L_Run]action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<content>$VAR[L_DlItemsPath]</content>
 			<itemlayout width="1140" height="128">
-				<include>L_DlPageItem</include>
+				<include content="L_DlPageItem" />
 			</itemlayout>
 			<focusedlayout width="1140" height="128">
 				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="4" /><param name="w" value="1132" /><param name="h" value="120" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="of" value="1162" /></include>
-				<include>L_DlPageItem</include>
+				<include content="L_DlPageItem" />
 			</focusedlayout>
 		</control>
 	</include>
 
-	<!-- One download on the Downloads tab: still, badges, title, status; the running download's
-	     status and bar come live from Home properties, a paused one shows a still bar of what it has. -->
+	<!-- One download in the Library tab's lists: still, badges, title, status ($PARAM[text]: the card's property that says it), $PARAM[wide] wide; the
+	     running download's status and bar come live from Home properties, a paused one shows a still bar of what it has. -->
 	<include name="L_DlPageItem">
+		<param name="text">label2</param>
+		<param name="wide">890</param>
+		<definition>
 		<control type="image">
 			<left>18</left>
 			<top>14</top>
@@ -1750,7 +1756,7 @@
 		<control type="label">
 			<left>222</left>
 			<top>16</top>
-			<width>890</width>
+			<width>$PARAM[wide]</width>
 			<height>40</height>
 			<font>L_Menu</font>
 			<textcolor>E6FFFFFF</textcolor>
@@ -1759,17 +1765,17 @@
 		<control type="label">
 			<left>222</left>
 			<top>58</top>
-			<width>890</width>
+			<width>$PARAM[wide]</width>
 			<height>32</height>
 			<font>L_Small</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>$INFO[ListItem.Property(label2)]</label>
+			<label>$INFO[ListItem.Property($PARAM[text])]</label>
 			<visible>!String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))</visible>
 		</control>
 		<control type="label">
 			<left>222</left>
 			<top>58</top>
-			<width>890</width>
+			<width>$PARAM[wide]</width>
 			<height>32</height>
 			<font>L_Small</font>
 			<textcolor>FF93C5FD</textcolor>
@@ -1792,13 +1798,14 @@
 			<texture>lumen/prog/$INFO[ListItem.Property(step)].png</texture>
 			<visible>!String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id)) + String.IsEqual(ListItem.Property(download),queued) + !String.IsEqual(ListItem.Property(step),p0)</visible>
 		</control>
+		</definition>
 	</include>
 
 	<!-- Card badges: as few controls as possible. Kodi checks every control of every card on screen each frame, shown or
 	     not (grouping them under a hidden group saves next to nothing), so one image picks its icon instead of four images -->
 	<variable name="L_DlIcon">
-		<value condition="String.IsEqual(ListItem.Property(download),downloading)">lumen/dl_active.png</value>
-		<value>lumen/dl_$INFO[ListItem.Property(download)].png</value>
+		<value condition="String.IsEqual(ListItem.Property(mark),downloading)">lumen/dl_active.png</value>
+		<value>lumen/dl_$INFO[ListItem.Property(mark)].png</value>
 	</variable>
 	<variable name="L_SubsChip">
 		<value condition="String.IsEqual(ListItem.Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
@@ -1809,9 +1816,9 @@
 		<param name="es_left">0</param>
 		<param name="show">true</param>
 		<definition>
-			<!-- download: done, downloading (pulses), queued or failed -->
-			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>$VAR[L_DlIcon]</texture><visible>$PARAM[show] + ListItem.Property(download)</visible>
-				<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(ListItem.Property(download),downloading)">Conditional</animation>
+			<!-- a download: done, downloading (pulses), queued or failed; or local: in Kodi's library -->
+			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>$VAR[L_DlIcon]</texture><visible>$PARAM[show] + ListItem.Property(mark)</visible>
+				<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(ListItem.Property(mark),downloading)">Conditional</animation>
 			</control>
 			<!-- subtitles in the subtitle language (fetched or built in), right of the download badge: LATAM / ESP / ES (which
 			     Spanish the file has), or the language's code, EN, FR... The chip is 52 wide, 76 for LATAM: one image 76 wide

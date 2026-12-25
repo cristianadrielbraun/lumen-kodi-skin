@@ -65,6 +65,11 @@ To uninstall cleanly:
 ## Your own files
 
 What you have in Kodi's library plays from your disk. On a film's, a show's or an episode's page, on the cards and in Up Next, Play plays your file, and **Search online** looks for sources as usual.
+- **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. It is there when Kodi's library has a film or a show, or downloads are on. Lumen settings > Home > Library > Library view has three looks:
+  - **Tabs:** a wall of posters for movies, another for shows, and the downloads.
+  - **Rows:** new, not watched, movies, shows and downloads, one under the other, like Home's other pages.
+  - **List:** the sections on the left, and the one you choose beside them.
+- **The drive on a card:** you have that film or episode in Kodi's library.
 - **Rows for the home page:** New in Your Library, Not Watched in Your Library and Your Library, for films and for shows. Add them from Manage rows > Add a list > Your library. They need no MDBList account.
 - **Watched marks:** what you mark in Lumen is marked in Kodi's library too. Not Watched in Your Library also leaves out what Kodi has as watched.
 - **Which titles count:** those Kodi's scan gave a TMDb, IMDb or TVDB number. Streams that add-ons put in the library (`.strm` files) don't.
@@ -99,7 +104,8 @@ Several skin files are generated. Edit the generator, then run it:
 
 | File | Generator |
 |---|---|
-| `Home.xml` | `tools/build_home.py` |
+| `Home.xml` and `Includes_LumenSlots.xml` | `tools/build_home.py` |
+| Home's Library tab (`Includes_LumenLibraryTab.xml`) | `tools/build_library_tab.py` |
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |
 | The season row | `tools/build_season_row.py` |
@@ -111,7 +117,7 @@ Several skin files are generated. Edit the generator, then run it:
 | The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |
 | Music, pictures, live TV and games (`MyMusicNav.xml`, `MyPVR*.xml`, `MusicOSD.xml`...) and `Includes_LumenLibrary.xml` | `tools/build_library.py` |
 | `media/lumen/*.png`, the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) and Kodi's Default*.png icons (`media/Textures.xbt`) | `tools/make_textures.py` |
-| The download badges on the cards (`media/lumen/dl_*.png`) | `tools/make_badges.py` |
+| The badges on the cards: downloads, and what is in Kodi's library (`media/lumen/dl_*.png`) | `tools/make_badges.py` |
 | `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
 
 The first line of each generated file names its generator. `tools/estuary_check.py` checks that nothing in the skin
