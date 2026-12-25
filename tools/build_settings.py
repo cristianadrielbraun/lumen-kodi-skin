@@ -27,6 +27,7 @@ STRINGS = {
     'How Lumen blurs pictures. There is rarely a reason to change it.': 31065,
     'Which rows Home shows and in what order, and the MDBList account they come from.': 31059,
     'What the dice may pick for you.': 31060,
+    'Show the Library tab': 31233, 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.': 31234, 'Folders and files': 31235, "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.": 31236, 'to identify': 31228,
     'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
     "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
@@ -157,7 +158,7 @@ STRINGS = {
     'Find subtitles online': 31980,
     'Back stops the video': 31984,
     "Back during playback stops the video, like the Stop button. Off: Kodi's way, the video keeps playing behind the menus.": 31985,
-    'When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match.': 31981,
+    'When a stream or one of your own files has no subtitles in your subtitle language, search your subtitle sites and turn on the best match.': 31981,
     'Choose the subtitle track': 31978,
     'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.': 31979,
     'Original language audio': 31976,
@@ -352,6 +353,9 @@ TABS = [
      dict(name='lumen_surprise_min', values=['6.0', '6.3', '7.0', '7.5'], default='6.3', fmt=lambda v: v + '+')),
  ]),
  ('home', 'Library', 'How the Library tab shows what you have.', [
+  (827, 'toggle', 'Show the Library tab', 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.', dict(name='lumen_no_library', invert=True)),
+  (830, 'action', 'Folders and files', "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.",
+     dict(onclick=PLUGIN % 'mine_manage', label2=[('!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))', '$INFO[Window(Home).Property(lumen.lib.unknown)] ' + loc('to identify'))])),
   (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
      dict(name='lumen_library_view', values=['wall', 'shelves', 'columns'], default='wall', fmt=lambda v: loc({'wall': 'Tabs', 'shelves': 'Rows', 'columns': 'List'}[v]),
           also='ReloadSkin()')),  # Home reads it when it loads (tools/build_library_tab.py)
@@ -439,7 +443,7 @@ TABS = [
      dict(onclick=PLUGIN % 'subsites', label2='$INFO[Skin.String(lumen_subsites_label)]')),
   (839, 'toggle', 'Choose the subtitle track', 'At the start of playback, turn on full subtitles in your subtitle language, not a forced track. With audio in that language, only forced subtitles show.',
      dict(name='lumen_subs_pick_off', invert=True)),
-  (840, 'toggle', 'Find subtitles online', "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match.",
+  (840, 'toggle', 'Find subtitles online', "When a stream or one of your own files has no subtitles in your subtitle language, search your subtitle sites and turn on the best match.",
      dict(name='lumen_streamsubs_off', invert=True)),
  ]),
  ('subtitles', 'How they look', 'The size, the colour and the place of the text. The picture above shows it.', [

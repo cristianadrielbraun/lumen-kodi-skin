@@ -143,14 +143,42 @@ ES = {
 	'Your library (new, not watched, everything)': 'Tu biblioteca (lo nuevo, sin ver, todo)',
 	"Your library's rows are already on Movies": 'Las filas de tu biblioteca ya están en Películas',
 	"Your library's rows are already on TV Shows": 'Las filas de tu biblioteca ya están en Series',
-	"Kodi's library has no movies yet. Add the folder they are in, in %s, and Kodi scans it.":
-		'La biblioteca de Kodi aún no tiene películas. Agrega la carpeta donde están en %s, y Kodi la escanea.',
-	"Kodi's library has no shows yet. Add the folder they are in, in %s, and Kodi scans it.":
-		'La biblioteca de Kodi aún no tiene series. Agrega la carpeta donde están en %s, y Kodi la escanea.',
-	"Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. Scan them again with The Movie Database.":
-		'La biblioteca de Kodi tiene películas, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB. Vuelve a escanearlas con The Movie Database.',
-	"Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. Scan them again with The Movie Database.":
-		'La biblioteca de Kodi tiene series, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB. Vuelve a escanearlas con The Movie Database.',
+	"Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.":
+		'La biblioteca de Kodi aún no tiene películas. Agrega la carpeta donde están, y Kodi averigua cuál es cada una.',
+	"Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is.":
+		'La biblioteca de Kodi aún no tiene series. Agrega la carpeta donde están, y Kodi averigua cuál es cada una.',
+	"Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.":
+		'La biblioteca de Kodi tiene películas, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB.',
+	"Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.":
+		'La biblioteca de Kodi tiene series, pero Lumen no puede saber cuáles son: no tienen número de TMDb, IMDb ni TVDB.',
+	'Say what they are': 'Decir cuáles son',
+	# ---- identify.py: what Kodi couldn't identify, and its folders ----
+	'Add a folder': 'Agregar una carpeta',
+	'On this device or on the network': 'En este equipo o en la red',
+	'Choose the folder first, on this device or on the network. Then Kodi asks what is in it: under "%s", choose %s or %s.':
+		'Elige primero la carpeta, en este equipo o en la red. Después Kodi pregunta qué hay en ella: en "%s", elige %s o %s.',
+	'Continue': 'Continuar',
+	'Look for new files': 'Buscar archivos nuevos',
+	'Looking for new files': 'Buscando archivos nuevos',
+	'Kodi goes through your folders': 'Kodi recorre tus carpetas',
+	'Kodi has no folder to look in yet.': 'Kodi aún no tiene ninguna carpeta donde buscar.',
+	'1 new title': '1 título nuevo',
+	'%d new titles': '%d títulos nuevos',
+	'Nothing new': 'Nada nuevo',
+	'%d to identify': '%d por identificar',
+	"What Kodi couldn't tell by itself": 'Lo que Kodi no pudo saber por sí solo',
+	"A title of Kodi's library": 'Un título de la biblioteca de Kodi',
+	'In Kodi, without a TMDb number': 'En Kodi, sin número de TMDb',
+	'What you identified or left out': 'Lo que identificaste o descartaste',
+	'%d files. Choose one to change it': '%d archivos. Elige uno para cambiarlo',
+	'Choose one to say it again': 'Elige uno para decirlo de nuevo',
+	'Left out': 'Descartado',
+	'Leave it out': 'Descartarlo',
+	"It isn't a movie or a show, or you don't want it here": 'No es una película ni una serie, o no lo quieres aquí',
+	'Search by another name': 'Buscar por otro nombre',
+	'If it is none of these': 'Si no es ninguna de estas',
+	'Nothing found for "%s"': 'Nada encontrado para "%s"',
+	'Its name': 'Su nombre',
 	'Added "%s"': 'Se agregó "%s"',
 	'Add a list to Movies': 'Agregar una lista a Películas',
 	'Add a list to TV Shows': 'Agregar una lista a Series',

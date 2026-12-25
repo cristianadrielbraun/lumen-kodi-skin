@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.20.1" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.21.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.20.1: For the full lists of skin 0.26.0: it tells the skin which list the cards are from, so that the ones of the list you opened before don't show while the next one loads.
+		<news>0.21.0: More for your own files. Films and episodes that Kodi couldn't identify are no longer lost: Lumen says how many there are, and you choose the right title from TMDb's list; from then on they play, resume and show like the others. You can add folders and look for new files from Lumen, which tells you what it found. And your files get subtitles online when they have none in your language, as streams do.
+0.20.1: For the full lists of skin 0.26.0: it tells the skin which list the cards are from, so that the ones of the list you opened before don't show while the next one loads.
 0.20.0: For the Library tab of skin 0.25.0: your movies and shows from Kodi's library, newest first, A to Z or by year, all of them or only what you haven't watched, together with Lumen's downloads. Cards say when you have a movie or an episode in Kodi's library.
 0.19.0: Your own files. Lumen knows which films and episodes you have in Kodi's library, and Play plays them: on their pages, on the cards, in the card menu and in Up Next. The sources are one button away, in Search online. Three new rows for films and three for shows: New in Your Library, Not Watched in Your Library and Your Library. Add them from Manage rows, Add a list, Your library; they need no MDBList account. What you mark as watched in Lumen is marked in Kodi's library too. Lumen finds a title by the TMDb, IMDb or TVDB number that Kodi's scan gives it; what add-ons put in the library as streams isn't counted. The buttons on the pages come with skin 0.22.0.
 0.18.1: Episodes played from Kodi's own library count for their own show. Lumen took them for another one, so MDBList could get the wrong show as watched or stopped halfway, and Up Next and Skip Intro could follow the wrong one. Marks MDBList already has stay: remove them there.

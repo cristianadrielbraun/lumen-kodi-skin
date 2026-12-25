@@ -279,6 +279,11 @@ def local_path(job):
 	return os.path.join(job.get('root') or paths.DOWNLOADS, job['dest'])
 
 
+def is_download(path):
+	"""Whether a file is one Lumen downloaded."""
+	return any(job.get('dest') and local_path(job) == path for job in status().get('jobs', []))
+
+
 def _clean(name):
 	return re.sub(r'[\\/:*?"<>|]+', '', name or '').strip().rstrip('.') or 'Untitled'
 
@@ -713,19 +718,6 @@ def play(params):
 	if not job or job.get('status') != 'done':
 		xbmcgui.Dialog().notification('Lumen', t('Download not found'), xbmcgui.NOTIFICATION_WARNING, 2500)
 		return
-	title = job['title']
-	if job['media'] == 'episode':  # the player shows the episode's name, the show's under it
-		title = _episodes(job['tmdb_id'], job['season']).get(int(job['episode']), ('', ''))[0] or \
-			t('Episode %d') % int(job['episode'])
-	li = xbmcgui.ListItem(title, offscreen=True)
-	tag = li.getVideoInfoTag()
-	tag.setMediaType(job['media'])
-	tag.setTitle(title)
-	tag.setUniqueIDs({'tmdb': str(job['tmdb_id'])}, 'tmdb')
-	if job['media'] == 'episode':
-		tag.setTvShowTitle(job['title'])
-		tag.setSeason(int(job['season']))
-		tag.setEpisode(int(job['episode']))
 	try:
 		percent = float(params.get('percent') or 0)
 	except ValueError:
@@ -742,9 +734,26 @@ def play(params):
 			return
 		if choice == 1:
 			percent = 0
+	play_file(job, local_path(job), percent)
+
+
+def play_file(title, path, percent=0):
+	"""Play a file that Kodi's library doesn't have, with the TMDb id of what it is. title: {media, tmdb_id, season, episode, title: the movie's or show's}."""
+	name = title['title']
+	if title['media'] == 'episode':  # the player shows the episode's name, the show's under it
+		name = _episodes(title['tmdb_id'], title['season']).get(int(title['episode']), ('', ''))[0] or t('Episode %d') % int(title['episode'])
+	li = xbmcgui.ListItem(name, offscreen=True)
+	tag = li.getVideoInfoTag()
+	tag.setMediaType(title['media'])
+	tag.setTitle(name)
+	tag.setUniqueIDs({'tmdb': str(title['tmdb_id'])}, 'tmdb')
+	if title['media'] == 'episode':
+		tag.setTvShowTitle(title['title'])
+		tag.setSeason(int(title['season']))
+		tag.setEpisode(int(title['episode']))
 	if 0 < percent < 95:
 		li.setProperty('StartPercent', str(percent))
-	xbmc.Player().play(local_path(job), li)
+	xbmc.Player().play(path, li)
 
 
 PAGES = (('lumen.movie', 'Window.IsActive(1154)'), ('lumen.ep', 'Window.IsActive(1155)'))

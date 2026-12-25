@@ -3289,7 +3289,7 @@
 					<control type="group">
 						<left>686</left>
 						<top>30</top>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + !Skin.HasSetting(lumen_no_surprise)</visible>
+						<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
@@ -3313,7 +3313,7 @@
 					<control type="group">
 						<left>686</left>
 						<top>30</top>
-						<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + Skin.HasSetting(lumen_no_surprise)] | [String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+						<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
 						<control type="image">
 							<left>76</left>
 							<top>0</top>
@@ -3337,7 +3337,7 @@
 					<control type="group">
 						<left>686</left>
 						<top>30</top>
-						<visible>String.IsEmpty(Window(Home).Property(lumen.lib.tab)) + Skin.HasSetting(lumen_no_surprise)</visible>
+						<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
 						<control type="image">
 							<left>152</left>
 							<top>0</top>
@@ -3361,7 +3361,7 @@
 					<control type="group">
 						<control type="group">
 							<control type="group">
-								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(lumen.lib.tab))">Conditional</animation>
+								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_library)">Conditional</animation>
 								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
 								<control type="image">
 									<left>696</left>
@@ -3423,7 +3423,7 @@
 								<width>36</width>
 								<height>36</height>
 								<texture colordiffuse="E6FFFFFF">lumen/icon_drive.png</texture>
-								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.tab))</visible>
+								<visible>!Skin.HasSetting(lumen_no_library)</visible>
 								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
 							</control>
 							<control type="image">

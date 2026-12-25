@@ -135,7 +135,7 @@ def apply(play):
 	except Exception as e:
 		log('saved subtitles not reloaded: %s' % e, xbmc.LOGWARNING)
 	from lumen import streamsubs
-	if streamsubs.enabled() and not full and not sublang.matches(audio) and _stream_without_subtitles(subtitles):
+	if streamsubs.enabled() and not full and not sublang.matches(audio) and _worth_a_search(subtitles):
 		params = {k: play.get(k) or '' for k in ('media', 'tmdb', 'season', 'episode')}
 		params['name'] = picked.get('name', '') if picked else ''
 		from urllib.parse import urlencode
@@ -177,15 +177,20 @@ def _audio(play, player):
 PLAYING = 'lumen.playing'  # Home window property: {media, tmdb, season, episode, name} of the video playing
 
 
-def _stream_without_subtitles(props):
-	"""A stream (not a downloaded file: those get theirs in subs.py) with no full subtitles in the language: worth a
-	search."""
+def _worth_a_search(props):
+	"""Whether to look online for subtitles, as what plays has no full ones in the language: a stream, or a file of yours; not a download of
+	Lumen's (those get theirs in subs.py), nor a file with subtitles beside it that don't say their language: you put them there."""
+	from lumen import downloads, streamsubs
 	try:
 		playing = xbmc.Player().getPlayingFile()
 	except RuntimeError:
 		return False
 	if not playing.startswith(('http://', 'https://')):
-		return False
+		if downloads.is_download(playing):
+			return False
+		if any(not s.get('language') and streamsubs.strip_external(s.get('name') or '')[1] for s in props.get('subtitles') or []):
+			log('subtitles beside the file, in a language they don\'t say: none looked for')
+			return False
 	if not props.get('subtitles'):  # not listed by JSON-RPC (player 0): Kodi's languages only, forced can't be told
 		return not any(sublang.matches(code) for code in xbmc.Player().getAvailableSubtitleStreams())
 	return True

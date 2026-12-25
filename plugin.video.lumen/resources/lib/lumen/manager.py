@@ -10,13 +10,10 @@ TITLES = {'movie': 'Movies rows  (Continue Watching is always first)', 'tv': 'TV
 REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
 ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
 ALL_LIBRARY = {'movie': "Your library's rows are already on Movies", 'tv': "Your library's rows are already on TV Shows"}
-NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, in %s, and Kodi scans it.",
-              'tv': "Kodi's library has no shows yet. Add the folder they are in, in %s, and Kodi scans it."}
-SOURCES_PATH = (5, 14211, 14202, 14242)  # Settings, Media, Library, Videos...: where Kodi adds them, by its own names
-UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. "
-                    'Scan them again with The Movie Database.',
-           'tv': "Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number. "
-                 'Scan them again with The Movie Database.'}
+NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.",
+              'tv': "Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is."}
+UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.",
+           'tv': "Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number."}
 ADD_TO = {'movie': 'Add a list to Movies', 'tv': 'Add a list to TV Shows'}
 NONE_FOUND = {'movie': 'No movies lists found there', 'tv': 'No tv shows lists found there'}
 SOURCES = (
@@ -333,9 +330,10 @@ def _in_library(page):
 		has, known = library.titles(page)
 	finally:
 		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-	if not known:
-		dialog.ok(t('Your library'), t(UNKNOWN[page]) if has else t(NO_LIBRARY[page]) % ' > '.join(
-			xbmc.getLocalizedString(i).rstrip('.…') for i in SOURCES_PATH))
+	if not known and dialog.yesno(t('Your library'), t((UNKNOWN if has else NO_LIBRARY)[page]), yeslabel=t('Say what they are') if has else t('Add a folder'), nolabel=t('Cancel'),
+	                                  defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+		from lumen import identify
+		identify.manage({'do': 'identify' if has else 'add'})
 	return bool(known)
 
 

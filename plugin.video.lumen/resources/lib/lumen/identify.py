@@ -1,0 +1,574 @@
+"""What Kodi couldn't identify among your files, and what you say it is; and the folders it looks in.
+
+Kodi's scan leaves a file out of its library when it finds no movie or episode for it, and says so only in its log. So the folders it scans
+are compared with what its library has (look(): after each scan, when the disk is awake anyway). What is left over waits for you to say what
+it is, and so does what the library has under no number that TMDb knows, as Lumen goes by those (library.py).
+
+What you say about a file is kept here, in the profile: nothing is written in your folders, and Kodi's library doesn't change. library.py takes
+these files into its index under numbers below 0 (adopt()), so Lumen has them as it has Kodi's: they play, and their cards say they are yours.
+What you say about a title of Kodi's library goes into that library.
+
+  action=mine_manage   the Manage button of Home's Library tab: the files that wait, look for new files, add a folder. do=identify, do=scan,
+                       do=add: that one straight away
+
+Files, in the profile:
+  unidentified.json   {t, files: [{path, media, root, folder}], shows: {folder: Kodi's id of the show in it}}: what the last look() found
+  identified.json     {last, files: {path: {id, media, tmdb, title, year, season, episode, added, gone}}, out: [path, or movie:<id>, show:<id>]}
+"""
+import collections
+import glob
+import json
+import os
+import re
+import sqlite3
+import time
+from urllib.parse import quote
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+from lumen import paths
+from lumen.lang import t
+from lumen.store import save
+
+LEFT = os.path.join(paths.PROFILE, 'unidentified.json')
+SAID = os.path.join(paths.PROFILE, 'identified.json')
+ASKED = 'lumen.lib.asked'  # Home property: you asked for a scan; how many titles there were, to say what is new when it ends (finished())
+VIDEO = tuple('.' + kind for kind in 'mkv mp4 m4v avi mov wmv mpg mpeg ts m2ts mts webm flv ogm ogv divx xvid asf rm rmvb iso'.split())
+DISCS = {'video_ts': 'VIDEO_TS.IFO', 'bdmv': 'index.bdmv'}  # a disc's folder, and the file Kodi plays it by
+EXTRAS = {'extras', 'extra', 'featurettes', 'featurette', 'behind the scenes', 'deleted scenes', 'interviews', 'scenes', 'shorts', 'trailers', 'trailer',
+          'other', 'sample', 'samples', 'subs', 'subtitles', 'extrafanart', 'extrathumbs', '@eadir', 'lost+found', '$recycle.bin', 'system volume information'}
+NOT_ONE = re.compile(r'(?:^|[\W_])(?:sample|trailer)\d*$|-(?:featurette|behindthescenes|deleted|interview|scene|short|other)\d*$', re.I)
+CHOICES = 15  # titles of TMDb's to choose from
+dialog = xbmcgui.Dialog()
+
+
+def log(msg, level=xbmc.LOGINFO):
+	xbmc.log('[lumen] identify: %s' % msg, level)
+
+
+def _load(path, **empty):
+	try:
+		with open(path, encoding='utf-8') as f:
+			return {**empty, **json.load(f)}
+	except (OSError, ValueError, TypeError):
+		return empty
+
+
+def _said():
+	return _load(SAID, last=0, files={}, out=[])
+
+
+def _key(path):
+	"""A path to compare: Kodi's database and its folders write the same one alike, but for the case of a disc's files."""
+	return path.replace('\\', '/').lower()
+
+
+# --- Your folders, and what Kodi's library has of them ------------------------------------------------------------------
+
+def _kodi():
+	"""(roots, shut, has, shows) from Kodi's own database, as no call tells which folders it scans: roots [(path, media, how many folders deep)];
+	shut: the folders left out of the scan; has: the files in the library; shows: {file: Kodi's id of its show}. LookupError when it isn't on this
+	device (MySQL)."""
+	try:
+		with open(xbmcvfs.translatePath('special://profile/advancedsettings.xml'), encoding='utf-8', errors='replace') as f:
+			if '<videodatabase>' in f.read():
+				raise LookupError("Kodi's library is on a server")
+	except OSError:
+		pass
+	found = glob.glob(os.path.join(glob.escape(xbmcvfs.translatePath('special://database/')), 'MyVideos*.db'))
+	if not found:
+		raise LookupError('no database')
+	con = sqlite3.connect('file:%s?mode=ro' % quote(max(found, key=os.path.getmtime)), uri=True, timeout=5)  # older ones are of older Kodis
+	try:
+		roots, shut = [], set()
+		for path, content, deep, off, never in con.execute(
+				"SELECT strPath, strContent, scanRecursive, noUpdate, exclude FROM path WHERE strContent IN ('movies', 'tvshows') OR exclude = 1"):
+			if off or never:
+				shut.add(_key(path))
+			else:
+				roots.append((path, 'movie' if content == 'movies' else 'tv', deep or 0))
+		whole = lambda path, name: name if '://' in name else path + name
+		shows = {}
+		for path, name, show in con.execute('SELECT strPath, strFilename, idShow FROM episode JOIN files USING (idFile) JOIN path USING (idPath)'):
+			shows[_key(whole(path, name))] = show
+		has = set(shows)
+		for table in ('movie', 'musicvideo', 'videoversion'):  # the last one since Kodi 21: a movie's other versions and its extras
+			try:
+				for path, name in con.execute('SELECT strPath, strFilename FROM files JOIN path USING (idPath) WHERE idFile IN (SELECT idFile FROM %s)' % table):
+					has.update(map(_key, whole(path, name)[8:].split(' , ') if name.startswith('stack://') else [whole(path, name)]))
+			except sqlite3.OperationalError:
+				pass
+		return roots, shut, has, shows
+	finally:
+		con.close()
+
+
+def _list(folder):
+	folders, files = xbmcvfs.listdir(folder)
+	return sorted(name.rstrip('/\\') for name in folders), sorted(files)
+
+
+def _walk(root, deep, shut, stop):
+	"""The video files under a folder, each with the folders between. None instead of one: told to stop."""
+	line = '\\' if root.endswith('\\') else '/'
+	to_do = [(root, ())]
+	while to_do:
+		if stop():
+			yield None
+			return
+		folder, between = to_do.pop()
+		if xbmcvfs.exists(folder + '.nomedia'):  # as Kodi's scan does: a list of the folder leaves out what is hidden
+			continue
+		folders, files = _list(folder)
+		disc = next((name for name in folders if name.lower() in DISCS), None)
+		if disc:
+			yield folder + disc + line + DISCS[disc.lower()], between
+			continue
+		for name in files:
+			stem, kind = os.path.splitext(name)
+			if kind.lower() in VIDEO and not name.startswith('.') and not NOT_ONE.search(stem):
+				yield folder + name, between
+		if len(between) < deep:
+			for name in reversed(folders):
+				path = folder + name + line
+				if name.lower() not in EXTRAS and not name.startswith('.') and _key(path) not in shut:
+					to_do.append((path, between + (name,)))
+
+
+def look(stop=lambda: False):
+	"""Find the files in Kodi's folders that its library doesn't have. False: told to stop, nothing was changed."""
+	began, before = time.time(), _load(LEFT, files=[], shows={})
+	try:
+		roots, shut, has, of = _kodi()
+	except (LookupError, sqlite3.Error, OSError) as e:
+		log('no way to tell which files the library lacks: %s' % e)
+		save(LEFT, {'t': int(began), 'files': [], 'shows': {}})
+		return True
+	left, shows, seen, unread = [], {}, set(), set()
+	inner = {_key(path) for path, _, _ in roots}
+	for root, media, deep in roots:
+		some = False
+		for found in _walk(root, deep if media == 'movie' else 99, shut | inner - {_key(root)}, stop):
+			if found is None:
+				return False
+			path, between = found
+			some = True
+			folder = root + between[0] if between else ''
+			seen.add(_key(path))
+			if _key(path) not in has:
+				left.append({'path': path, 'media': media, 'root': root, 'folder': (folder if media == 'tv' else between[-1] if between else '')})
+			elif media == 'tv' and folder and _key(path) in of:
+				shows.setdefault(folder, of[_key(path)])
+		if not some and not any(_list(root)):  # not connected, more likely than emptied
+			unread.add(root)
+	left += [f for f in before['files'] if f['root'] in unread]
+	shows.update((folder, show) for folder, show in before['shows'].items() if any(folder.startswith(root) for root in unread))
+	save(LEFT, {'t': int(began), 'files': left, 'shows': shows})
+	said, changed = _said(), False
+	for path, one in said['files'].items():  # Kodi has it by now, or it isn't there any more: what you said is kept, in case it comes back
+		gone = _key(path) in has or _key(path) not in seen and not any(path.startswith(root) for root in unread)
+		if bool(one.get('gone')) != gone:
+			one['gone'], changed = gone, True
+	if changed:
+		save(SAID, said)
+	log('%d folders, %d files, %d not in the library, in %.1fs' % (len(roots), len(seen), len(left), time.time() - began))
+	return True
+
+
+def looked():
+	return os.path.exists(LEFT)
+
+
+# --- What you said ------------------------------------------------------------------------------------------------------
+
+def own():
+	"""[(path, what you said about it)] of the files that are only here, for library.py's index."""
+	return [(path, one) for path, one in _said()['files'].items() if not one.get('gone')]
+
+
+def file(number):
+	"""The path of the file with this number (library.py: below 0), or None."""
+	return next((path for path, one in own() if one['id'] == -number), None)
+
+
+def _say(some):
+	"""Keep what files are: {path: {media, tmdb, title, year, season, episode}}."""
+	said = _said()
+	for path, one in some.items():
+		said['last'] += 1
+		try:
+			came = xbmcvfs.Stat(path).st_mtime()
+		except Exception:
+			came = 0
+		said['files'][path] = dict(one, id=said['last'], added=time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(came or time.time())))
+	save(SAID, said)
+
+
+def _leave_out(keys):
+	said = _said()
+	said['out'] = sorted({*said['out'], *keys})
+	save(SAID, said)
+
+
+# --- What waits ---------------------------------------------------------------------------------------------------------
+
+# Something to identify. name: as its file or folder is called; where: the line under it; files; show: TMDb's number of the show, when Kodi knows it;
+# number: Kodi's, of a title that its library has
+Group = collections.namedtuple('Group', 'media name year where files show number')
+JUNK = re.compile(r'(?i)[\[({ ._-](?:480|576|720|1080|2160)[pi]\b.*|[\[({ ._-](?:4k|uhd|hdr(?:10)?|dv|x26[45]|h ?26[45]|hevc|xvid|divx|blu-?ray|b[dr]rip|web(?:-?dl|rip)?|'
+                  r'hdtv|dvd(?:rip)?|remux|proper|repack|extended|unrated|remastered|multi|dual)(?=[\])} ._-]|$).*')
+YEAR = re.compile(r'[\[({ ._-]((?:19|20)\d\d)(?=[\])} ._-]|$)')
+CODES = (re.compile(r's(\d{1,2})[ ._-]*e(\d{1,3})', re.I), re.compile(r'(?<!\d)(\d{1,2})x(\d{2,3})(?!\d)', re.I),
+         re.compile(r'(?:season|temporada|staffel|saison)[ ._-]*(\d{1,2}).*?(?:episode|episodio|folge|[ée]pisode|cap[ií]tulo)[ ._-]*(\d{1,3})', re.I))
+SEASON = re.compile(r'(?:season|temporada|staffel|saison|series|s)[ ._-]*(\d{1,2})$', re.I)
+NUMBER = re.compile(r'^(?:e|ep|episode|episodio|cap[ií]tulo)?[ ._-]*(\d{1,3})(?=[ ._-]|$)', re.I)
+
+
+def guess(name):
+	"""(title, year or '') as a file's or folder's name has it: "The.Matrix.1999.1080p.BluRay" -> ('The Matrix', '1999')."""
+	years = [m for m in YEAR.finditer(name) if m.start()]  # not at the beginning: that is the title (2012, 1917)
+	short = name[:years[-1].start()] if years else JUNK.sub('', name)
+	short = re.sub(r'\[[^\]]*\]|\{[^}]*\}', ' ', short)
+	short = re.sub(r'\s+', ' ', re.sub(r'[._]', ' ', short)).strip(' -([')
+	return short or re.sub(r'[._]', ' ', name).strip(), years[-1].group(1) if years else ''
+
+
+def episode_of(path):
+	"""(season, episode) as a file's name and folder have it, or None."""
+	parts = re.split(r'[\\/]', path)
+	stem = os.path.splitext(parts[-1])[0]
+	for code in CODES:
+		found = code.search(stem)
+		if found:
+			return int(found.group(1)), int(found.group(2))
+	season, number = SEASON.search(parts[-2]) if len(parts) > 1 else None, NUMBER.search(stem)
+	return (int(season.group(1)), int(number.group(1))) if season and number else None
+
+
+def _tail(path):
+	return re.split(r'[\\/]', path.rstrip('/\\'))[-1]
+
+
+def _short(name, most=48):
+	"""A name that fits a dialog's heading, two lines."""
+	return name if len(name) <= most else name[:most - 1].rstrip() + '…'
+
+
+def _named(one):
+	"""(title, year) of a movie's file: by the name that has a year, its own or its folder's; of both, one that isn't all in small letters."""
+	disc = _tail(one['path']) in DISCS.values()
+	names = [guess(name) for name in (*([] if disc else [os.path.splitext(_tail(one['path']))[0]]), one['folder']) if name]
+	names = [name for name in names if name[1]] or names or [(_tail(one['root']), '')]
+	return next((name for name in names if not name[0].islower()), names[0])
+
+
+def waiting():
+	"""[Group]: what you can say what it is."""
+	from lumen import library
+	data, said = _load(LEFT, files=[], shows={}), _said()
+	done = {path for path, one in said['files'].items() if not one.get('gone')} | set(said['out'])
+	out, shows = [], {}
+	for one in data['files']:
+		if one['path'] in done:
+			continue
+		if one['media'] == 'movie':
+			name, year = _named(one)
+			out.append(Group('movie', name, year, _tail(one['path']) if _tail(one['path']) not in DISCS.values() else one['folder'], [one['path']], '', 0))
+		else:  # files right in the folder of the shows: by the name before their number
+			name = one['folder'] or re.split(r'(?i)[ ._-]*(?:s\d{1,2}[ ._-]*e\d|\d{1,2}x\d\d)', os.path.splitext(_tail(one['path']))[0])[0]
+			shows.setdefault(name, []).append(one['path'])
+	of = library.numbers('show', set(data['shows'].values())) if shows and data['shows'] else {}
+	for folder, files in shows.items():
+		name, year = guess(_tail(folder))
+		known = of.get(data['shows'].get(folder)) or ''
+		out.append(Group('tv', name, year, t('1 episode') if len(files) == 1 else t('%d episodes') % len(files), files, known, 0))
+	for kind, number, title, year in library.nameless():
+		if '%s:%d' % (kind, number) not in done:
+			out.append(Group('movie' if kind == 'movie' else 'tv', title, str(year or ''), t('In Kodi, without a TMDb number'), [], '', number))
+	return sorted(out, key=lambda group: (group.media != 'movie', library.alphabetical(group.name)))
+
+
+# --- Saying what they are -----------------------------------------------------------------------------------------------
+
+class _Busy:
+	def __enter__(self):
+		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+
+	def __exit__(self, *_):
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+
+
+def _row(label, label2='', icon=''):
+	item = xbmcgui.ListItem(label, label2, offscreen=True)
+	if icon:
+		item.setArt({'icon': icon, 'thumb': icon})
+	return item
+
+
+def _search(f, media, name, year):
+	from lumen import lang
+	ask = lambda **more: f.tmdb('/search/%s' % media, query=name, language=lang.code(), include_adult='false', **more)['results']
+	found = ask(**{'year' if media == 'movie' else 'first_air_date_year': year}) if year else []
+	return (found or ask())[:CHOICES]
+
+
+def _choose(f, group):
+	"""What you pick among TMDb's titles: {tmdb, title, year}, 'out' to leave it out, or None."""
+	from lumen.sources import IMG
+	name, year = group.name, group.year
+	while True:
+		try:
+			with _Busy():
+				found = _search(f, group.media, name, year)
+		except Exception as e:
+			log('search failed: %s' % e, xbmc.LOGWARNING)
+			dialog.notification('Lumen', t('No connection. Try again in a moment.'), xbmcgui.NOTIFICATION_WARNING, 3000)
+			return None
+		titles = []
+		for one in found:
+			came = (one.get('release_date') or one.get('first_air_date') or '')[:4]
+			titles.append({'tmdb': str(one['id']), 'title': one.get('title') or one.get('name') or '', 'year': int(came or 0),
+			               'about': one.get('overview') or '', 'poster': IMG + 'w185' + one['poster_path'] if one.get('poster_path') else ''})
+		rows = [_row('%s (%d)' % (one['title'], one['year']) if one['year'] else one['title'], one['about'], one['poster'] or 'DefaultVideo.png') for one in titles]
+		rows += [_row(t('Search by another name'), t('Nothing found for "%s"') % name if not titles else t('If it is none of these'), 'DefaultAddonsSearch.png'),
+		         _row(t('Leave it out'), t("It isn't a movie or a show, or you don't want it here"), 'DefaultVideoDeleted.png')]
+		pick = dialog.select(_short('%s (%s)' % (group.name, group.year) if group.year else group.name), rows, useDetails=True)
+		if pick < 0:
+			return None
+		if pick < len(titles):
+			return titles[pick]
+		if pick == len(titles) + 1:
+			return 'out'
+		name, year = dialog.input(t('Its name'), name).strip() or name, ''
+
+
+def _choose_episode(f, show, path):
+	"""(season, episode) you pick for a file, 'out', or None."""
+	from lumen import lang
+	name = _short(_tail(path))
+	try:
+		with _Busy():
+			seasons = [s for s in f.tmdb('/tv/%s' % show, language=lang.code()).get('seasons') or [] if s.get('episode_count')]
+		pick = dialog.select(name, [s.get('name') or t('Season %d') % s['season_number'] for s in seasons] + [t('Leave it out')])
+		if pick < 0:
+			return None
+		if pick == len(seasons):
+			return 'out'
+		season = seasons[pick]['season_number']
+		with _Busy():
+			episodes = f.tmdb('/tv/%s/season/%d' % (show, season), language=lang.code()).get('episodes') or []
+	except Exception as e:
+		log('episodes not fetched: %s' % e, xbmc.LOGWARNING)
+		dialog.notification('Lumen', t('No connection. Try again in a moment.'), xbmcgui.NOTIFICATION_WARNING, 3000)
+		return None
+	pick = dialog.select(name, ['%d. %s' % (e['episode_number'], e.get('name') or '') for e in episodes])
+	return (season, episodes[pick]['episode_number']) if pick >= 0 else None
+
+
+def _identify(f, group):
+	"""Ask what it is and keep it. Whether something was said."""
+	from lumen import library
+	keys = group.files or ['%s:%d' % ('movie' if group.media == 'movie' else 'show', group.number)]
+	title = {'tmdb': group.show, 'title': group.name, 'year': int(group.year or 0)} if group.show else _choose(f, group)
+	if title in (None, 'out'):
+		if title:
+			_leave_out(keys)
+		return bool(title)
+	if group.number:
+		return library.number_it('movie' if group.media == 'movie' else 'show', group.number, title['tmdb'])
+	about = {k: title[k] for k in ('tmdb', 'title', 'year')}
+	if group.media == 'movie':
+		_say({path: dict(about, media='movie') for path in group.files})
+		return True
+	some, out = {}, []
+	for path in group.files:
+		code = episode_of(path) if not group.show else None  # of a show Kodi knows, it is the number that told it nothing
+		code = code or _choose_episode(f, title['tmdb'], path)
+		if code is None:
+			break
+		if code == 'out':
+			out.append(path)
+		else:
+			some[path] = dict(about, media='episode', season=code[0], episode=code[1])
+	if out:
+		_leave_out(out)
+	if some:
+		_say(some)
+	return bool(some or out)
+
+
+def _again():
+	"""What you said before: choosing one makes it wait again."""
+	changed = False
+	while True:
+		said = _said()
+		rows = [(path, '%s (%s)' % (one['title'], one['year']) if one['media'] == 'movie' else '%s S%02dE%02d' % (one['title'], one['season'], one['episode']), _tail(path))
+		        for path, one in said['files'].items() if not one.get('gone')]
+		rows += [(key, _tail(key) if '/' in key or '\\' in key else t("A title of Kodi's library"), t('Left out')) for key in said['out']]
+		if not rows:
+			return changed
+		pick = dialog.select(t('Choose one to say it again'), [_row(label, label2, 'DefaultVideo.png') for _, label, label2 in rows], useDetails=True)
+		if pick < 0:
+			return changed
+		said['files'].pop(rows[pick][0], None)
+		said['out'] = [key for key in said['out'] if key != rows[pick][0]]
+		save(SAID, said)
+		changed = True
+
+
+# --- Folders ------------------------------------------------------------------------------------------------------------
+
+def _wait(test, most):
+	monitor, until = xbmc.Monitor(), time.monotonic() + most
+	while time.monotonic() < until:
+		if test():
+			return True
+		if monitor.waitForAbort(0.1):
+			return False
+	return False
+
+
+def add_folder():
+	"""Kodi has no call to add a folder, only its own dialogs: this opens them, and goes back when they are done."""
+	from lumen import library
+	see = xbmc.getCondVisibility
+	kinds = [xbmc.getLocalizedString(n).strip().rstrip(':') for n in (20344, 20342, 20343)]  # This directory contains; Movies; TV shows
+	if not dialog.yesno(t('Add a folder'), t('Choose the folder first, on this device or on the network. Then Kodi asks what is in it: under "%s", choose %s or %s.') % tuple(kinds),
+	                    yeslabel=t('Continue'), nolabel=t('Cancel'), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+		return
+	before = _folders()
+	_expect()
+	xbmc.executebuiltin('ActivateWindow(Videos,sources://video/,return)')
+	path = lambda n: xbmc.getInfoLabel('Container.ListItemAbsolute(%d).FolderPath' % n)
+	if not _wait(lambda: see('Window.IsActive(videos) + !Container.IsUpdating + Integer.IsGreater(Container.NumAllItems,0)') and
+	             xbmc.getInfoLabel('Container.FolderPath').startswith('sources://video'), 10):
+		return
+	at = next((n for n in range(int(xbmc.getInfoLabel('Container.NumAllItems') or 0)) if path(n) == 'add'), None)
+	if at is None:  # Kodi hides it (a setting for children's profiles): its own page of folders says why
+		return
+	xbmc.executebuiltin('SetFocus(%s,%d,absolute)' % (xbmc.getInfoLabel('System.CurrentControlID'), at))
+	if not _wait(lambda: xbmc.getInfoLabel('ListItem.FolderPath') == 'add', 3):
+		return
+	xbmc.executebuiltin('Action(Select)')
+	if _wait(lambda: see('Window.IsActive(mediasource)'), 5):
+		xbmc.executebuiltin('SetFocus(11)')  # Browse
+		_wait(lambda: see('Control.HasFocus(11)'), 2)
+		xbmc.executebuiltin('Action(Select)')
+		if _wait(lambda: see('Window.IsActive(filebrowser)'), 5):
+			_wait(lambda: not see('Window.IsActive(filebrowser)'), 1800)
+			if _wait(lambda: see('Window.IsActive(mediasource) + Control.IsEnabled(18)'), 2):
+				xbmc.executebuiltin('SetFocus(18)')  # OK: Kodi has named it already
+	quiet = [time.monotonic()]
+
+	def over():
+		if see('System.HasActiveModalDialog'):
+			quiet[0] = time.monotonic()
+		return time.monotonic() - quiet[0] > 1.5
+	_wait(over, 3600)
+	if not see('Library.IsScanningVideo'):
+		new = _folders() - before
+		for folder in new:  # Kodi asked whether to go through it now, with No chosen
+			library._rpc('VideoLibrary.Scan', directory=folder, showdialogs=True)
+		if not new:
+			xbmcgui.Window(10000).clearProperty(ASKED)
+	if see('Window.IsActive(videos)') and xbmc.getInfoLabel('Container.FolderPath').startswith('sources://video'):
+		xbmc.executebuiltin('Action(PreviousMenu)')
+
+
+def _folders():
+	"""The folders Kodi goes through; none when there is no telling."""
+	try:
+		return {root[0] for root in _kodi()[0]}
+	except (LookupError, sqlite3.Error, OSError):
+		return set()
+
+
+def _expect():
+	"""You asked for the scan: finished() says what came of it."""
+	from lumen import library
+	xbmcgui.Window(10000).setProperty(ASKED, str(len(library.have())))
+
+
+def scan():
+	try:
+		folders = bool(_kodi()[0])
+	except (LookupError, sqlite3.Error, OSError):
+		folders = True
+	if not folders:
+		if dialog.yesno(t('Look for new files'), t('Kodi has no folder to look in yet.'), yeslabel=t('Add a folder'), nolabel=t('Cancel'), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+			add_folder()
+		return
+	from lumen import library
+	if not xbmc.getCondVisibility('Library.IsScanningVideo'):
+		library._rpc('VideoLibrary.Scan', showdialogs=True)
+	_expect()
+	dialog.notification('Lumen', t('Looking for new files'), xbmcgui.NOTIFICATION_INFO, 2500, False)
+
+
+def finished():
+	"""A scan ended, and Lumen has what it found: say so if you asked for it."""
+	from lumen import library
+	home = xbmcgui.Window(10000)
+	before = home.getProperty(ASKED)
+	if not before:
+		return
+	home.clearProperty(ASKED)
+	new, wait = len(library.have()) - int(before), len(waiting())
+	line = (t('1 new title') if new == 1 else t('%d new titles') % new) if new > 0 else t('Nothing new')
+	if wait:
+		line += ' · ' + t('%d to identify') % wait
+	dialog.notification(t('Your library'), line, xbmcgui.NOTIFICATION_INFO, 5000, False)
+
+
+# --- The Manage button --------------------------------------------------------------------------------------------------
+
+def _go_through(f):
+	"""The files that wait, one after the other until none is left or you go back. Whether something was said."""
+	from lumen import library
+	changed = False
+	while True:
+		groups = waiting()
+		if not groups:
+			return changed
+		rows = [_row('%s (%s)' % (g.name, g.year) if g.year else g.name, g.where, 'DefaultMovies.png' if g.media == 'movie' else 'DefaultTVShows.png') for g in groups]
+		at = dialog.select(t('%d to identify') % len(groups), rows, useDetails=True)
+		if at < 0:
+			return changed
+		if _identify(f, groups[at]):
+			library.adopt()
+			changed = True
+
+
+def manage(params):
+	"""action=mine_manage."""
+	from lumen import library, refresh
+	do = params.get('do')
+	if do in ('scan', 'add'):
+		return (scan if do == 'scan' else add_folder)()
+	if not looked():
+		with _Busy():
+			look()
+	f, changed = refresh.fetcher(), False
+	if do == 'identify':
+		changed = _go_through(f)
+	while do != 'identify':
+		wait, said = len(waiting()), _said()
+		before = len(said['out']) + sum(not one.get('gone') for one in said['files'].values())
+		choices = [('identify', _row(t('%d to identify') % wait, t("What Kodi couldn't tell by itself"), 'DefaultVideo.png'))] if wait else []
+		choices += [('scan', _row(t('Look for new files'), t('Kodi goes through your folders'), 'DefaultAddonsUpdates.png')),
+		            ('add', _row(t('Add a folder'), t('On this device or on the network'), 'DefaultAddSource.png'))]
+		if before:
+			choices.append(('again', _row(t('What you identified or left out'), t('%d files. Choose one to change it') % before, 'DefaultFile.png')))
+		at = dialog.select(t('Your library'), [row for _, row in choices], useDetails=True)
+		if at < 0:
+			break
+		what = choices[at][0]
+		if what in ('scan', 'add'):
+			(scan if what == 'scan' else add_folder)()
+			break
+		if _go_through(f) if what == 'identify' else _again():
+			library.adopt()
+			changed = True
+	return library.spread if changed else None

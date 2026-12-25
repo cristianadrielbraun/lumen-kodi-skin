@@ -66,7 +66,7 @@ EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # noth
 SEARCH_PATH = '$VAR[L_Call]action=search&media=%s&query=$INFO[Window(Home).Property(lumen.query)]'
 
 
-LIBRARY_ROWS = [{'id': id, 'include': name, 'needs': needs} for id, name, _, needs, _ in library.ROWS]
+LIBRARY_ROWS = [{'id': id, 'include': name, 'needs': needs} for id, name, _, needs, path in library.ROWS if path]  # the last one has buttons, no cards
 
 
 def has_items(i):

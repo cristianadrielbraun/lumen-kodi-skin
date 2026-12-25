@@ -717,6 +717,46 @@ msgctxt "#31226"
 msgid "in your library"
 msgstr ""
 
+msgctxt "#31227"
+msgid "Manage"
+msgstr ""
+
+msgctxt "#31228"
+msgid "to identify"
+msgstr ""
+
+msgctxt "#31229"
+msgid "Add a folder"
+msgstr ""
+
+msgctxt "#31230"
+msgid "Look for new files"
+msgstr ""
+
+msgctxt "#31231"
+msgid "Your own movies and shows"
+msgstr ""
+
+msgctxt "#31232"
+msgid "Add the folder where you keep them: on this device, on a USB drive or on another computer in your home. Kodi works out what each file is, and they show here and play from there."
+msgstr ""
+
+msgctxt "#31233"
+msgid "Show the Library tab"
+msgstr ""
+
+msgctxt "#31234"
+msgid "The page of the top bar with the movies and shows you have. Your files play from Lumen either way."
+msgstr ""
+
+msgctxt "#31235"
+msgid "Folders and files"
+msgstr ""
+
+msgctxt "#31236"
+msgid "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify."
+msgstr ""
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr ""
@@ -880,7 +920,7 @@ msgstr ""
 #: /xml/Custom_1150_LumenShow.xml, /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 #. under Play, for a movie or episode Kodi's library has
 msgctxt "#31898"
-msgid "Plays your own file, from Kodi's library"
+msgid "Plays your own file"
 msgstr ""
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
@@ -1381,7 +1421,7 @@ msgid "Find subtitles online"
 msgstr ""
 
 msgctxt "#31981"
-msgid "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match."
+msgid "When a stream or one of your own files has no subtitles in your subtitle language, search your subtitle sites and turn on the best match."
 msgstr ""
 
 msgctxt "#31982"

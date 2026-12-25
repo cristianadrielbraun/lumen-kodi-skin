@@ -690,6 +690,46 @@ msgctxt "#31226"
 msgid "in your library"
 msgstr "en tu biblioteca"
 
+msgctxt "#31227"
+msgid "Manage"
+msgstr "Administrar"
+
+msgctxt "#31228"
+msgid "to identify"
+msgstr "por identificar"
+
+msgctxt "#31229"
+msgid "Add a folder"
+msgstr "Agregar una carpeta"
+
+msgctxt "#31230"
+msgid "Look for new files"
+msgstr "Buscar archivos nuevos"
+
+msgctxt "#31231"
+msgid "Your own movies and shows"
+msgstr "Tus propias películas y series"
+
+msgctxt "#31232"
+msgid "Add the folder where you keep them: on this device, on a USB drive or on another computer in your home. Kodi works out what each file is, and they show here and play from there."
+msgstr "Agrega la carpeta donde las guardas: en este equipo, en una memoria USB o en otra computadora de tu casa. Kodi averigua qué es cada archivo, y aquí las ves y las reproduces."
+
+msgctxt "#31233"
+msgid "Show the Library tab"
+msgstr "Mostrar la pestaña Biblioteca"
+
+msgctxt "#31234"
+msgid "The page of the top bar with the movies and shows you have. Your files play from Lumen either way."
+msgstr "La página de la barra de arriba con las películas y series que tienes. Tus archivos se reproducen desde Lumen de todos modos."
+
+msgctxt "#31235"
+msgid "Folders and files"
+msgstr "Carpetas y archivos"
+
+msgctxt "#31236"
+msgid "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify."
+msgstr "Agrega carpetas, busca lo nuevo que hay en ellas, y di qué son los archivos que Kodi no pudo identificar."
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"
@@ -853,8 +893,8 @@ msgstr "Buscar más subtítulos"
 #: /xml/Custom_1150_LumenShow.xml, /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 #. under Play, for a movie or episode Kodi's library has
 msgctxt "#31898"
-msgid "Plays your own file, from Kodi's library"
-msgstr "Reproduce tu propio archivo, de la biblioteca de Kodi"
+msgid "Plays your own file"
+msgstr "Reproduce tu propio archivo"
 
 #: /xml/Custom_1154_LumenMovie.xml, /xml/Custom_1155_LumenEpisode.xml
 msgctxt "#31829"
@@ -1354,8 +1394,8 @@ msgid "Find subtitles online"
 msgstr "Buscar subtítulos en línea"
 
 msgctxt "#31981"
-msgid "When a stream has no subtitles in your subtitle language inside, search your subtitle sites and turn on the best match."
-msgstr "Cuando un stream no tiene subtítulos en tu idioma de subtítulos, buscar en tus sitios de subtítulos y activar el mejor resultado."
+msgid "When a stream or one of your own files has no subtitles in your subtitle language, search your subtitle sites and turn on the best match."
+msgstr "Cuando un stream o uno de tus archivos no tiene subtítulos en tu idioma de subtítulos, buscar en tus sitios de subtítulos y activar el mejor resultado."
 
 msgctxt "#31982"
 msgid "OK: next   ·   ▲ choose"

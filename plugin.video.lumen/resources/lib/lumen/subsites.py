@@ -518,10 +518,10 @@ class Engine:
 
 	def search(self, lang):
 		meta = dict(self.meta)
-		if not meta.get('filehash') and self.video and os.path.isfile(self.video):
+		if not meta.get('filehash') and self.video and not self.video.startswith(('http://', 'https://')):
 			try:
 				meta['filehash'] = file_hash(self.video)
-			except OSError:
+			except (OSError, ValueError):
 				pass
 		results, failed = {}, []
 
@@ -628,18 +628,23 @@ def _subtitle_from(data, meta):
 
 
 def file_hash(path):
-	"""OpenSubtitles' hash of a local file: its size plus the 64-bit sums of its first and last 64 KB."""
+	"""OpenSubtitles' hash of a file, here or on the network (smb://, nfs://...): its size plus the 64-bit sums of its first and last 64 KB."""
 	import struct
-	size = os.path.getsize(path)
-	if size < 131072:
-		raise OSError('too small')
-	h = size
-	with open(path, 'rb') as f:
+	f = xbmcvfs.File(path)
+	try:
+		size = f.size()
+		if size < 131072:
+			raise OSError('too small, or not there')
+		h = size
 		for offset in (0, size - 65536):
-			f.seek(offset)
-			chunk = f.read(65536)
+			f.seek(offset, 0)
+			chunk = bytes(f.readBytes(65536))
+			if len(chunk) != 65536:
+				raise OSError('not read whole')
 			for (v,) in struct.iter_unpack('<Q', chunk):
 				h = (h + v) & 0xFFFFFFFFFFFFFFFF
+	finally:
+		f.close()
 	return '%016x' % h
 
 

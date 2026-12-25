@@ -65,14 +65,17 @@ To uninstall cleanly:
 ## Your own files
 
 What you have in Kodi's library plays from your disk. On a film's, a show's or an episode's page, on the cards and in Up Next, Play plays your file, and **Search online** looks for sources as usual.
-- **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. It is there when Kodi's library has a film or a show, or downloads are on. Lumen settings > Home > Library > Library view has three looks:
+- **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. Lumen settings > Home > Library hides it, and has three looks for it, in Library view:
   - **Tabs:** a wall of posters for movies, another for shows, and the downloads.
   - **Rows:** new, not watched, movies, shows and downloads, one under the other, like Home's other pages.
   - **List:** the sections on the left, and the one you choose beside them.
 - **The drive on a card:** you have that film or episode in Kodi's library.
 - **Rows for the home page:** New in Your Library, Not Watched in Your Library and Your Library, for films and for shows. Add them from Manage rows > Add a list > Your library. They need no MDBList account.
 - **Watched marks:** what you mark in Lumen is marked in Kodi's library too. Not Watched in Your Library also leaves out what Kodi has as watched.
-- **Which titles count:** those Kodi's scan gave a TMDb, IMDb or TVDB number. Streams that add-ons put in the library (`.strm` files) don't.
+- **Your folders:** the Library tab's Manage button adds a folder, on this device or on the network, and looks for new files. Adding one opens Kodi's own dialogs, one after the other: the folder, then what is in it. The same is in Lumen settings > Home > Library > Folders and files.
+- **What Kodi couldn't identify:** Kodi leaves a file out of its library, without a word, when it finds no title for it. The Manage button says how many there are. Choose one and Lumen looks it up on TMDb by the file's name, or by the name you type; or leave it out. What you say is kept in Lumen: nothing changes in your folders. With Kodi's library on a MySQL server Lumen can't tell which files are missing.
+- **Subtitles:** a file without subtitles in your language gets them online, as a stream does. Not if you have put some beside it that don't say their language.
+- **Which titles count:** those Kodi's scan gave a TMDb, IMDb or TVDB number, and those you identified. Streams that add-ons put in the library (`.strm` files) don't.
 
 ## Downloads
 

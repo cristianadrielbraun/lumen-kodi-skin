@@ -1,10 +1,10 @@
-"""Subtitles while playing, in the subtitle language (sublang.py): found online for streams that have none inside,
+"""Subtitles while playing, in the subtitle language (sublang.py): found online for streams, and for files of yours, that have none,
 and Lumen's subtitles panel.
 
 The engine is Lumen's subtitle sites (subsites.py), through subs.py: search_api(), language_rows(), gather(),
 download(). Lumen decides what to search for and which result to use, and shows them.
 
-  action=stream_subs (from tracks.py when a stream starts with no subtitles in the language and the audio is in
+  action=stream_subs (from tracks.py when a stream or a file starts with no subtitles in the language and the audio is in
       another): searches, downloads up to a few candidates (for Spanish, the preferred variant first, told apart by
       the text) and turns on the best. Setting: Subtitles > Find subtitles online (lumen_streamsubs_off).
   action=subtitles (the player's Download subtitles button): the panel, only for downloads (the video's own tracks
@@ -223,7 +223,7 @@ def notice(entry, earlier=False):
 
 
 def auto(params):
-	"""action=stream_subs&media=&tmdb=&season=&episode=&name=: the stream that just started has no subtitles in the
+	"""action=stream_subs&media=&tmdb=&season=&episode=&name=: what just started has no subtitles in the
 	language; find some and turn on the best."""
 	if not enabled():
 		return

@@ -7,8 +7,9 @@ walls of posters under tabs, rows like Home's, or a list of sections with a wall
   action=mine_jobs   downloads: which=active (running, waiting and failed) or done
   action=mine_order  a wall in another order (what=sort: the next one), or without what was watched, or with it again (what=only); its media as above
 and the rest from Home properties, publish():
-  lumen.lib.tab            the tab is there: Kodi's library has something, or downloads are on
+  lumen.lib.tab            there is something in the tab: in Kodi's library, or downloads are on
   lumen.lib.movies, .shows, .unwatched, .running, .done    how many there are, as it is written; empty for none
+  lumen.lib.unknown        how many files Kodi couldn't identify, for the Manage button (identify.py, whose action is mine_manage)
   lumen.lib.at             the wall that is open under the tabs: movies, tv or downloads
   lumen.lib.rev            changes when the lists have to load again (v in their addresses, and each card's rev: a wall that has these stays)
   lumen.lib.only.<wall>    the wall is without what was watched, until Kodi closes; its order is a skin setting, lumen_library_sort_<wall>
@@ -22,7 +23,7 @@ from urllib.parse import urlencode
 
 import xbmcgui
 
-from lumen import bar, cards, config, library, paths
+from lumen import bar, cards, config, identify, library, paths
 from lumen.lang import t
 
 SORTS = ('added', 'title', 'year')  # added: also when the skin's setting is empty
@@ -74,7 +75,7 @@ def page(params):
 		limit = config.row_limit() or LIST_LIMIT
 	f = refresh.fetcher()
 	there = found[:limit + 1] if limit and not named else found
-	bare = {(title.media, title.tmdb) for title in there if not title.id}  # only downloaded: Kodi has no picture of them
+	bare = {(title.media, title.tmdb) for title in there if title.id <= 0}  # Kodi has no picture of them
 	items = library.items(f, there, 0)
 	missing = [title for title, item in zip(there, items) if (title.media, title.tmdb) in bare and not item['art'].get('poster')][:SOME]
 	if missing:
@@ -135,7 +136,7 @@ def order(params):
 
 
 def there():
-	"""The tab has something to show, or a place for it."""
+	"""The tab has something to show, or downloads are on."""
 	from lumen import downloads
 	return downloads.enabled() or bool(library.have())
 
@@ -148,11 +149,13 @@ def _number(n):
 def _signature():
 	"""What the lists are made from: the library, the finished downloads, the watched marks, and how cards look."""
 	from lumen import lang, show
-	try:
-		st = os.stat(library.FILE)
-		index = st.st_mtime_ns, st.st_size
-	except OSError:
-		index = None
+	index = []
+	for path in (library.FILE, identify.LEFT, identify.SAID):
+		try:
+			st = os.stat(path)
+			index.append((st.st_mtime_ns, st.st_size))
+		except OSError:
+			index.append(None)
 	from lumen import downloads
 	every = downloads.status().get('jobs', [])
 	return (index, sorted(job['id'] for job in every if job['status'] == 'done'), show.watched_count(), lang.signature(), config.lite(),
@@ -160,13 +163,8 @@ def _signature():
 
 
 def flag():
-	"""Whether the tab is there: cheap, for the service to say it first thing. When it goes while it is open, the cursor goes to Movies first."""
-	from lumen import downloads
-	is_there, page = there(), xbmcgui.Window(10000).getProperty('lumen.page')
-	if (page == 'library' and not is_there or page == 'downloads' and not downloads.enabled()) and config.in_front(10000):  # downloads: a skin from before 0.25.0
-		import xbmc
-		xbmc.executebuiltin('SetFocus(9002)', True)
-	_set('lumen.lib.tab', '1' if is_there else '')
+	"""Whether there is something in the tab: cheap, for the service to say it first thing."""
+	_set('lumen.lib.tab', '1' if there() else '')
 
 
 def _set(name, value):
@@ -185,10 +183,11 @@ def publish(force=False):
 			_set('lumen.lib.shows', _number(len(shows)))
 			_set('lumen.lib.unwatched', _number(sum(not title.done for title in movies + shows)))
 			_set('lumen.lib.done', _number(len(sig[1])))
+			_set('lumen.lib.unknown', _number(len(identify.waiting())))
 			_set('lumen.lib.rev', '%d' % (time.time() * 10))
 			_said['sig'] = sig
 		_set('lumen.lib.running', _number(running))
 		flag()
 		home = xbmcgui.Window(10000)
 		if not home.getProperty(dict(WHERE).get(home.getProperty('lumen.lib.at'), 'lumen.lib.none')):  # that wall isn't there (any more): the first that is
-			_set('lumen.lib.at', next((at for at, needs in WHERE if home.getProperty(needs)), ''))
+			_set('lumen.lib.at', next((at for at, needs in WHERE if home.getProperty(needs)), 'movies'))  # none: it says how to add a folder

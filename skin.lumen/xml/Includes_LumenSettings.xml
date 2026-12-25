@@ -1220,6 +1220,18 @@
 				<onup>9000</onup><ondown>650</ondown>
 				<visible>ControlGroup(9000).HasFocus(9025)</visible>
 				<include>L_SwapIn</include>
+				<control type="radiobutton" id="827">
+					<label>$LOCALIZE[31233]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_no_library)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_library)</onclick>
+				</control>
+				<control type="button" id="830">
+					<label>$LOCALIZE[31235]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=mine_manage)</onclick>
+					<label2>$VAR[LumenSetting830]</label2>
+				</control>
 				<control type="button" id="829">
 					<label>$LOCALIZE[31216]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1894,6 +1906,9 @@
 		<value condition="String.IsEqual(Skin.String(lumen_surprise_min),7.0)">7.5</value>
 		<value condition="String.IsEqual(Skin.String(lumen_surprise_min),7.5)">6.0</value>
 	</variable>
+	<variable name="LumenSetting830">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))">$INFO[Window(Home).Property(lumen.lib.unknown)] $LOCALIZE[31228]</value>
+	</variable>
 	<variable name="LumenSetting829">
 		<value condition="[String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">$LOCALIZE[31733]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_library_view),shelves)">$LOCALIZE[31901]</value>
@@ -2137,6 +2152,8 @@
 		<value condition="Control.HasFocus(805)">$LOCALIZE[31921]</value>
 		<value condition="Control.HasFocus(821)">$LOCALIZE[31941]</value>
 		<value condition="Control.HasFocus(822)">$LOCALIZE[31943]</value>
+		<value condition="Control.HasFocus(827)">$LOCALIZE[31234]</value>
+		<value condition="Control.HasFocus(830)">$LOCALIZE[31236]</value>
 		<value condition="Control.HasFocus(829)">$LOCALIZE[31217]</value>
 		<value condition="Control.HasFocus(809)">$LOCALIZE[31779]</value>
 		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>
