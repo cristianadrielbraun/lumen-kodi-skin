@@ -13,15 +13,26 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 	<defaultcontrol always="true">1180</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<!-- from Home and back: tools/build_info_moves.py -->
+	<!-- back from a person's page (lumen/nav.py): on their card at once when the cast is still there, else once it is (Timers.xml) -->
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1181) + String.IsEqual(Container(1181).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.movie.id)) + Integer.IsGreater(Container(1181).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1181,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
+	<!-- from Home, a list or a person's page, and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<!-- back to a card of the rows under the cast, from another film's page, which was this one: it opens again (Custom_1149), and nothing can
+	     be pressed until the row is there. lumen.trip.turns tells lumen/nav.py -->
+	<onload condition="!Skin.HasSetting(lumen_lite)">SetProperty(lumen.trip.turns,1,home)</onload>
+	<onload condition="Skin.HasSetting(lumen_lite)">ClearProperty(lumen.trip.turns,home)</onload>
+	<onload condition="$EXP[L_MvInRows]">SetFocus(1178)</onload>
+	<!-- from the full list behind such a row's See all: the row is mostly still there -->
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1191) + $EXP[L_MvRow1] + Integer.IsGreater(Container(1191).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1191,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1193) + $EXP[L_MvRow2] + Integer.IsGreater(Container(1193).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1193,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1195) + $EXP[L_MvRow3] + Integer.IsGreater(Container(1195).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1195,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 		<!-- in the rows under the cast: the backdrop dimmed, so the rows read over it -->
 		<control type="image">
@@ -30,7 +41,9 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 			<animation effect="fade" start="0" end="100" time="300" condition="$EXP[L_MvInRows]">Conditional</animation>
 			<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_MvInRows]">Conditional</animation>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_MvShade</include>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_MvShadeLeft</include>
 
 		<control type="group">
 			<left>40</left>
@@ -340,7 +353,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
 			</control>
 			<control type="list" id="1181">
-			<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include><include condition="!Skin.HasSetting(lumen_lite)">L_MvCast</include>
 				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_MovieLoaded]" /></include>
 				<left>20</left>
 				<top>716</top>
@@ -360,19 +373,21 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
 				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 			</control>
-			<include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvCastRing</include><include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include></control>
 			</control>
 
 			<!-- More like this, More from the director, the genres: under the cast, off screen until the focus moves down -->
+			<control type="group">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_MvRows</include>
 			<include content="L_MvMoreRow">
-				<param name="id" value="1191" /><param name="kind" value="similar" /><param name="top" value="1100" />
+				<param name="id" value="1191" /><param name="at" value="$EXP[L_MvAt1]" /><param name="kind" value="similar" /><param name="top" value="1100" />
 				<param name="mine" value="$EXP[L_MvRow1]" /><param name="slot" value="$EXP[L_MvSlot1]" />
 				<param name="up1_if" value="true" /><param name="up1" value="1181" />
 				<param name="down1_if" value="$EXP[L_MvRow2]" /><param name="down1" value="1193" />
 				<param name="down2_if" value="!$EXP[L_MvRow2] + $EXP[L_MvRow3]" /><param name="down2" value="1195" />
 			</include>
 			<include content="L_MvMoreRow">
-				<param name="id" value="1193" /><param name="kind" value="director" /><param name="top" value="1580" />
+				<param name="id" value="1193" /><param name="at" value="$EXP[L_MvAt2]" /><param name="kind" value="director" /><param name="top" value="1580" />
 				<param name="mine" value="$EXP[L_MvRow2]" /><param name="slot" value="$EXP[L_MvSlot2]" />
 				<param name="gap1" value="!$EXP[L_MvSlot1]" />
 				<param name="up1_if" value="$EXP[L_MvRow1]" /><param name="up1" value="1191" />
@@ -380,16 +395,18 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<param name="down1_if" value="$EXP[L_MvRow3]" /><param name="down1" value="1195" />
 			</include>
 			<include content="L_MvMoreRow">
-				<param name="id" value="1195" /><param name="kind" value="genre" /><param name="top" value="2060" />
+				<param name="id" value="1195" /><param name="at" value="$EXP[L_MvAt3]" /><param name="kind" value="genre" /><param name="top" value="2060" />
 				<param name="mine" value="$EXP[L_MvRow3]" /><param name="slot" value="$EXP[L_MvSlot3]" />
 				<param name="gap1" value="!$EXP[L_MvSlot1]" /><param name="gap2" value="!$EXP[L_MvSlot2]" />
 				<param name="up1_if" value="$EXP[L_MvRow2]" /><param name="up1" value="1193" />
 				<param name="up2_if" value="!$EXP[L_MvRow2] + $EXP[L_MvRow1]" /><param name="up2" value="1191" />
 				<param name="up3_if" value="!$EXP[L_MvRow2] + !$EXP[L_MvRow1]" /><param name="up3" value="1181" />
 			</include>
+			</control>
+			<control type="button" id="1178"><width>1</width><height>1</height><texturefocus /><texturenofocus /><onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright><include content="L_NavBack"><param name="sink" value="1199" /></include><onclick>noop</onclick></control>  <!-- no looks: has the focus until the row that gets it is there -->
 		</control>
 		<!-- the ring of the rows under the cast: 180 is where the focused one's posters come to (L_MvScroll) -->
-		<include content="L_GlidePosters"><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvRowsRing</include><include content="L_GlidePosters"><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_MvTrip</include>
 		</control>
 	</controls>

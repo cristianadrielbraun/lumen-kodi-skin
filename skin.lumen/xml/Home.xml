@@ -10,6 +10,7 @@
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),library)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
 	<onload>SetProperty(lumen.started,1,home)</onload>
 	<onload>ClearProperty(lumen.nav,home)</onload>
+	<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="Window.Next(settings)">SetProperty(lumen.settings.opens,1,home)</onunload>

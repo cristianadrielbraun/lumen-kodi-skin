@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Nothing is on it and it is never seen: a film opened from the rows of a film's page (Includes_Lumen.xml L_MvMoreRow) has that same
+page, Custom_1154, and Kodi doesn't open a window that is open. So the page gives way to this one and comes back in the same frame,
+and it opens and closes as from anywhere else: the movement between the two, tools/build_info_moves.py. Back: Timers.xml lumen_turn.
+-->
+<window type="window" id="1149">
+	<controls />
+</window>

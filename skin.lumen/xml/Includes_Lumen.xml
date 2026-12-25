@@ -250,15 +250,16 @@
 		</definition>
 	</include>
 
+	<expression name="L_NavOwn">[!String.IsEmpty(Window(Home).Property(lumen.nav.own)) + String.IsEqual(Window(Home).Property(lumen.nav.own),Window(Home).Property(lumen.list.query))]</expression>
 	<!-- Back on the movie, show and person pages while Lumen's page history holds something (a person's page was opened
 	     from one of them, or a title from a person's page): the page before comes back as it was (plugin.video.lumen
 	     lumen/nav.py). In every focusable control of those pages. The move to $PARAM[sink], a group around the page's
 	     controls, tells Kodi the Back was handled (a control's onback runs its actions, and Kodi goes back as well unless
 	     it also moves the focus somewhere); the group hands the focus back to the control that had it. -->
-	<include name="L_NavBack">
+	<include name="L_NavBack">  <!-- L_NavOwn: only the full list is in it, and that is as it was: Kodi's own Back leads there -->
 		<definition>
-			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">$VAR[L_Run]action=nav_back)</onback>
-			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">$PARAM[sink]</onback>
+			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav)) + !$EXP[L_NavOwn]">$VAR[L_Run]action=nav_back)</onback>
+			<onback condition="!String.IsEmpty(Window(Home).Property(lumen.nav)) + !$EXP[L_NavOwn]">$PARAM[sink]</onback>
 		</definition>
 	</include>
 	<!-- A cast card in row $PARAM[id] opens the person page (Custom_1157): the person's id, name and small photo, so the
@@ -875,6 +876,7 @@
 					<height>370</height>
 					<orientation>horizontal</orientation>
 					<onback>$PARAM[back]</onback>  <!-- home rows: back to the page tab; elsewhere: normal Back -->
+					<include content="L_NavBack" condition="$PARAM[list]"><param name="sink" value="1199" /></include>
 					<onup>$PARAM[up]</onup>
 					<ondown>$PARAM[down]</ondown>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="only" value="$PARAM[only]" /></include>
@@ -1261,7 +1263,11 @@
 	<expression name="L_MvSlot1">$EXP[L_MvRow1] | !String.IsEqual(Window(Home).Property(lumen.movie.more_similar),Window(Home).Property(lumen.movie.id))</expression>
 	<expression name="L_MvSlot2">$EXP[L_MvRow2] | !String.IsEqual(Window(Home).Property(lumen.movie.more_director),Window(Home).Property(lumen.movie.id))</expression>
 	<expression name="L_MvSlot3">$EXP[L_MvRow3] | !String.IsEqual(Window(Home).Property(lumen.movie.more_genre),Window(Home).Property(lumen.movie.id))</expression>
-	<expression name="L_MvInRows">Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)</expression>
+	<!-- the focus is in one of them, or goes back to one that is loading (lumen/nav.py) -->
+	<expression name="L_MvAt1">[Control.HasFocus(1191) | !Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.nav.focus),1191)]</expression>
+	<expression name="L_MvAt2">[Control.HasFocus(1193) | !Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.nav.focus),1193)]</expression>
+	<expression name="L_MvAt3">[Control.HasFocus(1195) | !Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.nav.focus),1195)]</expression>
+	<expression name="L_MvInRows">[$EXP[L_MvAt1] | $EXP[L_MvAt2] | $EXP[L_MvAt3]]</expression>
 	<!-- the rows load once the cast has (one call at a time on the box) -->
 	<variable name="L_MvMorePathsimilar"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
 	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
@@ -1271,10 +1277,10 @@
 	<include name="L_MvScroll">
 		<animation effect="slide" start="0,0" end="0,-960" time="300" tween="cubic" easing="out" reversible="false" condition="$EXP[L_MvInRows]">Conditional</animation>
 		<animation effect="slide" start="0,-960" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![$EXP[L_MvInRows]]">Conditional</animation>
-		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]">Conditional</animation>
-		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![[Control.HasFocus(1193) | Control.HasFocus(1195)] + $EXP[L_MvSlot1]]">Conditional</animation>
-		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="Control.HasFocus(1195) + $EXP[L_MvSlot2]">Conditional</animation>
-		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1195) + $EXP[L_MvSlot2]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="[$EXP[L_MvAt2] | $EXP[L_MvAt3]] + $EXP[L_MvSlot1]">Conditional</animation>
+		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![[$EXP[L_MvAt2] | $EXP[L_MvAt3]] + $EXP[L_MvSlot1]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="0,-480" time="300" tween="cubic" easing="out" reversible="false" condition="$EXP[L_MvAt3] + $EXP[L_MvSlot2]">Conditional</animation>
+		<animation effect="slide" start="0,-480" end="0,0" time="300" tween="cubic" easing="out" reversible="false" condition="![$EXP[L_MvAt3] + $EXP[L_MvSlot2]]">Conditional</animation>
 	</include>
 	<!-- One row: its name (from its first card), the posters, the focused title under them. Kept drawn while it loads
 	     or is empty (an invisible list never loads), only faded out, with skeletons while it loads ($PARAM[slot]); a
@@ -1290,9 +1296,11 @@
 		<definition>
 			<control type="group">
 				<top>$PARAM[top]</top>
+				<include content="L_MvRowComes" condition="!Skin.HasSetting(lumen_lite)"><param name="at" value="$PARAM[at]" /></include>
 				<animation effect="slide" end="0,-480" time="1" condition="$PARAM[gap1]">Conditional</animation>
 				<animation effect="slide" end="0,-480" time="1" condition="$PARAM[gap2]">Conditional</animation>
 				<control type="label">
+					<include content="L_MvRowTitle" condition="!Skin.HasSetting(lumen_lite)"><param name="at" value="$PARAM[at]" /></include>
 					<animation effect="fade" start="100" end="0" time="1" condition="!$PARAM[mine]">Conditional</animation>
 					<left>40</left>
 					<width>1400</width>
@@ -1323,6 +1331,7 @@
 					</control>
 				</control>
 				<control type="list" id="$PARAM[id]">
+					<include content="L_MvRowRolls" condition="!Skin.HasSetting(lumen_lite)"><param name="at" value="$PARAM[at]" /></include>
 					<animation effect="fade" start="100" end="0" time="1" condition="!$PARAM[mine]">Conditional</animation>
 					<left>20</left>
 					<top>40</top>
@@ -1343,8 +1352,11 @@
 					<onclick>$VAR[L_Run]action=nav_push&amp;page=1154&amp;focus=$PARAM[id]&amp;pos=$INFO[Container($PARAM[id]).CurrentItem]&amp;snap=1)</onclick>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.label,home)</onclick>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.key,home)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.trip.under,$ESCINFO[Window(Home).Property(lumen.movie.fanart)],home)</onclick>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /></include>
-					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetFocus(1180)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Skin.HasSetting(lumen_lite)">SetFocus(1180)</onclick>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Skin.HasSetting(lumen_lite)">ReplaceWindow(1149)</onclick>  <!-- see there -->
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Skin.HasSetting(lumen_lite)">ReplaceWindow(1154)</onclick>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<preloaditems>2</preloaditems>
 					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
@@ -1358,6 +1370,7 @@
 					<font>L_Meta</font>
 					<textcolor>CCFFFFFF</textcolor>
 					<label>[COLOR FFFFFFFF]$INFO[Container($PARAM[id]).ListItem.Label][/COLOR]$INFO[Container($PARAM[id]).ListItem.Property(year), (,)]</label>
+					<include content="L_MvRowSaid" condition="!Skin.HasSetting(lumen_lite)"><param name="at" value="$PARAM[at]" /></include>
 					<visible>Control.HasFocus($PARAM[id])</visible>
 				</control>
 			</control>

@@ -11,7 +11,10 @@ on a stack in Window(Home).Property(lumen.nav), JSON. While the stack holds anyt
 person pages runs action=nav_back instead of Kodi's Back (include L_NavBack): the page on top comes back as it was,
 on the card that was clicked. The episode page is a dialog: its Back still closes it, onto the show page under it.
 
-Home and the full-list page clear the stack when they load: the pages were left some other way (the Home key).
+The full list behind See all is one of them too: the rows of a movie's page lead to such lists, and these to titles again. It
+is remembered as a title's page opens from it.
+
+Home clears the stack when it loads: the pages were left some other way (the Home key).
 """
 import json
 import time
@@ -37,9 +40,10 @@ FIELDS = {
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
 	       'subs_state', 'subs_label', 'local'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
+	'list': ('title', 'query'),
 }
-MOVIE, SHOW, EPISODE, PERSON = 1154, 1150, 1155, 1157  # the windows (skin.lumen/xml/Custom_<id>_*.xml)
-PAGES = {MOVIE: ('movie',), SHOW: ('show',), EPISODE: ('show', 'ep'), PERSON: ('person',)}
+MOVIE, SHOW, EPISODE, PERSON, LIST = 1154, 1150, 1155, 1157, 1153  # the windows (skin.lumen/xml/Custom_<id>_*.xml)
+PAGES = {MOVIE: ('movie',), SHOW: ('show',), EPISODE: ('show', 'ep'), PERSON: ('person',), LIST: ('list',)}
 
 # The card to focus after Back: the row, the card's place. The skin's timers put the cursor there (Timers.xml, tools/build_foundation.py
 # focus_timers: they know when each row holds the page's own cards; asking Kodi for that from here would stop the screen each time)
@@ -95,6 +99,36 @@ def peek():
 	_home().setProperty('lumen.peek', '1')
 
 
+# A movie opened from the rows of a movie's page has the same page: Back to it is that page again. The skin opens it anew then, and
+# says that it can (TURNS): what the page had goes in lumen.next.*, and the skin's timer lumen_turn takes it over with the page
+# closed, so that nothing of it shows on the page being left.
+TURNS, NEXT = 'lumen.trip.turns', 'lumen.next.'
+
+
+def _turn(frame):
+	home = _home()
+	props = frame.get('props') or {}
+	for field in FIELDS['movie']:
+		home.setProperty(NEXT + field, props.get('movie.' + field, ''))
+	home.setProperty(NEXT + 'at.pos', str(frame.get('pos') or 0))
+	home.setProperty(NEXT + 'at.focus', str(frame['focus']))
+	xbmc.executebuiltin('Skin.TimerStart(lumen_turn)')
+
+
+def _turned(frame):
+	home = _home()
+	for _ in range(100):
+		if home.getProperty(FOCUS) == str(frame['focus']):
+			break
+		time.sleep(0.01)
+	_forget(frame)
+
+
+# What the full list asks for when it is all that the stack holds: while it still does, the list is the page under this one in
+# Kodi's own history as well, whose Back is quicker (Includes_Lumen.xml L_NavOwn)
+OWN = 'lumen.nav.own'
+
+
 def _load():
 	try:
 		stack = json.loads(_home().getProperty(STACK) or '[]')
@@ -104,10 +138,12 @@ def _load():
 
 
 def _save(stack):
+	home = _home()
+	home.setProperty(OWN, stack[0]['props'].get('list.query', '') if len(stack) == 1 and stack[0]['page'] == LIST else '')
 	if stack:
-		_home().setProperty(STACK, json.dumps(stack[-DEPTH:]))
+		home.setProperty(STACK, json.dumps(stack[-DEPTH:]))
 	else:
-		_home().clearProperty(STACK)
+		home.clearProperty(STACK)
 
 
 def _int(value):
@@ -181,7 +217,7 @@ def _window():
 	return current - 10000 if 11000 <= current < 12000 else current
 
 
-IDENTITY = {MOVIE: 'movie.id', SHOW: 'show.id', EPISODE: 'ep.key', PERSON: 'person.id'}
+IDENTITY = {MOVIE: 'movie.id', SHOW: 'show.id', EPISODE: 'ep.key', PERSON: 'person.id', LIST: 'list.query'}
 
 
 def _same(frame):
@@ -211,6 +247,9 @@ def back():
 	home = _home()
 	page = frame.get('page')
 	props = frame.get('props') or {}
+	if page == current == MOVIE and frame.get('focus') and home.getProperty(TURNS):
+		_turn(frame)
+		return lambda: _turned(frame)
 	for ns in PAGES.get(page, ()):
 		for field in FIELDS[ns]:
 			key = '%s.%s' % (ns, field)
@@ -241,3 +280,5 @@ def _forget(frame):
 	home = _home()
 	if (home.getProperty(FOCUS), home.getProperty(POS)) == (str(frame.get('focus')), str(frame.get('pos') or 0)):
 		home.clearProperty(FOCUS)
+	if frame.get('page') == MOVIE and str(frame.get('focus')).startswith('119') and xbmc.getCondVisibility('Window.IsActive(1154) + Control.HasFocus(1178)'):
+		xbmc.executebuiltin('SetFocus(1180)')  # until then a button without looks has the focus there

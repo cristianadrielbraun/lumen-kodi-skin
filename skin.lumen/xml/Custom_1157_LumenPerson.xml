@@ -10,18 +10,25 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 -->
 <window type="window" id="1157">
 	<defaultcontrol always="true">1171</defaultcontrol>
-	<include>L_PageFade</include>
+	<!-- from a cast card or a title's page, and back: tools/build_info_moves.py -->
+	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_PersonLeaves</include>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_PnOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
 		<!-- the backdrop of the title they are best known for -->
-		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.person.fanart)]" /></include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PnArtUnder</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_PnArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.person.fanart)]" /></include></control>
 
 		<!-- Photo: the cast card's small one at once, TMDb's large one over it once the row has loaded -->
 		<control type="group">
 			<left>40</left>
 			<top>80</top>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_PnPhoto</include>
+			<control type="group">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_PnGrows</include>
 			<control type="image">
 				<width>280</width>
 				<height>420</height>
@@ -40,6 +47,8 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<include content="L_FadeTime"><param name="time" value="300" /></include>
 				<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.person.photo)]</texture>
 			</control>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_PnRing</include>
+			</control>
 		</control>
 
 		<!-- Name, what they do • born (age) • where, biography -->
@@ -52,7 +61,10 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<aligny>center</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.person.name)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_PnName</include>
 			</control>
+			<control type="group">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_PnText</include>
 			<control type="label">
 				<top>192</top>
 				<width>1500</width>
@@ -72,11 +84,13 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="258" /><param name="width" value="1000" /><param name="height" value="22" /><param name="visible" value="!$EXP[L_PersonLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="302" /><param name="width" value="940" /><param name="height" value="22" /><param name="visible" value="!$EXP[L_PersonLoaded]" /></include>
 			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="346" /><param name="width" value="700" /><param name="height" value="22" /><param name="visible" value="!$EXP[L_PersonLoaded]" /></include>
+			</control>
 		</control>
 
 		<control type="group" id="1170">  <!-- the page's controls: L_NavBack's sink -->
 			<!-- Biography: the whole text (the full-text window, Custom_1102) -->
 			<control type="grouplist" id="1172">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_PnButton</include>
 				<left>360</left>
 				<top>500</top>
 				<width>1500</width>
@@ -105,7 +119,10 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 
 			<!-- Known for: the titles, best known first. The row keeps the last person's cards until it reloads: hidden
 			     (not invisible, which would drop the focus) until its cards are this person's -->
+			<control type="group">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_PnRow</include>
 			<control type="label">
+				<include content="L_RowTitleBack" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1171" /></include>
 				<left>40</left>
 				<top>590</top>
 				<width>1200</width>
@@ -116,6 +133,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<visible>$EXP[L_PersonCards]</visible>
 			</control>
 			<control type="list" id="1171">
+				<include content="L_RowBack" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1171" /></include>
 				<left>20</left>
 				<top>640</top>
 				<width>1900</width>
@@ -131,11 +149,12 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<include content="L_PosterLayouts"><param name="id" value="1171" /></include>
 				<content target="videos">$VAR[L_Call]action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</content>
 			</control>
-			<include content="L_GlidePosters"><param name="top" value="640" /><param name="shown" value="Control.HasFocus(1171) + $EXP[L_PersonCards]" /></include>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include content="L_GlidePosters"><param name="top" value="640" /><param name="shown" value="Control.HasFocus(1171) + $EXP[L_PersonCards]" /></include></control>
 			<!-- the focused title: name (year)  ·  their role in it -->
 			<control type="label">
 				<left>40</left>
 				<top>1010</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_PnRole</include>
 				<width>1840</width>
 				<height>40</height>
 				<font>L_Meta</font>
@@ -143,7 +162,9 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<label>[COLOR FFFFFFFF]$INFO[Container(1171).ListItem.Label][/COLOR]$INFO[Container(1171).ListItem.Property(year), (,)]$INFO[Container(1171).ListItem.Property(role),  ·  ,]</label>
 				<visible>$EXP[L_PersonCards]</visible>
 			</control>
+			</control>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PnTrip</include>
 		</control>
 	</controls>
 </window>

@@ -267,6 +267,8 @@ def build():
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
+	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
+	w('\t<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')

@@ -17,7 +17,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 
 		<!-- Show details (while not browsing episodes) -->

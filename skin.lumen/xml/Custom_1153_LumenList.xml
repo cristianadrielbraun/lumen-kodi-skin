@@ -6,7 +6,8 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 -->
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
-	<onload>ClearProperty(lumen.nav,home)</onload>  <!-- the info pages were left: their history goes (plugin.video.lumen lumen/nav.py) -->
+	<!-- a title's page opens: this list is one of Lumen's page history too, as the rows of a film's page lead to lists as well (plugin.video.lumen lumen/nav.py) -->
+	<onunload condition="[Window.Next(1154) | Window.Next(1150)] + !String.StartsWith(Window(Home).Property(lumen.nav.focus),119)">$VAR[L_Run]action=nav_push&amp;page=1153&amp;focus=1170&amp;pos=$INFO[Container(1170).CurrentItem])</onunload>
 	<!-- another list than the last one: from its first title, not from the place that one was left at -->
 	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query))">Control.SetFocus(1170,0,absolute)</onload>
 	<onload>SetProperty(lumen.list.shown,$ESCINFO[Window(Home).Property(lumen.list.query)],home)</onload>
@@ -44,7 +45,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 			<include condition="!Skin.HasSetting(lumen_lite)">L_ListCountBack</include>
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_ListTurns</include>
-		<control type="group">
+		<control type="group" id="1199">  <!-- L_NavBack's sink -->
 			<top>530</top>
 			<include content="L_PosterRow">
 				<param name="home" value="true" />

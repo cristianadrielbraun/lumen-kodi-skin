@@ -8,7 +8,10 @@ to for a font a window names but the set does not have), and skin timers (xbmc/g
 and later: a timer starts when its start condition becomes true, restarts while its reset condition holds and runs
 its onstop actions when its stop condition becomes true; Skin.TimerElapsedSecs reads it).
 """
-from build_dialogs import E, Comment, write
+import os
+import re
+
+from build_dialogs import E, OUT, Comment, write
 
 # --- Defaults.xml ----------------------------------------------------------------------------------------------------
 
@@ -152,7 +155,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *peek_timer(), *let_go_timers(), *warm_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *let_go_timers(), *warm_timer())
 
 
 def focus_timers():
@@ -168,7 +171,7 @@ def focus_timers():
 	rows = [(1154, 1181, first(1181, 'tmdb_id', 'movie.id'))]
 	rows += [(1154, row, first(row, 'owner', 'movie.id')) for row in (1191, 1193, 1195)]
 	rows += [(1155, 1192, ' + '.join(first(1192, a, b) for a, b in (('tmdb_id', 'show.id'), ('season', 'ep.season'), ('episode', 'ep.number')))),
-	         (1157, 1171, first(1171, 'owner', 'person.id'))]
+	         (1157, 1171, first(1171, 'owner', 'person.id')), (1153, 1170, first(1170, 'owner', 'list.query'))]
 	at = ' | '.join('[String.IsEqual(%s,%d) + Window.IsActive(%d) + %s + %s]' % (home % 'nav.focus', row, window, mine, has(row, 'nav.pos'))
 	                for window, row, mine in rows)
 	waits = [  # name, what for, the property that says so, when the list is there, the move
@@ -189,6 +192,22 @@ def focus_timers():
 	        Comment("Both, at once: started by Lumen's service when the list is there (lumen/nav.py settle)"),
 	        E('timer', E('name', 'lumen_cursor'), E('description', 'Puts the cursor on the card that waits for it, if its list is there'),
 	          *(E('onstart', action, condition=ready(prop, there)) for _, _, prop, there, focus in waits for action in (focus, done(prop))))]
+
+
+MOVIE_FIELDS = next(re.findall(r"'(\w+)'", m.group(1)) for m in re.finditer(r"'movie': \((.*?)\)", open(os.path.join(OUT, '../../plugin.video.lumen/resources/lib/lumen/nav.py')).read(), re.S))
+WAS = 'title', 'logo', 'translated', 'plot', 'tagline', 'director', 'writer', 'fanart'  # what the way back draws of the page left (tools/build_info_moves.py was())
+
+
+def turn_timer():
+	"""Back from a film to the film whose rows it was opened from: the same page, Custom_1154. The service puts what the page had in lumen.next.*
+	(plugin.video.lumen lumen/nav.py), and this takes it over and opens the page again (Custom_1149), all of it between two pictures."""
+	home = 'Window(Home).Property(lumen.%s)'
+	take = lambda to, of: E('onstart', 'SetProperty(lumen.%s,$ESCINFO[%s],home)' % (to, home % of))
+	return [Comment("Back from a film to the film whose rows it was opened from: the page takes its texts and opens again, between two pictures (Custom_1149, lumen/nav.py)"),
+	        E('timer', E('name', 'lumen_turn'), E('description', "The film's page becomes the one of the film before"),
+	          E('onstart', 'SetProperty(lumen.was.facts,$ESCVAR[L_TripFacts],home)'), *[take('was.' + f, 'movie.' + f) for f in WAS],
+	          *[take('movie.' + f, 'next.' + f) for f in MOVIE_FIELDS], *[take('nav.' + f, 'next.at.' + f) for f in ('pos', 'focus')],
+	          E('onstart', 'ReplaceWindow(1149)'), E('onstart', 'ReplaceWindow(1154)'))]
 
 
 def peek_timer():
