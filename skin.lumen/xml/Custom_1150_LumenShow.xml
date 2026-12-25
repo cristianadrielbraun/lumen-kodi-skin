@@ -9,12 +9,16 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 	<defaultcontrol always="true">1160</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<include>L_PageFade</include>
+	<!-- from Home and back: tools/build_info_moves.py -->
+	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeaves</include>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 
 		<!-- Show details (while not browsing episodes) -->
 		<control type="group">
@@ -28,6 +32,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<height>220</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLogo</include>
 				<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
 			</control>
 			<control type="textbox">
@@ -45,6 +50,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<height>180</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.show.logo)]</texture>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLogo</include>
 				<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
 			</control>
 			<control type="textbox">
@@ -67,6 +73,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			</control>
 			<control type="label">
 				<top>332</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShMeta</include>
 				<width>1700</width>
 				<height>36</height>
 				<font>L_Meta</font>
@@ -77,6 +84,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			     With it, the plot moves down and keeps 2 lines, clear of the buttons -->
 			<control type="label">
 				<top>372</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLate</include>
 				<width>1700</width>
 				<height>36</height>
 				<font>L_Meta</font>
@@ -85,8 +93,11 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.air_head))</visible>
 				<include>L_FadeVisible</include>
 			</control>
-			<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
-			<include content="L_PlotText"><param name="top" value="418" /><param name="lines" value="62" /><param name="height" value="69" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="!String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlot</include>
+				<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+				<include content="L_PlotText"><param name="top" value="418" /><param name="lines" value="62" /><param name="height" value="69" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="!String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+			</control>
 		</control>
 
 		<!-- Episode details (while browsing episodes) -->
@@ -138,6 +149,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<itemgap>16</itemgap>
 				<onup>noop</onup>
 				<control type="button" id="1160">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlay</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -156,6 +168,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<control type="button" id="1161">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -173,6 +186,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1158">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton2</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -189,7 +203,10 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				</control>
 			</control>
 
-			<include content="L_SkelSeasons"><param name="left" value="20" /><param name="top" value="604" /><param name="visible" value="!$EXP[L_ShowLoaded]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLower</include>
+				<include content="L_SkelSeasons"><param name="left" value="20" /><param name="top" value="604" /><param name="visible" value="!$EXP[L_ShowLoaded]" /></include>
+			</control>
 			<!-- Seasons -->
 			<!-- Season data from the plugin. Draws nothing: the buttons below read it (Kodi list items are fixed-width,
 			     buttons can size themselves to their label). -->
@@ -207,6 +224,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<control type="label">
 				<left>44</left>
 				<top>584</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLate</include>
 				<width>1500</width>
 				<height>28</height>
 				<font>L_Small</font>
@@ -218,6 +236,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<control type="label">
 				<left>44</left>
 				<top>584</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLate</include>
 				<width>1500</width>
 				<height>28</height>
 				<font>L_Small</font>
@@ -230,6 +249,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			     season (see tools/build_season_row.py); the plugin sets lumen.show.season (selected) and
 			     lumen.show.season_btn (button to focus). -->
 			<control type="grouplist" id="1170">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ShLower</include>
 				<left>40</left>
 				<top>624</top>
 				<width>1840</width>
@@ -2284,9 +2304,13 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<!-- end of season buttons -->
 			</control>
 
-			<include content="L_SkelEpisodes"><param name="left" value="20" /><param name="top" value="690" /><param name="visible" value="!$EXP[L_EpisodesLoaded] + ![$EXP[L_ShowLoaded] + !Integer.IsGreater(Container(1151).NumItems,0)]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include>
+				<include content="L_SkelEpisodes"><param name="left" value="20" /><param name="top" value="690" /><param name="visible" value="!$EXP[L_EpisodesLoaded] + ![$EXP[L_ShowLoaded] + !Integer.IsGreater(Container(1151).NumItems,0)]" /></include>
+			</control>
 			<!-- Episodes of the selected season -->
 			<control type="list" id="1152">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include>
 				<include content="L_NavBack"><param name="sink" value="1169" /></include>
 				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_EpisodesLoaded]" /></include>
 				<left>20</left>
@@ -2346,8 +2370,12 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				</focusedlayout>
 				<content target="videos">$VAR[L_EpisodesPath]</content>
 			</control>
-			<include content="L_GlideWide"><param name="top" value="710" /><param name="shown" value="Control.HasFocus(1152) + String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.show.season))" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include>
+				<include content="L_GlideWide"><param name="top" value="710" /><param name="shown" value="Control.HasFocus(1152) + String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.show.season))" /></include>
+			</control>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ShTrip</include>
 		</control>
 	</controls>
 </window>

@@ -106,6 +106,7 @@ Several skin files are generated. Edit the generator, then run it:
 | `Defaults.xml`, `Font.xml`, `Timers.xml` | `tools/build_foundation.py` |
 | The dialogs (`Dialog*.xml`, `FileBrowser.xml`, `Pointer.xml`...) and `Includes_LumenCore.xml`, `Includes_LumenDialogs.xml` | `tools/build_dialogs.py` |
 | Kodi's settings and add-on windows (`Settings*.xml`, `AddonBrowser.xml`...) and `Includes_LumenPages.xml` | `tools/build_pages.py` |
+| `Includes_LumenTrip.xml`, the movement between Home and the pages of films and shows. Run it after a change to Home's rows, its top bar, the cards or those pages | `tools/build_info_moves.py` |
 | The player windows (`VideoOSD.xml`, `VideoFullScreen.xml`, `PlayerControls.xml`...) | `tools/build_player.py` |
 | The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |
 | Music, pictures, live TV and games (`MyMusicNav.xml`, `MyPVR*.xml`, `MusicOSD.xml`...) and `Includes_LumenLibrary.xml` | `tools/build_library.py` |

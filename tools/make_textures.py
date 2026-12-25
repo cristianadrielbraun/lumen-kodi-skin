@@ -765,6 +765,7 @@ def generate(shape):
 	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
+	save(gradient(400, 16, True, [(0, 255), (1, 0)]), 'grad_left.png')  # a full backdrop's edge, on its way from Home
 	save(shade_base(), 'shade_base.png')  # Home and Lumen's pages: lumen_page with the darkening in
 	save(glow_page(), 'glow_page.png')  # the settings, the library and the TV's pages
 	save(glow_light(), 'glow_light.png')  # the settings' pages, but in Lite

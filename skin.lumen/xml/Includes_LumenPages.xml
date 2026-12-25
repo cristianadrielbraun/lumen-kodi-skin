@@ -13267,7 +13267,7 @@
 		</control>
 	</include>
 	<include name="L_HomeOpens">
-		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]">
+		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.info.opens))">
 			<effect type="fade" start="40" end="100" time="200" />
 		</animation>
 	</include>

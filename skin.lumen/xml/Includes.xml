@@ -5,6 +5,7 @@
 	<include file="Includes_LumenCore.xml" />
 	<include file="Includes_LumenDialogs.xml" />
 	<include file="Includes_LumenPages.xml" />
+	<include file="Includes_LumenTrip.xml" />
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenSrcPills.xml" />
 	<include file="Includes_LumenSlots.xml" />

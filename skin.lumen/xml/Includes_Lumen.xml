@@ -385,18 +385,23 @@
 	     $PARAM[rest] (L_PlotText). Ids: 8901 the logo, 8903 the translated title; what is drawn asks them what they hold. -->
 	<include name="L_HeroText">
 		<param name="rest">$EXP[L_Rest]</param>
+		<param name="home">false</param>  <!-- on Home it comes back from an info page: tools/build_info_moves.py -->
 		<definition>
 			<control type="group">
 				<left>40</left>
 				<!-- Lumen settings > Translated title below (original titles on): the title in the metadata language under
 				     the logo; the logo gets 40 px less height so the lines below stay put. Read when the window loads -->
+				<control type="group">
+				<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackTitle</include>
 				<include content="L_HeroTitle" condition="![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)]">
-					<param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" />
+					<param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" />
 				</include>
 				<include content="L_HeroTitleTranslated" condition="Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)">
-					<param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" /><param name="translated" value="$PARAM[translated]" />
+					<param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" /><param name="translated" value="$PARAM[translated]" />
 				</include>
+				</control>
 				<control type="label">
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackMeta</include>
 					<top>330</top>
 					<width>1200</width>
 					<height>36</height>
@@ -404,7 +409,10 @@
 					<textcolor>CCFFFFFF</textcolor>
 					<label>$PARAM[meta]</label>
 				</control>
-				<include content="L_PlotText"><param name="top" value="374" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$PARAM[plot]" /><param name="scrolled" value="$PARAM[scrolled]" /><param name="rest" value="$PARAM[rest]" /></include>
+				<control type="group">
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackPlot</include>
+					<include content="L_PlotText"><param name="top" value="374" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$PARAM[plot]" /><param name="scrolled" value="$PARAM[scrolled]" /><param name="rest" value="$PARAM[rest]" /></include>
+				</control>
 			</control>
 		</definition>
 	</include>
@@ -454,12 +462,14 @@
 		</definition>
 	</include>
 	<include name="L_HeroTitle">
+		<param name="home">false</param>
 		<definition>
 			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="true" /></include>
-			<include content="L_HeroName"><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901))" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901))" /></include>
 		</definition>
 	</include>
 	<include name="L_HeroTitleTranslated">
+		<param name="home">false</param>
 		<definition>
 			<control type="label" id="8903">
 				<top>276</top>
@@ -471,8 +481,8 @@
 			</control>
 			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8903))" /></include>
 			<include content="L_HeroLogo"><param name="id" value="8902" /><param name="height" value="150" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="!String.IsEmpty(Control.GetLabel(8903))" /></include>
-			<include content="L_HeroName"><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + String.IsEmpty(Control.GetLabel(8903))" /></include>
-			<include content="L_HeroName"><param name="height" value="110" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + !String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="110" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + !String.IsEmpty(Control.GetLabel(8903))" /></include>
 		</definition>
 	</include>
 	<include name="L_HeroLogo">
@@ -489,6 +499,7 @@
 		</definition>
 	</include>
 	<include name="L_HeroName">
+		<param name="home">false</param>
 		<definition>
 			<control type="textbox">
 				<top>160</top>
@@ -499,6 +510,7 @@
 				<textcolor>FFFFFFFF</textcolor>
 				<label>$PARAM[name]</label>
 				<visible>$PARAM[visible]</visible>
+				<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackName</include>
 			</control>
 		</definition>
 	</include>
@@ -830,6 +842,7 @@
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
+		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
@@ -843,8 +856,10 @@
 					<font>L_Header</font>
 					<textcolor>E6FFFFFF</textcolor>
 					<label>$PARAM[title]</label>
+					<include content="L_RowTitleBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 				</control>
 				<control type="list" id="$PARAM[id]">
+					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 					<visible>![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>
@@ -873,6 +888,7 @@
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not worked on (tools/build_home.py) -->
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
+		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
@@ -886,6 +902,7 @@
 					<font>L_Header</font>
 					<textcolor>E6FFFFFF</textcolor>
 					<label>$PARAM[title]</label>
+					<include content="L_RowTitleBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 				</control>
 				<control type="label">
 					<left>40</left>
@@ -898,6 +915,7 @@
 					<visible>$PARAM[search] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
 				</control>
 				<control type="list" id="$PARAM[id]">
+					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 					<visible>![$PARAM[far]]</visible>
 					<left>20</left>
 					<top>40</top>

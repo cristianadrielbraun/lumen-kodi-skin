@@ -226,6 +226,15 @@ def param(name, value):
 	return '<param name="%s" value=%s />' % (name, quoteattr(value))
 
 
+def setup_panel():
+	"""What the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop."""
+	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in pages())
+	return ['\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible>' % escape(setup),
+	        '\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>',
+	        '\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>',
+	        '\t\t</control>']
+
+
 def build():
 	ps = pages()
 	x = []
@@ -253,18 +262,24 @@ def build():
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')
 	w('\t<onunload condition="Window.Next(settings)">SetProperty(lumen.settings.opens,1,home)</onunload>')
-	moves = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
-	w('\t' + moves('L_HomeOpens'))
+	# to a film's or a show's page and back (tools/build_info_moves.py)
+	w('\t<onload>ClearProperty(lumen.info.opens,home)</onload>')
+	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
+	w('\t' + inc('L_HomeLeaves'))
+	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
+	w('\t' + inc('L_HomeOpens'))
 	w('\t<controls>')
 	w('\t\t<control type="group">  <!-- the whole page -->')
+	w('\t\t%s' % inc('L_HomeOpensElse'))
 	w('\t\t<include content="L_Covered">%s</include>' % param('by', '$EXP[L_OverPage]'))
 	w('\t\t<control type="group">' + moves('L_HomePicture'))
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
-	w('\t\t<include content="L_Backdrop">%s</include>' % param('art', '$VAR[L_Hero_fanart]'))
+	w('\t\t' + inc('L_PageArt'))
+	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
 	w('\t\t</control>')
-	w('\t\t' + moves('L_SunkUnder'))
+	w('\t\t' + inc('L_SunkUnder'))
 
 	w('\t\t<!-- which file each row shows, and the rows\' titles (lumen/rowfiles.py); off the screen -->')
 	w('\t\t<control type="list" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><orientation>horizontal</orientation>'
@@ -289,13 +304,10 @@ def build():
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
 	w('\t\t\t<include content="L_HeroText">%s</include>' % ''.join(
-		[param(n, '$VAR[L_Hero_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]')]))
+		[param(n, '$VAR[L_Hero_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')]))
 	w('\t\t</control>')
-	# what the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop
-	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in ps)
-	w('\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible>' % escape(setup))
-	w('\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>')
-	w('\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>')
+	w('\t\t<control type="group">' + inc('L_HomeBarBack'))
+	x.extend(setup_panel())
 	w('\t\t</control>')
 	w('\t\t</control>')
 
@@ -318,7 +330,7 @@ def build():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')),
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'),
 			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
@@ -342,15 +354,19 @@ def build():
 
 	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
 	w('\t\t<!-- the ring -->')
+	w('\t\t<control type="group">' + inc('L_RingBack'))
 	wide = ' | '.join(on_rows([r]) if 'n' in r else '[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
 	                  for p in ps for r in p['rows'] if r['include'] == 'L_LandscapeRow')
 	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
 	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
 		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
 	w('\t\t</control>')
+	w('\t\t' + inc('L_CardsBack'))
+	w('\t\t</control>')
 
 	x.extend(lite_snap(top_bar(moves)))
-	w('\t\t' + moves('L_Sunk'))
+	w('\t\t' + inc('L_Sunk'))
+	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft'))
 	w('\t\t</control>')
 	w('\t</controls>')
 	w('</window>')

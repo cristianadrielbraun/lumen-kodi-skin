@@ -13,12 +13,16 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 	<defaultcontrol always="true">1180</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
-	<include>L_PageFade</include>
+	<!-- from Home and back: tools/build_info_moves.py -->
+	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeaves</include>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 		<!-- in the rows under the cast: the backdrop dimmed, so the rows read over it -->
 		<control type="image">
 			<width>1920</width>
@@ -40,6 +44,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<height>200</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.movie.logo)]</texture>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLogo</include>
 				<visible>![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
 			</control>
 			<control type="textbox">
@@ -49,6 +54,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.movie.title)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvName</include>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.logo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
 			</control>
 			<control type="image">
@@ -57,6 +63,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<height>160</height>
 				<aspectratio align="left" aligny="bottom">keep</aspectratio>
 				<texture background="true">$INFO[Window(Home).Property(lumen.movie.logo)]</texture>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLogo</include>
 				<visible>[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
 			</control>
 			<control type="textbox">
@@ -66,6 +73,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.movie.title)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvName</include>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.movie.logo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]</visible>
 			</control>
 			<control type="label">
@@ -75,12 +83,14 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<font>L_Header</font>
 				<textcolor>CCFFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.movie.translated)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvName</include>
 				<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))</visible>
 			</control>
 			<!-- Year • genres • runtime • age rating • scores (IMDb, Rotten Tomatoes, Metacritic; else TMDb) -->
 			<!-- Details line, then a "Watched" tag when POV has it as watched -->
 			<control type="grouplist">
 				<top>290</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvMeta</include>
 				<width>1700</width>
 				<height>36</height>
 				<orientation>horizontal</orientation>
@@ -117,15 +127,23 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<font>L_Meta</font>
 				<textcolor>99FFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.movie.tagline),[I],[/I]]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
 				<visible>$EXP[L_MovieLoaded]</visible>
 				<include>L_FadeVisible</include>
 			</control>
-			<include content="L_PlotText"><param name="top" value="378" /><param name="lines" value="124" /><param name="height" value="135" /><param name="plot" value="$INFO[Window(Home).Property(lumen.movie.plot)]" /><param name="scrolled" value="$VAR[L_MoviePlotScrolled]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="340" /><param name="width" value="420" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
-			<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvPlot</include>
+				<include content="L_PlotText"><param name="top" value="378" /><param name="lines" value="124" /><param name="height" value="135" /><param name="plot" value="$INFO[Window(Home).Property(lumen.movie.plot)]" /><param name="scrolled" value="$VAR[L_MoviePlotScrolled]" /></include>
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="340" /><param name="width" value="420" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
+				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="528" /><param name="width" value="640" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
+			</control>
 			<!-- Credits -->
 			<control type="label">
 				<top>522</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
 				<width>1300</width>
 				<height>36</height>
 				<font>L_Meta</font>
@@ -150,6 +168,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<itemgap>20</itemgap>
 				<ondown>1181</ondown>
 				<control type="button" id="1180">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvPlay</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -168,6 +187,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				</control>
 				<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 				<control type="button" id="1187">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton1</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -184,6 +204,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
 				</control>
 				<control type="button" id="1182">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton2</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -199,6 +220,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1188">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton3</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -213,6 +235,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<onclick>$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1183">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton4</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -229,6 +252,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<onclick condition="!$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1185">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton4</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -244,6 +268,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
 				</control>
 				<control type="button" id="1186">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton4</include>
 					<include content="L_NavBack"><param name="sink" value="1199" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -265,6 +290,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="label">
 				<left>44</left>
 				<top>658</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
 				<width>1500</width>
 				<height>28</height>
 				<font>L_Small</font>
@@ -277,6 +303,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="label">
 				<left>44</left>
 				<top>662</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
 				<width>1500</width>
 				<height>28</height>
 				<font>L_Small</font>
@@ -288,6 +315,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="label">
 				<left>44</left>
 				<top>662</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
 				<width>1500</width>
 				<height>28</height>
 				<font>L_Small</font>
@@ -299,6 +327,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="label">
 				<left>40</left>
 				<top>690</top>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include>
 				<width>600</width>
 				<height>40</height>
 				<font>L_Menu</font>
@@ -306,8 +335,12 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<label>$LOCALIZE[31829]</label>
 				<visible>!$EXP[L_MovieLoaded] | Integer.IsGreater(Container(1181).NumItems,0) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
 			</control>
-			<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include>
+				<include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_MovieLoaded]" /></include>
+			</control>
 			<control type="list" id="1181">
+			<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include>
 				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_MovieLoaded]" /></include>
 				<left>20</left>
 				<top>716</top>
@@ -357,6 +390,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 		</control>
 		<!-- the ring of the rows under the cast: 180 is where the focused one's posters come to (L_MvScroll) -->
 		<include content="L_GlidePosters"><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_MvTrip</include>
 		</control>
 	</controls>
 </window>
