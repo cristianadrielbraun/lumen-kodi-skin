@@ -1831,6 +1831,9 @@ def card_menu():
 	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1150)')], tv))
 	entries.append(('$LOCALIZE[31882]', 'info', [(None, 'ActivateWindow(1155)')], ep))
 	entries.append(('$LOCALIZE[31830]', 'tv', [(None, 'ActivateWindow(1150)')], ep))
+	# a show in Kodi's library with episodes missing (lumen/browse.py)
+	entries.append((prop('lumen.show.missing'), 'tv', [(None, plugin % ('mine_missing&tmdb_id=' + prop('lumen.show.id')))],
+	                '%s + %s + !%s' % (tv, loaded, empty('lumen.show.missing'))))
 	# My List: the movie, or the show (an episode's too)
 	for inlist, cond, media, tmdb in (('lumen.movie.inlist', mv, 'movie', prop('lumen.movie.id')),
 	                                  ('lumen.show.inlist', '[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):

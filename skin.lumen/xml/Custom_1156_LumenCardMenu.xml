@@ -163,7 +163,7 @@
 						<top>18</top>
 						<width>40</width>
 						<height>40</height>
-						<visible>ListItem.IsSelected</visible>
+						<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
@@ -231,7 +231,7 @@
 							<top>18</top>
 							<width>40</width>
 							<height>40</height>
-							<visible>ListItem.IsSelected</visible>
+							<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
@@ -298,7 +298,7 @@
 								<top>18</top>
 								<width>40</width>
 								<height>40</height>
-								<visible>ListItem.IsSelected</visible>
+								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
@@ -353,7 +353,7 @@
 								<top>18</top>
 								<width>40</width>
 								<height>40</height>
-								<visible>ListItem.IsSelected</visible>
+								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
@@ -443,6 +443,13 @@
 						<onclick>Dialog.Close(1156,true)</onclick>
 						<onclick>ActivateWindow(1150)</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(lumen.show.missing)]</label>
+						<property name="lumen.icon">lumen/menu_tv.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=mine_missing&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.missing))</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[31883]</label>

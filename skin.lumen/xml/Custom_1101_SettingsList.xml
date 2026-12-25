@@ -132,7 +132,7 @@
 						<top>20</top>
 						<width>40</width>
 						<height>40</height>
-						<visible>ListItem.IsSelected</visible>
+						<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
@@ -229,7 +229,7 @@
 							<top>20</top>
 							<width>40</width>
 							<height>40</height>
-							<visible>ListItem.IsSelected</visible>
+							<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 							<control type="image">
 								<left>0</left>
 								<top>0</top>
@@ -325,7 +325,7 @@
 								<top>20</top>
 								<width>40</width>
 								<height>40</height>
-								<visible>ListItem.IsSelected</visible>
+								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
@@ -409,7 +409,7 @@
 								<top>20</top>
 								<width>40</width>
 								<height>40</height>
-								<visible>ListItem.IsSelected</visible>
+								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>

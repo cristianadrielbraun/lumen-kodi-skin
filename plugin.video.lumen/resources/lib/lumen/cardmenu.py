@@ -56,7 +56,8 @@ def state(params):
 			home.setProperty('lumen.ep.local', '1' if library.find('episode', tmdb_id, season, number) else '')
 		elif media == 'tv':
 			mylist.publish('tv', tmdb_id)
-			from lumen import show
+			from lumen import browse, show
+			home.setProperty('lumen.show.missing', browse.lacks(tmdb_id))
 			up = show.next_up(PROFILE, tmdb_id)  # the show's details from TMDb, cached a day: a moment the first time
 			if up:
 				home.setProperty('lumen.show.next_own', up['own'])

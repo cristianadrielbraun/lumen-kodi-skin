@@ -66,9 +66,13 @@ To uninstall cleanly:
 
 What you have in Kodi's library plays from your disk. On a film's, a show's or an episode's page, on the cards and in Up Next, Play plays your file, and **Search online** looks for sources as usual.
 - **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. Lumen settings > Home > Library hides it, and has three looks for it, in Library view:
-  - **Tabs:** a wall of posters for movies, another for shows, and the downloads.
-  - **Rows:** new, not watched, movies, shows and downloads, one under the other, like Home's other pages.
+  - **Tabs:** walls of posters for movies, shows and collections, and the downloads.
+  - **Rows:** new, not watched, movies, shows, collections and downloads, one under the other, like Home's other pages.
   - **List:** the sections on the left, and the one you choose beside them.
+- **Letters:** a wall in A to Z order has its letters at the right edge. Go right from the last poster of a line: moving over the letters moves the wall, and Left or OK goes to the title. In order of year they are decades. The full lists of your library have them too, under the row.
+- **Filter:** only what you haven't watched, a genre, a decade, a rating on TMDb or a length, and any of them together. For shows, also those with missing episodes. The filter stays until Kodi closes.
+- **Collections:** the movies you have that belong together, when they are two or more. A collection opens with all its movies that have come out; yours have the drive.
+- **Missing episodes:** those of your shows that have aired and aren't in Kodi's library or among Lumen's downloads. They are in the Manage button and in a show's menu. Choose an episode to open its page, or download what is missing of a season. Shows whose files are numbered in another way than TMDb's are left out.
 - **The drive on a card:** you have that film or episode in Kodi's library.
 - **Rows for the home page:** New in Your Library, Not Watched in Your Library and Your Library, for films and for shows. Add them from Manage rows > Add a list > Your library. They need no MDBList account.
 - **Watched marks:** what you mark in Lumen is marked in Kodi's library too. Not Watched in Your Library also leaves out what Kodi has as watched.

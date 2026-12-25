@@ -2,17 +2,18 @@
 
 The tab has three looks, of which Lumen settings > Home > Library has the one to show (skin.lumen, tools/build_library_tab.py):
 walls of posters under tabs, rows like Home's, or a list of sections with a wall beside it. All of them take their cards from here:
-  action=mine        titles: media movie, tv or none (both); sort added (what came last first), title or year; only=unwatched;
-                     row=1: as many as a row of Home has, and See all
+  action=mine        titles: media movie, tv or none (both); sort added (what came last first), title or year; only=unwatched, and the
+                     other filters (browse.py); row=1: as many as a row of Home has, and See all
+  action=mine_sets, mine_set   the collections, and the movies of one (browse.py)
   action=mine_jobs   downloads: which=active (running, waiting and failed) or done
-  action=mine_order  a wall in another order (what=sort: the next one), or without what was watched, or with it again (what=only); its media as above
+  action=mine_order  a wall in another order; its media as above (what=only: without what was watched, or with it again: skins up to 0.27.0)
 and the rest from Home properties, publish():
   lumen.lib.tab            there is something in the tab: in Kodi's library, or downloads are on
-  lumen.lib.movies, .shows, .unwatched, .running, .done    how many there are, as it is written; empty for none
+  lumen.lib.movies, .shows, .unwatched, .running, .done, .sets, .gaps    how many there are, as it is written; empty for none
   lumen.lib.unknown        how many files Kodi couldn't identify, for the Manage button (identify.py, whose action is mine_manage)
-  lumen.lib.at             the wall that is open under the tabs: movies, tv or downloads
+  lumen.lib.at             the wall that is open under the tabs: movies, tv, sets or downloads
   lumen.lib.rev            changes when the lists have to load again (v in their addresses, and each card's rev: a wall that has these stays)
-  lumen.lib.only.<wall>    the wall is without what was watched, until Kodi closes; its order is a skin setting, lumen_library_sort_<wall>
+  lumen.lib.only.<wall>    as mine_order's only; a wall's order is a skin setting, lumen_library_sort_<wall>
   lumen.lib.empty          a wall lets go of its cards (order())
 What the downloads page says while something downloads is downloads.publish_page()'s.
 """
@@ -23,13 +24,14 @@ from urllib.parse import urlencode
 
 import xbmcgui
 
-from lumen import bar, cards, config, identify, library, paths
+from lumen import bar, browse, cards, config, identify, library, paths
 from lumen.lang import t
 
 SORTS = ('added', 'title', 'year')  # added: also when the skin's setting is empty
 WALLS = {'movie': (1411, 1451), 'tv': (1412, 1452), 'both': (1453,)}  # the skin's lists of each
+LIST = 11153, 1170  # the full-list page, and its list
 SOME = 20  # titles without any picture that TMDb is asked about while the user waits
-WHERE = (('movies', 'lumen.lib.movies'), ('tv', 'lumen.lib.shows'), ('downloads', 'lumen.dl.enabled'))  # lumen.lib.at, and what has to be there for it
+WHERE = (('movies', 'lumen.lib.movies'), ('tv', 'lumen.lib.shows'), ('sets', 'lumen.lib.sets'), ('downloads', 'lumen.dl.enabled'))  # lumen.lib.at, and what has to be there for it
 _lock, _said = threading.Lock(), {'sig': None}
 
 
@@ -64,13 +66,16 @@ def page(params):
 	"""action=mine: [Card]."""
 	from lumen import refresh
 	media, sort = params.get('media'), params.get('sort')
+	row, by = params.get('row'), browse.asked(params)
+	wall = None if row else (media or 'both') if 'v' in params else 'list'  # v: the tab's own walls have it
 	found = [title for kind in ((media,) if media else ('movie', 'tv')) for title in titles(kind)]
-	if params.get('only') == 'unwatched':
-		found = [title for title in found if not title.done]
+	short_of = browse.gaps() if media != 'movie' and (wall or 'gaps' in by) else {}
+	if row:  # the rows go by no more than this, which is known before their details are
+		found = [title for title in found if ('only' not in by or not title.done) and ('gaps' not in by or getattr(short_of.get(title.tmdb), 'missing', None))]
 	named = {'title': lambda title, item: library.alphabetical(item['label']), 'year': lambda title, item: (-int(item['meta'].get('year') or 0), item['label'])}.get(sort)
 	found.sort(key=lambda title: title.added, reverse=True)
 	limit = None
-	if params.get('row'):
+	if row:
 		from lumen.sources import LIST_LIMIT
 		limit = config.row_limit() or LIST_LIMIT
 	f = refresh.fetcher()
@@ -81,25 +86,39 @@ def page(params):
 	if missing:
 		fetched = dict(zip(missing, library.items(f, missing, SOME)))
 		items = [fetched.get(title, item) for title, item in zip(there, items)]
+	if wall:
+		every = [browse.facts(title, item['meta'], title.media == 'tv' and short_of.get(title.tmdb)) for title, item in zip(there, items)]
+		browse.remember(wall, every)
+		if wall == 'list':
+			_set('lumen.lib.said.list', browse.said(by))
+		if by:
+			some = [n for n, one in enumerate(every) if browse.fits(one, by)]
+			there, items = [there[n] for n in some], [items[n] for n in some]
 	if named:  # as they are called here, which Kodi may not know
 		pairs = sorted(zip(there, items), key=lambda pair: named(*pair))
 		there, items = [title for title, _ in pairs], [item for _, item in pairs]
+	letters = browse.publish_marks(wall, [(item['label'], int(item['meta'].get('year') or 0)) for item in items], sort) if wall else {}
 	if library.keeper:
 		library.keeper.look()
 	more, look, out = bool(limit) and len(items) > limit, cards.Look(), []
 	if limit and not look.lite:  # these have a page behind them, with the top bar's glass over it
 		bar.attach(items[:limit], os.path.join(paths.PROFILE, 'bar'), refresh.log, wait=False)
-	for title, item in list(zip(there, items))[:limit]:
+	for n, (title, item) in enumerate(list(zip(there, items))[:limit]):
 		card = cards.of(item, look, mine=True)
 		p = card.props
 		brief = p.get('year'), p.get('rating') and 'TMDb ' + p['rating'], p.get('mins') and t('%d min') % int(p['mins'])
-		p['facts'], p['brief'] = ('  •  '.join(filter(None, some)) for some in ((brief[0], p.get('genre'), *brief[1:]), brief))
+		lacks = browse.short(short_of.get(title.tmdb)) if title.media == 'tv' else ''
+		p['facts'], p['brief'] = ('  •  '.join(filter(None, some)) for some in ((brief[0], p.get('genre'), *brief[1:], lacks), (*brief[:2 if lacks else 3], lacks)))
 		p['rev'] = params.get('v') or ''
+		if n in letters:
+			p['jump'] = letters[n]
+		if lacks and 'gaps' in by:
+			p.update(badge=lacks, extra='1')
 		if title.done:
 			p.update(watched='1', extra='1')
 		out.append(card)
 	if more:
-		query = {k: v for k, v in params.items() if k in ('media', 'sort', 'only') and v}
+		query = {**{k: v for k, v in params.items() if k in ('media', 'sort') and v}, **by}
 		out.append(cards.of(cards.more(params.get('title') or 'Your library', cards.PLUGIN + urlencode(dict(query, action='mine'))), look))
 	return out
 
@@ -112,27 +131,45 @@ def jobs(params):
 	return downloads.job_cards(downloads._order(some)[:config.row_limit() if params.get('row') else None], whole=True)
 
 
-def order(params):
-	"""action=mine_order. Kodi keeps the cursor on its title when a list loads again, wherever that one is now, and at its number when that one is gone;
-	a wall in another order starts at its top. So the cursor goes to the first card, and the wall loses its cards before it gets the others."""
+def to_top(wall):
+	"""The cursor of a wall's list goes to its first card."""
 	import xbmc
-	wall = params.get('media') or 'both'
-	home, name = xbmcgui.Window(10000), 'lumen_library_sort_' + wall
-	for i in WALLS[wall]:
-		if xbmc.getCondVisibility('Control.IsVisible(%d)' % i):  # the look that shows has one of them
-			home.getControl(i).selectItem(0)
+	window = xbmcgui.Window(LIST[0] if wall == 'list' else 10000)  # a name for it: Kodi crashes when a control outlives its window's object
+	for i in LIST[1:] if wall == 'list' else WALLS[wall]:
+		if wall == 'list' or xbmc.getCondVisibility('Control.IsVisible(%d)' % i):  # the look that shows has one of them
+			window.getControl(i).selectItem(0)
+
+
+def afresh(wall, change):
+	"""change(): the wall has other cards from now on, or in another order. Kodi keeps the cursor on its title when a list loads again, wherever that
+	one is now, and at its number when that one is gone; a wall in another order starts at its top. So the cursor goes to the first card, and the
+	wall loses its cards before it gets the others."""
+	import xbmc
+	home = xbmcgui.Window(10000)
+	to_top(wall)
 	home.setProperty('lumen.lib.empty', wall)
 	try:
 		until = time.monotonic() + 1
 		while time.monotonic() < until and any(xbmc.getCondVisibility('Integer.IsGreater(Container(%d).NumItems,0)' % i) for i in WALLS[wall]):
 			time.sleep(0.02)
+		change()
+	finally:
+		home.clearProperty('lumen.lib.empty')
+
+
+def order(params):
+	"""action=mine_order."""
+	import xbmc
+	wall = params.get('media') or 'both'
+	home, name = xbmcgui.Window(10000), 'lumen_library_sort_' + wall
+
+	def change():
 		if params.get('what') == 'only':
 			home.setProperty('lumen.lib.only.' + wall, '' if home.getProperty('lumen.lib.only.' + wall) else 'unwatched')
 		else:
 			now = xbmc.getInfoLabel('Skin.String(%s)' % name)
 			xbmc.executebuiltin('Skin.SetString(%s,%s)' % (name, SORTS[(SORTS.index(now) + 1) % len(SORTS) if now in SORTS else 1]), True)
-	finally:
-		home.clearProperty('lumen.lib.empty')
+	afresh(wall, change)
 
 
 def there():
@@ -182,6 +219,8 @@ def publish(force=False):
 			_set('lumen.lib.movies', _number(len(movies)))
 			_set('lumen.lib.shows', _number(len(shows)))
 			_set('lumen.lib.unwatched', _number(sum(not title.done for title in movies + shows)))
+			_set('lumen.lib.sets', _number(len(browse.sagas(movies))))
+			_set('lumen.lib.gaps', _number(sum(bool(gap.missing) for gap in browse.gaps().values())))
 			_set('lumen.lib.done', _number(len(sig[1])))
 			_set('lumen.lib.unknown', _number(len(identify.waiting())))
 			_set('lumen.lib.rev', '%d' % (time.time() * 10))

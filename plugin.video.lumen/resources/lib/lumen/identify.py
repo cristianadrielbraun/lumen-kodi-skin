@@ -543,7 +543,7 @@ def _go_through(f):
 
 def manage(params):
 	"""action=mine_manage."""
-	from lumen import library, refresh
+	from lumen import browse, library, refresh
 	do = params.get('do')
 	if do in ('scan', 'add'):
 		return (scan if do == 'scan' else add_folder)()
@@ -559,6 +559,9 @@ def manage(params):
 		choices = [('identify', _row(t('%d to identify') % wait, t("What Kodi couldn't tell by itself"), 'DefaultVideo.png'))] if wait else []
 		choices += [('scan', _row(t('Look for new files'), t('Kodi goes through your folders'), 'DefaultAddonsUpdates.png')),
 		            ('add', _row(t('Add a folder'), t('On this device or on the network'), 'DefaultAddSource.png'))]
+		gaps = sum(bool(gap.missing) for gap in browse.gaps().values())
+		if gaps:
+			choices.append(('missing', _row(t('Missing episodes'), t('In 1 show') if gaps == 1 else t('In %d shows') % gaps, 'DefaultTVShows.png')))
 		if before:
 			choices.append(('again', _row(t('What you identified or left out'), t('%d files. Choose one to change it') % before, 'DefaultFile.png')))
 		at = dialog.select(t('Your library'), [row for _, row in choices], useDetails=True)
@@ -568,6 +571,10 @@ def manage(params):
 		if what in ('scan', 'add'):
 			(scan if what == 'scan' else add_folder)()
 			break
+		if what == 'missing':
+			if browse.missing({}):
+				break
+			continue
 		if _go_through(f) if what == 'identify' else _again():
 			library.adopt()
 			changed = True

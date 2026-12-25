@@ -379,13 +379,14 @@ def add_batch(data):
 		xbmc.log('[lumen] dl_add: season link check failed: %s' % data['probe_error'], xbmc.LOGWARNING)
 		dialog.ok(t('Can\'t download this source'), t('%s[CR]The link did not answer (%s).[CR]Try another source.') % (label, data['probe_error']))
 		return
-	jobs = index()
+	from lumen import library
+	jobs, own = index(), library.have()  # what Kodi's library has isn't downloaded again
 	new, here = [], 0
 	for job in data['jobs']:
 		job['id'] = job_id('episode', job['tmdb_id'], job['season'], job['episode'])
 		job['dest'] = destination(job, job.get('ext') or '.mkv')
 		old = jobs.get(job['id'])
-		if old and (old['status'] in ACTIVE or old['status'] == 'done'):
+		if old and (old['status'] in ACTIVE or old['status'] == 'done') or job['id'] in own:
 			here += 1
 			continue
 		new.append(job)
@@ -431,7 +432,7 @@ def season_jobs(tmdb_id, season):
 
 
 def season_label(tmdb_id, season, total):
-	"""('active' | 'done' | 'partial' | '', label) for the show page's season download button."""
+	"""('active' | 'done' | 'here' (some or all of it in Kodi's library) | 'partial' | '', label) for the show page's season download button."""
 	jobs = season_jobs(tmdb_id, season)
 	done = sum(1 for j in jobs if j['status'] == 'done')
 	active = [j for j in jobs if j['status'] in ACTIVE]
@@ -450,6 +451,11 @@ def season_label(tmdb_id, season, total):
 		return 'active', label
 	if total and done >= total:
 		return 'done', t('Season %d downloaded') % season
+	from lumen import library
+	prefix, had = 'episode:%s:%d:' % (tmdb_id, season), {j['id'] for j in jobs if j['status'] == 'done'}
+	done += sum(1 for i in library.have() if i.startswith(prefix) and i not in had)
+	if total and done >= total:
+		return 'here', t('You have all of season %d') % season
 	failed = ('  ·  ' + t('%d failed') % failed) if failed else ''
 	if done:
 		return 'partial', t('Download season %d  ·  %d of %d here') % (season, done, total) + failed
@@ -499,6 +505,9 @@ def season(params):
 			return
 		for j in done:
 			send('delete', id=j['id'])
+	elif state == 'here':
+		dialog.ok(t('You have all of season %d') % number, t("Its episodes are in Kodi's library."))
+		return
 	else:
 		return start({'media': 'season', 'tmdb_id': tmdb_id, 'season': number})
 	time.sleep(TICK_WAIT)

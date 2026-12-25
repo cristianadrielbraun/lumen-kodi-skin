@@ -684,8 +684,8 @@ def rows(list_id, width, row, kind):
 					two = 'String.IsEmpty(ListItem.Label2)' if full else '!String.IsEmpty(ListItem.Label2)'
 					out.append(label(28, 4, lw, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis('%s + %s' % (d, two))))
 			out.append(label(width - 268, 4, 240, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
-		# multi-select: a tick in a disc at the right end
-		out.append(control('group', *box(width - 68, 4 + (ph - 40) // 2, 40, 40), vis('ListItem.IsSelected'),
+		# multi-select: a tick in a disc at the right end. Not in a menu that only opens with the cursor where it was (lumen/browse.py), which Kodi marks too
+		out.append(control('group', *box(width - 68, 4 + (ph - 40) // 2, 40, 40), vis('ListItem.IsSelected + !ListItem.Property(lumen.menu)'),
 		                   image(0, 0, 40, 40, 'lumen/disc.png', 'lumen_focus_text' if on else 'lumen_text'),
 		                   image(0, 0, 40, 40, 'lumen/tick.png', 'lumen_text' if on else 'lumen_focus_text')))
 		return out

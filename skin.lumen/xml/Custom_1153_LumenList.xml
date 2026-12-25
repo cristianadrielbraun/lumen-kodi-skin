@@ -2,7 +2,8 @@
 <!--
 Lumen full-list page. Opened by the "See all" card at the end of a home row: the card's onclick stores the row's
 title and what to ask the add-on for (action=list, up to 200 titles) in Window(Home).Property(lumen.list.*).
-Same layout as the home rows: hero text and backdrop on top, one row of posters at the bottom. Ids: 1170 posters.
+Same layout as the home rows: hero text and backdrop on top, one row of posters at the bottom, and for what you have (Home's Library tab)
+its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the filter.
 -->
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
@@ -55,12 +56,14 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 				<param name="title" value="$INFO[Window(Home).Property(lumen.list.title)]" />
 				<param name="path" value="$VAR[L_ListPath]" />
 				<param name="shown" value="true" />
+				<param name="down" value="SetFocus($VAR[L_ListDown])" />  <!-- the letters and the filter of a list of what you have: tools/build_library_tab.py -->
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include>
 				<include content="L_GlidePosters"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
 			</control>
 		</control>
+		<include>L_ListTools</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include>
 		</control>
 	</controls>

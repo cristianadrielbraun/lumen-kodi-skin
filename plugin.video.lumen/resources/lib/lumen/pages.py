@@ -16,7 +16,7 @@ from lumen.lang import t
 
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.lumen/')
 CONTENT = {'movie': 'movies', 'tv': 'tvshows', 'episode': 'episodes'}
-FULL = 'list', 'discover', 'library', 'similar'  # what the full-list page asks for
+FULL = 'list', 'discover', 'library', 'similar', 'mine', 'mine_set'  # what the full-list page asks for
 SETTLE = 1.5  # seconds a page is left alone before its sources are looked for (the service: ahead.py)
 
 
@@ -39,6 +39,8 @@ def page(asked):
 		_failed(action, e)
 		made = Page()
 	_mark(action, params)
+	if action in FULL and 'v' not in params and 'row' not in params:
+		xbmcgui.Window(10000).setProperty('lumen.jump.list.of', asked if action in ('library', 'mine') else '')  # whose the letters are (browse.py)
 	if action in FULL and made.cards:
 		made.cards[0].props['owner'] = asked  # the full-list page hides the last list's cards until these are there (the skin's L_ListOther)
 	if action == 'movie_more':
@@ -69,8 +71,15 @@ def _page(action, params):
 	if action == 'discover':
 		return Page(_titles(discover_list(PROFILE, params)), content)
 	if action == 'library':  # what Kodi's library has (a row's See all)
-		from lumen import library
-		return Page(_titles(library.full(media, params.get('mode') or 'all'), mine=True), content)
+		from lumen import browse, library
+		every, mode = library.full(media, params.get('mode') or 'all'), params.get('mode') or 'all'
+		made, at = _titles(every, mine=True), browse.publish_marks('list', [(item['label'], 0) for item in every], 'title' if mode == 'all' else '')
+		for n, letter in at.items():
+			made[n].props['jump'] = letter
+		return Page(made, content)
+	if action in ('mine_sets', 'mine_set'):  # the collections of what you have, and the movies of one
+		from lumen import browse
+		return Page((browse.sets if action == 'mine_sets' else browse.set_)(params), 'movies')
 	if action in ('mine', 'mine_jobs'):  # Home's Library tab
 		from lumen import mine
 		return Page(mine.page(params) if action == 'mine' else mine.jobs(params), content if 'media' in params else 'videos')

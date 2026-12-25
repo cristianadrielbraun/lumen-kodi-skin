@@ -651,8 +651,8 @@ msgid "Library view"
 msgstr "Vista de la biblioteca"
 
 msgctxt "#31217"
-msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
-msgstr "Cómo muestra la pestaña Biblioteca de la barra de arriba lo que tienes, en la biblioteca de Kodi y en tus descargas. Pestañas: un mural de pósteres para las películas, otro para las series, y las descargas. Filas: una debajo de la otra, como en Inicio. Lista: las secciones a la izquierda y sus pósteres al lado. Kodi recarga el skin al cambiarla."
+msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
+msgstr "Cómo muestra la pestaña Biblioteca de la barra de arriba lo que tienes, en la biblioteca de Kodi y en tus descargas. Pestañas: murales de pósteres de las películas, las series y las sagas, y las descargas. Filas: una debajo de la otra, como en Inicio. Lista: las secciones a la izquierda y sus pósteres al lado. Kodi recarga el skin al cambiarla."
 
 msgctxt "#31218"
 msgid "List"
@@ -664,7 +664,7 @@ msgstr "Tu biblioteca"
 
 msgctxt "#31220"
 msgid "Newest first"
-msgstr "Lo más nuevo"
+msgstr "Recientes"
 
 msgctxt "#31221"
 msgid "A to Z"
@@ -729,6 +729,22 @@ msgstr "Carpetas y archivos"
 msgctxt "#31236"
 msgid "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify."
 msgstr "Añade carpetas, busca lo nuevo que hay en ellas, y di qué son los archivos que Kodi no pudo identificar."
+
+msgctxt "#31240"
+msgid "Collections"
+msgstr "Sagas"
+
+msgctxt "#31241"
+msgid "Filter"
+msgstr "Filtrar"
+
+msgctxt "#31242"
+msgid "Nothing here fits the filter."
+msgstr "Nada de aquí pasa el filtro."
+
+msgctxt "#31243"
+msgid "Missing episodes"
+msgstr "Episodios que faltan"
 
 msgctxt "#31800"
 msgid "Movies"

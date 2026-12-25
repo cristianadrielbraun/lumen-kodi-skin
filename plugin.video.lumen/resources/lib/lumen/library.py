@@ -36,14 +36,18 @@ TABLES = ('movie (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, a
           'show (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, poster TEXT, fanart TEXT)',
           'episode (id INTEGER PRIMARY KEY, show INTEGER, season INTEGER, number INTEGER, added TEXT, seen INTEGER, percent REAL)',
           'found (ids TEXT PRIMARY KEY, tmdb TEXT)',  # the TMDb id of a title that came with IMDb's or TVDB's only
-          'state (name TEXT PRIMARY KEY, value TEXT)')
-LAYOUT = 2  # of these tables; 1: without the pictures
+          'state (name TEXT PRIMARY KEY, value TEXT)',
+          # what TMDb says that the Library tab goes by (browse.py): a movie's collection; how many episodes of a show have aired
+          'fact (media TEXT, tmdb TEXT, collection INTEGER, aired TEXT, PRIMARY KEY (media, tmdb))',
+          'saga (id INTEGER PRIMARY KEY, lang TEXT, name TEXT, plot TEXT, poster TEXT, fanart TEXT, parts TEXT, at INTEGER)')  # the collections
+LAYOUT = 3  # of these tables; 1: without the pictures; 2: without fact and saga
 PAGE = 1000  # titles asked of Kodi at once
 WHOLE = 24 * 3600  # seconds after which the index is made anew, whatever Kodi said meanwhile
 SETTLE = 3  # seconds Keeper waits for more news: a scan, or a mark of a whole season, brings many
 SOME = 50  # more titles than this changed: the whole index is made anew
 FULL = 200  # titles of a full list TMDb is asked about while the user waits; the others show with what Kodi has until Keeper has them
 AHEAD = 40  # titles Keeper asks TMDb about at once
+DAILY = 24 * 3600  # seconds after which Keeper looks again what TMDb says about them: a show has new episodes
 REACHED = ('', 'file', 'special', 'smb', 'nfs', 'ftp', 'ftps', 'sftp', 'dav', 'davs')  # kinds of addresses that say whether a file is there
 
 
@@ -139,14 +143,13 @@ def _run(work):
 			con.execute('PRAGMA synchronous=OFF')  # Kodi has it all: after a power cut it is made anew
 			layout = con.execute('PRAGMA user_version').fetchone()[0]
 			if layout < LAYOUT:
-				if layout:
+				if layout == 1:
 					for table in ('movie', 'show'):
 						for column in ('poster', 'fanart'):
 							con.execute("ALTER TABLE %s ADD COLUMN %s TEXT DEFAULT ''" % (table, column))
 					con.execute("DELETE FROM state WHERE name = 'count'")  # Keeper.check makes it anew, with them
-				else:
-					for table in TABLES:
-						con.execute('CREATE TABLE IF NOT EXISTS ' + table)
+				for table in TABLES:
+					con.execute('CREATE TABLE IF NOT EXISTS ' + table)
 				con.execute('PRAGMA user_version = %d' % LAYOUT)
 				con.commit()
 			with con:
@@ -609,7 +612,8 @@ class Keeper:
 		self.lock, self.busy = threading.Lock(), False
 		self.whole, self.some = False, set()  # what changed
 		self.walk = False  # Kodi went through its folders: what did it leave out? (identify.py)
-		self.looked, self.missing = None, []  # look(): the library as it was then; the titles to fetch, None: to be found out
+		self.looked, self.missing = None, []  # look(): what there was then; the titles to fetch, None: to be found out
+		self.at = 0  # when that was
 
 	def told(self, method, data):
 		"""A notification of Kodi's library (servicemain.onNotification)."""
@@ -634,8 +638,10 @@ class Keeper:
 
 	def look(self):
 		"""A row of the library, or its tab, was made: every title's details are wanted on disk, for its full list to open at once."""
-		if self.looked != have():
-			self.looked, self.missing = have(), None
+		from lumen import downloads
+		now = have(), frozenset(job['id'] for job in downloads.status().get('jobs', []) if job['status'] == 'done')
+		if self.looked != now or time.time() - self.at > DAILY:
+			self.looked, self.missing, self.at = now, None, time.time()
 			self.change()
 
 	def change(self, whole=False, some=None):
@@ -696,25 +702,24 @@ class Keeper:
 		identify.finished()
 
 	def _fetch(self):
-		"""TMDb's details of a few of the titles that have none on disk."""
-		from lumen import refresh
+		"""TMDb's details of a few of the titles that have none on disk, or old ones where that matters; then what the Library tab goes by."""
+		from lumen import browse, mine, refresh
 		f = refresh.fetcher()
-		if self.missing is None:
-			self.missing = []
-			for media in ('movie', 'tv') if f.tmdb_token else ():
-				titles = known(media).values()
-				kept = _kept(f, titles)
-				self.missing += [(media, title.tmdb) for title in titles if (media, title.tmdb) not in kept]
+		first = self.missing is None
+		if first:
+			self.missing = browse.wanted(f)
 			if self.missing:
 				log('fetching the details of %d titles' % len(self.missing))
-			return
-		some, self.missing = self.missing[:AHEAD], self.missing[AHEAD:]
-		if not any(f.details_many(some)):
-			self.missing = []  # no connection
-		f.meta.save()
+				return
+		else:
+			some, self.missing = self.missing[:AHEAD], self.missing[AHEAD:]
+			if not browse.fetch(f, some):
+				self.missing = []  # no connection
+			f.meta.save()
 		if not self.missing:
-			from lumen import mine
-			mine.publish(force=True)  # the Library tab shows them
+			learned = browse.learn(f)
+			if learned or not first:
+				mine.publish(force=True)  # the Library tab shows them
 
 
 keeper = None  # the service's

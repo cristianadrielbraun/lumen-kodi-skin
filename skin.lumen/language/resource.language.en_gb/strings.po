@@ -678,7 +678,7 @@ msgid "Library view"
 msgstr ""
 
 msgctxt "#31217"
-msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
+msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it."
 msgstr ""
 
 msgctxt "#31218"
@@ -755,6 +755,22 @@ msgstr ""
 
 msgctxt "#31236"
 msgid "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify."
+msgstr ""
+
+msgctxt "#31240"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#31241"
+msgid "Filter"
+msgstr ""
+
+msgctxt "#31242"
+msgid "Nothing here fits the filter."
+msgstr ""
+
+msgctxt "#31243"
+msgid "Missing episodes"
 msgstr ""
 
 msgctxt "#31800"

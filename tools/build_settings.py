@@ -29,7 +29,7 @@ STRINGS = {
     'What the dice may pick for you.': 31060,
     'Show the Library tab': 31233, 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.': 31234, 'Folders and files': 31235, "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.": 31236, 'to identify': 31228,
     'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
-    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
+    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
     'Round, soft or square, for everything or for each part of the screen.': 31179,
     'Before you press Play: what Lumen looks for inside the files, and how far ahead.': 31062,
@@ -356,7 +356,7 @@ TABS = [
   (827, 'toggle', 'Show the Library tab', 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.', dict(name='lumen_no_library', invert=True)),
   (830, 'action', 'Folders and files', "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.",
      dict(onclick=PLUGIN % 'mine_manage', label2=[('!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))', '$INFO[Window(Home).Property(lumen.lib.unknown)] ' + loc('to identify'))])),
-  (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: a wall of posters for movies, another for shows, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
+  (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
      dict(name='lumen_library_view', values=['wall', 'shelves', 'columns'], default='wall', fmt=lambda v: loc({'wall': 'Tabs', 'shelves': 'Rows', 'columns': 'List'}[v]),
           also='ReloadSkin()')),  # Home reads it when it loads (tools/build_library_tab.py)
  ]),

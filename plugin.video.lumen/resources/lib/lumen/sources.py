@@ -523,6 +523,21 @@ def _pick_logo(images, original=None):
 	return _img(LOGO, en[0]['file_path']) if en else ''
 
 
+def _aired(d):
+	"""How many episodes each season of a show has, and how many of them have aired: {'seasons': {number: [all, aired]}, 'next': [season,
+	episode, date] of the next one}; None when TMDb's record doesn't say (search results)."""
+	if 'seasons' not in d:
+		return None
+	last, coming = d.get('last_episode_to_air') or {}, d.get('next_episode_to_air') or {}
+	on, until = last.get('season_number') or 0, last.get('episode_number') or 0
+	seasons = {}
+	for season in d['seasons'] or []:
+		number, every = season.get('season_number') or 0, season.get('episode_count') or 0
+		if number:  # not the specials
+			seasons[number] = [every, every if number < on else min(until, every) if number == on else 0]
+	return {'seasons': seasons, 'next': [coming.get('season_number') or 0, coming.get('episode_number') or 0, coming['air_date']] if coming.get('air_date') else None}
+
+
 def _meta(media, d):
 	movie = media == 'movie'
 	date = d.get('release_date' if movie else 'first_air_date') or ''
@@ -549,6 +564,7 @@ def _meta(media, d):
 		'fanart': _img(FANART, d.get('backdrop_path')),
 		'clearlogo': _pick_logo(d.get('images'), (d.get('original_language') or 'xx') if original else None),
 		'collection': (d.get('belongs_to_collection') or {}).get('id') if movie else None,
+		**({} if movie else {'aired': _aired(d)}),
 	}
 
 

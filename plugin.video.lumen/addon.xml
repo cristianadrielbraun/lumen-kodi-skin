@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.22.0" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.23.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.22.0: For skin 0.29.0: a page that you go back to asks for its details again only when it has to.
+		<news>0.23.0: For the Library tab of skin 0.30.0: letters, filters and collections. And missing episodes: Lumen knows which episodes of your shows have aired and you don't have, in the Manage button and in a show's menu. Choose one to open its page, or download what is missing of a season; downloading a season leaves out the episodes that you have in Kodi's library.
+0.22.0: For skin 0.29.0: a page that you go back to asks for its details again only when it has to.
 0.21.1: For skin 0.28.0: Back remembers the full lists too, with the title you were on, and a film's page opened from another film's rows gives way to that one without showing anything of it too soon.
 0.21.0: More for your own files. Films and episodes that Kodi couldn't identify are no longer lost: Lumen says how many there are, and you choose the right title from TMDb's list; from then on they play, resume and show like the others. You can add folders and look for new files from Lumen, which tells you what it found. And your files get subtitles online when they have none in your language, as streams do.
 0.20.1: For the full lists of skin 0.26.0: it tells the skin which list the cards are from, so that the ones of the list you opened before don't show while the next one loads.

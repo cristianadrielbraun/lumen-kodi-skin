@@ -528,7 +528,7 @@ ICON_FILES = {
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
 	                                         'search', 'stack', 'clock')},
 	# the sections of Home's Library tab, as a list (32)
-	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder')},
+	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder', 'stack')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
