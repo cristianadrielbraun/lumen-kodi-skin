@@ -49,7 +49,7 @@ def run(argv):
 	if params.get('action') in actions.ACTIONS:
 		actions.run(params)
 		return
-	page = pages.page(params)
+	page = pages.page(argv[2].lstrip('?'))
 	xbmcplugin.setContent(handle, page.content)
 	xbmcplugin.addDirectoryItems(handle, [listitem(c) for c in page.cards], len(page.cards))
 	xbmcplugin.endOfDirectory(handle, succeeded=True, cacheToDisc=False)

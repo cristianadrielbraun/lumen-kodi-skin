@@ -5,6 +5,7 @@ its title on the Home window.
 import json
 import os
 import time
+from urllib.parse import parse_qsl
 
 import xbmc
 import xbmcgui
@@ -15,6 +16,7 @@ from lumen.lang import t
 
 PROFILE = xbmcvfs.translatePath('special://profile/addon_data/plugin.video.lumen/')
 CONTENT = {'movie': 'movies', 'tv': 'tvshows', 'episode': 'episodes'}
+FULL = 'list', 'discover', 'library', 'similar'  # what the full-list page asks for
 SETTLE = 1.5  # seconds a page is left alone before its sources are looked for (the service: ahead.py)
 
 
@@ -26,8 +28,9 @@ class Page:
 		self.cards, self.content, self.gone, self.ahead = list(made), content, gone, ahead
 
 
-def page(params):
-	"""The page's list. One that can't be had is empty, and says why (_failed)."""
+def page(asked):
+	"""The page's list; asked: the call, as it came (action=...&...). One that can't be had is empty, and says why (_failed)."""
+	params = dict(parse_qsl(asked))
 	action = params.get('action', 'root')
 	fresh()
 	try:
@@ -36,6 +39,8 @@ def page(params):
 		_failed(action, e)
 		made = Page()
 	_mark(action, params)
+	if action in FULL and made.cards:
+		made.cards[0].props['owner'] = asked  # the full-list page hides the last list's cards until these are there (the skin's L_ListOther)
 	if action == 'movie_more':
 		# the row's call is done, even empty or failed: the skin stops keeping its place. Only once Kodi has the cards, or
 		# the row would close for a moment

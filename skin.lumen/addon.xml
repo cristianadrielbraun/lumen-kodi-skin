@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.25.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.26.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.20.0"/>
+		<import addon="plugin.video.lumen" version="0.20.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.25.1: Going up in the rows of Home no longer leaves the page blank, with the ring around nothing. It happened when a row above had no cards, or when Up was pressed quickly or held, and it could also throw you up to the top bar.
+		<news>0.26.0: Opening the full list of a row with See all, and going back to Home, is one movement. The row moves on until the card you chose is in first place, the rest of Home gets out of the way, and the posters of the list are dealt next to it as they load. Going back, the row returns to where you left it. The page of a film or a show opens from the full list, and from Surprise, as it does from the rows of Home: the light of the card, or of the button Open, flies to Play, and back again. And a full list no longer shows the posters of the one you opened before while it loads, nor opens one of its titles when you press OK too soon, and it starts at its first title. In Lite only this last part changes.
+0.25.1: Going up in the rows of Home no longer leaves the page blank, with the ring around nothing. It happened when a row above had no cards, or when Up was pressed quickly or held, and it could also throw you up to the top bar.
 0.25.0: A Library tab on Home, in place of Downloads, with everything you have: Kodi's library and what you downloaded with Lumen. Choose how it looks in Lumen's settings, Home, Library: Tabs, a wall of posters for movies, one for shows, and the downloads; Rows, like the other pages of Home; or List, the sections on the left and the one you choose beside them. Movies and episodes that you have in Kodi's library carry a small drive on their cards.
 0.24.0: Opening the page of a film or a show from its card on Home, and going back, is one movement. The card you choose comes a little closer while the others part to both sides, its light flies up and becomes the Play button, the picture grows into the page's, and the title and the plot slide into place. Going back, the light leaves the button, the person or the episode you were on and returns to the card, and the row closes in around it. In Lite nothing changes.
 0.23.0: Going to the settings from the gear menu, and back to Home, is one movement. Home moves up and away with the menu, the light of the row you chose gathers into a disc and drops into the drawing of the section, which lights up, and the posters are dealt one by one. Going back, the posters sink while Home comes down into place, and the light flies up to the gear, which turns as it lands. In Lite nothing changes.

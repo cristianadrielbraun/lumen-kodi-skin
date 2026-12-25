@@ -141,7 +141,7 @@ class Lane:
 				answer = self.answers[path] = _Answer()
 		if first:
 			try:
-				answer.page = pages.page(dict(parse_qsl(path.partition('?')[2])))
+				answer.page = pages.page(path.partition('&')[2])
 				answer.text = playlist(answer.page.cards).encode('utf-8')
 			except Exception as e:  # pages.page says what goes wrong itself: this is a bug
 				log('%s: %s' % (path.partition('&')[2], e), xbmc.LOGERROR)

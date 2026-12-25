@@ -7,20 +7,31 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 <window type="window" id="1153">
 	<defaultcontrol always="true">1170</defaultcontrol>
 	<onload>ClearProperty(lumen.nav,home)</onload>  <!-- the info pages were left: their history goes (plugin.video.lumen lumen/nav.py) -->
+	<!-- another list than the last one: from its first title, not from the place that one was left at -->
+	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query))">Control.SetFocus(1170,0,absolute)</onload>
+	<onload>SetProperty(lumen.list.shown,$ESCINFO[Window(Home).Property(lumen.list.query)],home)</onload>
 	<onload>Skin.TimerStart(lumen_let_go)</onload>  <!-- the OK that opened this page, still held, is not a long press on its first card -->
-	<include>L_PageFade</include>
+	<!-- from Home and the info pages, and back: tools/build_info_moves.py -->
+	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_ListLeaves</include>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_ListOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include content="L_Backdrop"><param name="art" value="$INFO[Container(1170).ListItem.Property(fanart)]" /></include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtLeft</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include>L_ListOwn</include><include content="L_Backdrop"><param name="art" value="$INFO[Container(1170).ListItem.Property(fanart)]" /></include></control>
+		<control type="group">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ListHero</include><include>L_ListOwn</include>
 		<include content="L_HeroText">
+			<param name="home" value="true" />
 			<param name="logo" value="$INFO[Container(1170).ListItem.Property(clearlogo)]" />
 			<param name="name" value="$VAR[L_ListName]" />
 			<param name="translated" value="$INFO[Container(1170).ListItem.Property(translated)]" />
-			<param name="meta" value="$INFO[Container(1170).ListItem.Property(label2),,  •  ]$INFO[Container(1170).ListItem.Property(genre),,  •  ]$INFO[Container(1170).ListItem.Property(rating),TMDb ,]$INFO[Container(1170).ListItem.Property(mins),  •  , $LOCALIZE[31810]]" />
+			<param name="meta" value="$VAR[L_ListMeta]" />
 			<param name="plot" value="$INFO[Container(1170).ListItem.Property(plot)]" /><param name="scrolled" value="$VAR[L_ListPlotScrolled]" />
 		</include>
+		</control>
 		<control type="label">
 			<left>40</left>
 			<top>40</top>
@@ -29,18 +40,27 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
 			<label>$INFO[Container(1170).NumItems,, $LOCALIZE[31833]]</label>
+			<visible>[Integer.IsGreater(Container(1170).NumItems,0) | !Container(1170).IsUpdating] + !$EXP[L_ListOther]</visible>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ListCountBack</include>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ListTurns</include>
 		<control type="group">
 			<top>530</top>
 			<include content="L_PosterRow">
+				<param name="home" value="true" />
+				<param name="list" value="true" />
+				<param name="only" value="!$EXP[L_ListOther] + " />  <!-- OK, the menu key and Info do nothing on the cards of the list before, which don't show -->
 				<param name="id" value="1170" />
 				<param name="title" value="$INFO[Window(Home).Property(lumen.list.title)]" />
 				<param name="path" value="$VAR[L_ListPath]" />
 				<param name="shown" value="true" />
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
-			<include content="L_GlidePosters"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include>
+				<include content="L_GlidePosters"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
+			</control>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include>
 		</control>
 	</controls>
 </window>

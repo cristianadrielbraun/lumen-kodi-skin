@@ -284,7 +284,7 @@ def build():
 	w('\t\t<control type="group">' + moves('L_HomePicture'))
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
-	w('\t\t' + inc('L_PageArt'))
+	w('\t\t' + inc('L_PageArt') + inc('L_ListArtBack'))
 	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
 	w('\t\t</control>')
@@ -312,6 +312,7 @@ def build():
 	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
+	w('\t\t\t' + inc('L_BackHero'))
 	w('\t\t\t<include content="L_HeroText">%s</include>' % ''.join(
 		[param(n, '$VAR[L_Hero_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')]))
 	w('\t\t</control>')
@@ -373,7 +374,7 @@ def build():
 	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
 		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
 	w('\t\t</control>')
-	w('\t\t' + inc('L_CardsBack'))
+	w('\t\t' + inc('L_CardsBack') + inc('L_RollBack'))
 	w('\t\t</control>')
 
 	x.extend(lite_snap(top_bar(moves)))
