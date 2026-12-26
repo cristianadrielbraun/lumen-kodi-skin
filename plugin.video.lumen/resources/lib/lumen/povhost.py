@@ -9,7 +9,9 @@ links and plays. Lumen steps in at a few names of POV's (HOOKS):
                   play_source: a search out of sight is over (ahead.py, Up Next): its list is kept, its top sources checked.
                   get_sources: Play takes the list such a search found, or waits for it.
   POVPlayer       check_bookmarks: a title Lumen switched sources of starts where it was, without POV's question.
-  ProgressMedia   update: the numbers for Lumen's search screen (progress_media.xml).
+  ProgressMedia   update: the numbers for Lumen's search screen (progress_media.xml). run: a question (where to resume).
+
+All of them also say how far it is to the curtain that is up meanwhile (curtain.py).
 
 If POV has changed so much that one of them is gone, or its code can't be loaded, POV plays the title itself (play()).
 
@@ -38,8 +40,9 @@ MODE = 'lumen.dl.mode'  # Home window property: '1' the source picked is downloa
 HOOKS = (('modules.sources', ('Sources', 'POVPlayer', 'DialogProgress', 'open_window')), ('windows.progress', ('ProgressMedia',)),
          ('modules.entry', ('routing',)))
 METHODS = (('modules.sources', 'Sources', ('get_sources', 'play_source', 'play_file')), ('modules.sources', 'POVPlayer', ('check_bookmarks',)),
-           ('windows.progress', 'ProgressMedia', ('update',)))
+           ('windows.progress', 'ProgressMedia', ('update', 'run')))
 QUALITIES = ('4K', '1080p', '720p', 'SD', 'Total')
+_picks = []  # POV picks the source by itself: what it writes of each one it tries is what is being opened
 _again = []  # Search all providers was chosen in the source list: the search under way is still for the MODE it was opened with
 
 
@@ -50,6 +53,11 @@ def log(msg, level=xbmc.LOGINFO):
 def url(**params):
 	"""The address that plays a title through here: POV's own parameters (mode=play_media, mediatype, tmdb_id, season, episode...)."""
 	return 'plugin://plugin.video.lumen/?' + urlencode(dict(params, action='pov'))
+
+
+def start(**params):
+	"""Play a title through here. Not PlayMedia: Kodi would wait for an answer that never comes, and stand still while this starts."""
+	xbmc.executebuiltin('RunPlugin(%s)' % url(**params))
 
 
 def pov_url(**params):
@@ -102,6 +110,7 @@ def load():
 
 
 def _hook(pov):
+	from lumen import curtain
 	sources, progress = pov['modules.sources'], pov['windows.progress']
 	if sources.Sources.__module__ == __name__:  # there already
 		return
@@ -114,6 +123,7 @@ def _hook(pov):
 			from lumen import sourcelist
 			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 			xbmc.executebuiltin('Dialog.Close(busydialog)')
+			curtain.of(kwargs['meta'])
 			chosen = sourcelist.run(kwargs['results'], kwargs['meta'], kwargs.get('prescrape'))
 		except Exception:
 			from traceback import format_exc
@@ -122,10 +132,14 @@ def _hook(pov):
 		_again[:] = [True] if chosen and chosen[0] == 'perform_full_search' else []
 		if not _again and not (chosen and chosen[0] == 'play'):  # closed: the next play is one again
 			home.clearProperty(MODE)
+			curtain.end()
 		return chosen
 
 	class Sources(sources.Sources):
 		def get_sources(self):
+			if not self.background:
+				curtain.of(self.meta)
+				curtain.step('search')
 			if not self.background and self.prescrape:
 				try:
 					from lumen import sourcelist
@@ -157,14 +171,22 @@ def _hook(pov):
 			mode = home.getProperty(MODE)
 			home.clearProperty(MODE)
 			if source is None or not mode:
+				_picks[:] = [True] if source is None else []
+				if _picks or curtain.now() != 'open':
+					curtain.step('open', head=t('Opening the source…'))
 				return super().play_file(results, source)
 			self.progress_dialog.kill()
+			curtain.end()
 			return (_season if mode == 'season' else _download)(source, self.meta)
 
 	class Player(sources.POVPlayer):
 		def check_bookmarks(self):
 			percent = _switched(self.meta)
 			return super().check_bookmarks() if percent is None else percent
+
+		def onAVStarted(self):
+			super().onAVStarted()
+			curtain.end_soon(curtain.up(), 1, True)  # the service does it at once (servicemain.py)
 
 	class ProgressMedia(progress.ProgressMedia):
 		def update(self, content='', percent=0):
@@ -173,6 +195,22 @@ def _hook(pov):
 				_progress(self, content, percent)
 			except RuntimeError:  # the window has closed
 				pass
+
+		def clearProperties(self):  # POV does it as the window begins to close: what they say would change while it can be seen
+			if not self.enable_buttons:
+				xbmc.sleep(150)
+			super().clearProperties()
+
+		def run(self):
+			if not self.enable_buttons:
+				return super().run()
+			curtain.step('ask')
+			try:
+				return super().run()
+			finally:
+				if self.selected is None:  # Back: nothing gets played
+					curtain.end()
+				curtain.step('open')
 
 	sources.open_window, sources.Sources, sources.POVPlayer, progress.ProgressMedia = open_window, Sources, Player, ProgressMedia
 
@@ -193,6 +231,9 @@ def _progress(window, content, percent):
 		names = ', '.join(n.strip().title().replace('_', ' ') for n in names.split(',') if n.strip())
 		status = '%s: %s' % (head.strip().capitalize(), names) if names else head.strip().capitalize()
 	window.setProperty('lumen.p.status', status)
+	if _picks and len(lines) == 3 and not counts:
+		from lumen import curtain
+		curtain.step('open', head=t('Opening the source…'), src=lines[1])
 	window.setProperty('lumen.p.percent', str(int(percent or 0)))
 
 
@@ -358,15 +399,42 @@ def relink(params):
 
 # --- the plugin call -----------------------------------------------------------------------------------------------
 
+def _over(whose, began):
+	"""POV is done with a title: the video has ended, or there was none. If its source didn't start, the service may be about to look for another
+	(servicemain.py failed), and then the curtain is its own."""
+	from lumen import curtain, releases
+	now = curtain.up()
+	if not now or whose and now != whose:
+		return
+	picked = releases.picked()
+	if picked and picked.get('t', 0) >= int(began):
+		curtain.end_soon(now, 1.5)
+		xbmc.sleep(1700)
+	else:
+		curtain.end(now)
+
+
 def play(params):
 	"""action=pov: what POV does with these parameters, with Lumen's hooks. In a plugin call of its own only."""
+	from lumen import curtain
 	params = {k: v for k, v in params.items() if k != 'action'}
 	try:
 		pov = load()
 	except Exception as e:
 		log('Lumen can\'t run it (%s): POV does it itself' % e, xbmc.LOGERROR)
+		if params.get('background') != 'true':
+			if curtain.cancelled():
+				return
+			curtain.end()  # nobody here hears how it goes on, nor whether it ends in nothing
 		xbmc.executebuiltin(('RunPlugin(%s)' if params.get('background') == 'true' else 'PlayMedia(%s)') % pov_url(**params))
 		return
-	pov['modules.entry'].routing(SimpleNamespace(argv=['plugin://%s/' % POV, '-1', '?' + urlencode(params)]))
+	if params.get('background') != 'true' and curtain.cancelled():  # while POV's code was loading
+		return
+	whose, began = curtain.up(), time.time()
+	try:
+		pov['modules.entry'].routing(SimpleNamespace(argv=['plugin://%s/' % POV, '-1', '?' + urlencode(params)]))
+	finally:
+		if params.get('background') != 'true':
+			_over(whose, began)
 	if _again:  # and that search found nothing
 		xbmcgui.Window(10000).clearProperty(MODE)

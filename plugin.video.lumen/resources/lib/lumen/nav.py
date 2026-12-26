@@ -38,7 +38,7 @@ FIELDS = {
 	         'air_text', 'eps_id', 'eps_season', 'dl_total', 'dl_state', 'dl_label', 'have'),
 	'ep': ('key', 'path', 'code', 'title', 'plot', 'verb', 'season', 'number', 'from_show', 'still', 'spoiler', 'plot_full', 'still_full', 'aired', 'runtime',
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'rev', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
-	       'subs_state', 'subs_label', 'local', 'file', 'versions', 'instead'),
+	       'subs_state', 'subs_label', 'local', 'file', 'versions', 'instead', 'at'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
 	'list': ('title', 'query'),
 }

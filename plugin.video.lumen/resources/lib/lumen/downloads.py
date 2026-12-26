@@ -17,7 +17,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config, paths, povhost
+from lumen import config, curtain, paths, povhost
 from lumen.lang import t
 from lumen.store import save
 
@@ -635,7 +635,7 @@ def start(params):
 	if not enabled():
 		xbmcgui.Dialog().notification('Lumen', t('Downloads need the Lumen download service') if not available() else
 		                              t('Downloads are off (Lumen settings > Downloads)'), xbmcgui.NOTIFICATION_WARNING, 4000)
-		return
+		return curtain.end()
 	media = params.get('media')
 	pov = {'mode': 'play_media', 'mediatype': 'episode' if media == 'season' else media, 'tmdb_id': params.get('tmdb_id'),
 	       'autoplay': 'false'}
@@ -644,7 +644,7 @@ def start(params):
 	elif media == 'season':  # the source list of its first episode: packs (season / complete series) show up there
 		pov.update(season=params.get('season'), episode=1)
 	xbmcgui.Window(10000).setProperty('lumen.dl.mode', 'season' if media == 'season' else '1')
-	xbmc.executebuiltin('PlayMedia(%s)' % povhost.url(**pov))
+	povhost.start(**pov)
 
 
 def search_online(job):
@@ -653,7 +653,7 @@ def search_online(job):
 	if job['media'] == 'episode':
 		pov.update(season=job['season'], episode=job['episode'])
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
-	xbmc.executebuiltin('PlayMedia(%s)' % povhost.url(**pov))
+	povhost.start(**pov)
 
 
 RESUME_FILE = os.path.join(STATE, 'resume.json')
@@ -723,7 +723,7 @@ def play(params):
 	job = index().get(params.get('id'))
 	if not job or job.get('status') != 'done':
 		xbmcgui.Dialog().notification('Lumen', t('Download not found'), xbmcgui.NOTIFICATION_WARNING, 2500)
-		return
+		return curtain.end()
 	from lumen import files
 	if files.instead(job):
 		from lumen import library
@@ -741,7 +741,7 @@ def play(params):
 		where = _clock(seconds) if seconds else '%d%%' % percent
 		choice = xbmcgui.Dialog().contextmenu([t('Resume from %s') % where, t('Play from the beginning')])
 		if choice < 0:
-			return
+			return curtain.end()
 		if choice == 1:
 			percent = 0
 	play_file(job, local_path(job), percent)

@@ -172,9 +172,11 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path))">ClearProperty(lumen.dl.mode,home)</onclick>
+					<include content="L_CurtainUp"><param name="of" value="show" /><param name="at" value="show" /><param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_own))" /><param name="step" value="file" /></include>
+					<include content="L_CurtainUp"><param name="of" value="show" /><param name="at" value="show" /><param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" /></include>
 					<!-- the episode is a file of yours (downloaded, or in Kodi's library): that one plays -->
-					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-					<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
+					<onclick condition="!$EXP[L_CurtainHolds] + !String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<include content="L_PlayPath"><param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" /><param name="path" value="Window(Home).Property(lumen.show.next_path)" /></include>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<control type="button" id="1161">
@@ -2337,6 +2339,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick>SetProperty(lumen.ep.local,$INFO[Container(1152).ListItem.Property(local)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.season,$INFO[Container(1152).ListItem.Property(season)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.number,$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
+				<onclick>SetProperty(lumen.ep.at,$INFO[Container(1152).ListItem.Property(place)],home)</onclick>  <!-- for the way back from the video (Custom_1166) -->
 				<onclick>SetProperty(lumen.ep.code,S$INFO[Container(1152).ListItem.Property(season)] · E$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.title,$ESCINFO[Container(1152).ListItem.Property(title)],home)</onclick>
 				<onclick>SetProperty(lumen.ep.plot,$ESCINFO[Container(1152).ListItem.Property(plot)],home)</onclick>
@@ -2347,7 +2350,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<onclick condition="!Container(1152).ListItem.Property(percent)">SetProperty(lumen.ep.verb,Play,home)</onclick>
 				<onclick>SetProperty(lumen.ep.key,$INFO[Container(1152).ListItem.Property(tmdb_id)]_$INFO[Container(1152).ListItem.Property(season)]_$INFO[Container(1152).ListItem.Property(episode)],home)</onclick>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpisode</include>
-				<onclick>ActivateWindow(1155)</onclick>
+				<onclick condition="!$EXP[L_CurtainHolds]">ActivateWindow(1155)</onclick>
 				<itemlayout width="428" height="310">
 					<control type="group">
 						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>

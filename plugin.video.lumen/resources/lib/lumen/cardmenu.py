@@ -22,6 +22,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+from lumen import curtain
 from lumen.lang import t
 from lumen.store import save
 
@@ -81,10 +82,17 @@ def has_own(media, tmdb_id, season=None, episode=None):
 	return 'library' if library.find(media, tmdb_id, season, episode) else ''
 
 
+def play_path(path):
+	"""As the skin's L_PlayPath does."""
+	xbmc.executebuiltin('%s("%s")' % ('RunPlugin' if path.endswith('action=pov') else 'PlayMedia', path))
+
+
 def play_own(media, tmdb_id, season=None, episode=None, start=''):
 	"""Play the file you have of a title, its download first; start='1': from the beginning, without asking. False when there is none."""
 	from lumen import downloads, library
 	where = has_own(media, tmdb_id, season, episode)
+	if where:
+		curtain.step('file')
 	if where == 'download':
 		downloads.play({'id': downloads.job_id(media, tmdb_id, season, episode), 'start': start})
 	elif where:
@@ -103,10 +111,10 @@ def play_show(params):
 		up = None
 	if not up:
 		xbmcgui.Dialog().notification('Lumen', t('No episode to play yet'), xbmcgui.NOTIFICATION_WARNING, 3000)
-		return
+		return curtain.end()
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
 	if not play_own('episode', tmdb_id, up['season'], up['episode']):
-		xbmc.executebuiltin('PlayMedia("%s")' % up['path'])
+		play_path(up['path'])
 
 
 def play_start(params):
@@ -122,7 +130,7 @@ def play_start(params):
 	# POV's patch starts the title at this percent without asking; buffering.resumed() forgets it once it plays
 	home.setProperty(buffering.RESUME, json.dumps({'key': fallback.title_key(meta), 'percent': 0, 'time': 0, 't': time.time()}))
 	path = params.get('path') or home.getProperty('lumen.movie.path' if meta['media'] == 'movie' else 'lumen.ep.path')
-	xbmc.executebuiltin('PlayMedia("%s")' % path)
+	play_path(path)
 
 
 # --- Remove from Continue Watching --------------------------------------------------------------------------------

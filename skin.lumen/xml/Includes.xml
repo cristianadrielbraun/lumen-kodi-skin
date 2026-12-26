@@ -12,6 +12,7 @@
 	<include file="Includes_LumenTripTabs.xml" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),shelves) + !String.IsEqual(Skin.String(lumen_library_view),columns)" />
 	<include file="Includes_LumenTripColumns.xml" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),columns)" />
 	<include file="Includes_Lumen.xml" />
+	<include file="Includes_LumenCurtain.xml" />
 	<include file="Includes_LumenSrcPills.xml" />
 	<include file="Includes_LumenSlots.xml" />
 	<include file="Includes_LumenLibraryTab.xml" />

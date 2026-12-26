@@ -7,7 +7,7 @@
 	</include>
 	<controls>
 		<control type="group">
-			<visible>!Player.Caching</visible>
+			<visible>!Player.Caching + [!$EXP[L_Curtain] | $EXP[L_CurtainList]]</visible>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>

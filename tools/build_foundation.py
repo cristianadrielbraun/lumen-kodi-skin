@@ -10,6 +10,7 @@ its onstop actions when its stop condition becomes true; Skin.TimerElapsedSecs r
 """
 import os
 import re
+import xml.etree.ElementTree as ET
 
 from build_dialogs import E, OUT, Comment, write
 
@@ -155,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer())
 
 
 def focus_timers():
@@ -242,6 +243,27 @@ def let_go_timers():
 	            E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1)' % name))
 	          for name, about in (('lumen_let_go', 'Counts the first second after a dialog has gone'),
 	                              ('lumen_to_video', 'Counts the first second after Home has gone while something plays'))]]
+
+
+def curtain_timer():
+	"""The curtain between a page and the video (Includes_LumenCurtain.xml) is taken away by who raised it. Should that ever not happen: after ten seconds
+	in which nothing else was open, neither Kodi's busy sign, which is there while it opens something, nor a search or a list."""
+	up, alone = '!String.IsEmpty(Window(Home).Property(lumen.curtain))', '!System.HasActiveModalDialog'
+	late = 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_curtain),10)'
+	back = next(e.text for e in ET.parse(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skin.lumen', 'xml', 'Includes_LumenCurtain.xml')).iter('expression') if e.get('name') == 'L_ComesBack')  # timers can't use expressions
+	off = 'String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)'
+	return [Comment('The picture between a page and the video goes if nothing comes of it (Includes_LumenCurtain.xml)'),
+	        E('timer', E('name', 'lumen_curtain'), E('description', 'Counts the seconds the curtain has been up with nothing over it'),
+	          E('start', '%s + %s' % (up, alone), reset='true'), E('reset', alone[1:]), E('stop', '%s | %s' % (late, up[1:])),
+	          E('onstop', 'SetProperty(lumen.curtain.over,1,home)', condition=late), E('onstop', 'ClearProperty(lumen.curtain,home)', condition=late)),
+	        Comment("The way back to an episode's page (Custom_1166) waits for the episodes of the page under it, but not for long"),
+	        E('timer', E('name', 'lumen_return'), E('description', "Counts the seconds the page under an episode's page has been loading"),
+	          E('start', back, reset='true'), E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2) | ![%s]' % back),
+	          E('onstop', 'ClearProperty(lumen.curtain.from,home)', condition='Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2)')),
+	        Comment('Back before a play has begun stops that one (plugin.video.lumen lumen/curtain.py cancelled), not one that comes later'),
+	        E('timer', E('name', 'lumen_cancelled'), E('description', 'Counts the seconds since Back was pressed on the curtain'),
+	          E('start', off, reset='true'), E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_cancelled),6) | !' + off),
+	          E('onstop', 'SetProperty(lumen.curtain.over,1,home)', condition=off))]
 
 
 def warm_timer():

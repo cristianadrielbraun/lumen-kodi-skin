@@ -9,6 +9,7 @@ Ids: 1190 Play, 1184 versions, 1193 watched toggle, 1191 Go to show (only when n
 the person page, Custom_1157).
 -->
 <window type="dialog" id="1155">
+	<zorder>0</zorder>  <!-- under what else is open, as the curtain between it and the video -->
 	<defaultcontrol always="true">1190</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
@@ -183,11 +184,14 @@ the person page, Custom_1157).
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-				<onclick>Dialog.Close(1155,true)</onclick>
+				<include content="L_CurtainUp"><param name="of" value="page" /><param name="at" value="ep" /><param name="when" value="[String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]]" /><param name="step" value="file" /></include>
+				<include content="L_CurtainUp"><param name="of" value="page" /><param name="at" value="ep" /><param name="when" value="![String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]]" /></include>
+				<onclick condition="Skin.HasSetting(lumen_lite)">Dialog.Close(1155,true)</onclick>
+				<onclick condition="!Skin.HasSetting(lumen_lite)">Dialog.Close(1155)</onclick>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)]&amp;percent=)</onclick>
 				<onclick condition="$EXP[L_EpLocal]">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+				<include content="L_PlayPath"><param name="when" value="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal]" /><param name="path" value="Window(Home).Property(lumen.ep.path)" /></include>
 			</control>
 			<!-- your files of it (lumen/files.py): which one plays, when there are several -->
 			<control type="button" id="1184">
@@ -203,7 +207,7 @@ the person page, Custom_1157).
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
-				<onclick>$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+				<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 			</control>
 			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
@@ -219,9 +223,11 @@ the person page, Custom_1157).
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
-				<onclick>Dialog.Close(1155,true)</onclick>
+				<include content="L_CurtainUp"><param name="of" value="page" /><param name="at" value="ep" /></include>
+				<onclick condition="Skin.HasSetting(lumen_lite)">Dialog.Close(1155,true)</onclick>
+				<onclick condition="!Skin.HasSetting(lumen_lite)">Dialog.Close(1155)</onclick>
 				<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-				<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+				<include content="L_PlayPath"><param name="path" value="Window(Home).Property(lumen.ep.path)" /></include>
 			</control>
 			<control type="button" id="1193">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton2</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1193" /></include>
@@ -251,7 +257,8 @@ the person page, Custom_1157).
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>$EXP[L_EpDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
 				<onclick condition="$EXP[L_EpDownloading]">$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
-				<onclick condition="!$EXP[L_EpDownloading]">$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+				<include content="L_CurtainUp"><param name="of" value="episode" /><param name="at" value="ep" /><param name="when" value="!$EXP[L_EpDownloading]" /></include>
+				<onclick condition="!$EXP[L_CurtainHolds] + !$EXP[L_EpDownloading]">$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 			</control>
 			<control type="button" id="1196">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1196" /></include>

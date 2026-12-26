@@ -982,7 +982,7 @@ def episode_moves():
 	again = lambda *effects: from_there(EP_AGAIN, *effects)
 	opens, close = effect('fade', '0', '100', '200'), effect('fade', '100', '0', '100')
 	comes = lambda *effects: from_there(EP_IN, *effects)
-	over = 'Window.IsActive(%d) + !%s' % (SHOW, FROM_EP)
+	over = 'Window.IsActive(%d) + !%s + !$EXP[L_Curtain]' % (SHOW, FROM_EP)
 	at_once, sinks = anim('WindowClose', effect('fade', '100', '0', '1'), condition=over), anim('WindowClose', effect('slide', '0,0', '0,40', '100', **OUT), condition=over)  # the show's page draws it from then on
 	row = 'Container(%d)' % EP_CAST
 	left = [E('onfocus', 'SetProperty(%s,1,home)' % OPENS), put('way', 'episode', None), put('hold', '$INFO[%s.ListItem.Property(person)]' % row, None), put('under', '$ESCINFO[Window(Home).Property(lumen.show.fanart)]', None),
@@ -993,7 +993,9 @@ def episode_moves():
 	then = next(i for i in LUMEN.iter('include') if i.get('name') == 'L_PersonOpen')
 	said = lambda text: text.replace('$PARAM[id]', str(EP_CAST)).replace('$PARAM[dialog]', 'true')
 	left += [E('onfocus', said(a.text), condition=said(a.get('condition'))) for a in then.iter('onclick')]
-	return [include('L_EpOpens', anim('WindowOpen', opens, condition='![%s | %s]' % (EP_AGAIN, EP_IN)), anim('WindowClose', close, condition='!' + FROM_EP)), include('L_EpLeaves', *left),
+	return [include('L_EpOpens', anim('WindowOpen', opens, condition='![%s | %s] + !Window.IsVisible(1165)' % (EP_AGAIN, EP_IN)), anim('WindowClose', close, condition='!%s + !$EXP[L_Curtain]' % FROM_EP),
+			anim('WindowClose', effect('fade', '100', '100', '250'), condition='$EXP[L_Curtain]')),  # Play: it stays until the curtain is there (Includes_LumenCurtain.xml)
+		include('L_EpLeaves', *left),
 		include('L_EpTop', again(effect('fade', '0', '100', '200', delay='60'), slides('0,-50', '0,0', 340), settled(340))),
 		include('L_EpButtons', again(effect('fade', '0', '100', '200', delay='100'), slides('0,50', '0,0', 280, 60), settled(340)), sinks),
 		include('L_EpLate', again(effect('fade', '0', '100', '200', delay='140')), comes(effect('fade', '0', '100', '200', delay='140'))),
@@ -1071,7 +1073,7 @@ def over_show(comes, at_once, sinks):
 		include('L_EpCastLeft', E('onback', 'SetProperty(%s%s,c$INFO[Container(%d).Position],home)' % (KEPT, EP_FROM, EP_CAST))),
 		include('L_EpLight', standing(EP_IN, GOING, at_once, control('group', *box(40, 588), *[from_there('%s + %s' % (EP_IN, at(p)), effect('slide', '%g,%g' % (AT_EPISODE(p)[0] - 40, AT_EPISODE(p)[1] - 588), '0,0', str(FLIGHT), **LIFTS)) for p in range(WIDE.stops)], *becomes(EP_IN, WIDE, EP_PLAY)))),
 		# the show's
-		include('L_ShEpisode', *[E('onclick', do) for do in ('SetProperty(%sstill,$ESCINFO[Container(1152).ListItem.Property(thumb)],home)' % KEPT, 'SetProperty(%sat,$INFO[Container(1152).Position],home)' % KEPT, 'SetProperty(%sway,in,home)' % KEPT, 'SetProperty(%s,1,home)' % EP_OPENS)]),
+		include('L_ShEpisode', *[E('onclick', do, condition='!$EXP[L_CurtainHolds]') for do in ('SetProperty(%sstill,$ESCINFO[Container(1152).ListItem.Property(thumb)],home)' % KEPT, 'SetProperty(%sat,$INFO[Container(1152).Position],home)' % KEPT, 'SetProperty(%sway,in,home)' % KEPT, 'SetProperty(%s,1,home)' % EP_OPENS)]),
 		include('L_ShArt', anim('Conditional', effect('fade', '100', '0', '260'), condition='%s + %s' % (UNDER, HAD_STILL))),
 		include('L_ShEpLogo', *covered((effect('fade', '100', '0', '60'),), (effect('zoom', large, '100', str(FLIGHT), center='0,220', **OUT), slides('0,%d' % LOGO_Y, '0,0')))),
 		include('L_ShEpName', *covered((effect('fade', '100', '0', '120'),), (effect('fade', '0', '100', '200', delay='60'),))),

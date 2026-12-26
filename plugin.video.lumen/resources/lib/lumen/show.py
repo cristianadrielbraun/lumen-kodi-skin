@@ -465,7 +465,7 @@ def episodes(profile, tmdb_id, season):
 			'mins': runtime, 'rating': '%.1f' % e['vote_average'] if e.get('vote_average') else '', 'thumb': still, 'fanart': still,
 			'watched': '1' if seen else '', 'percent': cards.percent(resume) or '', 'spoiler': '1' if hide else '',  # the skin says why there is no plot
 			'download': state, 'mark': state or ('local' if local else ''), 'subs_es': '1' if chip else '', 'subs_code': chip,
-			'local': '1' if local else ''}, {
+			'local': '1' if local else '', 'place': str(len(items))}, {
 			'mediatype': 'episode', 'meta': dict(media='tv', title='', status='', year=0, plot='' if hide else e.get('overview') or '', genres=[],
 			                                     premiered=air, rating=round(float(e.get('vote_average') or 0), 1), votes=int(e.get('vote_count') or 0),
 			                                     duration=runtime * 60, tmdb_id=''),

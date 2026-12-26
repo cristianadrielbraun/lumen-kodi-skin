@@ -122,7 +122,7 @@ def video_osd():
 	                    play_pause,
 	                    disc(614, 'osd_fwd10', E('onclick', 'Seek(10)'), vis(skip_shown)),
 	                    disc(615, 'osd_next', E('onclick', 'PlayerControl(Next)'), vis(next_shown)),
-	                    disc(616, 'osd_stop', E('onclick', 'PlayerControl(Stop)')),
+	                    disc(616, 'osd_stop', E('onclick', 'Dialog.Close(videoosd)'), E('onclick', 'ActivateWindow(1164)')),
 	                    record, id=610)
 	menu = lambda kind: [E('onclick', 'SetProperty(lumen.menu,%s,home)' % kind), E('onclick', 'ActivateWindow(1101)')]
 	extras = control('grouplist', *box(None, 960, 1100, 64, right=80), E('orientation', 'horizontal'), E('align', 'right'),

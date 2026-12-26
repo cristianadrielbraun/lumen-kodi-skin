@@ -6,11 +6,15 @@ POV uses the window for its scraping screen and for questions with two buttons (
 POV's ids: 2000 text, 5000 progress, 10 / 11 buttons. Its properties: tikiskins.source_progress.fanart / poster /
 clearlogo / title / year / buttons / true_button / false_button. Lumen's patch of update() (povpatch.py
 lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total and lumen.p.status.
+Over the curtain (Includes_LumenCurtain.xml), which has the picture, the title and what is being done, it is only the bar, the counts and
+the question. While a source opens it shows nothing: the curtain says so, or the question, which is another window over that one.
 -->
 <window>
 	<defaultcontrol>10</defaultcontrol>
 	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
+		<control type="group">  <!-- without the curtain -->
+		<visible>!$EXP[L_Curtain]</visible>
 		<include content="L_DimBackdrop"><param name="art" value="$INFO[Window.Property(tikiskins.source_progress.fanart)]" /></include>
 
 		<!-- title: the logo, or the name as text -->
@@ -51,13 +55,18 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<textcolor>BFFFFFFF</textcolor>
 			<label>$INFO[System.Time]</label>
 		</control>
+		</control>
 
+		<control type="group">  <!-- over the curtain its left edge is the page's -->
+		<animation effect="slide" start="0,0" end="-70,0" time="0" condition="$EXP[L_Curtain]">Conditional</animation>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ProgressComes</include>
 		<!-- searching -->
 		<control type="group">
 			<left>110</left>
 			<top>470</top>
-			<visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+			<visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true) + !$EXP[L_CurtainSays]</visible>
 			<control type="image">
+				<visible>!$EXP[L_Curtain]</visible>
 				<top>2</top>
 				<width>52</width>
 				<height>52</height>
@@ -72,6 +81,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 				<font>L_Header</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<label>$LOCALIZE[31834]</label>
+				<visible>!$EXP[L_Curtain]</visible>
 			</control>
 			<control type="progress" id="5000">
 				<top>90</top>
@@ -113,7 +123,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<height>150</height>
 			<font>L_Plot</font>
 			<textcolor>D9FFFFFF</textcolor>
-			<visible>!String.IsEqual(Window.Property(lumen.p.scraping),1) | String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+			<visible>[!String.IsEqual(Window.Property(lumen.p.scraping),1) + !$EXP[L_CurtainSays]] | String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
 			<animation effect="slide" start="0,0" end="0,-142" time="1" condition="String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)">Conditional</animation>
 		</control>
 		<!-- a question with two buttons (resume or start over ...) -->
@@ -139,6 +149,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 				</control>
 			</control>
 		</control>
+		</control>
 
 		<control type="label">
 			<left>110</left>
@@ -148,7 +159,7 @@ lumen_progress) adds lumen.p.scraping, lumen.p.4k / 1080p / 720p / sd / total an
 			<font>L_Small</font>
 			<textcolor>66FFFFFF</textcolor>
 			<label>$LOCALIZE[31836]</label>
-			<visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+			<visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true) + !$EXP[L_Curtain]</visible>
 		</control>
 	</controls>
 </window>

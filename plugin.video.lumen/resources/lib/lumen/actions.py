@@ -159,10 +159,14 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'mdblist_quota': lambda p: _m('refresh').check_quota(p.get('force') == '1'),
 }
 
+PLAYS = ('pov', 'dl_start', 'dl_play', 'lib_play', 'play_show', 'play_start')  # Back can come before they do
+
 
 def run(params, later=None):
 	"""Do an action. later: who runs what it leaves for afterwards (the service, in a thread of its own); else it runs here."""
 	fresh()
+	if params['action'] in PLAYS and params.get('background') != 'true' and _m('curtain').cancelled():
+		return
 	left = ACTIONS[params['action']](params)
 	if callable(left):
 		(later or (lambda f: f()))(left)

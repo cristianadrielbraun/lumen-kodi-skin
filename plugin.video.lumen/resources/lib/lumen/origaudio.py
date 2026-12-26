@@ -13,7 +13,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config
+from lumen import config, curtain
 from lumen.lang import t
 
 WAIT_FOR_FREE = 90  # seconds after the start to find a moment with nothing else on the video
@@ -85,4 +85,4 @@ def _warn(player, url, play, source, missing):
 	if choice == 'skip':
 		buffering.switch(player, play, source, why={'want': missing['want'], 'heard': missing['heard']})
 	elif choice == 'stop':
-		player.stop()
+		curtain.stop(player)

@@ -2,8 +2,10 @@
 <!--
 Lumen's source list (plugin.video.lumen lumen/sourcelist.py), opened by POV in place of its own results window.
 Window properties: src.fanart / show / title / se (the header's line) / meta / mode, src.chip.<id> (chip label, empty =
-hidden), src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, src.empty; while Play tries
-sources: src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
+hidden), src.filter (selected chip id), src.cached_only, src.has_uncached, src.dl_mode, src.empty; src.wait, until its rows are
+there; while Play tries sources: src.start (set), src.start.head / src.start.src / src.start.note / src.start.count.
+It is over the curtain (Includes_LumenCurtain.xml), which has the picture and says what is being opened. Its parts come from the right, one after
+the other, and leave to the left when a source is opened, to the right on Back (L_SrcComes, L_SrcGoes).
 Row properties (Container(3100).ListItem.Property): tile_q, tile_sub, l1, l2 (the release name), size, prov (the release
 group), cached, section, fname, f_size / f_from / f_video / f_audio / f_found / f_status; the pills
 (Includes_LumenSrcPills.xml); the panel's lower part: in_one (nothing to look inside: in_head, in_text) or in_two, with
@@ -17,8 +19,15 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 	<include content="L_WinFade"><param name="open" value="220" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
 		<!-- backdrop: the title's fanart, darkened -->
-		<include content="L_DimBackdrop"><param name="art" value="$INFO[Window.Property(src.fanart)]" /></include>
+		<control type="group">
+			<visible>!$EXP[L_Curtain]</visible>
+			<include content="L_DimBackdrop"><param name="art" value="$INFO[Window.Property(src.fanart)]" /></include>
+		</control>
 
+		<control type="group">  <!-- all of the list -->
+		<include condition="!Skin.HasSetting(lumen_lite)">L_SrcGoes</include>
+		<control type="group">
+		<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)"><param name="late" value="0" /><param name="whole" value="340" /></include>
 		<!-- header, one line: the show (dim), the episode, "Season 4, Episode 3" (dim); a movie: its title, its year -->
 		<control type="grouplist">
 			<left>110</left>
@@ -93,8 +102,11 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<textcolor>BFFFFFFF</textcolor>
 			<label>$INFO[System.Time]</label>
 		</control>
+		</control>
 
 		<!-- filter chips -->
+		<control type="group">
+		<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)"><param name="late" value="40" /><param name="whole" value="380" /></include>
 		<control type="grouplist" id="3000">
 			<left>110</left>
 			<top>182</top>
@@ -205,8 +217,11 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<label>$LOCALIZE[31838]</label>
 			<visible>String.IsEqual(Window.Property(src.empty),1)</visible>
 		</control>
+		</control>
 
 		<!-- the focused source -->
+		<control type="group">
+		<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)"><param name="late" value="80" /><param name="whole" value="420" /></include>
 		<control type="group">
 			<left>1210</left>
 			<top>128</top>
@@ -411,9 +426,11 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<include content="L_SrcButton"><param name="id" value="3203" /><param name="label" value="$LOCALIZE[31847]" /></include>
 			</control>
 		</control>
-		<!-- Play trying sources (sourcelist.start, lumen/fallback.py): what is being tried, and why the last one failed -->
+		</control>
+		</control>
+		<!-- Play trying sources (sourcelist.start, lumen/fallback.py), without the curtain: what is being tried, and why the last one failed -->
 		<control type="group">
-			<visible>!String.IsEmpty(Window.Property(src.start))</visible>
+			<visible>!String.IsEmpty(Window.Property(src.start)) + !$EXP[L_Curtain]</visible>
 			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<width>1920</width>

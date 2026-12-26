@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Back from the video to the episode's page that Play was on (Includes_LumenCurtain.xml). That page is a dialog, so Kodi only comes back to the one under it.
+This opens by itself, unseen, once that one is there. When it is the show's page, its cursor goes to the episode first (Custom_1164, Timers.xml), as the
+episode's page closes into its card. A focus's actions run outside of the frame that opened this, a load's within it: that page stays open in them.
+-->
+<window type="dialog" id="1166">
+	<visible>$EXP[L_ComesBack] + String.IsEmpty(Window(Home).Property(lumen.show.focus_index))</visible>
+	<defaultcontrol always="true">1660</defaultcontrol>
+	<controls>
+		<control type="button" id="1660">
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus>ClearProperty(lumen.curtain.from,home)</onfocus>
+			<onfocus>ActivateWindow(1155)</onfocus>  <!-- last: Kodi goes on after it only once that dialog has closed -->
+		</control>
+	</controls>
+</window>

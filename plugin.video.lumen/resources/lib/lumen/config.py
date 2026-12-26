@@ -105,15 +105,19 @@ def lumen_skin():
 	return xbmc.getSkinDir() == 'skin.lumen'
 
 
-def old_skin():
-	"""The installed Lumen skin is from before 0.6.0: Kodi can update this add-on first, and such a skin finds Home's rows and a
-	long press another way (rowfiles.py slots, longpress.py old_keymap)."""
+def skin_before(major, minor):
+	"""The installed Lumen skin is from before that version: Kodi can update this add-on first."""
 	import xbmcaddon
 	try:
 		version = xbmcaddon.Addon('skin.lumen').getAddonInfo('version')
 	except RuntimeError:  # not installed
 		return False
-	return [int(n) for n in re.findall(r'\d+', version)[:2]] < [0, 6]
+	return [int(n) for n in re.findall(r'\d+', version)[:2]] < [major, minor]
+
+
+def old_skin():
+	"""From before 0.6.0: such a skin finds Home's rows and a long press another way (rowfiles.py slots, longpress.py old_keymap)."""
+	return skin_before(0, 6)
 
 
 def skin_num(name, default):

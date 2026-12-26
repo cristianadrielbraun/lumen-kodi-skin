@@ -81,7 +81,8 @@
 						<include content="L_OSDDisc">
 							<param name="icon" value="lumen/osd_stop.png" />
 						</include>
-						<onclick>PlayerControl(Stop)</onclick>
+						<onclick>Dialog.Close(videoosd)</onclick>
+						<onclick>ActivateWindow(1164)</onclick>
 					</control>
 					<control type="radiobutton" id="617">
 						<width>64</width>

@@ -376,43 +376,91 @@
 					<item>
 						<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
 						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
 						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="movie" />
+							<param name="at" value="card" />
+							<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
+							<param name="step" value="file" />
+						</include>
+						<include content="L_CurtainUp">
+							<param name="of" value="movie" />
+							<param name="at" value="card" />
+							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+							<param name="step" value="search" />
+						</include>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
 						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+						<include content="L_PlayPath">
+							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+							<param name="path" value="Window(Home).Property(lumen.movie.path)" />
+						</include>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
 					</item>
 					<item>
 						<label>$VAR[L_EpVerb] $INFO[Window(Home).Property(lumen.ep.code)]</label>
 						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
 						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="episode" />
+							<param name="at" value="card" />
+							<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
+							<param name="step" value="file" />
+						</include>
+						<include content="L_CurtainUp">
+							<param name="of" value="episode" />
+							<param name="at" value="card" />
+							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+							<param name="step" value="search" />
+						</include>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)]&amp;percent=)</onclick>
 						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+						<include content="L_PlayPath">
+							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+							<param name="path" value="Window(Home).Property(lumen.ep.path)" />
+						</include>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
 					</item>
 					<item>
 						<label>$VAR[L_ShowPlayLabel]</label>
 						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
 						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))">PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="show" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
+						<include content="L_PlayPath">
+							<param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" />
+							<param name="path" value="Window(Home).Property(lumen.show.next_path)" />
+						</include>
 						<onclick condition="String.IsEmpty(Window(Home).Property(lumen.show.next_path)) | !String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[31880]</label>
 						<property name="lumen.icon">lumen/menu_reload.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="movie" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
 						<onclick>$VAR[L_Run]action=play_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
 					</item>
 					<item>
 						<label>$LOCALIZE[31880]</label>
 						<property name="lumen.icon">lumen/menu_reload.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="episode" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
 						<onclick>$VAR[L_Run]action=play_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
 					</item>
@@ -510,7 +558,12 @@
 					<item>
 						<label>$LOCALIZE[31826]</label>
 						<property name="lumen.icon">lumen/menu_download.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="movie" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
 						<onclick>$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
 					</item>
@@ -524,9 +577,16 @@
 					<item>
 						<label>$LOCALIZE[31825]</label>
 						<property name="lumen.icon">lumen/menu_search.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
 						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="movie" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
+						<include content="L_PlayPath">
+							<param name="path" value="Window(Home).Property(lumen.movie.path)" />
+						</include>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | !String.IsEmpty(Window(Home).Property(lumen.movie.local))]</visible>
 					</item>
 					<item>
@@ -546,7 +606,12 @@
 					<item>
 						<label>$LOCALIZE[31826]</label>
 						<property name="lumen.icon">lumen/menu_download.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="episode" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
 						<onclick>$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
 					</item>
@@ -560,9 +625,16 @@
 					<item>
 						<label>$LOCALIZE[31825]</label>
 						<property name="lumen.icon">lumen/menu_search.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>Dialog.Close(1156)</onclick>
 						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+						<include content="L_CurtainUp">
+							<param name="of" value="episode" />
+							<param name="at" value="card" />
+							<param name="step" value="search" />
+						</include>
+						<include content="L_PlayPath">
+							<param name="path" value="Window(Home).Property(lumen.ep.path)" />
+						</include>
 						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | !String.IsEmpty(Window(Home).Property(lumen.ep.local))]</visible>
 					</item>
 					<item>

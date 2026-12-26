@@ -133,4 +133,30 @@
 		<onstart condition="!ListItem.Property(person) + Window.IsActive(1150)">NotifyAll(plugin.video.lumen,do.action=warm&amp;page=1150&amp;media=$INFO[ListItem.Property(dbtype)]&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Property(season)]&amp;episode=$INFO[ListItem.Property(episode)]&amp;fanart=$INFO[ListItem.Property(fanart)]&amp;logo=$INFO[ListItem.Property(clearlogo)])</onstart>
 		<onstart condition="!ListItem.Property(person) + !Window.IsActive(1150)">NotifyAll(plugin.video.lumen,do.action=warm&amp;page=&amp;media=$INFO[ListItem.Property(dbtype)]&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Property(season)]&amp;episode=$INFO[ListItem.Property(episode)]&amp;fanart=$INFO[ListItem.Property(fanart)]&amp;logo=$INFO[ListItem.Property(clearlogo)]&amp;continue=$INFO[ListItem.Property(continue)])</onstart>
 	</timer>
+	<!-- The picture between a page and the video goes if nothing comes of it (Includes_LumenCurtain.xml) -->
+	<timer>
+		<name>lumen_curtain</name>
+		<description>Counts the seconds the curtain has been up with nothing over it</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.curtain)) + !System.HasActiveModalDialog</start>
+		<reset>System.HasActiveModalDialog</reset>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_curtain),10) | String.IsEmpty(Window(Home).Property(lumen.curtain))</stop>
+		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_curtain),10)">SetProperty(lumen.curtain.over,1,home)</onstop>
+		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_curtain),10)">ClearProperty(lumen.curtain,home)</onstop>
+	</timer>
+	<!-- The way back to an episode's page (Custom_1166) waits for the episodes of the page under it, but not for long -->
+	<timer>
+		<name>lumen_return</name>
+		<description>Counts the seconds the page under an episode's page has been loading</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + !Player.HasVideo</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2) | ![!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + !Player.HasVideo]</stop>
+		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2)">ClearProperty(lumen.curtain.from,home)</onstop>
+	</timer>
+	<!-- Back before a play has begun stops that one (plugin.video.lumen lumen/curtain.py cancelled), not one that comes later -->
+	<timer>
+		<name>lumen_cancelled</name>
+		<description>Counts the seconds since Back was pressed on the curtain</description>
+		<start reset="true">String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_cancelled),6) | !String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)</stop>
+		<onstop condition="String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)">SetProperty(lumen.curtain.over,1,home)</onstop>
+	</timer>
 </timers>

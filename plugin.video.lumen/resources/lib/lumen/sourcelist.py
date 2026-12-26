@@ -32,7 +32,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import checkgate, config, paths, wrap
+from lumen import checkgate, config, curtain, paths, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -392,6 +392,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self._look_props()
 		self._header()
 		self._fill(focus_list=True)
+		self.setProperty('src.wait', '')
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
 
 	def _look_props(self):
@@ -701,6 +702,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		picked = start(self.rows, chosen, self.meta, self._report, lambda: self.cancelled or self.closing)
 		self.setProperty('src.start', '')
 		self.starting = False
+		if not picked:
+			curtain.step('list')
 		if picked:
 			self.selected = ('play', picked)
 			self.close()
@@ -712,11 +715,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			                              xbmcgui.NOTIFICATION_WARNING, 5000, False)
 
 	def _report(self, n, total, row, note):
-		self.setProperty('src.start.head', t('Opening the source…') if n == 1 else t('Trying another source…'))
-		self.setProperty('src.start.src', describe_short(row))
-		self.setProperty('src.start.note', note)
-		self.setProperty('src.start.count', (t('Source %d of %d') % (n, total)) if total > 1 else '')
+		says = tried(n, total, row, note)
+		for name, text in says.items():  # without the curtain the list says it itself
+			self.setProperty('src.start.' + name, text)
 		self.setProperty('src.start', '1')
+		curtain.step('open', **says)
 
 	def _more(self):
 		row = self._row()
@@ -817,9 +820,11 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
 				self.cancelled = True
 				self.setProperty('src.start.head', t('Cancelling…'))
+				curtain.step('open', head=t('Cancelling…'))
 			return
 		if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
 			self.selected = (None, '')
+			curtain.end()  # both go at once
 			self.close()
 		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() == LIST:
 			if not (action.getButtonCode() & LONG_PRESS and time.time() - self.opened < 1):  # the OK on Play, still held (longpress.py)
@@ -1129,6 +1134,12 @@ def config_off(name):
 	return config.skin_bool(name)
 
 
+def tried(n, total, row, note):
+	"""What is said while a source is opened: the number of tries only once the first one didn't work."""
+	return {'head': t('Opening the source…') if n == 1 else t('Trying another source…'), 'src': describe_short(row), 'note': note,
+	        'count': (t('Source %d of %d') % (n, total)) if n > 1 else ''}
+
+
 def describe_short(row):
 	"""One line for what is being tried: '1080p · Apple TV+ WEB-DL, by NTb · 3.0 GB'."""
 	return ' · '.join(p for p in (row.get('bucket'), row.get('from'), row.get('size')) if p)
@@ -1236,7 +1247,8 @@ def autopick(results, meta):
 	log('automatic pick: %s%s' % (row['item'].get('name'), ' (same release as last episode)' if row.get('same') else ''))
 
 	def report(n, total, r, note):
-		if n > 1 or like:
+		curtain.step('open', **tried(n, total, r, note))
+		if (n > 1 or like) and not curtain.up():  # which says it itself
 			xbmcgui.Dialog().notification(t('Trying another source…') if n > 1 or like else t('Opening the source…'),
 			                              describe_short(r), xbmcgui.NOTIFICATION_INFO, 6000, False)
 	picked = start(rows, row, meta, report)
@@ -1262,6 +1274,8 @@ def run(results, meta, prescrape=False):
 	if not xbmc.getSkinDir() == 'skin.lumen':
 		raise RuntimeError('Lumen\'s source list needs the Lumen skin')
 	window = SourceList(XML, path, 'Default', '1080i', results=results, meta=meta, prescrape=prescrape)
+	window.setProperty('src.wait', '1')  # until onInit has filled it
+	curtain.step('list')
 	try:
 		window.doModal()
 		return window.selected

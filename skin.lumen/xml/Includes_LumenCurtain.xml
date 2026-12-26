@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The curtain: what is on the screen from Play until the video is there, and from Stop until the page is back. It is the title's picture, darkened as under the
+source list, with the title's logo where the page or the card had it, so that only the rest seems to go and come. POV's search, the source list, the
+question where to resume and the start of the video are shown over it, each without a background of its own.
+
+Window(Home).Property(...):
+  lumen.curtain        there is one: whose it is (a time), or "back" while a video is being stopped
+  lumen.curtain.step   search | list | ask | open | file (one of yours: nothing to look for)
+  lumen.curtain.art / logo / title / translated / code / name   what it shows; at: movie | show | ep | card, where the logo is
+  lumen.curtain.head / src / note / count   while a source is opened (plugin.video.lumen lumen/sourcelist.py)
+  lumen.curtain.from   ep: Play was on an episode's page, a dialog, which closed for it
+  lumen.curtain.over   the video was stopped, or nothing came of the play: that page opens again (Custom_1166), and the curtain waits for it. A video that ends by
+                       itself leads to the page under it, where Play has the next episode
+A click on Play raises it (L_CurtainUp), or the add-on does (lumen/curtain.py), which also takes it away: when the video shows, when nothing is played, when
+it can't be. If that doesn't happen, Back does it (L_CurtainOff), or the timer lumen_curtain (Timers.xml).
+-->
+<includes>
+	<expression name="L_Curtain">!String.IsEmpty(Window(Home).Property(lumen.curtain))</expression>
+	<expression name="L_CurtainBack">String.IsEqual(Window(Home).Property(lumen.curtain),back)</expression>
+	<expression name="L_ComesBack">!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + !Player.HasVideo</expression>
+	<!-- It is there, or waited for on the way back. Kodi gives no keys to a dialog like this one, so the page under it still has them: what plays or opens
+	     something there asks for this first (L_RowClick, the Play buttons), and Back takes the curtain away (L_CurtainOff) -->
+	<expression name="L_CurtainHolds">[$EXP[L_Curtain] + !$EXP[L_CurtainBack] | $EXP[L_ComesBack]]</expression>
+	<expression name="L_CurtainList">String.IsEqual(Window(Home).Property(lumen.curtain.step),list)</expression>
+	<expression name="L_CurtainOpens">String.IsEqual(Window(Home).Property(lumen.curtain.step),open)</expression>
+	<expression name="L_CurtainSays">$EXP[L_Curtain] + [$EXP[L_CurtainOpens] | String.IsEqual(Window(Home).Property(lumen.curtain.step),ask)]</expression>
+
+	<!-- In a Play button, before what plays: of, the properties of the page it is on (lumen.movie | lumen.show | lumen.ep); at, where the logo is; when, a
+	     condition; step: file for one of yours -->
+	<include name="L_CurtainUp">
+		<param name="when">true</param>
+		<param name="step">search</param>
+		<definition>
+			<include content="L_CurtainClear"><param name="when" value="$PARAM[when]" /></include>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.at,$PARAM[at],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.step,$PARAM[step],home)</onclick>
+			<include content="L_CurtainOf_$PARAM[of]"><param name="when" value="$PARAM[when]" /></include>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+		</definition>
+	</include>
+	<include name="L_CurtainClear">
+		<definition>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.code,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.name,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.translated,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.head,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.src,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.note,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.count,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.from,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.over,home)</onclick>
+		</definition>
+	</include>
+	<include name="L_CurtainOf_movie">
+		<definition>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.art,$ESCINFO[Window(Home).Property(lumen.movie.fanart)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.logo,$ESCINFO[Window(Home).Property(lumen.movie.logo)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.title,$ESCINFO[Window(Home).Property(lumen.movie.title)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.translated,$ESCINFO[Window(Home).Property(lumen.movie.translated)],home)</onclick>
+		</definition>
+	</include>
+	<include name="L_CurtainOf_show">
+		<definition>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.art,$ESCINFO[Window(Home).Property(lumen.show.fanart)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.logo,$ESCINFO[Window(Home).Property(lumen.show.logo)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.title,$ESCINFO[Window(Home).Property(lumen.show.title)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.translated,$ESCINFO[Window(Home).Property(lumen.show.translated)],home)</onclick>
+		</definition>
+	</include>
+	<include name="L_CurtainOf_episode">
+		<definition>
+			<include content="L_CurtainOf_show"><param name="when" value="$PARAM[when]" /></include>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">ClearProperty(lumen.curtain.translated,home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.code,$ESCINFO[Window(Home).Property(lumen.ep.code)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.name,$ESCINFO[Window(Home).Property(lumen.ep.title)],home)</onclick>
+		</definition>
+	</include>
+	<!-- In a row's click (L_RowClick), where the card says what it is. There are fifty rows: with the includes above, once for each kind of card, Kodi needed
+	     16 MB more for them, so this is as short as can be -->
+	<include name="L_CurtainOfCard">
+		<definition>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.code,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.name,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.translated,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.head,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.src,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.note,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.count,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.from,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">ClearProperty(lumen.curtain.over,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">SetProperty(lumen.curtain.at,card,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">SetProperty(lumen.curtain.step,search,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done) | Container($PARAM[id]).ListItem.Property(local)]">SetProperty(lumen.curtain.step,file,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">SetProperty(lumen.curtain.art,$ESCINFO[Container($PARAM[id]).ListItem.Property(fanart)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">SetProperty(lumen.curtain.logo,$ESCINFO[Container($PARAM[id]).ListItem.Property(clearlogo)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay]">SetProperty(lumen.curtain.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.curtain.translated,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.curtain.code,S$INFO[Container($PARAM[id]).ListItem.Property(season)] · E$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)">SetProperty(lumen.curtain.name,$ESCINFO[Container($PARAM[id]).ListItem.Property(title)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + !String.IsEqual(Skin.String(lumen_show_play),page)]">SetProperty(lumen.curtain,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+		</definition>
+	</include>
+	<!-- the episode's page, which shows its still when there is one -->
+	<include name="L_CurtainOf_page">
+		<definition>
+			<include content="L_CurtainOf_episode"><param name="when" value="$PARAM[when]" /></include>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]] + !String.IsEmpty(Window(Home).Property(lumen.ep.still))">SetProperty(lumen.curtain.art,$ESCINFO[Window(Home).Property(lumen.ep.still)],home)</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]]">SetProperty(lumen.curtain.from,ep,home)</onclick>
+		</definition>
+	</include>
+
+	<!-- What a Play button does with a title's address, $PARAM[path]. One that searches (plugin.video.lumen lumen/povhost.py) runs as a plugin call:
+	     PlayMedia would wait for an answer that never comes, and hold the picture up while the add-on starts -->
+	<include name="L_PlayPath">
+		<param name="when">true</param>
+		<definition>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]] + String.EndsWith($PARAM[path],action=pov)">RunPlugin($ESCINFO[$PARAM[path]])</onclick>
+			<onclick condition="!$EXP[L_CurtainHolds] + [$PARAM[when]] + !String.EndsWith($PARAM[path],action=pov)">PlayMedia($ESCINFO[$PARAM[path]])</onclick>
+		</definition>
+	</include>
+
+	<!-- Back, in the controls of a page: the video hasn't come yet, and is not to (plugin.video.lumen lumen/curtain.py cancelled); to: where the focus goes,
+	     without which Kodi goes back as well -->
+	<include name="L_CurtainOff">
+		<definition>
+			<onback condition="$EXP[L_Curtain] + !$EXP[L_CurtainBack]">SetProperty(lumen.curtain.over,cancel,home)</onback>
+			<onback condition="$EXP[L_Curtain] + !$EXP[L_CurtainBack]">ClearProperty(lumen.curtain,home)</onback>
+			<onback condition="$EXP[L_ComesBack]">ClearProperty(lumen.curtain.from,home)</onback>
+			<onback condition="$EXP[L_CurtainHolds]">$PARAM[to]</onback>
+		</definition>
+	</include>
+
+	<!-- Its movements; none in Lite. In front of a page and away from it; longer over the video, as that has just begun -->
+	<include name="L_CurtainFades">
+		<animation effect="fade" start="0" end="100" time="240">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" delay="40" time="480" condition="Player.HasVideo">WindowClose</animation>
+		<animation effect="fade" start="100" end="0" delay="60" time="300" condition="!Player.HasVideo">WindowClose</animation>
+	</include>
+	<include name="L_CurtainLogoFades">
+		<animation effect="fade" start="100" end="0" time="140">Hidden</animation>
+		<animation effect="fade" start="0" end="100" delay="60" time="226">Visible</animation>
+	</include>
+	<!-- comes from the right and leaves to the left, as a page of Home does on the way to the next tab; at first a little later: what is
+	     there at once needs no word -->
+	<include name="L_CurtainWorkFades">
+		<animation type="WindowOpen">
+			<effect type="fade" start="0" end="100" delay="260" time="226" />
+			<effect type="slide" start="44,0" end="0,0" delay="260" time="340" tween="cubic" easing="out" />
+		</animation>
+		<animation type="Hidden" reversible="false">
+			<effect type="fade" start="100" end="0" time="140" />
+			<effect type="slide" start="0,0" end="-44,0" time="140" />
+		</animation>
+		<animation type="Visible" reversible="false">
+			<effect type="fade" start="0" end="100" delay="60" time="226" />
+			<effect type="slide" start="44,0" end="0,0" delay="60" time="340" tween="cubic" easing="out" />
+		</animation>
+	</include>
+
+	<!-- The source list over it (script-lumen-sources.xml). It comes once its rows are there: a Conditional animation that is done as the window opens, played
+	     backwards from then on, so written the other way round (tools/build_pages.py from_there). $PARAM[whole]: $PARAM[late] + 340 -->
+	<include name="L_SrcComes">
+		<definition>
+			<animation type="Conditional" condition="!String.IsEmpty(Window.Property(src.wait))">
+				<effect type="fade" start="100" end="0" time="226" delay="114" />
+				<effect type="slide" start="0,0" end="44,0" time="340" tween="cubic" easing="in" />
+				<effect type="fade" start="100" end="100" time="$PARAM[whole]" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_SrcGoes">
+		<animation type="Conditional" condition="$EXP[L_Curtain] + $EXP[L_CurtainOpens]">
+			<effect type="fade" start="100" end="0" time="140" />
+			<effect type="slide" start="0,0" end="-44,0" time="140" />
+		</animation>
+		<animation effect="slide" start="0,0" end="44,0" time="140" condition="![$EXP[L_Curtain] + $EXP[L_CurtainOpens]]">WindowClose</animation>
+	</include>
+	<!-- the bar, the counts and the question of POV's window (progress_media.xml) -->
+	<include name="L_ProgressComes">
+		<animation effect="slide" start="44,0" end="0,0" time="340" tween="cubic" easing="out" condition="$EXP[L_Curtain]">WindowOpen</animation>
+	</include>
+
+	<!-- The logo, or the title without one, as the page has it at $PARAM[at]; less: how much lower it is with the translated title under it -->
+	<expression name="L_CurtainTwo">Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))</expression>
+	<include name="L_CurtainTitle">
+		<definition>
+			<control type="group">
+				<visible>$PARAM[when]</visible>
+				<include content="L_CurtainLogo"><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="ntop" value="$PARAM[ntop]" /><param name="nh" value="$PARAM[nh]" /><param name="when" value="!$EXP[L_CurtainTwo]" /></include>
+				<include content="L_CurtainLogo"><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h2]" /><param name="ntop" value="$PARAM[ntop]" /><param name="nh" value="$PARAM[nh2]" /><param name="when" value="$EXP[L_CurtainTwo]" /></include>
+				<control type="label">
+					<top>$PARAM[ttop]</top>
+					<width>1000</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(lumen.curtain.translated)]</label>
+					<visible>$EXP[L_CurtainTwo]</visible>
+				</control>
+				<control type="label">
+					<top>$PARAM[line]</top>
+					<width>1400</width>
+					<height>50</height>
+					<font>L_Header</font>
+					<label>$INFO[Window(Home).Property(lumen.curtain.code),[COLOR 99FFFFFF],[/COLOR]   ]$INFO[Window(Home).Property(lumen.curtain.name)]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_CurtainLogo">
+		<definition>
+			<control type="image">
+				<top>$PARAM[top]</top>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Window(Home).Property(lumen.curtain.logo)]</texture>
+				<visible>$PARAM[when]</visible>
+			</control>
+			<control type="textbox">
+				<top>$PARAM[ntop]</top>
+				<width>1000</width>
+				<height>$PARAM[nh]</height>
+				<aligny>bottom</aligny>
+				<font>L_Title</font>
+				<label>$INFO[Window(Home).Property(lumen.curtain.title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.curtain.logo)) + $PARAM[when]</visible>
+			</control>
+		</definition>
+	</include>
+</includes>

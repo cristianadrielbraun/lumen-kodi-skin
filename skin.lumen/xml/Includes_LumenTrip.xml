@@ -11304,11 +11304,14 @@
 		</control>
 	</include>
 	<include name="L_EpOpens">
-		<animation type="WindowOpen" condition="![$EXP[L_TripEpAgain] | $EXP[L_TripEpIn]]">
+		<animation type="WindowOpen" condition="![$EXP[L_TripEpAgain] | $EXP[L_TripEpIn]] + !Window.IsVisible(1165)">
 			<effect type="fade" start="0" end="100" time="200" />
 		</animation>
-		<animation type="WindowClose" condition="!String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="!String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="100" />
+		</animation>
+		<animation type="WindowClose" condition="$EXP[L_Curtain]">
+			<effect type="fade" start="100" end="100" time="250" />
 		</animation>
 	</include>
 	<include name="L_EpLeaves">
@@ -11387,7 +11390,7 @@
 			<effect type="slide" start="0,0" end="0,50" time="280" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
-		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="slide" start="0,0" end="0,40" time="100" tween="cubic" easing="out" />
 		</animation>
 	</include>
@@ -11412,7 +11415,7 @@
 			<effect type="fade" start="100" end="100" time="420" />
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
-		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
 	</include>
@@ -12075,7 +12078,7 @@
 	</include>
 	<include name="L_EpGrows">
 		<control type="group">
-			<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+			<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
 			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_EpGrows0</include>
@@ -12218,7 +12221,7 @@
 			<effect type="fade" start="100" end="100" time="300" />
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
-		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
 	</include>
@@ -12227,7 +12230,7 @@
 			<effect type="zoom" start="100" end="75" time="360" center="0,240" tween="cubic" easing="in" />
 			<effect type="slide" start="0,0" end="0,-20" time="360" tween="cubic" easing="in" />
 		</animation>
-		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
 	</include>
@@ -12303,7 +12306,7 @@
 			<effect type="slide" start="0,0" end="0,110" time="400" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
-		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+		<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="slide" start="0,0" end="0,40" time="100" tween="cubic" easing="out" />
 		</animation>
 	</include>
@@ -12322,7 +12325,7 @@
 			<animation type="Hidden">
 				<effect type="fade" start="100" end="100" time="420" />
 			</animation>
-			<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode)">
+			<animation type="WindowClose" condition="Window.IsActive(1150) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
 			<control type="group">
@@ -12368,10 +12371,10 @@
 		</control>
 	</include>
 	<include name="L_ShEpisode">
-		<onclick>SetProperty(lumen.trip.still,$ESCINFO[Container(1152).ListItem.Property(thumb)],home)</onclick>
-		<onclick>SetProperty(lumen.trip.at,$INFO[Container(1152).Position],home)</onclick>
-		<onclick>SetProperty(lumen.trip.way,in,home)</onclick>
-		<onclick>SetProperty(lumen.trip.ep,1,home)</onclick>
+		<onclick condition="!$EXP[L_CurtainHolds]">SetProperty(lumen.trip.still,$ESCINFO[Container(1152).ListItem.Property(thumb)],home)</onclick>
+		<onclick condition="!$EXP[L_CurtainHolds]">SetProperty(lumen.trip.at,$INFO[Container(1152).Position],home)</onclick>
+		<onclick condition="!$EXP[L_CurtainHolds]">SetProperty(lumen.trip.way,in,home)</onclick>
+		<onclick condition="!$EXP[L_CurtainHolds]">SetProperty(lumen.trip.ep,1,home)</onclick>
 	</include>
 	<include name="L_ShArt">
 		<animation type="Conditional" condition="Window.IsActive(1155) + !String.IsEmpty(Window(Home).Property(lumen.trip.still))">

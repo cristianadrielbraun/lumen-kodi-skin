@@ -20,7 +20,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config
+from lumen import config, curtain
 from lumen.lang import t
 
 GRACE = 20  # seconds after the start when waiting is normal
@@ -107,7 +107,7 @@ class Watcher(threading.Thread):
 				switch(self.player, self.play, self.source)
 				return
 			if choice == 'stop':
-				self.player.stop()
+				curtain.stop(self.player)
 				return
 			if choice == 'cancel' or offers >= MAX_OFFERS:
 				return
@@ -164,7 +164,7 @@ def pill(player, why, action, playing, wait, show_for=SHOW_FOR):
 def switch(player, play, source, why=None):
 	"""Stop this source and start the most similar other one where this one was. why: more about what to avoid, for
 	fallback.candidates (the audio: {'want': original language, 'heard': [languages in this one]})."""
-	from lumen import fallback, upnext
+	from lumen import fallback, povhost
 	meta = source['meta']
 	try:
 		pos, total = player.getTime(), player.getTotalTime()
@@ -177,6 +177,8 @@ def switch(player, play, source, why=None):
 	fallback.swap(meta, source.get('file'))
 	fallback.note(meta, source.get('file'), retry=dict(why or {}, bucket=source.get('bucket'), group=source.get('group')))
 	log('switching from %s at %.0f s' % (source.get('name'), pos))
+	curtain.again()
+	xbmc.sleep(300)  # it has come over the video
 	xbmcgui.Dialog().notification(t('Trying another source'), t('It starts where you were.'), xbmcgui.NOTIFICATION_INFO, 5000, False)
 	player.stop()
 	for _ in range(50):
@@ -189,7 +191,7 @@ def switch(player, play, source, why=None):
 	params = {'mode': 'play_media', 'mediatype': meta['media'], 'tmdb_id': meta['tmdb']}
 	if meta['media'] == 'episode':
 		params.update(season=meta['season'], episode=meta['episode'])
-	xbmc.executebuiltin('PlayMedia(%s)' % upnext._pov(**params))
+	povhost.start(**params)
 
 
 def resumed(player, play):

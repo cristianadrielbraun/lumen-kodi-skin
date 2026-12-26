@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import paths
+from lumen import curtain, paths
 from lumen.lang import t
 
 FILE = os.path.join(paths.PROFILE, 'library.db')
@@ -526,7 +526,10 @@ def play(params):
 		log('%s: %s' % (title, 'not there: ' + about['file'] if about else 'not in the library any more'), xbmc.LOGWARNING)
 		from lumen import folders
 		if folders.offer(media, copies(media, *which), about):
+			curtain.step('search')
 			downloads.search_online(title)
+		else:
+			curtain.end()
 		return
 	number = version.number
 	if not _halfway(about.get('resume')):  # another one of them was stopped: from there
@@ -539,7 +542,7 @@ def play(params):
 		where = downloads._clock(seconds) if seconds else '%d%%' % percent
 		choice = xbmcgui.Dialog().contextmenu([t('Resume from %s') % where, t('Play from the beginning')])
 		if choice < 0:
-			return
+			return curtain.end()
 		if choice == 1:
 			percent = 0
 	if number < 0:

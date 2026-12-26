@@ -1785,7 +1785,8 @@ def card_menu():
 	Home properties (lumen.movie.* / lumen.show.* / lumen.ep.*) and lumen.card.* (key, media, cw, dl, local, percent); on
 	load plugin.video.lumen (lumen/cardmenu.py, action=card_state) reads what the card doesn't carry (My List,
 	watched, download, a show's next episode) and sets lumen.card.loaded to the key: the rows that need it show
-	then. The actions are the info pages' own. Every item closes the menu first (force, as the gear menu does)."""
+	then. The actions are the info pages' own. Every item closes the menu first (force, as the gear menu does; one that plays lets it fade
+	away, as the curtain comes)."""
 	home = 'Window(Home).Property(%s)'.__mod__
 	prop = lambda name: '$INFO[Window(Home).Property(%s)]' % name
 	is_ = lambda name, value: 'String.IsEqual(%s,%s)' % (home(name), value)
@@ -1802,29 +1803,36 @@ def card_menu():
 	per = {  # what differs between a movie and an episode: (prefix of its properties, media for the plugin, its args, card condition)
 		'movie': ('lumen.movie', 'movie', 'tmdb_id=%s' % prop('lumen.movie.id'), mv),
 		'episode': ('lumen.ep', 'episode', ep_args, ep)}
-	entries = []  # (label, icon, [(condition or None, action)], visible)
+	entries = []  # (label, icon, [(condition or None, action) or an include with such], visible)
 
 	# Play / Resume, as the info pages' Play: a title you have as a file plays that
+	def play_path(name, *when):
+		"""Plays the title at this property's address."""
+		return E('include', *[E('param', name='when', value=w) for w in when], E('param', name='path', value=home(name)), content='L_PlayPath')
+
+	def curtain(of, *when, step='search'):
+		"""The picture between the menu and the video (Includes_LumenCurtain.xml): what raises it, of these properties, under this condition."""
+		return E('include', E('param', name='of', value=of), E('param', name='at', value='card'), *[E('param', name='when', value=w) for w in when],
+		         E('param', name='step', value=step), content='L_CurtainUp')
 	entries.append(('$VAR[L_MovieVerb]%s' % '$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]', 'play',
-	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'), curtain('movie', '[%s | %s]' % (done, local), step='file'), curtain('movie', online),
 	                 (done, plugin % ('dl_play&id=movie:%s&percent=%s' % (prop('lumen.movie.id'), prop('lumen.movie.percent')))),
 	                 (local, plugin % ('lib_play&media=movie&tmdb_id=%s' % prop('lumen.movie.id'))),
-	                 (online, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])')], mv))
+	                 play_path('lumen.movie.path', online)], mv))
 	entries.append(('$VAR[L_EpVerb] %s' % prop('lumen.ep.code'), 'play',
-	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'), curtain('episode', '[%s | %s]' % (done, local), step='file'), curtain('episode', online),
 	                 (done, plugin % ('dl_play&id=%s&percent=' % ep_dl_id)),
 	                 (local, plugin % ('lib_play&media=episode&%s' % ep_args)),
-	                 (online, 'PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])')], ep))
+	                 play_path('lumen.ep.path', online)], ep))
 	# a show: the episode its page's Play offers, once lumen/cardmenu.py knows it ("Play" until then, so the rows
 	# don't move under the cursor; chosen before, the plugin finds the episode itself)
 	entries.append(('$VAR[L_ShowPlayLabel]', 'play',
-	                [(None, 'ClearProperty(lumen.dl.mode,home)'),
-	                 ('!%s + %s' % (empty('lumen.show.next_path'), empty('lumen.show.next_own')),
-	                  'PlayMedia($ESCINFO[Window(Home).Property(lumen.show.next_path)])'),
+	                [(None, 'ClearProperty(lumen.dl.mode,home)'), curtain('show'),
+	                 play_path('lumen.show.next_path', '!%s + %s' % (empty('lumen.show.next_path'), empty('lumen.show.next_own'))),
 	                 ('%s | !%s' % (empty('lumen.show.next_path'), empty('lumen.show.next_own')), plugin % ('play_show&tmdb_id=%s' % prop('lumen.show.id')))], tv))
 	# Play from the beginning: past POV's "Resume from…?" question (lumen/cardmenu.py play_start)
 	for _, media, args, cond in per.values():
-		entries.append(('$LOCALIZE[31880]', 'reload', [(None, plugin % ('play_start&media=%s&%s' % (media, args)))],
+		entries.append(('$LOCALIZE[31880]', 'reload', [curtain(media), (None, plugin % ('play_start&media=%s&%s' % (media, args)))],
 		                cond + ' + Integer.IsGreater(%s,0)' % home('lumen.card.percent')))
 	# the info pages; an episode's own page, and its show's
 	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1154)')], mv))
@@ -1855,12 +1863,12 @@ def card_menu():
 		state = pre + '.dl_state'
 		dl_id = prop(pre + '.dl_id')
 		at = '%s + %s' % (cond, loaded)
-		entries.append(('$LOCALIZE[31826]', 'download', [(None, plugin % ('dl_start&media=%s&%s' % (media, args)))],
+		entries.append(('$LOCALIZE[31826]', 'download', [curtain(media), (None, plugin % ('dl_start&media=%s&%s' % (media, args)))],
 		                '%s + %s + [%s | %s]' % (at, dl_on, empty(state), is_(state, 'failed'))))
 		entries.append(('$LOCALIZE[31885]', 'stop', [(None, plugin % ('dl_cancel&id=' + dl_id))],
 		                '%s + [%s | %s]' % (at, is_(state, 'downloading'), is_(state, 'queued'))))
-		entries.append(('$LOCALIZE[31825]', 'search', [(None, 'ClearProperty(lumen.dl.mode,home)'),
-		                                                (None, 'PlayMedia($ESCINFO[Window(Home).Property(%s.path)])' % pre)],
+		entries.append(('$LOCALIZE[31825]', 'search', [(None, 'ClearProperty(lumen.dl.mode,home)'), curtain(media),
+		                                                play_path(pre + '.path')],
 		                '%s + [%s | !%s]' % (at, is_(state, 'done'), empty(pre + '.local'))))
 		entries.append(('$LOCALIZE[31828]', 'subs', [(None, plugin % ('subs_retry&id=' + dl_id))],
 		                '%s + %s + [%s | %s]' % (at, is_(state, 'done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
@@ -1882,9 +1890,10 @@ def card_menu():
 		entries.append(('$LOCALIZE[31887]', 'clock', [(None, plugin % ('cw_hide&media=%s&tmdb_id=%s' % (media, tmdb)))],
 		                '%s + !%s' % (cond, empty('lumen.card.cw'))))
 
+	raised = lambda actions: any(not isinstance(a, tuple) for a in actions)  # it plays
 	items = [E('item', E('label', text), E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'),
-	           E('onclick', 'Dialog.Close(1156,true)'),
-	           *[E('onclick', action, condition=c) if c else E('onclick', action) for c, action in actions], vis(cond))
+	           E('onclick', 'Dialog.Close(1156)' if raised(actions) else 'Dialog.Close(1156,true)'),
+	           *[a if not isinstance(a, tuple) else E('onclick', a[1], condition=a[0]) if a[0] else E('onclick', a[1]) for a in actions], vis(cond))
 	         for text, icon, actions, cond in entries]
 	W, top, R, N = 760, 116, 76, 10
 	variants = [(cond, top + n * R + 40) for n, cond in counts(3, N, least=1)]
@@ -1908,12 +1917,28 @@ def held_before(timer='lumen_let_go'):
 	return 'Skin.TimerIsRunning(%s) + Integer.IsEqual(Skin.TimerElapsedSecs(%s),0)' % (timer, timer)
 
 
-def key_window(id, *actions):
+def key_window(id, *actions, visible='false'):
 	"""Lumen's keymap (plugin.video.lumen lumen/longpress.py) opens this empty dialog for a key that a skin can't catch where it
 	should do something of Lumen's, or that depends on something. Its load actions run at once, where a skin timer would see to it
 	up to half a second later. It is not modal, as it has a <visible>, so the page keeps the keys; that is false, and so it closes
 	with the next frame."""
-	return E('window', E('visible', 'false'), *actions, type='dialog', id=id)
+	return E('window', E('visible', visible), *actions, type='dialog', id=id)
+
+
+def stop_window():
+	"""Custom_1164: Stop on the full-screen video, from Lumen's keymap (plugin.video.lumen lumen/backstop.py), a long Back press (1163) and the player's
+	controls. If the video came from Lumen, the picture it came out of (Includes_LumenCurtain.xml) comes over it first, and Kodi stops it
+	under that: stopping takes a moment, in which the screen stood still, and so does the page's first picture. Pressed again, it stops at once.
+	The closing animation is the wait. Kodi leaves it out of a dialog that it hasn't drawn yet, so the picture is called for by the focus of a button:
+	what an <onfocus> does comes a frame later, what an <onload> does at once. The animation can't ask for the picture, as that was asked in the same
+	frame, and Kodi keeps the answer."""
+	back, ours = '$EXP[L_CurtainBack]', '!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)'
+	button = E('control', E('width', 1), E('height', 1), E('texturefocus', ''), E('texturenofocus', ''), E('label', ''),
+	           E('onfocus', 'SetProperty(lumen.curtain,back,home)', condition=ours), type='button', id=1640)
+	return key_window(1164, E('defaultcontrol', '1640', always='true'), E('onload', 'SetProperty(lumen.curtain.over,1,home)'), E('onload', 'SetProperty(lumen.show.focus_index,$INFO[Window(Home).Property(lumen.ep.at)],home)', condition='!String.IsEmpty(Window(Home).Property(lumen.curtain.from))'),
+	                  E('onload', 'Action(Stop)', condition=back),
+	                  anim('WindowClose', effect('fade', '100', '100', '250'), condition=ours), E('onunload', 'Action(Stop)', condition='Player.HasMedia'),
+	                  E('controls', button), visible='Window.IsActive(1164) + %s + !%s' % (ours, back))
 
 
 def card_key(id, means, action, unless=None):
@@ -1974,8 +1999,9 @@ if __name__ == '__main__':
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
 			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
-			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'Action(Stop)', condition='![%s]' % held_before('lumen_to_video'))),
-			 'a long Back press on the video')):
+			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'ActivateWindow(1164)', condition='![%s]' % held_before('lumen_to_video'))),
+			 'a long Back press on the video'),
+			('Custom_1164_LumenStop.xml', stop_window, 'stopping the video')):
 		write(name, build(), about)
 	# after the pages: their lights are in it (LIGHTS)
 	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')

@@ -304,10 +304,9 @@ def components():
 	                                       center='960,540', time='240', tween='cubic', easing='out')))
 	c.append(include('L_WinSlideRight', E('include', 'L_WinSlideRight_Anim', condition='!' + LITE)))
 	c.append(include('L_WinSlideRight_Anim',
-	                 anim('WindowOpen', effect('fade', '0', '100', '240'),
-	                      effect('slide', '60,0', '0,0', '320', tween='cubic', easing='out'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '100'),
-	                      effect('slide', '0,0', '60,0', '120', tween='cubic', easing='in'), reversible='false')))
+	                 anim('WindowOpen', effect('fade', '0', '100', '226'),
+	                      effect('slide', '44,0', '0,0', '340', tween='cubic', easing='out'), reversible='false'),
+	                 anim('WindowClose', effect('fade', '100', '0', '140'), effect('slide', '0,0', '44,0', '140'), reversible='false')))
 	# A dialog: fades in growing from a little smaller; fades out
 	# a key still held as the dialog goes is not meant for what comes to the front (build_foundation.py let_go_timers)
 	c.append(include('L_DialogOpen', E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_DialogOpen_Anim', condition='!' + LITE)))
@@ -918,10 +917,11 @@ def signin_window():
 def dialog_busy():
 	"""DialogBusy.xml: Kodi's busy dialogs (WINDOW_DIALOG_BUSY, and WINDOW_DIALOG_BUSY_NOCANCEL); Kodi drives no control
 	in them. Lumen: a light dim and a spinner turning clockwise on a dark disc; not over the player's own buffering
-	indicator (VideoFullScreen.xml, while Player.Caching)."""
+	indicator (VideoFullScreen.xml, while Player.Caching), nor over the curtain (Includes_LumenCurtain.xml), which has a spinner of its own
+	except under the source list."""
 	return E('window', E('include', E('param', name='open', value='300'), E('param', name='close', value='100'), content='L_WinFade'),
 	         E('controls',
-	           control('group', vis('!Player.Caching'),
+	           control('group', vis('!Player.Caching + [!$EXP[L_Curtain] | $EXP[L_CurtainList]]'),
 	                   image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', '66000000'),
 	                   image((SCREEN_W - 132) // 2, (SCREEN_H - 132) // 2, 132, 132, 'lumen/disc132.png', 'B31C1C21'),
 	                   image((SCREEN_W - 96) // 2, (SCREEN_H - 96) // 2, 96, 96, 'lumen/spinner.png', None, None, None,

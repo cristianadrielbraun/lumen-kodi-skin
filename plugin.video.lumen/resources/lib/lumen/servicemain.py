@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, folders, history, lane, lang, library, mine, net, paths, refresh, sources
+from lumen import account, config, curtain, folders, history, lane, lang, library, mine, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -115,6 +115,8 @@ class Player(xbmc.Player):
 			refresh.log('start watch failed: %s' % e, xbmc.LOGWARNING)
 
 	def onPlayBackError(self):
+		if not self.attempt:  # nobody looks for another source
+			curtain.end()
 		self.failed('error')
 		self.finish(False)
 
@@ -133,6 +135,7 @@ class Player(xbmc.Player):
 				xbmc.executebuiltin('Dialog.Close(okdialog)')  # Kodi's "Playback failed": Lumen says it instead
 			self.failed('error', attempt)
 		else:
+			curtain.end()
 			refresh.log('source stopped while opening: %s' % attempt['picked'].get('name'))
 
 	def failed(self, reason, attempt=None):
@@ -142,7 +145,7 @@ class Player(xbmc.Player):
 			attempt, self.attempt = self.attempt, None
 		if not attempt:
 			return
-		from lumen import fallback, releases, upnext
+		from lumen import fallback, povhost, releases
 		picked = attempt['picked']
 		meta = picked['meta']
 		releases.drop()
@@ -157,6 +160,7 @@ class Player(xbmc.Player):
 			fallback.note(meta, picked.get('file'), retry={'bucket': picked.get('bucket'), 'group': picked.get('group')})
 			dialog.notification(head, lang.t('Looking for another…'), xbmcgui.NOTIFICATION_INFO, 6000, False)
 			again = True
+		curtain.again()  # the next one's: whoever had it lets go of it
 
 		def reopen():
 			if reason == 'timeout' and self.isPlaying():
@@ -174,10 +178,14 @@ class Player(xbmc.Player):
 			params = {'mode': 'play_media', 'mediatype': meta['media'], 'tmdb_id': meta['tmdb']}
 			if meta['media'] == 'episode':
 				params.update(season=meta['season'], episode=meta['episode'])
-			xbmc.executebuiltin('PlayMedia(%s)' % upnext._pov(**params))
+			povhost.start(**params)
 		threading.Thread(target=reopen, daemon=True).start()
 
 	def onAVStarted(self):
+		if curtain.up():
+			curtain.end(shown=True)
+		else:  # not from Lumen: a Stop has no picture to bring back
+			curtain.forget()
 		self.attempt = None  # it plays: no fallback
 		try:
 			from lumen import fallback

@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import identify, library, paths, probe, sublang
+from lumen import config, curtain, identify, library, paths, probe, sublang
 from lumen.lang import t
 
 FILE = os.path.join(paths.PROFILE, 'files.db')
@@ -399,7 +399,6 @@ def follow(media, tmdb, season=None, episode=None, some=()):
 
 
 def wait(thread):
-	from lumen import config
 	if thread and not config.service:
 		thread.join(WAIT)
 
@@ -460,7 +459,8 @@ def choose(params):
 	if len(rows) > 1:
 		_ask('INSERT OR REPLACE INTO choice VALUES (?, ?)', (key(*title), some[at].path))
 		_say(title)
-	xbmc.executebuiltin('Dialog.Close(1155,true)')  # the episode's page, which stayed open under the question
+	curtain.of_page(title[0])
+	xbmc.executebuiltin('Dialog.Close(1155%s)' % (',true' if config.skin_bool('lumen_lite') else ''))  # the episode's page, which stayed open under the question
 	if some[at].job:
 		downloads.play({'id': some[at].job})
 	else:
@@ -567,4 +567,5 @@ def extras(params):
 		row = xbmcgui.ListItem(name, offscreen=True)
 		row.getVideoInfoTag().setTitle(name)  # no more than that: it isn't the movie
 		xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
+		curtain.of_page('movie', name)
 		xbmc.Player().play(path, row)

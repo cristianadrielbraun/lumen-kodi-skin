@@ -194,9 +194,11 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-					<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
-					<onclick condition="$EXP[L_MvLocal]">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-					<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+					<include content="L_CurtainUp"><param name="of" value="movie" /><param name="at" value="movie" /><param name="when" value="[String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]]" /><param name="step" value="file" /></include>
+					<include content="L_CurtainUp"><param name="of" value="movie" /><param name="at" value="movie" /><param name="when" value="![String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]]" /></include>
+					<onclick condition="!$EXP[L_CurtainHolds] + String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
+					<onclick condition="!$EXP[L_CurtainHolds] + $EXP[L_MvLocal]">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<include content="L_PlayPath"><param name="when" value="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal]" /><param name="path" value="Window(Home).Property(lumen.movie.path)" /></include>
 				</control>
 				<!-- your files of it (lumen/files.py): which one plays, when there are several, and the extras next to it -->
 				<control type="button" id="1184">
@@ -213,7 +215,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
-					<onclick>$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1189">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton1</include>
@@ -229,7 +231,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
-					<onclick>$VAR[L_Run]action=extras&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=extras&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 				<control type="button" id="1187">
@@ -247,7 +249,8 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
 					<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-					<onclick>PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+					<include content="L_CurtainUp"><param name="of" value="movie" /><param name="at" value="movie" /></include>
+					<include content="L_PlayPath"><param name="path" value="Window(Home).Property(lumen.movie.path)" /></include>
 				</control>
 				<control type="button" id="1182">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton2</include>
@@ -295,7 +298,8 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 					<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
 					<onclick condition="$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
-					<onclick condition="!$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<include content="L_CurtainUp"><param name="of" value="movie" /><param name="at" value="movie" /><param name="when" value="!$EXP[L_MvDownloading]" /></include>
+					<onclick condition="!$EXP[L_CurtainHolds] + !$EXP[L_MvDownloading]">$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1185">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton4</include>

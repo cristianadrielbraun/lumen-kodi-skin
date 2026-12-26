@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The curtain between a page and the video (Includes_LumenCurtain.xml). It is not modal, as it has a <visible>: what opens later is over it and has the keys,
+and in the moments between the page under it still has them.
+-->
+<window type="dialog" id="1165">
+	<visible>$EXP[L_Curtain] + [!$EXP[L_CurtainBack] | Player.HasVideo | Window.IsActive(fullscreenvideo)] | $EXP[L_ComesBack]</visible>
+	<onunload condition="$EXP[L_CurtainBack]">ClearProperty(lumen.curtain,home)</onunload>
+	<include condition="!Skin.HasSetting(lumen_lite)">L_CurtainFades</include>
+	<controls>
+		<include content="L_DimBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.curtain.art)]" /></include>
+		<control type="group">
+			<left>40</left>
+			<visible>!$EXP[L_CurtainList]</visible>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_CurtainLogoFades</include>
+			<include content="L_CurtainTitle"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.curtain.at),movie)" /><param name="top" value="70" /><param name="w" value="640" /><param name="h" value="200" /><param name="h2" value="160" /><param name="ntop" value="110" /><param name="nh" value="160" /><param name="nh2" value="120" /><param name="ttop" value="234" /><param name="line" value="286" /></include>
+			<include content="L_CurtainTitle"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.curtain.at),show)" /><param name="top" value="90" /><param name="w" value="640" /><param name="h" value="220" /><param name="h2" value="180" /><param name="ntop" value="140" /><param name="nh" value="170" /><param name="nh2" value="130" /><param name="ttop" value="274" /><param name="line" value="326" /></include>
+			<include content="L_CurtainTitle"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)" /><param name="top" value="70" /><param name="w" value="560" /><param name="h" value="170" /><param name="h2" value="170" /><param name="ntop" value="100" /><param name="nh" value="140" /><param name="nh2" value="140" /><param name="ttop" value="0" /><param name="line" value="262" /></include>
+			<!-- a card: where Home and the full list have the title of the card in focus -->
+			<include content="L_CurtainTitle"><param name="when" value="!String.IsEqual(Window(Home).Property(lumen.curtain.at),movie) + !String.IsEqual(Window(Home).Property(lumen.curtain.at),show) + !String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)" /><param name="top" value="120" /><param name="w" value="560" /><param name="h" value="190" /><param name="h2" value="150" /><param name="ntop" value="160" /><param name="nh" value="150" /><param name="nh2" value="110" /><param name="ttop" value="276" /><param name="line" value="326" /></include>
+		</control>
+
+		<!-- what goes on; its words don't ask for the step, so that they leave with the rest when that changes -->
+		<control type="group">
+			<left>40</left>
+			<top>470</top>
+			<visible>!$EXP[L_CurtainBack] + String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + [String.IsEqual(Window(Home).Property(lumen.curtain.step),search) | $EXP[L_CurtainOpens] | String.IsEqual(Window(Home).Property(lumen.curtain.step),file) + !System.HasActiveModalDialog]</visible>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_CurtainWorkFades</include>
+			<control type="image">
+				<top>2</top>
+				<width>52</width>
+				<height>52</height>
+				<texture>lumen/spinner.png</texture>
+				<animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+			</control>
+			<control type="label">
+				<left>76</left>
+				<width>1000</width>
+				<height>56</height>
+				<aligny>center</aligny>
+				<font>L_Header</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$LOCALIZE[31834]</label>
+				<visible>String.IsEmpty(Window(Home).Property(lumen.curtain.head)) + !String.IsEqual(Window(Home).Property(lumen.curtain.step),file)</visible>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.curtain.head))</visible>
+				<control type="label">
+					<left>76</left>
+					<width>1000</width>
+					<height>56</height>
+					<aligny>center</aligny>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(lumen.curtain.head)]</label>
+				</control>
+				<control type="label">
+					<left>76</left>
+					<top>66</top>
+					<width>1400</width>
+					<height>36</height>
+					<font>L_Card</font>
+					<textcolor>BFFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(lumen.curtain.src)]</label>
+				</control>
+				<control type="label">
+					<left>76</left>
+					<top>110</top>
+					<width>1400</width>
+					<height>36</height>
+					<font>L_Small</font>
+					<textcolor>80FFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(lumen.curtain.count)]$INFO[Window(Home).Property(lumen.curtain.note),   ·   ]</label>
+				</control>
+			</control>
+			<control type="label">
+				<top>530</top>
+				<width>1000</width>
+				<height>32</height>
+				<font>L_Small</font>
+				<textcolor>66FFFFFF</textcolor>
+				<label>$LOCALIZE[31836]</label>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.curtain.step),file)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, paths, povhost
+from lumen import config, curtain, paths, povhost
 from lumen.lang import t
 
 XML, SKIP_XML = 'script-lumen-upnext.xml', 'script-lumen-skip.xml'
@@ -249,6 +249,7 @@ class Watcher(threading.Thread):
 			return
 		show_name = xbmc.getInfoLabel('VideoPlayer.TVShowTitle')
 		fanart = xbmc.getInfoLabel('Player.Art(fanart)') or xbmc.getInfoLabel('Player.Art(tvshow.fanart)')
+		self.show_name, self.fanart = show_name, fanart
 		dismissed = set()
 		prepared = False
 		while True:
@@ -309,7 +310,7 @@ class Watcher(threading.Thread):
 			except RuntimeError:
 				pass
 		elif choice == 'stop':
-			self.player.stop()
+			curtain.stop(self.player)
 		return choice or 'gone'
 
 	def _card(self, nxt, show_name, fanart, shown_at, total):
@@ -376,7 +377,7 @@ class Watcher(threading.Thread):
 			_state['auto_count'] = 0
 			self._go(nxt)
 		elif choice == 'stop':
-			self.player.stop()
+			curtain.stop(self.player)
 		elif choice is None and outcome['end'] == 'ended' and not waits:
 			self._count_auto()
 			self._go(nxt)
@@ -400,7 +401,12 @@ class Watcher(threading.Thread):
 		url = play_url(nxt)
 		log('playing %s' % url)
 		self.abort()
-		if nxt['download'] or nxt['library']:  # a file: it replaces the current video straight away
+		mine = nxt['download'] or nxt['library']
+		art = xbmc.getInfoLabel
+		curtain.begin('file' if mine else 'search', art=nxt['still'] or self.fanart, title=self.show_name, code='S%d · E%d' % (nxt['season'], nxt['episode']),
+		              logo=art('Player.Art(tvshow.clearlogo)') or art('Player.Art(clearlogo)'), name=nxt['name'])
+		xbmc.sleep(300)  # it has come over the video, which now ends under it
+		if mine:  # a file: it replaces the current video straight away
 			xbmc.executebuiltin('RunPlugin(%s)' % url)
 			return
 		# POV: stop first, as its own next-episode does, then play (POV's search, then the source list or its pick)
@@ -417,4 +423,4 @@ class Watcher(threading.Thread):
 			                                                       'season': nxt['season'], 'episode': nxt['episode']}))
 		else:
 			home.clearProperty('lumen.autopick')
-		xbmc.executebuiltin('PlayMedia(%s)' % url)
+		xbmc.executebuiltin('RunPlugin(%s)' % url)  # not PlayMedia (povhost.start)
