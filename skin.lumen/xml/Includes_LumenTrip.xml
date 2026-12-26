@@ -852,6 +852,22 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1180)">FF141418</value>
 		<value>FFFFFFFF</value>
 	</variable>
+	<variable name="L_TripPill1184">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1184)">lumen_focus</value>
+		<value>40FFFFFF</value>
+	</variable>
+	<variable name="L_TripInk1184">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1184)">FF141418</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="L_TripPill1189">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1189)">lumen_focus</value>
+		<value>40FFFFFF</value>
+	</variable>
+	<variable name="L_TripInk1189">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1189)">FF141418</value>
+		<value>FFFFFFFF</value>
+	</variable>
 	<variable name="L_TripPill1187">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1187)">lumen_focus</value>
 		<value>40FFFFFF</value>
@@ -5688,8 +5704,8 @@
 						<height>28</height>
 						<font>L_Small</font>
 						<textcolor>B3FFFFFF</textcolor>
-						<label>$INFO[Window(Home).Property(lumen.movie.subs_label)]</label>
-						<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.movie.subs_label))</visible>
+						<label>$VAR[L_MovieDownloadLine]</label>
+						<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
 					</control>
 					<control type="label">
 						<left>44</left>
@@ -5704,11 +5720,11 @@
 					<control type="label">
 						<left>44</left>
 						<top>662</top>
-						<width>1500</width>
+						<width>1836</width>
 						<height>28</height>
 						<font>L_Small</font>
 						<textcolor>B3FFFFFF</textcolor>
-						<label>$LOCALIZE[31898]</label>
+						<label>$VAR[L_MovieFileLine]</label>
 						<visible>$EXP[L_MvLocal]</visible>
 					</control>
 				</control>
@@ -5735,6 +5751,32 @@
 							<aligny>center</aligny>
 							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1180]">lumen/pill.png</texturefocus>
 							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1180]">lumen/pill.png</texturenofocus>
+						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1184]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1184]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$INFO[Window(Home).Property(lumen.movie.extras)]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1189]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1189]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1189]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1189]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
 						</control>
 						<control type="button">
 							<width>auto</width>
@@ -7674,6 +7716,32 @@
 						<control type="button">
 							<width>auto</width>
 							<height>64</height>
+							<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1184]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1184]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$INFO[Window(Home).Property(lumen.movie.extras)]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1189]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1189]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1189]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1189]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
 							<label>$LOCALIZE[31825]</label>
 							<font>L_MenuFocus</font>
 							<textcolor>$VAR[L_TripInk1187]</textcolor>
@@ -8422,18 +8490,7 @@
 						<height>28</height>
 						<font>L_Small</font>
 						<textcolor>B3FFFFFF</textcolor>
-						<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.ahead.label)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))</visible>
-					</control>
-					<control type="label">
-						<left>44</left>
-						<top>584</top>
-						<width>1500</width>
-						<height>28</height>
-						<font>L_Small</font>
-						<textcolor>B3FFFFFF</textcolor>
-						<label>$LOCALIZE[31898]</label>
-						<visible>String.IsEqual(Window(Home).Property(lumen.show.next_own),library)</visible>
+						<label>$VAR[L_ShowFileLine]</label>
 					</control>
 				</control>
 				<control type="group">
@@ -11077,8 +11134,8 @@
 					<height>28</height>
 					<font>L_Small</font>
 					<textcolor>B3FFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.ep.subs_label)]</label>
-					<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.ep.subs_label))</visible>
+					<label>$VAR[L_EpisodeDownloadLine]</label>
+					<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
 				</control>
 				<control type="label">
 					<left>44</left>
@@ -11093,11 +11150,11 @@
 				<control type="label">
 					<left>44</left>
 					<top>662</top>
-					<width>1500</width>
+					<width>1836</width>
 					<height>28</height>
 					<font>L_Small</font>
 					<textcolor>B3FFFFFF</textcolor>
-					<label>$LOCALIZE[31898]</label>
+					<label>$VAR[L_EpisodeFileLine]</label>
 					<visible>$EXP[L_EpLocal]</visible>
 				</control>
 			</control>
@@ -11151,6 +11208,19 @@
 						<aligny>center</aligny>
 						<texturefocus border="32" colordiffuse="$VAR[L_TripPill1190]">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1190]">lumen/pill.png</texturenofocus>
+					</control>
+					<control type="button">
+						<width>auto</width>
+						<height>64</height>
+						<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
+						<font>L_MenuFocus</font>
+						<textcolor>$VAR[L_TripInk1184]</textcolor>
+						<focusedcolor>$VAR[L_TripInk1184]</focusedcolor>
+						<textoffsetx>40</textoffsetx>
+						<aligny>center</aligny>
+						<texturefocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1184]">lumen/pill.png</texturenofocus>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
 					</control>
 					<control type="button">
 						<width>auto</width>
@@ -12538,9 +12608,12 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>Window.IsActive(1155) | [String.IsEqual(Window(Home).Property(lumen.trip.epfrom),1194)]</visible>
+						<visible>Window.IsActive(1155) | [String.IsEqual(Window(Home).Property(lumen.trip.epfrom),1184)] | [String.IsEqual(Window(Home).Property(lumen.trip.epfrom),1194)]</visible>
 						<animation type="Conditional" condition="!Window.IsActive(1155)" reversible="false">
 							<effect type="fade" start="100" end="0" time="230" delay="90" />
+						</animation>
+						<animation type="Conditional" condition="!Window.IsActive(1155) + String.IsEqual(Window(Home).Property(lumen.trip.epfrom),1184)" reversible="false">
+							<effect type="slide" start="292,588" end="0,0" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="!Window.IsActive(1155) + String.IsEqual(Window(Home).Property(lumen.trip.epfrom),1194)" reversible="false">
 							<effect type="slide" start="552,588" end="0,0" time="360" tween="sine" easing="inout" />
@@ -16597,6 +16670,8 @@
 		<onunload condition="Window.Next(1157)">SetProperty(lumen.trip.under,$ESCINFO[Window(Home).Property(lumen.movie.fanart)],home)</onunload>
 		<onunload condition="Window.Next(1157) + String.IsEmpty(Window(Home).Property(lumen.nav.focus))">SetProperty(lumen.trip.castat,$INFO[Container(1181).Position],home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1180)">SetProperty(lumen.trip.from,1180,home)</onunload>
+		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1184)">SetProperty(lumen.trip.from,1184,home)</onunload>
+		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1189)">SetProperty(lumen.trip.from,1189,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1187)">SetProperty(lumen.trip.from,1187,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1182)">SetProperty(lumen.trip.from,1182,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1188)">SetProperty(lumen.trip.from,1188,home)</onunload>

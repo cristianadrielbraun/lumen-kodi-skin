@@ -1274,6 +1274,36 @@
 	<!-- in Kodi's library (lumen/library.py), and not downloaded, which goes first: Play plays that file -->
 	<expression name="L_MvLocal">!String.IsEmpty(Window(Home).Property(lumen.movie.local)) + !String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</expression>
 	<expression name="L_EpLocal">!String.IsEmpty(Window(Home).Property(lumen.ep.local)) + !String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</expression>
+	<!-- the line under the buttons: whose file plays, and what is in it (lumen/files.py), once that is this title's -->
+	<variable name="L_MovieFileLine">
+		<value condition="$EXP[L_MovieLoaded]">$LOCALIZE[31898]$INFO[Window(Home).Property(lumen.movie.file),  ·  ]</value>
+		<value>$LOCALIZE[31898]</value>
+	</variable>
+	<variable name="L_MovieDownloadLine">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.instead)) + $EXP[L_MovieLoaded]">$LOCALIZE[31898]$INFO[Window(Home).Property(lumen.movie.file),  ·  ]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(lumen.movie.subs_label)) + $EXP[L_MovieLoaded]">$INFO[Window(Home).Property(lumen.movie.file)]</value>
+		<value condition="$EXP[L_MovieLoaded]">$INFO[Window(Home).Property(lumen.movie.subs_label)]$INFO[Window(Home).Property(lumen.movie.file),  ·  ]</value>
+		<value>$INFO[Window(Home).Property(lumen.movie.subs_label)]</value>
+	</variable>
+	<variable name="L_EpisodeFileLine">
+		<value condition="$EXP[L_EpLoaded]">$LOCALIZE[31898]$INFO[Window(Home).Property(lumen.ep.file),  ·  ]</value>
+		<value>$LOCALIZE[31898]</value>
+	</variable>
+	<variable name="L_EpisodeDownloadLine">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.instead)) + $EXP[L_EpLoaded]">$LOCALIZE[31898]$INFO[Window(Home).Property(lumen.ep.file),  ·  ]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(lumen.ep.subs_label)) + $EXP[L_EpLoaded]">$INFO[Window(Home).Property(lumen.ep.file)]</value>
+		<value condition="$EXP[L_EpLoaded]">$INFO[Window(Home).Property(lumen.ep.subs_label)]$INFO[Window(Home).Property(lumen.ep.file),  ·  ]</value>
+		<value>$INFO[Window(Home).Property(lumen.ep.subs_label)]</value>
+	</variable>
+	<!-- the show page's: that, or how the checks ahead went; and how many of its episodes you have -->
+	<variable name="L_ShowFileLine">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.show.next_own),library) + $EXP[L_ShowLoaded]">$LOCALIZE[31898]$INFO[Window(Home).Property(lumen.show.have),  ·  ]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.show.next_own),library)">$LOCALIZE[31898]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_own)) + $EXP[L_ShowLoaded]">$INFO[Window(Home).Property(lumen.show.have)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.next_own))"></value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ahead.label)) + $EXP[L_ShowLoaded]">$INFO[Window(Home).Property(lumen.ahead.label)]$INFO[Window(Home).Property(lumen.show.have),  ·  ]</value>
+		<value condition="$EXP[L_ShowLoaded]">$INFO[Window(Home).Property(lumen.show.have)]</value>
+	</variable>
 	<!-- Watched toggle labels for the movie / episode pages (state comes from POV via the plugin) -->
 	<!-- the download button of the movie and the episode page: Download, then how far it is (a click then discards it). One button for
 	     both, so that the cursor stays on it; done: Delete, a button of its own -->

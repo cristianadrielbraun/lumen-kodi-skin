@@ -382,7 +382,7 @@
 					<itemgap>22</itemgap>
 					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
-						<width max="430">auto</width>
+						<width max="380">auto</width>
 						<height>40</height>
 						<font>L_Header</font>
 						<textcolor>FFFFFFFF</textcolor>
@@ -390,7 +390,7 @@
 						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
 					</control>
 					<control type="label">
-						<width max="318">auto</width>
+						<width max="368">auto</width>
 						<height>44</height>
 						<font>L_Meta</font>
 						<textcolor>B3FFFFFF</textcolor>
@@ -1269,7 +1269,7 @@
 					<itemgap>22</itemgap>
 					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
-						<width max="430">auto</width>
+						<width max="380">auto</width>
 						<height>40</height>
 						<font>L_Header</font>
 						<textcolor>FFFFFFFF</textcolor>
@@ -1277,7 +1277,7 @@
 						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
 					</control>
 					<control type="label">
-						<width max="318">auto</width>
+						<width max="368">auto</width>
 						<height>44</height>
 						<font>L_Meta</font>
 						<textcolor>B3FFFFFF</textcolor>

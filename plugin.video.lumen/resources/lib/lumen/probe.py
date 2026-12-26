@@ -1,4 +1,5 @@
-"""What is inside a source before playing it: the track list of a remote MKV or MP4, read with a few range requests.
+"""What is inside a source before playing it: the track list of a remote MKV or MP4, read with a few range requests. Of a file of yours too
+(files.py), which Kodi reads wherever it is.
 
 Called from Lumen's source list (sourcelist.py) and POV's ("Check subtitles" in a source's context menu, see
 povpatch.py): POV resolves the link as it would to play it, then report(link) reads only the file's header and
@@ -10,6 +11,7 @@ describes the subtitle and audio tracks with the ones in the subtitle language (
        them apart when the file has them.
 """
 import re
+import struct
 from urllib.request import Request, urlopen
 
 from lumen import lang, sublang
@@ -17,7 +19,9 @@ from lumen import lang, sublang
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 FIRST = 1 << 20
 EBML, SEGMENT, SEEKHEAD, SEEK, SEEK_ID, SEEK_POS = 0x1A45DFA3, 0x18538067, 0x114D9B74, 0x4DBB, 0x53AB, 0x53AC
-TRACKS, TRACK, CLUSTER = 0x1654AE6B, 0xAE, 0x1F43B675
+TRACKS, TRACK, CLUSTER, INFO = 0x1654AE6B, 0xAE, 0x1F43B675, 0x1549A966
+HDRS = {16: 'HDR10', 18: 'HLG'}  # by the video's transfer characteristics
+DV_BOXES = {b'dvcC', b'dvvC', b'dvwC'}  # Dolby Vision's configuration, in both formats
 
 LANGS = {
 	'eng': 'English', 'spa': 'Spanish', 'fre': 'French', 'fra': 'French', 'ger': 'German', 'deu': 'German',
@@ -40,7 +44,24 @@ class NotMkv(Exception):  # a format with no track list reader (AVI, ...)
 	pass
 
 
+def _read_own(path, start, length):
+	"""From a file on a disk or in the network."""
+	import xbmcvfs
+	f = xbmcvfs.File(path)
+	try:
+		if start and f.seek(start, 0) != start:
+			raise IOError('it ends before that')
+		got = f.readBytes(length)
+	finally:
+		f.close()
+	if not got:
+		raise IOError('nothing to read')
+	return bytes(got)
+
+
 def _read(url, headers, start, length):
+	if not url.startswith(('http://', 'https://')):
+		return _read_own(url, start, length)
 	h = {'User-Agent': UA}
 	h.update(headers or {})
 	h['Range'] = 'bytes=%d-%d' % (start, start + length - 1)
@@ -106,8 +127,40 @@ def _track_list(b, s, e):
 				for eid5, s5, e5 in _children(b, s4, e4):
 					if eid5 == 0x9F:
 						t['channels'] = _uint(b[s5:e5])
+			elif eid4 == 0xE0:
+				_picture(b, s4, e4, t)
+			elif eid4 == 0x41E4 and any(eid5 == 0x41E7 and b[s5:e5] in DV_BOXES for eid5, s5, e5 in _children(b, s4, e4)):
+				t['hdr'] = 'Dolby Vision'
 		out.append(t)
 	return out
+
+
+def _picture(b, s, e, t):
+	"""A video track's size, and its kind of HDR."""
+	for eid, s2, e2 in _children(b, s, e):
+		if eid in (0xB0, 0xBA):
+			t['width' if eid == 0xB0 else 'height'] = _uint(b[s2:e2])
+		elif eid == 0x55B0:  # its colours
+			for eid2, s3, e3 in _children(b, s2, e2):
+				if eid2 == 0x55BA:
+					t['hdr'] = t.get('hdr') or HDRS.get(_uint(b[s3:e3]), '')
+
+
+def _length(b, s, e):
+	"""How many seconds an MKV says it takes, or 0."""
+	scale, length = 1000000, b''
+	for eid, s2, e2 in _children(b, s, e):
+		if eid == 0x2AD7B1:
+			scale = _uint(b[s2:e2])
+		elif eid == 0x4489:
+			length = b[s2:e2]
+	return struct.unpack('>f' if len(length) == 4 else '>d', length)[0] * scale / 1e9 if len(length) in (4, 8) else 0
+
+
+def _object_audio(b):
+	"""Whether TrueHD sound that begins in b has Dolby Atmos: a fourth substream, which its first frame tells."""
+	at = b.find(b'\xf8\x72\x6f\xba')
+	return at >= 0 and at + 18 <= len(b) and b[at + 8:at + 10] == b'\xb7\x52' and b[at + 16] >> 4 == 4 and b[at + 17] >> 7 == 1
 
 
 def _tracks_at(url, headers, pos):
@@ -122,18 +175,23 @@ def _tracks_at(url, headers, pos):
 	raise IOError('no track list where the file says it is')
 
 
-def tracks(url, headers=None):
-	"""Every track of the MKV or MP4 at url: [{type (1 video, 2 audio, 17 subtitles), lang, ietf, name, forced, ...}]."""
+def tracks(url, headers=None, more=None):
+	"""Every track of the MKV or MP4 at url: [{type (1 video, 2 audio, 17 subtitles), lang, ietf, name, forced, ...}]; a video's with width, height
+	and hdr. more: gets seconds, how long it is, and atmos, whether its TrueHD sound has that."""
+	more = {} if more is None else more
 	b = _read(url, headers, 0, FIRST)
 	if b[4:8] in MP4_TOP:
-		return mp4_tracks(url, headers, b)
+		return mp4_tracks(url, headers, b, more)
 	if b[:4] != b'\x1a\x45\xdf\xa3':
 		raise NotMkv('AVI' if b[:4] == b'RIFF' else 'unknown')
 	seg = next((s for eid, s, e in _children(b, 0, len(b)) if eid == SEGMENT), None)
 	if seg is None:
 		raise IOError('no Segment in the header')
 	seeks = {}
+	more['atmos'] = _object_audio(b)
 	for eid, s, e in _children(b, seg, len(b)):
+		if eid == INFO and e is not None and e <= len(b):
+			more['seconds'] = _length(b, s, e)
 		if eid == TRACKS:
 			if e is not None and e <= len(b):
 				return _track_list(b, s, e)
@@ -223,6 +281,29 @@ def _mp4_channels(b, s, e, codec):
 	return count if codec in (b'mp4a', b'Opus', b'fLaC', b'alac') else 0
 
 
+def _mp4_atmos(b, s, e):
+	"""Whether E-AC-3 sound has Dolby Atmos: dec3 says so after its substreams."""
+	for kind, at, end in _boxes(b, s + 28, e):
+		if kind == b'dec3':
+			many, at = (b[at + 1] & 7) + 1, at + 2
+			for _ in range(many):
+				if at + 3 > end:
+					return False
+				at += 4 if b[at + 2] >> 1 & 15 else 3
+			return at < end and bool(b[at] & 1)
+	return False
+
+
+def _mp4_hdr(b, s, e, codec):
+	hdr = 'Dolby Vision' if codec in (b'dvh1', b'dvhe', b'dav1') else ''
+	for kind, at, _ in _boxes(b, s, e):
+		if kind in DV_BOXES:
+			hdr = 'Dolby Vision'
+		elif kind == b'colr' and b[at:at + 4] in (b'nclx', b'nclc'):
+			hdr = hdr or HDRS.get(int.from_bytes(b[at + 6:at + 8], 'big'), '')
+	return hdr
+
+
 def _mp4_track(b, s, e):
 	t = {'type': 0, 'lang': 'und', 'ietf': '', 'name': '', 'forced': 0, 'default': 1, 'codec': '', 'channels': 0}
 	ts, te = _child(b, s, e, b'tkhd')
@@ -277,6 +358,10 @@ def _mp4_track(b, s, e):
 			t['codec'] = codec.decode('latin-1').strip()
 			if t['type'] == 2:
 				t['channels'] = _mp4_channels(b, es_, ee, codec)
+				t['atmos'] = codec == b'ec-3' and _mp4_atmos(b, es_, ee)
+			elif t['type'] == 1 and ee - es_ >= 28:
+				t['width'], t['height'] = int.from_bytes(b[es_ + 24:es_ + 26], 'big'), int.from_bytes(b[es_ + 26:es_ + 28], 'big')
+				t['hdr'] = _mp4_hdr(b, es_ + 78, ee, codec)
 			if t['type'] == 17 and codec not in MP4_SUBS:
 				t['type'] = 0
 	if re.search(r'forced|forzad', t['name'], re.I):
@@ -284,8 +369,8 @@ def _mp4_track(b, s, e):
 	return t
 
 
-def mp4_tracks(url, headers, first):
-	"""The tracks of an MP4 whose first bytes are `first`: find moov among the top-level boxes, read it, parse it."""
+def mp4_tracks(url, headers, first, more=None):
+	"""The tracks of an MP4 whose first bytes are `first`: find moov among the top-level boxes, read it, parse it. more: as tracks()'s."""
 	pos, b, base = 0, first, 0  # b holds file bytes from offset base
 	for _ in range(12):
 		if pos - base + 16 > len(b):  # the next box header lies past what we have
@@ -304,6 +389,12 @@ def mp4_tracks(url, headers, first):
 				b, base, i = _read(url, headers, pos, size), pos, 0
 			found = [_mp4_track(b, s, e) for k, s, e in _boxes(b, i + head, i + size) if k == b'trak']
 			chapters = {c for t in found for c in t.pop('chapters', ())}
+			s, _ = _child(b, i + head, i + size, b'mvhd')
+			if s is not None and more is not None:
+				long = b[s] == 1  # 64-bit times
+				at = s + (20 if long else 12)
+				scale = int.from_bytes(b[at:at + 4], 'big')
+				more['seconds'] = int.from_bytes(b[at + 4:at + (12 if long else 8)], 'big') / scale if scale else 0
 			return [t for t in found if t['type'] and t.get('id') not in chapters]
 		if size < head:  # size 0: the box runs to the end of the file, so no moov after it
 			break

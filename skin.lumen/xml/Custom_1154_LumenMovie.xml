@@ -4,7 +4,7 @@ Lumen movie page, shown before POV's source list. Opened from a movie card: the 
 movie's details into Window(Home).Property(lumen.movie.*) and activates this window, so the top renders
 instantly. The cast row comes from plugin.video.lumen (action=cast), which also sets lumen.movie.tagline /
 director / writer / cert from TMDb.
-Ids: 1179 button row (1180 Play, 1182 watched toggle), 1181 cast & crew (a card opens the person page, Custom_1157),
+Ids: 1179 button row (1180 Play, 1184 versions, 1189 extras, 1182 watched toggle), 1181 cast & crew (a card opens the person page, Custom_1157),
 1191 More like this, 1193 More from the director, 1195 the movie's genres (action=movie_more, movie.py more; a card
 opens that movie's page here, Back comes back to this one through lumen/nav.py; the page slides up to them, L_MvScroll),
 1199 the group around them (L_NavBack: Back through Lumen's page history, plugin.video.lumen lumen/nav.py).
@@ -175,7 +175,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="grouplist" id="1179">
 				<left>40</left>
 				<top>588</top>
-				<width>1700</width>
+				<width>1840</width>
 				<height>64</height>
 				<orientation>horizontal</orientation>
 				<itemgap>20</itemgap>
@@ -197,6 +197,39 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<onclick condition="String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
 					<onclick condition="$EXP[L_MvLocal]">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 					<onclick condition="!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.movie.path)])</onclick>
+				</control>
+				<!-- your files of it (lumen/files.py): which one plays, when there are several, and the extras next to it -->
+				<control type="button" id="1184">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton1</include>
+					<include content="L_NavBack"><param name="sink" value="1199" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+					<onclick>$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+				</control>
+				<control type="button" id="1189">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton1</include>
+					<include content="L_NavBack"><param name="sink" value="1199" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$INFO[Window(Home).Property(lumen.movie.extras)]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+					<onclick>$VAR[L_Run]action=extras&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 				<control type="button" id="1187">
@@ -299,7 +332,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 
 			</control>
 
-			<!-- Spanish subtitles of a downloaded file (subs.py registry) -->
+			<!-- a downloaded file: its subtitles (subs.py registry), and what is in it (files.py) -->
 			<control type="label">
 				<left>44</left>
 				<top>658</top>
@@ -308,8 +341,8 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<height>28</height>
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.movie.subs_label)]</label>
-				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.movie.subs_label))</visible>
+				<label>$VAR[L_MovieDownloadLine]</label>
+				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
 			</control>
 
 			<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
@@ -324,16 +357,16 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
 				<visible>!String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + !$EXP[L_MvLocal] + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
 			</control>
-			<!-- Play plays your own file -->
+			<!-- Play plays your own file, and what is in it -->
 			<control type="label">
 				<left>44</left>
 				<top>662</top>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLate</include>
-				<width>1500</width>
+				<width>1836</width>
 				<height>28</height>
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
-				<label>$LOCALIZE[31898]</label>
+				<label>$VAR[L_MovieFileLine]</label>
 				<visible>$EXP[L_MvLocal]</visible>
 			</control>
 			<!-- Cast -->

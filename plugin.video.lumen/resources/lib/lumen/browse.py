@@ -211,24 +211,29 @@ def set_(params):
 # --- Missing episodes -----------------------------------------------------------------------------------------------
 
 Gap = collections.namedtuple('Gap', 'missing whole')  # [(season, episode)] missing of the seasons you have some of; {season: how many aired} of the others
+Own = collections.namedtuple('Own', 'have aired gap')  # of a show: how many episodes you have, how many have aired (0: unknown), and the Gap
 
 
-def gaps(of=None):
-	"""{tmdb: Gap} of the shows in Kodi's library that something is missing of; of: only that one. Not of those you only downloaded something of: that comes
-	and goes."""
-	from lumen import downloads
+def owned(of=None, record=None):
+	"""{tmdb: Own} of the shows you have episodes of; of: only that one, going by TMDb's record of it when there is one at hand: its details may not have been
+	looked up yet."""
+	from lumen import downloads, sources
 	yours, which, one = {}, 'tmdb = ?' if of else "tmdb GLOB '[0-9]*'", (str(of),) if of else ()
 	for tmdb, season, number in library._read('SELECT tmdb, season, number FROM episode JOIN show ON show.id = episode.show WHERE ' + which, one):
 		yours.setdefault(tmdb, set()).add((season, number))
+	kodis = set(yours)
 	for job in downloads.status().get('jobs', []):
-		if job['status'] == 'done' and job['media'] == 'episode' and str(job.get('tmdb_id')) in yours:
-			yours[str(job['tmdb_id'])].add((int(job['season']), int(job['episode'])))
-	today, out = time.strftime('%Y-%m-%d'), {}
-	for tmdb, about in library._read("SELECT tmdb, aired FROM fact WHERE media = 'tv' AND aired != '' AND " + which, one):
-		have = {episode for episode in yours.get(tmdb, ()) if episode[0]}
-		if not have:
+		if job['status'] == 'done' and job['media'] == 'episode' and job.get('tmdb_id') and (not of or str(job['tmdb_id']) == str(of)):
+			yours.setdefault(str(job['tmdb_id']), set()).add((int(job['season']), int(job['episode'])))
+	yours = {tmdb: {episode for episode in some if episode[0]} for tmdb, some in yours.items()}  # without the specials
+	today, out = time.strftime('%Y-%m-%d'), {tmdb: Own(len(have), 0, Gap([], {})) for tmdb, have in yours.items() if have}
+	known = {tmdb: json.loads(about) for tmdb, about in library._read("SELECT tmdb, aired FROM fact WHERE media = 'tv' AND aired != '' AND " + which, one)}
+	if record:
+		known[str(of)] = sources._aired(record) or known.get(str(of))
+	for tmdb, about in known.items():
+		have = yours.get(tmdb)
+		if not have or not about:
 			continue
-		about = json.loads(about)
 		seasons = {int(number): counts for number, counts in about['seasons'].items()}
 		if about['next'] and about['next'][2] <= today and about['next'][0] in seasons:  # it has come out since
 			counts = seasons[about['next'][0]]
@@ -238,9 +243,31 @@ def gaps(of=None):
 		some = {season for season, _ in have}
 		gap = Gap([(season, number) for season in sorted(some) for number in range(1, seasons[season][1] + 1) if (season, number) not in have],
 		          {season: counts[1] for season, counts in sorted(seasons.items()) if season not in some and counts[1]})
-		if gap.missing or gap.whole:
-			out[tmdb] = gap
+		out[tmdb] = Own(len(have), max(sum(aired for _, aired in seasons.values()), len(have)), gap if tmdb in kodis else Gap([], {}))
 	return out
+
+
+def gaps(of=None):
+	"""{tmdb: Gap} of the shows in Kodi's library that something is missing of; of: only that one. Not of those you only downloaded something of: that comes
+	and goes."""
+	return {tmdb: own.gap for tmdb, own in owned(of).items() if own.gap.missing or own.gap.whole}
+
+
+def much(own):
+	"""How much of a show you have, for a card: 7 of 62 episodes; '' for nothing."""
+	if not own:
+		return ''
+	return t('%d of %d episodes') % (own.have, own.aired) if own.have < own.aired else t('1 episode') if own.have == 1 else t('%d episodes') % own.have
+
+
+def yours_of(tmdb, record):
+	"""The same for its page: You have 7 of 62 episodes."""
+	own = owned(tmdb, record).get(str(tmdb))
+	if not own:
+		return ''
+	if own.have < own.aired:
+		return t('You have %d of %d episodes') % (own.have, own.aired)
+	return t('You have all %d episodes') % own.have if own.aired > 1 else t('You have 1 episode') if own.have == 1 else t('You have %d episodes') % own.have
 
 
 def short(gap):

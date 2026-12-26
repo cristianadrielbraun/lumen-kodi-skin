@@ -1840,6 +1840,10 @@ def card_menu():
 		action = [(None, plugin % ('mylist&media=%s&tmdb_id=%s' % (media, tmdb)))]
 		entries.append(('$LOCALIZE[31883]', 'plus', action, '%s + %s + %s' % (cond, loaded, empty(inlist))))
 		entries.append(('$LOCALIZE[31884]', 'check', action, '%s + %s + !%s' % (cond, loaded, empty(inlist))))
+	# which of your files of it plays, when there are several (lumen/files.py)
+	for pre, media, args, cond in per.values():
+		entries.append((prop(pre + '.versions'), 'stack', [(None, plugin % ('versions&media=%s&%s' % (media, args)))],
+		                '%s + %s + !%s' % (cond, loaded, empty(pre + '.versions'))))
 	# watched
 	entries.append(('$VAR[L_MovieWatchedLabel]', 'check',
 	                [(None, plugin % ('mark&media=movie&tmdb_id=%s&year=%s' % (prop('lumen.movie.id'), prop('lumen.movie.year'))))],

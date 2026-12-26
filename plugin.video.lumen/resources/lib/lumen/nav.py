@@ -31,14 +31,14 @@ DEPTH = 40  # frames kept: a long walk forgets its oldest pages
 FIELDS = {
 	'movie': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'runtime', 'path',
 	          'percent', 'verb', 'tagline', 'scores', 'director', 'writer', 'cert', 'watched', 'inlist', 'loaded', 'rev',
-	          'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error', 'subs_state', 'subs_label', 'local',
+	          'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error', 'subs_state', 'subs_label', 'local', 'file', 'versions', 'instead', 'extras',
 	          'more_similar', 'more_director', 'more_genre'),
 	'show': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'season', 'season_btn',
 	         'focus_index', 'inlist', 'scores', 'loaded', 'rev', 'seasons', 'next_label', 'next_path', 'next_own', 'air_head',
-	         'air_text', 'eps_id', 'eps_season', 'dl_total', 'dl_state', 'dl_label'),
+	         'air_text', 'eps_id', 'eps_season', 'dl_total', 'dl_state', 'dl_label', 'have'),
 	'ep': ('key', 'path', 'code', 'title', 'plot', 'verb', 'season', 'number', 'from_show', 'still', 'spoiler', 'plot_full', 'still_full', 'aired', 'runtime',
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'rev', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
-	       'subs_state', 'subs_label', 'local'),
+	       'subs_state', 'subs_label', 'local', 'file', 'versions', 'instead'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
 	'list': ('title', 'query'),
 }

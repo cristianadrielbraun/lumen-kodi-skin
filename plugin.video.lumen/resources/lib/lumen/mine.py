@@ -81,7 +81,8 @@ def page(params):
 	row, by = params.get('row'), browse.asked(params)
 	wall = None if row else (media or 'both') if 'v' in params else 'list'  # v: the tab's own walls have it
 	found = [title for kind in ((media,) if media else ('movie', 'tv')) for title in titles(kind)]
-	short_of = browse.gaps() if media != 'movie' and (wall or 'gaps' in by) else {}
+	owned = browse.owned() if media != 'movie' else {}
+	short_of = {tmdb: own.gap for tmdb, own in owned.items() if own.gap.missing or own.gap.whole}
 	if row:  # the rows go by no more than this, which is known before their details are
 		found = [title for title in found if ('only' not in by or not title.done) and ('gaps' not in by or getattr(short_of.get(title.tmdb), 'missing', None))]
 	named = {'title': lambda title, item: library.alphabetical(item['label']), 'year': lambda title, item: (-int(item['meta'].get('year') or 0), item['label'])}.get(sort)
@@ -113,8 +114,8 @@ def page(params):
 		card = cards.of(item, look, mine=True)
 		p = card.props
 		brief = p.get('year'), p.get('rating') and 'TMDb ' + p['rating'], p.get('mins') and t('%d min') % int(p['mins'])
-		lacks = browse.short(short_of.get(title.tmdb)) if title.media == 'tv' else ''
-		p['facts'], p['brief'] = ('  •  '.join(filter(None, some)) for some in ((brief[0], p.get('genre'), *brief[1:], lacks), (*brief[:2 if lacks else 3], lacks)))
+		much, lacks = (browse.much(owned.get(title.tmdb)), browse.short(short_of.get(title.tmdb))) if title.media == 'tv' else ('', '')
+		p['facts'], p['brief'] = ('  •  '.join(filter(None, some)) for some in ((brief[0], p.get('genre'), *brief[1:], much), (brief[0], much) if much else brief))
 		p['rev'] = params.get('v') or ''
 		if n in letters:
 			p['jump'] = letters[n]

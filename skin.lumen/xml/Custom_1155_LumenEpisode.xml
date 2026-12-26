@@ -5,7 +5,7 @@ Watching: the onclick copies show details (lumen.show.*) and the episode's path 
 (lumen.ep.*) into Home properties. The cast row comes from plugin.video.lumen (action=episode_cast), which
 also sets the episode's plot, air date, runtime, score, director and writers from TMDb.
 A dialog, so the show page underneath keeps its focus and scroll position for Back.
-Ids: 1190 Play, 1193 watched toggle, 1191 Go to show (only when not opened from the show page), 1192 cast (a card opens
+Ids: 1190 Play, 1184 versions, 1193 watched toggle, 1191 Go to show (only when not opened from the show page), 1192 cast (a card opens
 the person page, Custom_1157).
 -->
 <window type="dialog" id="1155">
@@ -164,7 +164,7 @@ the person page, Custom_1157).
 		<control type="grouplist" id="1189">
 			<left>40</left>
 			<top>588</top>
-			<width>1400</width>
+			<width>1840</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
@@ -188,6 +188,22 @@ the person page, Custom_1157).
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)">$VAR[L_Run]action=dl_play&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)]&amp;percent=)</onclick>
 				<onclick condition="$EXP[L_EpLocal]">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal]">PlayMedia($ESCINFO[Window(Home).Property(lumen.ep.path)])</onclick>
+			</control>
+			<!-- your files of it (lumen/files.py): which one plays, when there are several -->
+			<control type="button" id="1184">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1184" /></include>
+				<width>auto</width>
+				<height>64</height>
+				<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
+				<onclick>$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 			</control>
 			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
@@ -286,7 +302,7 @@ the person page, Custom_1157).
 			</control>
 		</control>
 
-		<!-- Spanish subtitles of a downloaded file (subs.py registry) -->
+		<!-- a downloaded file: its subtitles (subs.py registry), and what is in it (files.py) -->
 		<control type="label">
 			<left>44</left>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
@@ -295,8 +311,8 @@ the person page, Custom_1157).
 			<height>28</height>
 			<font>L_Small</font>
 			<textcolor>B3FFFFFF</textcolor>
-			<label>$INFO[Window(Home).Property(lumen.ep.subs_label)]</label>
-			<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !String.IsEmpty(Window(Home).Property(lumen.ep.subs_label))</visible>
+			<label>$VAR[L_EpisodeDownloadLine]</label>
+			<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
 		</control>
 
 		<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
@@ -311,16 +327,16 @@ the person page, Custom_1157).
 			<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
 			<visible>!String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + !$EXP[L_EpLocal] + !String.IsEmpty(Window(Home).Property(lumen.ahead.label))</visible>
 		</control>
-		<!-- Play plays your own file -->
+		<!-- Play plays your own file, and what is in it -->
 		<control type="label">
 			<left>44</left>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
 			<top>662</top>
-			<width>1500</width>
+			<width>1836</width>
 			<height>28</height>
 			<font>L_Small</font>
 			<textcolor>B3FFFFFF</textcolor>
-			<label>$LOCALIZE[31898]</label>
+			<label>$VAR[L_EpisodeFileLine]</label>
 			<visible>$EXP[L_EpLocal]</visible>
 		</control>
 		<!-- Cast -->

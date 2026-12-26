@@ -480,6 +480,20 @@
 						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))</visible>
 					</item>
 					<item>
+						<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
+						<property name="lumen.icon">lumen/menu_stack.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.versions))</visible>
+					</item>
+					<item>
+						<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
+						<property name="lumen.icon">lumen/menu_stack.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.ep.versions))</visible>
+					</item>
+					<item>
 						<label>$VAR[L_MovieWatchedLabel]</label>
 						<property name="lumen.icon">lumen/menu_check.png</property>
 						<onclick>Dialog.Close(1156,true)</onclick>

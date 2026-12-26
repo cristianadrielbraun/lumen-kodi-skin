@@ -1058,7 +1058,7 @@ def over_show(comes, at_once, sinks):
 		grows_.append(E('include', 'L_EpGrows%d' % i, condition=info_is))
 		shrinks.append(E('include', 'L_ShShrinks%d' % i, condition=info_is))
 	was_on = lambda name: 'String.IsEqual(%s,%s)' % (kept(EP_FROM), name)
-	starts = [*[(was_on(id), x, y, w, h, False) for id, x, y, w, h in ((1190, 40, 588, *EP_PLAY), (1198, 292, 588, 240, 64), (1193, 292, 588, 240, 64), (1194, 552, 588, 200, 64), (1196, 772, 588, 240, 64), (1197, 1000, 588, 240, 64), (1191, 772, 588, 220, 64), (1188, 40, 428, 200, 52))],
+	starts = [*[(was_on(id), x, y, w, h, False) for id, x, y, w, h in ((1190, 40, 588, *EP_PLAY), (1184, 292, 588, 200, 64), (1198, 292, 588, 240, 64), (1193, 292, 588, 240, 64), (1194, 552, 588, 200, 64), (1196, 772, 588, 240, 64), (1197, 1000, 588, 240, 64), (1191, 772, 588, 220, 64), (1188, 40, 428, 200, 52))],
 	          *[(was_on('c%d' % k), 40 + 176 * k, 740, 150, 225, True) for k in range(PEOPLE - 1)]]
 	card_there = card('L_EpisodeHere', WIDE, own, here(NTH), False, 'list_episode')
 	return [*sides, *pics, include('L_EpGrows', control('group', at_once, *grows_)), include('L_ShShrinks', *shrinks), card_there,

@@ -1,6 +1,6 @@
 """Lumen Test Library: a pretend library, for trying what Lumen does with files of your own on a device that has none.
 
-The files are copies of one small video (a clock), named like real movies and shows; Kodi finds them on TMDb with its own title finders. They are in
+The files are copies of a small video (a clock; two more are in 4K and 1080p), named like real movies and shows; Kodi finds them on TMDb with its own title finders. They are in
 this add-on's own folder, in Movies and TV Shows. No call adds a folder to Kodi's library, and its dialogs can't get to that one on every device:
 so the two are written into Kodi's database as its dialog would. Nothing else in it is touched, and Take it all out undoes it.
 """
@@ -25,7 +25,7 @@ HERE = xbmcaddon.Addon()
 NAME = HERE.getAddonInfo('name')
 DATA = xbmcvfs.translatePath(HERE.getAddonInfo('profile'))
 LIBRARY, UNPLUGGED = os.path.join(DATA, 'library'), os.path.join(DATA, 'unplugged')
-CLIP = os.path.join(xbmcvfs.translatePath(HERE.getAddonInfo('path')), 'resources', 'clip.mp4')
+CLIPS = os.path.join(xbmcvfs.translatePath(HERE.getAddonInfo('path')), 'resources')
 KINDS = (('Movies', 'movies', 'metadata.themoviedb.org.python', 2147483647), ('TV Shows', 'tvshows', 'metadata.tvshows.themoviedb.org.python', 0))
 LENGTH = 1200  # seconds, of the video
 dialog = xbmcgui.Dialog()
@@ -33,6 +33,8 @@ dialog = xbmcgui.Dialog()
 ES = {
 	'Make the test library': 'Crear la biblioteca de prueba',
 	'%d small videos, %d MB in all': '%d videos pequeños, %d MB en total',
+	'Add 4K, versions and extras': 'Agregar 4K, versiones y extras',
+	'Your library was made before these were in it': 'Tu biblioteca es de antes de que los tuviera',
 	'New files arrive': 'Llegan archivos nuevos',
 	'Two movies and an episode': 'Dos películas y un episodio',
 	'Files disappear': 'Desaparecen archivos',
@@ -62,6 +64,8 @@ ES = {
 	'It is all out.': 'Ya no queda nada.',
 	'Taking it out': 'Quitando todo',
 	'Something went wrong: %s': 'Algo salió mal: %s',
+	'ADDED': 'Ya están, y Kodi los está buscando en TMDb: tarda un minuto.\n\nBlade Runner 2049 en 4K; Interstellar en 4K y en 1080p; La comunidad del anillo en su versión de cine y la '
+	         'extendida; y cuatro extras de Matrix. En Qué probar dice qué mirar.',
 	'ARRIVED': 'Ya están: Ratatouille, The Truman Show y el último episodio de Chernobyl.\n\nEn Lumen: pestaña Biblioteca, botón Administrar, Buscar archivos nuevos. O no hagas nada: '
 	           'Lumen los busca solo, una vez al día o como diga Ajustes, Inicio, Biblioteca.',
 	'WENT': 'Borrados: Gravity, Zodiac y el último episodio de Severance.\n\nEn Lumen: pestaña Biblioteca, botón Administrar, Buscar archivos nuevos. Después el mismo botón dice cuántos '
@@ -73,6 +77,8 @@ ES = {
 	           'episodio 3 de Breaking Bad, en Series. Esto solo cambia la biblioteca de Kodi, no tu historial de MDBList.',
 }
 EN = {
+	'ADDED': 'They are there, and Kodi is looking them up on TMDb: it takes a minute.\n\nBlade Runner 2049 in 4K; Interstellar in 4K and in 1080p; The Fellowship of the Ring in its theatrical '
+	         'and its extended version; and four extras of The Matrix. What to try says what to look at.',
 	'ARRIVED': 'They are there: Ratatouille, The Truman Show and the last episode of Chernobyl.\n\nIn Lumen: Library tab, Manage button, Look for new files. Or do nothing: Lumen looks by '
 	           'itself, once a day or as Settings, Home, Library says.',
 	'WENT': 'Deleted: Gravity, Zodiac and the last episode of Severance.\n\nIn Lumen: Library tab, Manage button, Look for new files. After that the same button says how many titles are '
@@ -82,7 +88,19 @@ EN = {
 	'PLUGGED': 'All the files are back. The titles should play as before.',
 	'STOPPED': 'Kodi has Arrival and Whiplash halfway, and the first two episodes of Breaking Bad as watched.\n\nIn Lumen: Arrival and Whiplash should be in Continue Watching, in Movies, and '
 	           'episode 3 of Breaking Bad in TV Shows. This only changes Kodi\'s library, not your MDBList history.',
-	'TRY': '''[B]Wrong title[/B]
+	'TRY': '''[B]What is in a file[/B]
+Open the page of Blade Runner 2049: the line under the buttons says that it is 4K and HDR, its sound, languages, subtitles and size. Its languages are only names: the video has no sound. A TV with HDR switches to it when it plays.
+
+[B]Several versions[/B]
+Interstellar is there in 4K and in 1080p, The Fellowship of the Ring in its theatrical and its extended version. The button next to Play has them: the one you choose is the one that plays from then on. Stop one halfway and choose the other: it offers to go on from there.
+
+[B]Extras[/B]
+The Matrix has four: a trailer, a deleted scene, an interview and a making-of. Playing one must not mark the movie as watched.
+
+[B]How much of a show[/B]
+In the Library tab, Breaking Bad says 12 of 62 episodes. Its page says so too.
+
+[B]Wrong title[/B]
 Dune is the film of 1984, but Kodi took it for another one. Battlestar Galactica is the show of 1978. Open the menu of their cards (hold OK) and choose "Wrong title? Correct it".
 
 [B]Unknown files[/B]
@@ -101,9 +119,21 @@ Search for "secreto", "amelie" or "matrix": yours come first. In Surprise, turn 
 In this add-on's menu: New files arrive, Files disappear, Unplug the drive, Stop halfway in Kodi. Each one says what to look at.
 
 [B]Playing[/B]
-Every video is a clock of 20 minutes. Stop at any point: when you go on, the clock should show the same time.''',
+Every video is a clock of 20 minutes, those in 4K and 1080p of 10. Stop at any point: when you go on, the clock should show the same time.''',
 }
-ES['TRY'] = '''[B]Título equivocado[/B]
+ES['TRY'] = '''[B]Qué hay en un archivo[/B]
+Abre la página de Blade Runner 2049: la línea debajo de los botones dice que es 4K y HDR, su sonido, idiomas, subtítulos y tamaño. Los idiomas son solo nombres: el video no tiene sonido. Un televisor con HDR cambia a ese modo al reproducirlo.
+
+[B]Varias versiones[/B]
+Interstellar está en 4K y en 1080p, La comunidad del anillo en su versión de cine y la extendida. El botón junto a Reproducir las tiene: la que elijas es la que se reproduce desde entonces. Deja una a medias y elige la otra: ofrece seguir desde ahí.
+
+[B]Extras[/B]
+Matrix tiene cuatro: un tráiler, una escena eliminada, una entrevista y un making-of. Reproducir uno no debe marcar la película como vista.
+
+[B]Cuánto tienes de una serie[/B]
+En la pestaña Biblioteca, Breaking Bad dice 12 de 62 episodios. Su página también.
+
+[B]Título equivocado[/B]
 Dune es la película de 1984, pero Kodi la tomó por otra. Battlestar Galactica es la serie de 1978. Abre el menú de sus tarjetas (mantén pulsado OK) y elige "¿Título equivocado? Corregirlo".
 
 [B]Archivos desconocidos[/B]
@@ -122,7 +152,7 @@ Busca "secreto", "amelie" o "matrix": los tuyos salen primero. En Sorpresa, acti
 En el menú de este complemento: Llegan archivos nuevos, Desaparecen archivos, Desconectar el disco, Dejar a medias en Kodi. Cada uno dice qué mirar.
 
 [B]Reproducir[/B]
-Cada video es un reloj de 20 minutos. Páralo en cualquier punto: al seguir, el reloj debe mostrar la misma hora.'''
+Cada video es un reloj de 20 minutos, los de 4K y 1080p de 10. Páralo en cualquier punto: al seguir, el reloj debe mostrar la misma hora.'''
 
 
 def t(text):
@@ -193,9 +223,17 @@ def scanning():
 
 # --- The menu's rows ----------------------------------------------------------------------------------------------------
 
+def clip(name):
+	return os.path.join(CLIPS, titles.SPECIAL.get(name, 'clip.mp4'))
+
+
+def size():
+	"""Of the whole library, in bytes."""
+	return sum(os.path.getsize(clip(name)) for name in titles.every())
+
+
 def make():
 	names = titles.every()
-	size = os.path.getsize(CLIP)
 	if not dialog.yesno(NAME, t('These are names of real titles. If Lumen has your MDBList account, playing them or marking them as watched counts there as having watched them. Go on?'),
 	                    yeslabel=t('Go on'), nolabel=t('Cancel')):
 		return
@@ -209,8 +247,8 @@ def make():
 		return
 	con.close()
 	os.makedirs(DATA, exist_ok=True)
-	if shutil.disk_usage(DATA).free < size * len(names) * 1.5:
-		dialog.ok(NAME, t('There isn\'t enough space: it takes %d MB.') % (size * len(names) // 1000000))
+	if shutil.disk_usage(DATA).free < size() * 1.5:
+		dialog.ok(NAME, t('There isn\'t enough space: it takes %d MB.') % (size() // 1000000))
 		return
 	bar = xbmcgui.DialogProgress()
 	bar.create(NAME, t('Making the files'))
@@ -232,7 +270,14 @@ def make():
 def put(name):
 	at = path(name)
 	os.makedirs(os.path.dirname(at), exist_ok=True)
-	shutil.copyfile(CLIP, at)
+	shutil.copyfile(clip(name), at)
+
+
+def add():
+	for name in titles.SPECIAL:
+		put(name)
+	rpc('VideoLibrary.Scan')
+	dialog.textviewer(t('Add 4K, versions and extras'), t('ADDED'))
 
 
 def arrive():
@@ -301,11 +346,11 @@ def take_out():
 
 def menu():
 	plugged, away = os.path.isdir(LIBRARY), os.path.isdir(UNPLUGGED)
-	size = os.path.getsize(CLIP) * len(titles.every()) // 1000000
 	if not (plugged or away):
-		return [(t('Make the test library'), t('%d small videos, %d MB in all') % (len(titles.every()), size), make)]
+		return [(t('Make the test library'), t('%d small videos, %d MB in all') % (len(titles.every()), size() // 1000000), make)]
 	there = t('%d movies · %d shows · %d episodes in Kodi') % (len(ours('Movie', 'movie')), len(ours('TVShow', 'tvshow')), len(ours('Episode', 'episode')))
-	return [(t('What to try'), there, what)] + ([
+	older = plugged and not any(os.path.exists(path(name)) for name in titles.SPECIAL)
+	return [(t('What to try'), there, what)] + ([(t('Add 4K, versions and extras'), t('Your library was made before these were in it'), add)] if older else []) + ([
 		(t('New files arrive'), t('Two movies and an episode'), arrive),
 		(t('Files disappear'), t('Two movies and an episode are deleted'), disappear),
 		(t('Stop halfway in Kodi'), t('Two movies and a show, outside Lumen'), stop),

@@ -230,7 +230,8 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<focusedlayout width="1" height="1" />
 				<content target="videos">$VAR[L_Call]action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
 			</control>
-			<!-- How the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top ones, the result -->
+			<!-- Play plays your own file, or how the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top
+			     ones, the result; and how many of its episodes you have -->
 			<control type="label">
 				<left>44</left>
 				<top>584</top>
@@ -239,20 +240,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<height>28</height>
 				<font>L_Small</font>
 				<textcolor>B3FFFFFF</textcolor>
-				<label>$INFO[Window(Home).Property(lumen.ahead.label)]</label>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.ahead.label)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))</visible>
-			</control>
-			<!-- Play plays your own file -->
-			<control type="label">
-				<left>44</left>
-				<top>584</top>
-				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLate</include>
-				<width>1500</width>
-				<height>28</height>
-				<font>L_Small</font>
-				<textcolor>B3FFFFFF</textcolor>
-				<label>$LOCALIZE[31898]</label>
-				<visible>String.IsEqual(Window(Home).Property(lumen.show.next_own),library)</visible>
+				<label>$VAR[L_ShowFileLine]</label>
 			</control>
 			<!-- Season buttons: auto width; fully watched seasons use a pill whose fixed right end holds the check badge
 			     (concentric with the end), and get invisible padding so the label clears it. Plain buttons, three ids per

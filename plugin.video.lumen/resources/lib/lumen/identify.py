@@ -75,8 +75,8 @@ def _key(path):
 Kodi = collections.namedtuple('Kodi', 'roots shut has shows titles')
 
 
-def _kodi():
-	"""What no call tells. LookupError when it isn't on this device (MySQL)."""
+def database():
+	"""A connection to Kodi's own database, for what no call tells. LookupError when it isn't on this device (MySQL)."""
 	try:
 		with open(xbmcvfs.translatePath('special://profile/advancedsettings.xml'), encoding='utf-8', errors='replace') as f:
 			if '<videodatabase>' in f.read():
@@ -86,7 +86,29 @@ def _kodi():
 	found = glob.glob(os.path.join(glob.escape(xbmcvfs.translatePath('special://database/')), 'MyVideos*.db'))
 	if not found:
 		raise LookupError('no database')
-	con = sqlite3.connect('file:%s?mode=ro' % quote(max(found, key=os.path.getmtime)), uri=True, timeout=5)  # older ones are of older Kodis
+	return sqlite3.connect('file:%s?mode=ro' % quote(max(found, key=os.path.getmtime)), uri=True, timeout=5)  # older ones are of older Kodis
+
+
+def beside(path):
+	"""The folder of the movie that a file is an extra of, by its own name (Heat (1995)-trailer.mkv) or its folder's (Interviews); '' for any other."""
+	parts = re.split(r'(?<=[\\/])', path)
+	at = len(parts) - 1
+	while at > 1 and parts[at - 1][:-1].lower() in EXTRAS:
+		at -= 1
+	return ''.join(parts[:at]) if at < len(parts) - 1 or NOT_ONE.search(os.path.splitext(parts[-1])[0]) else ''
+
+
+STANDARD = 40400  # Kodi's number for the kind of version that says nothing
+A_VERSION = '(SELECT itemType FROM videoversiontype WHERE id = %d)' % STANDARD  # a movie's videoversion.itemType: 0 in Kodi 21, where 1 is an extra; 1 in Kodi 22
+
+
+def whole(path, name):
+	"""A file's path from Kodi's two columns."""
+	return name if '://' in name else path + name
+
+
+def _kodi():
+	con = database()
 	try:
 		roots, shut = [], set()
 		for path, content, deep, off, never in con.execute(
@@ -95,7 +117,6 @@ def _kodi():
 				shut.add(_key(path))
 			else:
 				roots.append((path, 'movie' if content == 'movies' else 'tv', deep or 0))
-		whole = lambda path, name: name if '://' in name else path + name
 		shows, titles, more = {}, {}, {}
 		for path, name, show, number in con.execute('SELECT strPath, strFilename, idShow, idEpisode FROM episode JOIN files USING (idFile) JOIN path USING (idPath)'):
 			shows[_key(whole(path, name))] = show

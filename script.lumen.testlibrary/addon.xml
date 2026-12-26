@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.lumen.testlibrary" name="Lumen Test Library" version="1.0.0" provider-name="Cristián Braun">
+<addon id="script.lumen.testlibrary" name="Lumen Test Library" version="1.1.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 	</requires>
@@ -15,7 +15,8 @@
 		<description lang="es_MX">Para probar lo que hace Lumen con tus propios archivos en un equipo que no tiene ninguno. Crea unos 100 videos pequeños con nombres de películas y series reales, para que Kodi las encuentre en TMDb; cada uno es solo un reloj sobre fondo oscuro. Después puede hacer que lleguen archivos nuevos, que desaparezcan otros, desconectar la carpeta como si fuera un disco y dejar una película a medias. Quita todo lo que creó cuando se lo pides.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>1.0.0: The first version.</news>
+		<news>1.1.0: A movie in 4K, two that are there in two versions, and extras next to a third. A library made before gets them from the menu.
+1.0.0: The first version.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 		</assets>

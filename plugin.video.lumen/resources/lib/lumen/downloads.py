@@ -724,6 +724,10 @@ def play(params):
 	if not job or job.get('status') != 'done':
 		xbmcgui.Dialog().notification('Lumen', t('Download not found'), xbmcgui.NOTIFICATION_WARNING, 2500)
 		return
+	from lumen import files
+	if files.instead(job):
+		from lumen import library
+		return library.play({'media': job['media'], 'tmdb_id': job['tmdb_id'], 'season': job.get('season'), 'episode': job.get('episode'), 'start': params.get('start')})
 	try:
 		percent = float(params.get('percent') or 0)
 	except ValueError:

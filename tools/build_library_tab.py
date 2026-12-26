@@ -464,7 +464,7 @@ OVER = 156  # the line over what is beside the list
 
 SECTION_WALLS = (('movie', IN % 'movies'), ('tv', IN % 'tv'), ('both', IN % 'unwatched'))
 FILTERED = '[%s]' % ' | '.join('[%s + %s]' % (when, HAS % ('lumen.lib.said.' + wall_)) for wall_, when in SECTION_WALLS)  # that button is wider then
-LINE = (500, 440, '!' + FILTERED), (430, 318, FILTERED)  # how wide the title's name and its facts can be, over the wall
+LINE = (500, 440, '!' + FILTERED), (380, 368, FILTERED)  # how wide the title's name and its facts can be, over the wall
 
 
 def column_vars():

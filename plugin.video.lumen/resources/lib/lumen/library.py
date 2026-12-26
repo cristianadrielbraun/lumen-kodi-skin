@@ -118,6 +118,51 @@ def _movie(m):
 	        m.get('lastplayed') or '', int((m.get('resume') or {}).get('total') or 0))
 
 
+def _extras(movies):
+	"""The numbers of those of Kodi's movies that are an extra of another one: it looks for a movie in each file of an Interviews folder, and may find one."""
+	from lumen import identify
+	titles, some = {}, []
+	for movie in movies:
+		of = identify.beside(movie['file'])
+		if of:
+			some.append((movie['movieid'], of))
+		else:
+			titles.setdefault(movie['file'][:-len(identify._tail(movie['file']))], set()).add((movie['title'], movie.get('year')))
+	return {number for number, of in some if len(titles.get(of, ())) == 1}  # the folder is a movie's own
+
+
+def _versions_seen(rows):
+	"""_movie()s, with what Kodi has of the movies' other versions: its calls only tell about the main one. Watched is watched in any; how far, and when,
+	is of the one played last."""
+	from lumen import identify
+	later = {}
+	try:
+		con = identify.database()
+		try:
+			for number, count, played, at, total in con.execute(
+					'SELECT v.idMedia, f.playCount, f.lastPlayed, b.timeInSeconds, b.totalTimeInSeconds FROM videoversion v JOIN movie m ON m.idMovie = v.idMedia AND m.idFile != v.idFile '
+					"JOIN files f ON f.idFile = v.idFile LEFT JOIN bookmark b ON b.idFile = v.idFile AND b.type = 1 WHERE v.media_type = 'movie' AND v.itemType = " + identify.A_VERSION +
+					" AND (f.playCount > 0 OR b.timeInSeconds > 0) ORDER BY f.lastPlayed"):
+				resume = {'position': at or 0, 'total': total or 0}
+				seen = _seen({'playcount': count, 'resume': resume}) or (later.get(number) or (0,))[0]
+				later[number] = seen, _halfway(resume), played or '', int(total or 0)
+		finally:
+			con.close()
+	except (LookupError, sqlite3.Error):  # on a server; before Kodi 21
+		pass
+	out = []
+	for row in rows:
+		if row and row[0] in later:
+			seen, percent, played, length = later[row[0]]
+			row = list(row)
+			row[5] = int(bool(row[5] or seen))
+			if played > row[10]:
+				row[6], row[10], row[11] = percent, played, length or row[11]
+			row = tuple(row)
+		out.append(row)
+	return out
+
+
 def _episode(e):
 	return (e['episodeid'], e.get('tvshowid') or 0, e.get('season') or 0, e.get('episode') or 0, e.get('dateadded') or '',
 	        _seen(e), _halfway(e.get('resume')), e.get('lastplayed') or '', int((e.get('resume') or {}).get('total') or 0))
@@ -225,7 +270,9 @@ def build():
 	from lumen import identify
 	began = time.time()
 	now = _now()
-	movies = [_movie(m) for m in _every('VideoLibrary.GetMovies', 'movies', *OF_MOVIE) if _file(m.get('file'))]
+	movies = [m for m in _every('VideoLibrary.GetMovies', 'movies', *OF_MOVIE) if _file(m.get('file'))]
+	extras = _extras(movies)
+	movies = _versions_seen([_movie(m) for m in movies if m['movieid'] not in extras])
 	shows = [_show(s) for s in _every('VideoLibrary.GetTVShows', 'tvshows', *OF_SHOW)]
 	episodes = [_episode(e) for e in _every('VideoLibrary.GetEpisodes', 'episodes', *OF_EPISODE) if _file(e.get('file'))]
 	every = {'movie': movies, 'show': shows, 'episode': episodes}
@@ -254,7 +301,12 @@ def update(some):
 	for kind, number in some:
 		method, name, answer, properties, shape = ask[kind]
 		one = _rpc(method, properties=list(properties), **{name: number}).get(answer)
-		rows.append((kind, number, shape(one) if one and (kind == 'show' or _file(one.get('file'))) and (kind, number) not in out else None))
+		row = shape(one) if one and (kind == 'show' or _file(one.get('file'))) and (kind, number) not in out else None
+		if row and kind == 'movie' and identify.beside(one['file']):
+			by = {'field': 'path', 'operator': 'is', 'value': identify.beside(one['file'])}
+			if number in _extras([one] + (_rpc('VideoLibrary.GetMovies', properties=['title', 'year', 'file'], filter=by).get('movies') or [])):
+				row = None
+		rows.append((kind, number, _versions_seen([row])[0] if kind == 'movie' else row))
 	now = _now()
 
 	def write(con):
@@ -432,18 +484,18 @@ def _about(media, number, *properties):
 
 def reached(media, tmdb, season=None, episode=None):
 	"""The number of a title (find()) whose file is there now, else 0."""
-	return _there(media, copies(media, tmdb, season, episode))[0]
+	return next((number for number in copies(media, tmdb, season, episode) if _reached(_about(media, number).get('file') or 'gone')), 0)
 
 
-def _there(media, numbers, *properties):
-	"""(the first of these whose file is there now, what Kodi has of it); without any, 0 and what it has of the first."""
+def _there(media, some, *properties):
+	"""(the first of a title's files (files.versions) that is there now, what Kodi has of it); without any, None and what it has of the first."""
 	first = {}
-	for number in numbers:
-		about = _about(media, number, *properties)
+	for version in some:
+		about = _about(media, version.number, *properties) if version.main else {'resume': version.resume, 'file': version.path}
 		if about and _reached(about['file']):
-			return number, about
+			return version, about
 		first = first or about
-	return 0, first
+	return None, first
 
 
 def _stopped(title, about):
@@ -463,18 +515,25 @@ def _stopped(title, about):
 def play(params):
 	"""action=lib_play: media movie | episode, tmdb_id, season, episode: play the file Kodi's library has; start=1: from the beginning,
 	without asking."""
-	from lumen import downloads
+	from lumen import downloads, files
 	media = 'movie' if params.get('media') == 'movie' else 'episode'
 	title = {k: params.get(k) for k in (('tmdb_id',) if media == 'movie' else ('tmdb_id', 'season', 'episode'))}
-	every = copies(media, title['tmdb_id'], title.get('season'), title.get('episode'))
+	which = title['tmdb_id'], title.get('season'), title.get('episode')
 	title['media'] = media
-	number, about = _there(media, every, 'title', 'resume', 'runtime')
-	if not number:
+	every = [version for version in files.versions(media, *which) if version.number]
+	version, about = _there(media, every, 'title', 'resume', 'runtime')
+	if not version:
 		log('%s: %s' % (title, 'not there: ' + about['file'] if about else 'not in the library any more'), xbmc.LOGWARNING)
 		from lumen import folders
-		if folders.offer(media, every, about):
+		if folders.offer(media, copies(media, *which), about):
 			downloads.search_online(title)
 		return
+	number = version.number
+	if not _halfway(about.get('resume')):  # another one of them was stopped: from there
+		about['resume'] = next((resume for resume in (other.resume if not other.main else _about(media, other.number, 'resume').get('resume')
+		                                              for other in every if other.path != version.path) if _halfway(resume)), {})
+	if not version.main:
+		about['runtime'] = files.facts_of(version, media, fresh=False).get('seconds') or 0
 	percent, seconds = (0, 0) if params.get('start') == '1' else _stopped(title, about)
 	if 0 < percent < 95:  # ask, like Kodi does
 		where = downloads._clock(seconds) if seconds else '%d%%' % percent
@@ -490,7 +549,7 @@ def play(params):
 		whole = int(seconds)
 		resume = {'hours': whole // 3600, 'minutes': whole % 3600 // 60, 'seconds': whole % 60} if seconds else float(percent)
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
-	_rpc('Player.Open', item={media + 'id': number}, options={'resume': resume})
+	_rpc('Player.Open', item={media + 'id': number} if version.main else {'file': version.path}, options={'resume': resume})
 
 
 def _name(media, number):
@@ -509,6 +568,12 @@ def mark(media, tmdb, season, episode, seen):
 		if about and (bool(about.get('playcount')) != seen or _halfway(about.get('resume'))):
 			_rpc('VideoLibrary.Set%sDetails' % kind, playcount=int(seen), resume={'position': 0, 'total': 0}, **{name: number})
 			changed.add((media, number))
+	if media == 'movie':  # its other versions count as well (_versions_seen); Kodi lets the files of its sources be changed
+		from lumen import files
+		for version in files.versions(media, tmdb):
+			if not version.main and (version.resume or not seen):
+				_rpc('Files.SetFileDetails', file=version.path, media='video', resume={'position': 0, 'total': 0}, **({} if seen else {'playcount': 0}))
+				changed.add((media, version.number))
 	if changed:
 		update(changed)  # now: the rows are made again right after this
 
@@ -729,6 +794,22 @@ def items(f, titles, fetch):
 		kept.update((pair, meta) for pair, meta in zip(missing, f.details_many(missing)) if meta)
 		f.meta.save()
 	return [_item(kept.get((title.media, title.tmdb)) or _own(title, len(titles) <= FULL), title) for title in titles]
+
+
+def late(media, tmdb):
+	"""What the page of a movie or a show lacks when it was opened from a card that didn't have its details yet: {name: value} of lumen.movie.* or
+	lumen.show.*. {} when there is nothing to add."""
+	home, prefix = xbmcgui.Window(10000), 'lumen.movie.' if media == 'movie' else 'lumen.show.'
+	if home.getProperty(prefix + 'id') != str(tmdb) or home.getProperty(prefix + 'plot') or home.getProperty(prefix + 'fanart'):
+		return {}
+	from lumen import cards, refresh
+	label, props, _ = cards.facts(items(refresh.fetcher(), [Title(media, str(tmdb), '', 0, 0, 0, '', '', '', False)], 1)[0], cards.Look())
+	if not props.get('plot') and not props.get('fanart'):
+		return {}
+	values = {'title': label, 'logo': props.get('clearlogo'), **{name: props.get(name) for name in ('translated', 'fanart', 'plot', 'year', 'genre', 'rating')}}
+	if media == 'movie':
+		values['runtime'] = props.get('mins')
+	return {name: value for name, value in values.items() if value}
 
 
 def _kept(f, titles):

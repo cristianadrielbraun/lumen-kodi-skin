@@ -124,6 +124,8 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'dl_start': lambda p: _m('downloads').start(p),
 	'dl_play': lambda p: _m('downloads').play(p),
 	'lib_play': lambda p: _m('library').play(p),  # the file Kodi's library has of a title
+	'versions': lambda p: _m('files').choose(p),  # which of your files of a title plays
+	'extras': lambda p: _m('files').extras(p),
 	'dl_season': lambda p: _m('downloads').season(p),
 	'subs': lambda p: _m('subs').run(p, PROFILE),
 	'subs_retry': _subs_retry,

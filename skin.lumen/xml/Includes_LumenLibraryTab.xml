@@ -2544,7 +2544,7 @@
 					<itemgap>22</itemgap>
 					<visible>[Control.HasFocus(1451) | Control.HasFocus(1452) | Control.HasFocus(1453) | Control.HasFocus(1456) | ControlGroup(1600).HasFocus() | ControlGroup(1800).HasFocus() | ControlGroup(2100).HasFocus() | ControlGroup(1900).HasFocus()] + [[String.IsEqual(Container(1440).ListItem.Property(key),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Container(1440).ListItem.Property(key),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Container(1440).ListItem.Property(key),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
-						<width max="430">auto</width>
+						<width max="380">auto</width>
 						<height>40</height>
 						<font>L_Header</font>
 						<textcolor>FFFFFFFF</textcolor>
@@ -2552,7 +2552,7 @@
 						<label>$VAR[L_LibraryListName]</label>
 					</control>
 					<control type="label">
-						<width max="318">auto</width>
+						<width max="368">auto</width>
 						<height>44</height>
 						<font>L_Meta</font>
 						<textcolor>B3FFFFFF</textcolor>

@@ -21,6 +21,15 @@ GONE_EPISODE = ('Severance (2022)', 1, 9)
 HALFWAY = ('Arrival (2016)', 'Whiplash (2014)')  # stopped in Kodi
 FOLLOWED = ('Breaking Bad (2008)', 1, 2)  # watched in Kodi up to this one
 
+RINGS = 'The Lord of the Rings The Fellowship of the Ring (2001)'
+SPECIAL = {  # {file: which video of resources/ it is}: what is in a file, several versions of a movie, the extras next to one
+	'Movies/Blade Runner 2049 (2017)/Blade Runner 2049 (2017) 2160p.mkv': 'clip4k.mkv',
+	'Movies/Interstellar (2014)/Interstellar (2014) - 2160p.mkv': 'clip4k.mkv', 'Movies/Interstellar (2014)/Interstellar (2014) - 1080p.mp4': 'clip1080.mp4',
+	'Movies/%s/%s Theatrical.mp4' % (RINGS, RINGS): 'clip1080.mp4', 'Movies/%s/%s Extended.mp4' % (RINGS, RINGS): 'clip1080.mp4',
+	'Movies/The Matrix (1999)/The Matrix (1999)-trailer.mp4': 'clip.mp4', 'Movies/The Matrix (1999)/Deleted Scenes/The other phone call.mp4': 'clip.mp4',
+	'Movies/The Matrix (1999)/Extras/Making of.mp4': 'clip.mp4', 'Movies/The Matrix (1999)/Interviews/Who made it.mp4': 'clip.mp4',
+}
+
 
 def film(name):
 	return 'Movies/%s/%s.mp4' % (name, name)
@@ -33,4 +42,4 @@ def episode(show, season, number):
 def every():
 	"""The files of the library as it is made."""
 	return [film(name) for name in FILMS] + ['Movies/%s.mp4' % name for name in ODD] + [
-		episode(show, season, n) for show, seasons in SHOWS.items() for season, last in seasons.items() for n in range(1, last + 1)]
+		episode(show, season, n) for show, seasons in SHOWS.items() for season, last in seasons.items() for n in range(1, last + 1)] + list(SPECIAL)

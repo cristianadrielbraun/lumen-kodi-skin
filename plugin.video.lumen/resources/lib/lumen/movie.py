@@ -74,19 +74,22 @@ def _crew_items(crew, groups, owner, limit=3):
 
 def cast(profile, tmdb_id):
 	"""Cast & crew ribbon (directors, writers, then cast); also sets lumen.movie.tagline / director / writer / cert / watched /
-	inlist and the download's state on the Home window; the scores as soon as they are in."""
-	from lumen import downloads, library, mylist, scores
+	inlist and the download's state on the Home window; the scores as soon as they are in, and what is in your file (files.py)."""
+	from lumen import downloads, files, library, mylist, scores
 	arriving = scores.start(profile, 'movie', tmdb_id)
 	data = details(profile, tmdb_id)
 	credits = data.get('credits') or {}
 	crew = credits.get('crew') or []
+	yours = files.versions('movie', tmdb_id)
 	values = {'tagline': data.get('tagline'), 'director': _names(crew, ('Director',)),
 	          'writer': _names(crew, ('Screenplay', 'Writer', 'Story', 'Novel')), 'cert': _certification(data),
 	          'watched': '1' if is_watched(tmdb_id) else '', 'inlist': '1' if mylist.contains('movie', tmdb_id) else '',
-	          'local': '1' if library.find('movie', tmdb_id) else ''}
+	          'local': '1' if any(version.number for version in yours) else '', **files.said('movie', tmdb_id, some=yours), **library.late('movie', tmdb_id)}
 	values.update(downloads.page_state('movie', tmdb_id))
 	publish('lumen.movie', values, ('lumen.movie.id', tmdb_id))
+	reading = files.follow('movie', tmdb_id, some=yours)
 	scores.wait(arriving)
+	files.wait(reading)
 	owner = {'tmdb_id': tmdb_id}
 	items = _crew_items(crew, (('Director', ('Director',)), ('Writer', ('Screenplay', 'Writer', 'Story', 'Novel'))), owner)
 	return items + [_person(p, p.get('character'), owner) for p in (credits.get('cast') or [])[:CAST]]
@@ -109,13 +112,14 @@ def still(data):
 def episode(profile, tmdb_id, season, number):
 	"""Cast & crew ribbon for the episode page (directors, writers, guest stars, then the regular cast); also sets lumen.ep.title / plot / still /
 	aired / runtime / rating / director / writer on the Home window from TMDb's episode record."""
-	from lumen import downloads, lang, library, spoilers
+	from lumen import downloads, files, lang, spoilers
 	data = episode_record(profile, tmdb_id, season, number)
 	crew = data.get('crew') or []
 	plot = wrap.lines(data.get('overview'))
 	watched = is_watched(tmdb_id, season, number)
 	hide = not watched and spoilers.on()  # Lumen settings > General > Hide episode spoilers
 	picture = still(data)
+	yours = files.versions('episode', tmdb_id, season, number)
 	values = {
 		'plot': '' if hide else plot, 'spoiler': '1' if hide else '', 'watched': '1' if watched else '',
 		# what the page's Show anyway button puts back (Custom_1155_LumenEpisode.xml), and mark() once it is watched
@@ -123,13 +127,14 @@ def episode(profile, tmdb_id, season, number):
 		'aired': lang.date(data.get('air_date') or ''), 'runtime': str(data.get('runtime') or ''),
 		'rating': '%.1f' % data['vote_average'] if data.get('vote_average') else '', 'director': _names(crew, ('Director',)),
 		'writer': _names(crew, ('Writer', 'Screenplay', 'Teleplay', 'Story')),
-		'local': '1' if library.find('episode', tmdb_id, season, number) else ''}
+		'local': '1' if any(version.number for version in yours) else '', **files.said('episode', tmdb_id, season, number, some=yours)}
 	if data.get('name'):
 		values['title'] = data['name']
 	if hide or picture:
 		values['still'] = spoilers.one(data.get('still_path')) if hide else picture
 	values.update(downloads.page_state('episode', tmdb_id, season, number))
 	publish('lumen.ep', values, ('lumen.ep.key', '%s_%s_%s' % (tmdb_id, season, number)))
+	files.wait(files.follow('episode', tmdb_id, season, number, yours))
 	people, seen = [], set()
 	for person in (data.get('guest_stars') or []) + ((data.get('credits') or {}).get('cast') or []):
 		if person.get('id') in seen:
