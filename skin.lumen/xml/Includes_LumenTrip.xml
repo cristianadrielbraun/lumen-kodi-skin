@@ -4752,7 +4752,7 @@
 									<width>64</width>
 									<height>64</height>
 									<texture border="32" colordiffuse="2EFFFFFF">lumen/tab_pill.png</texture>
-									<visible>!Control.HasFocus(9001) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>
+									<visible>!Control.HasFocus(9001) + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>
 								</control>
 								<control type="image">
 									<left>710</left>
@@ -4763,8 +4763,8 @@
 								</control>
 							</control>
 							<control type="group">
-								<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
-								<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
+								<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
 								<control type="group">
 									<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
 									<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>

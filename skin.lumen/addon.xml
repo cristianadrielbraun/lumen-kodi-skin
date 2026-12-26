@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.41.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.41.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.41.0: Shows can download by themselves: the new Auto-download button on a show's page, also in its card's menu, takes care of its new episodes, or of the next ones you haven't watched. Free up space, in the downloads of the Library tab and in Lumen settings, shows which downloads can go, those you watched first. Lumen settings, Downloads, has two new tabs: Automatic, with the shows, the quality and the largest file, and Space.
+		<news>0.41.1: On Home, the top bar is empty while the settings icon is selected: no grey mark stays on the last tab.
+0.41.0: Shows can download by themselves: the new Auto-download button on a show's page, also in its card's menu, takes care of its new episodes, or of the next ones you haven't watched. Free up space, in the downloads of the Library tab and in Lumen settings, shows which downloads can go, those you watched first. Lumen settings, Downloads, has two new tabs: Automatic, with the shows, the quality and the largest file, and Space.
 0.40.4: Going on past the end of a row, a wall, a list or a line of tabs is much calmer: the ring or the light fades out where it is and fades in at the other end, and moves only a few pixels as it does.
 0.40.3: Going on past the end of a row, a wall, a list or a line of tabs, the ring or the light no longer crosses everything in between to get to the other side: it slips out over the end you are at and comes in over the other one.
 0.40.2: On the Surprise page, the Movies and TV Shows tabs no longer touch the title picture of a movie or show when it is a tall one: there is some room between them.

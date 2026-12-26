@@ -662,7 +662,8 @@ def tab_highlight():
 		# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
 		# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
 		('focused', '!ControlGroup(9000).HasFocus()', 'lumen_focus'),
-		('current page', 'ControlGroup(9000).HasFocus() | %s | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
+		# on the settings icon the bar has none: the light has gone there
+		('current page', 'ControlGroup(9000).HasFocus() | %s | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
 	):
 		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)
 		out.append('\t\t\t<control type="group">%s' % gives_way(hidden))
@@ -688,7 +689,7 @@ def top_bar(moves):
 	w('<control type="group">' + moves('L_HomeBar'))
 	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
-	w(image(696, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
+	w(image(696, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
 	w(image(710, 54, 36, 36, 'icon_search.png', 'D9FFFFFF', fade_out(SEARCH, 120)))
 	# expanded field: right cap stays, middle stretches left, left cap (with icon) slides out
 	travel = 576
