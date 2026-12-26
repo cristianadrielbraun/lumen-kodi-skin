@@ -152,7 +152,7 @@ def wall(id, bar, path, x, y, across, pitch, name, *more):
 	on_it = '[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()]' % (id, base)
 	return [control('panel', *box(x, y, pitch * across + 4, height), moves('L_WallsBack'), E('orientation', 'vertical'), *more, E('ondown', 'noop'),
 	                E('onright', TO_LETTER % (base // 100, id), condition=letter_of(id)), E('onright', 'noop', condition='!' + letter_of(id)),
-	                E('pagecontrol', bar), use('L_RowClick', id=str(id)), use('L_Scroll', time='240'), E('preloaditems', 1),
+	                E('pagecontrol', bar), use('L_RowClick', id=str(id), place='Column'), use('L_Scroll', time='240'), E('preloaditems', 1),
 	                E('itemlayout', E('include', 'L_WallPoster'), width=pitch, height=372),
 	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'),
 	                                           use('L_CardShadow', id=str(id), w='300', h='410', texture='shadow_poster.png'), E('include', 'L_WallPoster')), width=pitch, height=372),

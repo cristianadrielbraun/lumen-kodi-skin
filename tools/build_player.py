@@ -227,7 +227,7 @@ def player_controls():
 	                    id=600)
 	full = button(610, W - 268, 164, 240, 64, '$LOCALIZE[244]', E('onclick', 'Dialog.Close(playercontrols)'),
 	              E('onclick', 'Action(fullscreen)'), E('onleft', 600))
-	card = control('group', *box(x, y, W, H),
+	card = control('group', *box(x, y, W, H), E('include', 'L_SheetIn'),
 	               use('L_Panel', width=str(W), height=str(H)),
 	               image(28, 28, 156, 196, '$INFO[%s]' % art, None, None, '!String.IsEmpty(%s)' % art,
 	                     E('aspectratio', 'scale', align='center'), E('fadetime', 150)),

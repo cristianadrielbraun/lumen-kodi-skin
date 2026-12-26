@@ -11,7 +11,7 @@ show's page (the name, a text, the categories in a line, the rows under them); e
 """
 from build_dialogs import (E, write, control, child, box, include, item_icon, use, use_if, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
-                           column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
+                           column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
 
 ROW = 76  # a setting's row (SkinSettings: the same)
@@ -1712,19 +1712,18 @@ def gear_menu():
 	rows. Lumen's own actions still run plugin.video.lumen, after the choice. List 3: the settings (Lumen's are the first row of posters there) and
 	Lumen's actions, with how things are on the right (lumen.refreshed: the service, lumen/refresh.py publish_refreshed). Buttons
 	in 9001: what stops or starts something. CoreELEC (it ships service.coreelec.settings) starts Kodi again when it quits, so
-	there quitting is a restart, and the device's own follow (each only where Kodi can). Each closes the menu at once (force)
+	there quitting is a restart, and the device's own follow (each only where Kodi can). Each of these closes the menu at once (force)
 	before its action: ReloadSkin under an open custom dialog once crashed Kodi."""
 	box_ = 'System.HasAddon(service.coreelec.settings)'
-	plugin = '$VAR[L_Run]action=%s)'
 	close = E('onclick', 'Dialog.Close(1103,true)')
-	entries = [(5, 'sliders', 'ActivateWindow(Settings)', None),
-	           (31690, 'refresh', plugin % 'refresh_now', '$INFO[Window(Home).Property(lumen.refreshed)]'),
-	           (31691, 'upload', plugin % 'send_history', None),
-	           (31914, 'gauge', plugin % 'display_mode', '$VAR[L_PerformanceNow]')]
-	to_settings = E('onclick', 'SetProperty(%s,menu,home)' % LIGHT_AT), E('onclick', 'Dialog.Close(1103)')
+	entries = [(5, 'sliders', None, None),
+	           (31690, 'refresh', 'refresh_now', '$INFO[Window(Home).Property(lumen.refreshed)]'),
+	           (31691, 'upload', 'send_history', None),
+	           (31914, 'gauge', 'display_mode', '$VAR[L_PerformanceNow]')]
+	to_settings = E('onclick', 'SetProperty(%s,menu,home)' % LIGHT_AT), E('onclick', 'Dialog.Close(1103)'), E('onclick', 'ActivateWindow(Settings)')
 	items = [E('item', E('label', '$LOCALIZE[%d]' % text), E('label2', now) if now else None,
-	           E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'), *(to_settings if text == 5 else [close]), E('onclick', action))
-	         for text, icon, action, now in entries]
+	           E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'), *(goes_first(1103, '$VAR[L_Run]action=%s)' % then) if then else to_settings))
+	         for text, icon, then, now in entries]
 	stops = [(31693, 'reload', 'ReloadSkin()', None),
 	         (31695, 'exit', 'Quit()', box_),
 	         (31694, 'exit', 'Quit()', '!' + box_),
@@ -1741,28 +1740,38 @@ def gear_menu():
 	list_ = control('list', *box(0, top, W, len(items) * R), E('orientation', 'vertical'), E('onup', 9001), E('ondown', 9001),
 	                E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W, R, 'entry'), E('content', *items), id=3)
 	list_.taken = stays
-	return E('window', E('defaultcontrol', 3, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         anim('WindowOpen', effect('fade', '0', '100', '160'), condition='!' + LITE), anim('WindowClose', effect('fade', '100', '0', '100'), condition='![%s] + !%s' % (stays, LITE)),
+	# it unfolds from the gear, which turns: the rows first, what is under them from further up; and it folds back into it
+	gear = '%d,%d' % GEAR_AT
+	opens = lambda *more: anim('WindowOpen', *more, condition='!' + LITE, reversible='false')
+	closes = lambda *more: anim('WindowClose', *more, condition='![%s] + !%s' % (stays, LITE), reversible='false')
+	fade_in, fade_out = effect('fade', '0', '100', '160'), effect('fade', '100', '0', '100')
+	unfolds = lambda by, time, *what: control('group', opens(effect('fade', '0', '100', str(time - 40)), effect('slide', '0,-%d' % by, '0,0', str(time), tween='cubic', easing='out')), *what)
+	window = E('window', E('defaultcontrol', 3, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         anim('WindowClose', effect('fade', '100', '100', str(LEAVE)), condition='[%s] + !%s' % (stays, LITE)),
 	         E('onload', 'SetFocus(3,0,absolute)'),  # from the top each time, as a select dialog does
-	         E('onload', 'ClearProperty(%s,home)' % LIGHT_AT),
+	         E('onload', 'ClearProperty(%s,home)' % LIGHT_AT), E('onload', 'ClearProperty(lumen.dusk.then,home)'),
 	         E('controls', veil(),
 	           # Home's gear and clock, where they are there, above the dark: tools/build_home.py
-	           control('group', goes(effect('zoom', '100', '70', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in')), image(1816, 40, 64, 64, 'lumen/disc.png', 'FFEADBC0'),
-	             image(1822, 46, 52, 52, 'lumen/menu_gear.png', 'FF141418', None, None, anim('Conditional', effect('rotate', '0', '-60', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in'), condition='%s + !%s' % (stays, LITE)))),
-	           label(1430, 40, 350, 64, 'L_Clock', 'B3FFFFFF', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)')),
-	           use_if('!' + LITE, 'L_MenuLight'), column(
-	             goes(),
-	             list_,
-	             control('grouplist', *box((slot - size) // 2, below, W, size), E('orientation', 'horizontal'), E('itemgap', slot - size),
+	           control('group', goes(effect('zoom', '100', '70', str(LEAVE), center=gear, tween='cubic', easing='in')), opens(effect('fade', '0', '100', '100')), closes(fade_out),
+	             image(1816, 40, 64, 64, 'lumen/disc.png', 'FFEADBC0'),
+	             image(1822, 46, 52, 52, 'lumen/menu_gear.png', 'FF141418', None, None, anim('Conditional', effect('rotate', '0', '-60', str(LEAVE), center=gear, tween='cubic', easing='in'), condition='%s + !%s' % (stays, LITE)),
+	                   opens(effect('rotate', '60', '0', '300', center=gear, tween='cubic', easing='out')), closes(effect('rotate', '0', '40', '100', center=gear)))),
+	           label(1430, 40, 350, 64, 'L_Clock', 'B3FFFFFF', '$INFO[System.Time]', None, 'right', vis('!Skin.HasSetting(lumen_no_clock)'), opens(fade_in), closes(fade_out)),
+	           use_if('!' + LITE, 'L_MenuLight'), control('group', *box(SCREEN_W - 40 - W, 0),
+	             goes(), opens(effect('zoom', '96', '100', '240', center=gear, tween='cubic', easing='out')),
+	             closes(fade_out, effect('slide', '0,0', '0,-16', '100', tween='sine', easing='in'), effect('zoom', '100', '97', '100', center=gear, tween='sine', easing='in')),
+	             unfolds(28, 200, list_),
+	             unfolds(46, 220, control('grouplist', *box((slot - size) // 2, below, W, size), E('orientation', 'horizontal'), E('itemgap', slot - size),
 	                     *back, *[round_button(9010 + i, icon, cond, close, E('onclick', action))
-	                                          for i, (_, icon, action, cond) in enumerate(stops)], id=9001),
-	             control('grouplist', *box(8, below + size + 8, W, 64), E('orientation', 'horizontal'), E('itemgap', 16),
+	                                          for i, (_, icon, action, cond) in enumerate(stops)], id=9001)),
+	             unfolds(62, 240, control('grouplist', *box(8, below + size + 8, W, 64), E('orientation', 'horizontal'), E('itemgap', 16),
 	                     *[control('label', E('width', slot - 16), E('height', 64), E('font', 'L_Small'), E('textcolor', 'lumen_text_dim'),
 	                               E('align', 'center'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[%d]' % text), vis(cond))
-	                       for text, _, _, cond in stops]),
-	             x=SCREEN_W - 40 - W, start='0,-24', time=180)),
+	                       for text, _, _, cond in stops])))),
 	         type='dialog', id='1103')
+	# the dark stays with it to the settings; and none is left behind as the skin is loaded again or Kodi stops
+	window.leaves_when = '![%s] + !ControlGroup(9001).HasFocus()' % stays
+	return window
 
 
 def menu_light():
@@ -1792,9 +1801,9 @@ def card_menu():
 	Lumen settings > General say Menu (Includes_Lumen.xml: L_RowClick). The card's click filled the info pages'
 	Home properties (lumen.movie.* / lumen.show.* / lumen.ep.*) and lumen.card.* (key, media, cw, dl, local, percent); on
 	load plugin.video.lumen (lumen/cardmenu.py, action=card_state) reads what the card doesn't carry (My List,
-	watched, download, a show's next episode) and sets lumen.card.loaded to the key: the rows that need it show
-	then. The actions are the info pages' own. Every item closes the menu first (force, as the gear menu does; one that plays lets it fade
-	away, as the curtain comes)."""
+	watched, download, a show's next episode) and sets lumen.card.loaded to the key. The rows are there from the start, going by the card
+	until then, as the menu would jump to another height a moment after it opened; only what is rare and the card can't tell comes later. The actions are the info pages' own. Every item closes the menu first. It comes from the side of
+	the screen the card is on (lumen.card.place: its column) and goes back there."""
 	home = 'Window(Home).Property(%s)'.__mod__
 	prop = lambda name: '$INFO[Window(Home).Property(%s)]' % name
 	is_ = lambda name, value: 'String.IsEqual(%s,%s)' % (home(name), value)
@@ -1850,42 +1859,36 @@ def card_menu():
 	# a show in Kodi's library with episodes missing (lumen/browse.py)
 	entries.append((prop('lumen.show.missing'), 'tv', [(None, plugin % ('mine_missing&tmdb_id=' + prop('lumen.show.id')))],
 	                '%s + %s + !%s' % (tv, loaded, empty('lumen.show.missing'))))
-	# My List: the movie, or the show (an episode's too)
-	for inlist, cond, media, tmdb in (('lumen.movie.inlist', mv, 'movie', prop('lumen.movie.id')),
-	                                  ('lumen.show.inlist', '[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
-		action = [(None, plugin % ('mylist&media=%s&tmdb_id=%s' % (media, tmdb)))]
-		entries.append(('$LOCALIZE[31883]', 'plus', action, '%s + %s + %s' % (cond, loaded, empty(inlist))))
-		entries.append(('$LOCALIZE[31884]', 'check', action, '%s + %s + !%s' % (cond, loaded, empty(inlist))))
+	# My List: the movie, or the show (an episode's too); Add until it is known that it is there
+	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
+		entries.append(('$VAR[L_CardListLabel]', '$VAR[L_CardListIcon]', [(None, plugin % ('mylist&media=%s&tmdb_id=%s' % (media, tmdb)))], cond))
 	# its next episodes download by themselves (lumen/follow.py)
-	auto = [(None, plugin % ('follow&tmdb_id=%s' % prop('lumen.show.id')))]
-	for text, icon, on in (('$LOCALIZE[31250]', 'download', ''), ('$LOCALIZE[31251]', 'check', '!')):
-		entries.append((text, icon, auto, '[%s | %s] + %s + %s + %s%s' % (tv, ep, loaded, dl_on, on, empty('lumen.show.auto'))))
+	entries.append(('$VAR[L_CardAutoLabel]', '$VAR[L_CardAutoIcon]', [(None, plugin % ('follow&tmdb_id=%s' % prop('lumen.show.id')))], '[%s | %s] + %s' % (tv, ep, dl_on)))
 	# which of your files of it plays, when there are several (lumen/files.py)
 	for pre, media, args, cond in per.values():
 		entries.append((prop(pre + '.versions'), 'stack', [(None, plugin % ('versions&media=%s&%s' % (media, args)))],
 		                '%s + %s + !%s' % (cond, loaded, empty(pre + '.versions'))))
 	# watched
 	entries.append(('$VAR[L_MovieWatchedLabel]', 'check',
-	                [(None, plugin % ('mark&media=movie&tmdb_id=%s&year=%s' % (prop('lumen.movie.id'), prop('lumen.movie.year'))))],
-	                '%s + %s' % (mv, loaded)))
-	entries.append(('$VAR[L_EpisodeWatchedLabel]', 'check', [(None, plugin % ('mark&media=episode&' + ep_args))],
-	                '%s + %s' % (ep, loaded)))
-	# downloads, as the info pages offer them (lumen/downloads.py publish_state)
+	                [(None, plugin % ('mark&media=movie&tmdb_id=%s&year=%s' % (prop('lumen.movie.id'), prop('lumen.movie.year'))))], mv))
+	entries.append(('$VAR[L_EpisodeWatchedLabel]', 'check', [(None, plugin % ('mark&media=episode&' + ep_args))], ep))
+	# downloads, as the info pages offer them (lumen/downloads.py publish_state); the card's badge says it before that is read
 	for kind, (pre, media, args, cond) in per.items():
-		state = pre + '.dl_state'
-		dl_id = prop(pre + '.dl_id')
+		dl_id = ep_dl_id if kind == 'episode' else 'movie:' + prop('lumen.movie.id')
 		at = '%s + %s' % (cond, loaded)
+		is_now = lambda *values: '[%s]' % ' | '.join('%s + [%s]' % (when, ' | '.join(is_(name, v) if v else empty(name) for v in values))
+		                                             for when, name in ((loaded, pre + '.dl_state'), ('!' + loaded, 'lumen.card.dl')))
 		entries.append(('$LOCALIZE[31826]', 'download', [curtain(media), (None, plugin % ('dl_start&media=%s&%s' % (media, args)))],
-		                '%s + %s + [%s | %s]' % (at, dl_on, empty(state), is_(state, 'failed'))))
+		                '%s + %s + %s' % (cond, dl_on, is_now('', 'failed'))))
 		entries.append(('$LOCALIZE[31885]', 'stop', [(None, plugin % ('dl_cancel&id=' + dl_id))],
-		                '%s + [%s | %s]' % (at, is_(state, 'downloading'), is_(state, 'queued'))))
+		                '%s + %s' % (cond, is_now('downloading', 'queued'))))
 		entries.append(('$LOCALIZE[31825]', 'search', [(None, 'ClearProperty(lumen.dl.mode,home)'), curtain(media),
 		                                                play_path(pre + '.path')],
-		                '%s + [%s | !%s]' % (at, is_(state, 'done'), empty(pre + '.local'))))
+		                '%s + [%s | !%s]' % (cond, is_now('done'), empty(pre + '.local'))))
 		entries.append(('$LOCALIZE[31828]', 'subs', [(None, plugin % ('subs_retry&id=' + dl_id))],
-		                '%s + %s + [%s | %s]' % (at, is_(state, 'done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
+		                '%s + %s + [%s | %s]' % (at, is_now('done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
 		entries.append(('$LOCALIZE[31827]', 'trash', [(None, plugin % ('dl_cancel&id=' + dl_id))],
-		                '%s + %s' % (at, is_(state, 'done'))))
+		                '%s + %s' % (cond, is_now('done'))))
 	# More like this: the full-list page (Custom_1153) on TMDb's recommendations
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
 		entries.append(('$LOCALIZE[31886]', 'stack',
@@ -1894,18 +1897,22 @@ def card_menu():
 		                 (None, 'ActivateWindow(1153)')], cond))
 	# a title of yours that is another one (lumen/correct.py)
 	for cond, own, media, args in ((mv, 'lumen.movie.local', 'movie', per['movie'][2]), (ep, 'lumen.ep.local', 'episode', ep_args),
-	                               (tv, 'lumen.show.local', 'tv', 'tmdb_id=' + prop('lumen.show.id'))):
+	                               ('%s + %s' % (tv, loaded), 'lumen.show.local', 'tv', 'tmdb_id=' + prop('lumen.show.id'))):
 		entries.append(('$LOCALIZE[31247]', 'pencil', [(None, plugin % ('mine_fix&media=%s&%s' % (media, args)))],
-		                '%s + %s + !%s' % (cond, loaded, empty(own))))
+		                '%s + !%s' % (cond, empty(own))))
 	# Remove from Continue Watching (a card of that row)
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
 		entries.append(('$LOCALIZE[31887]', 'clock', [(None, plugin % ('cw_hide&media=%s&tmdb_id=%s' % (media, tmdb)))],
 		                '%s + !%s' % (cond, empty('lumen.card.cw'))))
 
-	raised = lambda actions: any(not isinstance(a, tuple) for a in actions)  # it plays
-	items = [E('item', E('label', text), E('property', 'lumen/menu_%s.png' % icon, name='lumen.icon'),
-	           E('onclick', 'Dialog.Close(1156)' if raised(actions) else 'Dialog.Close(1156,true)'),
-	           *[a if not isinstance(a, tuple) else E('onclick', a[1], condition=a[0]) if a[0] else E('onclick', a[1]) for a in actions], vis(cond))
+	def does(actions):
+		"""The menu goes first; at once with what plays, as the curtain comes over it."""
+		one = lambda a: a if not isinstance(a, tuple) else E('onclick', a[1], condition=a[0]) if a[0] else E('onclick', a[1])
+		if not all(isinstance(a, tuple) for a in actions):
+			return [E('onclick', 'Dialog.Close(1156)'), *map(one, actions)]
+		return [*map(one, actions[:-1]), *goes_first(1156, actions[-1][1])]
+	items = [E('item', E('label', text), E('property', icon if icon[0] == '$' else 'lumen/menu_%s.png' % icon, name='lumen.icon'),
+	           *does(actions), vis(cond))
 	         for text, icon, actions, cond in entries]
 	W, top, R, N = 760, 116, 76, 10
 	variants = [(cond, top + n * R + 40) for n, cond in counts(3, N, least=1)]
@@ -1913,10 +1920,17 @@ def card_menu():
 	              E('scrolltime', 200, tween='cubic', easing='out'), *rows(3, W - 56, R, 'menu'), E('content', *items), id=3)
 	load = plugin % ('card_state&media=%s&tmdb_id=%s&season=%s&episode=%s&key=%s' % (
 		prop('lumen.card.media'), '$VAR[L_CardTmdb]', prop('lumen.ep.season'), prop('lumen.ep.number'), prop('lumen.card.key')))
+	column = 'Window(Home).Property(lumen.card.place)'
+	left, right = 'Integer.IsLess(%s,2)' % column, 'Integer.IsGreater(%s,3)' % column
+	from_card = [anim(way, *[effect('fade', '0' if comes else '100', '100' if comes else '0', '160' if comes else '100'),
+	                         effect('slide', *((by, '0,0') if comes else ('0,0', by)), '260' if comes else '100', tween='cubic' if comes else 'sine', easing='out' if comes else 'in')],
+	                  *([effect('zoom', '97', '100', '260', center='960,540', tween='cubic', easing='out')] if comes else []), condition='!%s%s' % (LITE, cond), reversible='false')
+	             for way, comes, places in (('WindowOpen', True, ('-56,18', '56,18', '0,28')), ('WindowClose', False, ('-24,8', '24,8', '0,14')))
+	             for by, cond in zip(places, (' + ' + left, ' + ' + right, ''))]
 	return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'),
-	         E('onload', 'SetFocus(3,0,absolute)'), E('onload', load),
+	         E('onload', 'SetFocus(3,0,absolute)'), E('onload', 'ClearProperty(lumen.dusk.then,home)'), E('onload', load),
 	         E('controls', E('include', 'L_Dim'),
-	           fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 44, W - 96, None, '$VAR[L_CardMenuTitle]'), lst])),
+	           control('group', *from_card, fitted((SCREEN_W - W) // 2, W, variants, [heading(48, 44, W - 96, None, '$VAR[L_CardMenuTitle]'), control('group', E('include', 'L_PanelIn1'), lst)]))),
 	         type='dialog', id='1156')
 
 
@@ -1981,13 +1995,21 @@ def once_key(id, name, action):
 def card_menu_vars():
 	card = lambda media: 'String.IsEqual(Window(Home).Property(lumen.card.media),%s)' % media
 	show = '$INFO[Window(Home).Property(lumen.show.title)]'
+	listed = '!String.IsEmpty(Window(Home).Property(lumen.%s.inlist))'
+	loaded = 'String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key))'
+	in_list = loaded + ' + [[%s + %s] | [!%s + %s]]' % (
+		card('movie'), listed % 'movie', card('movie'), listed % 'show')
+	auto = '%s + !String.IsEmpty(Window(Home).Property(lumen.show.auto))' % loaded
 	return [E('variable', E('value', '$INFO[Window(Home).Property(lumen.movie.title)]', condition=card('movie')),
 	          E('value', show + '$INFO[Window(Home).Property(lumen.ep.code),  [COLOR lumen_text_dim],[/COLOR]]', condition=card('episode')),
 	          E('value', show), name='L_CardMenuTitle'),
 	        E('variable', E('value', '$INFO[Window(Home).Property(lumen.movie.id)]', condition=card('movie')),
 	          E('value', '$INFO[Window(Home).Property(lumen.show.id)]'), name='L_CardTmdb'),
 	        E('variable', E('value', '$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.movie.title)]', condition=card('movie')),
-	          E('value', '$LOCALIZE[31886]: ' + show), name='L_CardSimilarTitle')]
+	          E('value', '$LOCALIZE[31886]: ' + show), name='L_CardSimilarTitle'),
+	        *[E('variable', E('value', there, condition=when), E('value', out), name=name) for name, when, there, out in (
+	            ('L_CardListLabel', in_list, '$LOCALIZE[31884]', '$LOCALIZE[31883]'), ('L_CardListIcon', in_list, 'lumen/menu_check.png', 'lumen/menu_plus.png'),
+	            ('L_CardAutoLabel', auto, '$LOCALIZE[31251]', '$LOCALIZE[31250]'), ('L_CardAutoIcon', auto, 'lumen/menu_check.png', 'lumen/menu_download.png'))]]
 
 
 def settings_list_vars():
@@ -2014,6 +2036,7 @@ if __name__ == '__main__':
 			('Custom_1101_SettingsList.xml', settings_list, "the player's settings menu"),
 			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu'),
 			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu"),
+			('Custom_1167_LumenDusk.xml', dusk_window, 'the dark that dialogs leave behind'),  # after the menus: it does what they ask for
 			('Custom_1158_LumenMenuKey.xml', lambda: card_key(1158, '1', 'ContextMenu'), 'the menu key on a card'),
 			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),

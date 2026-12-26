@@ -1418,6 +1418,7 @@
 					<pagecontrol>1418</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1411" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -1593,6 +1594,7 @@
 					<pagecontrol>1419</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1412" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -1768,6 +1770,7 @@
 					<pagecontrol>1417</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1413" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -3158,6 +3161,7 @@
 					<pagecontrol>1461</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1451" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -3333,6 +3337,7 @@
 					<pagecontrol>1462</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1452" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -3508,6 +3513,7 @@
 					<pagecontrol>1463</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1453" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />
@@ -3683,6 +3689,7 @@
 					<pagecontrol>1466</pagecontrol>
 					<include content="L_RowClick">
 						<param name="id" value="1456" />
+						<param name="place" value="Column" />
 					</include>
 					<include content="L_Scroll">
 						<param name="time" value="240" />

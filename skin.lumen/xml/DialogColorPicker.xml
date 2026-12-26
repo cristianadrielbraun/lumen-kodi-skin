@@ -3,10 +3,8 @@
 <window type="dialog">
 	<defaultcontrol always="true">6</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
-	</include>
+	<!-- it opens and closes by its parts: L_DarkFades, L_ColumnIn, L_ColumnOut -->
+	<include content="L_Leaves_veil" />
 	<controls>
 		<control type="image">
 			<left>0</left>
@@ -15,6 +13,7 @@
 			<height>1080</height>
 			<texture>lumen/veil.png</texture>
 			<visible>!VideoPlayer.IsFullscreen</visible>
+			<include>L_DarkFades</include>
 		</control>
 		<control type="image">
 			<left>640</left>
@@ -23,133 +22,143 @@
 			<height>1080</height>
 			<texture>lumen/veil_side.png</texture>
 			<visible>VideoPlayer.IsFullscreen</visible>
+			<include>L_WinFade</include>
 		</control>
 		<control type="group">
 			<left>1120</left>
 			<top>0</top>
-			<animation effect="slide" start="60,0" end="0,0" time="280" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
-			<control type="label" id="1">
-				<left>28</left>
-				<top>48</top>
-				<width>704</width>
-				<height>120</height>
-				<font>L_PageTitle</font>
-				<textcolor>lumen_text</textcolor>
-				<aligny>center</aligny>
-				<wrapmultiline>true</wrapmultiline>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnOut</include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn0</include>
+				<control type="label" id="1">
+					<left>28</left>
+					<top>48</top>
+					<width>704</width>
+					<height>120</height>
+					<font>L_PageTitle</font>
+					<textcolor>lumen_text</textcolor>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+				</control>
+				<control type="image">
+					<left>26</left>
+					<top>186</top>
+					<width>76</width>
+					<height>76</height>
+					<texture colordiffuse="40FFFFFF">lumen/swatch.png</texture>
+				</control>
+				<control type="image">
+					<left>28</left>
+					<top>188</top>
+					<width>72</width>
+					<height>72</height>
+					<texture colordiffuse="$INFO[Container(6).ListItem.Label2]">lumen/swatch.png</texture>
+				</control>
+				<control type="label">
+					<left>124</left>
+					<top>188</top>
+					<width>400</width>
+					<height>72</height>
+					<font>L_MenuFocus</font>
+					<textcolor>lumen_text</textcolor>
+					<selectedcolor>lumen_text</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Container(6).ListItem.Label]</label>
+				</control>
+				<control type="label" id="2">
+					<left>532</left>
+					<top>188</top>
+					<width>200</width>
+					<height>72</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>right</align>
+					<aligny>center</aligny>
+				</control>
 			</control>
-			<control type="image">
-				<left>26</left>
-				<top>186</top>
-				<width>76</width>
-				<height>76</height>
-				<texture colordiffuse="40FFFFFF">lumen/swatch.png</texture>
-			</control>
-			<control type="image">
-				<left>28</left>
-				<top>188</top>
-				<width>72</width>
-				<height>72</height>
-				<texture colordiffuse="$INFO[Container(6).ListItem.Label2]">lumen/swatch.png</texture>
-			</control>
-			<control type="label">
-				<left>124</left>
-				<top>188</top>
-				<width>400</width>
-				<height>72</height>
-				<font>L_MenuFocus</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$INFO[Container(6).ListItem.Label]</label>
-			</control>
-			<control type="label" id="2">
-				<left>532</left>
-				<top>188</top>
-				<width>200</width>
-				<height>72</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<align>right</align>
-				<aligny>center</aligny>
-			</control>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="6" />
-				<param name="left" value="0" />
-				<param name="top" value="292" />
-				<param name="w" value="108" />
-				<param name="h" value="108" />
-				<param name="at" value="Row" />
-				<param name="by" value="0,108" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/ring_swatch.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="0" />
-				<param name="shown" value="Control.HasFocus(6) + Integer.IsGreater(Container(6).NumAllItems,0)" />
-				<param name="wall" value="true" />
-				<param name="right" value="108,0" />
-			</include>
-			<control type="panel" id="6">
-				<left>0</left>
-				<top>292</top>
-				<width>756</width>
-				<height>648</height>
-				<orientation>vertical</orientation>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<onup>9001</onup>
-				<ondown>9001</ondown>
-				<pagecontrol>60</pagecontrol>
-				<itemlayout height="108" width="108">
-					<control type="image">
-						<left>12</left>
-						<top>12</top>
-						<width>84</width>
-						<height>84</height>
-						<texture colordiffuse="$INFO[ListItem.Label2]">lumen/swatch.png</texture>
-					</control>
-				</itemlayout>
-				<focusedlayout height="108" width="108">
-					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-						<param name="left" value="0" />
-						<param name="top" value="0" />
-						<param name="w" value="108" />
-						<param name="h" value="108" />
-						<param name="texture" value="lumen/ring_swatch.png" />
-						<param name="colour" value="lumen_focus" />
-						<param name="border" value="0" />
-						<param name="of" value="6" />
-					</include>
-					<control type="image">
-						<left>12</left>
-						<top>12</top>
-						<width>84</width>
-						<height>84</height>
-						<texture colordiffuse="$INFO[ListItem.Label2]">lumen/swatch.png</texture>
-					</control>
-				</focusedlayout>
-			</control>
-			<include content="L_ScrollBar">
-				<param name="of" value="6" />
-				<param name="id" value="60" />
-				<param name="left" value="774" />
-				<param name="top" value="296" />
-				<param name="height" value="640" />
-			</include>
-			<control type="grouplist" id="9001">
-				<left>0</left>
-				<top>976</top>
-				<width>760</width>
-				<height>64</height>
-				<orientation>horizontal</orientation>
-				<align>left</align>
-				<itemgap>16</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
-				<ondown>6</ondown>
-				<onup>6</onup>
-				<include content="L_PillButton">
-					<param name="id" value="7" />
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn1</include>
+				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="6" />
+					<param name="left" value="0" />
+					<param name="top" value="292" />
+					<param name="w" value="108" />
+					<param name="h" value="108" />
+					<param name="at" value="Row" />
+					<param name="by" value="0,108" />
+					<param name="first" value="false" />
+					<param name="texture" value="lumen/ring_swatch.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="0" />
+					<param name="shown" value="Control.HasFocus(6) + Integer.IsGreater(Container(6).NumAllItems,0)" />
+					<param name="wall" value="true" />
+					<param name="right" value="108,0" />
 				</include>
+				<control type="panel" id="6">
+					<left>0</left>
+					<top>292</top>
+					<width>756</width>
+					<height>648</height>
+					<orientation>vertical</orientation>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<onup>9001</onup>
+					<ondown>9001</ondown>
+					<pagecontrol>60</pagecontrol>
+					<itemlayout height="108" width="108">
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>84</width>
+							<height>84</height>
+							<texture colordiffuse="$INFO[ListItem.Label2]">lumen/swatch.png</texture>
+						</control>
+					</itemlayout>
+					<focusedlayout height="108" width="108">
+						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+							<param name="left" value="0" />
+							<param name="top" value="0" />
+							<param name="w" value="108" />
+							<param name="h" value="108" />
+							<param name="texture" value="lumen/ring_swatch.png" />
+							<param name="colour" value="lumen_focus" />
+							<param name="border" value="0" />
+							<param name="of" value="6" />
+						</include>
+						<control type="image">
+							<left>12</left>
+							<top>12</top>
+							<width>84</width>
+							<height>84</height>
+							<texture colordiffuse="$INFO[ListItem.Label2]">lumen/swatch.png</texture>
+						</control>
+					</focusedlayout>
+				</control>
+				<include content="L_ScrollBar">
+					<param name="of" value="6" />
+					<param name="id" value="60" />
+					<param name="left" value="774" />
+					<param name="top" value="296" />
+					<param name="height" value="640" />
+				</include>
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn2</include>
+				<control type="grouplist" id="9001">
+					<left>0</left>
+					<top>976</top>
+					<width>760</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>left</align>
+					<itemgap>16</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<ondown>6</ondown>
+					<onup>6</onup>
+					<include content="L_PillButton">
+						<param name="id" value="7" />
+					</include>
+				</control>
 			</control>
 		</control>
 	</controls>

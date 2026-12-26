@@ -54,15 +54,114 @@
 	</include>
 	<include name="L_DialogOpen">
 		<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_DialogOpen_Anim</include>
 	</include>
-	<include name="L_DialogOpen_Anim">
+	<!-- What a dialog darkens the page with: it comes up with it, and stays until the dialog has gone, to be taken over (Custom_1167); not over a video -->
+	<expression name="L_DuskComes">!Skin.HasSetting(lumen_lite) + !VideoPlayer.IsFullscreen + String.IsEmpty(Window(Home).Property(lumen.curtain))</expression>
+	<include name="L_DarkFades">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_DarkFades_Anim</include>
+	</include>
+	<include name="L_DarkFades_Anim">
 		<animation type="WindowOpen" reversible="false">
 			<effect type="fade" start="0" end="100" time="160" />
-			<effect type="zoom" start="96" end="100" time="220" center="960,540" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" condition="!$EXP[L_DuskComes]" reversible="false">
+			<effect type="fade" start="100" end="0" time="100" />
+		</animation>
+	</include>
+	<include name="L_Leaves_veil">
+		<param name="when" default="true" />
+		<definition>
+			<onunload condition="$EXP[L_DuskComes] + [$PARAM[when]]">SetProperty(lumen.dusk.of,veil,home)</onunload>
+			<onunload condition="$EXP[L_DuskComes] + [$PARAM[when]]">SetProperty(lumen.dusk,1,home)</onunload>
+		</definition>
+	</include>
+	<include name="L_Leaves_dim">
+		<param name="when" default="true" />
+		<definition>
+			<onunload condition="$EXP[L_DuskComes] + [$PARAM[when]]">SetProperty(lumen.dusk.of,dim,home)</onunload>
+			<onunload condition="$EXP[L_DuskComes] + [$PARAM[when]]">SetProperty(lumen.dusk,1,home)</onunload>
+		</definition>
+	</include>
+	<!-- Dialogs in the middle, and what is in them -->
+	<include name="L_PanelIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PanelIn_Anim</include>
+	</include>
+	<include name="L_PanelIn_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="160" />
+			<effect type="slide" start="0,28" end="0,0" time="260" tween="cubic" easing="out" />
+			<effect type="zoom" start="97" end="100" time="260" center="960,540" tween="cubic" easing="out" />
 		</animation>
 		<animation type="WindowClose" reversible="false">
 			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="0,14" time="100" tween="sine" easing="in" />
+		</animation>
+	</include>
+	<include name="L_PanelIn1">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PanelIn1_Anim</include>
+	</include>
+	<include name="L_PanelIn1_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="slide" start="0,10" end="0,0" time="290" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_PanelIn2">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_PanelIn2_Anim</include>
+	</include>
+	<include name="L_PanelIn2_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="slide" start="0,22" end="0,0" time="320" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_SheetIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_SheetIn_Anim</include>
+	</include>
+	<include name="L_SheetIn_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="160" />
+			<effect type="slide" start="0,72" end="0,0" time="300" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="0,48" time="100" tween="sine" easing="in" />
+		</animation>
+	</include>
+	<include name="L_FieldIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FieldIn_Anim</include>
+	</include>
+	<include name="L_FieldIn_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="180" />
+			<effect type="slide" start="0,-28" end="0,0" time="280" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="0,-14" time="100" tween="sine" easing="in" />
+		</animation>
+	</include>
+	<!-- A column at the right (column in the script): its title, its list, what is under that -->
+	<include name="L_ColumnIn0">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="140" />
+			<effect type="slide" start="26,0" end="0,0" time="220" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_ColumnIn1">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="170" />
+			<effect type="slide" start="46,0" end="0,0" time="260" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_ColumnIn2">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200" />
+			<effect type="slide" start="70,0" end="0,0" time="300" tween="cubic" easing="out" />
+		</animation>
+	</include>
+	<include name="L_ColumnOut">
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="100" />
+			<effect type="slide" start="0,0" end="26,0" time="100" tween="sine" easing="in" />
 		</animation>
 	</include>
 	<include name="L_PageOpen">
@@ -85,6 +184,20 @@
 		</animation>
 		<animation type="WindowClose" reversible="false">
 			<effect type="fade" start="100" end="0" time="160" />
+			<effect type="slide" start="0,0" end="40,0" time="160" tween="sine" easing="in" />
+		</animation>
+	</include>
+	<include name="L_DropOpen">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_DropOpen_Anim</include>
+	</include>
+	<include name="L_DropOpen_Anim">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="200" />
+			<effect type="slide" start="0,-32" end="0,0" time="260" tween="cubic" easing="out" />
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="160" />
+			<effect type="slide" start="0,0" end="0,-32" time="160" tween="sine" easing="in" />
 		</animation>
 	</include>
 	<include name="L_SwapIn">
@@ -98,7 +211,7 @@
 			<width>1920</width>
 			<height>1080</height>
 			<texture colordiffuse="lumen_dim">lumen/white.png</texture>
-			<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<include>L_DarkFades</include>
 		</control>
 	</include>
 	<include name="L_Panel">

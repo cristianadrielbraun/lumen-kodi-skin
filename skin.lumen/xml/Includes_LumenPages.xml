@@ -13996,4 +13996,20 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.card.media),movie)">$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.movie.title)]</value>
 		<value>$LOCALIZE[31886]: $INFO[Window(Home).Property(lumen.show.title)]</value>
 	</variable>
+	<variable name="L_CardListLabel">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [[String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.movie.inlist))] | [!String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))]]">$LOCALIZE[31884]</value>
+		<value>$LOCALIZE[31883]</value>
+	</variable>
+	<variable name="L_CardListIcon">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [[String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.movie.inlist))] | [!String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))]]">lumen/menu_check.png</value>
+		<value>lumen/menu_plus.png</value>
+	</variable>
+	<variable name="L_CardAutoLabel">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))">$LOCALIZE[31251]</value>
+		<value>$LOCALIZE[31250]</value>
+	</variable>
+	<variable name="L_CardAutoIcon">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))">lumen/menu_check.png</value>
+		<value>lumen/menu_download.png</value>
+	</variable>
 </includes>

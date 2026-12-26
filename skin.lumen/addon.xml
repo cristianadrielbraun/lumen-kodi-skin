@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.41.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.42.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.41.2: The buttons on the pages of films, shows, episodes and people, and on Surprise, move like the tabs do: the light fades out of one and into the next with a small movement. Lite changes at once, as before.
+		<news>0.42.0: Menus and small dialogs have their movement. The settings menu unfolds from its icon, which turns a little; a card's menu comes from the side its card is on, complete from the start, and goes back there. Lists at the right come in one part after the other, questions rise a little into their place, the keyboard comes up from the bottom edge, and Kodi's small menus grow out of what they belong to. The page behind darkens and lights up again softly, and stays dark when one list or question follows another, where it flashed until now. A page opened from a card's menu has the full movement from the card. In Lite nothing changes.
+0.41.2: The buttons on the pages of films, shows, episodes and people, and on Surprise, move like the tabs do: the light fades out of one and into the next with a small movement. Lite changes at once, as before.
 0.41.1: On Home, the top bar is empty while the settings icon is selected: no grey mark stays on the last tab.
 0.41.0: Shows can download by themselves: the new Auto-download button on a show's page, also in its card's menu, takes care of its new episodes, or of the next ones you haven't watched. Free up space, in the downloads of the Library tab and in Lumen settings, shows which downloads can go, those you watched first. Lumen settings, Downloads, has two new tabs: Automatic, with the shows, the quality and the largest file, and Space.
 0.40.4: Going on past the end of a row, a wall, a list or a line of tabs is much calmer: the ring or the light fades out where it is and fades in at the other end, and moves only a few pixels as it does.

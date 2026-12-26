@@ -4,319 +4,161 @@
 	<defaultcontrol always="true">3</defaultcontrol>
 	<include>L_DialogOpen</include>
 	<onload>SetFocus(3,0,absolute)</onload>
+	<onload>ClearProperty(lumen.dusk.then,home)</onload>
 	<onload>$VAR[L_Run]action=card_state&amp;media=$INFO[Window(Home).Property(lumen.card.media)]&amp;tmdb_id=$VAR[L_CardTmdb]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]&amp;key=$INFO[Window(Home).Property(lumen.card.key)])</onload>
+	<include content="L_Leaves_dim" />
 	<controls>
 		<include>L_Dim</include>
 		<control type="group">
-			<left>580</left>
-			<top>82</top>
-			<animation effect="slide" end="0,342" time="1" condition="Integer.IsLessOrEqual(Container(3).NumItems,1)">Conditional</animation>
-			<animation effect="slide" end="0,304" time="1" condition="Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
-			<animation effect="slide" end="0,266" time="1" condition="Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
-			<animation effect="slide" end="0,228" time="1" condition="Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
-			<animation effect="slide" end="0,190" time="1" condition="Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
-			<animation effect="slide" end="0,152" time="1" condition="Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
-			<animation effect="slide" end="0,114" time="1" condition="Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
-			<animation effect="slide" end="0,76" time="1" condition="Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
-			<animation effect="slide" end="0,38" time="1" condition="Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Integer.IsLess(Window(Home).Property(lumen.card.place),2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="160" />
+				<effect type="slide" start="-56,18" end="0,0" time="260" tween="cubic" easing="out" />
+				<effect type="zoom" start="97" end="100" time="260" center="960,540" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Integer.IsGreater(Window(Home).Property(lumen.card.place),3)" reversible="false">
+				<effect type="fade" start="0" end="100" time="160" />
+				<effect type="slide" start="56,18" end="0,0" time="260" tween="cubic" easing="out" />
+				<effect type="zoom" start="97" end="100" time="260" center="960,540" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+				<effect type="fade" start="0" end="100" time="160" />
+				<effect type="slide" start="0,28" end="0,0" time="260" tween="cubic" easing="out" />
+				<effect type="zoom" start="97" end="100" time="260" center="960,540" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Integer.IsLess(Window(Home).Property(lumen.card.place),2)" reversible="false">
+				<effect type="fade" start="100" end="0" time="100" />
+				<effect type="slide" start="0,0" end="-24,8" time="100" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Integer.IsGreater(Window(Home).Property(lumen.card.place),3)" reversible="false">
+				<effect type="fade" start="100" end="0" time="100" />
+				<effect type="slide" start="0,0" end="24,8" time="100" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+				<effect type="fade" start="100" end="0" time="100" />
+				<effect type="slide" start="0,0" end="0,14" time="100" tween="sine" easing="in" />
+			</animation>
 			<control type="group">
-				<visible>Integer.IsLessOrEqual(Container(3).NumItems,1)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="232" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,2)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="308" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,3)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="384" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,4)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="460" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,5)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="536" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,6)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="612" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,7)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="688" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,8)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="764" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsEqual(Container(3).NumItems,9)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="840" />
-				</include>
-			</control>
-			<control type="group">
-				<visible>Integer.IsGreaterOrEqual(Container(3).NumItems,10)</visible>
-				<include content="L_Panel">
-					<param name="width" value="760" />
-					<param name="height" value="916" />
-				</include>
-			</control>
-			<control type="label">
-				<left>48</left>
-				<top>44</top>
-				<width>664</width>
-				<height>44</height>
-				<font>L_Header</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_CardMenuTitle]</label>
-			</control>
-			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="3" />
-			</include>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="3" />
-				<param name="left" value="28" />
-				<param name="top" value="120" />
-				<param name="w" value="704" />
-				<param name="h" value="68" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,76" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(3) + Integer.IsGreater(Container(3).NumAllItems,0)" />
-			</include>
-			<control type="list" id="3">
-				<left>28</left>
-				<top>116</top>
-				<width>704</width>
-				<height>760</height>
-				<orientation>vertical</orientation>
-				<onup>3</onup>
-				<ondown>3</ondown>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<itemlayout height="76" width="704">
-					<control type="image">
-						<left>22</left>
-						<top>20</top>
-						<width>36</width>
-						<height>36</height>
-						<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-					</control>
-					<control type="label">
-						<left>80</left>
-						<top>4</top>
-						<width>596</width>
-						<height>68</height>
-						<font>L_Menu</font>
-						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>!ListItem.Property(lumen.dim)</visible>
-					</control>
-					<control type="label">
-						<left>80</left>
-						<top>4</top>
-						<width>596</width>
-						<height>68</height>
-						<font>L_Menu</font>
-						<textcolor>lumen_disabled</textcolor>
-						<selectedcolor>lumen_disabled</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
-						<visible>ListItem.Property(lumen.dim)</visible>
-					</control>
-					<control type="group">
-						<left>636</left>
-						<top>18</top>
-						<width>40</width>
-						<height>40</height>
-						<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>40</width>
-							<height>40</height>
-							<texture colordiffuse="lumen_text">lumen/disc.png</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>40</width>
-							<height>40</height>
-							<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout height="76" width="704">
-					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-						<param name="left" value="0" />
-						<param name="top" value="4" />
+				<left>580</left>
+				<top>82</top>
+				<animation effect="slide" end="0,342" time="1" condition="Integer.IsLessOrEqual(Container(3).NumItems,1)">Conditional</animation>
+				<animation effect="slide" end="0,304" time="1" condition="Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
+				<animation effect="slide" end="0,266" time="1" condition="Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
+				<animation effect="slide" end="0,228" time="1" condition="Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
+				<animation effect="slide" end="0,190" time="1" condition="Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+				<animation effect="slide" end="0,152" time="1" condition="Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+				<animation effect="slide" end="0,114" time="1" condition="Integer.IsEqual(Container(3).NumItems,7)">Conditional</animation>
+				<animation effect="slide" end="0,76" time="1" condition="Integer.IsEqual(Container(3).NumItems,8)">Conditional</animation>
+				<animation effect="slide" end="0,38" time="1" condition="Integer.IsEqual(Container(3).NumItems,9)">Conditional</animation>
+				<control type="group">
+					<visible>Integer.IsLessOrEqual(Container(3).NumItems,1)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="232" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,2)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="308" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,3)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="384" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,4)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="460" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,5)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="536" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,6)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="612" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,7)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="688" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,8)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="764" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsEqual(Container(3).NumItems,9)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="840" />
+					</include>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreaterOrEqual(Container(3).NumItems,10)</visible>
+					<include content="L_Panel">
+						<param name="width" value="760" />
+						<param name="height" value="916" />
+					</include>
+				</control>
+				<control type="label">
+					<left>48</left>
+					<top>44</top>
+					<width>664</width>
+					<height>44</height>
+					<font>L_Header</font>
+					<textcolor>lumen_text</textcolor>
+					<selectedcolor>lumen_text</selectedcolor>
+					<aligny>center</aligny>
+					<label>$VAR[L_CardMenuTitle]</label>
+				</control>
+				<control type="group">
+					<include>L_PanelIn1</include>
+					<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="of" value="3" />
+					</include>
+					<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="of" value="3" />
+						<param name="left" value="28" />
+						<param name="top" value="120" />
 						<param name="w" value="704" />
 						<param name="h" value="68" />
+						<param name="at" value="Position" />
+						<param name="by" value="0,76" />
+						<param name="first" value="false" />
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="3" />
+						<param name="shown" value="Control.HasFocus(3) + Integer.IsGreater(Container(3).NumAllItems,0)" />
 					</include>
-					<control type="group">
-						<include content="L_InkUnder">
-							<param name="of" value="3" />
-						</include>
-						<control type="image">
-							<left>22</left>
-							<top>20</top>
-							<width>36</width>
-							<height>36</height>
-							<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-						</control>
-						<control type="label">
-							<left>80</left>
-							<top>4</top>
-							<width>596</width>
-							<height>68</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>!ListItem.Property(lumen.dim)</visible>
-						</control>
-						<control type="label">
-							<left>80</left>
-							<top>4</top>
-							<width>596</width>
-							<height>68</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_disabled</textcolor>
-							<selectedcolor>lumen_disabled</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>ListItem.Property(lumen.dim)</visible>
-						</control>
-						<control type="group">
-							<left>636</left>
-							<top>18</top>
-							<width>40</width>
-							<height>40</height>
-							<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>40</width>
-								<height>40</height>
-								<texture colordiffuse="lumen_text">lumen/disc.png</texture>
-							</control>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>40</width>
-								<height>40</height>
-								<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
-							</control>
-						</control>
-					</control>
-					<control type="group">
-						<include content="L_InkOver">
-							<param name="of" value="3" />
-						</include>
-						<control type="image">
-							<left>0</left>
-							<top>4</top>
-							<width>704</width>
-							<height>68</height>
-							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(3)</visible>
-						</control>
-						<control type="group">
-							<visible>Control.HasFocus(3)</visible>
-							<control type="image">
-								<left>22</left>
-								<top>20</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Property(lumen.icon)]</texture>
-							</control>
-							<control type="label">
-								<left>80</left>
-								<top>4</top>
-								<width>596</width>
-								<height>68</height>
-								<font>L_MenuFocus</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label]</label>
-								<visible>!ListItem.Property(lumen.dim)</visible>
-							</control>
-							<control type="label">
-								<left>80</left>
-								<top>4</top>
-								<width>596</width>
-								<height>68</height>
-								<font>L_MenuFocus</font>
-								<textcolor>lumen_disabled</textcolor>
-								<selectedcolor>lumen_disabled</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label]</label>
-								<visible>ListItem.Property(lumen.dim)</visible>
-							</control>
-							<control type="group">
-								<left>636</left>
-								<top>18</top>
-								<width>40</width>
-								<height>40</height>
-								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>40</width>
-									<height>40</height>
-									<texture colordiffuse="lumen_focus_text">lumen/disc.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>40</width>
-									<height>40</height>
-									<texture colordiffuse="lumen_text">lumen/tick.png</texture>
-								</control>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(3)</visible>
+					<control type="list" id="3">
+						<left>28</left>
+						<top>116</top>
+						<width>704</width>
+						<height>760</height>
+						<orientation>vertical</orientation>
+						<onup>3</onup>
+						<ondown>3</ondown>
+						<scrolltime tween="cubic" easing="out">200</scrolltime>
+						<itemlayout height="76" width="704">
 							<control type="image">
 								<left>22</left>
 								<top>20</top>
@@ -369,356 +211,577 @@
 									<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
 								</control>
 							</control>
-						</control>
+						</itemlayout>
+						<focusedlayout height="76" width="704">
+							<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+								<param name="left" value="0" />
+								<param name="top" value="4" />
+								<param name="w" value="704" />
+								<param name="h" value="68" />
+								<param name="texture" value="lumen/list_pill.png" />
+								<param name="colour" value="lumen_focus" />
+								<param name="border" value="32" />
+								<param name="of" value="3" />
+							</include>
+							<control type="group">
+								<include content="L_InkUnder">
+									<param name="of" value="3" />
+								</include>
+								<control type="image">
+									<left>22</left>
+									<top>20</top>
+									<width>36</width>
+									<height>36</height>
+									<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
+								</control>
+								<control type="label">
+									<left>80</left>
+									<top>4</top>
+									<width>596</width>
+									<height>68</height>
+									<font>L_Menu</font>
+									<textcolor>lumen_text</textcolor>
+									<selectedcolor>lumen_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label]</label>
+									<visible>!ListItem.Property(lumen.dim)</visible>
+								</control>
+								<control type="label">
+									<left>80</left>
+									<top>4</top>
+									<width>596</width>
+									<height>68</height>
+									<font>L_Menu</font>
+									<textcolor>lumen_disabled</textcolor>
+									<selectedcolor>lumen_disabled</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label]</label>
+									<visible>ListItem.Property(lumen.dim)</visible>
+								</control>
+								<control type="group">
+									<left>636</left>
+									<top>18</top>
+									<width>40</width>
+									<height>40</height>
+									<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>40</width>
+										<height>40</height>
+										<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>40</width>
+										<height>40</height>
+										<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+									</control>
+								</control>
+							</control>
+							<control type="group">
+								<include content="L_InkOver">
+									<param name="of" value="3" />
+								</include>
+								<control type="image">
+									<left>0</left>
+									<top>4</top>
+									<width>704</width>
+									<height>68</height>
+									<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+									<visible>!Control.HasFocus(3)</visible>
+								</control>
+								<control type="group">
+									<visible>Control.HasFocus(3)</visible>
+									<control type="image">
+										<left>22</left>
+										<top>20</top>
+										<width>36</width>
+										<height>36</height>
+										<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Property(lumen.icon)]</texture>
+									</control>
+									<control type="label">
+										<left>80</left>
+										<top>4</top>
+										<width>596</width>
+										<height>68</height>
+										<font>L_MenuFocus</font>
+										<textcolor>lumen_focus_text</textcolor>
+										<selectedcolor>lumen_focus_text</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>80</left>
+										<top>4</top>
+										<width>596</width>
+										<height>68</height>
+										<font>L_MenuFocus</font>
+										<textcolor>lumen_disabled</textcolor>
+										<selectedcolor>lumen_disabled</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="group">
+										<left>636</left>
+										<top>18</top>
+										<width>40</width>
+										<height>40</height>
+										<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_focus_text">lumen/disc.png</texture>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_text">lumen/tick.png</texture>
+										</control>
+									</control>
+								</control>
+								<control type="group">
+									<visible>!Control.HasFocus(3)</visible>
+									<control type="image">
+										<left>22</left>
+										<top>20</top>
+										<width>36</width>
+										<height>36</height>
+										<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
+									</control>
+									<control type="label">
+										<left>80</left>
+										<top>4</top>
+										<width>596</width>
+										<height>68</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_text</textcolor>
+										<selectedcolor>lumen_text</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>80</left>
+										<top>4</top>
+										<width>596</width>
+										<height>68</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_disabled</textcolor>
+										<selectedcolor>lumen_disabled</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="group">
+										<left>636</left>
+										<top>18</top>
+										<width>40</width>
+										<height>40</height>
+										<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+										</control>
+									</control>
+								</control>
+							</control>
+						</focusedlayout>
+						<content>
+							<item>
+								<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
+								<property name="lumen.icon">lumen/menu_play.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="movie" />
+									<param name="at" value="card" />
+									<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
+									<param name="step" value="file" />
+								</include>
+								<include content="L_CurtainUp">
+									<param name="of" value="movie" />
+									<param name="at" value="card" />
+									<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+									<param name="step" value="search" />
+								</include>
+								<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
+								<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<include content="L_PlayPath">
+									<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+									<param name="path" value="Window(Home).Property(lumen.movie.path)" />
+								</include>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+							</item>
+							<item>
+								<label>$VAR[L_EpVerb] $INFO[Window(Home).Property(lumen.ep.code)]</label>
+								<property name="lumen.icon">lumen/menu_play.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="episode" />
+									<param name="at" value="card" />
+									<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
+									<param name="step" value="file" />
+								</include>
+								<include content="L_CurtainUp">
+									<param name="of" value="episode" />
+									<param name="at" value="card" />
+									<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+									<param name="step" value="search" />
+								</include>
+								<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)]&amp;percent=)</onclick>
+								<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<include content="L_PlayPath">
+									<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
+									<param name="path" value="Window(Home).Property(lumen.ep.path)" />
+								</include>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
+							</item>
+							<item>
+								<label>$VAR[L_ShowPlayLabel]</label>
+								<property name="lumen.icon">lumen/menu_play.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="show" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<include content="L_PlayPath">
+									<param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" />
+									<param name="path" value="Window(Home).Property(lumen.show.next_path)" />
+								</include>
+								<onclick condition="String.IsEmpty(Window(Home).Property(lumen.show.next_path)) | !String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31880]</label>
+								<property name="lumen.icon">lumen/menu_reload.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="movie" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<onclick>$VAR[L_Run]action=play_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31880]</label>
+								<property name="lumen.icon">lumen/menu_reload.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="episode" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<onclick>$VAR[L_Run]action=play_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31881]</label>
+								<property name="lumen.icon">lumen/menu_info.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1154,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1154)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31881]</label>
+								<property name="lumen.icon">lumen/menu_info.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1150,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1150)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31882]</label>
+								<property name="lumen.icon">lumen/menu_info.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1155,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1155)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31830]</label>
+								<property name="lumen.icon">lumen/menu_tv.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1150,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1150)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
+							</item>
+							<item>
+								<label>$INFO[Window(Home).Property(lumen.show.missing)]</label>
+								<property name="lumen.icon">lumen/menu_tv.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_missing,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mine_missing&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.missing))</visible>
+							</item>
+							<item>
+								<label>$VAR[L_CardListLabel]</label>
+								<property name="lumen.icon">$VAR[L_CardListIcon]</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mylist,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+							</item>
+							<item>
+								<label>$VAR[L_CardListLabel]</label>
+								<property name="lumen.icon">$VAR[L_CardListIcon]</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mylist2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)]</visible>
+							</item>
+							<item>
+								<label>$VAR[L_CardAutoLabel]</label>
+								<property name="lumen.icon">$VAR[L_CardAutoIcon]</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,follow,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+							</item>
+							<item>
+								<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
+								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,versions,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.versions))</visible>
+							</item>
+							<item>
+								<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
+								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,versions2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.ep.versions))</visible>
+							</item>
+							<item>
+								<label>$VAR[L_MovieWatchedLabel]</label>
+								<property name="lumen.icon">lumen/menu_check.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mark,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+							</item>
+							<item>
+								<label>$VAR[L_EpisodeWatchedLabel]</label>
+								<property name="lumen.icon">lumen/menu_check.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mark2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31826]</label>
+								<property name="lumen.icon">lumen/menu_download.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="movie" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<onclick>$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEmpty(Window(Home).Property(lumen.card.dl)) | String.IsEqual(Window(Home).Property(lumen.card.dl),failed)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31885]</label>
+								<property name="lumen.icon">lumen/menu_stop.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=dl_cancel&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),queued)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),downloading) | String.IsEqual(Window(Home).Property(lumen.card.dl),queued)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31825]</label>
+								<property name="lumen.icon">lumen/menu_search.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="movie" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<include content="L_PlayPath">
+									<param name="path" value="Window(Home).Property(lumen.movie.path)" />
+								</include>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + [[String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]] | !String.IsEmpty(Window(Home).Property(lumen.movie.local))]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31828]</label>
+								<property name="lumen.icon">lumen/menu_subs.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,subs_retry,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=subs_retry&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]] + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31827]</label>
+								<property name="lumen.icon">lumen/menu_trash.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=dl_cancel&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31826]</label>
+								<property name="lumen.icon">lumen/menu_download.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="episode" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<onclick>$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEmpty(Window(Home).Property(lumen.card.dl)) | String.IsEqual(Window(Home).Property(lumen.card.dl),failed)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31885]</label>
+								<property name="lumen.icon">lumen/menu_stop.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=dl_cancel&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),queued)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),downloading) | String.IsEqual(Window(Home).Property(lumen.card.dl),queued)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31825]</label>
+								<property name="lumen.icon">lumen/menu_search.png</property>
+								<onclick>Dialog.Close(1156)</onclick>
+								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
+								<include content="L_CurtainUp">
+									<param name="of" value="episode" />
+									<param name="at" value="card" />
+									<param name="step" value="search" />
+								</include>
+								<include content="L_PlayPath">
+									<param name="path" value="Window(Home).Property(lumen.ep.path)" />
+								</include>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + [[String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]] | !String.IsEmpty(Window(Home).Property(lumen.ep.local))]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31828]</label>
+								<property name="lumen.icon">lumen/menu_subs.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,subs_retry2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=subs_retry&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]] + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31827]</label>
+								<property name="lumen.icon">lumen/menu_trash.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=dl_cancel&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + [String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)] | !String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.card.dl),done)]]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)],home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)],home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31247]</label>
+								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mine_fix&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31247]</label>
+								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mine_fix&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + !String.IsEmpty(Window(Home).Property(lumen.ep.local))</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31247]</label>
+								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix3,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=mine_fix&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31887]</label>
+								<property name="lumen.icon">lumen/menu_clock.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,cw_hide,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=cw_hide&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.card.cw))</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31887]</label>
+								<property name="lumen.icon">lumen/menu_clock.png</property>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,cw_hide2,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=cw_hide&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + !String.IsEmpty(Window(Home).Property(lumen.card.cw))</visible>
+							</item>
+						</content>
 					</control>
-				</focusedlayout>
-				<content>
-					<item>
-						<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
-						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="movie" />
-							<param name="at" value="card" />
-							<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
-							<param name="step" value="file" />
-						</include>
-						<include content="L_CurtainUp">
-							<param name="of" value="movie" />
-							<param name="at" value="card" />
-							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
-							<param name="step" value="search" />
-						</include>
-						<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=movie:$INFO[Window(Home).Property(lumen.movie.id)]&amp;percent=$INFO[Window(Home).Property(lumen.movie.percent)])</onclick>
-						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<include content="L_PlayPath">
-							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
-							<param name="path" value="Window(Home).Property(lumen.movie.path)" />
-						</include>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
-					</item>
-					<item>
-						<label>$VAR[L_EpVerb] $INFO[Window(Home).Property(lumen.ep.code)]</label>
-						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="episode" />
-							<param name="at" value="card" />
-							<param name="when" value="[String.IsEqual(Window(Home).Property(lumen.card.dl),done) | !String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))]" />
-							<param name="step" value="file" />
-						</include>
-						<include content="L_CurtainUp">
-							<param name="of" value="episode" />
-							<param name="at" value="card" />
-							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
-							<param name="step" value="search" />
-						</include>
-						<onclick condition="String.IsEqual(Window(Home).Property(lumen.card.dl),done)">$VAR[L_Run]action=dl_play&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)]&amp;percent=)</onclick>
-						<onclick condition="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + !String.IsEmpty(Window(Home).Property(lumen.card.local))">$VAR[L_Run]action=lib_play&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<include content="L_PlayPath">
-							<param name="when" value="!String.IsEqual(Window(Home).Property(lumen.card.dl),done) + String.IsEmpty(Window(Home).Property(lumen.card.local))" />
-							<param name="path" value="Window(Home).Property(lumen.ep.path)" />
-						</include>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
-					</item>
-					<item>
-						<label>$VAR[L_ShowPlayLabel]</label>
-						<property name="lumen.icon">lumen/menu_play.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="show" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<include content="L_PlayPath">
-							<param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" />
-							<param name="path" value="Window(Home).Property(lumen.show.next_path)" />
-						</include>
-						<onclick condition="String.IsEmpty(Window(Home).Property(lumen.show.next_path)) | !String.IsEmpty(Window(Home).Property(lumen.show.next_own))">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31880]</label>
-						<property name="lumen.icon">lumen/menu_reload.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="movie" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<onclick>$VAR[L_Run]action=play_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31880]</label>
-						<property name="lumen.icon">lumen/menu_reload.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="episode" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<onclick>$VAR[L_Run]action=play_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + Integer.IsGreater(Window(Home).Property(lumen.card.percent),0)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31881]</label>
-						<property name="lumen.icon">lumen/menu_info.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>ActivateWindow(1154)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31881]</label>
-						<property name="lumen.icon">lumen/menu_info.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>ActivateWindow(1150)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31882]</label>
-						<property name="lumen.icon">lumen/menu_info.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>ActivateWindow(1155)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31830]</label>
-						<property name="lumen.icon">lumen/menu_tv.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>ActivateWindow(1150)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode)</visible>
-					</item>
-					<item>
-						<label>$INFO[Window(Home).Property(lumen.show.missing)]</label>
-						<property name="lumen.icon">lumen/menu_tv.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mine_missing&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.missing))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31883]</label>
-						<property name="lumen.icon">lumen/menu_plus.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEmpty(Window(Home).Property(lumen.movie.inlist))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31884]</label>
-						<property name="lumen.icon">lumen/menu_check.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.inlist))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31883]</label>
-						<property name="lumen.icon">lumen/menu_plus.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEmpty(Window(Home).Property(lumen.show.inlist))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31884]</label>
-						<property name="lumen.icon">lumen/menu_check.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31250]</label>
-						<property name="lumen.icon">lumen/menu_download.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + String.IsEmpty(Window(Home).Property(lumen.show.auto))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31251]</label>
-						<property name="lumen.icon">lumen/menu_check.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))</visible>
-					</item>
-					<item>
-						<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
-						<property name="lumen.icon">lumen/menu_stack.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.versions))</visible>
-					</item>
-					<item>
-						<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
-						<property name="lumen.icon">lumen/menu_stack.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=versions&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.ep.versions))</visible>
-					</item>
-					<item>
-						<label>$VAR[L_MovieWatchedLabel]</label>
-						<property name="lumen.icon">lumen/menu_check.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key))</visible>
-					</item>
-					<item>
-						<label>$VAR[L_EpisodeWatchedLabel]</label>
-						<property name="lumen.icon">lumen/menu_check.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31826]</label>
-						<property name="lumen.icon">lumen/menu_download.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="movie" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<onclick>$VAR[L_Run]action=dl_start&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31885]</label>
-						<property name="lumen.icon">lumen/menu_stop.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),queued)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31825]</label>
-						<property name="lumen.icon">lumen/menu_search.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="movie" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<include content="L_PlayPath">
-							<param name="path" value="Window(Home).Property(lumen.movie.path)" />
-						</include>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | !String.IsEmpty(Window(Home).Property(lumen.movie.local))]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31828]</label>
-						<property name="lumen.icon">lumen/menu_subs.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31827]</label>
-						<property name="lumen.icon">lumen/menu_trash.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31826]</label>
-						<property name="lumen.icon">lumen/menu_download.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="episode" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<onclick>$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31885]</label>
-						<property name="lumen.icon">lumen/menu_stop.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),downloading) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),queued)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31825]</label>
-						<property name="lumen.icon">lumen/menu_search.png</property>
-						<onclick>Dialog.Close(1156)</onclick>
-						<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
-						<include content="L_CurtainUp">
-							<param name="of" value="episode" />
-							<param name="at" value="card" />
-							<param name="step" value="search" />
-						</include>
-						<include content="L_PlayPath">
-							<param name="path" value="Window(Home).Property(lumen.ep.path)" />
-						</include>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | !String.IsEmpty(Window(Home).Property(lumen.ep.local))]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31828]</label>
-						<property name="lumen.icon">lumen/menu_subs.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31827]</label>
-						<property name="lumen.icon">lumen/menu_trash.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31886]</label>
-						<property name="lumen.icon">lumen/menu_stack.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
-						<onclick>SetProperty(lumen.list.query,action=similar&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)],home)</onclick>
-						<onclick>ActivateWindow(1153)</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31886]</label>
-						<property name="lumen.icon">lumen/menu_stack.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
-						<onclick>SetProperty(lumen.list.query,action=similar&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)],home)</onclick>
-						<onclick>ActivateWindow(1153)</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)]</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31247]</label>
-						<property name="lumen.icon">lumen/menu_pencil.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mine_fix&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31247]</label>
-						<property name="lumen.icon">lumen/menu_pencil.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mine_fix&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.ep.local))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31247]</label>
-						<property name="lumen.icon">lumen/menu_pencil.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=mine_fix&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31887]</label>
-						<property name="lumen.icon">lumen/menu_clock.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=cw_hide&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
-						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.card.cw))</visible>
-					</item>
-					<item>
-						<label>$LOCALIZE[31887]</label>
-						<property name="lumen.icon">lumen/menu_clock.png</property>
-						<onclick>Dialog.Close(1156,true)</onclick>
-						<onclick>$VAR[L_Run]action=cw_hide&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + !String.IsEmpty(Window(Home).Property(lumen.card.cw))</visible>
-					</item>
-				</content>
+				</control>
 			</control>
 		</control>
 	</controls>

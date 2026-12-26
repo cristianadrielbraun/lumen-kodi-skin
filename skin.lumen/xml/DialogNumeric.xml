@@ -3,6 +3,7 @@
 <window type="dialog">
 	<defaultcontrol always="true">11</defaultcontrol>
 	<include>L_DialogOpen</include>
+	<include content="L_Leaves_dim" />
 	<controls>
 		<include>L_Dim</include>
 		<control type="group">
@@ -10,6 +11,7 @@
 			<top>204</top>
 			<width>644</width>
 			<height>672</height>
+			<include>L_PanelIn</include>
 			<include content="L_Panel">
 				<param name="width" value="644" />
 				<param name="height" value="672" />

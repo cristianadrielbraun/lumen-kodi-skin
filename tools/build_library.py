@@ -408,9 +408,9 @@ def dialog_pvr_guide_controls():
 		                     E('itemgap', 12), E('usecontrolcoords', 'true'),
 		                     E('onup', groups[i - 1][0] if i else groups[-1][0]),
 		                     E('ondown', groups[(i + 1) % len(groups)][0]), *buttons, id=gid))
-	return E('window', E('defaultcontrol', 100, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
-	         E('controls', image(0, 440, SCREEN_W, 640, 'lumen/grad_bottom.png'), image(0, 780, SCREEN_W, 300, 'lumen/grad_bottom.png'),
-	           control('group', *box(0, SCREEN_H - H), label(40, 24, 1760, 72, 'L_PageTitle', 'lumen_text', '$LOCALIZE[19326]'), *rows_)),
+	return E('window', E('defaultcontrol', 100, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         E('controls', control('group', E('include', 'L_WinFade'), image(0, 440, SCREEN_W, 640, 'lumen/grad_bottom.png'), image(0, 780, SCREEN_W, 300, 'lumen/grad_bottom.png')),
+	           control('group', *box(0, SCREEN_H - H), E('include', 'L_SheetIn'), label(40, 24, 1760, 72, 'L_PageTitle', 'lumen_text', '$LOCALIZE[19326]'), *rows_)),
 	         type='dialog')
 
 

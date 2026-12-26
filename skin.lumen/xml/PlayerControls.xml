@@ -9,6 +9,7 @@
 			<top>780</top>
 			<width>960</width>
 			<height>252</height>
+			<include>L_SheetIn</include>
 			<include content="L_Panel">
 				<param name="width" value="960" />
 				<param name="height" value="252" />

@@ -3,10 +3,7 @@
 <window type="dialog">
 	<defaultcontrol>9000</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
-	</include>
+	<!-- it opens and closes by its parts: L_DarkFades, L_ColumnIn, L_ColumnOut -->
 	<controls>
 		<control type="image">
 			<left>640</left>
@@ -14,264 +11,186 @@
 			<width>1280</width>
 			<height>1080</height>
 			<texture>lumen/veil_side.png</texture>
+			<include>L_WinFade</include>
 		</control>
 		<control type="group">
 			<left>1120</left>
 			<top>0</top>
-			<animation effect="slide" start="60,0" end="0,0" time="280" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
-			<control type="label">
-				<left>28</left>
-				<top>48</top>
-				<width>704</width>
-				<height>120</height>
-				<font>L_PageTitle</font>
-				<textcolor>lumen_text</textcolor>
-				<aligny>center</aligny>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$LOCALIZE[24012]</label>
-			</control>
-			<control type="group" id="9000">
-				<defaultcontrol>150</defaultcontrol>
-				<control type="list" id="150">
-					<left>0</left>
-					<top>184</top>
-					<width>760</width>
-					<height>64</height>
-					<orientation>horizontal</orientation>
-					<onup>160</onup>
-					<ondown condition="Integer.IsGreater(Container(120).NumItems,0)">120</ondown>
-					<ondown>160</ondown>
-					<scrolltime>200</scrolltime>
-					<itemlayout height="64" width="300">
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>288</width>
-							<height>64</height>
-							<texture border="32" colordiffuse="FF1E1E23">lumen/pill.png</texture>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>0</top>
-							<width>248</width>
-							<height>64</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<align>center</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout height="64" width="300">
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>288</width>
-							<height>64</height>
-							<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-							<visible>Control.HasFocus(150)</visible>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>288</width>
-							<height>64</height>
-							<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
-							<visible>!Control.HasFocus(150)</visible>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>0</top>
-							<width>248</width>
-							<height>64</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_focus_text</textcolor>
-							<selectedcolor>lumen_focus_text</selectedcolor>
-							<align>center</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>Control.HasFocus(150)</visible>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>0</top>
-							<width>248</width>
-							<height>64</height>
-							<font>L_MenuFocus</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<align>center</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>!Control.HasFocus(150)</visible>
-						</control>
-					</focusedlayout>
-				</control>
-				<control type="button" id="160">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnOut</include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn0</include>
+				<control type="label">
+					<left>28</left>
+					<top>48</top>
+					<width>704</width>
+					<height>120</height>
+					<font>L_PageTitle</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[24120]</label>
-					<left>0</left>
-					<top>976</top>
-					<onup condition="Integer.IsGreater(Container(120).NumItems,0)">120</onup>
-					<onup>150</onup>
-					<ondown>150</ondown>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[24012]</label>
 				</control>
 			</control>
-			<!-- 100 and 110, the name and the logo of the service being asked: its pill says it already -->
-			<control type="label" id="100">
-				<left>0</left>
-				<top>0</top>
-				<width>1</width>
-				<height>1</height>
-				<visible>false</visible>
-			</control>
-			<control type="image" id="110">
-				<left>0</left>
-				<top>0</top>
-				<width>1</width>
-				<height>1</height>
-				<texture></texture>
-			</control>
-			<control type="label" id="140">
-				<left>28</left>
-				<top>256</top>
-				<width>704</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
-				<aligny>center</aligny>
-				<label></label>
-			</control>
-			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="120" />
-			</include>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="120" />
-				<param name="left" value="0" />
-				<param name="top" value="336" />
-				<param name="w" value="760" />
-				<param name="h" value="100" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,104" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(120) + Integer.IsGreater(Container(120).NumAllItems,0)" />
-			</include>
-			<control type="list" id="120">
-				<left>0</left>
-				<top>336</top>
-				<width>760</width>
-				<height>624</height>
-				<orientation>vertical</orientation>
-				<onup>150</onup>
-				<ondown>160</ondown>
-				<pagecontrol>60</pagecontrol>
-				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<itemlayout height="104" width="760">
-					<control type="label">
-						<left>28</left>
-						<top>8</top>
-						<width>460</width>
-						<height>44</height>
-						<font>L_Menu</font>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn1</include>
+				<control type="group" id="9000">
+					<defaultcontrol>150</defaultcontrol>
+					<control type="list" id="150">
+						<left>0</left>
+						<top>184</top>
+						<width>760</width>
+						<height>64</height>
+						<orientation>horizontal</orientation>
+						<onup>160</onup>
+						<ondown condition="Integer.IsGreater(Container(120).NumItems,0)">120</ondown>
+						<ondown>160</ondown>
+						<scrolltime>200</scrolltime>
+						<itemlayout height="64" width="300">
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>288</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="FF1E1E23">lumen/pill.png</texture>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>0</top>
+								<width>248</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_text_dim</textcolor>
+								<selectedcolor>lumen_text_dim</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+							</control>
+						</itemlayout>
+						<focusedlayout height="64" width="300">
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>288</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+								<visible>Control.HasFocus(150)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>288</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
+								<visible>!Control.HasFocus(150)</visible>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>0</top>
+								<width>248</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_focus_text</textcolor>
+								<selectedcolor>lumen_focus_text</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+								<visible>Control.HasFocus(150)</visible>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>0</top>
+								<width>248</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<align>center</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+								<visible>!Control.HasFocus(150)</visible>
+							</control>
+						</focusedlayout>
+					</control>
+					<control type="button" id="160">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
 						<textcolor>lumen_text</textcolor>
-						<selectedcolor>lumen_text</selectedcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label]</label>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[24120]</label>
+						<left>0</left>
+						<top>976</top>
+						<onup condition="Integer.IsGreater(Container(120).NumItems,0)">120</onup>
+						<onup>150</onup>
+						<ondown>150</ondown>
 					</control>
-					<control type="label">
-						<left>28</left>
-						<top>50</top>
-						<width>704</width>
-						<height>36</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<selectedcolor>lumen_text_dim</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[ListItem.Label2]</label>
-					</control>
-					<control type="group">
-						<left>520</left>
-						<top>12</top>
-						<width>120</width>
-						<height>36</height>
-						<visible>ListItem.Property(sync)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>120</width>
-							<height>36</height>
-							<texture border="18" colordiffuse="1FFFFFFF">lumen/pill.png</texture>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>120</width>
-							<height>36</height>
-							<font>L_Small</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<align>center</align>
-							<aligny>center</aligny>
-							<label>$LOCALIZE[31996]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>652</left>
-						<top>12</top>
-						<width>80</width>
-						<height>36</height>
-						<visible>ListItem.Property(hearing_imp)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>80</width>
-							<height>36</height>
-							<texture border="18" colordiffuse="1FFFFFFF">lumen/pill.png</texture>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>80</width>
-							<height>36</height>
-							<font>L_Small</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<align>center</align>
-							<aligny>center</aligny>
-							<label>CC</label>
-						</control>
-					</control>
-				</itemlayout>
-				<focusedlayout height="104" width="760">
-					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-						<param name="left" value="0" />
-						<param name="top" value="0" />
-						<param name="w" value="760" />
-						<param name="h" value="100" />
-						<param name="texture" value="lumen/list_pill.png" />
-						<param name="colour" value="lumen_focus" />
-						<param name="border" value="32" />
-						<param name="of" value="120" />
-					</include>
-					<control type="group">
-						<include content="L_InkUnder">
-							<param name="of" value="120" />
-						</include>
+				</control>
+				<!-- 100 and 110, the name and the logo of the service being asked: its pill says it already -->
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn2</include>
+				<control type="label" id="100">
+					<left>0</left>
+					<top>0</top>
+					<width>1</width>
+					<height>1</height>
+					<visible>false</visible>
+				</control>
+				<control type="image" id="110">
+					<left>0</left>
+					<top>0</top>
+					<width>1</width>
+					<height>1</height>
+					<texture></texture>
+				</control>
+				<control type="label" id="140">
+					<left>28</left>
+					<top>256</top>
+					<width>704</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<selectedcolor>CCFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label></label>
+				</control>
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn1</include>
+				<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="120" />
+				</include>
+				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="120" />
+					<param name="left" value="0" />
+					<param name="top" value="336" />
+					<param name="w" value="760" />
+					<param name="h" value="100" />
+					<param name="at" value="Position" />
+					<param name="by" value="0,104" />
+					<param name="first" value="false" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="shown" value="Control.HasFocus(120) + Integer.IsGreater(Container(120).NumAllItems,0)" />
+				</include>
+				<control type="list" id="120">
+					<left>0</left>
+					<top>336</top>
+					<width>760</width>
+					<height>624</height>
+					<orientation>vertical</orientation>
+					<onup>150</onup>
+					<ondown>160</ondown>
+					<pagecontrol>60</pagecontrol>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout height="104" width="760">
 						<control type="label">
 							<left>28</left>
 							<top>8</top>
@@ -346,98 +265,22 @@
 								<label>CC</label>
 							</control>
 						</control>
-					</control>
-					<control type="group">
-						<include content="L_InkOver">
+					</itemlayout>
+					<focusedlayout height="104" width="760">
+						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+							<param name="left" value="0" />
+							<param name="top" value="0" />
+							<param name="w" value="760" />
+							<param name="h" value="100" />
+							<param name="texture" value="lumen/list_pill.png" />
+							<param name="colour" value="lumen_focus" />
+							<param name="border" value="32" />
 							<param name="of" value="120" />
 						</include>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>760</width>
-							<height>100</height>
-							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(120)</visible>
-						</control>
 						<control type="group">
-							<visible>Control.HasFocus(120)</visible>
-							<control type="label">
-								<left>28</left>
-								<top>8</top>
-								<width>460</width>
-								<height>44</height>
-								<font>L_MenuFocus</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label]</label>
-							</control>
-							<control type="label">
-								<left>28</left>
-								<top>50</top>
-								<width>704</width>
-								<height>36</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_focus_text</textcolor>
-								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label2]</label>
-							</control>
-							<control type="group">
-								<left>520</left>
-								<top>12</top>
-								<width>120</width>
-								<height>36</height>
-								<visible>ListItem.Property(sync)</visible>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>120</width>
-									<height>36</height>
-									<texture border="18" colordiffuse="33000000">lumen/pill.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>120</width>
-									<height>36</height>
-									<font>L_Small</font>
-									<textcolor>lumen_focus_text</textcolor>
-									<selectedcolor>lumen_focus_text</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$LOCALIZE[31996]</label>
-								</control>
-							</control>
-							<control type="group">
-								<left>652</left>
-								<top>12</top>
-								<width>80</width>
-								<height>36</height>
-								<visible>ListItem.Property(hearing_imp)</visible>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>80</width>
-									<height>36</height>
-									<texture border="18" colordiffuse="33000000">lumen/pill.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>80</width>
-									<height>36</height>
-									<font>L_Small</font>
-									<textcolor>lumen_focus_text</textcolor>
-									<selectedcolor>lumen_focus_text</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>CC</label>
-								</control>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(120)</visible>
+							<include content="L_InkUnder">
+								<param name="of" value="120" />
+							</include>
 							<control type="label">
 								<left>28</left>
 								<top>8</top>
@@ -513,31 +356,201 @@
 								</control>
 							</control>
 						</control>
-					</control>
-				</focusedlayout>
+						<control type="group">
+							<include content="L_InkOver">
+								<param name="of" value="120" />
+							</include>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>760</width>
+								<height>100</height>
+								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+								<visible>!Control.HasFocus(120)</visible>
+							</control>
+							<control type="group">
+								<visible>Control.HasFocus(120)</visible>
+								<control type="label">
+									<left>28</left>
+									<top>8</top>
+									<width>460</width>
+									<height>44</height>
+									<font>L_MenuFocus</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label]</label>
+								</control>
+								<control type="label">
+									<left>28</left>
+									<top>50</top>
+									<width>704</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>lumen_focus_text</textcolor>
+									<selectedcolor>lumen_focus_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label2]</label>
+								</control>
+								<control type="group">
+									<left>520</left>
+									<top>12</top>
+									<width>120</width>
+									<height>36</height>
+									<visible>ListItem.Property(sync)</visible>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>120</width>
+										<height>36</height>
+										<texture border="18" colordiffuse="33000000">lumen/pill.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>120</width>
+										<height>36</height>
+										<font>L_Small</font>
+										<textcolor>lumen_focus_text</textcolor>
+										<selectedcolor>lumen_focus_text</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$LOCALIZE[31996]</label>
+									</control>
+								</control>
+								<control type="group">
+									<left>652</left>
+									<top>12</top>
+									<width>80</width>
+									<height>36</height>
+									<visible>ListItem.Property(hearing_imp)</visible>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>80</width>
+										<height>36</height>
+										<texture border="18" colordiffuse="33000000">lumen/pill.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>80</width>
+										<height>36</height>
+										<font>L_Small</font>
+										<textcolor>lumen_focus_text</textcolor>
+										<selectedcolor>lumen_focus_text</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>CC</label>
+									</control>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Control.HasFocus(120)</visible>
+								<control type="label">
+									<left>28</left>
+									<top>8</top>
+									<width>460</width>
+									<height>44</height>
+									<font>L_Menu</font>
+									<textcolor>lumen_text</textcolor>
+									<selectedcolor>lumen_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label]</label>
+								</control>
+								<control type="label">
+									<left>28</left>
+									<top>50</top>
+									<width>704</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[ListItem.Label2]</label>
+								</control>
+								<control type="group">
+									<left>520</left>
+									<top>12</top>
+									<width>120</width>
+									<height>36</height>
+									<visible>ListItem.Property(sync)</visible>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>120</width>
+										<height>36</height>
+										<texture border="18" colordiffuse="1FFFFFFF">lumen/pill.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>120</width>
+										<height>36</height>
+										<font>L_Small</font>
+										<textcolor>lumen_text</textcolor>
+										<selectedcolor>lumen_text</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$LOCALIZE[31996]</label>
+									</control>
+								</control>
+								<control type="group">
+									<left>652</left>
+									<top>12</top>
+									<width>80</width>
+									<height>36</height>
+									<visible>ListItem.Property(hearing_imp)</visible>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>80</width>
+										<height>36</height>
+										<texture border="18" colordiffuse="1FFFFFFF">lumen/pill.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>80</width>
+										<height>36</height>
+										<font>L_Small</font>
+										<textcolor>lumen_text</textcolor>
+										<selectedcolor>lumen_text</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>CC</label>
+									</control>
+								</control>
+							</control>
+						</control>
+					</focusedlayout>
+				</control>
+				<include content="L_ScrollBar">
+					<param name="of" value="120" />
+					<param name="id" value="60" />
+					<param name="left" value="774" />
+					<param name="top" value="340" />
+					<param name="height" value="612" />
+				</include>
 			</control>
-			<include content="L_ScrollBar">
-				<param name="of" value="120" />
-				<param name="id" value="60" />
-				<param name="left" value="774" />
-				<param name="top" value="340" />
-				<param name="height" value="612" />
-			</include>
-			<control type="group" id="130">
-				<left>28</left>
-				<top>290</top>
-				<width>704</width>
-				<height>36</height>
-				<control type="label">
-					<left>0</left>
-					<top>0</top>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn2</include>
+				<control type="group" id="130">
+					<left>28</left>
+					<top>290</top>
 					<width>704</width>
 					<height>36</height>
-					<font>L_Meta</font>
-					<textcolor>lumen_text_dim</textcolor>
-					<selectedcolor>lumen_text_dim</selectedcolor>
-					<aligny>center</aligny>
-					<label>$LOCALIZE[31997]</label>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>704</width>
+						<height>36</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$LOCALIZE[31997]</label>
+					</control>
 				</control>
 			</control>
 		</control>

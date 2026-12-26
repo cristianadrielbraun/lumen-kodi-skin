@@ -3,10 +3,8 @@
 <window type="dialog">
 	<defaultcontrol>9000</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
-	</include>
+	<!-- it opens and closes by its parts: L_DarkFades, L_ColumnIn, L_ColumnOut -->
+	<include content="L_Leaves_veil" />
 	<controls>
 		<control type="image">
 			<left>0</left>
@@ -15,6 +13,7 @@
 			<height>1080</height>
 			<texture>lumen/veil.png</texture>
 			<visible>!VideoPlayer.IsFullscreen</visible>
+			<include>L_DarkFades</include>
 		</control>
 		<control type="image">
 			<left>640</left>
@@ -23,236 +22,246 @@
 			<height>1080</height>
 			<texture>lumen/veil_side.png</texture>
 			<visible>VideoPlayer.IsFullscreen</visible>
+			<include>L_WinFade</include>
 		</control>
 		<control type="group">
 			<left>1120</left>
 			<top>0</top>
-			<animation effect="slide" start="60,0" end="0,0" time="280" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
-			<control type="label">
-				<left>28</left>
-				<top>76</top>
-				<width>704</width>
-				<height>48</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<aligny>center</aligny>
-				<label>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</label>
-			</control>
-			<control type="label">
-				<left>28</left>
-				<top>140</top>
-				<width>704</width>
-				<height>112</height>
-				<font>L_PageTitle</font>
-				<textcolor>lumen_text</textcolor>
-				<aligny>center</aligny>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$INFO[ListItem.Title]</label>
-			</control>
-			<control type="label">
-				<left>28</left>
-				<top>264</top>
-				<width>704</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>CCFFFFFF</textcolor>
-				<selectedcolor>CCFFFFFF</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_PVRInfoWhen]</label>
-			</control>
-			<control type="label">
-				<left>28</left>
-				<top>300</top>
-				<width>704</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<aligny>center</aligny>
-				<label>$VAR[L_PVRInfoFacts]</label>
-			</control>
-			<control type="label">
-				<left>28</left>
-				<top>336</top>
-				<width>704</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>FFE5484D</textcolor>
-				<selectedcolor>FFE5484D</selectedcolor>
-				<aligny>center</aligny>
-				<label>$LOCALIZE[19158]</label>
-				<visible>ListItem.IsRecording</visible>
-			</control>
-			<control type="image">
-				<left>28</left>
-				<top>384</top>
-				<width>448</width>
-				<height>252</height>
-				<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.EpgEventIcon]</texture>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<visible>!String.IsEmpty(ListItem.EpgEventIcon)</visible>
-			</control>
-			<control type="textbox">
-				<left>28</left>
-				<top>652</top>
-				<width>704</width>
-				<height>205</height>
-				<font>L_Plot</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<visible>!String.IsEmpty(ListItem.EpgEventIcon)</visible>
-				<label>$INFO[ListItem.Plot]</label>
-				<autoscroll delay="10000" time="3000" repeat="10000">!System.IdleTime(60)</autoscroll>
-			</control>
-			<control type="textbox">
-				<left>28</left>
-				<top>384</top>
-				<width>704</width>
-				<height>469</height>
-				<font>L_Plot</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<visible>!!String.IsEmpty(ListItem.EpgEventIcon)</visible>
-				<label>$INFO[ListItem.Plot]</label>
-				<autoscroll delay="10000" time="3000" repeat="10000">!System.IdleTime(60)</autoscroll>
-			</control>
-			<control type="grouplist" id="9000">
-				<left>0</left>
-				<top>896</top>
-				<width>760</width>
-				<height>64</height>
-				<orientation>horizontal</orientation>
-				<align>left</align>
-				<itemgap>16</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
-				<onup>9001</onup>
-				<ondown>9001</ondown>
-				<control type="button" id="10">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnOut</include>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn0</include>
+				<control type="label">
+					<left>28</left>
+					<top>76</top>
+					<width>704</width>
+					<height>48</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[19190]</label>
-					<visible>Window.IsActive(pvrguideinfo)</visible>
+					<label>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</label>
 				</control>
-				<control type="button" id="5">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
+				<control type="label">
+					<left>28</left>
+					<top>140</top>
+					<width>704</width>
+					<height>112</height>
+					<font>L_PageTitle</font>
 					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
 					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[19000]</label>
-					<visible>Window.IsActive(pvrguideinfo)</visible>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Title]</label>
 				</control>
-				<control type="button" id="8">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
+				<control type="label">
+					<left>28</left>
+					<top>264</top>
+					<width>704</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>CCFFFFFF</textcolor>
+					<selectedcolor>CCFFFFFF</selectedcolor>
 					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$VAR[L_PVRInfoPlay]</label>
+					<label>$VAR[L_PVRInfoWhen]</label>
 				</control>
-				<control type="button" id="6">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
+				<control type="label">
+					<left>28</left>
+					<top>300</top>
+					<width>704</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
 					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<visible>Window.IsActive(pvrguideinfo)</visible>
+					<label>$VAR[L_PVRInfoFacts]</label>
+				</control>
+				<control type="label">
+					<left>28</left>
+					<top>336</top>
+					<width>704</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>FFE5484D</textcolor>
+					<selectedcolor>FFE5484D</selectedcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[19158]</label>
+					<visible>ListItem.IsRecording</visible>
+				</control>
+				<control type="image">
+					<left>28</left>
+					<top>384</top>
+					<width>448</width>
+					<height>252</height>
+					<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.EpgEventIcon]</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<visible>!String.IsEmpty(ListItem.EpgEventIcon)</visible>
 				</control>
 			</control>
-			<control type="grouplist" id="9001">
-				<left>0</left>
-				<top>976</top>
-				<width>760</width>
-				<height>64</height>
-				<orientation>horizontal</orientation>
-				<align>left</align>
-				<itemgap>16</itemgap>
-				<usecontrolcoords>true</usecontrolcoords>
-				<onup>9000</onup>
-				<ondown>9000</ondown>
-				<control type="button" id="9">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[19061]</label>
-					<visible>Window.IsActive(pvrguideinfo)</visible>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn1</include>
+				<control type="textbox">
+					<left>28</left>
+					<top>652</top>
+					<width>704</width>
+					<height>205</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<visible>!String.IsEmpty(ListItem.EpgEventIcon)</visible>
+					<label>$INFO[ListItem.Plot]</label>
+					<autoscroll delay="10000" time="3000" repeat="10000">!System.IdleTime(60)</autoscroll>
 				</control>
-				<control type="button" id="11">
-					<width min="140">auto</width>
-					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[826]</label>
-					<visible>Window.IsActive(pvrguideinfo)</visible>
+				<control type="textbox">
+					<left>28</left>
+					<top>384</top>
+					<width>704</width>
+					<height>469</height>
+					<font>L_Plot</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<visible>!!String.IsEmpty(ListItem.EpgEventIcon)</visible>
+					<label>$INFO[ListItem.Plot]</label>
+					<autoscroll delay="10000" time="3000" repeat="10000">!System.IdleTime(60)</autoscroll>
 				</control>
-				<control type="button" id="4">
-					<width min="140">auto</width>
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn2</include>
+				<control type="grouplist" id="9000">
+					<left>0</left>
+					<top>896</top>
+					<width>760</width>
 					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[19003]</label>
+					<orientation>horizontal</orientation>
+					<align>left</align>
+					<itemgap>16</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup>9001</onup>
+					<ondown>9001</ondown>
+					<control type="button" id="10">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[19190]</label>
+						<visible>Window.IsActive(pvrguideinfo)</visible>
+					</control>
+					<control type="button" id="5">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[19000]</label>
+						<visible>Window.IsActive(pvrguideinfo)</visible>
+					</control>
+					<control type="button" id="8">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$VAR[L_PVRInfoPlay]</label>
+					</control>
+					<control type="button" id="6">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<visible>Window.IsActive(pvrguideinfo)</visible>
+					</control>
 				</control>
-				<control type="button" id="7">
-					<width min="140">auto</width>
+				<control type="grouplist" id="9001">
+					<left>0</left>
+					<top>976</top>
+					<width>760</width>
 					<height>64</height>
-					<font>L_MenuFocus</font>
-					<textcolor>lumen_text</textcolor>
-					<focusedcolor>lumen_focus_text</focusedcolor>
-					<disabledcolor>lumen_disabled</disabledcolor>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textoffsetx>36</textoffsetx>
-					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-					<label>$LOCALIZE[186]</label>
+					<orientation>horizontal</orientation>
+					<align>left</align>
+					<itemgap>16</itemgap>
+					<usecontrolcoords>true</usecontrolcoords>
+					<onup>9000</onup>
+					<ondown>9000</ondown>
+					<control type="button" id="9">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[19061]</label>
+						<visible>Window.IsActive(pvrguideinfo)</visible>
+					</control>
+					<control type="button" id="11">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[826]</label>
+						<visible>Window.IsActive(pvrguideinfo)</visible>
+					</control>
+					<control type="button" id="4">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[19003]</label>
+					</control>
+					<control type="button" id="7">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[186]</label>
+					</control>
 				</control>
 			</control>
 		</control>

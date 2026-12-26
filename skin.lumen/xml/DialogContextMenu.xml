@@ -6,76 +6,144 @@
 		<param name="close" value="100" />
 	</include>
 	<controls>
-		<control type="image" id="999">
-			<left>0</left>
-			<top>0</top>
-			<width>600</width>
-			<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
-				<param name="h" value="792" />
+		<control type="group">
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1001) + !Control.IsVisible(1002)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,48" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1002) + !Control.IsVisible(1003)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,82" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1003) + !Control.IsVisible(1004)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,116" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1004) + !Control.IsVisible(1005)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,150" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1005) + !Control.IsVisible(1006)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,184" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1006) + !Control.IsVisible(1007)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,218" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1007) + !Control.IsVisible(1008)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,252" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1008) + !Control.IsVisible(1009)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,286" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1009) + !Control.IsVisible(1010)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,320" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1010) + !Control.IsVisible(1011)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,354" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1011)" reversible="false">
+				<effect type="zoom" start="90" end="100" time="220" center="300,388" tween="cubic" easing="out" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1001) + !Control.IsVisible(1002)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,48" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1002) + !Control.IsVisible(1003)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,82" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1003) + !Control.IsVisible(1004)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,116" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1004) + !Control.IsVisible(1005)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,150" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1005) + !Control.IsVisible(1006)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,184" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1006) + !Control.IsVisible(1007)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,218" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1007) + !Control.IsVisible(1008)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,252" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1008) + !Control.IsVisible(1009)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,286" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1009) + !Control.IsVisible(1010)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,320" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1010) + !Control.IsVisible(1011)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,354" tween="sine" easing="in" />
+			</animation>
+			<animation type="WindowClose" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(1011)" reversible="false">
+				<effect type="zoom" start="100" end="95" time="100" center="300,388" tween="sine" easing="in" />
+			</animation>
+			<control type="image" id="999">
+				<left>0</left>
+				<top>0</top>
+				<width>600</width>
+				<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+					<param name="h" value="792" />
+				</include>
+				<height>776</height>
+				<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
+			</control>
+			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="0" />
+				<param name="odd" value="[ControlGroup(996).HasFocus() + Integer.IsOdd(Container(996).CurrentItem)] | [![ControlGroup(996).HasFocus()] + true]" />
+				<param name="even" value="[ControlGroup(996).HasFocus() + Integer.IsEven(Container(996).CurrentItem)] | [![ControlGroup(996).HasFocus()] + true]" />
 			</include>
-			<height>776</height>
-			<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
-		</control>
-		<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="set" value="0" />
-			<param name="odd" value="[ControlGroup(996).HasFocus() + Integer.IsOdd(Container(996).CurrentItem)] | [![ControlGroup(996).HasFocus()] + true]" />
-			<param name="even" value="[ControlGroup(996).HasFocus() + Integer.IsEven(Container(996).CurrentItem)] | [![ControlGroup(996).HasFocus()] + true]" />
-		</include>
-		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="of" value="996" />
-			<param name="left" value="16" />
-			<param name="top" value="16" />
-			<param name="w" value="568" />
-			<param name="h" value="64" />
-			<param name="at" value="Position" />
-			<param name="by" value="0,68" />
-			<param name="first" value="false" />
-			<param name="texture" value="lumen/list_pill.png" />
-			<param name="colour" value="lumen_focus" />
-			<param name="border" value="32" />
-			<param name="shown" value="ControlGroup(996).HasFocus()" />
-			<param name="group" value="true" />
-		</include>
-		<control type="grouplist" id="996">
-			<left>16</left>
-			<top>16</top>
-			<width>568</width>
-			<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
-				<param name="h" value="760" />
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="996" />
+				<param name="left" value="16" />
+				<param name="top" value="16" />
+				<param name="w" value="568" />
+				<param name="h" value="64" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,68" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(996).HasFocus()" />
+				<param name="group" value="true" />
 			</include>
-			<height>744</height>
-			<itemgap>4</itemgap>
-			<onup>996</onup>
-			<ondown>996</ondown>
-			<pagecontrol>60</pagecontrol>
-		</control>
-		<include content="L_ScrollBar" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="of" value="996" />
-			<param name="id" value="60" />
-			<param name="left" value="588" />
-			<param name="top" value="20" />
-			<param name="height" value="736" />
-		</include>
-		<include content="L_ScrollBar" condition="Skin.HasSetting(lumen_lite)">
-			<param name="of" value="996" />
-			<param name="id" value="60" />
-			<param name="left" value="588" />
-			<param name="top" value="20" />
-			<param name="height" value="752" />
-		</include>
-		<control type="button" id="1000">
-			<left>16</left>
-			<top>16</top>
-			<width>568</width>
-			<height>64</height>
-			<font>L_Menu</font>
-			<textcolor>lumen_text</textcolor>
-			<focusedcolor>$VAR[L_Ink0]</focusedcolor>
-			<disabledcolor>lumen_disabled</disabledcolor>
-			<aligny>center</aligny>
-			<textoffsetx>28</textoffsetx>
-			<include>L_RowFocus</include>
-			<texturenofocus />
+			<control type="grouplist" id="996">
+				<left>16</left>
+				<top>16</top>
+				<width>568</width>
+				<include content="L_Height" condition="Skin.HasSetting(lumen_lite)">
+					<param name="h" value="760" />
+				</include>
+				<height>744</height>
+				<itemgap>4</itemgap>
+				<onup>996</onup>
+				<ondown>996</ondown>
+				<pagecontrol>60</pagecontrol>
+			</control>
+			<include content="L_ScrollBar" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="996" />
+				<param name="id" value="60" />
+				<param name="left" value="588" />
+				<param name="top" value="20" />
+				<param name="height" value="736" />
+			</include>
+			<include content="L_ScrollBar" condition="Skin.HasSetting(lumen_lite)">
+				<param name="of" value="996" />
+				<param name="id" value="60" />
+				<param name="left" value="588" />
+				<param name="top" value="20" />
+				<param name="height" value="752" />
+			</include>
+			<control type="button" id="1000">
+				<left>16</left>
+				<top>16</top>
+				<width>568</width>
+				<height>64</height>
+				<font>L_Menu</font>
+				<textcolor>lumen_text</textcolor>
+				<focusedcolor>$VAR[L_Ink0]</focusedcolor>
+				<disabledcolor>lumen_disabled</disabledcolor>
+				<aligny>center</aligny>
+				<textoffsetx>28</textoffsetx>
+				<include>L_RowFocus</include>
+				<texturenofocus />
+			</control>
 		</control>
 	</controls>
 </window>

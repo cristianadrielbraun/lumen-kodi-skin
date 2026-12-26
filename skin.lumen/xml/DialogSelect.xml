@@ -3,9 +3,9 @@
 <window type="dialog">
 	<defaultcontrol>3</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
+	<!-- it opens and closes by its parts: L_DarkFades, L_ColumnIn, L_ColumnOut -->
+	<include content="L_Leaves_veil">
+		<param name="when" value="![Window.IsActive(gamevideofilter) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)] + !Window.IsActive(ingamesaves)" />
 	</include>
 	<controls>
 		<include condition="![Window.IsActive(gamevideofilter) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideorotation)] + !Window.IsActive(ingamesaves) + !Window.IsActive(gamesaves)">L_SelectPlain</include>

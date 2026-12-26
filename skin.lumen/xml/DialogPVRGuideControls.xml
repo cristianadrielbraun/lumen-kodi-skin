@@ -3,28 +3,28 @@
 <window type="dialog">
 	<defaultcontrol always="true">100</defaultcontrol>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
-	<include content="L_WinFade">
-		<param name="open" value="160" />
-		<param name="close" value="100" />
-	</include>
 	<controls>
-		<control type="image">
-			<left>0</left>
-			<top>440</top>
-			<width>1920</width>
-			<height>640</height>
-			<texture>lumen/grad_bottom.png</texture>
-		</control>
-		<control type="image">
-			<left>0</left>
-			<top>780</top>
-			<width>1920</width>
-			<height>300</height>
-			<texture>lumen/grad_bottom.png</texture>
+		<control type="group">
+			<include>L_WinFade</include>
+			<control type="image">
+				<left>0</left>
+				<top>440</top>
+				<width>1920</width>
+				<height>640</height>
+				<texture>lumen/grad_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>780</top>
+				<width>1920</width>
+				<height>300</height>
+				<texture>lumen/grad_bottom.png</texture>
+			</control>
 		</control>
 		<control type="group">
 			<left>0</left>
 			<top>680</top>
+			<include>L_SheetIn</include>
 			<control type="label">
 				<left>40</left>
 				<top>24</top>

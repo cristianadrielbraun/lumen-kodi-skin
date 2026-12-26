@@ -135,6 +135,7 @@
 		<param name="id" />
 		<param name="open" default="false" />
 		<param name="only" />  <!-- put before every condition, "... + ": while it is false the click does nothing (Custom_1153) -->
+		<param name="place" default="Position" />  <!-- a panel: Column. The card's menu comes from the side the card is on -->
 		<definition>
 			<!-- Opening a different title than last time: wipe what the plugin filled in, so nothing stale shows
 			     (the same title keeps its data: Kodi does not reload an unchanged list). Must run before the ids change. -->
@@ -248,6 +249,7 @@
 			<include content="L_PlayPath"><param name="when" value="$PARAM[only]$EXP[L_DoPlay] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(download),done) + !Container($PARAM[id]).ListItem.Property(local)" /><param name="path" value="Container($PARAM[id]).ListItem.FileNameAndPath" /></include>
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + String.IsEqual(Skin.String(lumen_show_play),page)">ActivateWindow(1150)</onclick>
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoPlay] + !$PARAM[open] + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) + !String.IsEqual(Skin.String(lumen_show_play),page)">$VAR[L_Run]action=play_show&amp;tmdb_id=$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)])</onclick>
+			<onclick condition="$PARAM[only]$EXP[L_DoMenu]">SetProperty(lumen.card.place,$INFO[Container($PARAM[id]).$PARAM[place]],home)</onclick>
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]$EXP[L_DoMenu] + !$PARAM[open] + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">ActivateWindow(1156)</onclick>
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]Container($PARAM[id]).ListItem.Property(more)">SetProperty(lumen.list.title,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only]Container($PARAM[id]).ListItem.Property(more)">SetProperty(lumen.list.query,$ESCINFO[Container($PARAM[id]).ListItem.Property(query)],home)</onclick>
