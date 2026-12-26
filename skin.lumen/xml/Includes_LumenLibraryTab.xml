@@ -715,7 +715,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="400" />
+				<param name="delay" value="60" />
 			</include>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include>
@@ -1217,7 +1217,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="440" />
+				<param name="delay" value="85" />
 			</include>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_WallTitleBack</include>
@@ -1252,27 +1252,14 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="480" />
+				<param name="delay" value="110" />
 			</include>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),movies)</visible>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_PageStays" condition="!Skin.HasSetting(lumen_lite)">
+				<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
+					<param name="before" value="false" />
+					<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 				</include>
 				<control type="group">
 					<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
@@ -1548,23 +1535,10 @@
 			</control>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),tv)</visible>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_PageStays" condition="!Skin.HasSetting(lumen_lite)">
+				<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
+					<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
+					<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 				</include>
 				<control type="panel" id="1412">
 					<left>20</left>
@@ -1736,23 +1710,10 @@
 			</control>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),sets)</visible>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)]" />
-					<param name="by" value="-2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_PageStays" condition="!Skin.HasSetting(lumen_lite)">
+				<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
+					<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
+					<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 				</include>
 				<control type="panel" id="1413">
 					<left>20</left>
@@ -1896,23 +1857,10 @@
 			</control>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="at" value="!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets)]" />
-					<param name="by" value="2120,0" />
-					<param name="time" value="440" />
-				</include>
-				<include content="L_PageStays" condition="!Skin.HasSetting(lumen_lite)">
+				<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+					<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
+					<param name="since" value="false" />
 				</include>
 				<control type="group">
 					<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
@@ -1962,16 +1910,10 @@
 		<param name="down" default="noop" />
 		<param name="back" default="noop" />
 		<param name="passed" default="false" />
-		<param name="tab" default="" />
-		<param name="trails" default="false" />
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_JobsBack</include>
-				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)">
-					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),library)" />
-					<param name="by" value="80" />
-				</include>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<visible>$PARAM[shown]</visible>
 				<control type="label">
@@ -2146,16 +2088,10 @@
 		<param name="down" default="noop" />
 		<param name="back" default="noop" />
 		<param name="passed" default="false" />
-		<param name="tab" default="" />
-		<param name="trails" default="false" />
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_JobsBack</include>
-				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)">
-					<param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),library)" />
-					<param name="by" value="80" />
-				</include>
 				<visible>$PARAM[shown]</visible>
 				<control type="label">
 					<left>40</left>
@@ -2254,7 +2190,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="480" />
+				<param name="delay" value="110" />
 			</include>
 			<control type="grouplist" id="1500">
 				<left>0</left>
@@ -2275,8 +2211,6 @@
 					<param name="down" value="1502" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1502) | Control.HasFocus(1503) | Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508) | Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="false" />
 				</include>
 				<include content="L_PosterRow">
 					<param name="id" value="1502" />
@@ -2287,8 +2221,6 @@
 					<param name="down" value="1503" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1503) | Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508) | Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="true" />
 					<param name="home" value="true" />
 				</include>
 				<include content="L_PosterRow">
@@ -2300,8 +2232,6 @@
 					<param name="down" value="1504" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508) | Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="true" />
 					<param name="home" value="true" />
 				</include>
 				<include content="L_PosterRow">
@@ -2313,8 +2243,6 @@
 					<param name="down" value="1505" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1505) | Control.HasFocus(1508) | Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="true" />
 					<param name="home" value="true" />
 				</include>
 				<include content="L_PosterRow">
@@ -2326,8 +2254,6 @@
 					<param name="down" value="1508" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1508) | Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="true" />
 					<param name="home" value="true" />
 				</include>
 				<include content="L_PosterRow">
@@ -2339,8 +2265,6 @@
 					<param name="down" value="1506" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="Control.HasFocus(1506) | ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="true" />
 					<param name="home" value="true" />
 				</include>
 				<include content="L_LibraryJobRow">
@@ -2352,8 +2276,6 @@
 					<param name="down" value="1507" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="ControlGroup(1507).HasFocus()" />
-					<param name="tab" value="library" />
-					<param name="trails" value="false" />
 				</include>
 				<include content="L_LibraryManageRow">
 					<param name="id" value="1507" />
@@ -2364,15 +2286,13 @@
 					<param name="down" value="noop" />
 					<param name="back" value="SetFocus(9004)" />
 					<param name="passed" value="false" />
-					<param name="tab" value="library" />
-					<param name="trails" value="false" />
 				</include>
 			</control>
 		</control>
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="440" />
+				<param name="delay" value="85" />
 			</include>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.running)) + String.IsEmpty(Window(Home).Property(lumen.lib.done))</visible>
@@ -2401,7 +2321,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="440" />
+				<param name="delay" value="85" />
 			</include>
 			<control type="group">
 				<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + ControlGroup(1507).HasFocus()</visible>
@@ -2486,7 +2406,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="400" />
+				<param name="delay" value="60" />
 			</include>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include>
@@ -2781,7 +2701,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="440" />
+				<param name="delay" value="85" />
 			</include>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_WallSideBack</include>
@@ -3136,7 +3056,7 @@
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),library)</visible>
 			<include content="L_Tab_library" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="time" value="480" />
+				<param name="delay" value="110" />
 			</include>
 			<control type="group">
 				<visible>String.IsEqual(Container(1440).ListItem.Property(key),movies)</visible>

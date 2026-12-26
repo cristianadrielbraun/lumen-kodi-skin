@@ -396,7 +396,6 @@
 	<include name="L_HeroText">
 		<param name="rest">$EXP[L_Rest]</param>
 		<param name="home">false</param>  <!-- on Home it comes back from an info page: tools/build_info_moves.py -->
-		<param name="tab">none</param>  <!-- on Home, not in Lite: the page that it is of (tools/build_home.py tab_moves) -->
 		<param name="ids">890</param>
 		<definition>
 			<control type="group">
@@ -413,7 +412,7 @@
 				</include>
 				</control>
 				<control type="label">
-					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackMeta</include><include content="L_TabTrails" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="35" /></include>
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackMeta</include>
 					<top>330</top>
 					<width>1200</width>
 					<height>36</height>
@@ -422,7 +421,7 @@
 					<label>$PARAM[meta]</label>
 				</control>
 				<control type="group">
-					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackPlot</include><include content="L_TabTrails" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="70" /></include>
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackPlot</include>
 					<include content="L_PlotText"><param name="top" value="374" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$PARAM[plot]" /><param name="scrolled" value="$PARAM[scrolled]" /><param name="rest" value="$PARAM[rest]" /></include>
 				</control>
 			</control>
@@ -863,8 +862,6 @@
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
-		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
-		<param name="trails">false</param>
 		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<param name="list">false</param>  <!-- the full list's -->
 		<param name="only" />  <!-- L_RowClick's -->
@@ -872,7 +869,6 @@
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
-				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
 				<include condition="$PARAM[home]">L_RowGoes</include>
 				<control type="label">
@@ -920,14 +916,11 @@
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
-		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
-		<param name="trails">false</param>
 		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
-				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
 				<include condition="$PARAM[home]">L_RowGoes</include>
 				<control type="label">
@@ -1075,7 +1068,7 @@
 			<left>40</left>
 			<top>140</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksTabsBack</include>
-			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="400" /></include>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
 			<!-- one light for both tabs, as in the Library tab (tools/build_library_tab.py tabs) -->
 			<control type="image"><width>496</width><height>72</height><texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture></control>
 			<control type="group">
@@ -1172,7 +1165,7 @@
 			</control>
 		</control>
 		<control type="group">
-		<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="480" /></include>
+		<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="110" /></include>
 		<!-- why this one -->
 		<control type="label">
 			<left>40</left>
@@ -1262,7 +1255,7 @@
 		<control type="group">
 			<top>724</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksRowBack</include>
-			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="520" /></include>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="135" /></include>
 			<control type="group">
 				<include content="L_TabRolls" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="80" /></include>
 				<include content="L_LandscapeRow">

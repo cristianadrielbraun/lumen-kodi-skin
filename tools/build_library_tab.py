@@ -112,25 +112,22 @@ def moves(name):
 	return E('include', name, condition='!' + LITE)
 
 
-TAB_TIME, TAB_LAG = 400, 40  # from tab to tab on Home (build_home.py tab_moves): how long the top of a page takes, and how much longer each layer below it
-TAB_PITCH = 1920 + 200  # from one page to the next: room between them, as at the same height one can have a quicker layer than the other
+TAB_IN, TAB_LAG = 60, 25  # from tab to tab on Home (build_home.py tab_moves): when the top of a page begins to show, and how much later each layer below it
 
 
 def comes(layer, *controls):
 	"""A layer of the page, which comes and goes with it: 0 is at the top of the screen."""
-	return control('group', vis(PAGE), use_if('!' + LITE, 'L_Tab_library', time=TAB_TIME + TAB_LAG * layer), *controls)
+	return control('group', vis(PAGE), use_if('!' + LITE, 'L_Tab_library', delay=TAB_IN + TAB_LAG * layer), *controls)
 
 
-def side_by_side(n, tabs_, *controls):
-	"""What one of the tabs within the page shows, the n-th of [(when it is chosen, what it needs)]: they lie side by side too, and move as the page's tabs do."""
-	time = TAB_TIME + TAB_LAG
-	when = lambda some: '[%s]' % ' | '.join(chosen for chosen, _ in some)
-	steps = [('%s + %s' % (tabs_[m][1], when(tabs_[:m] if m <= n else tabs_[m:])), TAB_PITCH if m <= n else -TAB_PITCH) for m in range(1, len(tabs_))]
-	return control('group', vis(tabs_[n][0]), *[use_if('!' + LITE, 'L_GlideStep', at=at, by='%d,0' % by, time=time) for at, by in steps], use_if('!' + LITE, 'L_PageStays', here=tabs_[n][0]), *controls)
+def side_by_side(n, chosen, *controls):
+	"""What one of the tabs within the page shows, the n-th of these that say which is chosen: they come and go as the page's tabs do."""
+	some = lambda which: ' | '.join(which) or 'false'
+	return control('group', vis(chosen[n]), use_if('!' + LITE, 'L_TabPasses', here=chosen[n], before=some(chosen[:n]), since=some(chosen[n + 1:])), *controls)
 
 
 def one_below_other(n, sections, *controls):
-	"""The same for a list of sections: beside it there is no room for one to go out of the screen as the next comes, so each moves a little, and fades."""
+	"""The same for a list of sections: they move up and down, as the list's light does."""
 	some = lambda which: ' | '.join(which) or 'false'
 	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:])), *controls)
 
@@ -367,7 +364,7 @@ def library_wall():
 	                                                 (1407, 'L_LibraryManage', None, [E('onclick', RUN % 'mine_manage')]))], id=1404)
 	of_tab = lambda id, bar, path, tab, name: wall(id, bar, path, 20, WALL_Y, 7, 262, name, E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab))
 	return include('L_LibraryWall', comes(0, control('group', moves('L_HomeBarBack'), *tabs(), pills)), comes(1, control('group', moves('L_WallTitleBack'), titled)), comes(2,
-	               *[side_by_side(n, [(AT % at, needs) for _, at, _, needs, *_ in TABS], *inside) for n, inside in enumerate((
+	               *[side_by_side(n, [AT % at for _, at, *_ in TABS], *inside) for n, inside in enumerate((
 	                 [control('group', moves('L_WallsBack'), vis('%s + %s' % (NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
 	                          manage_pills(40, 510, 'SetFocus(1401)', E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'))),
 	                  *of_tab(1411, 1418, 'L_LibraryMovies', 1401, 'movie'), *nothings(1411, WALL_Y + 20, 40, 'movie', 'true')],
@@ -422,7 +419,7 @@ def job_row():
 	badge = lambda: use('L_DlBadge', left='28', top='28', es_left='62')
 	of = '$PARAM[id]'
 	size = dict(id=of, w='400', h='225', mask='mask_landscape.png')
-	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'), use_if('$PARAM[trails] + !' + LITE, 'L_TabTrails', here=PAGE, by='80'),
+	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'),
 		E('animation', 'Conditional', effect='fade', start='100', end='0', time='150', condition='$PARAM[passed]'), vis('$PARAM[shown]'),
 		control('label', *box(40, -10, 1200, 40), E('font', 'L_Header'), E('textcolor', 'E6FFFFFF'), E('label', '$PARAM[title]')),
 		control('list', *box(20, 40, 1900, 310), E('orientation', 'horizontal'), E('onback', '$PARAM[back]'), E('onup', '$PARAM[up]'), E('ondown', '$PARAM[down]'),
@@ -431,14 +428,14 @@ def job_row():
 		        E('focusedlayout', control('group', use('L_CardGlide', zoom='104', center='220,132'), use('L_CardShadow', id=of, w='480', h='305', texture='shadow_landscape.png'),
 		                                   *card(), badge(), use('L_CardSettle', **size, dark='47000000')), width=428, height=310),
 		        E('content', '$PARAM[path]', target='videos', sortby='playlist'), id=of)),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false', 'tab': '', 'trails': 'false'})
+		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
 
 
 def manage_row():
 	"""The last row: the folders, and the files to identify."""
-	return include('L_LibraryManageRow', control('group', E('height', 550), moves('L_JobsBack'), use_if('$PARAM[trails] + !' + LITE, 'L_TabTrails', here=PAGE, by='80'), vis('$PARAM[shown]'), label(40, -10, 1200, 40, 'L_Header', 'E6FFFFFF', '$PARAM[title]'),
+	return include('L_LibraryManageRow', control('group', E('height', 550), moves('L_JobsBack'), vis('$PARAM[shown]'), label(40, -10, 1200, 40, 'L_Header', 'E6FFFFFF', '$PARAM[title]'),
 		manage_pills(40, 60, '$PARAM[back]', E('onup', '$PARAM[up]'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), id='$PARAM[id]')),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false', 'tab': '', 'trails': 'false'})
+		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
 
 
 def library_shelves(top, row_height, peek):
@@ -447,7 +444,7 @@ def library_shelves(top, row_height, peek):
 	for n, (id, name, title, needs, path) in enumerate(ROWS):
 		shown = needs + ('' if n < AT_ONCE else ' + [ControlGroup(1500).HasFocus() | !%s]' % ANY)
 		rows.append(use(name, id=str(id), title=title, path='$VAR[%s]' % path if path else '', shown=shown, up=str(ROWS[n - 1][0] if n else TAB),
-		                down=str(ROWS[n + 1][0]) if n + 1 < len(ROWS) else 'noop', back='SetFocus(%d)' % TAB, passed=on([r[0] for r in ROWS[n + 1:]]) or 'false', tab='library', trails='true' if 0 < n < 6 else 'false', **({'home': 'true'} if name == 'L_PosterRow' else {})))
+		                down=str(ROWS[n + 1][0]) if n + 1 < len(ROWS) else 'noop', back='SetFocus(%d)' % TAB, passed=on([r[0] for r in ROWS[n + 1:]]) or 'false', **({'home': 'true'} if name == 'L_PosterRow' else {})))
 	return include('L_LibraryShelves', comes(2, control('grouplist', *box(0, top, 1920, row_height + peek), E('itemgap', -peek), use('L_Scroll', time='250'), E('orientation', 'vertical'), *rows, id=1500)),
 	               comes(1, control('group', vis('%s + !%s + String.IsEmpty(%s) + String.IsEmpty(%s)' % (MADE, ANY, PROP % 'lumen.lib.running', PROP % 'lumen.lib.done')), *about(40, 230, '$LOCALIZE[31231]', '$LOCALIZE[31232]'))),
 	               comes(1, control('group', vis('%s + ControlGroup(%d).HasFocus()' % (ANY, MANAGE_ROW)), E('include', 'L_SwapIn'), *about(40, 230, LIBRARY, '$LOCALIZE[31236]'))))
