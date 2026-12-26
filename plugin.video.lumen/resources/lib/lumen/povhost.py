@@ -9,7 +9,10 @@ links and plays. Lumen steps in at a few names of POV's (HOOKS):
                   play_source: a search out of sight is over (ahead.py, Up Next): its list is kept, its top sources checked.
                   get_sources: Play takes the list such a search found, or waits for it.
   POVPlayer       check_bookmarks: a title Lumen switched sources of starts where it was, without POV's question.
+                  run, play: Back while the source is opened stops that. onPlayBackStopped: a source that failed is told from it.
+                  play: says what kind of file it is, or Kodi would stand still until the server has said so.
   ProgressMedia   update: the numbers for Lumen's search screen (progress_media.xml). run: a question (where to resume).
+                  onAction: Back, while the source is opened, as on the page under it.
 
 All of them also say how far it is to the curtain that is up meanwhile (curtain.py).
 
@@ -25,6 +28,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from types import SimpleNamespace
 from urllib.parse import parse_qsl, urlencode, urlparse
@@ -39,10 +43,12 @@ POV = 'plugin.video.pov'
 MODE = 'lumen.dl.mode'  # Home window property: '1' the source picked is downloaded, 'season' the whole season of its pack
 HOOKS = (('modules.sources', ('Sources', 'POVPlayer', 'DialogProgress', 'open_window')), ('windows.progress', ('ProgressMedia',)),
          ('modules.entry', ('routing',)))
-METHODS = (('modules.sources', 'Sources', ('get_sources', 'play_source', 'play_file')), ('modules.sources', 'POVPlayer', ('check_bookmarks',)),
-           ('windows.progress', 'ProgressMedia', ('update', 'run')))
+METHODS = (('modules.sources', 'Sources', ('get_sources', 'play_source', 'play_file')), ('modules.sources', 'POVPlayer', ('check_bookmarks', 'run')),
+           ('windows.progress', 'ProgressMedia', ('update', 'run', 'onAction')))
+MIMES = {'.mkv': 'video/x-matroska', '.mp4': 'video/mp4', '.m4v': 'video/mp4', '.avi': 'video/x-msvideo', '.webm': 'video/webm'}
 QUALITIES = ('4K', '1080p', '720p', 'SD', 'Total')
 _picks = []  # POV picks the source by itself: what it writes of each one it tries is what is being opened
+_off = []  # Back while the source was opened: the page is back already, and what is open on it stays
 _again = []  # Search all providers was chosen in the source list: the search under way is still for the MODE it was opened with
 
 
@@ -184,6 +190,41 @@ def _hook(pov):
 			percent = _switched(self.meta)
 			return super().check_bookmarks() if percent is None else percent
 
+		def opening(self):
+			return getattr(self, 'playback_event', None) is False
+
+		def run(self, *args, **kwargs):
+			if curtain.cancelled():  # while the link was got
+				return
+			curtain.way_clear()
+			return super().run(*args, **kwargs)
+
+		def play(self, path='', listitem=None, *args, **kwargs):
+			mime = MIMES.get(os.path.splitext(urlparse(_split(path)[0]).path)[1].lower())
+			if mime and listitem:
+				listitem.setMimeType(mime)
+			self.began = time.time()
+			super().play(path, listitem, *args, **kwargs)
+			threading.Thread(target=self.watch, daemon=True).start()
+
+		def watch(self):
+			from lumen import fallback
+			while not curtain.cancelled():
+				if not self.opening() or xbmc.Monitor().abortRequested():
+					return
+				xbmc.sleep(50)
+			_off[:], off = [True], time.time()
+			fallback.note_start('cancelled')
+			while self.opening() and time.time() - off < 0.4:  # Kodi may stand still as it stops: the page first
+				xbmc.sleep(50)
+			self.stop()
+
+		def onPlayBackStopped(self):  # run() waits for this, then closes every dialog, Kodi's "Playback failed" too
+			if self.opening():
+				from lumen import fallback
+				fallback.box_came(self.began)
+			super().onPlayBackStopped()
+
 		def onAVStarted(self):
 			super().onAVStarted()
 			curtain.end_soon(curtain.up(), 1, True)  # the service does it at once (servicemain.py)
@@ -201,6 +242,11 @@ def _hook(pov):
 				xbmc.sleep(150)
 			super().clearProperties()
 
+		def onAction(self, action):
+			super().onAction(action)
+			if self.is_canceled and not self.enable_buttons and curtain.now() == 'open':
+				curtain.cancel()
+
 		def run(self):
 			if not self.enable_buttons:
 				return super().run()
@@ -212,6 +258,10 @@ def _hook(pov):
 					curtain.end()
 				curtain.step('open')
 
+	utils = sys.modules.get('modules.kodi_utils')
+	close_all = getattr(utils, 'close_all_dialog', None)
+	if close_all:
+		utils.close_all_dialog = lambda: None if _off else close_all()
 	sources.open_window, sources.Sources, sources.POVPlayer, progress.ProgressMedia = open_window, Sources, Player, ProgressMedia
 
 

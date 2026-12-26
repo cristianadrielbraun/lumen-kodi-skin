@@ -568,4 +568,5 @@ def extras(params):
 		row.getVideoInfoTag().setTitle(name)  # no more than that: it isn't the movie
 		xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
 		curtain.of_page('movie', name)
+		curtain.way_clear()
 		xbmc.Player().play(path, row)

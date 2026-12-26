@@ -83,21 +83,16 @@ class Player(xbmc.Player):
 				attempt = self.attempt
 				if not attempt:
 					continue
-				if self._failed_box() and not self.isPlaying():
-					xbmc.executebuiltin('Dialog.Close(okdialog)')
-					self.failed('error')
+				if fallback.box() and not self.isPlaying():
+					if self.attempt is attempt:  # else _judge() has it
+						xbmc.executebuiltin('Dialog.Close(okdialog)')
+						self.failed('error')
 				elif attempt['opened'] and time.time() - attempt['opened'] > fallback.START_WAIT:
 					self.failed('timeout')
 				elif not attempt['opened'] and time.time() - attempt['t'] > 180:
 					self.attempt = None  # never reached Kodi's player: POV stopped, or the user did
 			except Exception as e:
 				refresh.log('start watch failed: %s' % e, xbmc.LOGWARNING)
-
-	@staticmethod
-	def _failed_box():
-		"""Kodi's "Playback failed" box is open."""
-		return xbmc.getCondVisibility('Window.IsActive(okdialog)') and \
-			xbmc.getInfoLabel('Control.GetLabel(1)') == xbmc.getLocalizedString(16026)
 
 	def onPlayBackStarted(self):
 		"""Kodi begins opening something: if it is a source Lumen's list handed over, its START_WAIT begins."""
@@ -123,20 +118,21 @@ class Player(xbmc.Player):
 
 	def _judge(self, attempt):
 		"""Playback stopped before the video showed: a dead link (Kodi then shows its "Playback failed" box, or the
-		link doesn't answer), or the user's Back while it opened (the link answers, no box)."""
+		link doesn't answer), or the user's Back while it opened (the link answers, no box). The box may be gone in no time, as POV closes every
+		dialog then: looked for often at first, and noted by who plays (fallback.START), who knows of the Back too."""
 		from lumen import fallback
-		box = False
-		for _ in range(15):
-			if self._failed_box():
-				box = True
-				break
-			xbmc.sleep(200)
-		if box or (attempt['url'].startswith('http') and not fallback.reachable(attempt['url'], timeout=8)[0]):
-			if box:
+		began, how = time.time(), ''
+		while time.time() - began < 3 and not how:
+			how = fallback.start_since(attempt['t']) or fallback.box() and 'failed'
+			if not how:
+				xbmc.sleep(20 if time.time() - began < 1 else 200)
+		if how == 'failed' or not how and (attempt['url'].startswith('http') and not fallback.reachable(attempt['url'], timeout=8)[0]):
+			if how and fallback.box():
 				xbmc.executebuiltin('Dialog.Close(okdialog)')  # Kodi's "Playback failed": Lumen says it instead
 			self.failed('error', attempt)
 		else:
-			curtain.end()
+			if how != 'cancelled':  # that took it away, and another may be up by now
+				curtain.end()
 			refresh.log('source stopped while opening: %s' % attempt['picked'].get('name'))
 
 	def failed(self, reason, attempt=None):
@@ -166,6 +162,7 @@ class Player(xbmc.Player):
 		def reopen():
 			if reason == 'timeout' and self.isPlaying():
 				self.stopping = True
+				fallback.note_start('failed')
 				self.stop()
 			for _ in range(50):  # until the player has let go
 				if not self.isPlaying():

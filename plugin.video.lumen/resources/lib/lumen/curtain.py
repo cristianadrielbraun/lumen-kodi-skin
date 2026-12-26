@@ -19,6 +19,7 @@ DOING = ('head', 'src', 'note', 'count')
 WAY = ('from', 'over')  # the way back: the page Play was on, whether it is time for it
 SHOWN = UP + '.shown'  # when a video last came out of it
 BACK = 'back'  # the video is being stopped: the skin raised it, and takes it away
+LEFT = 'lumen.stopping'  # Home window property: the video that was left and is still open, paused, until the skin stops it
 
 
 def _home():
@@ -120,8 +121,15 @@ def end_soon(whose, seconds, shown=False):
 	timer.start()
 
 
+def cancel():
+	"""Back, as on the page under it (the skin's L_CurtainOff): what is to play isn't to any more."""
+	if up():
+		_home().setProperty(UP + '.over', 'cancel')
+		_home().clearProperty(UP)
+
+
 def cancelled():
-	"""Whether Back was pressed before what was to play even started: then it isn't to."""
+	"""Whether Back was pressed before what was to play was there: then it isn't to. True only once."""
 	home = _home()
 	if home.getProperty(UP + '.over') != 'cancel' or up():
 		return False
@@ -136,6 +144,16 @@ def stop(player):
 		xbmc.executebuiltin('ActivateWindow(1164)')
 	else:
 		player.stop()
+
+
+def way_clear():
+	"""Before a play opens anything: a video that was left may still be open behind the page (the skin's Custom_1164). The skin stops it as it sees
+	the curtain, and that would hit the new one if it were already there. Stopped here if there is no curtain."""
+	home, player, end_by = _home(), xbmc.Player(), time.time() + 15
+	if home.getProperty(LEFT) and not up():
+		player.stop()
+	while home.getProperty(LEFT) and player.isPlaying() and time.time() < end_by:
+		xbmc.sleep(20)
 
 
 def forget():

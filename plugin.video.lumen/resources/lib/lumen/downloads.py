@@ -763,6 +763,7 @@ def play_file(title, path, percent=0):
 		tag.setEpisode(int(title['episode']))
 	if 0 < percent < 95:
 		li.setProperty('StartPercent', str(percent))
+	curtain.way_clear()
 	xbmc.Player().play(path, li)
 
 

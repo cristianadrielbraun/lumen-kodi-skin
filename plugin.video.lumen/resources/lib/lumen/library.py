@@ -552,6 +552,7 @@ def play(params):
 		whole = int(seconds)
 		resume = {'hours': whole // 3600, 'minutes': whole % 3600 // 60, 'seconds': whole % 60} if seconds else float(percent)
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
+	curtain.way_clear()
 	_rpc('Player.Open', item={media + 'id': number} if version.main else {'file': version.path}, options={'resume': resume})
 
 

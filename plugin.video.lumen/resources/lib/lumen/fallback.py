@@ -21,17 +21,45 @@ import re
 import json
 import time
 
+import xbmc
 import xbmcgui
 
 FAILED = 'lumen.fallback'  # Home window property: {key, failed: [file keys], retries, t}
 SWAPPED = 'lumen.swapped'  # Home window property: {key, files, t}: sources you swapped away from (it kept buffering,
 # no original audio: buffering.py), kept when the next one starts, unlike FAILED
+START = 'lumen.fallback.start'  # Home window property: how a start without a video ended, as who plays it saw: '<time> failed' or '<time> cancelled'
 MAX_TRIES = 4  # sources tried per press of Play, the chosen one included
 MAX_RETRIES = 2  # times the service reopens a title after its playback failed
 START_WAIT = 45  # seconds for playback to start before it counts as failed
 KEEP = 30 * 60  # failed sources are remembered this long
 QUALITY_RANK = {'4K': 0, '1080p': 1, '720p': 2, 'SD': 3}
 PLAYABLE = ('cached', 'cloud', 'unchecked', 'direct')
+
+
+def box():
+	"""Kodi's "Playback failed" box is open."""
+	return xbmc.getCondVisibility('Window.IsActive(okdialog)') and xbmc.getInfoLabel('Control.GetLabel(1)') == xbmc.getLocalizedString(16026)
+
+
+def note_start(how):
+	"""How a start ended without a video, for the service (servicemain.py _judge): 'failed', or 'cancelled' by the user's Back."""
+	xbmcgui.Window(10000).setProperty(START, '%.3f %s' % (time.time(), how))
+
+
+def start_since(t):
+	"""That, if it was noted after t; else ''."""
+	at, _, how = xbmcgui.Window(10000).getProperty(START).partition(' ')
+	return how if float(at or 0) > t else ''
+
+
+def box_came(began, seconds=1):
+	"""A start (at began) stopped before its video showed: wait for Kodi's box, which comes a moment later if it failed (not after a Stop), and note it.
+	In POV's process (povhost.py), as POV closes every dialog right after, before the service sees this one; Kodi 21 has no other sign of it."""
+	end = time.time() + seconds
+	while time.time() < end and not start_since(began):
+		if box():
+			return note_start('failed')
+		xbmc.sleep(20)
 
 
 def title_key(meta):
