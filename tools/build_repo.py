@@ -6,7 +6,7 @@ Run:  python3 tools/build_repo.py https://<where the repository will be served>/
 
 Writes dist/repo/, a folder to upload as it is (GitHub Pages, any web server, or a LAN folder):
   addons.xml, addons.xml.md5                       Kodi reads these to see what's new
-  <id>/<id>-<version>.zip                          one per add-on: skin.lumen, plugin.video.lumen, repository.lumen,
+  <id>/<id>-<version>.zip                          one per add-on: skin.lumen, plugin.video.lumen, script.lumen.testlibrary, repository.lumen,
                                                    with its icon and fanart at the paths its addon.xml gives
   repository.lumen.zip                             the one to "Install from zip" (always the latest version)
   index.html                                       a page listing the files, for Kodi's file manager to browse
@@ -26,7 +26,7 @@ from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'repo')
-ADDONS = ('plugin.video.lumen', 'skin.lumen')
+ADDONS = ('plugin.video.lumen', 'skin.lumen', 'script.lumen.testlibrary')
 REPO_ID, REPO_VERSION = 'repository.lumen', '1.0.1'
 # Where Lumen's dependencies come from (their own repositories, as their authors publish them)
 OTHERS = (

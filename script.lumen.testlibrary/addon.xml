@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.lumen.testlibrary" name="Lumen Test Library" version="1.0.0" provider-name="Cristián Braun">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1" />
+	</requires>
+	<extension point="xbmc.python.script" library="default.py">
+		<provides>executable</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">A pretend library, to try Lumen without files of your own</summary>
+		<summary lang="es_ES">Una biblioteca de mentira, para probar Lumen sin archivos propios</summary>
+		<summary lang="es_MX">Una biblioteca de mentira, para probar Lumen sin archivos propios</summary>
+		<description lang="en_GB">For trying what Lumen does with your own files on a device that has none. It makes about 100 small videos named like real movies and shows, so that Kodi finds them on TMDb; each one is only a clock on a dark background. Then it can make new files arrive, others disappear, unplug the folder as if it were a drive, and stop a movie halfway. It takes out all it made when you say so.</description>
+		<description lang="es_ES">Para probar lo que hace Lumen con tus propios archivos en un dispositivo que no tiene ninguno. Crea unos 100 vídeos pequeños con nombres de películas y series reales, para que Kodi las encuentre en TMDb; cada uno es solo un reloj sobre fondo oscuro. Después puede hacer que lleguen archivos nuevos, que desaparezcan otros, desconectar la carpeta como si fuera un disco y dejar una película a medias. Quita todo lo que creó cuando se lo pides.</description>
+		<description lang="es_MX">Para probar lo que hace Lumen con tus propios archivos en un equipo que no tiene ninguno. Crea unos 100 videos pequeños con nombres de películas y series reales, para que Kodi las encuentre en TMDb; cada uno es solo un reloj sobre fondo oscuro. Después puede hacer que lleguen archivos nuevos, que desaparezcan otros, desconectar la carpeta como si fuera un disco y dejar una película a medias. Quita todo lo que creó cuando se lo pides.</description>
+		<platform>all</platform>
+		<license>MIT</license>
+		<news>1.0.0: The first version.</news>
+		<assets>
+			<icon>resources/icon.png</icon>
+		</assets>
+	</extension>
+</addon>
