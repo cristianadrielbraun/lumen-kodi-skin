@@ -12,6 +12,7 @@ import re
 from xml.sax.saxutils import escape, quoteattr
 
 import build_library_tab as library
+from build_dialogs import around
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
@@ -482,8 +483,11 @@ def build():
 	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
 	shelves = {name: ' | '.join('[%s + %s]' % (on_rows([r]), has_items(r['id'])) for r in LIBRARY_ROWS if r['include'] == name) for name in ('L_PosterRow', 'L_LibraryJobRow')}
 	posters, wide = '%s | %s' % (posters, shelves['L_PosterRow']), '%s | %s' % (wide, shelves['L_LibraryJobRow'])
-	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
-		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
+	every = [r for p in ps for r in p['rows']] + LIBRARY_ROWS
+	for name, shown, sort in (('L_GlidePosters', posters, ('L_PosterRow',)), ('L_GlideWide', wide, ('L_LandscapeRow', 'L_LibraryJobRow'))):
+		ids = [r['id'] for r in every if r['include'] in sort]
+		w('\t\t<include content="%s">%s%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown), ''.join(
+			param(k, v) for k, v in around(*ids).items())))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_CardsBack') + inc('L_RollBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')

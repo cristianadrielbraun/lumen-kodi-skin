@@ -641,7 +641,7 @@ L.extend(ink_clocks('0', 'ControlGroup(10000).HasFocus()', *places, '![%s]' % IN
 helps = []
 for pos, (key, name, _, items) in enumerate(TABS):
     gid, mark = group_id(pos), len(L)
-    L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid, comes='![%s]' % IN_TABS).lines(3))
+    L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid, comes='![%s]' % IN_TABS, group=True).lines(3))
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)

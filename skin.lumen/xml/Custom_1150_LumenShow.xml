@@ -2376,7 +2376,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 			<include condition="!Skin.HasSetting(lumen_lite)">L_ShCards</include>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShRing</include>
-				<include content="L_GlideWide"><param name="top" value="710" /><param name="shown" value="Control.HasFocus(1152) + String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.show.season))" /></include>
+				<include content="L_GlideWide"><param name="set" value="1152" /><param name="next" value="Container(1152).OnNext" /><param name="prev" value="Container(1152).OnPrevious" /><param name="top" value="710" /><param name="shown" value="Control.HasFocus(1152) + String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.show.season))" /></include>
 			</control>
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_ShTrip</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShLight</include>

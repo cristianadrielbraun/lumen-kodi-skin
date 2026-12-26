@@ -149,6 +149,70 @@
 		</definition>
 	</include>
 	<!-- The focused row: one light for the whole list, gliding under its rows (row_light in the script); in Lite each row its own -->
+	<include name="L_RowSteps">
+		<param name="of" default="0" />
+		<param name="at" default="0" />
+		<param name="by" default="0" />
+		<param name="first" default="0" />
+		<param name="step" default="0" />
+		<definition>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],0) | [$PARAM[first]]" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],1)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],2)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],3)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],4)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],5)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],6)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],7)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],8)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],9)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],10)" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="180" />
+			</include>
+		</definition>
+	</include>
 	<include name="L_RowLight">
 		<param name="of" default="0" />
 		<param name="left" default="0" />
@@ -163,6 +227,7 @@
 		<param name="shown" default="0" />
 		<param name="first" default="false" />
 		<param name="wall" default="false" />
+		<param name="group" default="false" />
 		<param name="right" default="0,0" />
 		<param name="waits" default="false" />
 		<param name="comes" default="true" />
@@ -171,65 +236,171 @@
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<visible>Control.IsVisible($PARAM[of])</visible>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],0) | [$PARAM[first]]" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
+				<include content="L_WrapGroup" condition="$PARAM[group]">
+					<param name="of" value="$PARAM[of]" />
+					<param name="has" value="$PARAM[shown]" />
 				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],1)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
+				<include content="L_WrapList" condition="!$PARAM[group] + !$PARAM[wall]">
+					<param name="set" value="$PARAM[of]" />
+					<param name="next" value="Container($PARAM[of]).OnNext" />
+					<param name="prev" value="Container($PARAM[of]).OnPrevious" />
+					<param name="first" value="Container($PARAM[of]).Position(0)" />
 				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],2)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
+				<include content="L_WrapLine" condition="$PARAM[wall]">
+					<param name="of" value="$PARAM[of]" />
 				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],3)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],4)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],5)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],6)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],7)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],8)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],9)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="Integer.IsGreater(Container($PARAM[of]).$PARAM[at],10)" />
-					<param name="by" value="$PARAM[by]" />
-					<param name="time" value="180" />
+				<include content="L_WrapList" condition="$PARAM[wall]">
+					<param name="set" value="$PARAM[of]9" />
+					<param name="next" value="Container($PARAM[of]).OnNext" />
+					<param name="prev" value="Container($PARAM[of]).OnPrevious" />
+					<param name="first" value="Container($PARAM[of]).Row(0)" />
 				</include>
 				<control type="group">
-					<include content="L_RowLightAcross" condition="$PARAM[wall]">
+					<visible>![Control.IsVisible(76$PARAM[of]1) | Control.IsVisible(76$PARAM[of]2)]</visible>
+					<include content="L_RowSteps">
 						<param name="of" value="$PARAM[of]" />
-						<param name="right" value="$PARAM[right]" />
+						<param name="at" value="$PARAM[at]" />
+						<param name="by" value="$PARAM[by]" />
+						<param name="first" value="$PARAM[first]" />
+						<param name="step" value="L_GlideStep" />
+					</include>
+					<control type="group">
+						<include content="L_RowLightAcross" condition="$PARAM[wall]">
+							<param name="of" value="$PARAM[of]" />
+							<param name="right" value="$PARAM[right]" />
+							<param name="step" value="L_GlideStep" />
+						</include>
+						<include content="L_WrapHides" condition="$PARAM[wall]">
+							<param name="set" value="$PARAM[of]9" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[w]</width>
+							<height>$PARAM[h]</height>
+							<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+							<visible>$PARAM[shown]</visible>
+							<include content="L_AfterTravel" condition="$PARAM[waits]">
+								<param name="when" value="$PARAM[comes]" />
+							</include>
+						</control>
+					</control>
+				</control>
+				<include content="L_RowAround" condition="!$PARAM[wall]">
+					<param name="of" value="$PARAM[of]" />
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="at" value="$PARAM[at]" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="texture" value="$PARAM[texture]" />
+					<param name="colour" value="$PARAM[colour]" />
+					<param name="border" value="$PARAM[border]" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="first" value="$PARAM[first]" />
+					<param name="right" value="$PARAM[right]" />
+				</include>
+				<include content="L_RowAroundWall" condition="$PARAM[wall]">
+					<param name="of" value="$PARAM[of]" />
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="at" value="$PARAM[at]" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="texture" value="$PARAM[texture]" />
+					<param name="colour" value="$PARAM[colour]" />
+					<param name="border" value="$PARAM[border]" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="first" value="$PARAM[first]" />
+					<param name="right" value="$PARAM[right]" />
+				</include>
+			</control>
+		</definition>
+	</include>
+	<include name="L_WrapHides">
+		<param name="set" default="0" />
+		<definition>
+			<visible>![Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
+		</definition>
+	</include>
+	<include name="L_RowAround">
+		<control type="group">
+			<include content="L_GlideStep">
+				<param name="at" value="$PARAM[first]" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="time" value="1" />
+			</include>
+			<control type="group">
+				<include content="L_WrapStart">
+					<param name="set" value="$PARAM[of]" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="y" value="50" />
+				</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<include content="L_RowSteps">
+				<param name="of" value="$PARAM[of]" />
+				<param name="at" value="$PARAM[at]" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="first" value="$PARAM[first]" />
+				<param name="step" value="L_EndStep" />
+			</include>
+			<control type="group">
+				<include content="L_WrapEnd">
+					<param name="set" value="$PARAM[of]" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="y" value="50" />
+				</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_RowAroundWall">
+		<control type="group">
+			<include content="L_RowSteps">
+				<param name="of" value="$PARAM[of]" />
+				<param name="at" value="$PARAM[at]" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="first" value="$PARAM[first]" />
+				<param name="step" value="L_GlideStep" />
+			</include>
+			<control type="group">
+				<include content="L_WrapStart">
+					<param name="set" value="$PARAM[of]" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="x" value="80" />
+				</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				</control>
+			</control>
+			<control type="group">
+				<include content="L_RowLightAcross">
+					<param name="of" value="$PARAM[of]" />
+					<param name="right" value="$PARAM[right]" />
+					<param name="step" value="L_EndStep" />
+				</include>
+				<control type="group">
+					<include content="L_WrapEnd">
+						<param name="set" value="$PARAM[of]" />
+						<param name="shown" value="$PARAM[shown]" />
+						<param name="x" value="80" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -237,14 +408,54 @@
 						<width>$PARAM[w]</width>
 						<height>$PARAM[h]</height>
 						<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
-						<visible>$PARAM[shown]</visible>
-						<include content="L_AfterTravel" condition="$PARAM[waits]">
-							<param name="when" value="$PARAM[comes]" />
-						</include>
 					</control>
 				</control>
 			</control>
-		</definition>
+		</control>
+		<control type="group">
+			<include content="L_RowLightAcross">
+				<param name="of" value="$PARAM[of]" />
+				<param name="right" value="$PARAM[right]" />
+				<param name="step" value="L_GlideStep" />
+			</include>
+			<control type="group">
+				<include content="L_WrapStart">
+					<param name="set" value="$PARAM[of]9" />
+					<param name="shown" value="$PARAM[shown]" />
+					<param name="y" value="50" />
+				</include>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>$PARAM[w]</width>
+					<height>$PARAM[h]</height>
+					<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				</control>
+			</control>
+			<control type="group">
+				<include content="L_RowSteps">
+					<param name="of" value="$PARAM[of]" />
+					<param name="at" value="$PARAM[at]" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="first" value="$PARAM[first]" />
+					<param name="step" value="L_EndStep" />
+				</include>
+				<control type="group">
+					<include content="L_WrapEnd">
+						<param name="set" value="$PARAM[of]9" />
+						<param name="shown" value="$PARAM[shown]" />
+						<param name="y" value="50" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>$PARAM[w]</width>
+						<height>$PARAM[h]</height>
+						<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+					</control>
+				</control>
+			</control>
+		</control>
 	</include>
 	<include name="L_AfterTravel">
 		<param name="when" default="true" />
@@ -255,38 +466,39 @@
 	<include name="L_RowLightAcross">
 		<param name="of" default="0" />
 		<param name="right" default="0,0" />
+		<param name="step" default="L_GlideStep" />
 		<definition>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,0)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,1)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,2)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,3)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,4)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,5)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />
 			</include>
-			<include content="L_GlideStep">
+			<include content="$PARAM[step]">
 				<param name="at" value="Integer.IsGreater(Container($PARAM[of]).Column,6)" />
 				<param name="by" value="$PARAM[right]" />
 				<param name="time" value="180" />

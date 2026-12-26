@@ -520,6 +520,9 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 			<include content="L_GlideRing">
+				<param name="set" value="2" />
+				<param name="next" value="Container(2).OnNext" />
+				<param name="prev" value="Container(2).OnPrevious" />
 				<param name="left" value="30" />
 				<param name="top" value="472" />
 				<param name="pitch" value="304" />
@@ -549,6 +552,7 @@
 			<param name="colour" value="lumen_focus" />
 			<param name="border" value="32" />
 			<param name="shown" value="ControlGroup(9000).HasFocus()" />
+			<param name="group" value="true" />
 		</include>
 		<control type="grouplist" id="9000">
 			<left>40</left>

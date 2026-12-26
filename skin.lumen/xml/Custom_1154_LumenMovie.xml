@@ -410,7 +410,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include>
 				<content target="videos">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.movie.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 			</control>
-			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvCastRing</include><include content="L_GlidePeople"><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include></control>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvCastRing</include><include content="L_GlidePeople"><param name="set" value="1181" /><param name="next" value="Container(1181).OnNext" /><param name="prev" value="Container(1181).OnPrevious" /><param name="shown" value="Control.HasFocus(1181) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))" /></include></control>
 			</control>
 
 			<!-- More like this, More from the director, the genres: under the cast, off screen until the focus moves down -->
@@ -443,7 +443,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 			<control type="button" id="1178"><width>1</width><height>1</height><texturefocus /><texturenofocus /><onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright><include content="L_NavBack"><param name="sink" value="1199" /></include><onclick>noop</onclick></control>  <!-- no looks: has the focus until the row that gets it is there -->
 		</control>
 		<!-- the ring of the rows under the cast: 180 is where the focused one's posters come to (L_MvScroll) -->
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvRowsRing</include><include content="L_GlidePosters"><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include></control>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_MvRowsRing</include><include content="L_GlidePosters"><param name="set" value="1191" /><param name="next" value="Container(1191).OnNext | Container(1193).OnNext | Container(1195).OnNext" /><param name="prev" value="Container(1191).OnPrevious | Container(1193).OnPrevious | Container(1195).OnPrevious" /><param name="top" value="180" /><param name="shown" value="[Control.HasFocus(1191) + $EXP[L_MvRow1]] | [Control.HasFocus(1193) + $EXP[L_MvRow2]] | [Control.HasFocus(1195) + $EXP[L_MvRow3]]" /></include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_MvTrip</include>
 		</control>
 	</controls>

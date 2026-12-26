@@ -288,6 +288,9 @@
 				</focusedlayout>
 			</control>
 			<include content="L_GlideRing">
+				<param name="set" value="50" />
+				<param name="next" value="Container(50).OnNext" />
+				<param name="prev" value="Container(50).OnPrevious" />
 				<param name="left" value="20" />
 				<param name="top" value="820" />
 				<param name="pitch" value="340" />

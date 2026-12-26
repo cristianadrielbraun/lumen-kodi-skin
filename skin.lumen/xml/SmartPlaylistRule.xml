@@ -59,6 +59,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(9000).HasFocus()" />
+				<param name="group" value="true" />
 			</include>
 			<control type="grouplist" id="9000">
 				<left>0</left>

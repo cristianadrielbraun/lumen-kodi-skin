@@ -60,7 +60,7 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include>
-				<include content="L_GlidePosters"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
+				<include content="L_GlidePosters"><param name="set" value="1170" /><param name="next" value="Container(1170).OnNext" /><param name="prev" value="Container(1170).OnPrevious" /><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
 			</control>
 		</control>
 		<include>L_ListTools</include>

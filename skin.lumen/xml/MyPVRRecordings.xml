@@ -537,26 +537,13 @@
 						<texture background="true">$VAR[L_IconNoWide]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
-					<control type="group">
-						<left>308</left>
-						<top>30</top>
-						<width>38</width>
-						<height>38</height>
+					<control type="image">
+						<left>286</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
+						<texture>lumen/badge_check.png</texture>
 						<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>38</width>
-							<height>38</height>
-							<texture colordiffuse="CC0B0B0F">lumen/disc.png</texture>
-						</control>
-						<control type="image">
-							<left>5</left>
-							<top>5</top>
-							<width>28</width>
-							<height>28</height>
-							<texture>lumen/tick.png</texture>
-						</control>
 					</control>
 					<control type="progress">
 						<left>32</left>
@@ -615,26 +602,13 @@
 							<texture background="true">$VAR[L_IconNoWide]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
-						<control type="group">
-							<left>308</left>
-							<top>30</top>
-							<width>38</width>
-							<height>38</height>
+						<control type="image">
+							<left>286</left>
+							<top>22</top>
+							<width>68</width>
+							<height>68</height>
+							<texture>lumen/badge_check.png</texture>
 							<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>38</width>
-								<height>38</height>
-								<texture colordiffuse="CC0B0B0F">lumen/disc.png</texture>
-							</control>
-							<control type="image">
-								<left>5</left>
-								<top>5</top>
-								<width>28</width>
-								<height>28</height>
-								<texture>lumen/tick.png</texture>
-							</control>
 						</control>
 						<control type="progress">
 							<left>32</left>

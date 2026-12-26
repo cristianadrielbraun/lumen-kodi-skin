@@ -10,7 +10,7 @@ The settings' first page is built as Home is (rows of posters, the focused one's
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
 from build_dialogs import (E, write, control, child, box, include, item_icon, use, use_if, vis, label, image, pill, heading, nav,
-                           button, pill_button, buttons_row, anim, effect, fitted, counts, rows, column,
+                           button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
 
@@ -746,7 +746,7 @@ def settings_hub():
 	           use_if('!' + LITE, 'L_Closes'), use_if('!' + LITE, 'L_Dealt'),
 	           control('group', from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '120', delay='140')),
 	                   from_there('%s + !%s' % (FROM_HOME, LITE), effect('fade', '0', '100', '180', delay='140'), effect('slide', '0,%d' % DEAL, '0,0', '380', delay='20', **OUT)),
-	                   use('L_GlidePosters', top=str(HUB_TOP + 40), shown=focus_in(ids)))))
+	                   use('L_GlidePosters', **around(*ids), top=str(HUB_TOP + 40), shown=focus_in(ids)))))
 
 
 # --- SettingsCategory.xml: a settings section ---------------------------------------------------------------------
@@ -778,18 +778,26 @@ def tab_includes():
 
 	def glide(places, time):
 		return include('L_TabGlide%d%s' % (places, '' if time > 1 else 'Lite'), *[
-			use('L_GlideStep', at='[%s] + $PARAM[held]' % ' | '.join(at(m) for m in range(n, places)), by='%d,0' % TAB_PLACES[places], time=str(time)) for n in range(1, places)])
+			E('include', *[E('param', name=k, value=v) for k, v in (('at', '[%s] + $PARAM[held]' % ' | '.join(at(m) for m in range(n, places))), ('by', '%d,0' % TAB_PLACES[places]), ('time', str(time)))], content='$PARAM[step]') for n in range(1, places)],
+			params={'of': None, 'held': None, 'step': 'L_GlideStep'})
 
 	def bar(places):
 		w = TAB_PLACES[places]
 		return include('L_TabBar%d' % places,
 			*[pill_(n * w, 'FF1E1E23', vis('Integer.IsEqual(%s,%d)' % (count, n))) for n in range(1, places)],
 			pill_(places * w, 'FF1E1E23', vis('Integer.IsGreater(%s,%d)' % (count, places - 1))),
-			control('group', *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'held')], content='L_TabGlide%d%s' % (places, lite), condition=on)
+			control('group', E('include', E('param', name='set', value='$PARAM[of]'), content='L_WrapHides', condition='!' + LITE), *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'held')], content='L_TabGlide%d%s' % (places, lite), condition=on)
 			                   for lite, on in (('', '!' + LITE), ('Lite', LITE))],
 			        # the grey one under the light, until that has come back from the rows
 			        pill_(w, 'FF55555C', vis('![$PARAM[lit]]'), E('include', 'L_TabStays', condition='$PARAM[travels] + !' + LITE)),
-			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE), lands)))
+			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE), lands)),
+			# around the end (Includes_Lumen.xml L_WrapFlags)
+			use_if('!' + LITE, 'L_TabAround%d' % places, of='$PARAM[of]', lit='$PARAM[lit]', held='$PARAM[held]'))
+
+	def around_(places):
+		light = lambda name: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='80'), pill_(TAB_PLACES[places], 'lumen_focus'))
+		return include('L_TabAround%d' % places, use('L_WrapGroup', of='$PARAM[of]', has='$PARAM[lit]'), light('L_WrapStart'),
+			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep'), light('L_WrapEnd')))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
 	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels', 'lands')]
 
@@ -812,7 +820,7 @@ def tab_includes():
 			                between(31, 0, w - 62, PILL_H, ROWS_W - 62, ROW), between(0, 31, w, PILL_H - 62, ROWS_W, ROW - 62),
 			                corner(0, 0), corner(0, 0, higher), corner(w - 64, 0, wider), corner(w - 64, 0, wider, higher)))),
 			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}})
-	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES],
+	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES], *[around_(places) for places in TAB_PLACES],
 	        include('L_TabBar', control('group', *box(40, PILLS_Y, ROWS_W, PILL_H),
 	                                    E('include', *of, content='L_TabBar5', condition='!$PARAM[wide] + ' + ENGLISH),
 	                                    E('include', *of, content='L_TabBar4', condition='$PARAM[wide] | !' + ENGLISH),
@@ -1009,7 +1017,7 @@ def settings_profile():
 	people = control('list', *box(30, 472, SCREEN_W - 30, 372), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 2), E('ondown', 9000),
 	                 E('itemlayout', *card_(False), width=cell, height=372),
 	                 E('focusedlayout', control('group', vis(on % 2), *card_(True)), control('group', vis('!' + on % 2), *card_(False)), width=cell, height=372), id=2)
-	ring = use('L_GlideRing', left='30', top='472', pitch=str(cell), w='260', h='260', texture='ring_face.png', zoom='103', center='140,140', shown=on % 2 + ' + Integer.IsGreater(Container(2).NumItems,0)')
+	ring = use('L_GlideRing', **around(2), left='30', top='472', pitch=str(cell), w='260', h='260', texture='ring_face.png', zoom='103', center='140,140', shown=on % 2 + ' + Integer.IsGreater(Container(2).NumItems,0)')
 	starts = control('grouplist', *box(40, 866, ROWS_W, 2 * SETTINGS_ROW), E('itemgap', 4), E('usecontrolcoords', 'true'), E('onup', 2), E('ondown', 9000),
 	                 control('radiobutton', use('L_SettingToggle', width=str(ROWS_W), switchx=str(ROWS_W - 36 - 72)), E('label', '$LOCALIZE[31117]'), id=4),
 	                 control('button', use('L_SettingRow', width=str(ROWS_W)), E('label', '$LOCALIZE[31118]'), E('label2', '$INFO[System.ProfileAutoLogin]'),
@@ -1605,7 +1613,7 @@ def dialog_addon_info():
 	shot = lambda: [control('image', *box(20, 20, 320, 180), E('texture', '$INFO[ListItem.Thumb]', background='true', diffuse='lumen/mask_landscape.png'), E('aspectratio', 'scale', scalediffuse='false'))]
 	shots_ = control('list', *box(20, 820, 1032, 220), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 9000), E('ondown', 50), vis(shots),
 	                 E('itemlayout', *shot(), width=340, height=220), E('focusedlayout', *shot(), width=340, height=220), id=50)
-	ring = use('L_GlideRing', left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', shown='Control.HasFocus(50) + ' + shots)
+	ring = use('L_GlideRing', **around(50), left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', shown='Control.HasFocus(50) + ' + shots)
 	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
 	         E('controls', background(), control('group', under_page('addonsettings'),
 	           addon_icon(1580, 108, 300),

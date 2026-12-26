@@ -637,6 +637,9 @@
 				<effect type="slide" start="0,0" end="0,150" time="380" tween="cubic" easing="in" />
 			</animation>
 			<include content="L_GlidePosters">
+				<param name="set" value="9001" />
+				<param name="next" value="Container(9001).OnNext | Container(9002).OnNext | Container(9003).OnNext" />
+				<param name="prev" value="Container(9001).OnPrevious | Container(9002).OnPrevious | Container(9003).OnPrevious" />
 				<param name="top" value="560" />
 				<param name="shown" value="Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)" />
 			</include>

@@ -956,6 +956,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(600).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1022,6 +1023,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(610).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1069,6 +1071,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(620).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1108,6 +1111,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(630).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1172,6 +1176,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(640).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1212,6 +1217,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(650).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1263,6 +1269,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(660).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1336,6 +1343,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(670).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1400,6 +1408,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(680).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1486,6 +1495,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(690).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1547,6 +1557,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(700).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1598,6 +1609,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(710).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1644,6 +1656,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(720).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1717,6 +1730,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(730).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
@@ -1787,6 +1801,7 @@
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(740).HasFocus()" />
+				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>

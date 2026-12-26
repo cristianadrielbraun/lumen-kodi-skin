@@ -554,37 +554,111 @@
 		<animation effect="slide" start="$PARAM[by]" end="0,0" time="$PARAM[time]" tween="cubic" easing="out" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
 	</include>
 	<include name="L_GlideSteps">
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At1]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At2]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At3]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At4]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At5]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At6]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<param name="step">L_GlideStep</param>
+		<definition>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At1]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At2]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At3]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At4]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At5]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At6]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		</definition>
 	</include>
 	<include name="L_GlideStepsTen">
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At7]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At8]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="$EXP[L_At9]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<param name="step">L_GlideStep</param>
+		<definition>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At7]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At8]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="$EXP[L_At9]" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		</definition>
 	</include>
 	<!-- a wall of cards, up to eight across and three down (Kodi scrolls the rest under them): list or panel $PARAM[of]; drop: from one row to
 	     the next, 0 in a single row (a list says yes to every Row) -->
-	<include name="L_GlideWallSteps">
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(1) | Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Row(1) | Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
-		<include content="L_GlideStep"><param name="at" value="Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
+	<include name="L_GlideWallAcross">
+		<param name="step">L_GlideStep</param>
+		<definition>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(1) | Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(2) | Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(3) | Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(4) | Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(5) | Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(6) | Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Column(7)" /><param name="by" value="$PARAM[pitch],0" /><param name="time" value="$PARAM[time]" /></include>
+		</definition>
+	</include>
+	<include name="L_GlideWallDown">
+		<param name="step">L_GlideStep</param>
+		<definition>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Row(1) | Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
+		<include content="$PARAM[step]"><param name="at" value="Container($PARAM[of]).Row(2)" /><param name="by" value="0,$PARAM[drop]" /><param name="time" value="$PARAM[time]" /></include>
+		</definition>
+	</include>
+	<!-- Around the end: from the last card on to the first one, or from the first back to the last, what marks the place doesn't cross what lies between.
+	     It goes out over the end it is at, and comes in over the other one. For 180 ms the one that glides is hidden (it arrives meanwhile), and
+	     two others are there: one that stands at the start (L_WrapStart) and one at the end (L_WrapEnd, in a group of L_EndStep: at the last place at
+	     once, and still there a moment after it was left).
+	     L_WrapFlags tells when: controls that draw nothing, 76$PARAM[set]1 on around to the start and 2 back around to the end, visible for as long as it takes.
+	     They ask 0 and 3, which come after them and so still say how it was one frame ago: at the start, and far from it. They go before what asks them, and need
+	     a set of their own in the window. Kodi says which way a list has moved, for one frame (OnNext), only for a list by its id; not for a grouplist. Not in Lite, where nothing glides -->
+	<include name="L_WrapFlags">
+		<param name="start">false</param><param name="far">false</param>
+		<definition>
+			<control type="group" id="76$PARAM[set]1"><visible>$PARAM[on]</visible><include>L_WrapLasts</include></control>
+			<control type="group" id="76$PARAM[set]2"><visible>$PARAM[back]</visible><include>L_WrapLasts</include></control>
+			<control type="group" id="76$PARAM[set]0"><visible>$PARAM[start]</visible></control>
+			<control type="group" id="76$PARAM[set]3"><visible>$PARAM[far]</visible></control>
+		</definition>
+	</include>
+	<include name="L_WrapLasts">
+		<animation effect="fade" start="100" end="100" time="180" reversible="false">Hidden</animation>
+	</include>
+	<!-- a list: $PARAM[next], $PARAM[prev]: it moved that way; $PARAM[first]: it is at its first place -->
+	<include name="L_WrapList">
+		<include content="L_WrapFlags"><param name="set" value="$PARAM[set]" /><param name="on" value="$PARAM[first] + !Control.IsVisible(76$PARAM[set]0) + [$PARAM[next]]" /><param name="back" value="!$PARAM[first] + Control.IsVisible(76$PARAM[set]0) + [$PARAM[prev]]" /><param name="start" value="$PARAM[first]" /></include>
+	</include>
+	<!-- a wall's line: from its last column Kodi goes back to the first, which counts as a move back, as one step to the left does -->
+	<include name="L_WrapLine">
+		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="Container($PARAM[of]).OnPrevious + Container($PARAM[of]).Column(0) + Control.IsVisible(76$PARAM[of]3)" /><param name="back" value="Container($PARAM[of]).OnNext + ![Container($PARAM[of]).Column(0) | Container($PARAM[of]).Column(1)] + Control.IsVisible(76$PARAM[of]0)" /><param name="start" value="Container($PARAM[of]).Column(0)" /><param name="far" value="![Container($PARAM[of]).Column(0) | Container($PARAM[of]).Column(1)]" /></include>
+	</include>
+	<!-- a grouplist of three or more, while $PARAM[has]. It counts the focus at once (CurrentItem, from 1), but where that is on screen (Position) a frame later,
+	     and once it has scrolled there: until then the one that glides stays hidden. The other way it waits for it -->
+	<include name="L_WrapGroup">
+		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="[Control.IsVisible(76$PARAM[of]3) | [Control.IsVisible(76$PARAM[of]1) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)]]] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)" /><param name="back" value="Control.IsVisible(76$PARAM[of]0) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)] + [$PARAM[has]]" /><param name="start" value="Container($PARAM[of]).Position(0) + [$PARAM[has]]" /><param name="far" value="[$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /></include>
+	</include>
+	<include name="L_EndStep">
+		<animation effect="slide" start="0,0" end="$PARAM[by]" time="1" reversible="false" condition="$PARAM[at]">Conditional</animation>
+		<animation effect="slide" start="$PARAM[by]" end="0,0" delay="140" time="1" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
+	</include>
+	<!-- $PARAM[x], $PARAM[y]: how far beyond the end it goes -->
+	<include name="L_WrapStart">
+		<param name="x">0</param><param name="y">0</param><param name="shown">true</param>
+		<definition>
+			<visible>[$PARAM[shown]] + [Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
+			<include content="L_WrapIn"><param name="when" value="Control.IsVisible(76$PARAM[set]1)" /><param name="from" value="-$PARAM[x],-$PARAM[y]" /></include>
+			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]2)" /><param name="to" value="-$PARAM[x],-$PARAM[y]" /></include>
+		</definition>
+	</include>
+	<include name="L_WrapEnd">
+		<param name="x">0</param><param name="y">0</param><param name="shown">true</param>
+		<definition>
+			<visible>[$PARAM[shown]] + [Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
+			<include content="L_WrapIn"><param name="when" value="Control.IsVisible(76$PARAM[set]2)" /><param name="from" value="$PARAM[x],$PARAM[y]" /></include>
+			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]1)" /><param name="to" value="$PARAM[x],$PARAM[y]" /></include>
+		</definition>
+	</include>
+	<include name="L_WrapIn">
+		<animation type="Conditional" reversible="false" condition="$PARAM[when]"><effect type="fade" start="0" end="100" time="120" /><effect type="slide" start="$PARAM[from]" end="0,0" time="180" tween="cubic" easing="out" /></animation>
+	</include>
+	<include name="L_WrapOut">
+		<animation type="Conditional" reversible="false" condition="$PARAM[when]"><effect type="fade" start="100" end="0" time="130" /><effect type="slide" start="0,0" end="$PARAM[to]" time="130" tween="cubic" easing="out" /></animation>
 	</include>
 	<!-- $PARAM[left], $PARAM[top]: where the rows' list is once its row has the focus; pitch: from one card to the next; w, h, texture,
 	     zoom, center: the ring's, and the card's under it (L_CardGlide); ten: the row shows up to ten cards, not seven. shown: a row has
 	     the focus and holds its cards (Kodi can focus an empty list while it loads). Lite: at once, and no zoom -->
 	<include name="L_GlideRing">
 		<param name="ten">false</param>
-		<param name="wall">false</param><param name="of">0</param><param name="drop">0</param>  <!-- L_GlideWallSteps -->
+		<param name="wall">false</param><param name="of">0</param><param name="drop">0</param>  <!-- L_GlideWallAcross, L_GlideWallDown -->
+		<param name="set">0</param><param name="next">false</param><param name="prev">false</param>  <!-- a row: L_WrapList -->
 		<definition>
 			<control type="group">
 				<left>$PARAM[left]</left>
@@ -592,34 +666,72 @@
 				<visible>$PARAM[shown]</visible>
 				<!-- from the top bar it comes from the row's start: seen only once it is nearly there -->
 				<animation effect="fade" start="0" end="100" delay="60" time="100" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<include content="L_WrapList" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="next" value="$PARAM[next]" /><param name="prev" value="$PARAM[prev]" /><param name="first" value="Container.Position(0)" /></include>
+				<include content="L_WrapLine" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /></include>
+				<include content="L_WrapList" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[of]9" /><param name="next" value="Container($PARAM[of]).OnNext" /><param name="prev" value="Container($PARAM[of]).OnPrevious" /><param name="first" value="Container($PARAM[of]).Row(0)" /></include>
 				<control type="group">
-					<include content="L_GlideSteps" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
-					<include content="L_GlideStepsTen" condition="$PARAM[ten] + !Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="180" /></include>
-					<include content="L_GlideWallSteps" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
-					<include content="L_GlideSteps" condition="!$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
-					<include content="L_GlideStepsTen" condition="$PARAM[ten] + Skin.HasSetting(lumen_lite)"><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
-					<include content="L_GlideWallSteps" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>$PARAM[w]</width>
-						<height>$PARAM[h]</height>
-						<texture>lumen/$PARAM[texture]</texture>
-						<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
-					</control>
+					<visible>![Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2) | Control.IsVisible(76$PARAM[of]1) | Control.IsVisible(76$PARAM[of]2) | Control.IsVisible(76$PARAM[of]91) | Control.IsVisible(76$PARAM[of]92)]</visible>
+					<include content="L_GlideSteps" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+					<include content="L_GlideStepsTen" condition="$PARAM[ten] + !Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+					<include content="L_GlideWallAcross" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+					<include content="L_GlideWallDown" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+					<include content="L_GlideSteps" condition="!$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+					<include content="L_GlideStepsTen" condition="$PARAM[ten] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+					<include content="L_GlideWallAcross" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+					<include content="L_GlideWallDown" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+					<include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 				</control>
+				<include content="L_RingAroundRow" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="ten" value="$PARAM[ten]" /><param name="pitch" value="$PARAM[pitch]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
+				<include content="L_RingAroundWall" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 			</control>
 		</definition>
 	</include>
-	<!-- over rows of posters, of wide cards, and of people (L_PeopleLayouts: the row is at 20,716, a card's picture 24 lower) -->
+	<include name="L_RingLook">
+		<control type="image">
+			<left>10</left>
+			<top>10</top>
+			<width>$PARAM[w]</width>
+			<height>$PARAM[h]</height>
+			<texture>lumen/$PARAM[texture]</texture>
+			<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
+		</control>
+	</include>
+	<include name="L_RingAroundRow">
+		<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[set]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+		<control type="group">
+			<include content="L_GlideSteps"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+			<include content="L_GlideStepsTen" condition="$PARAM[ten]"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+			<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[set]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+		</control>
+	</include>
+	<include name="L_RingAroundWall">  <!-- along its line, and from the last line to the first -->
+		<control type="group">
+			<include content="L_GlideWallDown"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			<control type="group">
+				<include content="L_GlideWallAcross"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			</control>
+		</control>
+		<control type="group">
+			<include content="L_GlideWallAcross"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
+			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]9" /><param name="y" value="90" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			<control type="group">
+				<include content="L_GlideWallDown"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
+				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]9" /><param name="y" value="90" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			</control>
+		</control>
+	</include>
+	<!-- $PARAM[set], $PARAM[next], $PARAM[prev]: L_WrapList.
+	     Over rows of posters, of wide cards, and of people (L_PeopleLayouts: the row is at 20,716, a card's picture 24 lower) -->
 	<include name="L_GlidePosters">
-		<include content="L_GlideRing"><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="248" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="105" /><param name="center" value="130,100" /></include>
+		<include content="L_GlideRing"><param name="set" value="$PARAM[set]" /><param name="next" value="$PARAM[next]" /><param name="prev" value="$PARAM[prev]" /><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="248" /><param name="w" value="240" /><param name="h" value="350" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="105" /><param name="center" value="130,100" /></include>
 	</include>
 	<include name="L_GlideWide">
-		<include content="L_GlideRing"><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="428" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
+		<include content="L_GlideRing"><param name="set" value="$PARAM[set]" /><param name="next" value="$PARAM[next]" /><param name="prev" value="$PARAM[prev]" /><param name="left" value="20" /><param name="top" value="$PARAM[top]" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="428" /><param name="w" value="420" /><param name="h" value="245" /><param name="texture" value="ring_landscape.png" /><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
 	</include>
 	<include name="L_GlidePeople">
-		<include content="L_GlideRing"><param name="left" value="24" /><param name="top" value="724" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="176" /><param name="ten" value="true" /><param name="w" value="162" /><param name="h" value="237" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="106" /><param name="center" value="91,128" /></include>
+		<include content="L_GlideRing"><param name="set" value="$PARAM[set]" /><param name="next" value="$PARAM[next]" /><param name="prev" value="$PARAM[prev]" /><param name="left" value="24" /><param name="top" value="724" /><param name="shown" value="$PARAM[shown]" /><param name="pitch" value="176" /><param name="ten" value="true" /><param name="w" value="162" /><param name="h" value="237" /><param name="texture" value="ring_poster.png" /><param name="zoom" value="106" /><param name="center" value="91,128" /></include>
 	</include>
 	<!-- The card under it: grows, and shrinks as it is left. Lite: neither. Card pieces Lite does without are left out when a window loads
 	     (Lumen settings > Performance reloads the skin), not hidden: Kodi checks every control of every card on screen each frame.
@@ -1273,7 +1385,7 @@
 					<param name="back" value="SetFocus(9005)" />
 				</include>
 			</control>
-			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include content="L_GlideWide"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1710)" /></include></control>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include content="L_GlideWide"><param name="set" value="1710" /><param name="next" value="Container(1710).OnNext" /><param name="prev" value="Container(1710).OnPrevious" /><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1710)" /></include></control>
 		</control>
 	</include>
 

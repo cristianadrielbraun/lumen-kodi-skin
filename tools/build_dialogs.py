@@ -91,16 +91,23 @@ def effect(kind, start, end, time, **more):
 ROW_LIGHT = ('lumen/list_pill.png', 'lumen_focus', '32')
 
 
-def row_light(of, x, y, w, h, *steps, shown, first='false', look=ROW_LIGHT, comes=None):
+def around(*ids):
+	"""For a ring over these rows: when they go around their end (Includes_Lumen.xml L_WrapList)."""
+	return dict(set=str(ids[0]), **{k: ' | '.join('Container(%s).%s' % (i, way) for i in ids) for k, way in (('next', 'OnNext'), ('prev', 'OnPrevious'))})
+
+
+def row_light(of, x, y, w, h, *steps, shown, first='false', look=ROW_LIGHT, comes=None, group=False):
 	"""The light of the row that has the focus, one for the whole list and under it: it glides from row to row as the ring does over cards
 	(L_GlideStep: the same time and easing), and the rows scroll over it. Not in Lite, where each row lights up by itself
 	(L_RowLit, L_RowFocus). steps: (what counts the rows or columns, from one to the next). first: a condition that says 'not in the
 	first place' sooner than Kodi's count does. comes: a condition, true from when the light comes from the tabs over the rows; another one is
-	seen on the way (build_pages.py: travel), and this one once that is over."""
+	seen on the way (build_pages.py: travel), and this one once that is over. group: of is a grouplist, not a list or a panel."""
 	texture, colour, border = look
 	params = dict(of=of, left=x, top=y, w=w, h=h, at=steps[0][0], by=steps[0][1], first=first, texture=texture, colour=colour, border=border, shown=shown)
 	if len(steps) > 1:
 		params.update(wall='true', right=steps[1][1])
+	if group:
+		params.update(group='true')
 	if comes:
 		params.update(waits='true', comes=comes)
 	return use_if('!' + LITE, 'L_RowLight', **params)
@@ -270,7 +277,7 @@ def rows_light(c, beside):
 	clocks = ink_clocks(str(len(inks)), has, in_place(of, has, 'Odd'), in_place(of, has, 'Even'), comes or 'true')
 	inks.append(of)
 	return [clocks, row_light(of, int(child(c, 'left') or 0), int(child(c, 'top') or 0), int(child(c, 'width')), h, ('Position', '0,%d' % (h + int(child(c, 'itemgap') or 0))),
-	                 shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'), comes=comes)]
+	                 shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'), comes=comes, group=True)]
 
 
 def copies(grouplist, *templates, first='false', comes=None):
@@ -356,16 +363,37 @@ def components():
 	# The light of a list's focused row: see row_light()
 	c.append(Comment('The focused row: one light for the whole list, gliding under its rows (row_light in the script); in Lite each row its own'))
 	places, across = 11, 7  # after the first one: a list shows twelve rows at most, a wall eight columns
-	step = lambda n, count, by, more='': use('L_GlideStep', at='Integer.IsGreater(Container($PARAM[of]).%s,%d)%s' % (count, n, more), by=by, time='180')
+	steps_ = lambda how: [E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'at', 'by', 'first')], E('param', name='step', value=how), content='L_RowSteps')]
+	across_ = lambda how, when=None: E('include', E('param', name='of', value='$PARAM[of]'), E('param', name='right', value='$PARAM[right]'), E('param', name='step', value=how), content='L_RowLightAcross', condition=when)
+	look = lambda *more: control('image', *box(0, 0, '$PARAM[w]', '$PARAM[h]'), E('texture', '$PARAM[texture]', border='$PARAM[border]', colordiffuse='$PARAM[colour]'), *more)
+	line = 'Container($PARAM[of]).%s'
+	turn = lambda set_: [vis('![Control.IsVisible(76%s1) | Control.IsVisible(76%s2)]' % (set_, set_))]
+	end = lambda name, set_, **far: control('group', use(name, set=set_, shown='$PARAM[shown]', **far), look())
+	OF, UP = '$PARAM[of]', '$PARAM[of]9'
+	c.append(include('L_RowSteps', *[E('include', E('param', name='at', value='Integer.IsGreater(Container($PARAM[of]).$PARAM[at],%d)%s' % (n, '' if n else ' | [$PARAM[first]]')), E('param', name='by', value='$PARAM[by]'), E('param', name='time', value='180'),
+	                                   content='$PARAM[step]') for n in range(places)], params={k: '0' for k in ('of', 'at', 'by', 'first', 'step')}))
 	c.append(include('L_RowLight', control('group', *box('$PARAM[left]', '$PARAM[top]'), vis('Control.IsVisible($PARAM[of])'),
-	                 *[step(n, '$PARAM[at]', '$PARAM[by]', '' if n else ' | [$PARAM[first]]') for n in range(places)],
-	                 control('group', E('include', E('param', name='of', value='$PARAM[of]'), E('param', name='right', value='$PARAM[right]'), content='L_RowLightAcross', condition='$PARAM[wall]'),
-	                         # hidden by itself, not with its group: that goes on following the rows, and is in its place once they have the focus
-	                         control('image', *box(0, 0, '$PARAM[w]', '$PARAM[h]'), E('texture', '$PARAM[texture]', border='$PARAM[border]', colordiffuse='$PARAM[colour]'), vis('$PARAM[shown]'),
-	                                 E('include', E('param', name='when', value='$PARAM[comes]'), content='L_AfterTravel', condition='$PARAM[waits]')))),
-	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'right': '0,0', 'waits': 'false', 'comes': 'true'}))
+	                 # around the end of the list (Includes_Lumen.xml L_WrapFlags); a wall's lines, and from its last line to the first
+	                 use_if('$PARAM[group]', 'L_WrapGroup', of=OF, has='$PARAM[shown]'),
+	                 use_if('!$PARAM[group] + !$PARAM[wall]', 'L_WrapList', set=OF, next=line % 'OnNext', prev=line % 'OnPrevious', first=line % 'Position(0)'),
+	                 use_if('$PARAM[wall]', 'L_WrapLine', of=OF),
+	                 use_if('$PARAM[wall]', 'L_WrapList', set=UP, next=line % 'OnNext', prev=line % 'OnPrevious', first=line % 'Row(0)'),
+	                 control('group', *turn(OF), *steps_('L_GlideStep'),
+	                         control('group', across_('L_GlideStep', '$PARAM[wall]'), E('include', *[E('param', name='set', value=UP)], content='L_WrapHides', condition='$PARAM[wall]'),
+	                                 # hidden by itself, not with its group: that goes on following the rows, and is in its place once they have the focus
+	                                 look(vis('$PARAM[shown]'), E('include', E('param', name='when', value='$PARAM[comes]'), content='L_AfterTravel', condition='$PARAM[waits]')))),
+	                 *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown', 'first', 'right')], content=name, condition=on)
+	                   for name, on in (('L_RowAround', '!$PARAM[wall]'), ('L_RowAroundWall', '$PARAM[wall]'))]),
+	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'group': 'false', 'right': '0,0', 'waits': 'false', 'comes': 'true'}))
+	c.append(include('L_WrapHides', *turn('$PARAM[set]'), params={'set': '0'}))
+	c.append(include('L_RowAround', control('group', use('L_GlideStep', at='$PARAM[first]', by='$PARAM[by]', time='1'), end('L_WrapStart', OF, y='50')),
+	                 control('group', *steps_('L_EndStep'), end('L_WrapEnd', OF, y='50'))))
+	c.append(include('L_RowAroundWall',
+	                 control('group', *steps_('L_GlideStep'), end('L_WrapStart', OF, x='80'), control('group', across_('L_EndStep'), end('L_WrapEnd', OF, x='80'))),
+	                 control('group', across_('L_GlideStep'), end('L_WrapStart', UP, y='50'), control('group', *steps_('L_EndStep'), end('L_WrapEnd', UP, y='50')))))
 	c.append(include('L_AfterTravel', E('animation', 'Conditional', effect='fade', start='0', end='100', delay='180', time='1', reversible='false', condition='$PARAM[when]'), params={'when': 'true'}))
-	c.append(include('L_RowLightAcross', *[step(n, 'Column', '$PARAM[right]') for n in range(across)], params={'of': '0', 'right': '0,0'}))
+	c.append(include('L_RowLightAcross', *[E('include', E('param', name='at', value='Integer.IsGreater(Container($PARAM[of]).Column,%d)' % n), E('param', name='by', value='$PARAM[right]'), E('param', name='time', value='180'), content='$PARAM[step]') for n in range(across)],
+	                 params={'of': '0', 'right': '0,0', 'step': 'L_GlideStep'}))
 	c.append(include('L_RowLit', image('$PARAM[left]', '$PARAM[top]', '$PARAM[w]', '$PARAM[h]', '$PARAM[texture]', '$PARAM[colour]', '$PARAM[border]', 'Control.HasFocus($PARAM[of])'),
 	                 params={k: '0' for k in ('left', 'top', 'w', 'h', 'texture', 'colour', 'border', 'of')}))
 	c.append(include('L_RowFocus', E('include', 'L_RowFocusLite', condition=LITE), E('texturefocus'), E('include', 'L_InkLeft', condition='!' + LITE)))

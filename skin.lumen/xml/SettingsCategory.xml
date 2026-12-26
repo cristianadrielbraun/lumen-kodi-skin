@@ -187,6 +187,7 @@
 			<param name="colour" value="lumen_focus" />
 			<param name="border" value="32" />
 			<param name="shown" value="ControlGroup(5).HasFocus()" />
+			<param name="group" value="true" />
 			<param name="waits" value="true" />
 			<param name="comes" value="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()" />
 		</include>

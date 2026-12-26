@@ -356,82 +356,102 @@
 		</definition>
 	</include>
 	<include name="L_TabGlide5">
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="180" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="180" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="180" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="180" />
-		</include>
+		<param name="of" />
+		<param name="held" />
+		<param name="step" default="L_GlideStep" />
+		<definition>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="180" />
+			</include>
+		</definition>
 	</include>
 	<include name="L_TabGlide5Lite">
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="1" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="1" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="1" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(4)] + $PARAM[held]" />
-			<param name="by" value="248,0" />
-			<param name="time" value="1" />
-		</include>
+		<param name="of" />
+		<param name="held" />
+		<param name="step" default="L_GlideStep" />
+		<definition>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="1" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="1" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="1" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(4)] + $PARAM[held]" />
+				<param name="by" value="248,0" />
+				<param name="time" value="1" />
+			</include>
+		</definition>
 	</include>
 	<include name="L_TabGlide4">
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="180" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="180" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="180" />
-		</include>
+		<param name="of" />
+		<param name="held" />
+		<param name="step" default="L_GlideStep" />
+		<definition>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="180" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="180" />
+			</include>
+		</definition>
 	</include>
 	<include name="L_TabGlide4Lite">
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="1" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="1" />
-		</include>
-		<include content="L_GlideStep">
-			<param name="at" value="[Container($PARAM[of]).Position(3)] + $PARAM[held]" />
-			<param name="by" value="310,0" />
-			<param name="time" value="1" />
-		</include>
+		<param name="of" />
+		<param name="held" />
+		<param name="step" default="L_GlideStep" />
+		<definition>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="1" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="1" />
+			</include>
+			<include content="$PARAM[step]">
+				<param name="at" value="[Container($PARAM[of]).Position(3)] + $PARAM[held]" />
+				<param name="by" value="310,0" />
+				<param name="time" value="1" />
+			</include>
+		</definition>
 	</include>
 	<include name="L_TabBar5">
 		<control type="image">
@@ -465,6 +485,9 @@
 			<visible>Integer.IsGreater(Container($PARAM[of]).NumItems,4)</visible>
 		</control>
 		<control type="group">
+			<include content="L_WrapHides" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="$PARAM[of]" />
+			</include>
 			<include content="L_TabGlide5" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
@@ -494,6 +517,11 @@
 				</animation>
 			</control>
 		</control>
+		<include content="L_TabAround5" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="$PARAM[of]" />
+			<param name="lit" value="$PARAM[lit]" />
+			<param name="held" value="$PARAM[held]" />
+		</include>
 	</include>
 	<include name="L_TabBar4">
 		<control type="image">
@@ -521,6 +549,9 @@
 			<visible>Integer.IsGreater(Container($PARAM[of]).NumItems,3)</visible>
 		</control>
 		<control type="group">
+			<include content="L_WrapHides" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="$PARAM[of]" />
+			</include>
 			<include content="L_TabGlide4" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
@@ -548,6 +579,85 @@
 					<effect type="fade" start="100" end="100" time="321" />
 					<effect type="fade" start="100" end="0" time="1" />
 				</animation>
+			</control>
+		</control>
+		<include content="L_TabAround4" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="$PARAM[of]" />
+			<param name="lit" value="$PARAM[lit]" />
+			<param name="held" value="$PARAM[held]" />
+		</include>
+	</include>
+	<include name="L_TabAround5">
+		<include content="L_WrapGroup">
+			<param name="of" value="$PARAM[of]" />
+			<param name="has" value="$PARAM[lit]" />
+		</include>
+		<control type="group">
+			<include content="L_WrapStart">
+				<param name="set" value="$PARAM[of]" />
+				<param name="shown" value="$PARAM[lit]" />
+				<param name="x" value="80" />
+			</include>
+			<control type="image">
+				<width>248</width>
+				<height>64</height>
+				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<include content="L_TabGlide5">
+				<param name="of" value="$PARAM[of]" />
+				<param name="held" value="$PARAM[held]" />
+				<param name="step" value="L_EndStep" />
+			</include>
+			<control type="group">
+				<include content="L_WrapEnd">
+					<param name="set" value="$PARAM[of]" />
+					<param name="shown" value="$PARAM[lit]" />
+					<param name="x" value="80" />
+				</include>
+				<control type="image">
+					<width>248</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_TabAround4">
+		<include content="L_WrapGroup">
+			<param name="of" value="$PARAM[of]" />
+			<param name="has" value="$PARAM[lit]" />
+		</include>
+		<control type="group">
+			<include content="L_WrapStart">
+				<param name="set" value="$PARAM[of]" />
+				<param name="shown" value="$PARAM[lit]" />
+				<param name="x" value="80" />
+			</include>
+			<control type="image">
+				<width>310</width>
+				<height>64</height>
+				<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<include content="L_TabGlide4">
+				<param name="of" value="$PARAM[of]" />
+				<param name="held" value="$PARAM[held]" />
+				<param name="step" value="L_EndStep" />
+			</include>
+			<control type="group">
+				<include content="L_WrapEnd">
+					<param name="set" value="$PARAM[of]" />
+					<param name="shown" value="$PARAM[lit]" />
+					<param name="x" value="80" />
+				</include>
+				<control type="image">
+					<width>310</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+				</control>
 			</control>
 		</control>
 	</include>
