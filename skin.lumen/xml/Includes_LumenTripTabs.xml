@@ -570,7 +570,6 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_LibraryManage]</label>
-						<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -1496,7 +1495,6 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_LibraryManage]</label>
-						<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 					</control>
 				</control>
 				<control type="grouplist">

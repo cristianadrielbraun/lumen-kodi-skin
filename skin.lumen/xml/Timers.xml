@@ -97,6 +97,15 @@
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_peek),2)</stop>
 		<onstart>ClearProperty(lumen.peek,home)</onstart>
 	</timer>
+	<!-- The search page's results go once it has left the screen -->
+	<timer>
+		<name>lumen_searched</name>
+		<description>Forgets the last search a second after its page was left</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.query)) + !String.IsEqual(Window(Home).Property(lumen.page),search)</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_searched),1) | String.IsEqual(Window(Home).Property(lumen.page),search)</stop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.query,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.query_raw,home)</onstop>
+	</timer>
 	<!-- A key still held after what it was pressed on has gone is no long press on what comes to the front (Custom_1160, Custom_1163) -->
 	<timer>
 		<name>lumen_let_go</name>

@@ -155,7 +155,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *let_go_timers(), *warm_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer())
 
 
 def focus_timers():
@@ -219,6 +219,17 @@ def peek_timer():
 	          E('start', '!String.IsEmpty(%s)' % changed, reset='true'),
 	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_peek),2)'),
 	          E('onstart', 'ClearProperty(lumen.peek,home)'))]
+
+
+def searched_timer():
+	"""Home's search page is left with what it found, as it goes away in sight (build_home.py tab_moves). A second later the search is over."""
+	asked, there = ('Window(Home).Property(lumen.%s)' % what for what in ('query', 'page'))
+	there = 'String.IsEqual(%s,search)' % there
+	return [Comment("The search page's results go once it has left the screen"),
+	        E('timer', E('name', 'lumen_searched'), E('description', 'Forgets the last search a second after its page was left'),
+	          E('start', '!String.IsEmpty(%s) + !%s' % (asked, there), reset='true'),
+	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_searched),1) | %s' % there),
+	          *[E('onstop', 'ClearProperty(lumen.%s,home)' % what, condition='!' + there) for what in ('query', 'query_raw')])]
 
 
 def let_go_timers():

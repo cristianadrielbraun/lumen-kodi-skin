@@ -31,6 +31,7 @@ PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_Su
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
+ORDER = ('search', 'library', 'surprise', 'movies', 'tv')  # as their tabs are in the top bar, from the left
 PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
 # Set by the Lumen service when Kodi's library has something or downloads are on; else no Library tab.
 LIB_ON = library.TAB_ON
@@ -62,6 +63,7 @@ GAP = 2
 KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
+TAB_MOVES = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenHomeTabs.xml')
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (rowfiles.py): takes the cards off a list
 SEARCH_PATH = '$VAR[L_Call]action=%s&query=$INFO[Window(Home).Property(lumen.query)]'
 # v: the library changed, or was marked
@@ -128,16 +130,28 @@ def hero_cards(ps):
 	page the first of its rows with results."""
 	out = [('$EXP[L_OnRow]', '')]
 	out.append((PICKED, str(SURPRISE)))
+	for page in ORDER:
+		out += [('%s + %s + %s' % (MENU, PAGE % page, cond), of) for cond, of in top_cards(ps, page) if page != 'surprise']
+	return out
+
+
+def top_cards(ps, page):
+	"""[(condition, list)]: what a page's hero shows while the focus is in the top bar."""
+	out = []
 	for p in ps:
-		top = '%s + %s' % (MENU, PAGE % p['page'])
+		if p['page'] != page:
+			continue
 		rows = p['rows']
 		if 'n' in rows[0]:
-			out += [('%s + %s' % (top, featured(r)), str(r['id'])) for r in rows]
+			out += [(featured(r), str(r['id'])) for r in rows]
 		else:
-			out += [(' + '.join([top] + ([r['shown'], FOUND_CARDS] if 'shown' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
-			out.append((top, str(rows[-1]['id'])))
-	top = '%s + %s + %s' % (MENU, PAGE % 'library', library.SHELVES)
-	return out + [('%s + %s + %s' % (top, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
+			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'shown' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
+			out.append(('true', str(rows[-1]['id'])))
+	if page == 'surprise':
+		out.append(('$EXP[L_SurprisePicked]', str(SURPRISE)))
+	if page == 'library':
+		out += [('%s + %s + %s' % (library.SHELVES, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
+	return out
 
 
 def expression(name, condition):
@@ -154,15 +168,91 @@ def hero_vars(ps):
 			out.append(expression('L_Hero%d' % n, cond))
 			cond = '$EXP[L_Hero%d]' % n
 		cards.append((cond, of))
+	shows = lambda parts, cards: [(cond, ''.join('$INFO[Container%s.%s]' % ('(%s)' % of if of else '', part) for part in parts)) for cond, of in cards]
 	for name, parts in HERO:
-		out.append(variable('L_Hero_' + name, [
-			(cond, ''.join('$INFO[Container%s.%s]' % ('(%s)' % of if of else '', part) for part in parts)) for cond, of in cards]))
+		out.append(variable('L_Hero_' + name, shows(parts, cards)))
 	# a long plot scrolls once nobody presses a key (Includes_Lumen.xml L_PlotText), but not where the hero turns to another title
 	turning = ' | '.join('%s + %s' % (PAGE % p['page'], turns(p['rows'][0])) for p in ps if 'n' in p['rows'][0])
 	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
 	out.append(variable('L_Hero_scrolled', [('$EXP[L_HomeRest]', '$VAR[L_Hero_plot]')]))
-	out.append(variable('L_Hero_name', [('String.IsEmpty(Control.GetLabel(8901))', '$VAR[L_Hero_title]')]))  # L_HeroText says why
+	no_logo = lambda page: 'String.IsEmpty(Control.GetLabel(%d1))' % HERO_IDS[page]
+	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (PAGE % p, no_logo(p)) for p in ORDER)), '$VAR[L_Hero_title]')]))  # L_HeroText says why
+	# Each page's own, but in Lite: from tab to tab one goes as the other comes (tab_moves). So what it shows doesn't ask which page is on the screen, but for
+	# the focus: that can already be on a card of the next one.
+	for page in ORDER:
+		out.append(expression('L_Top_' + page, '%s | !%s' % (MENU, PAGE % page)))
+		cards = [('$EXP[L_OnRow] + %s' % PAGE % page, '')]
+		for n, (cond, of) in enumerate(top_cards(ps, page), 1):
+			out.append(expression('L_Hero_%s%d' % (page, n), cond if page == 'surprise' else '$EXP[L_Top_%s] + %s' % (page, cond)))
+			cards.append(('$EXP[L_Hero_%s%d]' % (page, n), of))
+		for name, parts in HERO:
+			if name not in ('fanart', 'bar'):  # those dissolve into the next one's in their place
+				out.append(variable('L_Hero_%s_%s' % (page, name), shows(parts, cards)))
+		out.append(variable('L_Hero_%s_scrolled' % page, [('$EXP[L_HomeRest] + ' + PAGE % page, '$VAR[L_Hero_%s_plot]' % page)]))
+		out.append(variable('L_Hero_%s_name' % page, [(no_logo(page), '$VAR[L_Hero_%s_title]' % page)]))
 	return out
+
+
+# --- From tab to tab --------------------------------------------------------------------------------------------------
+# Home's pages lie side by side, in the order of their tabs, and move with the light of the tabs, which is as quick: what is at the top of a page comes first,
+# what is lower a little later. The picture behind them stays and turns into the next one's. Not in Lite, where a page is simply there.
+# A page is as many screens away as there are tabs between it and the one that shows. Kodi has no such number to go by, so each boundary between two tabs that
+# has been crossed moves it by one of them: that adds up, also when one key comes while the last one's movement is still on its way.
+# A page's layers (its parts of one height) have this each, and hide by themselves: Kodi doesn't go through what is in a hidden group, so there a part would
+# still be where the page was when it hid, and come from the wrong side. What is in a layer can only trail a little (L_TabTrails), after which nothing is left of it.
+TAB_TIME, TAB_LAG = library.TAB_TIME, library.TAB_LAG  # how long the top of a page takes, and how much longer each layer below it
+TAB_LAST = TAB_TIME + 4 * TAB_LAG
+TAB_PITCH = library.TAB_PITCH
+TAB_WAY = 'String.IsEqual(Window(Home).Property(lumen.page.way),%s)'  # to the right or to the left: set as a tab gets the focus
+HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'library': 893, 'search': 894}  # the logo's id begins like this; movies: also where there is one hero
+
+
+def tab_step(at, by, time, effect='slide', more='', at_rest='0,0'):
+	"""Two animations: there as the condition begins to hold, back as it ends. One that Kodi plays backwards would begin the way back slowly."""
+	anim = '<animation effect="%s" start="%s" end="%s" time="%s" tween="cubic" easing="out" reversible="false"%s condition="%s">Conditional</animation>'
+	return anim % (effect, at_rest, by, time, more, escape(at)) + anim % (effect, by, at_rest, time, more, escape('![%s]' % at))
+
+
+def tab_moves():
+	"""Includes_LumenHomeTabs.xml: L_Tab_<page>: for a layer of that page; it needs the page's condition as its <visible>. L_TabTrails: for a part of a layer."""
+	out = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- GENERATED by tools/build_home.py: from tab to tab on Home -->', '<includes>']
+	for n, page in enumerate(ORDER[1:], 1):  # the boundary before each: it isn't there when its tab is hidden
+		there = tab_on(page)
+		for name, pages_ in (('Before', ORDER[:n]), ('Since', ORDER[n:])):
+			cond = ' | '.join(PAGE % p for p in pages_)
+			out.append(expression('L_Tab%s_%s' % (name, page), '%s + [%s]' % (there, cond) if there else cond))
+	# Kodi keeps a text as it first drew it in that colour and moves it by whole pixels: one in full colour on its way could stay a pixel off (build_pages.py settled)
+	settles = '<animation effect="fade" start="99" end="100" delay="%s" time="1" reversible="false" condition="$PARAM[here]">Conditional</animation>'
+	stays = '<animation effect="fade" start="100" end="100" time="$PARAM[time]">Hidden</animation>'  # until all of the page has left the screen
+	out.append('\t<include name="L_PageStays"><param name="time">%d</param><definition>%s%s</definition></include>' % (TAB_LAST, settles % (TAB_LAST + 20), stays))
+	# a section beside a list: up from below as the list's light goes down, or down from above
+	out.append('\t<include name="L_TabDrifts"><definition>%s%s%s%s%s</definition></include>' % (
+		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="200" delay="40" reversible="false">Visible</animation>',
+		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % 320))
+	for n, page in enumerate(ORDER):
+		steps = [('$EXP[L_TabBefore_%s]' % p if m <= n else '$EXP[L_TabSince_%s]' % p, TAB_PITCH if m <= n else -TAB_PITCH) for m, p in enumerate(ORDER) if m]
+		out.append('\t<include name="L_Tab_%s"><definition>%s%s%s</definition></include>' % (page, ''.join(
+			'<include content="L_GlideStep">%s%s%s</include>' % (param('at', at), param('by', '%d,0' % by), param('time', '$PARAM[time]')) for at, by in steps),
+			'<include content="L_PageStays">%s%s</include>' % (param('here', PAGE % page), param('time', '1500') if page == 'search' else ''), ''))  # search: until it has let its results go (Timers.xml lumen_searched)
+	# falls behind, and has caught up a little after the layer has arrived
+	trail = ('<animation type="Conditional" reversible="false" condition="%s"><effect type="slide" start="0,0" end="%s$PARAM[by],0" time="130" tween="quadratic" easing="out" />'
+	         '<effect type="slide" start="0,0" end="%s$PARAM[by],0" delay="130" time="%d" tween="quadratic" easing="inout" /></animation>')
+	out.append('\t<include name="L_TabTrails"><definition>%s</definition></include>' % ''.join(
+		trail % (escape('%s + %s' % (here, TAB_WAY % way)), there, back, TAB_LAST - 150) for here in ('$PARAM[here]', '![$PARAM[here]]') for way, there, back in (('right', '', '-'), ('left', '-', ''))))
+	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')
+	# Surprise's picks, on Roll again and from Movies to TV Shows: the last ones are dim until the next are there, which come up from below, one part after the other
+	rolling = 'Container(%d).IsUpdating' % SURPRISE
+	out.append('\t<include name="L_TabRolls"><definition><animation effect="fade" start="100" end="25" time="200" reversible="false" condition="%s">Conditional</animation>'
+	           '<animation type="Conditional" reversible="false" condition="!%s"><effect type="fade" start="0" end="100" time="280" delay="$PARAM[delay]" />'
+	           '<effect type="slide" start="0,36" end="0,0" time="400" delay="$PARAM[delay]" tween="cubic" easing="out" /></animation></definition></include>' % (rolling, rolling))
+	out.append('\t<include name="L_TabAppears"><animation effect="fade" start="0" end="100" time="250">Visible</animation></include>')  # in a row that closes up: what goes can't fade there
+	out.append('</includes>')
+	return '\n'.join(out) + '\n'
+
+
+def layer(page, n):
+	"""What a layer of a page has: 0 is at the top of the screen."""
+	return '<visible>%s</visible><include content="L_Tab_%s" condition="!%s">%s</include>' % (escape(PAGE % page), page, LITE, param('time', str(TAB_TIME + TAB_LAG * n)))
 
 
 def on_rows(rows):
@@ -244,7 +334,7 @@ def param(name, value):
 def setup_panel():
 	"""What the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop."""
 	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in pages())
-	return ['\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible>' % escape(setup),
+	return ['\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible><include condition="!%s">L_TabFades</include>' % (escape(setup), LITE),
 	        '\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>',
 	        '\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>',
 	        '\t\t</control>']
@@ -295,7 +385,7 @@ def build():
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
 	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack') + wall_inc('L_WallPictureBack'))
 	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
-	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
+	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible>%s</control>' % (escape(PAGE % 'search'), inc('L_TabFades')))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_SunkUnder'))
 
@@ -318,13 +408,22 @@ def build():
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeWords'))
-	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs -->')
+	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
 	w('\t\t\t' + inc('L_BackHero'))
-	w('\t\t\t<include content="L_HeroText">%s</include>' % ''.join(
-		[param(n, '$VAR[L_Hero_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')]))
+	hero_text = lambda of, more, on: '<include content="L_HeroText"%s>%s</include>' % (on, ''.join(
+		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')] + more))
+	w('\t\t\t' + hero_text('', [], ' condition="%s"' % LITE))
 	w('\t\t</control>')
+	for page in ORDER:
+		on = '!' + LITE + (' + ' + library.SHELVES if page == 'library' else '')  # the other two looks of the Library tab have none
+		w('\t\t<control type="group">' + layer(page, 0))
+		if page == 'surprise':
+			w('\t\t\t<top>90</top>')
+		rolls = '<include content="L_TabRolls" condition="!%s">%s</include>' % (LITE, param('delay', '0')) if page == 'surprise' else ''
+		w('\t\t\t<control type="group">%s%s%s</control>' % (rolls, inc('L_BackHero'), hero_text(page + '_', [param('ids', str(HERO_IDS[page])), param('tab', page)], ' condition="%s"' % escape(on))))
+		w('\t\t</control>')
 	w('\t\t<control type="group">' + inc('L_HomeBarBack'))
 	x.extend(setup_panel())
 	w('\t\t</control>')
@@ -335,8 +434,7 @@ def build():
 		rows = p['rows']
 		w('\t\t<!-- Page: %s -->' % p['page'])
 		w('\t\t<control type="group">')
-		w('\t\t\t<visible>%s</visible>' % escape(PAGE % p['page']))
-		w('\t\t\t<include>L_PageAnimation</include>')
+		w('\t\t\t' + layer(p['page'], 2))
 		w('\t\t\t<control type="group">')
 		w('\t\t\t\t<top>%d</top>' % ROWS_TOP)
 		w('\t\t\t\t<control type="grouplist" id="%d">' % p['group'])
@@ -350,7 +448,7 @@ def build():
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
 			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'),
-			             ('autoscroll', autoscroll_condition(p, r))):
+			             ('autoscroll', autoscroll_condition(p, r)), ('tab', p['page']), ('trails', 'true' if 0 < i < 6 else 'false')):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
 		w('\t\t\t\t</control>')
@@ -359,15 +457,11 @@ def build():
 
 	w('\t\t<!-- Page: surprise -->')
 	w('\t\t<control type="group">')
-	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'surprise'))
-	w('\t\t\t<include>L_PageAnimation</include>')
 	w('\t\t\t<include>L_SurpriseBody</include>')
 	w('\t\t</control>')
 
 	w('\t\t<!-- Page: library (build_library_tab.py), in the look that the settings say -->')
 	w('\t\t<control type="group">')
-	w('\t\t\t<visible>%s</visible>' % escape(PAGE % 'library'))
-	w('\t\t\t<include>L_PageAnimation</include>')
 	for on, name in library.VIEWS:
 		w('\t\t\t<include condition="%s">%s</include>' % (escape(on), name))
 	w('\t\t</control>')
@@ -525,12 +619,12 @@ def tab_highlight():
 	multiply and throw the middle bar off). Kodi applies the last listed animation first, so the steps are
 	listed last-to-first."""
 	r = 32
-	anim = '<animation effect="%s" %s time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>'
+	anim = lambda effect, to, cond, more='', rest='0,0': tab_step(cond, to, 220, effect, more, rest)
 	steps = []
 	for i in range(1, len(TABS)):
 		(_, xa, wa, _, _, _), (_, xb, wb, _, _, _) = TABS[i - 1], TABS[i]
-		cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
-		steps.append((anim % ('slide', 'end="%d,0"' % (xb - xa), cond), anim % ('slide', 'end="%d,0"' % ((xb + wb) - (xa + wa)), cond)))
+		cond = ' | '.join(PAGE % t[4] for t in TABS[i:])
+		steps.append((anim('slide', '%d,0' % (xb - xa), cond), anim('slide', '%d,0' % ((xb + wb) - (xa + wa)), cond)))
 	left, right = (''.join(st[j] for st in reversed(steps)) for j in range(2))
 	(_, x1, w1, _, _, _) = TABS[0]
 	# Middle bar: a 1 px sliver at the left cap's inner edge while on an icon tab (2r wide: the caps alone make the
@@ -540,9 +634,9 @@ def tab_highlight():
 	for i in range(1, len(TABS)):
 		wa, wb = (max(1, TABS[k][2] - 2 * r) for k in (i - 1, i))
 		if wa != wb:
-			cond = escape(' | '.join(PAGE % t[4] for t in TABS[i:]))
+			cond = ' | '.join(PAGE % t[4] for t in TABS[i:])
 			end = ('%.3f' % (wb * 100.0 / wa)).rstrip('0').rstrip('.')
-			zooms.append(anim % ('zoom', 'start="100,100" end="%s,100" center="%d,72"' % (end, x1 + r), cond))
+			zooms.append(anim('zoom', end + ',100', cond, ' center="%d,72"' % (x1 + r), '100,100'))
 	middle = ''.join(st[0] for st in steps) + ''.join(zooms)
 	out = []
 	for name, hidden, color in (
@@ -558,8 +652,7 @@ def tab_highlight():
 		for name, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
 			earlier = ' | '.join(PAGE % n for n in names[:names.index(name)])
 			if earlier:
-				shifts += '<animation effect="slide" end="%d,0" time="220" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (
-					DL_GAP, escape('%s + [%s]' % (on[1:], earlier)))
+				shifts += tab_step('%s + [%s]' % (on[1:], earlier), '%d,0' % DL_GAP, 220)
 		out.append('\t\t\t<control type="group">' + shifts)
 		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left))
 		out.append('\t\t\t\t' + image(x1 + r, 40, 1, 64, 'white.png', color, middle))
@@ -567,6 +660,13 @@ def tab_highlight():
 		out.append('\t\t\t</control>')
 		out.append('\t\t\t</control>')
 	return out
+
+
+def way(page):
+	"""Which way the pages go as this tab gets the focus (tab_moves), before it says that its page is the one."""
+	n = ORDER.index(page)
+	return ''.join('<onfocus condition="%s">SetProperty(lumen.page.way,%s,home)</onfocus>' % (escape(' | '.join(PAGE % p for p in others)), to)
+	               for to, others in (('right', ORDER[:n]), ('left', ORDER[n + 1:])) if others)
 
 
 def top_bar(moves):
@@ -593,7 +693,7 @@ def top_bar(moves):
 	w('<control type="label"><left>190</left><top>40</top><width>520</width><height>64</height><aligny>center</aligny>'
 	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label>%s</control>' % (DARK, fade_out(NOT_SEARCH, 120)))
 	w('<control type="button" id="9001"><left>696</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />')
-	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
+	w('\t%s<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>' % way('search'))
 	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
 	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(LIB_ON), escape('%s + %s' % (LIB_ON[1:], SP_ON)),
@@ -613,9 +713,9 @@ def top_bar(moves):
 			for media in ('movie', 'tv'):
 				live += ('<onfocus condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]">'
 				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (media, media))
-		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
-		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
-		  '<onfocus>ClearProperty(lumen.query,home)</onfocus><onfocus>ClearProperty(lumen.query_raw,home)</onfocus>' + into(page, rows) + '</control>')
+		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />%s'
+		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, way(page), page)) + live +
+		  into(page, rows) + '</control>')
 	w('</control>')
 	for tid, left, width, label, page, _ in TABS:
 		for color, hidden in (('E6FFFFFF', 'Control.HasFocus(%d)' % tid), (DARK, '!Control.HasFocus(%d)' % tid)):
@@ -669,4 +769,6 @@ if __name__ == '__main__':
 		f.write(build())
 	with open(SLOT_VARS, 'w') as f:
 		f.write(slot_vars())
+	with open(TAB_MOVES, 'w') as f:
+		f.write(tab_moves())
 	print('wrote', os.path.abspath(OUT))

@@ -184,8 +184,8 @@ A_WALL = '%s + !%s' % ('!' + LITE, library.SHELVES)  # for an include that is in
 def surprise():
 	"""The Surprise page's body, and the top of its buttons and of its row's cards."""
 	body = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == 'L_SurpriseBody')
-	buttons = next(c for c in body if c.get('id') == '1700')
-	row = next(c for c in body if any(i.get('content') == 'L_LandscapeRow' for i in c.findall('include')))
+	buttons = next(c for c in body.iter('control') if c.get('id') == '1700')
+	row = next(c for c in body if any(i.get('content') == 'L_LandscapeRow' for i in c.iter('include')))
 	return body, int(buttons.findtext('top')), int(row.findtext('top')) + 40
 
 
@@ -202,7 +202,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name == 'L_FadeTime':  # these pictures are on the screen already
+		if name == 'L_FadeTime' or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}
@@ -446,19 +446,16 @@ def heading(y, text, *more):
 
 def surprise_tabs():
 	"""Its Movies and TV Shows, as they look with the focus elsewhere."""
-	out = []
-	for tab in next(c for c in BODY if c.find('control') is not None and c.find('control').get('type') == 'group').findall('control'):
-		picture, button, text = tab.findall('control')
-		w, h = int(button.findtext('width')), int(button.findtext('height'))
-		on = picture.findtext('visible').split(' + ')[0]
-		name = lambda colour, cond=None: control('label', *box(0, 0, w, h), E('label', button.findtext('label')), E('font', button.findtext('font')), E('align', 'center'), E('aligny', 'center'), E('textcolor', colour), vis(cond))
-		out.append(control('group', *box(40 + int(tab.findtext('left')), 140), image(0, 0, w, h, 'lumen/pill.png', '33FFFFFF', '30', on), name(button.findtext('textcolor')), name('FFFFFFFF', on)))
-	return out
+	bar, light, *tabs = next(c for c in BODY if c.findtext('top') == '140').findall('control')
+	x, tv = 40, light.find("include/param[@name='at']").get('value')
+	pill = lambda left, on: image(left, 144, 244, 64, 'lumen/pill.png', 'FF4A4A52', '32', on)
+	return [image(x, 140, 496, 72, 'lumen/pill.png', '14FFFFFF', '32'), pill(x + 4, '!' + tv), pill(x + 248, tv), *[
+		control('label', *box(x + int(tab.findtext('left')), 144, 244, 64), *[E(tag, words.findtext(tag)) for tag in ('label', 'font', 'align', 'aligny', 'textcolor')]) for tab in tabs for words in tab.findall('control')[1:2]]]
 
 
 def surprise_buttons():
 	out = []
-	for b in next(c for c in BODY if c.get('id') == '1700').findall('control'):
+	for b in next(c for c in BODY.iter('control') if c.get('id') == '1700').findall('control'):
 		shown = b.findtext('visible')
 		out.append(control('button', vis(None if shown == '$EXP[L_SurprisePicked]' else shown), E('width', 'auto'), E('height', 64), E('label', b.findtext('label')), E('font', 'L_MenuFocus'), E('textcolor', 'FFFFFFFF'), E('focusedcolor', 'FFFFFFFF'), E('textoffsetx', 40), E('aligny', 'center'),
 			*[E(texture, 'lumen/pill.png', border='32', colordiffuse=b.find('texturenofocus').get('colordiffuse')) for texture in ('texturefocus', 'texturenofocus')]))
@@ -475,21 +472,21 @@ def sinking(where):
 	"""And down: the next row."""
 	below = home.ROWS_TOP + home.ROW_HEIGHT
 	return control('group', vis(stage(ROWS)), goes(where, 140, slides('0,0', '0,60', 300)), heading(below - 10, '$INFO[%s]' % kept('next')),
-		control('group', vis('String.IsEmpty(%s)' % kept('nis')), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below + 40), use('L_CardBelow', c=c)) for c in range(8)]),
-		E('include', 'L_ShelfSinks', condition=library.SHELVES))
+		control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), POSTERS_BELOW)), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below + 40), use('L_CardBelow', c=c)) for c in range(8)]),
+		E('include', 'L_WideSinks'), E('include', 'L_ShelfSinks', condition=library.SHELVES))
 
 
-def shelf_sinks():
-	"""L_ShelfSinks: a row below that isn't of posters: the downloads, and the buttons of the last one."""
+def other_sinks():
+	"""A row below that isn't of posters: wide cards, on the search page and of the downloads, and the buttons of the Library tab's last row."""
 	below = home.ROWS_TOP + home.ROW_HEIGHT
 	picture = lambda texture, colour=None, **more: control('image', *box(20, 20, *WIDE.picture), E('aspectratio', 'scale', scalediffuse='false') if more else None, E('texture', texture, diffuse='lumen/' + WIDE.mask, colordiffuse=colour, **more))
-	return include('L_ShelfSinks', control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), JOBS_BELOW)),
+	return [include('L_WideSinks', control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), WIDE_BELOW)),
 			*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + WIDE.pitch * c, below + 40), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('n%d' % c), background='true'),
-				control('group', vis('!String.IsEqual(%s,%d)' % (kept('nat'), c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]),
-		control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), BUTTONS_BELOW)), *written(library.manage_pills(40, below + 60, 'noop'))))
+				control('group', vis('!String.IsEqual(%s,%d)' % (kept('nat'), c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)])),
+		include('L_ShelfSinks', control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), BUTTONS_BELOW)), *written(library.manage_pills(40, below + 60, 'noop'))))]
 
 
-JOBS_BELOW, BUTTONS_BELOW = 'jobs', 'buttons'
+POSTERS_BELOW, WIDE_BELOW, BUTTONS_BELOW = 'posters', 'wide', 'buttons'
 
 
 OUT_OF = {look: 'L_CardOut_' + look.name for look in LOOKS}
@@ -500,13 +497,13 @@ def home_left():
 	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
 	opened = '%s + %s + String.IsEmpty(%s)' % (FROM_HOME, stage(SURPRISE), kept('at'))  # by its button Open
 	return [peek, *parts('L_PartOut', OPENED, at), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
-	        *[include(name, made_of('$PARAM[where]'), params={'where': 'false'}) for name, made_of in (('L_HomeTops', tops), ('L_HomeSinks', sinking))], shelf_sinks(),
+	        *[include(name, made_of('$PARAM[where]'), params={'where': 'false'}) for name, made_of in (('L_HomeTops', tops), ('L_HomeSinks', sinking))], *other_sinks(),
 	        include('L_HomeLeft', standing(OPENED, GOING, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME)), use('L_HomeSinks', where=FROM_HOME),
 		control('group', goes(FROM_HOME, 130), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title'), vis(stage(ROWS))), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]', vis(stage(FULL)))),
 		control('group', vis(stage(KNOWN_FOR)), use('L_PersonLeft', where=FROM_PERSON)),
 		control('group', vis(stage(SURPRISE)),
 			control('group', goes(FROM_HOME, 110, slides('0,0', '0,-50', 300)), *surprise_tabs()),
-			control('group', goes(FROM_HOME, 110), label(40, int(next(c for c in BODY if 'why' in (c.findtext('label') or '')).findtext('top')), 1600, 40, 'L_Meta', 'E6FFFFFF', '$INFO[%s]' % kept('why')), surprise_buttons()),
+			control('group', goes(FROM_HOME, 110), label(40, int(next(c for c in BODY.iter('control') if 'why' in (c.findtext('label') or '')).findtext('top')), 1600, 40, 'L_Meta', 'E6FFFFFF', '$INFO[%s]' % kept('why')), surprise_buttons()),
 			control('group', goes(FROM_HOME, 130), heading(PICKS_TOP - 50, '$INFO[%s]' % kept('title')))),
 		control('group', lowered(PICKS_TOP - CARDS, stage(SURPRISE)), lowered(KNOWN_TOP - CARDS, stage(KNOWN_FOR)), goes(opened, 140, slides('0,0', '0,60', 300)),
 			*[control('group', vis(is_a(look)), *cards(OUT_OF[look], look, 'L_PartOut')) for look in LOOKS])))]
@@ -1515,10 +1512,23 @@ def row_vars():
 			below.append(E('expression', '[%s] + %s' % (home.on_rows(shelves[:i]), r['needs']), name='L_TripBelow%d' % r['id']))
 			nexts.append(r)
 	each = lambda says, rows: [('$EXP[L_TripBelow%d]' % r['id'], says(r)) for r in rows]
-	posters, jobs = ([r for r in nexts if r['include'] == name] for name in ('L_PosterRow', 'L_LibraryJobRow'))
-	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], posters + jobs)),
-	        var('L_TripNextIs', each(lambda r: JOBS_BELOW if r in jobs else BUTTONS_BELOW, [r for r in nexts if r not in posters])),
-	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, 'thumb' if r in jobs else 'poster'), posters + jobs)) for c in range(8)]]
+	is_ = lambda r: {'L_PosterRow': POSTERS_BELOW, 'L_LandscapeRow': WIDE_BELOW, 'L_LibraryJobRow': WIDE_BELOW}.get(r['include'], BUTTONS_BELOW)
+	of_cards = [r for r in nexts if is_(r) != BUTTONS_BELOW]
+	picture = lambda r: {'L_LandscapeRow': 'fanart', 'L_LibraryJobRow': 'thumb'}.get(r['include'], 'poster')
+	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], of_cards)),
+	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
+	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), of_cards)) for c in range(8)]]
+
+
+def twice():
+	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one."""
+	of = {}
+	for name in sorted(os.listdir(XML)):
+		if name.startswith('Includes') and name != 'Includes_LumenTripColumns.xml':
+			for e in ET.parse(os.path.join(XML, name)).getroot():
+				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
+					of.setdefault((e.tag, e.get('name')), []).append(name)
+	return {name: files for (_, name), files in of.items() if len(files) > 1}
 
 
 if __name__ == '__main__':
@@ -1528,4 +1538,6 @@ if __name__ == '__main__':
 	write('Includes_LumenTrip.xml', E('includes', *row_vars(), *places_vars(), *body), 'from a card on Home to its page, and back')
 	for wall in WALLS:
 		walls(wall)
+	if twice():
+		raise SystemExit('names that are there twice: %s' % twice())
 	print('ok')

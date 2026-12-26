@@ -112,6 +112,29 @@ def moves(name):
 	return E('include', name, condition='!' + LITE)
 
 
+TAB_TIME, TAB_LAG = 400, 40  # from tab to tab on Home (build_home.py tab_moves): how long the top of a page takes, and how much longer each layer below it
+TAB_PITCH = 1920 + 200  # from one page to the next: room between them, as at the same height one can have a quicker layer than the other
+
+
+def comes(layer, *controls):
+	"""A layer of the page, which comes and goes with it: 0 is at the top of the screen."""
+	return control('group', vis(PAGE), use_if('!' + LITE, 'L_Tab_library', time=TAB_TIME + TAB_LAG * layer), *controls)
+
+
+def side_by_side(n, tabs_, *controls):
+	"""What one of the tabs within the page shows, the n-th of [(when it is chosen, what it needs)]: they lie side by side too, and move as the page's tabs do."""
+	time = TAB_TIME + TAB_LAG
+	when = lambda some: '[%s]' % ' | '.join(chosen for chosen, _ in some)
+	steps = [('%s + %s' % (tabs_[m][1], when(tabs_[:m] if m <= n else tabs_[m:])), TAB_PITCH if m <= n else -TAB_PITCH) for m in range(1, len(tabs_))]
+	return control('group', vis(tabs_[n][0]), *[use_if('!' + LITE, 'L_GlideStep', at=at, by='%d,0' % by, time=time) for at, by in steps], use_if('!' + LITE, 'L_PageStays', here=tabs_[n][0]), *controls)
+
+
+def one_below_other(n, sections, *controls):
+	"""The same for a list of sections: beside it there is no room for one to go out of the screen as the next comes, so each moves a little, and fades."""
+	some = lambda which: ' | '.join(which) or 'false'
+	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:])), *controls)
+
+
 def poster():
 	"""A card of a wall, L_WallPoster: its poster, in its corners where it comes from (L_DlIcon) and that it was watched, and under it how much of it you have."""
 	picture = lambda texture, **attrs: control('image', *box(20, 20, 220, 330), E('texture', texture, diffuse='lumen/mask_poster.png', **attrs),
@@ -124,12 +147,12 @@ def poster():
 	                label(30, 300, 200, 40, 'L_SrcTag', 'FFFFFFFF', '$INFO[ListItem.Property(badge)]', None, 'center', vis('ListItem.Property(badge)'))))
 
 
-def wall(id, bar, path, x, y, across, pitch, shown, name, *more):
-	"""Posters, `across` in a row, as high as the screen goes: two rows and the top of the third. The ring over them, the bar beside them, and the
+def wall(id, bar, path, x, y, across, pitch, name, *more):
+	"""For a group that shows it or not (side_by_side, one_below_other). Posters, `across` in a row, as high as the screen goes: two rows and the top of the third. The ring over them, the bar beside them, and the
 	letters of a wall that has them between both. name: the wall's (lumen/browse.py)."""
 	height, base = 1080 - y, LETTERS[name]
 	on_it = '[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()]' % (id, base)
-	return [control('panel', *box(x, y, pitch * across + 4, height), vis(shown), E('include', 'L_SwapIn'), moves('L_WallsBack'), E('orientation', 'vertical'), *more, E('ondown', 'noop'),
+	return [control('panel', *box(x, y, pitch * across + 4, height), moves('L_WallsBack'), E('orientation', 'vertical'), *more, E('ondown', 'noop'),
 	                E('onright', TO_LETTER % (base // 100, id), condition=letter_of(id)), E('onright', 'noop', condition='!' + letter_of(id)),
 	                E('pagecontrol', bar), use('L_RowClick', id=str(id)), use('L_Scroll', time='240'), E('preloaditems', 1),
 	                E('itemlayout', E('include', 'L_WallPoster'), width=pitch, height=372),
@@ -139,7 +162,7 @@ def wall(id, bar, path, x, y, across, pitch, shown, name, *more):
 	        control('group', moves('L_RingBack'), use('L_GlideRing', wall='true', of=str(id), left=str(x), top=str(y), pitch=str(pitch), drop='372', w='240', h='350', texture='ring_poster.png', zoom='105',
 	            center='130,100', shown='%s + Integer.IsGreater(Container(%d).NumAllItems,0)' % (on_it, id))),
 	        control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(y + 20), height=str(height - 50)),
-	                *letters(id, name, 1844, y, 44, height, across, shown, x + pitch * across // 2))]
+	                *letters(id, name, 1844, y, 44, height, across, 'true', x + pitch * across // 2))]
 
 
 # --- Letters ----------------------------------------------------------------------------------------------------------
@@ -336,20 +359,21 @@ def library_wall():
 	                   for font, colour, text, most, h in (('L_Header', 'FFFFFFFF', '$VAR[L_LibraryName]', 800, 44), ('L_Meta', 'B3FFFFFF', '$VAR[L_LibraryFacts]', 1000, 48))])
 	some = '[%s + %s] | %s' % (AT % 'movies', HAS % MOVIE_COUNT, AT % 'tv')
 	left = BAR[0] + 8 + PLACE * len(TABS) + 8  # all of it is needed in Spanish: Recientes, a genre, 12 por identificar
-	pills = control('grouplist', *box(left, 144, 1864 - left, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 12), vis('!' + AT % 'downloads'),
+	pills = control('grouplist', *box(left, 144, 1864 - left, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 12), vis('!' + AT % 'downloads'), moves('L_TabFades'),
 	                E('onup', TAB), *nav('ondown', (1412, AT % 'tv'), (1413, AT % 'sets'), (1411, HAS % MOVIE_COUNT), 1492), *nav('onleft', (1402, AT % 'tv'), (1408, AT % 'sets'), 1401),
 	                E('onright', 'noop'),
-	                *[pill_wide(pill_button(id, '$VAR[%s]' % text, cond, *clicks, *[E('onback', 'SetFocus(%d)' % tab, condition=AT % at) for tab, at, *_ in TABS[:3]]), 300)
+	                *[pill_wide(pill_button(id, '$VAR[%s]' % text, cond, *([moves('L_TabAppears')] if cond == some else []), *clicks, *[E('onback', 'SetFocus(%d)' % tab, condition=AT % at) for tab, at, *_ in TABS[:3]]), 300)
 	                  for id, text, cond, clicks in ((1405, 'L_LibraryOrder', some, order_clicks(WALLS)), (1406, 'L_LibraryFilter', some, filter_clicks(WALLS)),
-	                                                 (1407, 'L_LibraryManage', '!' + AT % 'downloads', [E('onclick', RUN % 'mine_manage')]))], id=1404)
-	return include('L_LibraryWall', control('group', moves('L_HomeBarBack'), *tabs(), pills), control('group', moves('L_WallTitleBack'), titled),
-	               control('group', moves('L_WallsBack'), vis('%s + %s + %s' % (AT % 'movies', NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
-	                       manage_pills(40, 510, 'SetFocus(1401)', E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'))),
-	               *[e for id, bar, path, tab, at, name in ((1411, 1418, 'L_LibraryMovies', 1401, 'movies', 'movie'), (1412, 1419, 'L_LibraryShows', 1402, 'tv', 'tv'),
-	                                                        (1413, 1417, 'L_LibrarySets', 1408, 'sets', 'sets'))
-	                 for e in wall(id, bar, path, 20, WALL_Y, 7, 262, AT % at, name, E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab))],
-	               *[e for id, (w, at) in zip((1411, 1412), WALLS) for e in nothings(id, WALL_Y + 20, 40, w, at)],
-	               control('group', moves('L_WallsBack'), vis(AT % 'downloads'), E('include', 'L_SwapIn'), E('include', 'L_DownloadsBody')))
+	                                                 (1407, 'L_LibraryManage', None, [E('onclick', RUN % 'mine_manage')]))], id=1404)
+	of_tab = lambda id, bar, path, tab, name: wall(id, bar, path, 20, WALL_Y, 7, 262, name, E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab))
+	return include('L_LibraryWall', comes(0, control('group', moves('L_HomeBarBack'), *tabs(), pills)), comes(1, control('group', moves('L_WallTitleBack'), titled)), comes(2,
+	               *[side_by_side(n, [(AT % at, needs) for _, at, _, needs, *_ in TABS], *inside) for n, inside in enumerate((
+	                 [control('group', moves('L_WallsBack'), vis('%s + %s' % (NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
+	                          manage_pills(40, 510, 'SetFocus(1401)', E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'))),
+	                  *of_tab(1411, 1418, 'L_LibraryMovies', 1401, 'movie'), *nothings(1411, WALL_Y + 20, 40, 'movie', 'true')],
+	                 [*of_tab(1412, 1419, 'L_LibraryShows', 1402, 'tv'), *nothings(1412, WALL_Y + 20, 40, 'tv', 'true')],
+	                 of_tab(1413, 1417, 'L_LibrarySets', 1408, 'sets'),
+	                 [control('group', moves('L_WallsBack'), E('include', 'L_DownloadsBody'))]))]))
 
 
 # --- 2. Rows --------------------------------------------------------------------------------------------------------
@@ -398,7 +422,7 @@ def job_row():
 	badge = lambda: use('L_DlBadge', left='28', top='28', es_left='62')
 	of = '$PARAM[id]'
 	size = dict(id=of, w='400', h='225', mask='mask_landscape.png')
-	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'),
+	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'), use_if('$PARAM[trails] + !' + LITE, 'L_TabTrails', here=PAGE, by='80'),
 		E('animation', 'Conditional', effect='fade', start='100', end='0', time='150', condition='$PARAM[passed]'), vis('$PARAM[shown]'),
 		control('label', *box(40, -10, 1200, 40), E('font', 'L_Header'), E('textcolor', 'E6FFFFFF'), E('label', '$PARAM[title]')),
 		control('list', *box(20, 40, 1900, 310), E('orientation', 'horizontal'), E('onback', '$PARAM[back]'), E('onup', '$PARAM[up]'), E('ondown', '$PARAM[down]'),
@@ -407,14 +431,14 @@ def job_row():
 		        E('focusedlayout', control('group', use('L_CardGlide', zoom='104', center='220,132'), use('L_CardShadow', id=of, w='480', h='305', texture='shadow_landscape.png'),
 		                                   *card(), badge(), use('L_CardSettle', **size, dark='47000000')), width=428, height=310),
 		        E('content', '$PARAM[path]', target='videos', sortby='playlist'), id=of)),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
+		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false', 'tab': '', 'trails': 'false'})
 
 
 def manage_row():
 	"""The last row: the folders, and the files to identify."""
-	return include('L_LibraryManageRow', control('group', E('height', 550), moves('L_JobsBack'), vis('$PARAM[shown]'), label(40, -10, 1200, 40, 'L_Header', 'E6FFFFFF', '$PARAM[title]'),
+	return include('L_LibraryManageRow', control('group', E('height', 550), moves('L_JobsBack'), use_if('$PARAM[trails] + !' + LITE, 'L_TabTrails', here=PAGE, by='80'), vis('$PARAM[shown]'), label(40, -10, 1200, 40, 'L_Header', 'E6FFFFFF', '$PARAM[title]'),
 		manage_pills(40, 60, '$PARAM[back]', E('onup', '$PARAM[up]'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), id='$PARAM[id]')),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
+		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false', 'tab': '', 'trails': 'false'})
 
 
 def library_shelves(top, row_height, peek):
@@ -423,10 +447,10 @@ def library_shelves(top, row_height, peek):
 	for n, (id, name, title, needs, path) in enumerate(ROWS):
 		shown = needs + ('' if n < AT_ONCE else ' + [ControlGroup(1500).HasFocus() | !%s]' % ANY)
 		rows.append(use(name, id=str(id), title=title, path='$VAR[%s]' % path if path else '', shown=shown, up=str(ROWS[n - 1][0] if n else TAB),
-		                down=str(ROWS[n + 1][0]) if n + 1 < len(ROWS) else 'noop', back='SetFocus(%d)' % TAB, passed=on([r[0] for r in ROWS[n + 1:]]) or 'false', **({'home': 'true'} if name == 'L_PosterRow' else {})))
-	return include('L_LibraryShelves', control('grouplist', *box(0, top, 1920, row_height + peek), E('itemgap', -peek), use('L_Scroll', time='250'), E('orientation', 'vertical'), *rows, id=1500),
-	               control('group', vis('%s + !%s + String.IsEmpty(%s) + String.IsEmpty(%s)' % (MADE, ANY, PROP % 'lumen.lib.running', PROP % 'lumen.lib.done')), *about(40, 230, '$LOCALIZE[31231]', '$LOCALIZE[31232]')),
-	               control('group', vis('%s + ControlGroup(%d).HasFocus()' % (ANY, MANAGE_ROW)), E('include', 'L_SwapIn'), *about(40, 230, LIBRARY, '$LOCALIZE[31236]')))
+		                down=str(ROWS[n + 1][0]) if n + 1 < len(ROWS) else 'noop', back='SetFocus(%d)' % TAB, passed=on([r[0] for r in ROWS[n + 1:]]) or 'false', tab='library', trails='true' if 0 < n < 6 else 'false', **({'home': 'true'} if name == 'L_PosterRow' else {})))
+	return include('L_LibraryShelves', comes(2, control('grouplist', *box(0, top, 1920, row_height + peek), E('itemgap', -peek), use('L_Scroll', time='250'), E('orientation', 'vertical'), *rows, id=1500)),
+	               comes(1, control('group', vis('%s + !%s + String.IsEmpty(%s) + String.IsEmpty(%s)' % (MADE, ANY, PROP % 'lumen.lib.running', PROP % 'lumen.lib.done')), *about(40, 230, '$LOCALIZE[31231]', '$LOCALIZE[31232]'))),
+	               comes(1, control('group', vis('%s + ControlGroup(%d).HasFocus()' % (ANY, MANAGE_ROW)), E('include', 'L_SwapIn'), *about(40, 230, LIBRARY, '$LOCALIZE[31236]'))))
 
 
 # --- 3. A list of sections ------------------------------------------------------------------------------------------
@@ -480,40 +504,42 @@ def library_columns():
 	               E('content', E('item', E('label', '$INFO[Window(Home).Property(lumen.dl.page.free)]'), E('onclick', 'noop'), E('property', '$INFO[Window(Home).Property(lumen.dl.page.full)]', name='full'), id=1)), id=1449)
 	walls = [(1451, 1461, 'L_LibraryListMovies', 'movies', 'movie'), (1452, 1462, 'L_LibraryListShows', 'tv', 'tv'), (1453, 1463, 'L_LibraryListUnwatched', 'unwatched', 'both'),
 	         (1456, 1466, 'L_LibraryListSets', 'sets', 'sets')]
+	keys = [IN % key for key, *_ in SECTIONS]
 	in_wall, a_wall = on_walls([w[0] for w in walls], [w[4] for w in walls]), '[%s]' % ' | '.join(IN % w[3] for w in walls[:3])
 	titled = [*[control('grouplist', *box(472, OVER, name + 22 + facts, 40), E('orientation', 'horizontal'), E('itemgap', 22), vis('[%s] + %s' % (in_wall, when)),
 	                    *[control('label', E('width', 'auto', max=str(most)), E('height', h), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', text))
 	                      for font, colour, text, most, h in (('L_Header', 'FFFFFFFF', '$VAR[L_LibraryListName]', name, 40), ('L_Meta', 'B3FFFFFF', '$VAR[L_LibraryListFacts]', facts, 44))])
 	            for name, facts, when in LINE],
-	          label(472, OVER, 1100, 40, 'L_Header', 'E6FFFFFF', '$INFO[Container(1440).ListItem.Label]', None, None, vis('![%s]' % in_wall))]
-	order = control('grouplist', *box(1032, 144, 832, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 16), vis(a_wall), E('onup', TAB),
+	          control('group', vis('![%s]' % in_wall), *[one_below_other(n, keys, label(472, OVER, 1100, 40, 'L_Header', 'E6FFFFFF', name)) for n, (_, name, *_) in enumerate(SECTIONS)])]
+	order = control('grouplist', *box(1032, 144, 832, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 16), vis(a_wall), moves('L_TabFades'), E('onup', TAB),
 	                *[E('ondown', id, condition=IN % key) for id, _, _, key, _ in walls[:3]], E('onleft', 1440), E('onright', 'noop'),
 	                pill_button(1405, '$VAR[L_LibraryListOrder]', a_wall, *order_clicks(SECTION_WALLS), E('onback', 1440)),
 	                pill_wide(pill_button(1406, '$VAR[L_LibraryListFilter]', a_wall, *filter_clicks(SECTION_WALLS), E('onback', 1440)), 340), id=1404)
 	jobs = [(1454, 1464, 'L_LibraryListRunning', 'downloading'), (1455, 1465, 'L_LibraryListDone', 'downloaded')]
 	paused = '%s + %s' % (IN % 'downloading', QUEUE)
-	pause = control('grouplist', *box(1032, 144, 800, 64), E('orientation', 'horizontal'), E('align', 'right'), vis(IN % 'downloading'), E('onup', TAB), E('ondown', 1454), E('onleft', 1440),
+	pause = control('grouplist', *box(1032, 144, 800, 64), E('orientation', 'horizontal'), E('align', 'right'), vis(IN % 'downloading'), moves('L_TabFades'), E('onup', TAB), E('ondown', 1454), E('onleft', 1440),
 	                E('onright', 'noop'), pill_button(1163, '$VAR[L_DlPauseLabel]', paused, E('onclick', RUN % 'dl_pause'), E('onback', 1440)), id=1165)
-	out = [control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause), control('group', moves('L_WallSideBack'), side, disk), control('group', moves('L_WallTitleBack'), *titled)]
+	top = comes(0, control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause), control('group', moves('L_WallTitleBack'), *titled))
+	side = comes(1, control('group', moves('L_WallSideBack'), side, disk))
+	beside = {}
 	for id, bar_id, path, key, name in walls:
-		out += wall(id, bar_id, path, 452, 216, 5, 278, IN % key, name, E('onup', 1405 if name != 'sets' else TAB), E('onleft', 1440), E('onback', 1440))
-		if name != 'sets':
-			out += nothings(id, 236, 472, name, IN % key)
+		beside[key] = wall(id, bar_id, path, 452, 216, 5, 278, name, E('onup', 1405 if name != 'sets' else TAB), E('onleft', 1440), E('onback', 1440)) + (
+			nothings(id, 236, 472, name, 'true') if name != 'sets' else [])
 	for id, bar_id, path, key in jobs:
 		item = lambda: use('L_DlPageItem', text='status', wide='1130')
 		light = dict(w=1376, h=120, texture='lumen/panel.png', colour='26FFFFFF', border='32')
-		out += [use('L_ScrollBar', id=str(bar_id), of=str(id), left='1890', top='236', height='794'),
+		beside[key] = [use('L_ScrollBar', id=str(bar_id), of=str(id), left='1890', top='236', height='794'),
 		        row_light(id, 456, 230, 1376, 120, ('Position', '0,128'), shown='Control.HasFocus(%d) + Integer.IsGreater(Container(%d).NumAllItems,0)' % (id, id), look=('lumen/panel.png', '26FFFFFF', '32')),
-		        control('list', *box(452, 226, 1400, 854), vis(IN % key), E('include', 'L_SwapIn'), E('orientation', 'vertical'), *(nav('onup', (1165, QUEUE), TAB) if key == 'downloading' else [E('onup', TAB)]),
+		        control('list', *box(452, 226, 1400, 854), E('orientation', 'vertical'), *(nav('onup', (1165, QUEUE), TAB) if key == 'downloading' else [E('onup', TAB)]),
 		                E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), E('onback', 1440), E('pagecontrol', bar_id),
 		                E('onclick', RUN % ('dl_menu&whole=1&id=$INFO[Container(%d).ListItem.Property(id)]' % id)), use('L_Scroll', time='250'),
 		                E('itemlayout', item(), width=1400, height=128), E('focusedlayout', use_if(LITE, 'L_RowLit', left=4, top=4, of=id, **light), item(), width=1400, height=128),
 		                E('content', '$VAR[%s]' % path, sortby='playlist'), id=id)]
-	out.append(nothing(1455, 236, 472, '$LOCALIZE[31822]', IN % 'downloaded'))
-	manage = IN % 'manage'
-	out.append(control('group', vis(manage), E('include', 'L_SwapIn'), *[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],
-	                   manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'))))
-	return include('L_LibraryColumns', *out)
+	beside['downloaded'].append(nothing(1455, 236, 472, '$LOCALIZE[31822]', 'true'))
+	beside['manage'] = [*[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],
+	                    manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'))]
+	out = [one_below_other(n, keys, *beside[key]) for n, (key, *_) in enumerate(SECTIONS)]
+	return include('L_LibraryColumns', top, side, comes(2, *out))
 
 
 def numbers(text):

@@ -221,6 +221,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).Position]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).Position]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).Position]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).Position]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).Position]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).Position]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).Position]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).Position]</value>
@@ -229,10 +231,16 @@
 		<value condition="$EXP[L_TripBelow1506]">$INFO[Container(1506).Position]</value>
 	</variable>
 	<variable name="L_TripNextIs">
-		<value condition="$EXP[L_TripBelow1301]">buttons</value>
-		<value condition="$EXP[L_TripBelow1302]">buttons</value>
-		<value condition="$EXP[L_TripBelow1506]">jobs</value>
+		<value condition="$EXP[L_TripBelow1301]">wide</value>
+		<value condition="$EXP[L_TripBelow1302]">wide</value>
+		<value condition="$EXP[L_TripBelow1502]">posters</value>
+		<value condition="$EXP[L_TripBelow1503]">posters</value>
+		<value condition="$EXP[L_TripBelow1504]">posters</value>
+		<value condition="$EXP[L_TripBelow1505]">posters</value>
+		<value condition="$EXP[L_TripBelow1508]">posters</value>
+		<value condition="$EXP[L_TripBelow1506]">wide</value>
 		<value condition="$EXP[L_TripBelow1507]">buttons</value>
+		<value>posters</value>
 	</variable>
 	<variable name="L_TripNext0">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(0).Property(poster)]</value>
@@ -281,6 +289,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(0).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(0).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(0).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(0).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(0).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(0).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(0).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(0).Property(poster)]</value>
@@ -335,6 +345,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(1).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(1).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(1).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(1).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(1).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(1).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(1).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(1).Property(poster)]</value>
@@ -389,6 +401,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(2).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(2).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(2).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(2).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(2).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(2).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(2).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(2).Property(poster)]</value>
@@ -443,6 +457,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(3).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(3).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(3).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(3).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(3).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(3).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(3).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(3).Property(poster)]</value>
@@ -497,6 +513,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(4).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(4).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(4).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(4).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(4).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(4).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(4).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(4).Property(poster)]</value>
@@ -551,6 +569,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(5).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(5).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(5).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(5).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(5).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(5).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(5).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(5).Property(poster)]</value>
@@ -605,6 +625,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(6).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(6).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(6).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(6).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(6).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(6).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(6).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(6).Property(poster)]</value>
@@ -659,6 +681,8 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(1222).ListItemPosition(7).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(1223).ListItemPosition(7).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(7).Property(poster)]</value>
+		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(7).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(7).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1502]">$INFO[Container(1502).ListItemPosition(7).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1503]">$INFO[Container(1503).ListItemPosition(7).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1504]">$INFO[Container(1504).ListItemPosition(7).Property(poster)]</value>
@@ -4717,16 +4741,20 @@
 							<control type="group">
 								<animation effect="fade" start="100" end="0" time="150" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
 								<control type="group">
-									<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
+									<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
+									<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>
 									<control type="image">
 										<left>770</left>
 										<top>40</top>
 										<width>32</width>
 										<height>64</height>
 										<texture colordiffuse="FF4A4A52">lumen/pill_l.png</texture>
-										<animation effect="slide" end="180,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
 									</control>
 									<control type="image">
 										<left>802</left>
@@ -4734,11 +4762,16 @@
 										<width>1</width>
 										<height>64</height>
 										<texture colordiffuse="FF4A4A52">lumen/white.png</texture>
-										<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="180,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="zoom" start="100,100" end="10400,100" center="802,72" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="zoom" start="100,100" end="138.462,100" center="802,72" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="zoom" start="100,100" end="10400,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="zoom" start="10400,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="zoom" start="100,100" end="138.462,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
 									</control>
 									<control type="image">
 										<left>802</left>
@@ -4746,9 +4779,12 @@
 										<width>32</width>
 										<height>64</height>
 										<texture colordiffuse="FF4A4A52">lumen/pill_r.png</texture>
-										<animation effect="slide" end="220,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="180,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" end="76,0" time="220" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
 									</control>
 								</control>
 							</control>
@@ -4870,7 +4906,7 @@
 					<label>$INFO[Window(Home).Property(lumen.trip.next)]</label>
 				</control>
 				<control type="group">
-					<visible>String.IsEmpty(Window(Home).Property(lumen.trip.nis))</visible>
+					<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),posters)</visible>
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n0))</visible>
 						<left>20</left>
@@ -4936,13 +4972,14 @@
 						</include>
 					</control>
 				</control>
+				<include>L_WideSinks</include>
 				<include condition="String.IsEqual(Skin.String(lumen_library_view),shelves)">L_ShelfSinks</include>
 			</control>
 		</definition>
 	</include>
-	<include name="L_ShelfSinks">
+	<include name="L_WideSinks">
 		<control type="group">
-			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),jobs)</visible>
+			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),wide)</visible>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n0))</visible>
 				<left>20</left>
@@ -5094,6 +5131,8 @@
 				</control>
 			</control>
 		</control>
+	</include>
+	<include name="L_ShelfSinks">
 		<control type="group">
 			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),buttons)</visible>
 			<control type="grouplist">
@@ -5222,75 +5261,50 @@
 						<effect type="fade" start="0" end="100" time="110" delay="190" />
 						<effect type="slide" start="0,-50" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
-					<control type="group">
+					<control type="image">
 						<left>40</left>
 						<top>140</top>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>190</width>
-							<height>60</height>
-							<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
-							<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>190</width>
-							<height>60</height>
-							<label>$LOCALIZE[31800]</label>
-							<font>L_MenuFocus</font>
-							<align>center</align>
-							<aligny>center</aligny>
-							<textcolor>80FFFFFF</textcolor>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>190</width>
-							<height>60</height>
-							<label>$LOCALIZE[31800]</label>
-							<font>L_MenuFocus</font>
-							<align>center</align>
-							<aligny>center</aligny>
-							<textcolor>FFFFFFFF</textcolor>
-							<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
-						</control>
+						<width>496</width>
+						<height>72</height>
+						<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
 					</control>
-					<control type="group">
-						<left>246</left>
-						<top>140</top>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>230</width>
-							<height>60</height>
-							<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
-							<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>230</width>
-							<height>60</height>
-							<label>$LOCALIZE[31801]</label>
-							<font>L_MenuFocus</font>
-							<align>center</align>
-							<aligny>center</aligny>
-							<textcolor>80FFFFFF</textcolor>
-						</control>
-						<control type="label">
-							<left>0</left>
-							<top>0</top>
-							<width>230</width>
-							<height>60</height>
-							<label>$LOCALIZE[31801]</label>
-							<font>L_MenuFocus</font>
-							<align>center</align>
-							<aligny>center</aligny>
-							<textcolor>FFFFFFFF</textcolor>
-							<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
-						</control>
+					<control type="image">
+						<left>44</left>
+						<top>144</top>
+						<width>244</width>
+						<height>64</height>
+						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+						<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
+					</control>
+					<control type="image">
+						<left>288</left>
+						<top>144</top>
+						<width>244</width>
+						<height>64</height>
+						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+						<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible>
+					</control>
+					<control type="label">
+						<left>44</left>
+						<top>144</top>
+						<width>244</width>
+						<height>64</height>
+						<label>$LOCALIZE[31800]</label>
+						<font>L_Menu</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textcolor>E6FFFFFF</textcolor>
+					</control>
+					<control type="label">
+						<left>288</left>
+						<top>144</top>
+						<width>244</width>
+						<height>64</height>
+						<label>$LOCALIZE[31801]</label>
+						<font>L_Menu</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textcolor>E6FFFFFF</textcolor>
 					</control>
 				</control>
 				<control type="group">

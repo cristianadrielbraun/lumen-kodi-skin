@@ -391,10 +391,13 @@
 	<!-- Title logo (the name as text without one), meta line and plot of the title a window shows, once per window (Home: the
 	     title in focus, tools/build_home.py hero_vars; the full-list page: its list's). $PARAM[logo], $PARAM[name] (empty behind a
 	     logo: Kodi finds the line breaks of a hidden text too), $PARAM[translated], $PARAM[meta]; $PARAM[plot], $PARAM[scrolled] and
-	     $PARAM[rest] (L_PlotText). Ids: 8901 the logo, 8903 the translated title; what is drawn asks them what they hold. -->
+	     $PARAM[rest] (L_PlotText). Ids: 8901 the logo, 8903 the translated title (Home has one of these
+	     for each page: $PARAM[ids]); what is drawn asks them what they hold. -->
 	<include name="L_HeroText">
 		<param name="rest">$EXP[L_Rest]</param>
 		<param name="home">false</param>  <!-- on Home it comes back from an info page: tools/build_info_moves.py -->
+		<param name="tab">none</param>  <!-- on Home, not in Lite: the page that it is of (tools/build_home.py tab_moves) -->
+		<param name="ids">890</param>
 		<definition>
 			<control type="group">
 				<left>40</left>
@@ -403,14 +406,14 @@
 				<control type="group">
 				<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackTitle</include>
 				<include content="L_HeroTitle" condition="![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)]">
-					<param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" />
+					<param name="ids" value="$PARAM[ids]" /><param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" />
 				</include>
 				<include content="L_HeroTitleTranslated" condition="Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles)">
-					<param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" /><param name="translated" value="$PARAM[translated]" />
+					<param name="ids" value="$PARAM[ids]" /><param name="home" value="$PARAM[home]" /><param name="logo" value="$PARAM[logo]" /><param name="name" value="$PARAM[name]" /><param name="translated" value="$PARAM[translated]" />
 				</include>
 				</control>
 				<control type="label">
-					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackMeta</include>
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackMeta</include><include content="L_TabTrails" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="35" /></include>
 					<top>330</top>
 					<width>1200</width>
 					<height>36</height>
@@ -419,7 +422,7 @@
 					<label>$PARAM[meta]</label>
 				</control>
 				<control type="group">
-					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackPlot</include>
+					<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackPlot</include><include content="L_TabTrails" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="70" /></include>
 					<include content="L_PlotText"><param name="top" value="374" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$PARAM[plot]" /><param name="scrolled" value="$PARAM[scrolled]" /><param name="rest" value="$PARAM[rest]" /></include>
 				</control>
 			</control>
@@ -472,15 +475,17 @@
 	</include>
 	<include name="L_HeroTitle">
 		<param name="home">false</param>
+		<param name="ids">890</param>
 		<definition>
-			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="true" /></include>
-			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901))" /></include>
+			<include content="L_HeroLogo"><param name="id" value="$PARAM[ids]1" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="true" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel($PARAM[ids]1))" /></include>
 		</definition>
 	</include>
 	<include name="L_HeroTitleTranslated">
 		<param name="home">false</param>
+		<param name="ids">890</param>
 		<definition>
-			<control type="label" id="8903">
+			<control type="label" id="$PARAM[ids]3">
 				<top>276</top>
 				<width>1000</width>
 				<height>40</height>
@@ -488,10 +493,10 @@
 				<textcolor>CCFFFFFF</textcolor>
 				<label>$PARAM[translated]</label>
 			</control>
-			<include content="L_HeroLogo"><param name="id" value="8901" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8903))" /></include>
-			<include content="L_HeroLogo"><param name="id" value="8902" /><param name="height" value="150" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="!String.IsEmpty(Control.GetLabel(8903))" /></include>
-			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + String.IsEmpty(Control.GetLabel(8903))" /></include>
-			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="110" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel(8901)) + !String.IsEmpty(Control.GetLabel(8903))" /></include>
+			<include content="L_HeroLogo"><param name="id" value="$PARAM[ids]1" /><param name="height" value="190" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="String.IsEmpty(Control.GetLabel($PARAM[ids]3))" /></include>
+			<include content="L_HeroLogo"><param name="id" value="$PARAM[ids]2" /><param name="height" value="150" /><param name="logo" value="$PARAM[logo]" /><param name="visible" value="!String.IsEmpty(Control.GetLabel($PARAM[ids]3))" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="150" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel($PARAM[ids]1)) + String.IsEmpty(Control.GetLabel($PARAM[ids]3))" /></include>
+			<include content="L_HeroName"><param name="home" value="$PARAM[home]" /><param name="height" value="110" /><param name="name" value="$PARAM[name]" /><param name="visible" value="String.IsEmpty(Control.GetLabel($PARAM[ids]1)) + !String.IsEmpty(Control.GetLabel($PARAM[ids]3))" /></include>
 		</definition>
 	</include>
 	<include name="L_HeroLogo">
@@ -852,12 +857,15 @@
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
+		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
+		<param name="trails">false</param>
 		<param name="list">false</param>  <!-- the full list's -->
 		<param name="only" />  <!-- L_RowClick's -->
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
+				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
 				<control type="label">
 					<left>40</left>
@@ -904,10 +912,13 @@
 		<param name="autoscroll">false</param>
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
+		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
+		<param name="trails">false</param>
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
+				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
 				<control type="label">
 					<left>40</left>
@@ -1049,29 +1060,40 @@
 		<value condition="!$EXP[L_SurpriseNone]">$LOCALIZE[31815]</value>
 	</variable>
 	<expression name="L_SurprisePicked">Container(1710).ListItem.Property(tmdb_id)</expression>
-	<include name="L_SurpriseBody">  <!-- L_Picks...: back from an info page (tools/build_info_moves.py) -->
+	<include name="L_SurpriseBody">  <!-- L_Picks...: back from an info page (tools/build_info_moves.py); L_Tab_surprise: from tab to tab (tools/build_home.py) -->
 		<control type="group">
 			<left>40</left>
 			<top>140</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksTabsBack</include>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="400" /></include>
+			<!-- one light for both tabs, as in the Library tab (tools/build_library_tab.py tabs) -->
+			<control type="image"><width>496</width><height>72</height><texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture></control>
 			<control type="group">
-				<left>0</left>
+				<left>4</left>
+				<top>4</top>
+				<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)"><param name="at" value="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)" /><param name="by" value="244,0" /><param name="time" value="180" /></include>
+				<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)"><param name="at" value="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)" /><param name="by" value="244,0" /><param name="time" value="1" /></include>
 				<control type="image">
-					<width>190</width>
-					<height>60</height>
-					<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
-					<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1721)</visible>
+					<width>244</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
+				<control type="image">
+					<width>244</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+				</control>
+			</control>
+			<control type="group">
+				<left>4</left>
+				<top>4</top>
 				<control type="button" id="1721">
-					<width>190</width>
-					<height>60</height>
-					<label>$LOCALIZE[31800]</label>
-					<font>L_MenuFocus</font>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textcolor>80FFFFFF</textcolor>
-					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="30" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<width>244</width>
+					<height>64</height>
+					<label />
+					<texturefocus />
 					<texturenofocus />
 					<onfocus>SetProperty(lumen.rnd.media,movie,home)</onfocus>
 					<onleft>noop</onleft>
@@ -1081,34 +1103,34 @@
 					<onback>SetFocus(9005)</onback>
 				</control>
 				<control type="label">
-					<width>190</width>
-					<height>60</height>
+					<width>244</width>
+					<height>64</height>
 					<label>$LOCALIZE[31800]</label>
-					<font>L_MenuFocus</font>
+					<font>L_Menu</font>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textcolor>FFFFFFFF</textcolor>
-					<visible>!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1721)</visible>
+					<textcolor>E6FFFFFF</textcolor>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+				</control>
+				<control type="label">
+					<width>244</width>
+					<height>64</height>
+					<label>$LOCALIZE[31800]</label>
+					<font>L_Menu</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FF141418</textcolor>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[!Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[!Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 			</control>
 			<control type="group">
-				<left>206</left>
-				<control type="image">
-					<width>230</width>
-					<height>60</height>
-					<texture border="30" colordiffuse="33FFFFFF">lumen/pill.png</texture>
-					<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1722)</visible>
-				</control>
+				<left>248</left>
+				<top>4</top>
 				<control type="button" id="1722">
-					<width>230</width>
-					<height>60</height>
-					<label>$LOCALIZE[31801]</label>
-					<font>L_MenuFocus</font>
-					<align>center</align>
-					<aligny>center</aligny>
-					<textcolor>80FFFFFF</textcolor>
-					<focusedcolor>FF141418</focusedcolor>
-					<texturefocus border="30" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<width>244</width>
+					<height>64</height>
+					<label />
+					<texturefocus />
 					<texturenofocus />
 					<onfocus>SetProperty(lumen.rnd.media,tv,home)</onfocus>
 					<onleft>1721</onleft>
@@ -1118,17 +1140,29 @@
 					<onback>SetFocus(9005)</onback>
 				</control>
 				<control type="label">
-					<width>230</width>
-					<height>60</height>
+					<width>244</width>
+					<height>64</height>
 					<label>$LOCALIZE[31801]</label>
-					<font>L_MenuFocus</font>
+					<font>L_Menu</font>
 					<align>center</align>
 					<aligny>center</aligny>
-					<textcolor>FFFFFFFF</textcolor>
-					<visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.HasFocus(1722)</visible>
+					<textcolor>E6FFFFFF</textcolor>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+				</control>
+				<control type="label">
+					<width>244</width>
+					<height>64</height>
+					<label>$LOCALIZE[31801]</label>
+					<font>L_Menu</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textcolor>FF141418</textcolor>
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[!Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[!Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 			</control>
 		</control>
+		<control type="group">
+		<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="480" /></include>
 		<!-- why this one -->
 		<control type="label">
 			<left>40</left>
@@ -1139,6 +1173,7 @@
 			<textcolor>E6FFFFFF</textcolor>
 			<label>$INFO[Container(1710).ListItem.Property(why)]</label>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksWhyBack</include>
+			<include content="L_TabRolls" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="40" /></include>
 			<visible>$EXP[L_SurprisePicked]</visible>
 		</control>
 		<control type="label">
@@ -1213,27 +1248,26 @@
 				<onclick>Skin.ToggleSetting(lumen_surprise_own)</onclick>
 			</control>
 		</control>
+		</control>
 		<control type="group">
 			<top>724</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksRowBack</include>
-			<include content="L_LandscapeRow">
-				<param name="id" value="1710" />
-				<param name="title" value="$VAR[L_SurpriseRow]" />
-				<param name="path" value="$VAR[L_SurprisePath]" />
-				<param name="shown" value="true" />
-				<param name="up" value="1700" />
-				<param name="back" value="SetFocus(9005)" />
-				
-			</include>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="520" /></include>
+			<control type="group">
+				<include content="L_TabRolls" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="80" /></include>
+				<include content="L_LandscapeRow">
+					<param name="id" value="1710" />
+					<param name="title" value="$VAR[L_SurpriseRow]" />
+					<param name="path" value="$VAR[L_SurprisePath]" />
+					<param name="shown" value="true" />
+					<param name="up" value="1700" />
+					<param name="back" value="SetFocus(9005)" />
+				</include>
+			</control>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include content="L_GlideWide"><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1710)" /></include></control>
 		</control>
 	</include>
 
-	<include name="L_PageAnimation">
-		<animation effect="fade" start="0" end="100" time="250" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-		<animation effect="slide" start="0,24" end="0,0" time="320" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-		<animation effect="fade" start="100" end="0" time="150" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
-	</include>
 	<!-- in Kodi's library (lumen/library.py), and not downloaded, which goes first: Play plays that file -->
 	<expression name="L_MvLocal">!String.IsEmpty(Window(Home).Property(lumen.movie.local)) + !String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</expression>
 	<expression name="L_EpLocal">!String.IsEmpty(Window(Home).Property(lumen.ep.local)) + !String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</expression>

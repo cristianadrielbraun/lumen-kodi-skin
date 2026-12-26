@@ -113,7 +113,7 @@ Several skin files are generated. Edit the generator, then run it:
 
 | File | Generator |
 |---|---|
-| `Home.xml` and `Includes_LumenSlots.xml` | `tools/build_home.py` |
+| `Home.xml`, `Includes_LumenSlots.xml` and `Includes_LumenHomeTabs.xml`, the movement from tab to tab | `tools/build_home.py` |
 | Home's Library tab (`Includes_LumenLibraryTab.xml`) | `tools/build_library_tab.py` |
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |

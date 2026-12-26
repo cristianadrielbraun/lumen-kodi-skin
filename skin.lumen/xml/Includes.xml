@@ -7,6 +7,7 @@
 	<include file="Includes_LumenPages.xml" />
 	<!-- the movements between Home and the pages, which Lite doesn't have, and those of the walls of Home's Library tab, for the look it has: changing
 	     either loads the skin again -->
+	<include file="Includes_LumenHomeTabs.xml" condition="!Skin.HasSetting(lumen_lite)" />
 	<include file="Includes_LumenTrip.xml" condition="!Skin.HasSetting(lumen_lite)" />
 	<include file="Includes_LumenTripTabs.xml" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),shelves) + !String.IsEqual(Skin.String(lumen_library_view),columns)" />
 	<include file="Includes_LumenTripColumns.xml" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),columns)" />
