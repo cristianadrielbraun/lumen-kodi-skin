@@ -9,13 +9,12 @@ import os
 import sqlite3
 import threading
 import time
-from urllib.parse import urlencode
 
 import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import cards, config, lang, nav, net, wrap
+from lumen import cards, config, lang, nav, net, povhost, wrap
 from lumen.lang import t
 from lumen.sources import IMG, STILL
 from lumen.store import save
@@ -147,7 +146,7 @@ def _fetcher():
 
 
 def _pov(**params):
-	return 'plugin://plugin.video.pov/?' + urlencode(params)
+	return povhost.url(**params)
 
 
 # What you watched is in Lumen's own history (history.py) once Lumen is signed in to MDBList. For everyone else it is in POV's records,
@@ -295,7 +294,7 @@ def next_up(profile, tmdb_id, data=None):
 	else:
 		return None
 	return {'label': label % (season, episode), 'path': path, 'season': season, 'episode': episode,
-	        'pov': 'plugin.video.pov' in path, 'own': cardmenu.has_own('episode', tmdb_id, season, episode), 'entry': entry, 'following': following, 'watched': watched}
+	        'pov': povhost.searches(path), 'own': cardmenu.has_own('episode', tmdb_id, season, episode), 'entry': entry, 'following': following, 'watched': watched}
 
 
 def seasons(profile, tmdb_id):

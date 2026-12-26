@@ -44,8 +44,8 @@ Lumen's own settings are the first row of Settings (gear menu > Settings), or Se
 
 While it is installed, Lumen's service:
 
-- **Patches a few parts of POV's code.** This shows POV's sources in Lumen's list, and adds Lumen's downloads.
-  - The patches go in together or not at all: if a POV update changes that code, nothing is patched and POV works as it always did.
+- **Patches a few parts of POV's code.** What you play or download in Lumen doesn't need this: Lumen runs POV's search itself, and changes nothing of POV's for it. The patches show Lumen's list and add Lumen's downloads for what starts in POV's own menus.
+  - Each file is patched on its own: if a POV update changes the code of one, that one stays as POV made it, and the others are still patched.
   - POV keeps its originals next to the patched files (`*.lumen-orig`). Reinstalling POV removes the patches.
 - **Turns off POV's own Skip Intro** while Lumen's is on, and turns it back on when you leave the skin.
 - **Tells MDBList what you watch, instead of POV.** While Lumen is signed in to MDBList, POV's Watched Status Provider goes from MDBList to POV, and POV gets the places you stopped at from Lumen. It is set back when you sign out in Lumen settings > Home. If you use Trakt in POV, that stays as it is.

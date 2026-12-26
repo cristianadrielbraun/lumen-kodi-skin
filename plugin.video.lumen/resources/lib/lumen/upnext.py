@@ -11,7 +11,7 @@ Up Next: the next episode comes from TMDb's season records (show.py's caches); o
 that is caught up, gets no card. The card shows when the credits start (when known), else lead() seconds before the
 end, and counts down lead() seconds of playback (pausing pauses it; never past the end of the file).
   - Downloaded next episode, or one in Kodi's library: plays the file (cardmenu.play_own), straight over the current one.
-  - Otherwise POV plays it (mode=play_media). A while before the card, POV scrapes it in the background
+  - Otherwise POV's search plays it (povhost.py). A while before the card, POV scrapes it in the background
     (background=true: nothing shows, the results land in POV's caches), so its source search is quick later.
     Settings > Playback chooses whether Lumen's source list opens or picks by itself (sourcelist.autopick: the
     release that last had subtitles in the subtitle language first, releases.py).
@@ -29,7 +29,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, paths
+from lumen import config, paths, povhost
 from lumen.lang import t
 
 XML, SKIP_XML = 'script-lumen-upnext.xml', 'script-lumen-skip.xml'
@@ -95,7 +95,7 @@ def pov_skip_sync():
 
 
 def _pov(**params):
-	return 'plugin://plugin.video.pov/?' + urlencode(params)
+	return povhost.url(**params)
 
 
 def _addon_path():

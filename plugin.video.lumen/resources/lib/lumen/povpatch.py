@@ -1,10 +1,13 @@
-"""Small patches to POV so its sources feed Lumen's download service (see downloads.py).
+"""Small patches to POV, for what starts in POV itself: its sources open Lumen's list and feed Lumen's download service
+(see downloads.py). What starts in Lumen needs none of them (povhost.py) and steps around them; they stay until that has
+proven itself.
 
 Applied by the Lumen service at start and every hour, so a POV update (which overwrites them) is patched again.
 Each patch is a text replacement anchored on POV's code and marked LUMEN-PATCH; already patched files are left
-alone. The patches call each other across files, so they go in together or not at all: a missing anchor in any
-file (POV changed that code) is logged once and nothing is patched. POV's own downloads change only where Lumen's
-download service exists (the isdir checks on <DL>).
+alone. Each file is patched on its own: a missing anchor (POV changed that code) is logged once and costs only what
+that file's patches do, so a change in POV's downloads or in its own window doesn't take Lumen's source list away
+(POV 6.12.14 did). What calls into another file checks that it is patched. POV's own downloads change only where
+Lumen's download service exists (the isdir checks on <DL>).
 
 1. modules/sources.py, display_results: when Lumen's Download button opened the source list
    (Window(Home).Property(lumen.dl.mode)), picking a source resolves it exactly like playback would and downloads
@@ -13,13 +16,13 @@ download service exists (the isdir checks on <DL>).
    (writes it to <DL>/pending, runs plugin.video.lumen action=dl_add) instead of downloading
    inside Kodi. Also applies to POV's own "Download" context option.
 3. modules/downloader.py, meta_downloader / _execute_downloads: no POV size confirmation or folder-name prompt
-   (Lumen asks once, with free space). For a single-file download from a torrent: take the main video file.
+   (Lumen asks once, with free space). A single-file download gets its link as playback would (the title's own file).
 4. modules/downloader.py, new functions before factory(): lumen_season (Lumen's Download season: every episode of
    the season from a pack, one Lumen confirmation; only the first episode gets its link now, the others when their
    turn comes) and lumen_relink (factory action=lumen.relink: a fresh link for a queued or expired download).
 5. modules/player.py, POVPlayer.run: when Lumen switched sources in the middle of a video (it kept buffering, see
    buffering.py), start the new one where the old one was (Window(Home).Property(lumen.resume)), without POV's
-   "Resume from…?" question. On its own (OPTIONAL): if POV changes this code, only that resume is lost.
+   "Resume from…?" question.
 6. modules/sources.py, play_source: when POV searched out of sight (background: Up Next getting the next episode
    ready, or a title's page opened, ahead.py), Lumen checks the top sources (sourcelist.precheck). An optional
    edit (a third item, True): if POV changes this line, only the checks ahead are lost. get_sources: Play takes that
@@ -32,7 +35,6 @@ import xbmcvfs
 
 POV = 'special://home/addons/plugin.video.pov/resources/lib/'
 MARK = 'LUMEN-PATCH'
-PRECHECK = 'sourcelist.precheck('  # in POV's code once it is patched to say that a search ahead is over
 DL_IN_PATCHES = '/storage/.lumen/dl'  # written as on the CoreELEC box; apply() puts in this device's paths.DL
 
 PATCHES = [
@@ -56,9 +58,10 @@ PATCHES = [
 			import sys
 			lib = kodi_utils.translate_path('special://home/addons/plugin.video.lumen/resources/lib')
 			if lib not in sys.path: sys.path.append(lib)
-			from lumen import sourcelist
-			hide_busy_dialog()
-			chosen_item = sourcelist.run(results, self.meta, self.prescrape)
+			if 'lumen.povhost' not in sys.modules:  # Lumen runs this play itself: its hooks do all this
+				from lumen import sourcelist
+				hide_busy_dialog()
+				chosen_item = sourcelist.run(results, self.meta, self.prescrape)
 		except Exception:
 			from traceback import format_exc
 			kodi_utils.logger('lumen', 'Lumen source list failed, falling back to the POV window: %s' % format_exc())
@@ -79,8 +82,8 @@ PATCHES = [
 		if action == 'play':
 			return self.play_file(results, chosen_item)
 """,
-		"""		lumen_dl = kodi_utils.get_property('lumen.dl.mode')  # LUMEN-PATCH
-		kodi_utils.clear_property('lumen.dl.mode')  # LUMEN-PATCH
+		"""		lumen_dl = '' if 'lumen.povhost' in __import__('sys').modules else kodi_utils.get_property('lumen.dl.mode')  # LUMEN-PATCH
+		if 'lumen.povhost' not in __import__('sys').modules: kodi_utils.clear_property('lumen.dl.mode')  # LUMEN-PATCH
 		if not chosen_item: return self.progress_dialog.kill()
 		action, chosen_item = chosen_item
 		kodi_utils.logger('lumen', 'source list closed: download mode=%r, action=%r' % (lumen_dl, action))  # LUMEN-PATCH
@@ -101,10 +104,11 @@ PATCHES = [
 			kodi_utils.hide_busy_dialog()
 			kodi_utils.logger('lumen', 'resolved: %s' % ('yes' if link else 'NO LINK'))
 			if not link: return kodi_utils.notification(32692)
-			from modules.downloader import factory
-			return factory({'mode': 'downloader', 'action': 'meta.file', 'url': link, 'meta': json.dumps(self.meta),
+			from modules.downloader import Downloader  # not its factory(): since POV 6.12.14 that drops the link found here
+			if not hasattr(Downloader, 'lumen_handoff'): return kodi_utils.notification('Lumen: downloads need an update for this POV version')  # its downloader isn't patched
+			return Downloader({'mode': 'downloader', 'action': 'meta.file', 'url': link, 'meta': json.dumps(self.meta),
 				'source': json.dumps(chosen_item), 'name': self.meta.get('rootname', ''), 'highlight': '',
-				'provider': chosen_item.get('cache_provider', 'None'), 'magnet_url': 'None', 'info_hash': 'None'})
+				'provider': chosen_item.get('cache_provider', 'None'), 'magnet_url': 'None', 'info_hash': 'None'}).run()
 		if action == 'play':
 			return self.play_file(results, chosen_item)
 """)]),
@@ -168,10 +172,10 @@ class SourceResults(BaseDialog):
 					return self.close()
 			elif 'manual_add_magnet_to_cloud' in choice: Source(source, self.meta).manual_add_magnet_to_cloud()
 """),
-		("""		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
+		("""		source_json, meta_json = json.dumps(self.item), json.dumps(self.meta)
 """,
-		 """		if 'Uncached' not in cache_provider and lumen_subs_language(): append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
-		if next((True for x in ('realdebrid', 'alldebrid') if x in cache_provider), False):
+		 """		source_json, meta_json = json.dumps(self.item), json.dumps(self.meta)
+		if 'Uncached' not in (self.item.get('cache_provider') or '') and lumen_subs_language(): append(self.make_contextmenu_item('[B]%s[/B]' % lumen_t('CHECK SUBTITLES'), run_plugin_str, {'mode': 'lumen_subs_check'}))  # LUMEN-PATCH
 """),
 	]),
 	('windows/progress.py', [
@@ -264,8 +268,8 @@ class ProgressMedia(BaseDialog):
 	if not kodi_utils.confirm_dialog(text=text): return
 """,
 		 """	lumen = os.path.isdir('/storage/.lumen/dl')  # LUMEN-PATCH: Lumen's download service is on this device
-	if lumen and params.get('action') == 'meta.file': chosen_list = [max(pack_choices, key=lambda i: i.get('size') or 0)]  # LUMEN-PATCH: main file
-	else: chosen_list = _select_pack_choices(params, source, pack_choices)
+	if lumen and params.get('action') == 'meta.file': return Downloader(params).run()  # LUMEN-PATCH: the title's own file, as playback finds it
+	chosen_list = _select_pack_choices(params, source, pack_choices)
 	if not chosen_list: return
 	if not lumen:  # LUMEN-PATCH: with Lumen's downloads, Lumen asks instead (with free space)
 		size_label = sum(i['size'] for i in chosen_list) / (1024 * 1024)
@@ -449,53 +453,16 @@ class POVPlayer(MediaPlayer):
 	 """			else: bookmark = lumen_resume(self.meta) or self.check_bookmarks()  # LUMEN-PATCH
 """),
 ]))
-OPTIONAL = {'modules/player.py'}  # patched on their own: the others call each other, so they go in together
 
 
-VERSION = 18  # bump whenever PATCHES change: files are re-patched from the original POV code
+VERSION = 20  # bump whenever PATCHES change: files are re-patched from the original POV code
 
 
-_state = {'missing': None, 'reports': True}
-
-
-def reports():
-	"""Whether POV tells Lumen when a search ahead is over, as far as the service knows: a POV update can change that code (6)."""
-	return _state['reports']
-
-
-def _source(path, stamp):
-	"""The POV code a file would be patched from: None if it is patched at this version already, '' if absent."""
-	if not os.path.exists(path):
-		return ''
-	with open(path, encoding='utf-8') as f:
-		text = f.read()
-	if stamp in text:
-		return None
-	if MARK in text:  # an older patch version: the original next to it
-		try:
-			with open(path + '.lumen-orig', encoding='utf-8') as f:
-				return f.read()
-		except OSError:
-			return ''
-	return text
+_told = set()  # what the log said already (apply() runs every hour)
 
 
 def _optional(edit):
 	return len(edit) > 2 and edit[2]
-
-
-def _missing_anchors(stamp):
-	"""The files that would need patching but whose code no longer has the text the patches replace."""
-	missing = []
-	for rel, edits in PATCHES:
-		if rel in OPTIONAL:
-			continue
-		text = _source(xbmcvfs.translatePath(POV + rel), stamp)
-		if text is None:
-			continue
-		if any(e[0] not in text for e in edits if not _optional(e)):
-			missing.append(rel)
-	return missing
 
 
 def apply(log=None):
@@ -504,13 +471,12 @@ def apply(log=None):
 	log = log or (lambda m: xbmc.log('[lumen] ' + m, xbmc.LOGINFO))
 	stamp = '# %s v%d' % (MARK, VERSION)
 	result = {}
-	missing = _missing_anchors(stamp)
-	if missing:  # the patches call each other across files: all of them or none
-		if missing != _state.get('missing'):  # once, not every hour
-			log('POV not patched: its code changed in %s (POV update?); Lumen needs a new patch for it' % ', '.join(missing))
-		_state['missing'] = missing
-		return {rel: 'missing anchor' if rel in missing else 'skipped' for rel, _ in PATCHES if rel not in OPTIONAL}
-	_state['missing'] = None
+
+	def once(message):
+		if message not in _told:
+			_told.add(message)
+			log(message)
+
 	for rel, edits in PATCHES:
 		path = xbmcvfs.translatePath(POV + rel)
 		orig = path + '.lumen-orig'
@@ -521,23 +487,22 @@ def apply(log=None):
 			text = f.read()
 		if stamp in text:
 			result[rel] = 'already'
-			if rel == 'modules/sources.py':
-				_state['reports'] = PRECHECK in text
 			continue
-		if MARK in text:  # an older patch version: start again from the original
+		old_patch = MARK in text
+		if old_patch:  # an older patch version: start again from the original
 			if not os.path.exists(orig):
 				result[rel] = 'missing anchor'
-				log('POV patch: %s has an old patch and no original copy; reinstall POV to re-patch' % rel)
+				once('POV patch: %s has an old patch and no original copy; reinstall POV to re-patch' % rel)
 				continue
 			with open(orig, encoding='utf-8') as f:
 				text = f.read()
-		else:  # unpatched (fresh install or POV update): this is the original
-			with open(orig, 'w', encoding='utf-8') as f:
-				f.write(text)
 		if any(e[0] not in text for e in edits if not _optional(e)):
 			result[rel] = 'missing anchor'
-			log('POV patch skipped for %s: its code changed (POV update?); downloads from POV need a new patch' % rel)
+			once('POV patch skipped for %s: its code changed (POV update?); Lumen needs a new patch for it' % rel)
 			continue
+		if not old_patch:  # unpatched (fresh install or POV update): this is the original
+			with open(orig, 'w', encoding='utf-8') as f:
+				f.write(text)
 		from lumen import paths
 		dl = paths.DL.replace('\\', '/')  # a Python string literal in POV's code; Windows accepts forward slashes
 		for edit in edits:
@@ -551,7 +516,5 @@ def apply(log=None):
 			f.write(text)
 		os.replace(path + '.lumen-tmp', path)
 		result[rel] = 'patched'
-		if rel == 'modules/sources.py':
-			_state['reports'] = PRECHECK in text
 		log('POV patched: %s (v%d)' % (rel, VERSION))
 	return result

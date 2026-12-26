@@ -4,7 +4,7 @@ import os
 import time
 import urllib.parse
 
-from lumen import lang, net
+from lumen import lang, net, povhost
 from lumen.store import save
 
 MDBLIST = 'https://api.mdblist.com'
@@ -569,7 +569,7 @@ def _meta(media, d):
 
 
 def _pov(**params):
-	return 'plugin://plugin.video.pov/?' + urllib.parse.urlencode(params)
+	return povhost.url(**params)
 
 
 def _item(m):
@@ -583,6 +583,6 @@ def _item(m):
 		'mediatype': 'movie' if movie else 'tvshow',
 		'meta': m,
 		'art': {'poster': m['poster'], 'fanart': m['fanart'], 'landscape': m['fanart'], 'thumb': m['fanart'] or m['poster'], 'clearlogo': logo},
-		'path': _pov(mode='play_media', mediatype='movie', tmdb_id=m['tmdb_id']) if movie else _pov(mode='build_season_list', tmdb_id=m['tmdb_id']),
+		'path': _pov(mode='play_media', mediatype='movie', tmdb_id=m['tmdb_id']) if movie else povhost.pov_url(mode='build_season_list', tmdb_id=m['tmdb_id']),
 		'folder': not movie,
 	}

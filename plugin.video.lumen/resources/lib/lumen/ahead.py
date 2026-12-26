@@ -1,5 +1,5 @@
 """Find sources ahead: when a title's info page opens, POV searches for it out of sight and Lumen checks the top sources
-of the list (sourcelist.precheck, through the POV patch on play_source), so by the time you press Play the list
+of the list (sourcelist.precheck, through povhost.py), so by the time you press Play the list
 already says what they have inside (subtitles, audio languages), and the automatic pick knows it. The same once the focus has rested
 on a card of Continue Watching for a few seconds (rested): Play from there opens no page.
 Play while the search is still at it waits for that one (sourcelist.kept_results) instead of asking every site again.
@@ -149,8 +149,6 @@ def _request(media, tmdb, season, episode, show=show):
 	if media == 'episode':
 		params.update(season=int(season), episode=int(episode))
 	log('searching %s out of sight' % key)
-	from lumen import povpatch
 	from lumen.lang import t
-	if povpatch.reports():
-		status(key, 'finding', t('Finding sources…'))
+	status(key, 'finding', t('Finding sources…'))
 	xbmc.executebuiltin('RunPlugin(%s)' % _pov(**params))

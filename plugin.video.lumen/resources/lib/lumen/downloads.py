@@ -3,9 +3,9 @@ Kodi; on any other Kodi, Lumen's service runs it as a thread (servicemain).
 
 The downloader owns the queue and the files; Kodi only drops requests in its inbox and reads its status file.
 How a download starts:
-  1. Lumen's Download button sets Window(Home).Property(lumen.dl.mode) and opens POV's source list (patched,
-     see povpatch.py): picking a source downloads instead of playing. POV's own "Download" option works too.
-  2. POV resolves the link, then (patched Downloader) writes the job to PENDING and calls action=dl_add.
+  1. Lumen's Download button sets Window(Home).Property(lumen.dl.mode) and starts POV's search (povhost.py): picking a
+     source downloads instead of playing. POV's own "Download" option works too (povpatch.py).
+  2. The link is got as for playing, the job written to PENDING, and action=dl_add called.
   3. dl_add shows size and free space, asks, and hands the job to the service.
 """
 import json
@@ -17,7 +17,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import config, paths
+from lumen import config, paths, povhost
 from lumen.lang import t
 from lumen.store import save
 
@@ -527,9 +527,8 @@ def request_relinks():
 		if job.get('status') != 'relink' or not job.get('relink') or now - _relink_asked.get(job['id'], 0) < 120:
 			continue
 		_relink_asked[job['id']] = now
-		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?%s)' % urlencode({
-			'mode': 'downloader', 'action': 'lumen.relink', 'id': job['id'],
-			'debrid': job['relink'].get('debrid') or '', 'link': job['relink'].get('link') or ''}))
+		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?%s)' % urlencode({
+			'action': 'pov_relink', 'id': job['id'], 'debrid': job['relink'].get('debrid') or '', 'link': job['relink'].get('link') or ''}))
 
 
 def cancel(params):
@@ -632,8 +631,7 @@ def page_state(media, tmdb_id, season=None, episode=None, notify=True):
 
 
 def start(params):
-	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povpatch.py)."""
-	from urllib.parse import urlencode
+	"""action=dl_start: open POV's source list in download mode (picking a source downloads it, see povhost.py)."""
 	if not enabled():
 		xbmcgui.Dialog().notification('Lumen', t('Downloads need the Lumen download service') if not available() else
 		                              t('Downloads are off (Lumen settings > Downloads)'), xbmcgui.NOTIFICATION_WARNING, 4000)
@@ -646,17 +644,16 @@ def start(params):
 	elif media == 'season':  # the source list of its first episode: packs (season / complete series) show up there
 		pov.update(season=params.get('season'), episode=1)
 	xbmcgui.Window(10000).setProperty('lumen.dl.mode', 'season' if media == 'season' else '1')
-	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
+	xbmc.executebuiltin('PlayMedia(%s)' % povhost.url(**pov))
 
 
 def search_online(job):
 	"""POV's search and source list for a downloaded title, as if it were not downloaded."""
-	from urllib.parse import urlencode
 	pov = {'mode': 'play_media', 'mediatype': job['media'], 'tmdb_id': job['tmdb_id']}
 	if job['media'] == 'episode':
 		pov.update(season=job['season'], episode=job['episode'])
 	xbmcgui.Window(10000).clearProperty('lumen.dl.mode')
-	xbmc.executebuiltin('PlayMedia(plugin://plugin.video.pov/?%s)' % urlencode(pov))
+	xbmc.executebuiltin('PlayMedia(%s)' % povhost.url(**pov))
 
 
 RESUME_FILE = os.path.join(STATE, 'resume.json')

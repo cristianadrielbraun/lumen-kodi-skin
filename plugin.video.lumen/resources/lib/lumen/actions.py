@@ -139,6 +139,8 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'subs_look': lambda p: _m('sublang').pick_look(),  # Sources > Show if files have subtitles in
 	'audio_look': lambda p: _m('sublang').pick_audio(),  # Sources > Show if files have audio in
 	'povpatch': lambda p: _m('povpatch').apply(),
+	'pov': lambda p: _m('povhost').play(p),  # a title played through POV's search; both only as plugin calls (povhost.py)
+	'pov_relink': lambda p: _m('povhost').relink(p),
 	'corners': lambda p: _m('corners').pick(),  # Appearance: Corners, and per section
 	'corners_custom': lambda p: _m('corners').toggle_custom(),
 	'corners_section': lambda p: _m('corners').pick_section(p.get('section')),
