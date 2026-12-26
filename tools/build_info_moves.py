@@ -875,7 +875,7 @@ def show_left():
 	episode = card('L_TripEpisode', WIDE, from_kept('e'), had('e' + NTH), True, 'episode', 'String.IsEqual(%s,%s)' % (kept('episode'), NTH))
 	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.fanart' % c))
 	x, y, w, h = WIDE.lit
-	starts = [*SERIES.lit_buttons({1160: (40, PLAY), 1161: (320, 260), 1158: (420, 180)}),
+	starts = [*SERIES.lit_buttons({1160: (40, PLAY), 1161: (320, 260), 1157: (600, 300), 1158: (420, 180)}),
 	          *[('%s + String.IsEqual(Window(Home).Property(lumen.show.season_btn),%d)' % (had('season'), FIRST + 3 * i + k), 40 + 211 * i, 624, 195, 64, False) for i in range(SEASONS) for k in (0, 2)],
 	          *[(lit(c), 20 + WIDE.pitch * c + x, 710 + y, w, h, True) for c in range(WIDE.stops)]]
 	on_episode = '[%s]' % ' | '.join(lit(c) for c in range(WIDE.stops))

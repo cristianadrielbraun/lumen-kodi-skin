@@ -3,7 +3,7 @@
 Lumen show page. Opened from a TV show card: the card's onclick copies the show's details into
 Window(Home).Property(lumen.show.*) and activates this window, so the top renders instantly.
 Seasons / episodes / Play button data come from plugin.video.lumen (action=seasons / episodes).
-Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden), 1170 season buttons (1400+, tools/build_season_row.py), 1152 episodes (select opens the episode page, Custom_1155).
+Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 My List), 1151 season data (hidden), 1170 season buttons (1400+, tools/build_season_row.py), 1152 episodes (select opens the episode page, Custom_1155).
 -->
 <window type="window" id="1150">
 	<defaultcontrol always="true">1160</defaultcontrol>
@@ -196,9 +196,27 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 					<onclick>$VAR[L_Run]action=dl_season&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
+				<!-- its next episodes download by themselves (plugin.video.lumen lumen/follow.py) -->
+				<control type="button" id="1157">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton2</include>
+					<include content="L_NavBack"><param name="sink" value="1169" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$VAR[L_ShowAutoLabel]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+					<onclick>$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1158">
-				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton2</include>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton3</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
 					<height>64</height>

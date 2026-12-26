@@ -43,7 +43,7 @@ DL_ON = HAS % 'lumen.dl.enabled'
 QUEUE = 'String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)'
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (build_home.py)
 MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, NEW = (('$LOCALIZE[%d]' % n) for n in (31800, 31801, 31904, 31219, 31223, 31224))
-DOWNLOADING, DOWNLOADED = '$LOCALIZE[31804]', '$LOCALIZE[31803]'
+DOWNLOADING, DOWNLOADED, FREE_UP = '$LOCALIZE[31804]', '$LOCALIZE[31803]', '$LOCALIZE[31264]'
 DARK, DIM = 'FF141418', '99FFFFFF'
 RUN = '$VAR[L_Run]action=%s)'
 MOVIE_COUNT, SHOW_COUNT, SET_COUNT, GAP_COUNT = 'lumen.lib.movies', 'lumen.lib.shows', 'lumen.lib.sets', 'lumen.lib.gaps'
@@ -280,12 +280,13 @@ MANAGE_ROW = 1507
 MADE = HAS % 'lumen.lib.rev'  # the service has said what there is
 
 
-def manage_pills(x, y, back, *more, id=1490):
+def manage_pills(x, y, back, *more, id=1490, w=1840, free=True):
 	"""What Manage has, as buttons: in the middle of the page there is room for them."""
-	return control('grouplist', *box(x, y, 1400, 64), E('orientation', 'horizontal'), E('itemgap', 16), E('usecontrolcoords', 'true'), *more,
+	return control('grouplist', *box(x, y, w, 64), E('orientation', 'horizontal'), E('itemgap', 16), E('usecontrolcoords', 'true'), *more,
 	               *[pill_button(n, text, cond, E('onclick', RUN % do), E('onback', back)) for n, text, cond, do in (
 	                   (1492, '$LOCALIZE[31229]', None, 'mine_manage&do=add'), (1491, '$LOCALIZE[31230]', None, 'mine_manage&do=scan'),
-	                   (1493, TO_IDENTIFY, HAS % UNKNOWN, 'mine_manage&do=identify'), (1494, MISSING, HAS % GAP_COUNT, 'mine_missing'))], id=id)
+	                   (1493, TO_IDENTIFY, HAS % UNKNOWN, 'mine_manage&do=identify'), (1494, MISSING, HAS % GAP_COUNT, 'mine_missing'),
+	                   *([(1495, FREE_UP, '%s + %s' % (DL_ON, HAS % 'lumen.lib.done'), 'space')] if free else []))], id=id)
 
 
 def about(x, y, title, text, *more, w=1100):
@@ -517,7 +518,9 @@ def library_columns():
 	paused = '%s + %s' % (IN % 'downloading', QUEUE)
 	pause = control('grouplist', *box(1032, 144, 800, 64), E('orientation', 'horizontal'), E('align', 'right'), vis(IN % 'downloading'), moves('L_TabFades'), E('onup', TAB), E('ondown', 1454), E('onleft', 1440),
 	                E('onright', 'noop'), pill_button(1163, '$VAR[L_DlPauseLabel]', paused, E('onclick', RUN % 'dl_pause'), E('onback', 1440)), id=1165)
-	top = comes(0, control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause), control('group', moves('L_WallTitleBack'), *titled))
+	space = control('grouplist', *box(1032, 144, 800, 64), E('orientation', 'horizontal'), E('align', 'right'), vis(IN % 'downloaded'), moves('L_TabFades'), E('onup', TAB), E('ondown', 1455), E('onleft', 1440),
+	                E('onright', 'noop'), pill_button(1164, FREE_UP, '%s + %s' % (IN % 'downloaded', HAS % 'lumen.lib.done'), E('onclick', RUN % 'space'), E('onback', 1440)), id=1166)
+	top = comes(0, control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause, space), control('group', moves('L_WallTitleBack'), *titled))
 	side = comes(1, control('group', moves('L_WallSideBack'), side, disk))
 	beside = {}
 	for id, bar_id, path, key, name in walls:
@@ -528,14 +531,14 @@ def library_columns():
 		light = dict(w=1376, h=120, texture='lumen/panel.png', colour='26FFFFFF', border='32')
 		beside[key] = [use('L_ScrollBar', id=str(bar_id), of=str(id), left='1890', top='236', height='794'),
 		        row_light(id, 456, 230, 1376, 120, ('Position', '0,128'), shown='Control.HasFocus(%d) + Integer.IsGreater(Container(%d).NumAllItems,0)' % (id, id), look=('lumen/panel.png', '26FFFFFF', '32')),
-		        control('list', *box(452, 226, 1400, 854), E('orientation', 'vertical'), *(nav('onup', (1165, QUEUE), TAB) if key == 'downloading' else [E('onup', TAB)]),
+		        control('list', *box(452, 226, 1400, 854), E('orientation', 'vertical'), *nav('onup', (1165, QUEUE) if key == 'downloading' else (1166, HAS % 'lumen.lib.done'), TAB),
 		                E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), E('onback', 1440), E('pagecontrol', bar_id),
 		                E('onclick', RUN % ('dl_menu&whole=1&id=$INFO[Container(%d).ListItem.Property(id)]' % id)), use('L_Scroll', time='250'),
 		                E('itemlayout', item(), width=1400, height=128), E('focusedlayout', use_if(LITE, 'L_RowLit', left=4, top=4, of=id, **light), item(), width=1400, height=128),
 		                E('content', '$VAR[%s]' % path, sortby='playlist'), id=id)]
 	beside['downloaded'].append(nothing(1455, 236, 472, '$LOCALIZE[31822]', 'true'))
 	beside['manage'] = [*[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],
-	                    manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'))]
+	                    manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), w=1400, free=False)]  # Free up space is over Downloaded there
 	out = [one_below_other(n, keys, *beside[key]) for n, (key, *_) in enumerate(SECTIONS)]
 	return include('L_LibraryColumns', top, side, comes(2, *out))
 

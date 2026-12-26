@@ -1856,6 +1856,10 @@ def card_menu():
 		action = [(None, plugin % ('mylist&media=%s&tmdb_id=%s' % (media, tmdb)))]
 		entries.append(('$LOCALIZE[31883]', 'plus', action, '%s + %s + %s' % (cond, loaded, empty(inlist))))
 		entries.append(('$LOCALIZE[31884]', 'check', action, '%s + %s + !%s' % (cond, loaded, empty(inlist))))
+	# its next episodes download by themselves (lumen/follow.py)
+	auto = [(None, plugin % ('follow&tmdb_id=%s' % prop('lumen.show.id')))]
+	for text, icon, on in (('$LOCALIZE[31250]', 'download', ''), ('$LOCALIZE[31251]', 'check', '!')):
+		entries.append((text, icon, auto, '[%s | %s] + %s + %s + %s%s' % (tv, ep, loaded, dl_on, on, empty('lumen.show.auto'))))
 	# which of your files of it plays, when there are several (lumen/files.py)
 	for pre, media, args, cond in per.values():
 		entries.append((prop(pre + '.versions'), 'stack', [(None, plugin % ('versions&media=%s&%s' % (media, args)))],

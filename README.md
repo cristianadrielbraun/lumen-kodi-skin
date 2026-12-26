@@ -99,6 +99,12 @@ Lumen can download films and episodes, and whole seasons, to a folder on the dev
 - **CoreELEC:** a small system service does the downloading outside Kodi, so downloads keep going while Kodi restarts or is closed. See `tools/box/`:
   - `install-downloader.sh` installs the download service (`plugin.video.lumen/resources/lib/lumen/downloader.py`, the same code Kodi runs elsewhere).
   - `install-watchdog.sh` installs an optional health watchdog.
+- **By themselves:** a show's page has an **Auto-download** button, and so has its card's menu. Choose New episodes for each one that airs from then on, or the next one, three or five you haven't watched: watching one brings another. Lumen searches POV's sources out of sight, takes the best one within the quality and the size set in Lumen settings > Downloads > Automatic (1080p and 4 GB unless you change them), looks inside it first, and queues it. When there is none yet it looks again later, every few hours at first. The list of shows in the same tab says how each one is doing.
+  - Kodi has to be open for it, and nothing is looked for while a video plays, while downloads are paused or outside the download hours.
+  - An episode you delete isn't downloaded again.
+- **Free up space:** a list of your downloads, with those you watched ticked already, then what you also have in your library, then the rest. What you leave ticked is deleted after one question. It is in the downloads of the Library tab, in its Manage button, in Lumen settings > Downloads > Space, and is offered when a download doesn't fit.
+  - **Delete watched downloads** in the same tab does it without you: a day, a week or a month after watching, or only when an automatic download needs the room. It is off until you choose one.
+  - Only what Lumen downloaded is ever deleted, never the files of your own library.
 
 ## Building the repository
 

@@ -6,7 +6,8 @@ links and plays. Lumen steps in at a few names of POV's (HOOKS):
 
   open_window     POV opens its results window: Lumen's source list opens instead (sourcelist.run).
   Sources         play_file: a source picked with Window(Home).Property(lumen.dl.mode) set is downloaded, not played.
-                  play_source: a search out of sight is over (ahead.py, Up Next): its list is kept, its top sources checked.
+                  play_source: a search out of sight is over (ahead.py, Up Next): its list is kept, its top sources checked; or fetch.py
+                  takes it from there, for the automatic downloads.
                   get_sources: Play takes the list such a search found, or waits for it.
   POVPlayer       check_bookmarks: a title Lumen switched sources of starts where it was, without POV's question.
                   run, play: Back while the source is opened stops that. onPlayBackStopped: a source that failed is told from it.
@@ -49,6 +50,7 @@ MIMES = {'.mkv': 'video/x-matroska', '.mp4': 'video/mp4', '.m4v': 'video/mp4', '
 QUALITIES = ('4K', '1080p', '720p', 'SD', 'Total')
 _picks = []  # POV picks the source by itself: what it writes of each one it tries is what is being opened
 _off = []  # Back while the source was opened: the page is back already, and what is open on it stays
+_unattended = {}  # a search for the automatic downloads (search()): the list isn't shown, nor played from
 _again = []  # Search all providers was chosen in the source list: the search under way is still for the MODE it was opened with
 
 
@@ -92,11 +94,15 @@ def _as_pov():
 	xbmcaddon.Addon = addon
 
 
+def there():
+	return os.path.isdir(xbmcvfs.translatePath('special://home/addons/%s/resources/lib' % POV))
+
+
 def load():
 	"""POV's modules by name, with Lumen's hooks in place. Raises if POV isn't there or a hook's place is gone."""
 	import importlib
 	folder = xbmcvfs.translatePath('special://home/addons/%s/resources/lib' % POV)
-	if not os.path.isdir(folder):
+	if not there():
 		raise RuntimeError('not installed')
 	_as_pov()
 	if folder not in sys.path:
@@ -162,6 +168,9 @@ def _hook(pov):
 			return super().get_sources()
 
 		def play_source(self, results):
+			if _unattended:
+				_unattended.update(results=results or [], meta=self.meta)
+				return None
 			out = super().play_source(results)
 			if self.background:
 				try:
@@ -297,6 +306,21 @@ def _switched(meta):
 		return str(round(float(data['percent']), 3))
 	except (ValueError, TypeError, KeyError):
 		return None
+
+
+def search(pov, **title):
+	"""(POV's results, its details of the title) of a full search out of sight, for whoever picks a source without asking (fetch.py)."""
+	_unattended.update(results=[], meta={})
+	try:
+		_route(pov, dict(title, mode='play_media', background='true', prescrape='false'))
+		return _unattended['results'], _unattended['meta']
+	finally:
+		_unattended.clear()
+
+
+def _route(pov, params):
+	"""What POV does with a call of these parameters."""
+	pov['modules.entry'].routing(SimpleNamespace(argv=['plugin://%s/' % POV, '-1', '?' + urlencode(params)]))
 
 
 # --- downloads -----------------------------------------------------------------------------------------------------
@@ -482,7 +506,7 @@ def play(params):
 		return
 	whose, began = curtain.up(), time.time()
 	try:
-		pov['modules.entry'].routing(SimpleNamespace(argv=['plugin://%s/' % POV, '-1', '?' + urlencode(params)]))
+		_route(pov, params)
 	finally:
 		if params.get('background') != 'true':
 			_over(whose, began)

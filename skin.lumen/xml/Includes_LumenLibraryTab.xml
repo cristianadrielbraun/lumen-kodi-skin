@@ -1308,7 +1308,7 @@
 					<control type="grouplist" id="1490">
 						<left>40</left>
 						<top>510</top>
-						<width>1400</width>
+						<width>1840</width>
 						<height>64</height>
 						<orientation>horizontal</orientation>
 						<itemgap>16</itemgap>
@@ -1381,6 +1381,23 @@
 							<label>$LOCALIZE[31243]</label>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.gaps))</visible>
 							<onclick>$VAR[L_Run]action=mine_missing)</onclick>
+							<onback>SetFocus(1401)</onback>
+						</control>
+						<control type="button" id="1495">
+							<width min="140">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>36</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+							<label>$LOCALIZE[31264]</label>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.lib.done))</visible>
+							<onclick>$VAR[L_Run]action=space)</onclick>
 							<onback>SetFocus(1401)</onback>
 						</control>
 					</control>
@@ -2119,7 +2136,7 @@
 				<control type="grouplist" id="$PARAM[id]">
 					<left>40</left>
 					<top>60</top>
-					<width>1400</width>
+					<width>1840</width>
 					<height>64</height>
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
@@ -2192,6 +2209,23 @@
 						<label>$LOCALIZE[31243]</label>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.gaps))</visible>
 						<onclick>$VAR[L_Run]action=mine_missing)</onclick>
+						<onback>$PARAM[back]</onback>
+					</control>
+					<control type="button" id="1495">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[31264]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.lib.done))</visible>
+						<onclick>$VAR[L_Run]action=space)</onclick>
 						<onback>$PARAM[back]</onback>
 					</control>
 				</control>
@@ -2516,6 +2550,37 @@
 						<label>$VAR[L_DlPauseLabel]</label>
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading) + String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)</visible>
 						<onclick>$VAR[L_Run]action=dl_pause)</onclick>
+						<onback>1440</onback>
+					</control>
+				</control>
+				<control type="grouplist" id="1166">
+					<left>1032</left>
+					<top>144</top>
+					<width>800</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
+					<onup>9004</onup>
+					<ondown>1455</ondown>
+					<onleft>1440</onleft>
+					<onright>noop</onright>
+					<control type="button" id="1164">
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_disabled</disabledcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+						<label>$LOCALIZE[31264]</label>
+						<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded) + !String.IsEmpty(Window(Home).Property(lumen.lib.done))</visible>
+						<onclick>$VAR[L_Run]action=space)</onclick>
 						<onback>1440</onback>
 					</control>
 				</control>
@@ -3846,6 +3911,7 @@
 					<width>1400</width>
 					<height>854</height>
 					<orientation>vertical</orientation>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.lib.done))">1166</onup>
 					<onup>9004</onup>
 					<ondown>noop</ondown>
 					<onleft>1440</onleft>

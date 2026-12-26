@@ -622,6 +622,11 @@ class Service(xbmc.Monitor):
 					refresh.log('download link request failed: %s' % e, xbmc.LOGWARNING)
 			if dl_on:
 				try:
+					from lumen import follow
+					follow.tick(now, self.player.isPlaying())
+				except Exception as e:
+					refresh.log('automatic downloads: %s' % e, xbmc.LOGWARNING)
+				try:
 					from lumen import subs
 					subs.service_tick(self.player.isPlaying())
 				except Exception as e:

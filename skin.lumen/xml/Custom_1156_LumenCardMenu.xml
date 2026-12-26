@@ -528,6 +528,20 @@
 						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))</visible>
 					</item>
 					<item>
+						<label>$LOCALIZE[31250]</label>
+						<property name="lumen.icon">lumen/menu_download.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + String.IsEmpty(Window(Home).Property(lumen.show.auto))</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31251]</label>
+						<property name="lumen.icon">lumen/menu_check.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=follow&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))</visible>
+					</item>
+					<item>
 						<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
 						<property name="lumen.icon">lumen/menu_stack.png</property>
 						<onclick>Dialog.Close(1156,true)</onclick>

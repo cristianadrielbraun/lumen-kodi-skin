@@ -99,7 +99,7 @@ LIMIT = 'lumen_dl_limit'  # MB/s, 0: none
 KEEP_PLAYING = 'lumen_dl_keep_playing'  # bool: don't pause while playing
 HOURS = 'lumen_dl_hours'  # any / 22-07 / 00-08 / 01-07 / 02-06
 NOTIFY_OFF = 'lumen_dl_notify_off'  # bool
-AUTODELETE = 'lumen_dl_autodelete'  # days after watching, 0: never
+AUTODELETE = 'lumen_dl_autodelete'  # days after watching, 0: never; space: when an automatic download needs the room (space.py)
 
 
 def wanted_config():
@@ -224,9 +224,9 @@ def delete_watched_after(playing):
 
 
 def publish_folders():
-	"""The folder rows' values (Lumen settings > Downloads)."""
-	home = xbmcgui.Window(10000)
-	for prop, label in (('lumen.dl.root', folder_label()), ('lumen.dl.root_tv', folder_label(tv=True))):
+	"""The folder rows' values, and Free up space's (Lumen settings > Downloads)."""
+	home, free = xbmcgui.Window(10000), status().get('free')
+	for prop, label in (('lumen.dl.root', folder_label()), ('lumen.dl.root_tv', folder_label(tv=True)), ('lumen.dl.free', t('%s free') % gb(free) if free else '')):
 		if home.getProperty(prop) != label:
 			home.setProperty(prop, label)
 
@@ -300,10 +300,33 @@ def destination(meta, ext):
 	return 'Movies/%s/%s%s' % (name, name, ext)
 
 
+_sent = [0]  # the last request's name: two in the same millisecond must not have the same one
+
+
 def send(cmd, **fields):
 	os.makedirs(INBOX, exist_ok=True)
-	path = os.path.join(INBOX, '%d-%s.json' % (int(time.time() * 1000), cmd))
-	save(path, dict(fields, cmd=cmd))
+	_sent[0] = max(int(time.time() * 1000), _sent[0] + 1)
+	save(os.path.join(INBOX, '%d-%s.json' % (_sent[0], cmd)), dict(fields, cmd=cmd))
+
+
+def queue(job):
+	"""Hand a job to the downloader: its id and the place its file goes to are made here."""
+	job['id'] = job_id(job['media'], job['tmdb_id'], job.get('season'), job.get('episode'))
+	job['dest'] = destination(job, job.get('ext') or '.mkv')
+	send('add', job={k: v for k, v in job.items() if k not in ('source_name', 'probe_error')})
+
+
+def _fits(size, media, text):
+	"""(free now, free afterwards) for a download of this size; None when there is no room and none was made (space.py asks).
+	text(free, queued) says what is missing."""
+	from lumen import space
+	while True:
+		free, queued = free_space(media), _queued_remainder(index())
+		after = free - queued - size
+		if after >= keep_free():
+			return free, after
+		if not space.offer(t('Not enough space'), text(free, queued), keep_free() - after):
+			return None
 
 
 def add(params):
@@ -323,26 +346,20 @@ def add(params):
 	if job.get('batch'):
 		return add_batch(job)
 	job['id'] = job_id(job['media'], job['tmdb_id'], job.get('season'), job.get('episode'))
-	job['dest'] = destination(job, job.get('ext') or '.mkv')
 	dialog = xbmcgui.Dialog()
-	size, free = int(job.get('size') or 0), free_space(job.get('media'))
+	size = int(job.get('size') or 0)
 	label = job['title'] if job['media'] == 'movie' else '%s S%02dE%02d' % (job['title'], int(job['season']), int(job['episode']))
 	if job.get('probe_error'):
 		xbmc.log('[lumen] dl_add: link check failed: %s' % job['probe_error'], xbmc.LOGWARNING)
 		dialog.ok(t('Can\'t download this source'), t('%s[CR]The link did not answer (%s).[CR]Try another source.') % (label, job['probe_error']))
 		return
-	jobs = index()
-	queued = sum(int(j.get('size') or 0) - int(j.get('done') or 0) for j in jobs.values() if j.get('status') in ('queued', 'downloading'))
-	after = free - queued - size
-	if after < keep_free():
-		if queued:
-			text = t('%s needs %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (
-				label, gb(size), gb(free), gb(queued), gb(keep_free()))
-		else:
-			text = t('%s needs %s.[CR]Free: %s. At least %s must stay free.') % (label, gb(size), gb(free), gb(keep_free()))
-		dialog.ok(t('Not enough space'), text)
+	room = _fits(size, job.get('media'), lambda free, queued: (
+		t('%s needs %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (label, gb(size), gb(free), gb(queued), gb(keep_free())) if queued else
+		t('%s needs %s.[CR]Free: %s. At least %s must stay free.') % (label, gb(size), gb(free), gb(keep_free()))))
+	if not room:
 		return
-	existing = jobs.get(job['id'])
+	free, after = room
+	existing = index().get(job['id'])
 	note = ''
 	if existing and existing.get('status') == 'done':
 		note = '[CR]' + t('Already downloaded: this replaces it.')
@@ -359,7 +376,7 @@ def add(params):
 		return
 	if existing and existing.get('status') == 'done':
 		send('delete', id=job['id'])
-	send('add', job={k: v for k, v in job.items() if k not in ('source_name', 'probe_error')})
+	queue(job)
 	dialog.notification('Lumen', t('Downloading %s') % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
 	bump()
 
@@ -393,19 +410,16 @@ def add_batch(data):
 	if not new:
 		dialog.ok(t('Download season'), t('%s[CR]All %d episodes are already downloaded or queued.') % (label, here))
 		return
-	size, free, queued = sum(int(j.get('size') or 0) for j in new), free_space('episode'), _queued_remainder(jobs)
-	after = free - queued - size
+	size = sum(int(j.get('size') or 0) for j in new)
 	count = t('1 episode') if len(new) == 1 else t('%d episodes') % len(new)
 	if here:
 		count = t('%s  (%d already here)') % (count, here)
-	if after < keep_free():
-		if queued:
-			text = t('%s[CR]%s need %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (
-				label, count, gb(size), gb(free), gb(queued), gb(keep_free()))
-		else:
-			text = t('%s[CR]%s need %s.[CR]Free: %s. At least %s must stay free.') % (label, count, gb(size), gb(free), gb(keep_free()))
-		dialog.ok(t('Not enough space'), text)
+	room = _fits(size, 'episode', lambda free, queued: (
+		t('%s[CR]%s need %s.[CR]Free: %s (%s already queued). At least %s must stay free.') % (label, count, gb(size), gb(free), gb(queued), gb(keep_free())) if queued else
+		t('%s[CR]%s need %s.[CR]Free: %s. At least %s must stay free.') % (label, count, gb(size), gb(free), gb(keep_free()))))
+	if not room:
 		return
+	free, after = room
 	text = t('%s[CR]%s  ·  %s[CR]Free: %s  →  %s after') % (label, count, gb(size), gb(free), gb(after))
 	if data.get('source_name'):
 		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % data['source_name']

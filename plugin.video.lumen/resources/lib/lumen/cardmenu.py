@@ -43,7 +43,7 @@ def state(params):
 	media, tmdb_id = params.get('media'), params.get('tmdb_id')
 	media = {'tvshow': 'tv'}.get(media, media)  # the skin passes the card's DBType
 	season, number = params.get('season'), params.get('episode')
-	from lumen import downloads, files, library, movie, mylist
+	from lumen import downloads, files, follow, library, movie, mylist
 	try:
 		if media == 'movie':
 			home.setProperty('lumen.movie.watched', '1' if movie.is_watched(tmdb_id) else '')
@@ -52,6 +52,7 @@ def state(params):
 			home.setProperty('lumen.movie.local', '1' if library.find('movie', tmdb_id) else '')
 			home.setProperty('lumen.movie.versions', files.said('movie', tmdb_id)['versions'])
 		elif media == 'episode':
+			home.setProperty('lumen.show.auto', '1' if follow.on(tmdb_id) else '')
 			home.setProperty('lumen.ep.watched', '1' if movie.is_watched(tmdb_id, season, number) else '')
 			mylist.publish('tv', tmdb_id)
 			downloads.publish_state('lumen.ep', 'episode', tmdb_id, season, number)
@@ -59,6 +60,7 @@ def state(params):
 			home.setProperty('lumen.ep.versions', files.said('episode', tmdb_id, season, number)['versions'])
 		elif media == 'tv':
 			mylist.publish('tv', tmdb_id)
+			home.setProperty('lumen.show.auto', '1' if follow.on(tmdb_id) else '')
 			from lumen import browse, show
 			home.setProperty('lumen.show.missing', browse.lacks(tmdb_id))
 			home.setProperty('lumen.show.local', '1' if library.has_show(tmdb_id) else '')

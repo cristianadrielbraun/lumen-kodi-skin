@@ -3486,6 +3486,38 @@
 				</control>
 			</control>
 			<control type="group">
+				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1157)]</visible>
+				<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+					<effect type="fade" start="100" end="100" time="320" />
+					<effect type="fade" start="0" end="100" time="230" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1157)">
+					<effect type="slide" start="0,0" end="600,510" time="360" tween="sine" easing="inout" />
+				</animation>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>231.0</width>
+					<height>346.5</height>
+					<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+					<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+						<effect type="zoom" start="100.00,100.00" end="129.87,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+						<effect type="fade" start="100" end="0" time="50" delay="200" />
+					</animation>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>300</width>
+					<height>64</height>
+					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+					<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+						<effect type="zoom" start="77.00,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+						<effect type="fade" start="0" end="100" time="50" delay="160" />
+					</animation>
+				</control>
+			</control>
+			<control type="group">
 				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),e0)] | [String.IsEqual(Window(Home).Property(lumen.trip.from),e1)] | [String.IsEqual(Window(Home).Property(lumen.trip.from),e2)] | [String.IsEqual(Window(Home).Property(lumen.trip.from),e3)]</visible>
 				<animation type="Conditional" condition="$EXP[L_TripShowHome]">
 					<effect type="fade" start="55" end="0" time="60" delay="240" />

@@ -57,8 +57,8 @@ msgid "Your language, the sites Lumen searches, and how subtitles look on the sc
 msgstr "Tu idioma, los sitios donde busca Lumen, y cómo se ven los subtítulos en la pantalla."
 
 msgctxt "#31064"
-msgid "Where movies and episodes are kept, when they download, and when they are deleted."
-msgstr "Dónde se guardan películas y episodios, cuándo se descargan, y cuándo se borran."
+msgid "Where movies and episodes are kept, when they download, which do so by themselves, and when they are deleted."
+msgstr "Dónde se guardan las películas y los episodios, cuándo se descargan, cuáles lo hacen solos y cuándo se borran."
 
 msgctxt "#31065"
 msgid "How Lumen blurs pictures. There is rarely a reason to change it."
@@ -519,8 +519,8 @@ msgid "The size, the colour and the place of the text. The picture above shows i
 msgstr "El tamaño, el color y el lugar del texto. La imagen de arriba los muestra."
 
 msgctxt "#31184"
-msgid "The folders, what comes with a download, and when it is deleted."
-msgstr "Las carpetas, qué viene con una descarga, y cuándo se borra."
+msgid "The folders, and what comes with a download."
+msgstr "Las carpetas, y qué viene con una descarga."
 
 msgctxt "#31185"
 msgid "How many at once, at what speed, and at what hours."
@@ -1814,8 +1814,8 @@ msgid "Delete watched downloads"
 msgstr "Borrar descargas vistas"
 
 msgctxt "#31771"
-msgid "Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them."
-msgstr "Las descargas que viste se borran del disco este tiempo después de verlas, con sus subtítulos. Nunca: quedan hasta que las borres."
+msgid "Downloads you watched are deleted from the disk this long after watching them, subtitles included. When space is needed: only when an automatic download has no room, those watched longest ago first, and no more than it needs. Never: they stay until you delete them."
+msgstr "Las descargas que viste se borran del disco este tiempo después de verlas, con sus subtítulos. Cuando falte espacio: solo si una descarga automática no tiene lugar, primero las que viste hace más tiempo y no más de lo que necesita. Nunca: quedan hasta que las borres."
 
 msgctxt "#31772"
 msgid "Never"
@@ -2189,3 +2189,99 @@ msgstr "Imagen de inicio de Lumen"
 msgctxt "#31249"
 msgid "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed."
 msgstr "La imagen con la que inicia Kodi: el logo de Kodi y el nombre de Lumen sobre una luz cálida, hasta que aparece Inicio. Desactivado: la de Kodi. El cambio se ve la próxima vez que inicie Kodi. En un dispositivo donde Kodi no muestra ninguna imagen propia, como CoreELEC, desactivado significa ninguna. Un splash.jpg o splash.png tuyo en la carpeta media de Kodi no se cambia nunca."
+
+#: /xml/Includes_LumenSettings.xml
+#. button
+msgctxt "#31250"
+msgid "Auto-download"
+msgstr "Descarga automática"
+
+#: /xml/Includes_LumenSettings.xml
+#. menu
+msgctxt "#31251"
+msgid "Auto-download is on"
+msgstr "Descarga automática activada"
+
+#: /xml/Includes_LumenSettings.xml
+#. settings tab
+msgctxt "#31252"
+msgid "Automatic"
+msgstr "Automáticas"
+
+#: /xml/Includes_LumenSettings.xml
+#. settings tab
+msgctxt "#31253"
+msgid "Space"
+msgstr "Espacio"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31254"
+msgid "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu."
+msgstr "Los nuevos episodios de las series que elijas, buscados y descargados sin preguntar. Una serie se activa con Descarga automática, en su página o en el menú de su tarjeta."
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31255"
+msgid "What to do when the disk fills up. Only downloads are ever deleted, never your own library's files."
+msgstr "Qué hacer cuando el disco se llena. Solo se borran descargas, nunca los archivos de tu propia biblioteca."
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31256"
+msgid "Shows"
+msgstr "Series"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31257"
+msgid "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them."
+msgstr "Las series que se descargan solas y cómo va cada una. De cada serie, los episodios nuevos o siempre los siguientes que no viste. Kodi tiene que estar abierto: es cuando los busca."
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31258"
+msgid "Quality"
+msgstr "Calidad"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31259"
+msgid "The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken."
+msgstr "La mejor calidad que se toma para una descarga automática. Si un episodio no está en esa calidad, se toma la siguiente hacia abajo."
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31262"
+msgid "Largest file"
+msgstr "Tamaño máximo"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31263"
+msgid "The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
+msgstr "El archivo más grande que se toma por episodio. Los mayores no se toman, tampoco cuando todavía no hay otra cosa: Lumen vuelve a buscar más tarde."
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31264"
+msgid "Free up space"
+msgstr "Liberar espacio"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31265"
+msgid "A list of your downloads, with those you watched already ticked. Nothing is deleted before you say so."
+msgstr "Una lista de tus descargas, con las que ya viste marcadas. No se borra nada antes de que lo confirmes."
+
+#: /xml/Includes_LumenSettings.xml
+#. value
+msgctxt "#31266"
+msgid "When space is needed"
+msgstr "Cuando falte espacio"
+
+#: /xml/Includes_LumenSettings.xml
+#. value
+msgctxt "#31267"
+msgid "None yet"
+msgstr "Ninguna todavía"

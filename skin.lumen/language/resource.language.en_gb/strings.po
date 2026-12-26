@@ -64,7 +64,7 @@ msgid "Your language, the sites Lumen searches, and how subtitles look on the sc
 msgstr ""
 
 msgctxt "#31064"
-msgid "Where movies and episodes are kept, when they download, and when they are deleted."
+msgid "Where movies and episodes are kept, when they download, which do so by themselves, and when they are deleted."
 msgstr ""
 
 msgctxt "#31065"
@@ -546,7 +546,7 @@ msgid "The size, the colour and the place of the text. The picture above shows i
 msgstr ""
 
 msgctxt "#31184"
-msgid "The folders, what comes with a download, and when it is deleted."
+msgid "The folders, and what comes with a download."
 msgstr ""
 
 msgctxt "#31185"
@@ -1841,7 +1841,7 @@ msgid "Delete watched downloads"
 msgstr ""
 
 msgctxt "#31771"
-msgid "Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them."
+msgid "Downloads you watched are deleted from the disk this long after watching them, subtitles included. When space is needed: only when an automatic download has no room, those watched longest ago first, and no more than it needs. Never: they stay until you delete them."
 msgstr ""
 
 msgctxt "#31772"
@@ -2215,4 +2215,100 @@ msgstr ""
 #. help
 msgctxt "#31249"
 msgid "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. button
+msgctxt "#31250"
+msgid "Auto-download"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. menu
+msgctxt "#31251"
+msgid "Auto-download is on"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. settings tab
+msgctxt "#31252"
+msgid "Automatic"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. settings tab
+msgctxt "#31253"
+msgid "Space"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31254"
+msgid "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31255"
+msgid "What to do when the disk fills up. Only downloads are ever deleted, never your own library's files."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31256"
+msgid "Shows"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31257"
+msgid "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31258"
+msgid "Quality"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31259"
+msgid "The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31262"
+msgid "Largest file"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31263"
+msgid "The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31264"
+msgid "Free up space"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31265"
+msgid "A list of your downloads, with those you watched already ticked. Nothing is deleted before you say so."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. value
+msgctxt "#31266"
+msgid "When space is needed"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. value
+msgctxt "#31267"
+msgid "None yet"
 msgstr ""

@@ -207,6 +207,32 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
+		<control type="group">
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+			</animation>
+			<include content="L_ScrollBar">
+				<param name="id" value="759" />
+				<param name="of" value="750" />
+				<param name="left" value="1300" />
+				<param name="top" value="322" />
+				<param name="height" value="708" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+			</animation>
+			<include content="L_ScrollBar">
+				<param name="id" value="769" />
+				<param name="of" value="760" />
+				<param name="left" value="1300" />
+				<param name="top" value="322" />
+				<param name="height" value="708" />
+			</include>
+		</control>
 	</include>
 	<include name="L_LumenLook">
 		<control type="group">
@@ -1773,20 +1799,6 @@
 					<onclick>Skin.ToggleSetting(lumen_dl_notify_off)</onclick>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
-				<control type="button" id="873">
-					<label>$LOCALIZE[31770]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
-					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
-					<label2>$VAR[LumenSetting873]</label2>
-					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
-				</control>
-				<control type="button" id="844">
-					<label>$LOCALIZE[31956]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
-					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
-					<label2>$VAR[LumenSetting844]</label2>
-					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
-				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="740" />
@@ -1836,6 +1848,94 @@
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>Skin.SetString(lumen_dl_hours,$VAR[LumenNext871])</onclick>
 					<label2>$VAR[LumenSetting871]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="750" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(750).HasFocus()" />
+				<param name="group" value="true" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
+			</include>
+			<control type="grouplist" id="750">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
+				<onup>9000</onup><ondown>750</ondown>
+				<visible>ControlGroup(9000).HasFocus(9035)</visible>
+				<include>L_SwapIn</include>
+				<control type="button" id="882">
+					<label>$LOCALIZE[31256]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=follow_list)</onclick>
+					<label2>$VAR[LumenSetting882]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="883">
+					<label>$LOCALIZE[31258]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_auto_quality,$VAR[LumenNext883])</onclick>
+					<label2>$VAR[LumenSetting883]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="884">
+					<label>$LOCALIZE[31262]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_auto_size,$VAR[LumenNext884])</onclick>
+					<label2>$VAR[LumenSetting884]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="760" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(760).HasFocus()" />
+				<param name="group" value="true" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
+			</include>
+			<control type="grouplist" id="760">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
+				<onup>9000</onup><ondown>760</ondown>
+				<visible>ControlGroup(9000).HasFocus(9036)</visible>
+				<include>L_SwapIn</include>
+				<control type="button" id="885">
+					<label>$LOCALIZE[31264]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=space)</onclick>
+					<label2>$INFO[Window(Home).Property(lumen.dl.free)]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="873">
+					<label>$LOCALIZE[31770]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_dl_autodelete,$VAR[LumenNext873])</onclick>
+					<label2>$VAR[LumenSetting873]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
+				<control type="button" id="844">
+					<label>$LOCALIZE[31956]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_keep_free,$VAR[LumenNext844])</onclick>
+					<label2>$VAR[LumenSetting844]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
 			</control>
@@ -2097,30 +2197,6 @@
 		<value condition="String.IsEmpty(Skin.String(lumen_subs_lang_label))">$LOCALIZE[31986]</value>
 		<value condition="!String.IsEmpty(Skin.String(lumen_subs_lang_label))">$INFO[Skin.String(lumen_subs_lang_label)]</value>
 	</variable>
-	<variable name="LumenSetting873">
-		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">$LOCALIZE[31772]</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">$LOCALIZE[31773]</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">$LOCALIZE[31774]</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">$LOCALIZE[31775]</value>
-	</variable>
-	<variable name="LumenNext873">
-		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">1</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">7</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">30</value>
-		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">0</value>
-	</variable>
-	<variable name="LumenSetting844">
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">5 GB</value>
-		<value condition="[String.IsEqual(Skin.String(lumen_keep_free),10) | String.IsEmpty(Skin.String(lumen_keep_free))]">10 GB</value>
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),20)">20 GB</value>
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),50)">50 GB</value>
-	</variable>
-	<variable name="LumenNext844">
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">10</value>
-		<value condition="[String.IsEqual(Skin.String(lumen_keep_free),10) | String.IsEmpty(Skin.String(lumen_keep_free))]">20</value>
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),20)">50</value>
-		<value condition="String.IsEqual(Skin.String(lumen_keep_free),50)">5</value>
-	</variable>
 	<variable name="LumenSetting868">
 		<value condition="[String.IsEqual(Skin.String(lumen_dl_concurrent),1) | String.IsEmpty(Skin.String(lumen_dl_concurrent))]">1</value>
 		<value condition="String.IsEqual(Skin.String(lumen_dl_concurrent),2)">2</value>
@@ -2160,6 +2236,62 @@
 		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),00-08)">01-07</value>
 		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),01-07)">02-06</value>
 		<value condition="String.IsEqual(Skin.String(lumen_dl_hours),02-06)">any</value>
+	</variable>
+	<variable name="LumenSetting882">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.follow.count))">$INFO[Window(Home).Property(lumen.follow.count)]</value>
+		<value condition="String.IsEmpty(Window(Home).Property(lumen.follow.count))">$LOCALIZE[31267]</value>
+	</variable>
+	<variable name="LumenSetting883">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_quality),1080p) | String.IsEmpty(Skin.String(lumen_auto_quality))]">1080p</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_quality),720p)">720p</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_quality),4K)">4K</value>
+	</variable>
+	<variable name="LumenNext883">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_quality),1080p) | String.IsEmpty(Skin.String(lumen_auto_quality))]">720p</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_quality),720p)">4K</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_quality),4K)">1080p</value>
+	</variable>
+	<variable name="LumenSetting884">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_size),4) | String.IsEmpty(Skin.String(lumen_auto_size))]">4 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),8)">8 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),15)">15 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),0)">$LOCALIZE[31762]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),1)">1 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),2)">2 GB</value>
+	</variable>
+	<variable name="LumenNext884">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_size),4) | String.IsEmpty(Skin.String(lumen_auto_size))]">8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),8)">15</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),15)">0</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),0)">1</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),1)">2</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size),2)">4</value>
+	</variable>
+	<variable name="LumenSetting873">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">$LOCALIZE[31772]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),space)">$LOCALIZE[31266]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">$LOCALIZE[31773]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">$LOCALIZE[31774]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">$LOCALIZE[31775]</value>
+	</variable>
+	<variable name="LumenNext873">
+		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">space</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),space)">1</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),1)">7</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),7)">30</value>
+		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),30)">0</value>
+	</variable>
+	<variable name="LumenSetting844">
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">5 GB</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_keep_free),10) | String.IsEmpty(Skin.String(lumen_keep_free))]">10 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),20)">20 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),50)">50 GB</value>
+	</variable>
+	<variable name="LumenNext844">
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),5)">10</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_keep_free),10) | String.IsEmpty(Skin.String(lumen_keep_free))]">20</value>
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),20)">50</value>
+		<value condition="String.IsEqual(Skin.String(lumen_keep_free),50)">5</value>
 	</variable>
 	<variable name="LumenLanguageName">
 		<value condition="String.Contains(System.Language,Mexico)">Español (México)</value>
@@ -2245,12 +2377,16 @@
 		<value condition="Control.HasFocus(867)">$LOCALIZE[31757]</value>
 		<value condition="Control.HasFocus(842)">$LOCALIZE[31951]</value>
 		<value condition="Control.HasFocus(872)">$LOCALIZE[31769]</value>
-		<value condition="Control.HasFocus(873)">$LOCALIZE[31771]</value>
-		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>
 		<value condition="Control.HasFocus(868)">$LOCALIZE[31759]</value>
 		<value condition="Control.HasFocus(869)">$LOCALIZE[31761]</value>
 		<value condition="Control.HasFocus(870)">$LOCALIZE[31764]</value>
 		<value condition="Control.HasFocus(871)">$LOCALIZE[31766]</value>
+		<value condition="Control.HasFocus(882)">$LOCALIZE[31257]</value>
+		<value condition="Control.HasFocus(883)">$LOCALIZE[31259]</value>
+		<value condition="Control.HasFocus(884)">$LOCALIZE[31263]</value>
+		<value condition="Control.HasFocus(885)">$LOCALIZE[31265]</value>
+		<value condition="Control.HasFocus(873)">$LOCALIZE[31771]</value>
+		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>
 		<value condition="ControlGroup(9000).HasFocus(9020)">$LOCALIZE[31056]</value>
 		<value condition="ControlGroup(9000).HasFocus(9021)">$LOCALIZE[31057]</value>
 		<value condition="ControlGroup(9000).HasFocus(9022)">$LOCALIZE[31065]</value>
@@ -2267,6 +2403,10 @@
 		<value condition="ControlGroup(9000).HasFocus(9033)">$LOCALIZE[31184]</value>
 		<value condition="ControlGroup(9000).HasFocus(9034) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
 		<value condition="ControlGroup(9000).HasFocus(9034)">$LOCALIZE[31185]</value>
+		<value condition="ControlGroup(9000).HasFocus(9035) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
+		<value condition="ControlGroup(9000).HasFocus(9035)">$LOCALIZE[31254]</value>
+		<value condition="ControlGroup(9000).HasFocus(9036) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
+		<value condition="ControlGroup(9000).HasFocus(9036)">$LOCALIZE[31255]</value>
 	</variable>
 	<variable name="LumenPosterName">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.settings),general)">$LOCALIZE[31900]</value>

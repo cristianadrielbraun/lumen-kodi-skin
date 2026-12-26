@@ -127,6 +127,9 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'versions': lambda p: _m('files').choose(p),  # which of your files of a title plays
 	'extras': lambda p: _m('files').extras(p),
 	'dl_season': lambda p: _m('downloads').season(p),
+	'follow': lambda p: _m('follow').choose(p),  # a show's Auto-download
+	'follow_list': lambda p: _m('follow').shows(p),  # Lumen settings > Downloads > Automatic
+	'space': lambda p: _m('space').review(p) and None,
 	'subs': lambda p: _m('subs').run(p, PROFILE),
 	'subs_retry': _subs_retry,
 	'stream_subs': lambda p: _m('streamsubs').auto(p),
@@ -142,8 +145,9 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'subs_look': lambda p: _m('sublang').pick_look(),  # Sources > Show if files have subtitles in
 	'audio_look': lambda p: _m('sublang').pick_audio(),  # Sources > Show if files have audio in
 	'povpatch': lambda p: _m('povpatch').apply(),
-	'pov': lambda p: _m('povhost').play(p),  # a title played through POV's search; both only as plugin calls (povhost.py)
+	'pov': lambda p: _m('povhost').play(p),  # a title played through POV's search; these three only as plugin calls (povhost.py)
 	'pov_relink': lambda p: _m('povhost').relink(p),
+	'pov_fetch': lambda p: _m('fetch').fetch(p),
 	'corners': lambda p: _m('corners').pick(),  # Appearance: Corners, and per section
 	'corners_custom': lambda p: _m('corners').toggle_custom(),
 	'corners_section': lambda p: _m('corners').pick_section(p.get('section')),

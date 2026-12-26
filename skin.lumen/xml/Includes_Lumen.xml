@@ -1443,6 +1443,10 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.inlist))">✓  $LOCALIZE[31816]</value>
 		<value>+  $LOCALIZE[31817]</value>
 	</variable>
+	<variable name="L_ShowAutoLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.auto))">✓  $LOCALIZE[31250]</value>
+		<value>+  $LOCALIZE[31250]</value>
+	</variable>
 	<variable name="L_MovieWatchedLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.watched))">$LOCALIZE[31818]</value>
 		<value>$LOCALIZE[31819]</value>
@@ -1733,17 +1737,34 @@
 	<variable name="L_DlItemsPath">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)">$VAR[L_Call]action=dl_items&amp;group=$INFO[Container(1160).ListItem.Property(group)]&amp;r=$INFO[Window(Home).Property(lumen.dl.rev)]&amp;p=$INFO[Window(Home).Property(lumen.dl.page_rev)]</value>
 	</variable>
-	<include name="L_DownloadsBody">
-		<!-- Header: what is happening now (+ live bar), disk space -->
+	<!-- What is happening now, and the disk: as wide as the buttons beside them leave room for -->
+	<expression name="L_DownloadsBothButtons">String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true) + !String.IsEmpty(Window(Home).Property(lumen.lib.done))</expression>
+	<include name="L_DownloadsLines">
 		<control type="label">
 			<left>80</left>
 			<top>236</top>
-			<width>1300</width>
+			<width>$PARAM[width]</width>
 			<height>36</height>
 			<font>L_Meta</font>
 			<textcolor>E6FFFFFF</textcolor>
 			<label>$INFO[Window(Home).Property(lumen.dl.page.now)]</label>
+			<visible>$PARAM[shown]</visible>
 		</control>
+		<control type="label">
+			<left>80</left>
+			<top>298</top>
+			<width>$PARAM[width]</width>
+			<height>32</height>
+			<font>L_Small</font>
+			<textcolor>99FFFFFF</textcolor>
+			<label>$INFO[Window(Home).Property(lumen.dl.page.disk)]</label>
+			<visible>$PARAM[shown]</visible>
+		</control>
+	</include>
+	<include name="L_DownloadsBody">
+		<!-- Header: what is happening now (+ live bar), disk space -->
+		<include content="L_DownloadsLines"><param name="width" value="1300" /><param name="shown" value="![$EXP[L_DownloadsBothButtons]]" /></include>
+		<include content="L_DownloadsLines"><param name="width" value="1040" /><param name="shown" value="$EXP[L_DownloadsBothButtons]" /></include>
 		<control type="image">
 			<left>80</left>
 			<top>280</top>
@@ -1751,15 +1772,6 @@
 			<height>10</height>
 			<texture>lumen/prog/$INFO[Window(Home).Property(lumen.dl.active_step)].png</texture>
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.active_id))</visible>
-		</control>
-		<control type="label">
-			<left>80</left>
-			<top>298</top>
-			<width>1300</width>
-			<height>32</height>
-			<font>L_Small</font>
-			<textcolor>99FFFFFF</textcolor>
-			<label>$INFO[Window(Home).Property(lumen.dl.page.disk)]</label>
 		</control>
 
 		<!-- Pause / resume every download: one button, so that the cursor stays on it when it turns into the other.
@@ -1771,6 +1783,7 @@
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<align>right</align>
+			<itemgap>16</itemgap>
 			<onup>1403</onup>
 			<ondown>1160</ondown>
 			<onleft>1403</onleft>
@@ -1788,6 +1801,21 @@
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)</visible>
 				<onclick>$VAR[L_Run]action=dl_pause)</onclick>
+			</control>
+			<!-- Free up space: which downloads to delete (plugin.video.lumen lumen/space.py) -->
+			<control type="button" id="1164">
+				<width>auto</width>
+				<height>64</height>
+				<label>$LOCALIZE[31264]</label>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.done))</visible>
+				<onclick>$VAR[L_Run]action=space)</onclick>
 			</control>
 		</control>
 
@@ -1819,8 +1847,8 @@
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onright>1162</onright>
 			<onback>SetFocus(1403)</onback>
-			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
-			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1403</onup>
+			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true) | !String.IsEmpty(Window(Home).Property(lumen.lib.done))">1165</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true) + String.IsEmpty(Window(Home).Property(lumen.lib.done))">1403</onup>
 			<onclick>$VAR[L_Run]action=dl_group_menu&amp;group=$INFO[Container(1160).ListItem.Property(group)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>
 			<content>$VAR[L_DlGroupsPath]</content>
@@ -1961,8 +1989,8 @@
 			<pagecontrol>1169</pagecontrol>
 			<ondown>noop</ondown>  <!-- the last item stays put instead of wrapping to the top -->
 			<onleft>1160</onleft>
-			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
-			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1403</onup>
+			<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true) | !String.IsEmpty(Window(Home).Property(lumen.lib.done))">1165</onup>
+			<onup condition="!String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true) + String.IsEmpty(Window(Home).Property(lumen.lib.done))">1403</onup>
 			<onback>1160</onback>
 			<onclick>$VAR[L_Run]action=dl_menu&amp;id=$INFO[Container(1162).ListItem.Property(id)])</onclick>
 			<include content="L_Scroll"><param name="time" value="250" /></include>

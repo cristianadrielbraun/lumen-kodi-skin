@@ -18,6 +18,21 @@ PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
 # Every text on the page is a skin string (skin.lumen/language/*/strings.po), looked up by its English text here so
 # the table below stays readable. A new text needs an id in en_gb, es_mx and es_es.
 STRINGS = {
+    # downloads by themselves, and room for them (plugin.video.lumen lumen/follow.py, fetch.py, space.py)
+    'Automatic': 31252,
+    'Space': 31253,
+    "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu.": 31254,
+    "What to do when the disk fills up. Only downloads are ever deleted, never your own library's files.": 31255,
+    'Shows': 31256,
+    "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them.": 31257,
+    'Quality': 31258,
+    'The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken.': 31259,
+    'Largest file': 31262,
+    'The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later.': 31263,
+    'Free up space': 31264,
+    'A list of your downloads, with those you watched already ticked. Nothing is deleted before you say so.': 31265,
+    'When space is needed': 31266,
+    'None yet': 31267,
     'Movies': 31800, 'TV Shows': 31801,
     # the tabs, and what each is for
     'Basics': 31171, 'Metadata': 31749, 'Advanced': 31894, 'Rows': 31901, 'Surprise': 31902, 'Screen': 31172, 'Corners': 31726, 'Sources': 31751,
@@ -38,7 +53,7 @@ STRINGS = {
     'When an episode ends: the card that offers the next one, and where that one comes from.': 31181,
     'Your language, and the sites Lumen searches.': 31182,
     'The size, the colour and the place of the text. The picture above shows it.': 31183,
-    'The folders, what comes with a download, and when it is deleted.': 31184,
+    'The folders, and what comes with a download.': 31184,
     'How many at once, at what speed, and at what hours.': 31185,
     'Downloads are off. The switch is in What and where.': 31212,
     'Hide episode spoilers': 31891,
@@ -65,7 +80,7 @@ STRINGS = {
     'Notify when a download finishes': 31768,
     'A short message when a download is ready. During a video it waits until playback stops.': 31769,
     'Delete watched downloads': 31770,
-    'Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them.': 31771,
+    'Downloads you watched are deleted from the disk this long after watching them, subtitles included. When space is needed: only when an automatic download has no room, those watched longest ago first, and no more than it needs. Never: they stay until you delete them.': 31771,
     'Never': 31772,
     'After 1 day': 31773,
     'After a week': 31774,
@@ -472,7 +487,7 @@ TABS = [
   (853, 'action', 'Reset the subtitle look', "Kodi's defaults for size, colour, bold, background, outline and position.",
      dict(onclick=PLUGIN % 'subs_style&amp;row=reset')),
  ]),
- ('downloads', 'What and where', 'The folders, what comes with a download, and when it is deleted.', [
+ ('downloads', 'What and where', 'The folders, and what comes with a download.', [
   (841, 'action_toggle', 'Enable downloads', 'Off hides your downloads and every download option. Files already downloaded stay.',
      dict(onclick=PLUGIN % 'toggle_downloads', selected='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (866, 'action', 'Download folder', 'Where new downloads go: a folder on this device. Downloads already done stay where they are.',
@@ -484,12 +499,6 @@ TABS = [
      dict(name='lumen_subs_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
   (872, 'toggle', 'Notify when a download finishes', 'A short message when a download is ready. During a video it waits until playback stops.',
      dict(name='lumen_dl_notify_off', invert=True, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (873, 'cycle', 'Delete watched downloads', 'Downloads you watched are deleted from the disk this long after watching them, subtitles included. Never: they stay until you delete them.',
-     dict(name='lumen_dl_autodelete', values=['0', '1', '7', '30'], default='0',
-          fmt=lambda v: loc({'0': 'Never', '1': 'After 1 day', '7': 'After a week', '30': 'After a month'}[v]), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
-  (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
-     dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
-          enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
  ]),
  ('downloads', 'When and how fast', 'How many at once, at what speed, and at what hours.', [
   (868, 'cycle', 'Downloads at the same time', 'How many downloads run together. One finishes each title sooner; more use the connection better when a site is slow.',
@@ -502,6 +511,25 @@ TABS = [
   (871, 'cycle', 'Download hours', 'Downloads only run between these hours; the rest wait in the queue. Mostly for a CoreELEC box or a device that keeps Kodi running: elsewhere Kodi has to be open then. Any time: whenever something is queued.',
      dict(name='lumen_dl_hours', values=['any', '22-07', '00-08', '01-07', '02-06'], default='any',
           fmt=lambda v: loc('Any time') if v == 'any' else '%s:00 – %s:00' % tuple(v.split('-')), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+ ]),
+ ('downloads', 'Automatic', "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu.", [
+  (882, 'action', 'Shows', "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them.",
+     dict(onclick=PLUGIN % 'follow_list', label2=[('!String.IsEmpty(Window(Home).Property(lumen.follow.count))', '$INFO[Window(Home).Property(lumen.follow.count)]'),
+                                                  ('String.IsEmpty(Window(Home).Property(lumen.follow.count))', loc('None yet'))], enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (883, 'cycle', 'Quality', 'The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken.',
+     dict(name='lumen_auto_quality', values=['1080p', '720p', '4K'], default='1080p', fmt=lambda v: v, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (884, 'cycle', 'Largest file', 'The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later.',
+     dict(name='lumen_auto_size', values=['4', '8', '15', '0', '1', '2'], default='4', fmt=lambda v: loc('No limit') if v == '0' else '%s GB' % v, enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+ ]),
+ ('downloads', 'Space', "What to do when the disk fills up. Only downloads are ever deleted, never your own library's files.", [
+  (885, 'action', 'Free up space', 'A list of your downloads, with those you watched already ticked. Nothing is deleted before you say so.',
+     dict(onclick=PLUGIN % 'space', label2='$INFO[Window(Home).Property(lumen.dl.free)]', enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (873, 'cycle', 'Delete watched downloads', 'Downloads you watched are deleted from the disk this long after watching them, subtitles included. When space is needed: only when an automatic download has no room, those watched longest ago first, and no more than it needs. Never: they stay until you delete them.',
+     dict(name='lumen_dl_autodelete', values=['0', 'space', '1', '7', '30'], default='0',
+          fmt=lambda v: loc({'0': 'Never', 'space': 'When space is needed', '1': 'After 1 day', '7': 'After a week', '30': 'After a month'}[v]), enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
+  (844, 'cycle', 'Keep free space', 'New downloads are refused if they would leave less than this free on the disk.',
+     dict(name='lumen_keep_free', values=['5', '10', '20', '50'], default='10', fmt=lambda v: '%s GB' % v,
+          enable='!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))')),
  ]),
 ]
 
@@ -564,8 +592,8 @@ assert KEYS == sorted(KEYS, key=KEYS.index), "a poster's tabs are together"
 assert 10 <= LUMEN_PILLS % 100 and LUMEN_PILLS % 100 + len(TABS) <= 100, 'lumen_return_cat is two digits'
 here = lambda n: 'ControlGroup(9000).HasFocus(%d)' % (LUMEN_PILLS + n)  # the group keeps its last button while the rows have the focus
 LOOKS = [tab[1] for tab in TABS].index('How they look')
-# while downloads are off every row of this tab is greyed out (the switch is in the other one): OK on it would leave the focus nowhere
-GREYED, DOWNLOADS_OFF = 'When and how fast', 'String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
+# while downloads are off every row of these tabs is greyed out (the switch is in the first one): OK on them would leave the focus nowhere
+GREYED, DOWNLOADS_OFF = ('When and how fast', 'Automatic', 'Space'), 'String.IsEmpty(Window(Home).Property(lumen.dl.enabled))'
 LOOK = 'String.IsEmpty(Window(Home).Property(lumen.subst.argb))'  # the add-on hasn't said how subtitles look yet
 
 
@@ -617,7 +645,7 @@ ROWS_LIT = 'ControlGroup(10000).HasFocus()', reached
 L[AT_UNLOAD:AT_UNLOAD] = [line for e in light_left(9000, IN_TABS, wide=True, rows=ROWS_LIT) for line in e.lines(1)]
 BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, row=0, *[
     tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)), E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)),
-        E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name == GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
+        E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name in GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
     for n, (key, name, _, _) in enumerate(TABS)]))
 put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
@@ -764,7 +792,7 @@ var.append('\t<variable name="LumenSettingHelp">')
 for iid, h in helps:
     var.append('\t\t<value condition="Control.HasFocus(%d)">%s</value>' % (iid, h))
 for n, (key, name, about, _) in enumerate(TABS):  # on the tabs: what this one is for
-    if name == GREYED:
+    if name in GREYED:
         var.append('\t\t<value condition="%s + %s">%s</value>' % (here(n), DOWNLOADS_OFF, loc('Downloads are off. The switch is in What and where.')))
     var.append('\t\t<value condition="%s">%s</value>' % (here(n), loc(about)))
 var.append('\t</variable>')

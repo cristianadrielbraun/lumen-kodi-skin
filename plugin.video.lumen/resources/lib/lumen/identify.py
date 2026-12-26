@@ -642,7 +642,7 @@ def _go_through(f):
 
 def manage(params):
 	"""action=mine_manage."""
-	from lumen import browse, library, refresh
+	from lumen import browse, downloads, library, refresh, space
 	do = params.get('do')
 	if do in ('scan', 'add'):
 		return (scan if do == 'scan' else add_folder)()
@@ -667,6 +667,8 @@ def manage(params):
 			                                         t('Moved, renamed or deleted'), 'DefaultVideoDeleted.png')))
 		if before:
 			choices.append(('again', _row(t('What you identified or left out'), t('%d files. Choose one to change it') % before, 'DefaultFile.png')))
+		if downloads.enabled() and any(job['status'] == 'done' for job in downloads.index().values()):
+			choices.append(('space', _row(t('Free up space'), t('%s free. Which downloads to delete') % downloads.gb(downloads.free_space()), 'DefaultHardDisk.png')))
 		at = dialog.select(t('Your library'), [row for _, row in choices], useDetails=True)
 		if at < 0:
 			break
@@ -677,6 +679,9 @@ def manage(params):
 		if what == 'missing':
 			if browse.missing({}):
 				break
+			continue
+		if what == 'space':
+			space.review()
 			continue
 		if _go_through(f) if what == 'identify' else folders.review() if what == 'gone' else _again():
 			library.adopt()

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.30.1" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.31.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,8 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.30.1: When a source can't be played, Lumen goes on with the next one every time; it could happen that it went back to the page instead. Back while a source is being opened now really cancels it: before, the video came anyway. Sources open a little sooner, as Kodi no longer asks the server first what kind of file it is. And a file of yours that you start right after leaving another one plays, where it could stay on the title's picture.
+		<news>0.31.0: Automatic downloads. Choose Auto-download on a show's page or in its card's menu: Lumen then downloads its new episodes as they air, or keeps the next one, three or five you haven't watched on the device, and brings another as you watch. It looks for a source by itself, in the quality and up to the size you set, looks inside it first, and tries again later when there is none yet. Kodi has to be open for it. And Free up space lists your downloads, those you watched ticked already, and deletes what you leave ticked after asking once; a download that doesn't fit offers it. Lumen settings, Downloads, has two new tabs for all this. Your own library's files are never deleted.
+0.30.1: When a source can't be played, Lumen goes on with the next one every time; it could happen that it went back to the page instead. Back while a source is being opened now really cancels it: before, the video came anyway. Sources open a little sooner, as Kodi no longer asks the server first what kind of file it is. And a file of yours that you start right after leaving another one plays, where it could stay on the title's picture.
 0.30.0: For skin 0.40.0: Lumen's start picture is only put in place while its switch is on.
 0.29.0: For skin 0.39.0: puts Lumen's start picture where Kodi looks for one, and takes it away again when you choose another skin. A picture of your own there is left alone.
 0.28.0: For skin 0.38.0: where you stopped is kept as you leave the video, not once Kodi has closed it, so that the page shows it as it opens and Play goes on from there at once. A video left within seconds of a jump in it keeps that place too.

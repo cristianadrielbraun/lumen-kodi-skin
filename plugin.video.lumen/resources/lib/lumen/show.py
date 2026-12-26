@@ -311,9 +311,9 @@ def next_up(profile, tmdb_id, data=None):
 
 def seasons(profile, tmdb_id):
 	"""The show page's seasons, and the episode its Play offers when POV plays it (season, episode), else None. Also sets
-	lumen.show.next_label / next_path / next_own (Play), seasons, have, air_head / air_text, inlist, season (the one selected) and season_btn
+	lumen.show.next_label / next_path / next_own (Play), seasons, have, air_head / air_text, inlist, auto, season (the one selected) and season_btn
 	on the Home window; the scores as soon as they are in."""
-	from lumen import browse, library, mylist, scores
+	from lumen import browse, follow, library, mylist, scores
 	arriving = scores.start(profile, 'tv', tmdb_id)
 	coming = _continue_entry(profile, tmdb_id) or _row_entry(profile, tmdb_id)  # an old record will do if it has the season of the episode to continue with
 	data = show_data(profile, tmdb_id, lambda data, at: OLD if not coming or any(
@@ -325,7 +325,7 @@ def seasons(profile, tmdb_id):
 	watched = up['watched'] if up else _history(tmdb_id)[0]
 	head, text = airing(data)
 	values = {'seasons': t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered), 'air_head': head, 'air_text': text,
-	          'inlist': '1' if mylist.contains('tv', tmdb_id) else '', 'have': browse.yours_of(tmdb_id, data), **library.late('tv', tmdb_id)}
+	          'inlist': '1' if mylist.contains('tv', tmdb_id) else '', 'auto': '1' if follow.on(tmdb_id) else '', 'have': browse.yours_of(tmdb_id, data), **library.late('tv', tmdb_id)}
 	if up:
 		values.update(next_label=up['label'], next_path=up['path'], next_own=up['own'])
 
