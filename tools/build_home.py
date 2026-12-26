@@ -28,6 +28,7 @@ TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png la
 # Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
 SURPRISE = 1710
 PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
+LOWER = 98  # how much further down its title, facts and plot are: under its Movies / TV Shows tabs, which a tall logo came to touch at 90
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
@@ -415,9 +416,9 @@ def build():
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeWords'))
-	w('\t\t<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
+	w('\t\t<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
 	w('\t\t<control type="group">')
-	w('\t\t\t<animation effect="slide" end="0,90" time="%d" condition="%s">Conditional</animation>' % (INSTANT, escape(PAGE % 'surprise')))
+	w('\t\t\t<animation effect="slide" end="0,%d" time="%d" condition="%s">Conditional</animation>' % (LOWER, INSTANT, escape(PAGE % 'surprise')))
 	w('\t\t\t' + inc('L_BackHero'))
 	hero_text = lambda of, more, on: '<include content="L_HeroText"%s>%s</include>' % (on, ''.join(
 		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')] + more))
@@ -427,7 +428,7 @@ def build():
 		on = '!' + LITE + (' + ' + library.SHELVES if page == 'library' else '')  # the other two looks of the Library tab have none
 		w('\t\t<control type="group">' + layer(page, 0))
 		if page == 'surprise':
-			w('\t\t\t<top>90</top>')
+			w('\t\t\t<top>%d</top>' % LOWER)
 		rolls = '<include content="L_TabRolls" condition="!%s">%s</include>' % (LITE, param('delay', '0')) if page == 'surprise' else ''
 		w('\t\t\t<control type="group">%s%s%s</control>' % (rolls, inc('L_BackHero'), hero_text(page + '_', [param('ids', str(HERO_IDS[page]))], ' condition="%s"' % escape(on))))
 		w('\t\t</control>')

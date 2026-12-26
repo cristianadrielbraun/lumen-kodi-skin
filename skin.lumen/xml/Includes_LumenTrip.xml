@@ -5280,14 +5280,14 @@
 					</animation>
 					<control type="image">
 						<left>40</left>
-						<top>140</top>
+						<top>126</top>
 						<width>496</width>
 						<height>72</height>
 						<texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture>
 					</control>
 					<control type="image">
 						<left>44</left>
-						<top>144</top>
+						<top>130</top>
 						<width>244</width>
 						<height>64</height>
 						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
@@ -5295,7 +5295,7 @@
 					</control>
 					<control type="image">
 						<left>288</left>
-						<top>144</top>
+						<top>130</top>
 						<width>244</width>
 						<height>64</height>
 						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
@@ -5303,7 +5303,7 @@
 					</control>
 					<control type="label">
 						<left>44</left>
-						<top>144</top>
+						<top>130</top>
 						<width>244</width>
 						<height>64</height>
 						<label>$LOCALIZE[31800]</label>
@@ -5314,7 +5314,7 @@
 					</control>
 					<control type="label">
 						<left>288</left>
-						<top>144</top>
+						<top>130</top>
 						<width>244</width>
 						<height>64</height>
 						<label>$LOCALIZE[31801]</label>
@@ -5330,7 +5330,7 @@
 					</animation>
 					<control type="label">
 						<left>40</left>
-						<top>572</top>
+						<top>578</top>
 						<width>1600</width>
 						<height>40</height>
 						<font>L_Meta</font>
@@ -5341,7 +5341,7 @@
 					</control>
 					<control type="grouplist">
 						<left>40</left>
-						<top>626</top>
+						<top>632</top>
 						<width>1700</width>
 						<height>64</height>
 						<orientation>horizontal</orientation>
@@ -5644,7 +5644,7 @@
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$PARAM[where] + !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise)">
-						<effect type="slide" start="0,90" end="0,0" time="360" tween="cubic" easing="in" />
+						<effect type="slide" start="0,98" end="0,0" time="360" tween="cubic" easing="in" />
 					</animation>
 					<control type="label">
 						<left>40</left>
@@ -6537,7 +6537,7 @@
 				</control>
 				<control type="group">
 					<left>40</left>
-					<top>626</top>
+					<top>632</top>
 					<visible>Control.HasFocus(1702)</visible>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
@@ -6546,7 +6546,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1180)">
-							<effect type="slide" start="0,0" end="0,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="0,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -6566,34 +6566,34 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c0)">
-							<effect type="slide" start="0,0" end="0,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="0,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c1)">
-							<effect type="slide" start="0,0" end="176,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="176,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c2)">
-							<effect type="slide" start="0,0" end="352,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="352,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c3)">
-							<effect type="slide" start="0,0" end="528,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="528,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c4)">
-							<effect type="slide" start="0,0" end="704,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="704,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c5)">
-							<effect type="slide" start="0,0" end="880,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="880,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c6)">
-							<effect type="slide" start="0,0" end="1056,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1056,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c7)">
-							<effect type="slide" start="0,0" end="1232,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1232,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c8)">
-							<effect type="slide" start="0,0" end="1408,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1408,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),c9)">
-							<effect type="slide" start="0,0" end="1584,114" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1584,108" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -6625,13 +6625,13 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1188)">
-							<effect type="slide" start="0,0" end="480,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="480,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1183)">
-							<effect type="slide" start="0,0" end="680,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="680,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1185)">
-							<effect type="slide" start="0,0" end="480,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="480,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -6651,10 +6651,10 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1187)">
-							<effect type="slide" start="0,0" end="220,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="220,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1186)">
-							<effect type="slide" start="0,0" end="720,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="720,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -6674,25 +6674,25 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m0)">
-							<effect type="slide" start="0,0" end="-5.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="-5.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m1)">
-							<effect type="slide" start="0,0" end="242.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="242.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m2)">
-							<effect type="slide" start="0,0" end="490.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="490.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m3)">
-							<effect type="slide" start="0,0" end="738.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="738.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m4)">
-							<effect type="slide" start="0,0" end="986.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="986.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m5)">
-							<effect type="slide" start="0,0" end="1234.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1234.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),m6)">
-							<effect type="slide" start="0,0" end="1482.5,-430" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1482.5,-436" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -6724,7 +6724,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1182)">
-							<effect type="slide" start="0,0" end="190,-38" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="190,-44" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -8372,7 +8372,7 @@
 					<visible>![String.IsEqual(Window(Home).Property(lumen.trip.from),e0) | String.IsEqual(Window(Home).Property(lumen.trip.from),e1) | String.IsEqual(Window(Home).Property(lumen.trip.from),e2) | String.IsEqual(Window(Home).Property(lumen.trip.from),e3)]</visible>
 					<control type="group">
 						<animation type="Conditional" condition="$PARAM[where] + !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise)">
-							<effect type="slide" start="0,90" end="0,0" time="360" tween="cubic" easing="in" />
+							<effect type="slide" start="0,98" end="0,0" time="360" tween="cubic" easing="in" />
 						</animation>
 						<control type="label">
 							<left>40</left>
@@ -8438,7 +8438,7 @@
 					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),e0) | String.IsEqual(Window(Home).Property(lumen.trip.from),e1) | String.IsEqual(Window(Home).Property(lumen.trip.from),e2) | String.IsEqual(Window(Home).Property(lumen.trip.from),e3)]</visible>
 					<control type="group">
 						<animation type="Conditional" condition="$PARAM[where] + !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise)">
-							<effect type="slide" start="0,90" end="0,0" time="360" tween="cubic" easing="in" />
+							<effect type="slide" start="0,98" end="0,0" time="360" tween="cubic" easing="in" />
 						</animation>
 						<control type="label">
 							<left>40</left>
@@ -9189,7 +9189,7 @@
 				</control>
 				<control type="group">
 					<left>40</left>
-					<top>626</top>
+					<top>632</top>
 					<visible>Control.HasFocus(1702)</visible>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
@@ -9198,7 +9198,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1160)">
-							<effect type="slide" start="0,0" end="0,-116" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="0,-122" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -9218,7 +9218,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1158)">
-							<effect type="slide" start="0,0" end="380,-116" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="380,-122" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -9238,52 +9238,52 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1400)">
-							<effect type="slide" start="0,0" end="0,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="0,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1402)">
-							<effect type="slide" start="0,0" end="0,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="0,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1403)">
-							<effect type="slide" start="0,0" end="211,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="211,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1405)">
-							<effect type="slide" start="0,0" end="211,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="211,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1406)">
-							<effect type="slide" start="0,0" end="422,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="422,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1408)">
-							<effect type="slide" start="0,0" end="422,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="422,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1409)">
-							<effect type="slide" start="0,0" end="633,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="633,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1411)">
-							<effect type="slide" start="0,0" end="633,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="633,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1412)">
-							<effect type="slide" start="0,0" end="844,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="844,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1414)">
-							<effect type="slide" start="0,0" end="844,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="844,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1415)">
-							<effect type="slide" start="0,0" end="1055,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1055,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1417)">
-							<effect type="slide" start="0,0" end="1055,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1055,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1418)">
-							<effect type="slide" start="0,0" end="1266,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1266,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1420)">
-							<effect type="slide" start="0,0" end="1266,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1266,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1421)">
-							<effect type="slide" start="0,0" end="1477,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1477,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),season) + String.IsEqual(Window(Home).Property(lumen.show.season_btn),1423)">
-							<effect type="slide" start="0,0" end="1477,-2" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1477,-8" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -9303,7 +9303,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1161)">
-							<effect type="slide" start="0,0" end="280,-116" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="280,-122" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -9323,16 +9323,16 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)">
-							<effect type="slide" start="0,0" end="-8,99.52" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="-8,93.52" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">
-							<effect type="slide" start="0,0" end="420,99.52" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="420,93.52" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)">
-							<effect type="slide" start="0,0" end="848,99.52" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="848,93.52" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)">
-							<effect type="slide" start="0,0" end="1276,99.52" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1276,93.52" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -10614,7 +10614,7 @@
 				</control>
 				<control type="group">
 					<left>40</left>
-					<top>626</top>
+					<top>632</top>
 					<visible>Control.HasFocus(1702)</visible>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1173)]</visible>
@@ -10623,7 +10623,7 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),1173)">
-							<effect type="slide" start="0,0" end="320,-126" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="320,-132" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -10643,25 +10643,25 @@
 							<effect type="fade" start="0" end="100" time="80" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p0)">
-							<effect type="slide" start="0,0" end="-5.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="-5.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p1)">
-							<effect type="slide" start="0,0" end="242.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="242.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p2)">
-							<effect type="slide" start="0,0" end="490.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="490.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p3)">
-							<effect type="slide" start="0,0" end="738.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="738.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p4)">
-							<effect type="slide" start="0,0" end="986.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="986.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p5)">
-							<effect type="slide" start="0,0" end="1234.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1234.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + String.IsEqual(Window(Home).Property(lumen.trip.from),p6)">
-							<effect type="slide" start="0,0" end="1482.5,30" time="360" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="1482.5,24" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="image">
 							<left>0</left>
@@ -13381,7 +13381,7 @@
 	</include>
 	<include name="L_BackHero">
 		<animation type="Conditional" condition="$EXP[L_TripClosing] + !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise)">
-			<effect type="slide" start="0,0" end="0,-90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,-98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripRolls]">
 			<effect type="fade" start="100" end="100" time="461" />
@@ -15481,7 +15481,7 @@
 	</include>
 	<include name="L_MvLogo">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,40" time="360" tween="cubic" easing="in" />
@@ -15499,7 +15499,7 @@
 	</include>
 	<include name="L_MvName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,40" time="360" tween="cubic" easing="in" />
@@ -15516,7 +15516,7 @@
 	</include>
 	<include name="L_MvMeta">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
 			<effect type="fade" start="100" end="0" time="160" delay="221" />
@@ -15532,7 +15532,7 @@
 	</include>
 	<include name="L_MvPlot">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
 			<effect type="fade" start="100" end="0" time="160" delay="221" />
@@ -15683,7 +15683,7 @@
 			<control type="group">
 				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-					<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 				</animation>
 				<control type="label">
 					<left>40</left>
@@ -15830,7 +15830,7 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
-						<effect type="slide" start="0,0" end="0,38" time="300" tween="sine" easing="inout" delay="80" />
+						<effect type="slide" start="0,0" end="0,44" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />
 					</animation>
 				</control>
@@ -15839,7 +15839,7 @@
 	</include>
 	<include name="L_ShLogo">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,0" time="360" tween="cubic" easing="in" />
@@ -15852,7 +15852,7 @@
 	</include>
 	<include name="L_ShName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,0" time="360" tween="cubic" easing="in" />
@@ -15864,7 +15864,7 @@
 	</include>
 	<include name="L_ShMeta">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
 			<effect type="fade" start="100" end="0" time="160" delay="221" />
@@ -15874,7 +15874,7 @@
 	</include>
 	<include name="L_ShPlot">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-			<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
 			<effect type="fade" start="100" end="0" time="160" delay="221" />
@@ -16011,7 +16011,7 @@
 			<control type="group">
 				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
-					<effect type="slide" start="0,0" end="0,90" time="360" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 				</animation>
 				<control type="label">
 					<left>40</left>
@@ -16158,7 +16158,7 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
-						<effect type="slide" start="0,0" end="0,116" time="300" tween="sine" easing="inout" delay="80" />
+						<effect type="slide" start="0,0" end="0,122" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />
 					</animation>
 				</control>

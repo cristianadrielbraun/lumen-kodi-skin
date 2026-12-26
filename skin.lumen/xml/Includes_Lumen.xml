@@ -1072,7 +1072,7 @@
 	<include name="L_SurpriseBody">  <!-- L_Picks...: back from an info page (tools/build_info_moves.py); L_Tab_surprise: from tab to tab (tools/build_home.py) -->
 		<control type="group">
 			<left>40</left>
-			<top>140</top>
+			<top>126</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksTabsBack</include>
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
 			<!-- one light for both tabs, as in the Library tab (tools/build_library_tab.py tabs) -->
@@ -1175,7 +1175,7 @@
 		<!-- why this one -->
 		<control type="label">
 			<left>40</left>
-			<top>572</top>
+			<top>578</top>
 			<width>1600</width>
 			<height>40</height>
 			<font>L_Meta</font>
@@ -1198,7 +1198,7 @@
 		</control>
 		<control type="grouplist" id="1700">
 			<left>40</left>
-			<top>626</top>
+			<top>632</top>
 			<width>1700</width>
 			<height>64</height>
 			<orientation>horizontal</orientation>

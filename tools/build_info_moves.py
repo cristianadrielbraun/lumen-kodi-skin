@@ -242,7 +242,7 @@ def of_card(e, told, place):
 
 BODY, OPEN_TOP, PICKS_TOP = surprise()
 OPEN, AGAIN = 1702, 1703  # its buttons
-LOWER = 90  # its title, facts and plot
+LOWER = home.LOWER  # its title, facts and plot
 
 
 def variable(name):
@@ -448,11 +448,11 @@ def heading(y, text, *more):
 
 def surprise_tabs():
 	"""Its Movies and TV Shows, as they look with the focus elsewhere."""
-	bar, light, *tabs = next(c for c in BODY if c.findtext('top') == '140').findall('control')
-	x, tv = 40, light.find("include/param[@name='at']").get('value')
-	pill = lambda left, on: image(left, 144, 244, 64, 'lumen/pill.png', 'FF4A4A52', '32', on)
-	return [image(x, 140, 496, 72, 'lumen/pill.png', '14FFFFFF', '32'), pill(x + 4, '!' + tv), pill(x + 248, tv), *[
-		control('label', *box(x + int(tab.findtext('left')), 144, 244, 64), *[E(tag, words.findtext(tag)) for tag in ('label', 'font', 'align', 'aligny', 'textcolor')]) for tab in tabs for words in tab.findall('control')[1:2]]]
+	bar, light, *tabs = BODY.find('control').findall('control')
+	x, y, tv = 40, int(BODY.find('control').findtext('top')), light.find("include/param[@name='at']").get('value')
+	pill = lambda left, on: image(left, y + 4, 244, 64, 'lumen/pill.png', 'FF4A4A52', '32', on)
+	return [image(x, y, 496, 72, 'lumen/pill.png', '14FFFFFF', '32'), pill(x + 4, '!' + tv), pill(x + 248, tv), *[
+		control('label', *box(x + int(tab.findtext('left')), y + 4, 244, 64), *[E(tag, words.findtext(tag)) for tag in ('label', 'font', 'align', 'aligny', 'textcolor')]) for tab in tabs for words in tab.findall('control')[1:2]]]
 
 
 def surprise_buttons():

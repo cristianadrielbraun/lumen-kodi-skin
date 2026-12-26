@@ -69,9 +69,9 @@
 		</control>
 		</control>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeWords</include>
-		<!-- its logo, facts and plot; on the Surprise page 90 px lower, below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->
+		<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->
 		<control type="group">
-			<animation effect="slide" end="0,90" time="1" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise)">Conditional</animation>
+			<animation effect="slide" end="0,98" time="1" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise)">Conditional</animation>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include>
 			<include content="L_HeroText" condition="Skin.HasSetting(lumen_lite)"><param name="logo" value="$VAR[L_Hero_logo]" /><param name="name" value="$VAR[L_Hero_name]" /><param name="translated" value="$VAR[L_Hero_translated]" /><param name="meta" value="$VAR[L_Hero_meta]" /><param name="plot" value="$VAR[L_Hero_plot]" /><param name="scrolled" value="$VAR[L_Hero_scrolled]" /><param name="rest" value="$EXP[L_HomeRest]" /><param name="home" value="true" /></include>
 		</control>
@@ -82,7 +82,7 @@
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include><include content="L_HeroText" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),shelves)"><param name="logo" value="$VAR[L_Hero_library_logo]" /><param name="name" value="$VAR[L_Hero_library_name]" /><param name="translated" value="$VAR[L_Hero_library_translated]" /><param name="meta" value="$VAR[L_Hero_library_meta]" /><param name="plot" value="$VAR[L_Hero_library_plot]" /><param name="scrolled" value="$VAR[L_Hero_library_scrolled]" /><param name="rest" value="$EXP[L_HomeRest]" /><param name="home" value="true" /><param name="ids" value="893" /></include></control>
 		</control>
 		<control type="group"><visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
-			<top>90</top>
+			<top>98</top>
 			<control type="group"><include content="L_TabRolls" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="0" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include><include content="L_HeroText" condition="!Skin.HasSetting(lumen_lite)"><param name="logo" value="$VAR[L_Hero_surprise_logo]" /><param name="name" value="$VAR[L_Hero_surprise_name]" /><param name="translated" value="$VAR[L_Hero_surprise_translated]" /><param name="meta" value="$VAR[L_Hero_surprise_meta]" /><param name="plot" value="$VAR[L_Hero_surprise_plot]" /><param name="scrolled" value="$VAR[L_Hero_surprise_scrolled]" /><param name="rest" value="$EXP[L_HomeRest]" /><param name="home" value="true" /><param name="ids" value="892" /></include></control>
 		</control>
 		<control type="group"><visible>String.IsEqual(Window(Home).Property(lumen.page),movies)</visible><include content="L_Tab_movies" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
