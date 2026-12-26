@@ -256,6 +256,17 @@ def on_rows(rows):
 	return ' | '.join('Control.HasFocus(%d)' % r['id'] for r in rows) or 'false'
 
 
+def start_picture():
+	"""The picture Kodi started with (Startup.xml, tools/make_splash.py) lies over Home until a first row has its cards, then fades. lumen.splash is only
+	there as Kodi starts, not in Lite, and for three seconds at most (Timers.xml lumen_splash). The keys go to Home all the while."""
+	cards = ' | '.join('Integer.IsGreater(Container(%d).NumItems,0)' % row for row in (1101, 1102, 1103, 1201, 1202, 1203))
+	return ['\t\t<control type="image">  <!-- the start picture, until there are cards -->',
+	        '\t\t\t<width>1920</width><height>1080</height><texture>lumen/splash.jpg</texture>',
+	        '\t\t\t<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![%s]</visible>' % cards,
+	        '\t\t\t<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>',
+	        '\t\t</control>']
+
+
 def gap_condition(rows, i, left=GAP):
 	"""The row above row i has no cards, so row i takes its place: that one is near the focus (or one of the first ALWAYS)."""
 	above = '!' + has_cards(rows[i - 1])
@@ -360,6 +371,7 @@ def build():
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
 	w('\t<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>')
+	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')
@@ -479,6 +491,7 @@ def build():
 	w('\t\t' + inc('L_Sunk'))
 	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft') + inc('L_SomeoneLeft'))
 	w('\t\t</control>')
+	x.extend(start_picture())
 	w('\t</controls>')
 	w('</window>')
 	return '\n'.join(x) + '\n'

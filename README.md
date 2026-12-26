@@ -135,6 +135,7 @@ Several skin files are generated. Edit the generator, then run it:
 | The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |
 | Music, pictures, live TV and games (`MyMusicNav.xml`, `MyPVR*.xml`, `MusicOSD.xml`...) and `Includes_LumenLibrary.xml` | `tools/build_library.py` |
 | `media/lumen/*.png`, the marks in the corners of the cards among them, the Soft and Square corner themes (`media/Soft.xbt`, `media/Square.xbt`) and Kodi's Default*.png icons (`media/Textures.xbt`) | `tools/make_textures.py` |
+| `media/lumen/splash.jpg`, the picture Kodi starts with (Lumen Companion puts it in Kodi's own media folder, `lumen/splash.py`) | `tools/make_splash.py` |
 | `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
 
 The first line of each generated file names its generator. `tools/estuary_check.py` checks that nothing in the skin

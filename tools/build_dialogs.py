@@ -1216,9 +1216,11 @@ def pointer_window():
 
 def startup_window():
 	"""Startup.xml (WINDOW_STARTUP_ANIM): shown while Kodi starts; it opens the start window (System.StartupWindow,
-	Home for Lumen, whose Start on setting picks Movies or TV Shows)."""
-	return E('window', E('onload', 'ReplaceWindow($INFO[System.StartupWindow])'),
-	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page')))
+	Home for Lumen, whose Start on setting picks Movies or TV Shows). It has the picture Kodi began with (tools/make_splash.py), and
+	lumen.splash keeps that over the start window until its first cards are there (build_home.py start_picture); in Lite it goes at once."""
+	return E('window', E('onload', 'SetProperty(lumen.splash,1,home)', condition='!' + LITE),
+	         E('onload', 'ReplaceWindow($INFO[System.StartupWindow])'),
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/splash.jpg')))
 
 
 if __name__ == '__main__':

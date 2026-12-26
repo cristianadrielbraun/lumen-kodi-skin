@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer())
 
 
 def focus_timers():
@@ -258,6 +258,16 @@ def stopping_timer():
 	          E('stop', 'String.IsEmpty(%s)' % of),
 	          E('onstart', 'PlayerControl(Stop)', condition='!Window.IsActive(fullscreenvideo) + Player.HasVideo + [Player.Paused | String.IsEqual(Player.FilenameAndPath,%s)]' % of),
 	          E('onstart', 'ClearProperty(lumen.stopping,home)'))]
+
+
+def splash_timer():
+	"""The start picture over Home (build_home.py start_picture) goes after three seconds, whether or not there are cards: without the internet, or lists, there may be none."""
+	of = 'Window(Home).Property(lumen.splash)'
+	return [Comment("The start picture doesn't wait for Home's cards for ever"),
+	        E('timer', E('name', 'lumen_splash'), E('description', 'Counts the seconds the start picture has been over Home'),
+	          E('start', '!String.IsEmpty(%s) + !Window.IsActive(startup)' % of, reset='true'),
+	          E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_splash),3)' % of),
+	          E('onstop', 'ClearProperty(lumen.splash,home)'))]
 
 
 def curtain_timer():

@@ -488,6 +488,11 @@ class Service(xbmc.Monitor):
 				lane.offer()
 			except Exception as e:
 				refresh.log('long press keymap: %s' % e, xbmc.LOGWARNING)
+			try:  # the picture Kodi starts with: Lumen's while it is the skin (lumen/splash.py)
+				from lumen import splash
+				splash.sync(refresh.log)
+			except Exception as e:
+				refresh.log('start picture: %s' % e, xbmc.LOGWARNING)
 			config._gui.clear()
 			font = config.gui_font()
 			if self.font not in (None, font):

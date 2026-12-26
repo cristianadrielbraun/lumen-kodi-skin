@@ -168,4 +168,12 @@
 		<onstart condition="!Window.IsActive(fullscreenvideo) + Player.HasVideo + [Player.Paused | String.IsEqual(Player.FilenameAndPath,Window(Home).Property(lumen.stopping))]">PlayerControl(Stop)</onstart>
 		<onstart>ClearProperty(lumen.stopping,home)</onstart>
 	</timer>
+	<!-- The start picture doesn't wait for Home's cards for ever -->
+	<timer>
+		<name>lumen_splash</name>
+		<description>Counts the seconds the start picture has been over Home</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.splash)) + !Window.IsActive(startup)</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.splash)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_splash),3)</stop>
+		<onstop>ClearProperty(lumen.splash,home)</onstop>
+	</timer>
 </timers>

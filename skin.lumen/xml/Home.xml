@@ -11,6 +11,7 @@
 	<onload>SetProperty(lumen.started,1,home)</onload>
 	<onload>ClearProperty(lumen.nav,home)</onload>
 	<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="Window.Next(settings)">SetProperty(lumen.settings.opens,1,home)</onunload>
@@ -990,6 +991,11 @@
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_Sunk</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_SomeoneLeft</include>
+		</control>
+		<control type="image">  <!-- the start picture, until there are cards -->
+			<width>1920</width><height>1080</height><texture>lumen/splash.jpg</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![Integer.IsGreater(Container(1101).NumItems,0) | Integer.IsGreater(Container(1102).NumItems,0) | Integer.IsGreater(Container(1103).NumItems,0) | Integer.IsGreater(Container(1201).NumItems,0) | Integer.IsGreater(Container(1202).NumItems,0) | Integer.IsGreater(Container(1203).NumItems,0)]</visible>
+			<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>
 		</control>
 	</controls>
 </window>
