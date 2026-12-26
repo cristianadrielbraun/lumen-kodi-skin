@@ -47,7 +47,8 @@
 	<expression name="L_TripBelow1222">[Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221)] + Container(9900).ListItemAbsolute(43).Property(path)</expression>
 	<expression name="L_TripBelow1223">[Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222)] + Container(9900).ListItemAbsolute(45).Property(path)</expression>
 	<expression name="L_TripBelow1224">[Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223)] + Container(9900).ListItemAbsolute(47).Property(path)</expression>
-	<expression name="L_TripBelow1302">[Control.HasFocus(1301)]</expression>
+	<expression name="L_TripBelow1301">[Control.HasFocus(1303)]</expression>
+	<expression name="L_TripBelow1302">[Control.HasFocus(1303) | Control.HasFocus(1301)]</expression>
 	<expression name="L_TripBelow1502">[Control.HasFocus(1501)] + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]</expression>
 	<expression name="L_TripBelow1503">[Control.HasFocus(1501) | Control.HasFocus(1502)] + !String.IsEmpty(Window(Home).Property(lumen.lib.unwatched))</expression>
 	<expression name="L_TripBelow1504">[Control.HasFocus(1501) | Control.HasFocus(1502) | Control.HasFocus(1503)] + !String.IsEmpty(Window(Home).Property(lumen.lib.movies))</expression>
@@ -104,6 +105,7 @@
 		<value condition="Control.HasFocus(1222)">$INFO[Container(9900).ListItemAbsolute(43).Label]</value>
 		<value condition="Control.HasFocus(1223)">$INFO[Container(9900).ListItemAbsolute(45).Label]</value>
 		<value condition="Control.HasFocus(1224)">$INFO[Container(9900).ListItemAbsolute(47).Label]</value>
+		<value condition="Control.HasFocus(1303)">$LOCALIZE[31244]</value>
 		<value condition="Control.HasFocus(1301)">$LOCALIZE[31800]</value>
 		<value condition="Control.HasFocus(1302)">$LOCALIZE[31801]</value>
 		<value condition="Control.HasFocus(1501)">$LOCALIZE[31804]</value>
@@ -162,6 +164,7 @@
 		<value condition="$EXP[L_TripBelow1222]">$INFO[Container(9900).ListItemAbsolute(43).Label]</value>
 		<value condition="$EXP[L_TripBelow1223]">$INFO[Container(9900).ListItemAbsolute(45).Label]</value>
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(9900).ListItemAbsolute(47).Label]</value>
+		<value condition="$EXP[L_TripBelow1301]">$LOCALIZE[31800]</value>
 		<value condition="$EXP[L_TripBelow1302]">$LOCALIZE[31801]</value>
 		<value condition="$EXP[L_TripBelow1502]">$LOCALIZE[31224]</value>
 		<value condition="$EXP[L_TripBelow1503]">$LOCALIZE[31223]</value>
@@ -226,6 +229,7 @@
 		<value condition="$EXP[L_TripBelow1506]">$INFO[Container(1506).Position]</value>
 	</variable>
 	<variable name="L_TripNextIs">
+		<value condition="$EXP[L_TripBelow1301]">buttons</value>
 		<value condition="$EXP[L_TripBelow1302]">buttons</value>
 		<value condition="$EXP[L_TripBelow1506]">jobs</value>
 		<value condition="$EXP[L_TripBelow1507]">buttons</value>
@@ -1391,11 +1395,11 @@
 	<expression name="L_TripPlace6">[$EXP[L_TripInPlace] + [$EXP[L_MvAt1] + Container(1191).Position(6) | $EXP[L_MvAt2] + Container(1193).Position(6) | $EXP[L_MvAt3] + Container(1195).Position(6)] | !$EXP[L_TripInPlace] + Integer.IsGreaterOrEqual(Window(Home).Property(lumen.nav.pos),6)]</expression>
 	<expression name="L_TripComes">[[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Skin.String(lumen_library_view),shelves)] + ![Control.HasFocus(1501) | Control.HasFocus(1506)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]] | [Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Skin.String(lumen_library_view),shelves)] + ![Control.HasFocus(1501) | Control.HasFocus(1506)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]] | $EXP[L_TripElse] | [Window.Previous(1153) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !Window.IsActive(1153) + [$EXP[L_OnRow] | $EXP[L_TripOnWall]]]]</expression>
 	<expression name="L_TripLogo">[Container.ListItem.Property(clearlogo) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + Container(1710).ListItem.Property(clearlogo)]</expression>
-	<expression name="L_TripOnWide">[Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1301) | Control.HasFocus(1302) | [Control.HasFocus(1501) | Control.HasFocus(1506)] | Control.HasFocus(1710)]</expression>
+	<expression name="L_TripOnWide">[Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302) | [Control.HasFocus(1501) | Control.HasFocus(1506)] | Control.HasFocus(1710)]</expression>
 	<expression name="L_TripLeaves">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)]</expression>
 	<expression name="L_TripPicks">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + String.IsEqual(Window(Home).Property(lumen.page),surprise)</expression>
 	<expression name="L_TripPoster">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [Control.HasFocus(1102) | Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | Control.HasFocus(1202) | Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | Control.HasFocus(1502) | Control.HasFocus(1503) | Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508)]</expression>
-	<expression name="L_TripWide">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1301) | Control.HasFocus(1302)]</expression>
+	<expression name="L_TripWide">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)]</expression>
 	<include name="L_HomeArt00">
 		<control type="group">
 			<visible>$EXP[L_TripFolds]</visible>
@@ -5327,6 +5331,19 @@
 							<width>auto</width>
 							<height>64</height>
 							<label>$LOCALIZE[31814]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+						</control>
+						<control type="button">
+							<visible>$EXP[L_SurpriseHave]</visible>
+							<width>auto</width>
+							<height>64</height>
+							<label>$VAR[L_SurpriseFrom]</label>
 							<font>L_MenuFocus</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<focusedcolor>FFFFFFFF</focusedcolor>

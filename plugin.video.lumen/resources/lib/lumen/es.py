@@ -275,6 +275,7 @@ ES = {
 
 	# ---- surprise.py: why a title was picked ------------------------------------------------------------------------
 	'On My List': 'En Mi lista',
+	'In your library since %s': 'En tu biblioteca desde el %s',
 	'In %s, %s and %d more of your lists': 'En %s, %s y %d listas tuyas más',
 	'In %s and %s': 'En %s y %s',
 	'From %s': 'De %s',

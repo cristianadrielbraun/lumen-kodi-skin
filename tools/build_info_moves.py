@@ -459,7 +459,8 @@ def surprise_tabs():
 def surprise_buttons():
 	out = []
 	for b in next(c for c in BODY if c.get('id') == '1700').findall('control'):
-		out.append(control('button', E('width', 'auto'), E('height', 64), E('label', b.findtext('label')), E('font', 'L_MenuFocus'), E('textcolor', 'FFFFFFFF'), E('focusedcolor', 'FFFFFFFF'), E('textoffsetx', 40), E('aligny', 'center'),
+		shown = b.findtext('visible')
+		out.append(control('button', vis(None if shown == '$EXP[L_SurprisePicked]' else shown), E('width', 'auto'), E('height', 64), E('label', b.findtext('label')), E('font', 'L_MenuFocus'), E('textcolor', 'FFFFFFFF'), E('focusedcolor', 'FFFFFFFF'), E('textoffsetx', 40), E('aligny', 'center'),
 			*[E(texture, 'lumen/pill.png', border='32', colordiffuse=b.find('texturenofocus').get('colordiffuse')) for texture in ('texturefocus', 'texturenofocus')]))
 	return control('grouplist', *box(40, OPEN_TOP, 1700, 64), E('orientation', 'horizontal'), E('itemgap', 20), *out)
 

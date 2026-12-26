@@ -746,6 +746,30 @@ msgctxt "#31243"
 msgid "Missing episodes"
 msgstr "Episodios que faltan"
 
+#: /xml/Includes_Lumen.xml
+#. Search page, the row of what the user has
+msgctxt "#31244"
+msgid "In Your Library"
+msgstr "En tu biblioteca"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page, a button that is on or off: picks from what the user has
+msgctxt "#31245"
+msgid "From your library"
+msgstr "De tu biblioteca"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page row, with From your library on
+msgctxt "#31260"
+msgid "Picks from your library"
+msgstr "Elegidos de tu biblioteca"
+
+#: /xml/Includes_Lumen.xml
+#. Surprise page, with From your library on
+msgctxt "#31261"
+msgid "Nothing left to pick from your library: you have watched it all."
+msgstr "No queda nada por elegir en tu biblioteca: ya viste todo."
+
 msgctxt "#31800"
 msgid "Movies"
 msgstr "Películas"

@@ -5,6 +5,7 @@
 import importlib
 import json
 import os
+import threading
 import time
 from urllib.parse import quote_plus
 
@@ -35,6 +36,8 @@ def _save_history(queries):
 def prompt():
 	"""The skin's search field: pick a recent search or type a new one, publish it as Home properties. Recent searches are kept
 	newest first, without duplicates (case-insensitive)."""
+	from lumen import find
+	threading.Thread(target=find.names, name='lumen-names', daemon=True).start()  # while you type
 	home = xbmcgui.Window(10000)
 	dialog = xbmcgui.Dialog()
 	history = _history()
@@ -56,6 +59,7 @@ def prompt():
 	if not query:
 		return
 	_save_history([query] + [q for q in history if q.lower() != query.lower()])
+	home.setProperty('lumen.query.mine', '1' if find.look(query) else '')  # first: whether the row of what you have is there
 	home.setProperty('lumen.query_raw', query)
 	home.setProperty('lumen.query', quote_plus(query))
 	home.setProperty('lumen.page', 'search')

@@ -32,15 +32,15 @@ from lumen import paths
 from lumen.lang import t
 
 FILE = os.path.join(paths.PROFILE, 'library.db')
-TABLES = ('movie (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, added TEXT, seen INTEGER, percent REAL, poster TEXT, fanart TEXT)',
-          'show (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, poster TEXT, fanart TEXT)',
+TABLES = ('movie (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, added TEXT, seen INTEGER, percent REAL, poster TEXT, fanart TEXT, original TEXT)',
+          'show (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, poster TEXT, fanart TEXT, original TEXT)',
           'episode (id INTEGER PRIMARY KEY, show INTEGER, season INTEGER, number INTEGER, added TEXT, seen INTEGER, percent REAL)',
           'found (ids TEXT PRIMARY KEY, tmdb TEXT)',  # the TMDb id of a title that came with IMDb's or TVDB's only
           'state (name TEXT PRIMARY KEY, value TEXT)',
           # what TMDb says that the Library tab goes by (browse.py): a movie's collection; how many episodes of a show have aired
           'fact (media TEXT, tmdb TEXT, collection INTEGER, aired TEXT, PRIMARY KEY (media, tmdb))',
           'saga (id INTEGER PRIMARY KEY, lang TEXT, name TEXT, plot TEXT, poster TEXT, fanart TEXT, parts TEXT, at INTEGER)')  # the collections
-LAYOUT = 3  # of these tables; 1: without the pictures; 2: without fact and saga
+LAYOUT = 4  # of these tables; 1: without the pictures; 2: without fact and saga; 3: without the original titles
 PAGE = 1000  # titles asked of Kodi at once
 WHOLE = 24 * 3600  # seconds after which the index is made anew, whatever Kodi said meanwhile
 SETTLE = 3  # seconds Keeper waits for more news: a scan, or a mark of a whole season, brings many
@@ -105,7 +105,7 @@ def _pictures(art):
 
 def _movie(m):
 	return (m['movieid'], _known(m.get('uniqueid')), m.get('title') or m.get('label') or '', m.get('year') or 0, m.get('dateadded') or '',
-	        int(bool(m.get('playcount'))), _halfway(m.get('resume')), *_pictures(m.get('art')))
+	        int(bool(m.get('playcount'))), _halfway(m.get('resume')), *_pictures(m.get('art')), m.get('originaltitle') or '')
 
 
 def _episode(e):
@@ -114,12 +114,12 @@ def _episode(e):
 
 
 def _show(s):
-	return s['tvshowid'], _known(s.get('uniqueid')), s.get('title') or s.get('label') or '', s.get('year') or 0, *_pictures(s.get('art'))
+	return s['tvshowid'], _known(s.get('uniqueid')), s.get('title') or s.get('label') or '', s.get('year') or 0, *_pictures(s.get('art')), s.get('originaltitle') or ''
 
 
-OF_MOVIE = ('title', 'year', 'uniqueid', 'dateadded', 'playcount', 'resume', 'file', 'art')
+OF_MOVIE = ('title', 'originaltitle', 'year', 'uniqueid', 'dateadded', 'playcount', 'resume', 'file', 'art')
 OF_EPISODE = ('tvshowid', 'season', 'episode', 'dateadded', 'playcount', 'resume', 'file')
-OF_SHOW = ('title', 'year', 'uniqueid', 'art')
+OF_SHOW = ('title', 'originaltitle', 'year', 'uniqueid', 'art')
 
 
 def _known(ids):
@@ -143,9 +143,9 @@ def _run(work):
 			con.execute('PRAGMA synchronous=OFF')  # Kodi has it all: after a power cut it is made anew
 			layout = con.execute('PRAGMA user_version').fetchone()[0]
 			if layout < LAYOUT:
-				if layout == 1:
+				if layout:
 					for table in ('movie', 'show'):
-						for column in ('poster', 'fanart'):
+						for column in (('poster', 'fanart') if layout == 1 else ()) + ('original',):
 							con.execute("ALTER TABLE %s ADD COLUMN %s TEXT DEFAULT ''" % (table, column))
 					con.execute("DELETE FROM state WHERE name = 'count'")  # Keeper.check makes it anew, with them
 				for table in TABLES:
@@ -254,9 +254,9 @@ def _take_in(con):
 		con.execute('DELETE FROM %s WHERE id < 0' % table)
 	for _, one in identify.own():
 		if one['media'] == 'movie':
-			con.execute('INSERT INTO movie VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?)', (-one['id'], one['tmdb'], one['title'], one['year'], one['added'], '', ''))
+			con.execute('INSERT INTO movie VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?)', (-one['id'], one['tmdb'], one['title'], one['year'], one['added'], '', '', ''))
 		else:
-			con.execute('INSERT OR REPLACE INTO show VALUES (?, ?, ?, ?, ?, ?)', (-int(one['tmdb']), one['tmdb'], one['title'], one['year'], '', ''))
+			con.execute('INSERT OR REPLACE INTO show VALUES (?, ?, ?, ?, ?, ?, ?)', (-int(one['tmdb']), one['tmdb'], one['title'], one['year'], '', '', ''))
 			con.execute('INSERT INTO episode VALUES (?, ?, ?, ?, ?, 0, 0)', (-one['id'], -int(one['tmdb']), one['season'], one['episode'], one['added']))
 
 
@@ -508,6 +508,18 @@ def known(media):
 		titles[tmdb] = Title(media, tmdb, title, year, number, 0, poster, fanart, max(before.added, last) if before else last,
 		                     done and (not before or before.done))
 	return titles
+
+
+def originals():
+	"""{(media, tmdb): the original title} of the library's movies and shows, where Kodi has one."""
+	return {(media, tmdb): original for media, table in (('movie', 'movie'), ('tv', 'show')) for tmdb, original in _read(
+		"SELECT tmdb, original FROM %s WHERE original != '' AND tmdb GLOB '[0-9]*'" % table)}
+
+
+def begun(media):
+	"""{tmdb} of the library's movies that Kodi has as watched, or of its shows with an episode that it has so."""
+	return {tmdb for tmdb, in _read("SELECT tmdb FROM movie WHERE seen AND tmdb GLOB '[0-9]*'" if media == 'movie' else
+	                                "SELECT DISTINCT tmdb FROM episode JOIN show ON show.id = episode.show WHERE seen AND tmdb GLOB '[0-9]*'")}
 
 
 def _pick(media, mode):

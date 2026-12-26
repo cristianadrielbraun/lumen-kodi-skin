@@ -62,6 +62,18 @@ def titles(media):
 	return list(have.values())
 
 
+def shown(titles):
+	"""Titles as they are stored in a row, with what is known of them; TMDb is only asked about some that have no picture otherwise."""
+	from lumen import refresh
+	f = refresh.fetcher()
+	items = library.items(f, titles, 0)
+	missing = [title for title, item in zip(titles, items) if title.id <= 0 and not item['art'].get('poster')][:SOME]  # Kodi has none of those
+	if missing:
+		fetched = dict(zip(missing, library.items(f, missing, SOME)))
+		items = [fetched.get(title, item) for title, item in zip(titles, items)]
+	return items
+
+
 def page(params):
 	"""action=mine: [Card]."""
 	from lumen import refresh
@@ -78,14 +90,8 @@ def page(params):
 	if row:
 		from lumen.sources import LIST_LIMIT
 		limit = config.row_limit() or LIST_LIMIT
-	f = refresh.fetcher()
 	there = found[:limit + 1] if limit and not named else found
-	bare = {(title.media, title.tmdb) for title in there if title.id <= 0}  # Kodi has no picture of them
-	items = library.items(f, there, 0)
-	missing = [title for title, item in zip(there, items) if (title.media, title.tmdb) in bare and not item['art'].get('poster')][:SOME]
-	if missing:
-		fetched = dict(zip(missing, library.items(f, missing, SOME)))
-		items = [fetched.get(title, item) for title, item in zip(there, items)]
+	items = shown(there)
 	if wall:
 		every = [browse.facts(title, item['meta'], title.media == 'tv' and short_of.get(title.tmdb)) for title, item in zip(there, items)]
 		browse.remember(wall, every)

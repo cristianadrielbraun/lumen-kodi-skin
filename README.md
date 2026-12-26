@@ -73,6 +73,8 @@ What you have in Kodi's library plays from your disk. On a film's, a show's or a
 - **Filter:** only what you haven't watched, a genre, a decade, a rating on TMDb or a length, and any of them together. For shows, also those with missing episodes. The filter stays until Kodi closes.
 - **Collections:** the movies you have that belong together, when they are two or more. A collection opens with all its movies that have come out; yours have the drive.
 - **Missing episodes:** those of your shows that have aired and aren't in Kodi's library or among Lumen's downloads. They are in the Manage button and in a show's menu. Choose an episode to open its page, or download what is missing of a season. Shows whose files are numbered in another way than TMDb's are left out.
+- **Search:** what you have comes first, films and shows together, in a row above what TMDb finds. A part of the name is enough, without accents or punctuation, and it works without internet. The row is only there when something of yours matches.
+- **Surprise:** From your library, beside Roll again, makes the dice pick only from what you have and haven't watched. It stays so until you press it again.
 - **The drive on a card:** you have that film or episode in Kodi's library.
 - **Rows for the home page:** New in Your Library, Not Watched in Your Library and Your Library, for films and for shows. Add them from Manage rows > Add a list > Your library. They need no MDBList account.
 - **Watched marks:** what you mark in Lumen is marked in Kodi's library too. Not Watched in Your Library also leaves out what Kodi has as watched.

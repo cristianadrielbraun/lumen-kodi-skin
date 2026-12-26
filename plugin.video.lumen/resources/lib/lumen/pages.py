@@ -83,6 +83,9 @@ def _page(action, params):
 	if action in ('mine', 'mine_jobs'):  # Home's Library tab
 		from lumen import mine
 		return Page(mine.page(params) if action == 'mine' else mine.jobs(params), content if 'media' in params else 'videos')
+	if action == 'mine_find':  # what you have, on the search page
+		from lumen import find
+		return Page(find.page(params), 'videos')
 	if action == 'similar':  # the card menu's More like this
 		return Page(_titles(similar_list(PROFILE, media, params['tmdb_id'])), content)
 	if action == 'search':
@@ -92,8 +95,8 @@ def _page(action, params):
 		return Page(_titles(refresh.fetcher().search(media, params['query'])), content)
 	if action == 'surprise':
 		from lumen import surprise
-		look = cards.Look()
-		return Page([cards.of(title, look, why=why) for title, why in surprise.pick(media, params.get('roll') or '')], content)
+		look, own = cards.Look(), bool(params.get('own'))
+		return Page([cards.of(title, look, mine=own, why=why) for title, why in surprise.pick(media, params.get('roll') or '', own=own)], content)
 	if action in ('dl_groups', 'dl_items'):
 		from lumen import downloads
 		return Page(downloads.page_groups() if action == 'dl_groups' else downloads.page_items(params.get('group') or ''))

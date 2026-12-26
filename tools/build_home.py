@@ -63,7 +63,12 @@ KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (rowfiles.py): takes the cards off a list
-SEARCH_PATH = '$VAR[L_Call]action=search&media=%s&query=$INFO[Window(Home).Property(lumen.query)]'
+SEARCH_PATH = '$VAR[L_Call]action=%s&query=$INFO[Window(Home).Property(lumen.query)]'
+# v: the library changed, or was marked
+SEARCHES = ('mine', 'mine_find$INFO[Window(Home).Property(lumen.lib.rev),&v=,]'), ('movie', 'search&media=movie'), ('tv', 'search&media=tv')
+# The search page's row of what you have (lumen/find.py): there when the search field found some of it, and drawn once its cards are this search's
+FOUND = '!String.IsEmpty(Window(Home).Property(lumen.query.mine))'
+FOUND_CARDS = 'String.IsEqual(Container(1303).ListItem.Property(asked),Window(Home).Property(lumen.query_raw))'
 
 
 LIBRARY_ROWS = [{'id': id, 'include': name, 'needs': needs} for id, name, _, needs, path in library.ROWS if path]  # the last one has buttons, no cards
@@ -85,8 +90,9 @@ def pages():
 		         'title': '$INFO[%s]' % slot(conf_page, n, 'Label'),
 		         'path': '$VAR[L_Slot_%s_%d]' % (conf_page, n)} for n in range(1, SLOTS + 1)]
 		out.append({'page': page, 'group': base, 'tab': tab, 'rows': rows})
-	# Search rows stay visible: "No results" shows in an empty one.
+	# Search rows stay visible: "No results" shows in an empty one. But not the first, which most searches don't have.
 	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [
+		{'id': 1303, 'include': 'L_LandscapeRow', 'title': '$LOCALIZE[31244]', 'path': '$VAR[L_Search_mine]', 'shown': FOUND, 'far': '!' + FOUND_CARDS},
 		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true'},
 		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true'},
 	]})
@@ -119,7 +125,7 @@ def hero_cards(ps):
 	"""[(condition, list)]: the list whose card the hero shows, the first condition that holds. The focused row
 	(Container.ListItem: the card of the list with the focus, so one entry does for all); on the Surprise page the pick; with
 	the focus in the top bar the page's featured row (a Top 10 auto-scrolls, so the hero goes through it), and on the search
-	page the first of its two with results."""
+	page the first of its rows with results."""
 	out = [('$EXP[L_OnRow]', '')]
 	out.append((PICKED, str(SURPRISE)))
 	for p in ps:
@@ -128,8 +134,8 @@ def hero_cards(ps):
 		if 'n' in rows[0]:
 			out += [('%s + %s' % (top, featured(r)), str(r['id'])) for r in rows]
 		else:
-			out.append(('%s + %s' % (top, has_items(rows[0]['id'])), str(rows[0]['id'])))
-			out.append(('%s + !%s' % (top, has_items(rows[0]['id'])), str(rows[1]['id'])))
+			out += [(' + '.join([top] + ([r['shown'], FOUND_CARDS] if 'shown' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
+			out.append((top, str(rows[-1]['id'])))
 	top = '%s + %s + %s' % (MENU, PAGE % 'library', library.SHELVES)
 	return out + [('%s + %s + %s' % (top, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
 
@@ -185,7 +191,7 @@ def shown_condition(rows, i):
 	"""Row i is shown, if it has cards, once the focus is near, or anywhere below: a row above the focus keeps its place on
 	the page. (A hidden list doesn't load, so this must not depend on what the list holds.)"""
 	if 'n' not in rows[i]:
-		return 'true'
+		return rows[i].get('shown', 'true')
 	return has_cards(rows[i]) + ('' if i < ALWAYS else ' + ' + near_condition(rows, i, len(rows)))
 
 
@@ -343,7 +349,7 @@ def build():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'),
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'),
 			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
@@ -650,9 +656,9 @@ def slot_vars():
 	for p in pages():
 		if p['page'] in ('movies', 'tv'):
 			out.extend(slot_var(p, i) for i in range(len(p['rows'])))
-	for media in ('movie', 'tv'):  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
-		out.append(variable('L_Search_' + media, (
-			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % media), (None, EMPTY_DIR))))
+	for name, action in SEARCHES:  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
+		out.append(variable('L_Search_' + name, (
+			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % action), (None, EMPTY_DIR))))
 	out.extend(hero_vars(pages()))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'

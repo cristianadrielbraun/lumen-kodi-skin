@@ -1025,13 +1025,27 @@
 	     with Open / Roll again, then a row of alternatives (lumen/surprise.py). Row 1710 holds the pick first;
 	     the hero and the "why" line follow whichever card is selected. Each media keeps its own roll
 	     (lumen.rnd.movie / lumen.rnd.tv, set when the tab is first opened and by Roll again). -->
+	<!-- its button From your library (lumen_surprise_own) goes for the kind of titles that shows, while you have some of it -->
+	<expression name="L_SurpriseHave">[String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies))]</expression>
+	<expression name="L_SurpriseOwn">Skin.HasSetting(lumen_surprise_own) + $EXP[L_SurpriseHave]</expression>
+	<variable name="L_SurpriseFrom">
+		<value condition="Skin.HasSetting(lumen_surprise_own)">✓  $LOCALIZE[31245]</value>
+		<value>$LOCALIZE[31245]</value>
+	</variable>
+	<variable name="L_SurpriseNothing">
+		<value condition="$EXP[L_SurpriseOwn]">$LOCALIZE[31261]</value>
+		<value>$LOCALIZE[31812]</value>
+	</variable>
 	<variable name="L_SurprisePath">  <!-- no roll: the tab was not opened yet -->
 		<value condition="String.IsEmpty(Window(Home).Property(lumen.rnd.movie))" />
+		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + $EXP[L_SurpriseOwn]">$VAR[L_Call]action=surprise&amp;media=tv&amp;own=1&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">$VAR[L_Call]action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
+		<value condition="$EXP[L_SurpriseOwn]">$VAR[L_Call]action=surprise&amp;media=movie&amp;own=1&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
 		<value>$VAR[L_Call]action=surprise&amp;media=movie&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
 	</variable>
 	<expression name="L_SurpriseNone">Integer.IsEqual(Container(1710).NumItems,0) + !Container(1710).IsUpdating</expression>
 	<variable name="L_SurpriseRow">  <!-- the title alone goes: Kodi doesn't look at the path of a hidden list, so a hidden row would stay empty -->
+		<value condition="!$EXP[L_SurpriseNone] + $EXP[L_SurpriseOwn]">$LOCALIZE[31260]</value>
 		<value condition="!$EXP[L_SurpriseNone]">$LOCALIZE[31815]</value>
 	</variable>
 	<expression name="L_SurprisePicked">Container(1710).ListItem.Property(tmdb_id)</expression>
@@ -1134,7 +1148,7 @@
 			<height>40</height>
 			<font>L_Meta</font>
 			<textcolor>99FFFFFF</textcolor>
-			<label>$LOCALIZE[31812]</label>
+			<label>$VAR[L_SurpriseNothing]</label>
 			<visible>$EXP[L_SurpriseNone]</visible>
 			<animation effect="fade" start="0" end="100" delay="150" time="1">Visible</animation>  <!-- the list hasn't begun to load on the page's first frame -->
 		</control>
@@ -1148,8 +1162,9 @@
 			<onup condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">1722</onup>
 			<onup condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">1721</onup>
 			<ondown>1710</ondown>
-			<visible>$EXP[L_SurprisePicked]</visible>
+			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseHave]</visible>
 			<control type="button" id="1702">
+				<visible>$EXP[L_SurprisePicked]</visible>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_PicksOpenBack</include>
 				<label>$LOCALIZE[31813]</label>
 				<width>auto</width>
@@ -1165,6 +1180,7 @@
 				<include content="L_RowClick"><param name="id" value="1710" /><param name="open" value="true" /></include>
 			</control>
 			<control type="button" id="1703">
+				<visible>$EXP[L_SurprisePicked]</visible>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_PicksWhyBack</include>
 				<label>$LOCALIZE[31814]</label>
 				<width>auto</width>
@@ -1179,6 +1195,22 @@
 				<onback>SetFocus(9005)</onback>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onclick>
 				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.movie,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+			</control>
+			<control type="button" id="1704">  <!-- picks from what you have, or from Home's rows (lumen/surprise.py own) -->
+				<visible>$EXP[L_SurpriseHave]</visible>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_PicksWhyBack</include>
+				<label>$VAR[L_SurpriseFrom]</label>
+				<width>auto</width>
+				<height>64</height>
+				<font>L_MenuFocus</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<focusedcolor>FF141418</focusedcolor>
+				<textoffsetx>40</textoffsetx>
+				<aligny>center</aligny>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<onback>SetFocus(9005)</onback>
+				<onclick>Skin.ToggleSetting(lumen_surprise_own)</onclick>
 			</control>
 		</control>
 		<control type="group">
