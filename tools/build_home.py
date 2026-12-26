@@ -276,6 +276,7 @@ def build():
 	# to a film's or a show's page and back (tools/build_info_moves.py)
 	w('\t<onload>ClearProperty(lumen.info.opens,home)</onload>')
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
+	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + !%s' % (LITE, library.SHELVES)), name)  # of the Library tab's two looks with walls
 	w('\t' + inc('L_HomeLeaves'))
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
 	w('\t' + inc('L_HomeOpens'))
@@ -286,7 +287,7 @@ def build():
 	w('\t\t<control type="group">' + moves('L_HomePicture'))
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
-	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack'))
+	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack') + wall_inc('L_WallPictureBack'))
 	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible></control>' % escape(PAGE % 'search'))
 	w('\t\t</control>')
@@ -376,7 +377,7 @@ def build():
 	for name, shown in (('L_GlidePosters', posters), ('L_GlideWide', wide)):
 		w('\t\t<include content="%s">%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown)))
 	w('\t\t</control>')
-	w('\t\t' + inc('L_CardsBack') + inc('L_RollBack'))
+	w('\t\t' + inc('L_CardsBack') + inc('L_RollBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
 
 	x.extend(lite_snap(top_bar(moves)))

@@ -25,6 +25,8 @@
 	     moment it closes, as it was. A page that is off loads no lists either: when plugin.video.lumen changed something on it
 	     (lumen/nav.py peek) the timer lumen_peek (Timers.xml) has it work for 2 seconds, unseen, so nothing changes after Back -->
 	<expression name="L_OverEpisode">Window.IsActive(script-lumen-sources.xml) | Window.IsActive(progress_media.xml) | Window.IsActive(movieinformation) | Window.IsActive(musicinformation)</expression>
+	<!-- The show page's cursor is on an episode, or will be a moment later (Timers.xml), as an episode's page that a person's led back to closes -->
+	<expression name="L_OnEpisode">[Control.HasFocus(1152) | !String.IsEmpty(Window(Home).Property(lumen.show.focus_index)) + String.IsEqual(Window(Home).Property(lumen.trip.way),back)]</expression>
 	<expression name="L_OverPage">Window.IsActive(1155) | $EXP[L_OverEpisode]</expression>
 	<include name="L_Covered">
 		<definition>

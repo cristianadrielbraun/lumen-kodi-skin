@@ -23,7 +23,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<!-- Show details (while not browsing episodes) -->
 		<control type="group">
 			<left>40</left>
-			<visible>!$EXP[L_TripOnEpisode]</visible>
+			<visible>!$EXP[L_OnEpisode]</visible>
 			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<!-- Translated title below (original titles on): under the logo, which gets 40 px less height -->
 			<control type="image">
@@ -42,6 +42,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShName</include>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
 			</control>
 			<control type="image">
@@ -60,6 +61,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<aligny>bottom</aligny>
 				<font>L_Title</font>
 				<label>$INFO[Window(Home).Property(lumen.show.title)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShName</include>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.show.logo)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]</visible>
 			</control>
 			<control type="label">
@@ -69,6 +71,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 				<font>L_Header</font>
 				<textcolor>CCFFFFFF</textcolor>
 				<label>$INFO[Window(Home).Property(lumen.show.translated)]</label>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShName</include>
 				<visible>Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))</visible>
 			</control>
 			<control type="label">
@@ -103,7 +106,7 @@ Ids: 1159 button row (1160 Play, 1161 season download), 1151 season data (hidden
 		<!-- Episode details (while browsing episodes) -->
 		<control type="group">
 			<left>40</left>
-			<visible>$EXP[L_TripOnEpisode]</visible>
+			<visible>$EXP[L_OnEpisode]</visible>
 			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShEpLogo</include>  <!-- these: an episode's page over this one, tools/build_info_moves.py -->
