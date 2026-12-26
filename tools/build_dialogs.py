@@ -386,11 +386,11 @@ def components():
 	                   for name, on in (('L_RowAround', '!$PARAM[wall]'), ('L_RowAroundWall', '$PARAM[wall]'))]),
 	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'group': 'false', 'right': '0,0', 'waits': 'false', 'comes': 'true'}))
 	c.append(include('L_WrapHides', *turn('$PARAM[set]'), params={'set': '0'}))
-	c.append(include('L_RowAround', control('group', use('L_GlideStep', at='$PARAM[first]', by='$PARAM[by]', time='1'), end('L_WrapStart', OF, y='50')),
-	                 control('group', *steps_('L_EndStep'), end('L_WrapEnd', OF, y='50'))))
+	c.append(include('L_RowAround', control('group', use('L_GlideStep', at='$PARAM[first]', by='$PARAM[by]', time='1'), end('L_WrapStart', OF, y='8')),
+	                 control('group', *steps_('L_EndStep'), end('L_WrapEnd', OF, y='8'))))
 	c.append(include('L_RowAroundWall',
-	                 control('group', *steps_('L_GlideStep'), end('L_WrapStart', OF, x='80'), control('group', across_('L_EndStep'), end('L_WrapEnd', OF, x='80'))),
-	                 control('group', across_('L_GlideStep'), end('L_WrapStart', UP, y='50'), control('group', *steps_('L_EndStep'), end('L_WrapEnd', UP, y='50')))))
+	                 control('group', *steps_('L_GlideStep'), end('L_WrapStart', OF, x='12'), control('group', across_('L_EndStep'), end('L_WrapEnd', OF, x='12'))),
+	                 control('group', across_('L_GlideStep'), end('L_WrapStart', UP, y='8'), control('group', *steps_('L_EndStep'), end('L_WrapEnd', UP, y='8')))))
 	c.append(include('L_AfterTravel', E('animation', 'Conditional', effect='fade', start='0', end='100', delay='180', time='1', reversible='false', condition='$PARAM[when]'), params={'when': 'true'}))
 	c.append(include('L_RowLightAcross', *[E('include', E('param', name='at', value='Integer.IsGreater(Container($PARAM[of]).Column,%d)' % n), E('param', name='by', value='$PARAM[right]'), E('param', name='time', value='180'), content='$PARAM[step]') for n in range(across)],
 	                 params={'of': '0', 'right': '0,0', 'step': 'L_GlideStep'}))

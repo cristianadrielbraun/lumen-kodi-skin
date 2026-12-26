@@ -332,7 +332,7 @@
 				<include content="L_WrapStart">
 					<param name="set" value="$PARAM[of]" />
 					<param name="shown" value="$PARAM[shown]" />
-					<param name="y" value="50" />
+					<param name="y" value="8" />
 				</include>
 				<control type="image">
 					<left>0</left>
@@ -355,7 +355,7 @@
 				<include content="L_WrapEnd">
 					<param name="set" value="$PARAM[of]" />
 					<param name="shown" value="$PARAM[shown]" />
-					<param name="y" value="50" />
+					<param name="y" value="8" />
 				</include>
 				<control type="image">
 					<left>0</left>
@@ -380,7 +380,7 @@
 				<include content="L_WrapStart">
 					<param name="set" value="$PARAM[of]" />
 					<param name="shown" value="$PARAM[shown]" />
-					<param name="x" value="80" />
+					<param name="x" value="12" />
 				</include>
 				<control type="image">
 					<left>0</left>
@@ -400,7 +400,7 @@
 					<include content="L_WrapEnd">
 						<param name="set" value="$PARAM[of]" />
 						<param name="shown" value="$PARAM[shown]" />
-						<param name="x" value="80" />
+						<param name="x" value="12" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -422,7 +422,7 @@
 				<include content="L_WrapStart">
 					<param name="set" value="$PARAM[of]9" />
 					<param name="shown" value="$PARAM[shown]" />
-					<param name="y" value="50" />
+					<param name="y" value="8" />
 				</include>
 				<control type="image">
 					<left>0</left>
@@ -444,7 +444,7 @@
 					<include content="L_WrapEnd">
 						<param name="set" value="$PARAM[of]9" />
 						<param name="shown" value="$PARAM[shown]" />
-						<param name="y" value="50" />
+						<param name="y" value="8" />
 					</include>
 					<control type="image">
 						<left>0</left>

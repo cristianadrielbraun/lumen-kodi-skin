@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.40.3" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.40.4" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.30.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.40.3: Going on past the end of a row, a wall, a list or a line of tabs, the ring or the light no longer crosses everything in between to get to the other side: it slips out over the end you are at and comes in over the other one.
+		<news>0.40.4: Going on past the end of a row, a wall, a list or a line of tabs is much calmer: the ring or the light fades out where it is and fades in at the other end, and moves only a few pixels as it does.
+0.40.3: Going on past the end of a row, a wall, a list or a line of tabs, the ring or the light no longer crosses everything in between to get to the other side: it slips out over the end you are at and comes in over the other one.
 0.40.2: On the Surprise page, the Movies and TV Shows tabs no longer touch the title picture of a movie or show when it is a tall one: there is some room between them.
 0.40.1: On Home, the texts and icons of the tabs change colour together with the light that moves between them, as in the settings: the tab you leave no longer stays dark for a moment. That goes for the top bar and for the tabs in Library and Surprise. The search field opens as promptly as it closes.
 0.40.0: The picture Kodi starts with has a switch: Lumen settings, Appearance, Screen, Lumen start picture. Off, Kodi shows its own again from the next start.

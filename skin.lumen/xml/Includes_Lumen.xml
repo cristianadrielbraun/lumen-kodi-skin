@@ -629,7 +629,7 @@
 		<animation effect="slide" start="0,0" end="$PARAM[by]" time="1" reversible="false" condition="$PARAM[at]">Conditional</animation>
 		<animation effect="slide" start="$PARAM[by]" end="0,0" delay="140" time="1" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
 	</include>
-	<!-- $PARAM[x], $PARAM[y]: how far beyond the end it goes -->
+	<!-- $PARAM[x], $PARAM[y]: how far beyond the end it goes: a few pixels, only a hint of the way; the rest is the fade -->
 	<include name="L_WrapStart">
 		<param name="x">0</param><param name="y">0</param><param name="shown">true</param>
 		<definition>
@@ -697,28 +697,28 @@
 		</control>
 	</include>
 	<include name="L_RingAroundRow">
-		<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[set]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+		<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[set]" /><param name="x" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 		<control type="group">
 			<include content="L_GlideSteps"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
 			<include content="L_GlideStepsTen" condition="$PARAM[ten]"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
-			<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[set]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[set]" /><param name="x" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 		</control>
 	</include>
 	<include name="L_RingAroundWall">  <!-- along its line, and from the last line to the first -->
 		<control type="group">
 			<include content="L_GlideWallDown"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
-			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]" /><param name="x" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 			<control type="group">
 				<include content="L_GlideWallAcross"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
-				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]" /><param name="x" value="120" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]" /><param name="x" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 			</control>
 		</control>
 		<control type="group">
 			<include content="L_GlideWallAcross"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="180" /></include>
-			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]9" /><param name="y" value="90" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+			<control type="group"><include content="L_WrapStart"><param name="set" value="$PARAM[of]9" /><param name="y" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 			<control type="group">
 				<include content="L_GlideWallDown"><param name="step" value="L_EndStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
-				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]9" /><param name="y" value="90" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
+				<control type="group"><include content="L_WrapEnd"><param name="set" value="$PARAM[of]9" /><param name="y" value="16" /></include><include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include></control>
 			</control>
 		</control>
 	</include>

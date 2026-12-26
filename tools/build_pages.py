@@ -795,7 +795,7 @@ def tab_includes():
 			use_if('!' + LITE, 'L_TabAround%d' % places, of='$PARAM[of]', lit='$PARAM[lit]', held='$PARAM[held]'))
 
 	def around_(places):
-		light = lambda name: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='80'), pill_(TAB_PLACES[places], 'lumen_focus'))
+		light = lambda name: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='12'), pill_(TAB_PLACES[places], 'lumen_focus'))
 		return include('L_TabAround%d' % places, use('L_WrapGroup', of='$PARAM[of]', has='$PARAM[lit]'), light('L_WrapStart'),
 			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep'), light('L_WrapEnd')))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
