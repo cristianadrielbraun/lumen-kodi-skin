@@ -6,10 +6,15 @@
 	<onload>SetProperty(lumen.curtain.over,1,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.curtain.from))">SetProperty(lumen.show.focus_index,$INFO[Window(Home).Property(lumen.ep.at)],home)</onload>
 	<onload condition="$EXP[L_CurtainBack]">Action(Stop)</onload>
+	<onload condition="![!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)] + Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV) + !Player.Paused + ![Player.Forwarding | Player.Rewinding]">PlayerControl(Play)</onload>
+	<onload condition="![!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)] + Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV) + !Player.Paused + [Player.Forwarding | Player.Rewinding]">Action(Pause)</onload>
 	<animation type="WindowClose" condition="!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)">
 		<effect type="fade" start="100" end="100" time="250" />
 	</animation>
-	<onunload condition="Player.HasMedia">Action(Stop)</onunload>
+	<onunload condition="Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)">SetProperty(lumen.stopping,$ESCINFO[Player.FilenameAndPath],home)</onunload>
+	<onunload condition="Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)">NotifyAll(plugin.video.lumen,left)</onunload>
+	<onunload condition="Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)">Action(FullScreen,fullscreenvideo)</onunload>
+	<onunload condition="Player.HasMedia + ![Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)]">Action(Stop)</onunload>
 	<controls>
 		<control type="button" id="1640">
 			<width>1</width>
@@ -18,6 +23,8 @@
 			<texturenofocus></texturenofocus>
 			<label></label>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)">SetProperty(lumen.curtain,back,home)</onfocus>
+			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite) + Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV) + !Player.Paused + ![Player.Forwarding | Player.Rewinding]">PlayerControl(Play)</onfocus>
+			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite) + Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV) + !Player.Paused + [Player.Forwarding | Player.Rewinding]">Action(Pause)</onfocus>
 		</control>
 	</controls>
 </window>

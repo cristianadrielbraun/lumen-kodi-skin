@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer())
 
 
 def focus_timers():
@@ -243,6 +243,21 @@ def let_go_timers():
 	            E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1)' % name))
 	          for name, about in (('lumen_let_go', 'Counts the first second after a dialog has gone'),
 	                              ('lumen_to_video', 'Counts the first second after Home has gone while something plays'))]]
+
+
+def stopping_timer():
+	"""Custom_1164 leaves the video paused behind the page. Stopping it holds up the screen and the keys, so it waits until the page is there (the curtain is
+	gone) and no key has come for three seconds: who comes back looks for a second, and then goes on. After HDR it is one second, as the TV leaves that mode
+	with the stop and shows nothing for a moment. A new title asked for meanwhile doesn't wait, its curtain hides the stop; nor does it get stopped: it is
+	neither paused nor the same file."""
+	of = 'Window(Home).Property(lumen.stopping)'
+	curtain = 'Window(Home).Property(lumen.curtain)'
+	return [Comment('A video that was left is stopped once the page is there (Custom_1164)'),
+	        E('timer', E('name', 'lumen_stopping'), E('description', 'Stops the video behind the page'),
+	          E('start', '!String.IsEmpty(%s) + [String.IsEmpty(%s) + [System.IdleTime(3) | !String.IsEmpty(VideoPlayer.HdrType) + System.IdleTime(1)] | !String.IsEmpty(%s) + !String.IsEqual(%s,back)]' % (of, curtain, curtain, curtain), reset='true'),
+	          E('stop', 'String.IsEmpty(%s)' % of),
+	          E('onstart', 'PlayerControl(Stop)', condition='!Window.IsActive(fullscreenvideo) + Player.HasVideo + [Player.Paused | String.IsEqual(Player.FilenameAndPath,%s)]' % of),
+	          E('onstart', 'ClearProperty(lumen.stopping,home)'))]
 
 
 def curtain_timer():

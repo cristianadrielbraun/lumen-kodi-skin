@@ -171,7 +171,9 @@ def video_full_screen():
 	"""VideoFullScreen.xml: the video itself (WINDOW_FULLSCREEN_VIDEO). Kodi writes three lines into labels 10, 11
 	and 12 for a few seconds after the view mode or zoom changes, and shows or hides them with control 0
 	(LABEL_ROW1..3 and BLUE_BAR in GUIWindowFullScreenDefines.h, filled in GUIWindowFullScreen.cpp): here a card at
-	the top left. Also Lumen's busy disc, with how much is buffered, while the player fills its cache."""
+	the top left. Also Lumen's busy disc, with how much is buffered, while the player fills its cache. Back on Home goes to a video that is still open;
+	one that is about to be stopped (Custom_1164) is stopped then."""
+	left = '!String.IsEmpty(Window(Home).Property(lumen.stopping)) + Player.Paused'
 	rowl = lambda id, y: label(28, y, 1040, 40, 'L_Meta', 'lumen_text', '', id)
 	view = control('group', *box(80, 64),
 	               image(0, 0, 1100, 160, 'lumen/panel.png', 'E61C1C21', '32', 'Control.IsVisible(10)'),
@@ -187,7 +189,7 @@ def video_full_screen():
 	                       loop='true', condition='true')),
 	               label(-84, 150, 300, 36, 'L_Meta', 'CCFFFFFF', '$INFO[Player.CacheLevel,,%]', None, 'center',
 	                     E('shadowcolor', '80000000')))
-	return E('window', E('defaultcontrol', ''), E('controls', view, busy))
+	return E('window', E('defaultcontrol', ''), E('onload', 'PlayerControl(Stop)', condition=left), E('onload', 'ClearProperty(lumen.stopping,home)', condition=left), E('controls', view, busy))
 
 
 # --- DialogFullScreenInfo.xml --------------------------------------------------------------------------------------

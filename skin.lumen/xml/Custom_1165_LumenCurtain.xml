@@ -4,7 +4,7 @@ The curtain between a page and the video (Includes_LumenCurtain.xml). It is not 
 and in the moments between the page under it still has them.
 -->
 <window type="dialog" id="1165">
-	<visible>$EXP[L_Curtain] + [!$EXP[L_CurtainBack] | Player.HasVideo | Window.IsActive(fullscreenvideo)] | $EXP[L_ComesBack]</visible>
+	<visible>$EXP[L_Curtain] + [!$EXP[L_CurtainBack] | Window.IsActive(fullscreenvideo)] | $EXP[L_ComesBack]</visible>
 	<onunload condition="$EXP[L_CurtainBack]">ClearProperty(lumen.curtain,home)</onunload>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_CurtainFades</include>
 	<controls>

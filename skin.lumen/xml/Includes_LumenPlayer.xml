@@ -27,14 +27,14 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- The plot panel: the Info button, or Info on the remote during playback -->
 	<expression name="L_OSDInfo">Window.IsActive(fullscreeninfo) | Player.ShowInfo</expression>
 	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
-	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3)]</expression>
+	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3) + !$EXP[L_CurtainBack]]</expression>
 
 	<!-- When the player's parts show. On the picture: video or a visualisation -->
 	<expression name="L_PlayerOnScreen">Window.IsActive(visualisation) | Window.IsActive(fullscreenvideo)</expression>
 	<!-- a dialog that takes the bottom of the screen for itself -->
 	<expression name="L_PlayerTakenOver">Window.IsActive(pvrguideinfo) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(sliderdialog)</expression>
 	<!-- the bottom (DialogSeekBar): with the controls, the plot, process information, a seek, a pause, a speed, a typed time or channel -->
-	<expression name="L_SeekBarWanted">Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(fullscreeninfo) | Window.IsActive(playerprocessinfo) | Player.ShowInfo | Player.ShowTime | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | [Player.Paused + !Player.Caching] | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</expression>
+	<expression name="L_SeekBarWanted">Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(fullscreeninfo) | Window.IsActive(playerprocessinfo) | Player.ShowInfo | Player.ShowTime | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | [Player.Paused + !Player.Caching + !$EXP[L_CurtainBack]] | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</expression>
 	<expression name="L_SeekBarShown">$EXP[L_PlayerOnScreen] + !$EXP[L_PlayerTakenOver] + $EXP[L_SeekBarWanted]</expression>
 	<!-- the clock at the top (Custom_1109): with the bottom, and with the channel list and guide -->
 	<expression name="L_TopBarShown">$EXP[L_PlayerOnScreen] + [Window.IsActive(seekbar) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]</expression>

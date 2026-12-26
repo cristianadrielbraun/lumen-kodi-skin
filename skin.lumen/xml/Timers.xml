@@ -147,8 +147,8 @@
 	<timer>
 		<name>lumen_return</name>
 		<description>Counts the seconds the page under an episode's page has been loading</description>
-		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + !Player.HasVideo</start>
-		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2) | ![!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + !Player.HasVideo]</stop>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + [!Player.HasVideo | !String.IsEmpty(Window(Home).Property(lumen.stopping))]</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2) | ![!String.IsEmpty(Window(Home).Property(lumen.curtain.from)) + !String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + !Window.IsActive(fullscreenvideo) + [!Player.HasVideo | !String.IsEmpty(Window(Home).Property(lumen.stopping))]]</stop>
 		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_return),2)">ClearProperty(lumen.curtain.from,home)</onstop>
 	</timer>
 	<!-- Back before a play has begun stops that one (plugin.video.lumen lumen/curtain.py cancelled), not one that comes later -->
@@ -158,5 +158,14 @@
 		<start reset="true">String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)</start>
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_cancelled),6) | !String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)</stop>
 		<onstop condition="String.IsEqual(Window(Home).Property(lumen.curtain.over),cancel)">SetProperty(lumen.curtain.over,1,home)</onstop>
+	</timer>
+	<!-- A video that was left is stopped once the page is there (Custom_1164) -->
+	<timer>
+		<name>lumen_stopping</name>
+		<description>Stops the video behind the page</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.stopping)) + [String.IsEmpty(Window(Home).Property(lumen.curtain)) + [System.IdleTime(3) | !String.IsEmpty(VideoPlayer.HdrType) + System.IdleTime(1)] | !String.IsEmpty(Window(Home).Property(lumen.curtain)) + !String.IsEqual(Window(Home).Property(lumen.curtain),back)]</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.stopping))</stop>
+		<onstart condition="!Window.IsActive(fullscreenvideo) + Player.HasVideo + [Player.Paused | String.IsEqual(Player.FilenameAndPath,Window(Home).Property(lumen.stopping))]">PlayerControl(Stop)</onstart>
+		<onstart>ClearProperty(lumen.stopping,home)</onstart>
 	</timer>
 </timers>

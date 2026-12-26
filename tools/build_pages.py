@@ -1927,17 +1927,25 @@ def key_window(id, *actions, visible='false'):
 
 def stop_window():
 	"""Custom_1164: Stop on the full-screen video, from Lumen's keymap (plugin.video.lumen lumen/backstop.py), a long Back press (1163) and the player's
-	controls. If the video came from Lumen, the picture it came out of (Includes_LumenCurtain.xml) comes over it first, and Kodi stops it
-	under that: stopping takes a moment, in which the screen stood still, and so does the page's first picture. Pressed again, it stops at once.
+	controls. Kodi stops a video on the thread that draws and takes the keys, which stands still until the decoder and the connection are closed:
+	seconds, on the box. So the video is only paused here, and Kodi goes back to the page with it still open behind; it is stopped once the page is there
+	and no key is being pressed (the timer lumen_stopping, Timers.xml). The way back is sent to the video's window itself, as a dialog over it, the player's
+	controls, would swallow it; they close with it. The service is told (servicemain.py Player.left), so that where it stopped is on the page as that opens. What can't be paused, as live TV, is stopped here. If the video came from Lumen, the
+	picture it came out of (Includes_LumenCurtain.xml) comes over it first, and the page opens under that. Pressed again, it stops at once.
 	The closing animation is the wait. Kodi leaves it out of a dialog that it hasn't drawn yet, so the picture is called for by the focus of a button:
 	what an <onfocus> does comes a frame later, what an <onload> does at once. The animation can't ask for the picture, as that was asked in the same
 	frame, and Kodi keeps the answer."""
+	later = 'Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)'
+	fast = '[Player.Forwarding | Player.Rewinding]'  # PlayerControl reaches the player past the controls that are still closing, but only turns these to normal speed
+	pause = lambda tag, when: [E(tag, does, condition='%s + %s + !Player.Paused + %s' % (when, later, speed)) for does, speed in (('PlayerControl(Play)', '!' + fast), ('Action(Pause)', fast))]
 	back, ours = '$EXP[L_CurtainBack]', '!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)'
 	button = E('control', E('width', 1), E('height', 1), E('texturefocus', ''), E('texturenofocus', ''), E('label', ''),
-	           E('onfocus', 'SetProperty(lumen.curtain,back,home)', condition=ours), type='button', id=1640)
+	           E('onfocus', 'SetProperty(lumen.curtain,back,home)', condition=ours), *pause('onfocus', ours), type='button', id=1640)
 	return key_window(1164, E('defaultcontrol', '1640', always='true'), E('onload', 'SetProperty(lumen.curtain.over,1,home)'), E('onload', 'SetProperty(lumen.show.focus_index,$INFO[Window(Home).Property(lumen.ep.at)],home)', condition='!String.IsEmpty(Window(Home).Property(lumen.curtain.from))'),
-	                  E('onload', 'Action(Stop)', condition=back),
-	                  anim('WindowClose', effect('fade', '100', '100', '250'), condition=ours), E('onunload', 'Action(Stop)', condition='Player.HasMedia'),
+	                  E('onload', 'Action(Stop)', condition=back), *pause('onload', '![%s]' % ours),
+	                  anim('WindowClose', effect('fade', '100', '100', '250'), condition=ours),
+	                  E('onunload', 'SetProperty(lumen.stopping,$ESCINFO[Player.FilenameAndPath],home)', condition=later), E('onunload', 'NotifyAll(plugin.video.lumen,left)', condition=later), E('onunload', 'Action(FullScreen,fullscreenvideo)', condition=later),
+	                  E('onunload', 'Action(Stop)', condition='Player.HasMedia + ![%s]' % later),
 	                  E('controls', button), visible='Window.IsActive(1164) + %s + !%s' % (ours, back))
 
 

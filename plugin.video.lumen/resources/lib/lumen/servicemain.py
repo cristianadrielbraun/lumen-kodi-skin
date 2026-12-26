@@ -101,6 +101,7 @@ class Player(xbmc.Player):
 
 	def onPlayBackStarted(self):
 		"""Kodi begins opening something: if it is a source Lumen's list handed over, its START_WAIT begins."""
+		xbmcgui.Window(10000).clearProperty('lumen.stopping')  # the video before is closed, not this one to be stopped (the skin's Custom_1164)
 		try:
 			from lumen import releases
 			picked = releases.picked()
@@ -334,6 +335,14 @@ class Player(xbmc.Player):
 				downloads.remember(play)
 			except Exception as e:
 				refresh.log('resume point not saved: %s' % e, xbmc.LOGWARNING)
+
+	def left(self):
+		"""The video was left: it is paused behind the page, and Kodi stops it in a moment (the skin's Custom_1164). What follows a stop is done
+		now, for the page that opens to show it and for a second Play that comes first."""
+		self.sample()
+		if self.play:
+			self.play['still'] = True
+		self.finish(False)
 
 	def onPlayBackStopped(self):
 		attempt, self.attempt = self.attempt, None
@@ -654,6 +663,8 @@ class Service(xbmc.Monitor):
 			self.folders.told(method)
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
+		elif sender == 'plugin.video.lumen' and method.endswith('.left'):
+			self.player.left()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
 			self.show_kodi_values()
 		elif sender == 'plugin.video.lumen' and method.endswith(PAGES):
