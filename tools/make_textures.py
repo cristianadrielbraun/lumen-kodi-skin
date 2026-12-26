@@ -219,14 +219,46 @@ def src_cached():
 	return Image.alpha_composite(out, check)
 
 
-def subs_chip(w):
-	"""The posters' subtitles chip (white, the skin writes the code on it): w x 88, shown at a third (52 x 30)."""
-	S8 = 8
-	big = Image.new('L', (w * S8, 88 * S8), 0)
-	rrect(ImageDraw.Draw(big), (0, 3 * S8, w * S8 - 1, 85 * S8 - 1), radius=corner(41, 88 / 30) * S8, fill=255)
-	im = Image.new('RGBA', (w, 88), (245, 245, 247, 0))
-	im.putalpha(big.reduce(S8))
-	return im
+MARK, CHIP, SHADE = 52, 44, 8  # on screen: a card's marks are discs of MARK, the subtitles chip is CHIP high, both with SHADE of shadow around
+
+
+def shaded(w, h, r, fill, ring=None):
+	"""What a card's marks are drawn on, twice its size on screen: a w x h shape (r: its corners in Round) with a soft shadow around, so that it
+	stands out from any picture; ring: (colour, width) of a line along its edge."""
+	k, whole = 2 * SS, ((w + 2 * SHADE) * 2, (h + 2 * SHADE) * 2)
+	shape = lambda dy=0: (SHADE * k, (SHADE + dy) * k, (SHADE + w) * k - 1, (SHADE + h + dy) * k - 1)
+	dark, big = Image.new('L', (whole[0] * SS, whole[1] * SS), 0), Image.new('RGBA', (whole[0] * SS, whole[1] * SS), fill[:3] + (0,))
+	rrect(ImageDraw.Draw(dark), shape(1), corner(r) * k, fill=150)
+	rrect(ImageDraw.Draw(big), shape(), corner(r) * k, fill=fill)
+	if ring:
+		rrect(ImageDraw.Draw(big), shape(), corner(r) * k, outline=ring[0], width=ring[1] * k)
+	out = Image.new('RGBA', whole, (0, 0, 0, 0))
+	out.putalpha(dark.reduce(SS).filter(ImageFilter.GaussianBlur(6)))
+	out.alpha_composite(big.reduce(SS))
+	return out
+
+
+def mark(glyph, fill, colour=(255, 255, 255, 255), box=36, stroke=2.4, ring=None):
+	"""A mark in the corner of a card: a disc with one of Lumen's icons, box px on screen."""
+	out = shaded(MARK, MARK, MARK / 2, fill, ring)
+	out.alpha_composite(icon(glyph, out.width, colour, stroke, box * 2))
+	return out
+
+
+def marks():
+	"""The marks in the corners of the cards. Downloads: done, green, an arrow into a tray; downloading, blue, an arrow (it pulses in the skin); queued,
+	dark with a white ring, a clock; failed, red, "!". local, a title you have in Kodi's library: dark with a thin ring, a drive, quieter than a
+	download's, as a library's owner sees it on many cards. Watched: white, a tick. And the chip with the language of the subtitles, on which the
+	skin writes."""
+	white, dark = (245, 245, 247, 255), (18, 18, 22, 255)
+	save(mark('download', (34, 197, 94, 255)), 'dl_done.png')
+	save(mark('arrow_down', (59, 130, 246, 255)), 'dl_active.png')
+	save(mark('clock', dark, ring=((255, 255, 255, 255), 3)), 'dl_queued.png')
+	save(mark('alert', (239, 68, 68, 255), box=38, stroke=2.8), 'dl_failed.png')
+	save(mark('drive', dark, box=39, stroke=2.2, ring=((255, 255, 255, 120), 2)), 'dl_local.png')
+	save(mark('check', white, dark, stroke=3), 'badge_check.png')
+	for w, name in ((76, 'subs_chip.png'), (112, 'subs_chip_wide.png')):  # wide: LATAM
+		save(shaded(w, CHIP, CHIP / 2, white), name)
 
 
 def season_pill(name):
@@ -494,7 +526,7 @@ def icon(name, size, color=(255, 255, 255, 255), stroke=None, box=None):
 
 
 def on_disc(name, size, disc, glyph, box, stroke=None):
-	"""A glyph on a disc (round; a rounded square in Soft and Square): the Home gear when focused, the watched badge."""
+	"""A glyph on a disc (round; a rounded square in Soft and Square): the Home gear when focused."""
 	s = size * SS
 	big = Image.new('RGBA', (s, s), (0, 0, 0, 0))
 	d = ImageDraw.Draw(big)
@@ -553,8 +585,6 @@ def icons():
 	# the Home gear (64): white, a little dim; focused, dark on the focus colour (lumen_focus)
 	save(icon('gear', 128, (255, 255, 255, 170), box=90), 'gear_nf.png')
 	save(on_disc('gear', 128, (221, 221, 226, 255), (20, 20, 24, 255), 90), 'gear_fo.png')
-	# watched badge on the cards (30)
-	save(on_disc('check', 60, (255, 255, 255, 240), (20, 20, 24, 255), 44, stroke=2.6), 'badge_check.png')
 
 # Kodi's Default*.png: the icon Kodi gives an item without art (the names are Kodi's: xbmc/ in its source, and its
 # library nodes in system/library). Lumen draws them all as line icons: drawing (tools/icons) -> names.
@@ -831,8 +861,7 @@ def generate(shape):
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')
-	for w, name in ((152, 'subs_chip.png'), (223, 'subs_chip_wide.png')):  # 52 x 30 and 76 x 30 (LATAM) in the skin
-		save(subs_chip(w), name)
+	marks()
 	# drawn by hand for Round (KEEP_ROUND): the player's control discs (88, shown at 64), loading skeleton lines,
 	# the season row's check pills
 	save(rounded(88, 88, 44, scale=88 / 64), 'disc.png')

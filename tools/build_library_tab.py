@@ -138,10 +138,10 @@ def poster():
 	                                           E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None)
 	return include('L_WallPoster', picture('lumen/white.png', colordiffuse='1FFFFFFF'), picture('$INFO[ListItem.Property(poster)]', background='true'),
 	        control('group', vis('ListItem.Property(extra)'),
-	                image(28, 28, 30, 30, '$VAR[L_DlIcon]', None, None, 'ListItem.Property(mark)'),
-	                image(202, 28, 30, 30, 'lumen/badge_check.png', None, None, 'ListItem.Property(watched)'),
-	                image(30, 300, 200, 40, 'lumen/chip9.png', 'E60B0B0F', '9', 'ListItem.Property(badge)'),
-	                label(30, 300, 200, 40, 'L_SrcTag', 'FFFFFFFF', '$INFO[ListItem.Property(badge)]', None, 'center', vis('ListItem.Property(badge)'))))
+	                image(22, 22, 68, 68, '$VAR[L_DlIcon]', None, None, 'ListItem.Property(mark)'),
+	                image(170, 22, 68, 68, 'lumen/badge_check.png', None, None, 'ListItem.Property(watched)'),
+	                image(25, 300, 210, 40, 'lumen/chip9.png', 'E60B0B0F', '9', 'ListItem.Property(badge)'),
+	                label(22, 300, 216, 40, 'L_SrcL2', 'FFFFFFFF', '$INFO[ListItem.Property(badge)]', None, 'center', vis('ListItem.Property(badge)'))))
 
 
 def wall(id, bar, path, x, y, across, pitch, name, *more):
@@ -412,11 +412,11 @@ def job_row():
 		                                           E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None)
 		progress = lambda step, when: control('image', *box(40, 220, 360, 8), E('texture', 'lumen/prog/%s.png' % step), vis(when))
 		return [picture('lumen/white.png', colordiffuse='1FFFFFFF'), picture('$INFO[ListItem.Property(thumb)]', background='true'),
-		        image(382, 28, 30, 30, 'lumen/badge_check.png', None, None, 'ListItem.Property(watched)'),
+		        image(350, 22, 68, 68, 'lumen/badge_check.png', None, None, 'ListItem.Property(watched)'),
 		        progress('$INFO[Window(Home).Property(lumen.dl.active_step)]', ACTIVE),
 		        progress('$INFO[ListItem.Property(step)]', '!%s + !String.IsEqual(ListItem.Property(mark),done) + !String.IsEqual(ListItem.Property(step),p0)' % ACTIVE),
 		        control('label', *box(22, 258, 396, 34), E('font', 'L_Card'), E('textcolor', 'FFFFFFFF'), E('label', '$VAR[L_LibraryJobCaption]'))]
-	badge = lambda: use('L_DlBadge', left='28', top='28', es_left='62')
+	badge = lambda: use('L_DlBadge')
 	of = '$PARAM[id]'
 	size = dict(id=of, w='400', h='225', mask='mask_landscape.png')
 	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'),

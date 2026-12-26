@@ -621,35 +621,35 @@
 		<control type="group">
 			<visible>ListItem.Property(extra)</visible>
 			<control type="image">
-				<left>28</left>
-				<top>28</top>
-				<width>30</width>
-				<height>30</height>
+				<left>22</left>
+				<top>22</top>
+				<width>68</width>
+				<height>68</height>
 				<texture>$VAR[L_DlIcon]</texture>
 				<visible>ListItem.Property(mark)</visible>
 			</control>
 			<control type="image">
-				<left>202</left>
-				<top>28</top>
-				<width>30</width>
-				<height>30</height>
+				<left>170</left>
+				<top>22</top>
+				<width>68</width>
+				<height>68</height>
 				<texture>lumen/badge_check.png</texture>
 				<visible>ListItem.Property(watched)</visible>
 			</control>
 			<control type="image">
-				<left>30</left>
+				<left>25</left>
 				<top>300</top>
-				<width>200</width>
+				<width>210</width>
 				<height>40</height>
 				<texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture>
 				<visible>ListItem.Property(badge)</visible>
 			</control>
 			<control type="label">
-				<left>30</left>
+				<left>22</left>
 				<top>300</top>
-				<width>200</width>
+				<width>216</width>
 				<height>40</height>
-				<font>L_SrcTag</font>
+				<font>L_SrcL2</font>
 				<textcolor>FFFFFFFF</textcolor>
 				<selectedcolor>FFFFFFFF</selectedcolor>
 				<align>center</align>
@@ -1956,10 +1956,10 @@
 							<aspectratio scalediffuse="false">scale</aspectratio>
 						</control>
 						<control type="image">
-							<left>382</left>
-							<top>28</top>
-							<width>30</width>
-							<height>30</height>
+							<left>350</left>
+							<top>22</top>
+							<width>68</width>
+							<height>68</height>
 							<texture>lumen/badge_check.png</texture>
 							<visible>ListItem.Property(watched)</visible>
 						</control>
@@ -1994,11 +1994,7 @@
 							<param name="h" value="225" />
 							<param name="mask" value="mask_landscape.png" />
 						</include>
-						<include content="L_DlBadge">
-							<param name="left" value="28" />
-							<param name="top" value="28" />
-							<param name="es_left" value="62" />
-						</include>
+						<include content="L_DlBadge" />
 					</itemlayout>
 					<focusedlayout width="428" height="310">
 						<control type="group">
@@ -2028,10 +2024,10 @@
 								<aspectratio scalediffuse="false">scale</aspectratio>
 							</control>
 							<control type="image">
-								<left>382</left>
-								<top>28</top>
-								<width>30</width>
-								<height>30</height>
+								<left>350</left>
+								<top>22</top>
+								<width>68</width>
+								<height>68</height>
 								<texture>lumen/badge_check.png</texture>
 								<visible>ListItem.Property(watched)</visible>
 							</control>
@@ -2060,11 +2056,7 @@
 								<textcolor>FFFFFFFF</textcolor>
 								<label>$VAR[L_LibraryJobCaption]</label>
 							</control>
-							<include content="L_DlBadge">
-								<param name="left" value="28" />
-								<param name="top" value="28" />
-								<param name="es_left" value="62" />
-							</include>
+							<include content="L_DlBadge" />
 							<include content="L_CardSettle">
 								<param name="id" value="$PARAM[id]" />
 								<param name="w" value="400" />

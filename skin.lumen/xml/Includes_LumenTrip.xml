@@ -4333,21 +4333,21 @@
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)</visible>
 					</control>
 					<control type="image">
-						<left>30</left>
+						<left>25</left>
 						<top>300</top>
-						<width>200</width>
+						<width>210</width>
 						<height>40</height>
 						<texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].badge))</visible>
 					</control>
 					<control type="label">
-						<left>30</left>
+						<left>22</left>
 						<top>300</top>
-						<width>200</width>
+						<width>216</width>
 						<height>40</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcTag</font>
+						<font>L_SrcL2</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].badge)]</label>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].badge))</visible>
@@ -4385,43 +4385,43 @@
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].extra))</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_kept_poster$PARAM[c]]</texture>
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].mark))</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.p$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_kept_poster$PARAM[c]]</texture>
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_code))</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].subs_code)]</label>
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_code)) + !String.IsEqual(Window(Home).Property(lumen.trip.p$PARAM[c].subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].subs_code)]</label>
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].subs_code)) + String.IsEqual(Window(Home).Property(lumen.trip.p$PARAM[c].subs_code),LATAM)</visible>
@@ -4479,10 +4479,10 @@
 					<texture background="true">$INFO[Window(Home).Property(lumen.trip.w$PARAM[c].clearlogo)]</texture>
 				</control>
 				<control type="image">
-					<left>382</left>
-					<top>28</top>
-					<width>30</width>
-					<height>30</height>
+					<left>350</left>
+					<top>22</top>
+					<width>68</width>
+					<height>68</height>
 					<texture>lumen/badge_check.png</texture>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].watched))</visible>
 				</control>
@@ -4598,43 +4598,43 @@
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].extra))</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_kept_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].mark))</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_kept_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_code))</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.w$PARAM[c].subs_code)]</label>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_code)) + !String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.w$PARAM[c].subs_code)]</label>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.w$PARAM[c].subs_code)) + String.IsEqual(Window(Home).Property(lumen.trip.w$PARAM[c].subs_code),LATAM)</visible>
@@ -8187,10 +8187,10 @@
 					<texture background="true">$INFO[Window(Home).Property(lumen.trip.e$PARAM[c].clearlogo)]</texture>
 				</control>
 				<control type="image">
-					<left>382</left>
-					<top>28</top>
-					<width>30</width>
-					<height>30</height>
+					<left>350</left>
+					<top>22</top>
+					<width>68</width>
+					<height>68</height>
 					<texture>lumen/badge_check.png</texture>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].watched))</visible>
 				</control>
@@ -8306,43 +8306,43 @@
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].extra))</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_episode_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].mark))</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_episode_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_code))</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.e$PARAM[c].subs_code)]</label>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_code)) + !String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.e$PARAM[c].subs_code)]</label>
 						<visible>!String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].dbtype),episode) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_es)) + !String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].subs_code)) + String.IsEqual(Window(Home).Property(lumen.trip.e$PARAM[c].subs_code),LATAM)</visible>
@@ -12131,10 +12131,10 @@
 					<texture background="true">$INFO[Container(1152).ListItemPosition($PARAM[c]).Property(clearlogo)]</texture>
 				</control>
 				<control type="image">
-					<left>382</left>
-					<top>28</top>
-					<width>30</width>
-					<height>30</height>
+					<left>350</left>
+					<top>22</top>
+					<width>68</width>
+					<height>68</height>
 					<texture>lumen/badge_check.png</texture>
 					<visible>Container(1152).ListItemPosition($PARAM[c]).Property(watched)</visible>
 				</control>
@@ -12168,43 +12168,43 @@
 				<control type="group">
 					<visible>Container(1152).ListItemPosition($PARAM[c]).Property(extra)</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_list_episode_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container(1152).ListItemPosition($PARAM[c]).Property(mark)</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_list_episode_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_es) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_code)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container(1152).ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>!String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_es) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_code) + !String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container(1152).ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>!String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_es) + Container(1152).ListItemPosition($PARAM[c]).Property(subs_code) + String.IsEqual(Container(1152).ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>
@@ -13126,21 +13126,21 @@
 						<visible>Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible>
 					</control>
 					<control type="image">
-						<left>30</left>
+						<left>25</left>
 						<top>300</top>
-						<width>200</width>
+						<width>210</width>
 						<height>40</height>
 						<texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(badge)</visible>
 					</control>
 					<control type="label">
-						<left>30</left>
+						<left>22</left>
 						<top>300</top>
-						<width>200</width>
+						<width>216</width>
 						<height>40</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcTag</font>
+						<font>L_SrcL2</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(badge)]</label>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(badge)</visible>
@@ -13178,43 +13178,43 @@
 				<control type="group">
 					<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_list_poster$PARAM[c]]</texture>
 						<visible>true + Container.ListItemPosition($PARAM[c]).Property(mark)</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_list_poster$PARAM[c]]</texture>
 						<visible>true + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>true + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code) + !String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>true + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code) + String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>
@@ -13264,10 +13264,10 @@
 					<texture background="true">$INFO[Container.ListItemPosition($PARAM[c]).Property(clearlogo)]</texture>
 				</control>
 				<control type="image">
-					<left>382</left>
-					<top>28</top>
-					<width>30</width>
-					<height>30</height>
+					<left>350</left>
+					<top>22</top>
+					<width>68</width>
+					<height>68</height>
 					<texture>lumen/badge_check.png</texture>
 					<visible>Container.ListItemPosition($PARAM[c]).Property(watched)</visible>
 				</control>
@@ -13301,43 +13301,43 @@
 				<control type="group">
 					<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_list_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(mark)</visible>
 						<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(mark),downloading)">Conditional</animation>
 					</control>
 					<control type="image">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<aspectratio align="left">keep</aspectratio>
 						<texture>$VAR[L_SubsChip_list_wide$PARAM[c]]</texture>
 						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>52</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>92</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code) + !String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>
 					</control>
 					<control type="label">
-						<left>62</left>
-						<top>28</top>
-						<width>76</width>
-						<height>30</height>
+						<left>80</left>
+						<top>26</top>
+						<width>128</width>
+						<height>60</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<font>L_SrcChip</font>
+						<font>L_SrcQ</font>
 						<textcolor>FF141418</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(subs_code)]</label>
 						<visible>!String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(dbtype),episode) + Container.ListItemPosition($PARAM[c]).Property(subs_es) + Container.ListItemPosition($PARAM[c]).Property(subs_code) + String.IsEqual(Container.ListItemPosition($PARAM[c]).Property(subs_code),LATAM)</visible>

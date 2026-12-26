@@ -682,8 +682,8 @@
 	<include name="L_PosterExtras">
 		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
 		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
-		<control type="image"><left>30</left><top>300</top><width>200</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>ListItem.Property(badge)</visible></control>
-		<control type="label"><left>30</left><top>300</top><width>200</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcTag</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>ListItem.Property(badge)</visible></control>
+		<control type="image"><left>25</left><top>300</top><width>210</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>ListItem.Property(badge)</visible></control>
+		<control type="label"><left>22</left><top>300</top><width>216</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcL2</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>ListItem.Property(badge)</visible></control>
 		<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="99000000">lumen/white.png</texture><visible>ListItem.Property(tile)</visible></control>
 		<control type="textbox"><left>36</left><top>20</top><width>188</width><height>330</height><align>center</align><aligny>center</aligny><font>L_Header</font><textcolor>FFFFFFFF</textcolor><shadowcolor>99000000</shadowcolor><label>$INFO[ListItem.Label]</label><visible>ListItem.Property(tile)</visible></control>
 	</include>
@@ -715,7 +715,7 @@
 				<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
 				<control type="group">
 					<visible>ListItem.Property(extra)</visible>
-					<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+					<include content="L_DlBadge" />
 				</control>
 			</itemlayout>
 			<focusedlayout width="248" height="370">
@@ -740,7 +740,7 @@
 					<control type="group">
 						<visible>ListItem.Property(extra)</visible>
 						<include>L_PosterExtras</include>
-						<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /></include>
+						<include content="L_DlBadge" />
 					</control>
 					<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="dark" value="47000000" /></include>
 					</control>
@@ -963,7 +963,7 @@
 						<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
 						<control type="group">
 							<visible>ListItem.Property(extra)</visible>
-							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
+							<include content="L_DlBadge"><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
 						</control>
 					</itemlayout>
 					<focusedlayout width="428" height="310">
@@ -971,7 +971,7 @@
 							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
 							<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 							<include content="L_LandscapeCard" />
-							<include content="L_DlBadge"><param name="left" value="28" /><param name="top" value="28" /><param name="es_left" value="62" /><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
+							<include content="L_DlBadge"><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
 							<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
 							</control>
 					</focusedlayout>
@@ -1006,10 +1006,10 @@
 			<texture background="true">$INFO[ListItem.Property(clearlogo)]</texture>
 		</control>
 		<control type="image">
-			<left>382</left>
-			<top>28</top>
-			<width>30</width>
-			<height>30</height>
+			<left>350</left>
+			<top>22</top>
+			<width>68</width>
+			<height>68</height>
 			<texture>lumen/badge_check.png</texture>
 			<visible>ListItem.Property(watched)</visible>
 		</control>
@@ -1723,11 +1723,11 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
-				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
+				<include content="L_DlBadge"><param name="left" value="106" /><param name="top" value="16" /><param name="size" value="52" /></include>
 				<control type="label">
-					<left>152</left>
+					<left>164</left>
 					<top>22</top>
-					<width>480</width>
+					<width>468</width>
 					<height>40</height>
 					<font>L_Menu</font>
 					<textcolor>E6FFFFFF</textcolor>
@@ -1761,14 +1761,14 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
-				<include content="L_DlBadge"><param name="left" value="112" /><param name="top" value="26" /></include>
+				<include content="L_DlBadge"><param name="left" value="106" /><param name="top" value="16" /><param name="size" value="52" /></include>
 				<!-- as it was without the focus, under the dark text while that fades in (build_dialogs.py: blend) -->
 				<control type="group">
 					<include content="L_InkUnder"><param name="of" value="1160" /></include>
 					<control type="label">
-						<left>152</left>
+						<left>164</left>
 						<top>22</top>
-						<width>480</width>
+						<width>468</width>
 						<height>40</height>
 						<font>L_Menu</font>
 						<textcolor>E6FFFFFF</textcolor>
@@ -1787,9 +1787,9 @@
 				<control type="group">
 					<include content="L_InkOver"><param name="of" value="1160" /></include>
 					<control type="label">
-						<left>152</left>
+						<left>164</left>
 						<top>22</top>
-						<width>480</width>
+						<width>468</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
 						<textcolor>E6FFFFFF</textcolor>
@@ -1798,9 +1798,9 @@
 							<visible>!Control.HasFocus(1160)</visible>
 					</control>
 					<control type="label">
-						<left>152</left>
+						<left>164</left>
 						<top>22</top>
-						<width>480</width>
+						<width>468</width>
 						<height>40</height>
 						<font>L_MenuFocus</font>
 						<textcolor>FF141418</textcolor>
@@ -1880,12 +1880,13 @@
 			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Property(thumb)]</texture>
 		</control>
-		<include content="L_DlBadge"><param name="left" value="24" /><param name="top" value="20" /><param name="es_left" value="58" /></include>
+		<!-- three quarters of the size on a card; the subtitles in the lower corner, as there is no room between the two marks -->
+		<include content="L_DlBadge"><param name="left" value="18" /><param name="top" value="14" /><param name="size" value="52" /><param name="es_left" value="18" /><param name="es_top" value="68" /><param name="es_h" value="46" /><param name="es_w" value="71" /><param name="es_wide" value="99" /><param name="es_font" value="L_SrcChip" /></include>
 		<control type="image">  <!-- watched (POV's records) -->
-			<left>158</left>
-			<top>20</top>
-			<width>30</width>
-			<height>30</height>
+			<left>144</left>
+			<top>14</top>
+			<width>52</width>
+			<height>52</height>
 			<texture>lumen/badge_check.png</texture>
 			<visible>ListItem.Property(watched)</visible>
 		</control>
@@ -1948,20 +1949,29 @@
 		<value>lumen/subs_chip.png</value>
 	</variable>
 	<include name="L_DlBadge">
-		<param name="size">30</param>
-		<param name="es_left">0</param>
+		<!-- on a card: discs of 52 with a drawing of 39, as they have to be made out from the sofa, on top of any picture (they were 30 until
+		     skin 0.36.0). The textures have 8 of shadow around (make_textures.py marks): left and top are the shadow's -->
+		<param name="left">22</param>
+		<param name="top">22</param>
+		<param name="size">68</param>
+		<param name="es_left">80</param>
+		<param name="es_top">26</param>
+		<param name="es_h">60</param>
+		<param name="es_w">92</param>
+		<param name="es_wide">128</param>
+		<param name="es_font">L_SrcQ</param>
 		<param name="show">true</param>
 		<definition>
 			<!-- a download: done, downloading (pulses), queued or failed; or local: in Kodi's library -->
 			<control type="image"><left>$PARAM[left]</left><top>$PARAM[top]</top><width>$PARAM[size]</width><height>$PARAM[size]</height><texture>$VAR[L_DlIcon]</texture><visible>$PARAM[show] + ListItem.Property(mark)</visible>
 				<animation effect="fade" start="100" end="40" time="900" tween="sine" easing="inout" pulse="true" condition="String.IsEqual(ListItem.Property(mark),downloading)">Conditional</animation>
 			</control>
-			<!-- subtitles in the subtitle language (fetched or built in), right of the download badge: LATAM / ESP / ES (which
-			     Spanish the file has), or the language's code, EN, FR... The chip is 52 wide, 76 for LATAM: one image 76 wide
+			<!-- subtitles in the subtitle language (fetched or built in), right of the download's mark: LATAM / ESP / ES (which
+			     Spanish the file has), or the language's code, EN, FR... The chip is wider for LATAM: one image as wide as that
 			     keeps the texture's proportions from the left -->
-			<control type="image"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><aspectratio align="left">keep</aspectratio><texture>$VAR[L_SubsChip]</texture><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code)</visible></control>
-			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>52</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + !String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
-			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[top]</top><width>76</width><height>$PARAM[size]</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
+			<control type="image"><left>$PARAM[es_left]</left><top>$PARAM[es_top]</top><width>$PARAM[es_wide]</width><height>$PARAM[es_h]</height><aspectratio align="left">keep</aspectratio><texture>$VAR[L_SubsChip]</texture><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code)</visible></control>
+			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[es_top]</top><width>$PARAM[es_w]</width><height>$PARAM[es_h]</height><align>center</align><aligny>center</aligny><font>$PARAM[es_font]</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + !String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
+			<control type="label"><left>$PARAM[es_left]</left><top>$PARAM[es_top]</top><width>$PARAM[es_wide]</width><height>$PARAM[es_h]</height><align>center</align><aligny>center</aligny><font>$PARAM[es_font]</font><textcolor>FF141418</textcolor><label>$INFO[ListItem.Property(subs_code)]</label><visible>$PARAM[show] + ListItem.Property(subs_es) + ListItem.Property(subs_code) + String.IsEqual(ListItem.Property(subs_code),LATAM)</visible></control>
 		</definition>
 	</include>
 

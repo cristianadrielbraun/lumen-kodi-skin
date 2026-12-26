@@ -661,6 +661,8 @@ ES = {
 	'You have 1 episode': 'Tienes 1 episodio',
 	'You have %d episodes': 'Tienes %d episodios',
 	'%d episodes missing': 'Faltan %d episodios',
+	'1 missing': 'Falta 1',
+	'%d missing': 'Faltan %d',
 	'1 season missing': 'Falta 1 temporada',
 	'%d seasons missing': 'Faltan %d temporadas',
 	'Missing episodes': 'Episodios que faltan',

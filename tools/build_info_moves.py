@@ -249,13 +249,10 @@ def variable(name):
 	return next(v for v in LUMEN if v.tag == 'variable' and v.get('name') == name)
 
 
-BADGE = {'left': '28', 'top': '28', 'es_left': '62'}
-
-
 def pieces(look):
 	"""What a card of this kind is made of: [(part, asked for only when the card has extras)]."""
-	badge = [d for c in (ET.fromstring('<include content="L_DlBadge">%s</include>' % ''.join('<param name="%s" value="%s" />' % p for p in (
-		*BADGE.items(), *([('show', '!String.IsEqual(ListItem.Property(dbtype),episode)')] if look is WIDE else [])))),) for d in drawn(c)]
+	badge = drawn(ET.fromstring('<include content="L_DlBadge">%s</include>' % (
+		'<param name="show" value="!String.IsEqual(ListItem.Property(dbtype),episode)" />' if look is WIDE else '')))
 	if look is WIDE:
 		return drawn(ET.fromstring('<include content="L_LandscapeCard" />')), [], badge
 	w, h = look.picture

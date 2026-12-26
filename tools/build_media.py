@@ -72,8 +72,7 @@ def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), 
 
 def watched_marks(x, y, w, h):
 	"""On a card: a tick when watched, a thin bar of how far it was played."""
-	return [control('group', *box(x + w - 48, y + 10, 38, 38), vis('Integer.IsGreater(ListItem.PlayCount,0)'),
-	                image(0, 0, 38, 38, 'lumen/disc.png', 'CC0B0B0F'), image(5, 5, 28, 28, 'lumen/tick.png')),
+	return [image(x + w - 70, y + 2, 68, 68, 'lumen/badge_check.png', None, None, 'Integer.IsGreater(ListItem.PlayCount,0)'),
 	        control('progress', *box(x + 12, y + h - 18, w - 24, 6), E('info', 'ListItem.PercentPlayed'),
 	                E('texturebg', 'lumen/bar.png', border='3', colordiffuse='80000000'),
 	                E('midtexture', 'lumen/bar.png', border='3', colordiffuse='FFFFFFFF'),

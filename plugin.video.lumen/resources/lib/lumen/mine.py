@@ -114,7 +114,7 @@ def page(params):
 		card = cards.of(item, look, mine=True)
 		p = card.props
 		brief = p.get('year'), p.get('rating') and 'TMDb ' + p['rating'], p.get('mins') and t('%d min') % int(p['mins'])
-		much, lacks = (browse.much(owned.get(title.tmdb)), browse.short(short_of.get(title.tmdb))) if title.media == 'tv' else ('', '')
+		much, lacks = (browse.much(owned.get(title.tmdb)), browse.short(short_of.get(title.tmdb), on_card=True)) if title.media == 'tv' else ('', '')
 		p['facts'], p['brief'] = ('  •  '.join(filter(None, some)) for some in ((brief[0], p.get('genre'), *brief[1:], much), (brief[0], much) if much else brief))
 		p['rev'] = params.get('v') or ''
 		if n in letters:

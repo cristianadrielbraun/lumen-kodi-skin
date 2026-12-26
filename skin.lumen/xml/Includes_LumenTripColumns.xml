@@ -171,35 +171,35 @@
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].extra))</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_kept_wall$PARAM[c]]</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].mark))</visible>
 					</control>
 					<control type="image">
-						<left>202</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>170</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>lumen/badge_check.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].watched))</visible>
 					</control>
 					<control type="image">
-						<left>30</left>
+						<left>25</left>
 						<top>300</top>
-						<width>200</width>
+						<width>210</width>
 						<height>40</height>
 						<texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge))</visible>
 					</control>
 					<control type="label">
-						<left>30</left>
+						<left>22</left>
 						<top>300</top>
-						<width>200</width>
+						<width>216</width>
 						<height>40</height>
-						<font>L_SrcTag</font>
+						<font>L_SrcL2</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<selectedcolor>FFFFFFFF</selectedcolor>
 						<align>center</align>
@@ -254,35 +254,35 @@
 				<control type="group">
 					<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
 					<control type="image">
-						<left>28</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>22</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>$VAR[L_DlIcon_list_wall$PARAM[c]]</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(mark)</visible>
 					</control>
 					<control type="image">
-						<left>202</left>
-						<top>28</top>
-						<width>30</width>
-						<height>30</height>
+						<left>170</left>
+						<top>22</top>
+						<width>68</width>
+						<height>68</height>
 						<texture>lumen/badge_check.png</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(watched)</visible>
 					</control>
 					<control type="image">
-						<left>30</left>
+						<left>25</left>
 						<top>300</top>
-						<width>200</width>
+						<width>210</width>
 						<height>40</height>
 						<texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(badge)</visible>
 					</control>
 					<control type="label">
-						<left>30</left>
+						<left>22</left>
 						<top>300</top>
-						<width>200</width>
+						<width>216</width>
 						<height>40</height>
-						<font>L_SrcTag</font>
+						<font>L_SrcL2</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<selectedcolor>FFFFFFFF</selectedcolor>
 						<align>center</align>

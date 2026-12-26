@@ -270,9 +270,11 @@ def yours_of(tmdb, record):
 	return t('You have all %d episodes') % own.have if own.aired > 1 else t('You have 1 episode') if own.have == 1 else t('You have %d episodes') % own.have
 
 
-def short(gap):
-	"""How many episodes are missing, for a card; '' for none."""
+def short(gap, on_card=False):
+	"""How many episodes are missing; '' for none. on_card: in the few words a card has room for."""
 	many = len(gap.missing) if gap else 0
+	if on_card:
+		return '' if not many else t('1 missing') if many == 1 else t('%d missing') % many
 	return '' if not many else t('1 episode missing') if many == 1 else t('%d episodes missing') % many
 
 
