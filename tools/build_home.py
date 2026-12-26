@@ -235,9 +235,9 @@ def tab_moves():
 		out.append('\t<include name="L_Tab_%s"><definition>%s%s%s</definition></include>' % (page, ''.join(
 			'<include content="L_GlideStep">%s%s%s</include>' % (param('at', at), param('by', '%d,0' % by), param('time', '$PARAM[time]')) for at, by in steps),
 			'<include content="L_PageStays">%s%s</include>' % (param('here', PAGE % page), param('time', '1500') if page == 'search' else ''), ''))  # search: until it has let its results go (Timers.xml lumen_searched)
-	# falls behind, and has caught up a little after the layer has arrived
+	# falls behind, and has caught up a little after the layer has arrived. Not tween="quadratic" easing="inout": Kodi goes all the way twice with it
 	trail = ('<animation type="Conditional" reversible="false" condition="%s"><effect type="slide" start="0,0" end="%s$PARAM[by],0" time="130" tween="quadratic" easing="out" />'
-	         '<effect type="slide" start="0,0" end="%s$PARAM[by],0" delay="130" time="%d" tween="quadratic" easing="inout" /></animation>')
+	         '<effect type="slide" start="0,0" end="%s$PARAM[by],0" delay="130" time="%d" tween="sine" easing="inout" /></animation>')
 	out.append('\t<include name="L_TabTrails"><definition>%s</definition></include>' % ''.join(
 		trail % (escape('%s + %s' % (here, TAB_WAY % way)), there, back, TAB_LAST - 150) for here in ('$PARAM[here]', '![$PARAM[here]]') for way, there, back in (('right', '', '-'), ('left', '-', ''))))
 	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')

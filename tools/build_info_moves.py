@@ -1531,6 +1531,12 @@ def twice():
 	return {name: files for (_, name), files in of.items() if len(files) > 1}
 
 
+def twice_over():
+	"""The files with tween="quadratic" easing="inout": in Kodi's Tween.h it has got there after half the time, and then starts again from the beginning."""
+	return [name for name in sorted(os.listdir(XML)) if name.endswith('.xml') and any(
+		e.get('tween') == 'quadratic' and e.get('easing') == 'inout' for e in ET.parse(os.path.join(XML, name)).iter())]
+
+
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
 	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
@@ -1540,4 +1546,6 @@ if __name__ == '__main__':
 		walls(wall)
 	if twice():
 		raise SystemExit('names that are there twice: %s' % twice())
+	if twice_over():
+		raise SystemExit('quadratic inout, which moves twice, in: %s' % twice_over())
 	print('ok')
