@@ -132,6 +132,31 @@
 							</control>
 						</control>
 						<control type="group">
+							<visible>!Control.HasFocus(5)</visible>
+							<control type="label">
+								<left>28</left>
+								<top>4</top>
+								<width>222</width>
+								<height>64</height>
+								<font>L_Meta</font>
+								<textcolor>lumen_text_dim</textcolor>
+								<selectedcolor>lumen_text_dim</selectedcolor>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+							</control>
+							<control type="label">
+								<left>266</left>
+								<top>4</top>
+								<width>466</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label2]</label>
+							</control>
+						</control>
+						<control type="group">
 							<include content="L_InkOver">
 								<param name="of" value="5" />
 							</include>
@@ -167,31 +192,6 @@
 									<aligny>center</aligny>
 									<label>$INFO[ListItem.Label2]</label>
 									<scroll>true</scroll>
-								</control>
-							</control>
-							<control type="group">
-								<visible>!Control.HasFocus(5)</visible>
-								<control type="label">
-									<left>28</left>
-									<top>4</top>
-									<width>222</width>
-									<height>64</height>
-									<font>L_Meta</font>
-									<textcolor>lumen_text_dim</textcolor>
-									<selectedcolor>lumen_text_dim</selectedcolor>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Label]</label>
-								</control>
-								<control type="label">
-									<left>266</left>
-									<top>4</top>
-									<width>466</width>
-									<height>64</height>
-									<font>L_Menu</font>
-									<textcolor>lumen_text</textcolor>
-									<selectedcolor>lumen_text</selectedcolor>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Label2]</label>
 								</control>
 							</control>
 						</control>

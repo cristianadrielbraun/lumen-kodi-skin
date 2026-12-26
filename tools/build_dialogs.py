@@ -208,14 +208,16 @@ def inked(e, ink):
 
 def blend(of, dark, light):
 	"""What a list's focusedlayout has over the light. dark: its texts; light: the itemlayout's. What is the same in both (a picture, a line beside
-	the rows) is drawn once and doesn't fade; dark can have it in its groups, one with the focus and one without."""
+	the rows) is drawn once and doesn't fade; dark can have it in its groups, one with the focus and one without. The latter doesn't fade either: a row
+	that was left keeps its dark text faded out, and it would have none when the list goes back to it without having the focus."""
 	drawn = lambda k: k.lines() if hasattr(k, 'lines') else k
 	groups = [g for g in dark if g.attrs.get('type') == 'group' and drawn(g.children[0])[0].lstrip().startswith('<visible>')]
 	groups = groups if len(groups) > 1 and all(any(drawn(k) == drawn(l) for l in light) for k in groups[-1].children[1:]) else []
 	same = [k for k in light if all(any(drawn(k) == drawn(d) for d in g) for g in ([g.children for g in groups] or [dark]))]
 	without = lambda ks: [k for k in ks if all(drawn(k) != drawn(x) for x in same)]
 	dark, light = [control('group', *without(g.children)) if g in groups else g for g in (dark if groups else without(dark))], without(light)
-	return [*same, control('group', use('L_InkUnder', of=of), *light), control('group', use('L_InkOver', of=of), *dark)]
+	unlit = [d for d in dark if drawn(d)[0].strip() == '<control type="group">' and drawn(d)[1].strip().startswith('<visible>!Control.HasFocus(%s)' % of)]
+	return [*same, control('group', use('L_InkUnder', of=of), *light), *unlit, control('group', use('L_InkOver', of=of), *[d for d in dark if d not in unlit])]
 
 
 def list_clocks(of):
@@ -708,8 +710,12 @@ def veil(cond=None):
 	return image(0, 0, SCREEN_W, SCREEN_H, 'lumen/veil.png', None, None, cond, E('include', 'L_DarkFades'))
 
 
-def veil_side(cond=None):
-	return image(WIDE_X - 480, 0, SCREEN_W - WIDE_X + 480, SCREEN_H, 'lumen/veil_side.png', None, None, cond, E('include', 'L_WinFade'))
+def veil_side(cond=None, player=False, moves=None):
+	"""player: a window the player's controls open: they stay open under it and draw its dark, one for the menu and what is chosen in it
+	(build_player.py), and it only does so itself when it is opened without them, or in Lite."""
+	if player:
+		cond = (cond + ' + ' if cond else '') + '!$EXP[L_OSDPanelUp]'
+	return image(WIDE_X - 480, 0, SCREEN_W - WIDE_X + 480, SCREEN_H, 'lumen/veil_side.png', None, None, cond, *(moves or [E('include', 'L_WinFade')]))
 
 
 def leaves_dark(root):
@@ -1325,15 +1331,15 @@ def file_browser():
 THEN = {}  # {a name: what the dusk window does}, as goes_first() is asked for it
 
 
-def goes_first(window, action):
+def goes_first(window, action, when='$EXP[L_DuskComes]'):
 	"""What a menu's row does: the menu goes, and once it has gone the dusk window does the rest. The page the menu is over notes what is in sight for the
 	movement to the next one (tools/build_info_moves.py), and Kodi looks for that in a dialog that is still open; and a list that opens at once would come
-	in over the menu that is going. Where there is no dusk (Lite) the menu goes at once."""
-	name = re.search(r'ActivateWindow\((\d+)\)|action=(\w+)', action)
+	in over the menu that is going. Where there is no dusk (Lite; when: a condition) the menu goes at once."""
+	name = re.search(r'ActivateWindow\((\w+)\)|action=(\w+)', action)
 	name = then = name.group(1) or name.group(2)
 	while THEN.setdefault(then, action) != action:
 		then = '%s%d' % (name, int(then[len(name):] or 1) + 1)
-	dusk = '$EXP[L_DuskComes]'
+	dusk = when if when.startswith('$') else '[%s]' % when
 	return [E('onclick', 'SetProperty(lumen.dusk.then,%s,home)' % then, condition=dusk), E('onclick', 'Dialog.Close(%d)' % window, condition=dusk),
 	        E('onclick', 'Dialog.Close(%d,true)' % window, condition='!' + dusk), E('onclick', action, condition='!' + dusk)]
 

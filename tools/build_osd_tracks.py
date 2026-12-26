@@ -65,8 +65,9 @@ def row_layout(tag, focused):
 		x.append('\t\t\t\t\t<control type="group"><include content="L_InkUnder"><param name="of" value="$PARAM[list]" /></include>')
 		x += row_layout('itemlayout', False)[1:-1]
 		x.append('\t\t\t\t\t</control>')
-		x.append('\t\t\t\t\t<control type="group"><include content="L_InkOver"><param name="of" value="$PARAM[list]" /></include>')
-	for color, cond in looks:
+	for n, (color, cond) in enumerate(looks):
+		if n:  # only the dark text fades: the row that was left keeps it faded out, and the service can go back to that row
+			x.append('\t\t\t\t\t<control type="group"><include content="L_InkOver"><param name="of" value="$PARAM[list]" /></include>')
 		vis = '<visible>%s</visible>' % cond if cond else ''
 		x.append('\t\t\t\t\t<control type="label"><left>22</left><width>%d</width><height>%d</height><aligny>center</aligny>'
 		         '<font>L_Card</font><textcolor>%s</textcolor><label>$INFO[ListItem.Label]</label>%s</control>'
@@ -80,6 +81,40 @@ def row_layout(tag, focused):
 	return x
 
 
+SHOWN = 7600  # one of the two is there; a moment late (WAS), so that a card can tell whether it comes after the other one
+WAS = 60
+
+
+def shown(kind):
+	icon, group = KINDS[kind][:2]
+	return '[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()] + !String.IsEmpty(%s)' % (icon, group, prop(kind, '.rows'))
+
+
+def either_shown():
+	"""Nothing to see: whether one of the cards is there, and has been for a moment."""
+	return ['\t<include name="L_TrackPopovers">', '\t\t<control type="group" id="%d">' % SHOWN,
+	        '\t\t\t<visible>%s</visible>' % ' | '.join('[%s]' % shown(k) for k in KINDS),
+	        '\t\t\t<animation effect="fade" start="100" end="100" delay="%d" time="1" reversible="false">Visible</animation>' % WAS, '\t\t</control>',
+	        *['\t\t<include>L_TrackPopover_%s</include>' % k for k in KINDS], '\t</include>']
+
+
+def moves(kind):
+	"""A card comes up out of its icon and goes back towards it. From the one to the other the card stays: the new one fades in over the other, which is
+	only slowly less at first, and only what is written moves a little, to the side its icon is on. Not in Lite. Only one Hidden: Kodi forgets to take back
+	a second one, and the card would be gone the next time."""
+	neither = '![%s]' % ' | '.join('[%s]' % shown(k) for k in KINDS)
+	slide = lambda start, end, time, tween, when: '\t\t\t<animation effect="slide" start="%s" end="%s" time="%d" %s reversible="false" condition="!%s + %s">Conditional</animation>' % (start, end, time, tween, LITE, when)
+	return ['\t\t\t<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE,
+	        '\t\t\t<animation effect="fade" start="100" end="0" time="150" tween="quadratic" easing="in" reversible="false" condition="!%s">Hidden</animation>' % LITE,
+	        slide('0,0', '0,16', 150, 'tween="sine" easing="in"', neither), slide('0,16', '0,0', 260, 'tween="cubic" easing="out"', '!' + neither)]
+
+
+def drifts(kind):
+	way = {'subs': -14, 'audio': 14}[kind]
+	return ['\t\t\t\t<animation effect="slide" start="%d,0" end="0,0" time="260" tween="cubic" easing="out" reversible="false" condition="Control.IsVisible(%d) + !%s">Visible</animation>' % (way, SHOWN, LITE),
+	        '\t\t\t\t<animation effect="fade" start="100" end="100" time="200" condition="!%s">Hidden</animation>' % LITE]  # there until its card has gone
+
+
 def popover(kind):
 	icon, group, lst, bar, title = KINDS[kind]
 	x = []
@@ -88,9 +123,8 @@ def popover(kind):
 	x.append('\t\t\t<right>80</right>')
 	x.append('\t\t\t<top>%d</top>' % BOTTOM)
 	x.append('\t\t\t<width>%d</width>' % WIDTH)
-	x.append('\t\t\t<visible>[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()] + !String.IsEmpty(%s)</visible>'
-	         % (icon, group, prop(kind, '.rows')))
-	x.append('\t\t\t<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>')  # Lite: no fades
+	x.append('\t\t\t<visible>%s</visible>' % shown(kind))
+	x += moves(kind)
 	# the card grows upwards from BOTTOM; 1 ms, not 0: a 0 ms Conditional animation whose condition is false keeps Kodi
 	# redrawing the whole screen every frame
 	for n in range(1, VISIBLE + 1):
@@ -106,6 +140,9 @@ def popover(kind):
 		x.append('\t\t\t<control type="image"><width>%d</width><height>%d</height>'
 		         '<texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture><visible>%s</visible></control>'
 		         % (WIDTH, h, cond))
+	x.append('\t\t\t<control type="group">')
+	x.append('\t\t\t<visible>%s</visible>' % shown(kind))
+	x += drifts(kind)
 	x.append('\t\t\t<control type="label">')
 	x.append('\t\t\t\t<left>28</left><top>20</top><width>260</width><height>32</height>')
 	x.append('\t\t\t\t<font>L_Small</font><textcolor>B3FFFFFF</textcolor>')
@@ -147,6 +184,7 @@ def popover(kind):
 	x.append('\t\t\t\t<orientation>vertical</orientation><showonepage>false</showonepage>')
 	x.append('\t\t\t\t<onleft>%d</onleft><onright>noop</onright><ondown>%d</ondown>' % (lst, icon))
 	x.append('\t\t\t</control>')
+	x.append('\t\t\t</control>')
 	x.append('\t\t</control>')
 	x.append('\t</include>')
 	return x
@@ -161,6 +199,7 @@ def main():
 		lines.append('\t<include name="L_TrackIcon_%s_onup">' % kind)
 		lines += ['\t\t' + l for l in icon_onup(kind)]
 		lines.append('\t</include>')
+	lines += either_shown()
 	lines.append('</includes>')
 	with open(OUT, 'w', encoding='utf-8') as f:
 		f.write('\n'.join(lines) + '\n')

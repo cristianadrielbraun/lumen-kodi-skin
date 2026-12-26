@@ -113,6 +113,20 @@
 							</control>
 						</control>
 						<control type="group">
+							<visible>!Control.HasFocus(10)</visible>
+							<control type="label">
+								<left>28</left>
+								<top>4</top>
+								<width>704</width>
+								<height>68</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_SourcePath]</label>
+							</control>
+						</control>
+						<control type="group">
 							<include content="L_InkOver">
 								<param name="of" value="10" />
 							</include>
@@ -134,20 +148,6 @@
 									<font>L_MenuFocus</font>
 									<textcolor>lumen_focus_text</textcolor>
 									<selectedcolor>lumen_focus_text</selectedcolor>
-									<aligny>center</aligny>
-									<label>$VAR[L_SourcePath]</label>
-								</control>
-							</control>
-							<control type="group">
-								<visible>!Control.HasFocus(10)</visible>
-								<control type="label">
-									<left>28</left>
-									<top>4</top>
-									<width>704</width>
-									<height>68</height>
-									<font>L_Menu</font>
-									<textcolor>lumen_text</textcolor>
-									<selectedcolor>lumen_text</selectedcolor>
 									<aligny>center</aligny>
 									<label>$VAR[L_SourcePath]</label>
 								</control>

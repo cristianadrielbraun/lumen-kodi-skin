@@ -941,7 +941,7 @@ def dialog_settings():
 	w, top = WIDE_W, 184
 	h = 8 * SETTINGS_ROW + 28 - 4  # eight rows and, in Lite, a line between two of them, as most of these have
 	return E('window', column_opening(),
-	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN), column(
+	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN, player=True), column(
 	           column_title(48, 2, width=w),
 	           copies(control('grouplist', *box(0, top, w), *height_of(8 * SETTINGS_ROW - 4, lite=h), E('itemgap', 4), E('pagecontrol', 60),
 	                          E('onright', 60), E('ondown', 9001), E('onup', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE),
@@ -1662,7 +1662,10 @@ def dialog_addon_settings():
 def settings_list():
 	"""Custom_1101_SettingsList.xml: Lumen's own menu, opened by VideoOSD and GameOSD after setting
 	Window(Home).Property(lumen.menu): osd, 3d or games. Each item closes the menu and opens Kodi's window or runs
-	Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp). A column at the right, as the panels it opens."""
+	Kodi's action (names from WindowIDs.dox and ActionTranslator.cpp). A column at the right, as the panels it opens: over a video it goes first and the dark
+	stays (goes_first; the controls draw it: build_player.py)."""
+	over_controls = 'Window.IsVisible(videoosd) + !' + LITE
+	going = over_controls + ' + !String.IsEmpty(Window(Home).Property(lumen.dusk.then))'
 	is_ = lambda c: 'String.IsEqual(Window(Home).Property(lumen.menu),%s)' % c
 	stereo_on = 'Integer.IsGreater(System.StereoscopicMode,0)'
 	entries = [
@@ -1683,12 +1686,14 @@ def settings_list():
 		('games', 35234, 'ActivateWindow(gamecontrollers)', None),
 		('games', 35110, 'ActivateWindow(gameports)', None),
 		('games', 35226, 'ActivateWindow(gameadvancedsettings)', None)]
-	items = [E('item', E('label', '$LOCALIZE[%d]' % s), E('onclick', 'Dialog.Close(1101,true)'), E('onclick', action),
+	items = [E('item', E('label', '$LOCALIZE[%d]' % s), *(goes_first(1101, action, over_controls) if c == 'osd' else [E('onclick', 'Dialog.Close(1101,true)'), E('onclick', action)]),
 	           vis(is_(c) + (' + ' + cond if cond else ''))) for c, s, action, cond in entries]
 	W, R, top = WIDE_W, 80, 184  # where the panels it opens have theirs
 	return E('window', E('defaultcontrol', 9000, always='true'), column_opening(),
+	         E('onload', 'ClearProperty(lumen.dusk.then,home)'),
 	         E('onunload', 'ClearProperty(lumen.menu,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN), column(
+	         E('onunload', 'SetProperty(lumen.dusk.of,none,home)', condition=going), E('onunload', 'SetProperty(lumen.dusk,1,home)', condition=going),
+	         E('controls', veil('!' + FULLSCREEN), veil_side(FULLSCREEN, player=True), column(
 	           column_title(48, None, '$VAR[L_MenuHeading]', W),
 	           control('list', *box(0, top, W, 7 * R), E('orientation', 'vertical'), E('onup', 9000), E('ondown', 9000), E('scrolltime', 200),
 	                   *rows(9000, W, R, 'plain'), E('content', *items), id=9000), x=WIDE_X)),

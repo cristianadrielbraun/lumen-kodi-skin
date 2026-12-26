@@ -11,11 +11,15 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 	<depth>L_Depth</depth>
 	<zorder>0</zorder>
 	<visible>$EXP[L_SeekBarShown]</visible>
-	<include>L_OSDBottomIn</include>
+	<include>L_OSDWaits</include>
 	<controls>
-		<include>L_ChannelNumber</include>
+		<control type="group">
+			<include content="L_OSDFades" />
+			<include>L_ChannelNumber</include>
+		</control>
 		<control type="group">
 			<visible>!Player.HasGame</visible>
+			<include content="L_OSDFades" />
 			<!-- shade: deeper with the title and plot, lighter for a plain seek -->
 			<control type="image">
 				<top>420</top>
@@ -35,12 +39,14 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 			</control>
 
 			<control type="group">
-				<animation effect="slide" start="0,0" end="0,96" time="300" tween="cubic" easing="out" condition="!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)">Conditional</animation>
+				<include>L_OSDRises</include>
+				<include content="L_GlideStep"><param name="at" value="!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)" /><param name="by" value="0,96" /><param name="time" value="300" /></include>
 				<!-- Title, details and plot -->
 				<control type="group">
 					<left>80</left>
 					<visible>$EXP[L_OSDShowTitle] + !Window.IsVisible(playerprocessinfo)</visible>
 					<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+					<include>L_OSDRisesLate</include>
 					<control type="group">
 						<animation effect="slide" start="0,0" end="0,-190" time="300" tween="cubic" easing="out" condition="$EXP[L_OSDInfo]">Conditional</animation>
 						<control type="image">

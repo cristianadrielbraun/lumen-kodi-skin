@@ -12,7 +12,7 @@ The bottom of the player (title, bar, times: DialogSeekBar.xml), the clock (Cust
 they share (Includes_LumenPlayer.xml) are written by hand; the track popovers come from build_osd_tracks.py.
 """
 from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, nav, button, pill_button, buttons_row,
-                           column, column_opening, column_title, veil_side, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
+                           column, column_opening, column_title, veil_side, anim, effect, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 
 LIVE = 'VideoPlayer.Content(livetv)'
 
@@ -65,7 +65,8 @@ def scrub_bar(down=610):
 		               E('texturesliderbar', 'lumen/osd_nib_big.png', colordiffuse='00FFFFFF'),
 		               E('textureslidernib', 'lumen/osd_nib_big.png'), E('textureslidernibfocus', 'lumen/osd_nib_big.png'),
 		               E('info', info), E('action', action), E('onup', 'noop'), E('ondown', down),
-		               vis('Control.HasFocus(691) + %s%s' % ('' if live else '!', LIVE)))
+		               *fades, vis('Control.HasFocus(691) + %s%s' % ('' if live else '!', LIVE)))
+	fades = [anim('Visible', effect('fade', '0', '100', '140'), condition='!' + LITE, reversible='false'), anim('Hidden', effect('fade', '100', '0', '120'), condition='!' + LITE, reversible='false')]
 	scrub = control('group', vis('Player.SeekEnabled'),
 	                Comment('the bar as a button: nothing drawn, the dot above shows it has the focus'),
 	                control('button', *box(80, 856, 1760, 40), E('texturenofocus'), E('texturefocus'), E('label', ''),
@@ -155,13 +156,16 @@ def video_osd():
 	return E('window',
 	         E('defaultcontrol', 613, always='true'),
 	         E('onload', 'SetFocus(616)', condition='!Player.PauseEnabled'),
+	         E('onload', 'ClearProperty(lumen.dusk.then,home)'),
 	         E('onunload', 'ClearProperty(lumen.osd.scrub,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         E('depth', 'L_Depth'),
 	         E('controls',
+	           Comment('the dark under the settings menu and what is chosen in it: one for all of them, so it stays in between'),
+	           veil_side('$EXP[L_OSDPanel]', moves=[anim('Visible', effect('fade', '0', '100', '200'), reversible='false'),
+	                                                anim('Hidden', effect('fade', '100', '0', '240', tween='sine', easing='inout'), reversible='false')]),
 	           control('group', vis('!$EXP[L_OSDCovered]'), E('include', 'L_OSDControlsIn'),
-	                   E('animation', 'VisibleChange', effect='fade', time='200', condition='!' + LITE),
 	                   control('group', transport, extras, id=600),
-	                   E('include', 'L_TrackPopover_subs'), E('include', 'L_TrackPopover_audio'),
+	                   E('include', 'L_TrackPopovers'),
 	                   scrub)))
 
 
@@ -289,7 +293,7 @@ def player_process_info():
 	                 row('$LOCALIZE[158]', '$INFO[System.FreeMemory]$INFO[System.Memory(used.percent),  •  $LOCALIZE[20162] ]'),
 	                 row('$LOCALIZE[439]', '$INFO[Player.CacheLevel,,%]', '!' + LIVE + ' | Player.SeekEnabled'))
 	return E('window', E('depth', 'L_Depth'), column_opening(),
-	         E('controls', veil_side(), column(column_title(24, None, '$LOCALIZE[31161]', WIDE_W),
+	         E('controls', veil_side(player=True), column(column_title(24, None, '$LOCALIZE[31161]', WIDE_W),
 	           control('grouplist', *box(28, 128, WIDE_W - 56, 920), E('orientation', 'vertical'), E('itemgap', 0), E('usecontrolcoords', 'true'), *video, *sound, *system), x=WIDE_X)),
 	         type='dialog')
 
@@ -359,7 +363,7 @@ def video_bookmarks():
 	                  control('group', vis(has), *mark(True)), control('group', vis('!' + has), *mark(False)), height=h, width=w), id=11)
 	# at first on Create: the list is filled after the window opens, and an empty one takes no focus
 	return E('window', E('defaultcontrol', 9000), E('onunload', 'Skin.TimerStart(lumen_let_go)'), column_opening(),
-	         E('controls', veil_side(), column(
+	         E('controls', veil_side(player=True), column(
 	           column_title(48, None, '$LOCALIZE[298]', w), marks, use('L_ScrollBar', of='11', id='60', left=str(w + 14), top=str(top + 4), height=str(n * h - 12)),
 	           label(28, top, w - 56, 76, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31998]', None, None, vis('Integer.IsEqual(Container(11).NumItems,0)')),
 	           buttons_row(9000, 0, 896, w, [pill_button(2, '$LOCALIZE[294]'), pill_button(3, '$LOCALIZE[296]')], E('onup', 11), E('ondown', 9001, condition=EPISODE_MARK), E('ondown', 11), align='left'),

@@ -215,6 +215,12 @@
 					<action>seek</action>
 					<onup>noop</onup>
 					<ondown>610</ondown>
+					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="0" end="100" time="140" />
+					</animation>
+					<animation type="Hidden" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="100" end="0" time="120" />
+					</animation>
 					<visible>Control.HasFocus(691) + !VideoPlayer.Content(livetv)</visible>
 				</control>
 				<control type="slider">
@@ -229,6 +235,12 @@
 					<action>pvr.seek</action>
 					<onup>noop</onup>
 					<ondown>610</ondown>
+					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="0" end="100" time="140" />
+					</animation>
+					<animation type="Hidden" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="100" end="0" time="120" />
+					</animation>
 					<visible>Control.HasFocus(691) + VideoPlayer.Content(livetv)</visible>
 				</control>
 			</control>

@@ -209,6 +209,58 @@
 							</control>
 						</control>
 						<control type="group">
+							<visible>!Control.HasFocus(450)</visible>
+							<control type="image">
+								<left>20</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture>$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>16</top>
+								<width>44</width>
+								<height>44</height>
+								<texture colordiffuse="lumen_text">DefaultAddSource.png</texture>
+								<visible>String.IsEmpty(ListItem.Icon)</visible>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="label">
+								<left>84</left>
+								<top>4</top>
+								<width>596</width>
+								<height>68</height>
+								<font>L_Menu</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_FileName]</label>
+							</control>
+							<control type="group">
+								<left>692</left>
+								<top>18</top>
+								<width>40</width>
+								<height>40</height>
+								<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>40</width>
+									<height>40</height>
+									<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+								</control>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
+									<width>40</width>
+									<height>40</height>
+									<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+								</control>
+							</control>
+						</control>
+						<control type="group">
 							<include content="L_InkOver">
 								<param name="of" value="450" />
 							</include>
@@ -269,58 +321,6 @@
 										<width>40</width>
 										<height>40</height>
 										<texture colordiffuse="lumen_text">lumen/tick.png</texture>
-									</control>
-								</control>
-							</control>
-							<control type="group">
-								<visible>!Control.HasFocus(450)</visible>
-								<control type="image">
-									<left>20</left>
-									<top>16</top>
-									<width>44</width>
-									<height>44</height>
-									<texture>$INFO[ListItem.Icon]</texture>
-									<aspectratio>keep</aspectratio>
-								</control>
-								<control type="image">
-									<left>20</left>
-									<top>16</top>
-									<width>44</width>
-									<height>44</height>
-									<texture colordiffuse="lumen_text">DefaultAddSource.png</texture>
-									<visible>String.IsEmpty(ListItem.Icon)</visible>
-									<aspectratio>keep</aspectratio>
-								</control>
-								<control type="label">
-									<left>84</left>
-									<top>4</top>
-									<width>596</width>
-									<height>68</height>
-									<font>L_Menu</font>
-									<textcolor>lumen_text</textcolor>
-									<selectedcolor>lumen_text</selectedcolor>
-									<aligny>center</aligny>
-									<label>$VAR[L_FileName]</label>
-								</control>
-								<control type="group">
-									<left>692</left>
-									<top>18</top>
-									<width>40</width>
-									<height>40</height>
-									<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>40</width>
-										<height>40</height>
-										<texture colordiffuse="lumen_text">lumen/disc.png</texture>
-									</control>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>40</width>
-										<height>40</height>
-										<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
 									</control>
 								</control>
 							</control>

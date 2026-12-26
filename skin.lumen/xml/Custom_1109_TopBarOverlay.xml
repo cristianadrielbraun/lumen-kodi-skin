@@ -7,9 +7,11 @@ part of the player (DialogSeekBar) whenever the title is up: controls, Info pane
 	<depth>L_Depth</depth>
 	<zorder>0</zorder>
 	<visible>$EXP[L_TopBarShown]</visible>
-	<include>L_OSDTopIn</include>
+	<include>L_OSDWaits</include>
 	<controls>
 		<control type="group">
+			<include content="L_OSDFades"><param name="gone" value="!$EXP[L_ClockWanted]" /></include>
+			<include>L_OSDDrops</include>
 			<visible>[$EXP[L_OSDShowTitle] | Window.IsActive(musicosd) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | !String.IsEmpty(PVR.ChannelNumberInput)] + !Window.IsVisible(playerprocessinfo)</visible>
 			<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="image">

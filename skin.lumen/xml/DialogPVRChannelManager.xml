@@ -295,6 +295,66 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(20)</visible>
+					<control type="label">
+						<left>12</left>
+						<top>0</top>
+						<width>60</width>
+						<height>76</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Property(Number)]</label>
+					</control>
+					<control type="label">
+						<left>168</left>
+						<top>0</top>
+						<width>440</width>
+						<height>76</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Property(Name)]</label>
+						<visible>!!ListItem.Property(ActiveChannel)</visible>
+					</control>
+					<control type="label">
+						<left>168</left>
+						<top>0</top>
+						<width>440</width>
+						<height>76</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_disabled</textcolor>
+						<selectedcolor>lumen_disabled</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Property(Name)]</label>
+						<visible>!ListItem.Property(ActiveChannel)</visible>
+					</control>
+					<control type="label">
+						<left>632</left>
+						<top>0</top>
+						<width>356</width>
+						<height>76</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Property(ClientName)]</label>
+						<scroll>false</scroll>
+					</control>
+					<control type="image">
+						<left>1008</left>
+						<top>22</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
+						<visible>ListItem.Property(ParentalLocked)</visible>
+					</control>
+				</control>
+				<control type="group">
 					<include content="L_InkOver">
 						<param name="of" value="20" />
 					</include>
@@ -363,66 +423,6 @@
 							<width>32</width>
 							<height>32</height>
 							<texture colordiffuse="lumen_focus_text">lumen/osd_lock.png</texture>
-							<visible>ListItem.Property(ParentalLocked)</visible>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(20)</visible>
-						<control type="label">
-							<left>12</left>
-							<top>0</top>
-							<width>60</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Property(Number)]</label>
-						</control>
-						<control type="label">
-							<left>168</left>
-							<top>0</top>
-							<width>440</width>
-							<height>76</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Property(Name)]</label>
-							<visible>!!ListItem.Property(ActiveChannel)</visible>
-						</control>
-						<control type="label">
-							<left>168</left>
-							<top>0</top>
-							<width>440</width>
-							<height>76</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_disabled</textcolor>
-							<selectedcolor>lumen_disabled</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Property(Name)]</label>
-							<visible>!ListItem.Property(ActiveChannel)</visible>
-						</control>
-						<control type="label">
-							<left>632</left>
-							<top>0</top>
-							<width>356</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Property(ClientName)]</label>
-							<scroll>false</scroll>
-						</control>
-						<control type="image">
-							<left>1008</left>
-							<top>22</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="lumen_text">lumen/osd_lock.png</texture>
 							<visible>ListItem.Property(ParentalLocked)</visible>
 						</control>
 					</control>

@@ -32,6 +32,12 @@
 			<texturenofocus></texturenofocus>
 			<onfocus>ClearProperty(lumen.dusk,home)</onfocus>
 			<onfocus>ClearProperty(lumen.dusk.then,home)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),osdaudiosettings)">ActivateWindow(osdaudiosettings)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),osdsubtitlesettings)">ActivateWindow(osdsubtitlesettings)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),osdvideosettings)">ActivateWindow(osdvideosettings)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),osdcmssettings)">ActivateWindow(osdcmssettings)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),videobookmarks)">ActivateWindow(videobookmarks)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),playerprocessinfo)">ActivateWindow(playerprocessinfo)</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),refresh_now)">$VAR[L_Run]action=refresh_now)</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),send_history)">$VAR[L_Run]action=send_history)</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),display_mode)">$VAR[L_Run]action=display_mode)</onfocus>

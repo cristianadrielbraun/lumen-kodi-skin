@@ -2927,6 +2927,52 @@
 							</control>
 						</control>
 						<control type="group">
+							<visible>!Control.HasFocus(1440)</visible>
+							<control type="image">
+								<left>28</left>
+								<top>24</top>
+								<width>32</width>
+								<height>32</height>
+								<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Property(icon)]</texture>
+							</control>
+							<control type="label">
+								<left>78</left>
+								<top>0</top>
+								<width>210</width>
+								<height>80</height>
+								<font>L_Menu</font>
+								<textcolor>E6FFFFFF</textcolor>
+								<selectedcolor>E6FFFFFF</selectedcolor>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+							</control>
+							<control type="label">
+								<left>224</left>
+								<top>0</top>
+								<width>120</width>
+								<height>80</height>
+								<font>L_Meta</font>
+								<textcolor>99FFFFFF</textcolor>
+								<selectedcolor>99FFFFFF</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Property(count)]</label>
+								<visible>!ListItem.Property(live)</visible>
+							</control>
+							<control type="label">
+								<left>224</left>
+								<top>0</top>
+								<width>120</width>
+								<height>80</height>
+								<font>L_Meta</font>
+								<textcolor>FF93C5FD</textcolor>
+								<selectedcolor>FF93C5FD</selectedcolor>
+								<align>right</align>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Property(live)]</label>
+							</control>
+						</control>
+						<control type="group">
 							<include content="L_InkOver">
 								<param name="of" value="1440" />
 							</include>
@@ -2979,52 +3025,6 @@
 									<font>L_Meta</font>
 									<textcolor>FF1D4ED8</textcolor>
 									<selectedcolor>FF1D4ED8</selectedcolor>
-									<align>right</align>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Property(live)]</label>
-								</control>
-							</control>
-							<control type="group">
-								<visible>!Control.HasFocus(1440)</visible>
-								<control type="image">
-									<left>28</left>
-									<top>24</top>
-									<width>32</width>
-									<height>32</height>
-									<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="label">
-									<left>78</left>
-									<top>0</top>
-									<width>210</width>
-									<height>80</height>
-									<font>L_Menu</font>
-									<textcolor>E6FFFFFF</textcolor>
-									<selectedcolor>E6FFFFFF</selectedcolor>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Label]</label>
-								</control>
-								<control type="label">
-									<left>224</left>
-									<top>0</top>
-									<width>120</width>
-									<height>80</height>
-									<font>L_Meta</font>
-									<textcolor>99FFFFFF</textcolor>
-									<selectedcolor>99FFFFFF</selectedcolor>
-									<align>right</align>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Property(count)]</label>
-									<visible>!ListItem.Property(live)</visible>
-								</control>
-								<control type="label">
-									<left>224</left>
-									<top>0</top>
-									<width>120</width>
-									<height>80</height>
-									<font>L_Meta</font>
-									<textcolor>FF93C5FD</textcolor>
-									<selectedcolor>FF93C5FD</selectedcolor>
 									<align>right</align>
 									<aligny>center</aligny>
 									<label>$INFO[ListItem.Property(live)]</label>

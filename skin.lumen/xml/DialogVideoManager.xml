@@ -181,6 +181,53 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(50)</visible>
+					<control type="image">
+						<left>28</left>
+						<top>12</top>
+						<width>84</width>
+						<height>84</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>136</left>
+						<top>10</top>
+						<width>1068</width>
+						<height>48</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!String.IsEmpty(ListItem.Label2)</visible>
+					</control>
+					<control type="label">
+						<left>136</left>
+						<top>10</top>
+						<width>1068</width>
+						<height>88</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Label2)</visible>
+					</control>
+					<control type="label">
+						<left>136</left>
+						<top>56</top>
+						<width>1068</width>
+						<height>36</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label2]</label>
+						<scroll>false</scroll>
+					</control>
+				</control>
+				<control type="group">
 					<include content="L_InkOver">
 						<param name="of" value="50" />
 					</include>
@@ -234,53 +281,6 @@
 							<font>L_Meta</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label2]</label>
-							<scroll>false</scroll>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>84</width>
-							<height>84</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>136</left>
-							<top>10</top>
-							<width>1068</width>
-							<height>48</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>!String.IsEmpty(ListItem.Label2)</visible>
-						</control>
-						<control type="label">
-							<left>136</left>
-							<top>10</top>
-							<width>1068</width>
-							<height>88</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<visible>String.IsEmpty(ListItem.Label2)</visible>
-						</control>
-						<control type="label">
-							<left>136</left>
-							<top>56</top>
-							<width>1068</width>
-							<height>36</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label2]</label>
 							<scroll>false</scroll>

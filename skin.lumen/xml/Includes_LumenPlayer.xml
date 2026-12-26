@@ -27,7 +27,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- The plot panel: the Info button, or Info on the remote during playback -->
 	<expression name="L_OSDInfo">Window.IsActive(fullscreeninfo) | Player.ShowInfo</expression>
 	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
-	<expression name="L_OSDShowTitle">Window.IsVisible(videoosd) | Window.IsVisible(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3) + !$EXP[L_CurtainBack]]</expression>
+	<expression name="L_OSDShowTitle">Window.IsActive(videoosd) | Window.IsActive(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3) + !$EXP[L_CurtainBack]]</expression>
 
 	<!-- When the player's parts show. On the picture: video or a visualisation -->
 	<expression name="L_PlayerOnScreen">Window.IsActive(visualisation) | Window.IsActive(fullscreenvideo)</expression>
@@ -38,15 +38,55 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<expression name="L_SeekBarShown">$EXP[L_PlayerOnScreen] + !$EXP[L_PlayerTakenOver] + $EXP[L_SeekBarWanted]</expression>
 	<!-- the clock at the top (Custom_1109): with the bottom, and with the channel list and guide -->
 	<expression name="L_TopBarShown">$EXP[L_PlayerOnScreen] + [Window.IsActive(seekbar) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]</expression>
-	<!-- the controls (VideoOSD) step aside for the dialogs opened from them -->
-	<expression name="L_OSDCovered">Window.IsVisible(videobookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide)</expression>
+	<expression name="L_ClockWanted">$EXP[L_SeekBarShown] | [$EXP[L_PlayerOnScreen] + [Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]]</expression>
+	<!-- the controls' settings menu (Custom_1101) and what is chosen in it: columns at the right, over a dark the controls draw (VideoOSD), so that it
+	     stays from the one to the other. Between the two there is a moment with neither: lumen.dusk.then (build_dialogs.py goes_first). In Lite
+	     each draws its own -->
+	<expression name="L_OSDPanelUp">!Skin.HasSetting(lumen_lite) + Window.IsVisible(videoosd) + [Window.IsVisible(1101) | Window.IsVisible(videobookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings)]</expression>
+	<expression name="L_OSDPanel">!Skin.HasSetting(lumen_lite) + [Window.IsActive(1101) | Window.IsActive(videobookmarks) | Window.IsActive(playerprocessinfo) | Window.IsActive(osdvideosettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdcmssettings) | !String.IsEmpty(Window(Home).Property(lumen.dusk.then))]</expression>
+	<!-- the controls (VideoOSD) step aside for the dialogs opened from them; but for the menu in Lite -->
+	<expression name="L_OSDCovered">Window.IsVisible(videobookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(sliderdialog) | Window.IsVisible(osdvideosettings) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdcmssettings) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(pvrchannelguide) | [!Skin.HasSetting(lumen_lite) + [Window.IsVisible(1101) | !String.IsEmpty(Window(Home).Property(lumen.dusk.then))]]</expression>
 
 	<!-- How they come and go: the bottom parts rise a little into place, the top one drops; none in Lite mode. They go quickly: Kodi
-	     drops the keys pressed meanwhile -->
-	<include name="L_OSDBottomIn">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDBottomIn_Anim</include>
+	     drops the keys pressed meanwhile. The controls are a window that takes the keys, and while it goes Kodi doesn't look whether the bottom and the
+	     clock are still to be shown: they would only start once it has gone. So what they show goes by itself, in the same moment (L_OSDFades, L_OSDRises,
+	     L_OSDDrops), and their windows only wait for it (L_OSDWaits) -->
+	<include name="L_OSDWaits">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDWaits_Anim</include>
 	</include>
-	<include name="L_OSDBottomIn_Anim">
+	<include name="L_OSDWaits_Anim">
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="100" time="120" />
+		</animation>
+	</include>
+	<include name="L_OSDFades">
+		<param name="gone">!$EXP[L_SeekBarShown]</param>
+		<definition>
+			<animation effect="fade" start="0" end="100" time="200" reversible="false" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="100" condition="!Skin.HasSetting(lumen_lite) + $PARAM[gone]">Conditional</animation>
+		</definition>
+	</include>
+	<include name="L_OSDRises">
+		<animation effect="slide" start="0,48" end="0,0" time="280" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+		<animation effect="slide" start="0,0" end="0,48" time="120" tween="cubic" easing="in" condition="!Skin.HasSetting(lumen_lite) + !$EXP[L_SeekBarShown]">Conditional</animation>
+	</include>
+	<!-- the title: a little after the bar and the buttons -->
+	<include name="L_OSDRisesLate">
+		<animation effect="slide" start="0,20" end="0,0" time="360" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+	</include>
+	<include name="L_OSDDrops">
+		<animation effect="slide" start="0,-48" end="0,0" time="280" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite)">WindowOpen</animation>
+		<animation effect="slide" start="0,0" end="0,-48" time="120" tween="cubic" easing="in" condition="!Skin.HasSetting(lumen_lite) + !$EXP[L_ClockWanted]">Conditional</animation>
+	</include>
+	<!-- the controls: like the bottom, as a group inside VideoOSD; and a little of it when they step aside and come back -->
+	<include name="L_OSDControlsIn">
+		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDControlsIn_Anim</include>
+	</include>
+	<include name="L_OSDControlsIn_Anim">
+		<animation type="WindowOpen" reversible="false" condition="Window.IsVisible(seekbar)">  <!-- the bar is where they come to: it goes up first -->
+			<effect type="fade" start="0" end="100" delay="80" time="180" />
+			<effect type="slide" start="0,32" end="0,0" delay="80" time="240" tween="cubic" easing="out" />
+		</animation>
 		<animation type="WindowOpen" reversible="false">
 			<effect type="fade" start="0" end="100" time="200" />
 			<effect type="slide" start="0,48" end="0,0" time="280" tween="cubic" easing="out" />
@@ -55,23 +95,14 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 			<effect type="fade" start="100" end="0" time="100" />
 			<effect type="slide" start="0,0" end="0,48" time="120" tween="cubic" easing="in" />
 		</animation>
-	</include>
-	<include name="L_OSDTopIn">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDTopIn_Anim</include>
-	</include>
-	<include name="L_OSDTopIn_Anim">
-		<animation type="WindowOpen" reversible="false">
+		<animation type="Visible" reversible="false">
 			<effect type="fade" start="0" end="100" time="200" />
-			<effect type="slide" start="0,-48" end="0,0" time="280" tween="cubic" easing="out" />
+			<effect type="slide" start="0,16" end="0,0" time="260" tween="cubic" easing="out" />
 		</animation>
-		<animation type="WindowClose" reversible="false">
-			<effect type="fade" start="100" end="0" time="100" />
-			<effect type="slide" start="0,0" end="0,-48" time="120" tween="cubic" easing="in" />
+		<animation type="Hidden" reversible="false">
+			<effect type="fade" start="100" end="0" time="140" />
+			<effect type="slide" start="0,0" end="0,16" time="140" tween="sine" easing="in" />
 		</animation>
-	</include>
-	<!-- the controls: like the bottom, as a group inside VideoOSD -->
-	<include name="L_OSDControlsIn">
-		<include condition="!Skin.HasSetting(lumen_lite)">L_OSDBottomIn_Anim</include>
 	</include>
 
 	<!-- The show's logo, else the film's -->

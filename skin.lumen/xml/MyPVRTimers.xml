@@ -249,6 +249,40 @@
 						</control>
 					</control>
 					<control type="group">
+						<visible>!Control.HasFocus(50)</visible>
+						<control type="image">
+							<left>28</left>
+							<top>12</top>
+							<width>52</width>
+							<height>52</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="label">
+							<left>104</left>
+							<top>0</top>
+							<width>560</width>
+							<height>76</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>684</left>
+							<top>0</top>
+							<width>520</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$VAR[L_TimerRow]</label>
+						</control>
+					</control>
+					<control type="group">
 						<include content="L_InkOver">
 							<param name="of" value="50" />
 						</include>
@@ -304,40 +338,6 @@
 								<font>L_Meta</font>
 								<textcolor>lumen_focus_text</textcolor>
 								<selectedcolor>lumen_focus_text</selectedcolor>
-								<align>right</align>
-								<aligny>center</aligny>
-								<label>$VAR[L_TimerRow]</label>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(50)</visible>
-							<control type="image">
-								<left>28</left>
-								<top>12</top>
-								<width>52</width>
-								<height>52</height>
-								<texture>$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
-							<control type="label">
-								<left>104</left>
-								<top>0</top>
-								<width>560</width>
-								<height>76</height>
-								<font>L_Menu</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Label]</label>
-							</control>
-							<control type="label">
-								<left>684</left>
-								<top>0</top>
-								<width>520</width>
-								<height>76</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_text_dim</textcolor>
-								<selectedcolor>lumen_text_dim</selectedcolor>
 								<align>right</align>
 								<aligny>center</aligny>
 								<label>$VAR[L_TimerRow]</label>

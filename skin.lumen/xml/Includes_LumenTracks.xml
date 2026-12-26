@@ -7,7 +7,10 @@
 			<top>940</top>
 			<width>600</width>
 			<visible>[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))</visible>
-			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+			<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150" tween="quadratic" easing="in" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+			<animation effect="slide" start="0,0" end="0,16" time="150" tween="sine" easing="in" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![[[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))] | [[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))]]">Conditional</animation>
+			<animation effect="slide" start="0,16" end="0,0" time="260" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite) + !![[[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))] | [[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))]]">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),2)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-260" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),3)">Conditional</animation>
@@ -33,6 +36,10 @@
 			<control type="image"><width>600</width><height>500</height><texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),7)</visible></control>
 			<control type="image"><left>-40</left><top>-36</top><width>680</width><height>640</height><texture border="56" colordiffuse="CCFFFFFF">lumen/shadow_landscape.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),8)</visible></control>
 			<control type="image"><width>600</width><height>560</height><texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.subs.rows),8)</visible></control>
+			<control type="group">
+			<visible>[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))</visible>
+				<animation effect="slide" start="-14,0" end="0,0" time="260" tween="cubic" easing="out" reversible="false" condition="Control.IsVisible(7600) + !Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			<control type="label">
 				<left>28</left><top>20</top><width>260</width><height>32</height>
 				<font>L_Small</font><textcolor>B3FFFFFF</textcolor>
@@ -86,9 +93,9 @@
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
 					</control>
-					<control type="group"><include content="L_InkOver"><param name="of" value="7401" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7401)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7401)</visible></control>
+					<control type="group"><include content="L_InkOver"><param name="of" value="7401" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(7401)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label2]</label><visible>Control.HasFocus(7401)</visible></control>
 					</control>
@@ -385,6 +392,7 @@
 				<orientation>vertical</orientation><showonepage>false</showonepage>
 				<onleft>7401</onleft><onright>noop</onright><ondown>630</ondown>
 			</control>
+			</control>
 		</control>
 	</include>
 	<include name="L_TrackIcon_subs_onup">
@@ -396,7 +404,10 @@
 			<top>940</top>
 			<width>600</width>
 			<visible>[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))</visible>
-			<animation effect="fade" time="150" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+			<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="150" tween="quadratic" easing="in" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+			<animation effect="slide" start="0,0" end="0,16" time="150" tween="sine" easing="in" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![[[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))] | [[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))]]">Conditional</animation>
+			<animation effect="slide" start="0,16" end="0,0" time="260" tween="cubic" easing="out" reversible="false" condition="!Skin.HasSetting(lumen_lite) + !![[[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))] | [[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))]]">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-140" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),1)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-200" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),2)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="0,-260" time="1" condition="String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),3)">Conditional</animation>
@@ -422,6 +433,10 @@
 			<control type="image"><width>600</width><height>500</height><texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),7)</visible></control>
 			<control type="image"><left>-40</left><top>-36</top><width>680</width><height>640</height><texture border="56" colordiffuse="CCFFFFFF">lumen/shadow_landscape.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),8)</visible></control>
 			<control type="image"><width>600</width><height>560</height><texture border="22" colordiffuse="FF1C1C21">lumen/card22.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.osd.audio.rows),8)</visible></control>
+			<control type="group">
+			<visible>[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))</visible>
+				<animation effect="slide" start="14,0" end="0,0" time="260" tween="cubic" easing="out" reversible="false" condition="Control.IsVisible(7600) + !Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			<control type="label">
 				<left>28</left><top>20</top><width>260</width><height>32</height>
 				<font>L_Small</font><textcolor>B3FFFFFF</textcolor>
@@ -475,9 +490,9 @@
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
 					</control>
-					<control type="group"><include content="L_InkOver"><param name="of" value="7501" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>!Control.HasFocus(7501)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label2]</label><visible>!Control.HasFocus(7501)</visible></control>
+					<control type="group"><include content="L_InkOver"><param name="of" value="7501" /></include>
 					<control type="label"><left>22</left><width>492</width><height>56</height><aligny>center</aligny><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(7501)</visible></control>
 					<control type="label"><right>22</right><width>40</width><height>56</height><aligny>center</aligny><align>right</align><font>L_Card</font><textcolor>FF141416</textcolor><label>$INFO[ListItem.Label2]</label><visible>Control.HasFocus(7501)</visible></control>
 					</control>
@@ -774,9 +789,18 @@
 				<orientation>vertical</orientation><showonepage>false</showonepage>
 				<onleft>7501</onleft><onright>noop</onright><ondown>631</ondown>
 			</control>
+			</control>
 		</control>
 	</include>
 	<include name="L_TrackIcon_audio_onup">
 		<onup condition="!String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))">7501</onup>
+	</include>
+	<include name="L_TrackPopovers">
+		<control type="group" id="7600">
+			<visible>[[Control.HasFocus(630) | ControlGroup(7400).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.subs.rows))] | [[Control.HasFocus(631) | ControlGroup(7500).HasFocus()] + !String.IsEmpty(Window(Home).Property(lumen.osd.audio.rows))]</visible>
+			<animation effect="fade" start="100" end="100" delay="60" time="1" reversible="false">Visible</animation>
+		</control>
+		<include>L_TrackPopover_subs</include>
+		<include>L_TrackPopover_audio</include>
 	</include>
 </includes>

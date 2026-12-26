@@ -262,6 +262,20 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(13)</visible>
+					<control type="label">
+						<left>28</left>
+						<top>0</top>
+						<width>528</width>
+						<height>76</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+				<control type="group">
 					<include content="L_InkOver">
 						<param name="of" value="13" />
 					</include>
@@ -283,20 +297,6 @@
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(13)</visible>
-						<control type="label">
-							<left>28</left>
-							<top>0</top>
-							<width>528</width>
-							<height>76</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
@@ -443,6 +443,40 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(12)</visible>
+					<control type="label">
+						<left>8</left>
+						<top>0</top>
+						<width>56</width>
+						<height>76</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.ChannelNumberLabel]</label>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>16</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>148</left>
+						<top>0</top>
+						<width>412</width>
+						<height>76</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+				<control type="group">
 					<include content="L_InkOver">
 						<param name="of" value="12" />
 					</include>
@@ -484,40 +518,6 @@
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(12)</visible>
-						<control type="label">
-							<left>8</left>
-							<top>0</top>
-							<width>56</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>148</left>
-							<top>0</top>
-							<width>412</width>
-							<height>76</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
@@ -664,6 +664,40 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(11)</visible>
+					<control type="label">
+						<left>8</left>
+						<top>0</top>
+						<width>56</width>
+						<height>76</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.ChannelNumberLabel]</label>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>16</top>
+						<width>44</width>
+						<height>44</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>148</left>
+						<top>0</top>
+						<width>412</width>
+						<height>76</height>
+						<font>L_Menu</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+				<control type="group">
 					<include content="L_InkOver">
 						<param name="of" value="11" />
 					</include>
@@ -705,40 +739,6 @@
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_focus_text</textcolor>
 							<selectedcolor>lumen_focus_text</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<visible>!Control.HasFocus(11)</visible>
-						<control type="label">
-							<left>8</left>
-							<top>0</top>
-							<width>56</width>
-							<height>76</height>
-							<font>L_Meta</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<align>right</align>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
-						<control type="label">
-							<left>148</left>
-							<top>0</top>
-							<width>412</width>
-							<height>76</height>
-							<font>L_Menu</font>
-							<textcolor>lumen_text</textcolor>
-							<selectedcolor>lumen_text</selectedcolor>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.Label]</label>
 						</control>

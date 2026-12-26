@@ -3,14 +3,29 @@
 <window>
 	<defaultcontrol always="true">613</defaultcontrol>
 	<onload condition="!Player.PauseEnabled">SetFocus(616)</onload>
+	<onload>ClearProperty(lumen.dusk.then,home)</onload>
 	<onunload>ClearProperty(lumen.osd.scrub,home)</onunload>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 	<depth>L_Depth</depth>
 	<controls>
+		<!-- the dark under the settings menu and what is chosen in it: one for all of them, so it stays in between -->
+		<control type="image">
+			<left>640</left>
+			<top>0</top>
+			<width>1280</width>
+			<height>1080</height>
+			<texture>lumen/veil_side.png</texture>
+			<visible>$EXP[L_OSDPanel]</visible>
+			<animation type="Visible" reversible="false">
+				<effect type="fade" start="0" end="100" time="200" />
+			</animation>
+			<animation type="Hidden" reversible="false">
+				<effect type="fade" start="100" end="0" time="240" tween="sine" easing="inout" />
+			</animation>
+		</control>
 		<control type="group">
 			<visible>!$EXP[L_OSDCovered]</visible>
 			<include>L_OSDControlsIn</include>
-			<animation effect="fade" time="200" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			<control type="group" id="600">
 				<control type="grouplist" id="610">
 					<left>80</left>
@@ -203,8 +218,7 @@
 					</control>
 				</control>
 			</control>
-			<include>L_TrackPopover_subs</include>
-			<include>L_TrackPopover_audio</include>
+			<include>L_TrackPopovers</include>
 			<control type="group" id="690">
 				<visible>Player.SeekEnabled</visible>
 				<!-- the bar as a button: nothing drawn, the dot above shows it has the focus -->
@@ -238,6 +252,12 @@
 					<action>seek</action>
 					<onup>noop</onup>
 					<ondown>610</ondown>
+					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="0" end="100" time="140" />
+					</animation>
+					<animation type="Hidden" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="100" end="0" time="120" />
+					</animation>
 					<visible>Control.HasFocus(691) + !VideoPlayer.Content(livetv)</visible>
 				</control>
 				<control type="slider">
@@ -252,6 +272,12 @@
 					<action>pvr.seek</action>
 					<onup>noop</onup>
 					<ondown>610</ondown>
+					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="0" end="100" time="140" />
+					</animation>
+					<animation type="Hidden" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="100" end="0" time="120" />
+					</animation>
 					<visible>Control.HasFocus(691) + VideoPlayer.Content(livetv)</visible>
 				</control>
 			</control>

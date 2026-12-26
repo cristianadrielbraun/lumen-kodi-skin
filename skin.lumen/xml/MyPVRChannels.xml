@@ -344,6 +344,74 @@
 						</control>
 					</control>
 					<control type="group">
+						<visible>!Control.HasFocus(50)</visible>
+						<control type="label">
+							<left>12</left>
+							<top>0</top>
+							<width>60</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.ChannelNumberLabel]</label>
+						</control>
+						<control type="image">
+							<left>92</left>
+							<top>12</top>
+							<width>52</width>
+							<height>52</height>
+							<texture>$INFO[ListItem.Icon]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="label">
+							<left>168</left>
+							<top>0</top>
+							<width>340</width>
+							<height>76</height>
+							<font>L_Menu</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.ChannelName]</label>
+						</control>
+						<control type="label">
+							<left>532</left>
+							<top>8</top>
+							<width>340</width>
+							<height>40</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text</textcolor>
+							<selectedcolor>lumen_text</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Title]</label>
+							<scroll>false</scroll>
+						</control>
+						<control type="progress">
+							<left>532</left>
+							<top>54</top>
+							<width>340</width>
+							<height>6</height>
+							<info>ListItem.Progress</info>
+							<texturebg border="3" colordiffuse="33FFFFFF">lumen/bar.png</texturebg>
+							<midtexture border="3" colordiffuse="lumen_text">lumen/bar.png</midtexture>
+							<visible>!String.IsEmpty(ListItem.Title)</visible>
+						</control>
+						<control type="label">
+							<left>908</left>
+							<top>0</top>
+							<width>296</width>
+							<height>76</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.NextTitle]</label>
+							<scroll>false</scroll>
+						</control>
+					</control>
+					<control type="group">
 						<include content="L_InkOver">
 							<param name="of" value="50" />
 						</include>
@@ -418,74 +486,6 @@
 								<font>L_Meta</font>
 								<textcolor>lumen_focus_text</textcolor>
 								<selectedcolor>lumen_focus_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.NextTitle]</label>
-								<scroll>false</scroll>
-							</control>
-						</control>
-						<control type="group">
-							<visible>!Control.HasFocus(50)</visible>
-							<control type="label">
-								<left>12</left>
-								<top>0</top>
-								<width>60</width>
-								<height>76</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_text_dim</textcolor>
-								<selectedcolor>lumen_text_dim</selectedcolor>
-								<align>right</align>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.ChannelNumberLabel]</label>
-							</control>
-							<control type="image">
-								<left>92</left>
-								<top>12</top>
-								<width>52</width>
-								<height>52</height>
-								<texture>$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
-							<control type="label">
-								<left>168</left>
-								<top>0</top>
-								<width>340</width>
-								<height>76</height>
-								<font>L_Menu</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.ChannelName]</label>
-							</control>
-							<control type="label">
-								<left>532</left>
-								<top>8</top>
-								<width>340</width>
-								<height>40</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_text</textcolor>
-								<selectedcolor>lumen_text</selectedcolor>
-								<aligny>center</aligny>
-								<label>$INFO[ListItem.Title]</label>
-								<scroll>false</scroll>
-							</control>
-							<control type="progress">
-								<left>532</left>
-								<top>54</top>
-								<width>340</width>
-								<height>6</height>
-								<info>ListItem.Progress</info>
-								<texturebg border="3" colordiffuse="33FFFFFF">lumen/bar.png</texturebg>
-								<midtexture border="3" colordiffuse="lumen_text">lumen/bar.png</midtexture>
-								<visible>!String.IsEmpty(ListItem.Title)</visible>
-							</control>
-							<control type="label">
-								<left>908</left>
-								<top>0</top>
-								<width>296</width>
-								<height>76</height>
-								<font>L_Meta</font>
-								<textcolor>lumen_text_dim</textcolor>
-								<selectedcolor>lumen_text_dim</selectedcolor>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.NextTitle]</label>
 								<scroll>false</scroll>
