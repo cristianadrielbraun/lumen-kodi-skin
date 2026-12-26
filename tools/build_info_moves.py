@@ -375,6 +375,11 @@ def standing(where, time, *controls):
 	return control('group', vis(where), anim('Hidden', effect('fade', '100', '100', str(time))), *controls)
 
 
+def comes_back(e, cond):
+	"""A fade in for when the focus has left (build_home.py gives_way): over for good on a page that never has it."""
+	return e.tag == 'animation' and e.get('effect') == 'fade' and e.get('end') == '100' and re.fullmatch(r'!\[(Control\.HasFocus\(\d+\)|ControlGroup\(\d+\)\.HasFocus\(\))\]', cond)
+
+
 def bar():
 	"""Home's top bar, as it looks with the focus on a row."""
 	root = ET.fromstring('<r>%s</r>' % '\n'.join(home.top_bar_background() + home.top_bar(lambda name: '')))
@@ -383,7 +388,7 @@ def bar():
 	def kept_ones(e):
 		for c in list(e):
 			if c.tag != 'control':
-				if c.tag == 'animation' and never.fullmatch(c.get('condition')):
+				if c.tag == 'animation' and (never.fullmatch(c.get('condition')) or comes_back(c, c.get('condition'))):
 					e.remove(c)
 				continue
 			gone = any(a.get('effect') == 'fade' and a.get('end') == '0' and lasting(a.get('condition')) for a in c.findall('animation'))
@@ -1290,7 +1295,7 @@ def written(*controls):
 				given = {q.get('name'): q.get('value') for q in c.findall('param')}
 				c.tag, c.attrib = 'animation', {'effect': 'slide', 'start': '0,0', 'end': given['by'], 'time': '1', 'condition': given['at']}
 				c[:], c.text = [], 'Conditional'
-			elif cond.endswith(LITE) or c.tag == 'animation' and re.fullmatch(never, cond) or c.tag.startswith('on') or c.tag == 'control' and c.get('type') == 'button' and not c.findtext('label'):
+			elif cond.endswith(LITE) or c.tag == 'animation' and re.fullmatch(never, cond) or comes_back(c, cond) or c.tag.startswith('on') or c.tag == 'control' and c.get('type') == 'button' and not c.findtext('label'):
 				e.remove(c)
 			elif c.tag == 'control' and any(a.get('effect') == 'fade' and a.get('end') == '0' and re.fullmatch(always, re.sub(r'^\[(.*)\] \+ !%s$' % re.escape(LITE), r'\1', a.get('condition') or '')) for a in c.findall('animation')):
 				e.remove(c)

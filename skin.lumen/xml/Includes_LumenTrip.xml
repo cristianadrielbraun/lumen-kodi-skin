@@ -4755,7 +4755,8 @@
 								</control>
 							</control>
 							<control type="group">
-								<animation effect="fade" start="100" end="0" time="150" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
+								<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
 								<control type="group">
 									<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
 									<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>

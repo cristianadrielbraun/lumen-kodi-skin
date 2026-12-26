@@ -1086,13 +1086,13 @@
 					<width>244</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(1721) | Control.HasFocus(1722)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1721) | Control.HasFocus(1722)]] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(1721) | Control.HasFocus(1722)]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 				<control type="image">
 					<width>244</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721) | Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721) | Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721) | Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 			</control>
 			<control type="group">
@@ -1119,7 +1119,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textcolor>E6FFFFFF</textcolor>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 				<control type="label">
 					<width>244</width>
@@ -1129,7 +1129,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textcolor>FF141418</textcolor>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[!Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[!Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[!Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[!Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 			</control>
 			<control type="group">
@@ -1156,7 +1156,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textcolor>E6FFFFFF</textcolor>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 				<control type="label">
 					<width>244</width>
@@ -1166,7 +1166,7 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textcolor>FF141418</textcolor>
-					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" condition="[!Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" condition="[!Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[!Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[!Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 			</control>
 		</control>

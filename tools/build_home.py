@@ -518,6 +518,12 @@ def fade_out(condition, time=150):
 	return '<animation effect="fade" start="100" end="0" time="%d" condition="%s">Conditional</animation>' % (time, escape(condition))
 
 
+def gives_way(condition, time=220):
+	"""A fade out while the condition holds, and in again, both at the pace of the light that comes or goes meanwhile (tab_step). As one animation
+	Kodi would play the way back backwards, slow at first: a tab's text stayed dark after its light had left."""
+	return tab_step(condition, '0', time, 'fade', at_rest='100')
+
+
 def image(left, top, width, height, texture, color='FFFFFFFF', extra='', border=None):
 	b = ' border="%d"' % border if border else ''
 	return ('<control type="image"><left>%d</left><top>%d</top><width>%d</width><height>%d</height>'
@@ -574,8 +580,8 @@ def top_bar_background():
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
-	shrink = '<animation effect="zoom" start="100,100" end="1,100" center="%d,72" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (split, NOT_SEARCH)
-	slide = '<animation effect="slide" end="%d,0" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>' % (travel, NOT_SEARCH)
+	shrink = tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="%d,72"' % split, '100,100')
+	slide = tab_step(NOT_SEARCH, '%d,0' % travel, 280)
 	# body split into rect + right cap so no grey piece overlaps another (overlaps show while fading)
 	for k, shown in hidden_count():
 		cut = DL_GAP * k
@@ -654,7 +660,7 @@ def tab_highlight():
 		('current page', 'ControlGroup(9000).HasFocus() | %s | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
 	):
 		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)
-		out.append('\t\t\t<control type="group">%s' % fade_out(hidden))
+		out.append('\t\t\t<control type="group">%s' % gives_way(hidden))
 		names = [t[4] for t in TABS]
 		shifts = ''
 		for name, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
@@ -685,9 +691,9 @@ def top_bar(moves):
 	collapse = lambda: fade_out(NOT_SEARCH, 200)
 	w(image(728, 40, 32, 64, 'pill_r.png', 'FFFFFFFF', collapse()))
 	w(image(152, 40, 576, 64, 'white.png', 'FFFFFFFF',
-	        '<animation effect="zoom" start="100,100" end="1,100" center="728,72" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>' % NOT_SEARCH + collapse()))
+	        tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="728,72"', '100,100') + collapse()))
 	w('<control type="group">')
-	w('\t<animation effect="slide" end="%d,0" time="280" tween="cubic" easing="out" condition="%s">Conditional</animation>%s' % (travel, NOT_SEARCH, collapse()))
+	w('\t' + tab_step(NOT_SEARCH, '%d,0' % travel, 280) + collapse())
 	w('\t' + image(120, 40, 32, 64, 'pill_l.png'))
 	w('\t' + image(140, 54, 36, 36, 'icon_search.png', DARK))
 	w('</control>')
@@ -723,11 +729,11 @@ def top_bar(moves):
 			if label.endswith('.png'):  # icon tab, drawn like the search icon
 				only = ('<visible>%s</visible>' % tab_on(page) if tab_on(page) else '') + shift_right(page)
 				w(image(left + (width - 36) // 2, 54, 36, 36, label, color,
-				        fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"') + only))
+				        gives_way(hidden) + only))
 				continue
 			w('<control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><align>center</align><aligny>center</aligny>'
 			  '<font>L_Menu</font><textcolor>%s</textcolor><label>%s</label>%s%s</control>' % (left, width, color, label,
-			  fade_out(hidden, 220).replace('time="220"', 'time="220" tween="cubic" easing="out"'), shift_right(page)))
+			  gives_way(hidden), shift_right(page)))
 	w('</control>')
 	w('<control type="label">' + moves('L_HomeClock') + '<left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
 	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label>'

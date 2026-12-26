@@ -57,10 +57,11 @@ def variable(name, *values):
 	return E('variable', *[E('value', text, condition=when) if text else E('value', condition=when) for text, when in values], name=name)
 
 
-def fade_out(condition, time=220):
-	"""As the top bar's labels: a control that is always there, seen or not. In Lite at once."""
-	return [E('animation', 'Conditional', effect='fade', start='100', end='0', time=str(t), tween='cubic', easing='out', condition='[%s] + %s' % (condition, on))
-	        for t, on in ((time, '!' + LITE), (1, LITE))]
+def fade_out(condition, time=180):
+	"""As the top bar's labels (build_home.py gives_way): a control that is always there, seen or not; both ways at the pace of the tabs' light. In Lite at once."""
+	fade = lambda start, end, when, t, on: E('animation', 'Conditional', effect='fade', start=start, end=end, time=str(t), tween='cubic', easing='out', reversible='false',
+	                                         condition='[%s] + %s' % (when, on))
+	return [f for t, on in ((time, '!' + LITE), (1, LITE)) for f in (fade('100', '0', condition, t, on), fade('0', '100', '![%s]' % condition, t, on))]
 
 
 def on(items):
