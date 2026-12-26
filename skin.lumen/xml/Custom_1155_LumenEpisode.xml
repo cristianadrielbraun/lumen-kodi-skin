@@ -179,6 +179,7 @@ the person page, Custom_1157).
 				<label>$VAR[L_EpVerb]$INFO[Window(Home).Property(lumen.ep.code), ,]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -201,6 +202,7 @@ the person page, Custom_1157).
 				<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -217,6 +219,7 @@ the person page, Custom_1157).
 				<label>$LOCALIZE[31825]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -236,6 +239,7 @@ the person page, Custom_1157).
 					<label>$VAR[L_EpisodeWatchedLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -250,6 +254,7 @@ the person page, Custom_1157).
 				<label>$VAR[L_EpisodeDownload]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -267,6 +272,7 @@ the person page, Custom_1157).
 				<label>$LOCALIZE[31827]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -282,6 +288,7 @@ the person page, Custom_1157).
 				<label>$LOCALIZE[31828]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -298,6 +305,7 @@ the person page, Custom_1157).
 				<label>$LOCALIZE[31830]</label>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -308,6 +316,7 @@ the person page, Custom_1157).
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
 			</control>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1189</include>
 
 		<!-- a downloaded file: its subtitles (subs.py registry), and what is in it (files.py) -->
 		<control type="label">

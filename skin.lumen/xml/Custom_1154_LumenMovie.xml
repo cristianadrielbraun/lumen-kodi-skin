@@ -188,6 +188,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -209,6 +210,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -225,6 +227,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$INFO[Window(Home).Property(lumen.movie.extras)]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -242,6 +245,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$LOCALIZE[31825]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -260,6 +264,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$VAR[L_MovieWatchedLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -276,6 +281,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$VAR[L_MovieListLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -291,6 +297,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$VAR[L_MovieDownload]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -309,6 +316,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$LOCALIZE[31827]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -325,6 +333,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<label>$LOCALIZE[31828]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -335,6 +344,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				</control>
 
 			</control>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1179</include>
 
 			<!-- a downloaded file: its subtitles (subs.py registry), and what is in it (files.py) -->
 			<control type="label">

@@ -106,6 +106,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 					<label>$LOCALIZE[31889]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -116,6 +117,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 					<onclick>ActivateWindow(1102)</onclick>
 				</control>
 			</control>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1172</include>
 
 			<!-- Known for: the titles, best known first. The row keeps the last person's cards until it reloads: hidden
 			     (not invisible, which would drop the focus) until its cards are this person's -->

@@ -17,6 +17,7 @@
 	<include file="Includes_LumenSlots.xml" />
 	<include file="Includes_LumenLibraryTab.xml" />
 	<include file="Includes_LumenSettings.xml" />
+	<include file="Includes_LumenButtons.xml" condition="!Skin.HasSetting(lumen_lite)" />
 	<include file="Includes_LumenSeasons.xml" />
 	<include file="Includes_LumenPlayer.xml" />
 	<include file="Includes_LumenPlayerParts.xml" />

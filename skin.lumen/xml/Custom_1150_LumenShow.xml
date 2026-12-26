@@ -166,6 +166,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<label>$VAR[L_ShowPlayLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -187,6 +188,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<label>$INFO[Window(Home).Property(lumen.show.dl_label)]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -205,6 +207,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<label>$VAR[L_ShowAutoLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -223,6 +226,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<label>$VAR[L_ShowListLabel]</label>
 					<font>L_MenuFocus</font>
 					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 					<focusedcolor>FF141418</focusedcolor>
 					<textoffsetx>40</textoffsetx>
 					<aligny>center</aligny>
@@ -232,6 +236,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 			</control>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1159</include>
 
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShLower</include>

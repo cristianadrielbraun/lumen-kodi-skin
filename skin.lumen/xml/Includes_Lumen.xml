@@ -1327,6 +1327,7 @@
 				<height>64</height>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -1343,6 +1344,7 @@
 				<height>64</height>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -1360,6 +1362,7 @@
 				<height>64</height>
 				<font>L_MenuFocus</font>
 				<textcolor>FFFFFFFF</textcolor>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
 				<focusedcolor>FF141418</focusedcolor>
 				<textoffsetx>40</textoffsetx>
 				<aligny>center</aligny>
@@ -1369,6 +1372,7 @@
 				<onclick>Skin.ToggleSetting(lumen_surprise_own)</onclick>
 			</control>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1700</include>
 		</control>
 		<control type="group">
 			<top>724</top>
