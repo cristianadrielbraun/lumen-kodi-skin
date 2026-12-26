@@ -60,6 +60,7 @@ GAP = 2
 # same (allowhiddenfocus in L_PosterRow and L_LandscapeRow): a grouplist scrolls to its top for the first row that can have it, so the
 # topmost row that wasn't hidden left the page blank, its ring around nothing, when Up reached it: past a row without cards, or
 # with two presses in one frame; and with no row left to go to, Up went to the top bar.
+# A row without cards can't have it: when the last card goes from under the cursor, that goes to the page's tab (LOST, L_RowGoes).
 KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
@@ -447,7 +448,7 @@ def build():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'),
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'),
 			             ('autoscroll', autoscroll_condition(p, r)), ('tab', p['page']), ('trails', 'true' if 0 < i < 6 else 'false')):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')

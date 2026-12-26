@@ -526,7 +526,7 @@ ICON_FILES = {
 	                                         'moon', 'power',
 	                                         # the card menu (Custom_1156)
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
-	                                         'search', 'stack', 'clock')},
+	                                         'search', 'stack', 'clock', 'pencil')},
 	# the sections of Home's Library tab, as a list (32)
 	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder', 'stack')},
 	# the player's buttons (62)

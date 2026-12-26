@@ -208,7 +208,8 @@ def publish_account(token):
 		home.setProperty(SETUP, '')
 	else:  # rows from an account all the same: Lumen's sign-in ended, or it is from when it used POV's
 		s = store()
-		home.setProperty(SETUP, lang.t(STOPPED if any(s.stamp(key) for key in account_keys()) else NO_MDBLIST))
+		own = keys_for('continue')  # of Kodi's library, it needs no account
+		home.setProperty(SETUP, lang.t(STOPPED if any(s.stamp(key) for key in account_keys() if key not in own) else NO_MDBLIST))
 	home.setProperty(MDBLIST_USER, account.name() if token else '')
 	home.setProperty(MDBLIST, 'in' if token else 'out')
 
@@ -327,7 +328,8 @@ def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 	publish_account(f.mdblist_token)
 	todo = list(defs) if keys is None else keys
 	if not f.mdblist_token:
-		can = TMDB_ONLY + (config.PERSONAL if f.mine.on() else ())
+		from lumen import library
+		can = TMDB_ONLY + (config.PERSONAL if f.mine.on() else ('continue',) if library.have() else ())  # what was started in Kodi's library
 		todo = [k for k in todo if (defs.get(k) or {}).get('source') in can]
 	changed, limited, lost = [], None, 0
 	monitor = xbmc.Monitor()

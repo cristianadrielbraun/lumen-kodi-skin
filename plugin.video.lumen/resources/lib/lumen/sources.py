@@ -238,10 +238,16 @@ class Fetcher:
 
 	def continue_widget(self, media):
 		"""Movies: those stopped halfway. TV: episodes stopped halfway, and the next one of the shows you follow; one entry per show,
-		newest activity first."""
-		self.mine.need(self.reserve)
-		entries = [e for e in self.mine.paused(media) if 1 < e[5] < 95]  # (when, tmdb_id, season, episode, episode title, progress %, seconds)
-		if media != 'movie':
+		newest activity first. With what goes on where it was left in Kodi (library.py), which is all there is without an MDBList account."""
+		from lumen import library
+		account = bool(self.mdblist_token) or self.mine.on()
+		entries = []  # (when, tmdb_id, season, episode, episode title, progress %, seconds)
+		if account:
+			self.mine.need(self.reserve)
+			entries = [e for e in self.mine.paused(media) if 1 < e[5] < 95]
+		entries += [(when, tmdb_id, s, e, library.episode_name(tmdb_id, s, e) if media != 'movie' else '', percent, seconds)
+		            for when, tmdb_id, s, e, percent, seconds in library.elsewhere(media)]
+		if media != 'movie' and account:
 			upnext, asked = self.mine.upnext(self.mdblist)
 			shows = self.mine.shows()
 			follow = {tmdb_id: (when, {'season': s, 'episode': e, 'title': title, 'runtime': minutes})

@@ -28,6 +28,7 @@ STRINGS = {
     'Which rows Home shows and in what order, and the MDBList account they come from.': 31059,
     'What the dice may pick for you.': 31060,
     'Show the Library tab': 31233, 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.': 31234, 'Folders and files': 31235, "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.": 31236, 'to identify': 31228,
+    'Look for new files': 31230, "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.": 31237, 'When Kodi starts': 31238, 'Every day': 31239, 'Every 6 hours': 31246,
     'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
     "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
@@ -356,6 +357,9 @@ TABS = [
   (827, 'toggle', 'Show the Library tab', 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.', dict(name='lumen_no_library', invert=True)),
   (830, 'action', 'Folders and files', "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.",
      dict(onclick=PLUGIN % 'mine_manage', label2=[('!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))', '$INFO[Window(Home).Property(lumen.lib.unknown)] ' + loc('to identify'))])),
+  (820, 'cycle', 'Look for new files', "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.",
+     dict(name='lumen_library_scan', values=['never', 'start', '24', '6'], default='24',
+          fmt=lambda v: loc({'never': 'Never', 'start': 'When Kodi starts', '24': 'Every day', '6': 'Every 6 hours'}[v]))),
   (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
      dict(name='lumen_library_view', values=['wall', 'shelves', 'columns'], default='wall', fmt=lambda v: loc({'wall': 'Tabs', 'shelves': 'Rows', 'columns': 'List'}[v]),
           also='ReloadSkin()')),  # Home reads it when it loads (tools/build_library_tab.py)

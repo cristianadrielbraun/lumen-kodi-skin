@@ -1232,6 +1232,12 @@
 					<onclick>$VAR[L_Run]action=mine_manage)</onclick>
 					<label2>$VAR[LumenSetting830]</label2>
 				</control>
+				<control type="button" id="820">
+					<label>$LOCALIZE[31230]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_library_scan,$VAR[LumenNext820])</onclick>
+					<label2>$VAR[LumenSetting820]</label2>
+				</control>
 				<control type="button" id="829">
 					<label>$LOCALIZE[31216]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1909,6 +1915,18 @@
 	<variable name="LumenSetting830">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))">$INFO[Window(Home).Property(lumen.lib.unknown)] $LOCALIZE[31228]</value>
 	</variable>
+	<variable name="LumenSetting820">
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),never)">$LOCALIZE[31772]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),start)">$LOCALIZE[31238]</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_library_scan),24) | String.IsEmpty(Skin.String(lumen_library_scan))]">$LOCALIZE[31239]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),6)">$LOCALIZE[31246]</value>
+	</variable>
+	<variable name="LumenNext820">
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),never)">start</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),start)">24</value>
+		<value condition="[String.IsEqual(Skin.String(lumen_library_scan),24) | String.IsEmpty(Skin.String(lumen_library_scan))]">6</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_scan),6)">never</value>
+	</variable>
 	<variable name="LumenSetting829">
 		<value condition="[String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">$LOCALIZE[31733]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_library_view),shelves)">$LOCALIZE[31901]</value>
@@ -2154,6 +2172,7 @@
 		<value condition="Control.HasFocus(822)">$LOCALIZE[31943]</value>
 		<value condition="Control.HasFocus(827)">$LOCALIZE[31234]</value>
 		<value condition="Control.HasFocus(830)">$LOCALIZE[31236]</value>
+		<value condition="Control.HasFocus(820)">$LOCALIZE[31237]</value>
 		<value condition="Control.HasFocus(829)">$LOCALIZE[31217]</value>
 		<value condition="Control.HasFocus(809)">$LOCALIZE[31779]</value>
 		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>

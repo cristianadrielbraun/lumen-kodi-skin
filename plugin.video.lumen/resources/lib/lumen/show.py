@@ -199,8 +199,12 @@ def watched_count():
 	return _records(lambda con: con.execute('SELECT COUNT(*) FROM watched_status').fetchone()[0], 0)
 
 
-def is_watched(tmdb_id, season=None, episode=None):
-	"""Whether you watched this movie, or this episode of a show."""
+def is_watched(tmdb_id, season=None, episode=None, kodi=True):
+	"""Whether you watched this movie, or this episode of a show. kodi: or Kodi's library has it so (library.py), from before Lumen."""
+	if kodi:
+		from lumen import library
+		if library.seen('movie' if season is None else 'episode', tmdb_id, season, episode):
+			return True
 	if season is None:
 		where, values = "db_type = 'movie' AND media_id = ?", (str(tmdb_id),)
 	else:
@@ -208,22 +212,30 @@ def is_watched(tmdb_id, season=None, episode=None):
 	return _records(lambda con: con.execute('SELECT 1 FROM watched_status WHERE %s LIMIT 1' % where, values).fetchone() is not None, False)
 
 
-def _history(tmdb_id):
-	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show."""
-	return _records(lambda con: (
+def _history(tmdb_id, kodi=True):
+	"""({(season, episode)} watched, {(season, episode): percent} in progress) for one show. kodi: with what only Kodi's library has."""
+	watched, progress = _records(lambda con: (
 		{(int(s), int(e)) for s, e in con.execute(
 			"SELECT season, episode FROM watched_status WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))},
 		{(int(s), int(e)): float(p) for s, e, p in con.execute(
 			"SELECT season, episode, resume_point FROM progress WHERE db_type = 'episode' AND media_id = ?", (str(tmdb_id),))}), (set(), {}))
+	if kodi:
+		from lumen import library
+		seen, halfway = library.marks(tmdb_id)
+		progress = {**{at: percent for at, percent in halfway.items() if at not in watched}, **progress}
+		watched = watched | seen
+	return watched, progress
 
 
 def _continue_entry(profile, tmdb_id):
 	"""The episode this show goes on with, when it was stopped halfway or TV Continue Watching has it, as in that row; else None."""
-	from lumen import history
-	if not history.leads():
-		return _row_entry(profile, tmdb_id)
-	at = history.going_on(tmdb_id)
-	return at and {'season': at[0], 'episode': at[1], 'resume': [at[2], 100],
+	from lumen import history, library
+	at = next(((season, number, percent) for _, _, season, number, percent, _ in library.elsewhere('tv', tmdb_id)), None)  # last played in Kodi alone
+	if not at:
+		if not history.leads():
+			return _row_entry(profile, tmdb_id)
+		at = history.going_on(tmdb_id)
+	return at and {'season': at[0], 'episode': at[1], **({'resume': [at[2], 100]} if at[2] else {}),
 	               'path': _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=at[0], episode=at[1])}
 
 

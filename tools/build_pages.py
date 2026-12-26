@@ -1868,6 +1868,11 @@ def card_menu():
 		                [(None, 'SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)'),
 		                 (None, 'SetProperty(lumen.list.query,action=similar&media=%s&tmdb_id=%s,home)' % (media, tmdb)),
 		                 (None, 'ActivateWindow(1153)')], cond))
+	# a title of yours that is another one (lumen/correct.py)
+	for cond, own, media, args in ((mv, 'lumen.movie.local', 'movie', per['movie'][2]), (ep, 'lumen.ep.local', 'episode', ep_args),
+	                               (tv, 'lumen.show.local', 'tv', 'tmdb_id=' + prop('lumen.show.id'))):
+		entries.append(('$LOCALIZE[31247]', 'pencil', [(None, plugin % ('mine_fix&media=%s&%s' % (media, args)))],
+		                '%s + %s + !%s' % (cond, loaded, empty(own))))
 	# Remove from Continue Watching (a card of that row)
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
 		entries.append(('$LOCALIZE[31887]', 'clock', [(None, plugin % ('cw_hide&media=%s&tmdb_id=%s' % (media, tmdb)))],

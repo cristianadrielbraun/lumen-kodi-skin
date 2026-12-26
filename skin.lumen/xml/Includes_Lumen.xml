@@ -845,6 +845,12 @@
 			</focusedlayout>
 		</definition>
 	</include>
+	<!-- a row of Home without cards goes a frame later than its list: in a group that isn't shown Kodi asks nothing of the controls, so the
+	     list would keep the focus, and the ring be around nothing, after the last title of Continue Watching was finished or taken out.
+	     Like this the list can't have the focus any more, and Kodi gives it to the default control (LOST, tools/build_home.py) -->
+	<include name="L_RowGoes">
+		<animation effect="fade" start="100" end="100" time="1">Hidden</animation>
+	</include>
 
 	<!-- The rows' lists have a sortby that changes nothing (the titles' playlist position, which none has): Kodi reloads every
 	     list without one each time a video starts and stops, a Python call for each. The service gives a row a new path
@@ -859,6 +865,7 @@
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
 		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
 		<param name="trails">false</param>
+		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<param name="list">false</param>  <!-- the full list's -->
 		<param name="only" />  <!-- L_RowClick's -->
 		<definition>
@@ -867,6 +874,7 @@
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
+				<include condition="$PARAM[home]">L_RowGoes</include>
 				<control type="label">
 					<left>40</left>
 					<top>-10</top>  <!-- clear of the focus ring of the row's cards -->
@@ -882,7 +890,7 @@
 					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_ListRow</include>
 					<include condition="$PARAM[list]">L_ListOwn</include>
 					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
-					<visible allowhiddenfocus="true">![$PARAM[far]]</visible>
+					<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>
@@ -914,12 +922,14 @@
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
 		<param name="tab">movies</param>  <!-- a row of Home: its page (tools/build_home.py tab_moves) -->
 		<param name="trails">false</param>
+		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<definition>
 			<control type="group">
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<include content="L_TabTrails" condition="$PARAM[trails] + !Skin.HasSetting(lumen_lite)"><param name="here" value="String.IsEqual(Window(Home).Property(lumen.page),$PARAM[tab])" /><param name="by" value="80" /></include>
 				<visible>$PARAM[shown]</visible>
+				<include condition="$PARAM[home]">L_RowGoes</include>
 				<control type="label">
 					<left>40</left>
 					<top>-10</top>  <!-- clear of the focus ring of the row's cards -->
@@ -942,7 +952,7 @@
 				</control>
 				<control type="list" id="$PARAM[id]">
 					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
-					<visible allowhiddenfocus="true">![$PARAM[far]]</visible>
+					<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>
 					<left>20</left>
 					<top>40</top>
 					<width>1900</width>

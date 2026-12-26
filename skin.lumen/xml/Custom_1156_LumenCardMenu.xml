@@ -584,6 +584,27 @@
 						<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)]</visible>
 					</item>
 					<item>
+						<label>$LOCALIZE[31247]</label>
+						<property name="lumen.icon">lumen/menu_pencil.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=mine_fix&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31247]</label>
+						<property name="lumen.icon">lumen/menu_pencil.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=mine_fix&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),episode) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.ep.local))</visible>
+					</item>
+					<item>
+						<label>$LOCALIZE[31247]</label>
+						<property name="lumen.icon">lumen/menu_pencil.png</property>
+						<onclick>Dialog.Close(1156,true)</onclick>
+						<onclick>$VAR[L_Run]action=mine_fix&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+						<visible>String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) + String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+					</item>
+					<item>
 						<label>$LOCALIZE[31887]</label>
 						<property name="lumen.icon">lumen/menu_clock.png</property>
 						<onclick>Dialog.Close(1156,true)</onclick>

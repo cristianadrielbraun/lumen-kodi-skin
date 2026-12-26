@@ -249,10 +249,10 @@ def more(profile, tmdb_id, kind):
 
 # --- Watched toggle -------------------------------------------------------------------------------------------
 
-def is_watched(tmdb_id, season=None, episode=None):
+def is_watched(tmdb_id, season=None, episode=None, kodi=True):
 	"""As the show page reads it (show._records)."""
 	from lumen import show
-	return show.is_watched(tmdb_id, season, episode)
+	return show.is_watched(tmdb_id, season, episode, kodi)
 
 
 def reveal(home):
@@ -301,7 +301,7 @@ def _pov_mark(params, was):
 	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.pov/?%s)' % urlencode(pov))
 	for _ in range(40):  # POV runs separately; wait (max ~10 s) until its database shows the change
 		time.sleep(0.25)
-		if is_watched(tmdb_id, season if media == 'episode' else None, number) != was:
+		if is_watched(tmdb_id, season if media == 'episode' else None, number, kodi=False) != was:
 			return True
 	return False
 
@@ -323,7 +323,8 @@ def mark(params):
 			mine, was = True, is_watched(tmdb_id, season, number)
 		except Exception as e:
 			refresh.log('no history yet: %s' % e, xbmc.LOGWARNING)
-	if not history.leads() and not _pov_mark(params, was):
+	# POV has nothing to take back of what only Kodi's library has as watched
+	if not history.leads() and is_watched(tmdb_id, season, number, kodi=False) == was and not _pov_mark(params, was):
 		xbmcgui.Dialog().notification('Lumen', t('POV did not confirm the change'), xbmcgui.NOTIFICATION_WARNING, 3000)
 		return
 	now = not was
@@ -333,9 +334,9 @@ def mark(params):
 			history.mark({title: time.time()})
 		else:
 			history.unmark([title])
+	library.mark(media, tmdb_id, season, number, now)  # before the page: it asks Kodi's library too
 	_page(media, tmdb_id, season, number, now)
 	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
-	library.mark(media, tmdb_id, season, number, now)
 	library_tab.publish()  # the Library tab, if it is what this was marked from
 	try:
 		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)

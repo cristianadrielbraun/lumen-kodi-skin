@@ -698,7 +698,7 @@ def resume_percent(job):
 	if history.leads():
 		return history.stopped_at(history.key(job['media'], job['tmdb_id'], job.get('season'), job.get('episode')))
 	if job['media'] == 'episode':
-		watched, progress = show._history(job['tmdb_id'])
+		watched, progress = show._history(job['tmdb_id'], kodi=False)
 		key = (int(job['season']), int(job['episode']))
 		if key in watched:
 			return 0

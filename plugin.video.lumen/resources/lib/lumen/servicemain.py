@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, history, lane, lang, library, mine, net, paths, refresh, sources
+from lumen import account, config, folders, history, lane, lang, library, mine, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -358,6 +358,7 @@ class Service(xbmc.Monitor):
 		self.held_keys = None  # on the box: tells a held OK or Back from a second press (heldkeys.py)
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 		self.library = library.keeper = library.Keeper(self.pause)  # what Kodi's library has
+		self.folders = folders.Watcher()  # new files in its folders
 
 	def pause(self, seconds):
 		"""Wait; True when the threads should end (Kodi closing, or a restart on new code)."""
@@ -610,6 +611,10 @@ class Service(xbmc.Monitor):
 					subs.service_tick(self.player.isPlaying())
 				except Exception as e:
 					refresh.log('subtitles check failed: %s' % e, xbmc.LOGWARNING)
+			try:
+				self.folders.tick(now, self.player.isPlaying())
+			except Exception as e:
+				refresh.log('folders not looked at: %s' % e, xbmc.LOGWARNING)
 			self.heartbeat(now)
 			self.player.sample()
 			if self.waitForAbort(10):
@@ -638,6 +643,7 @@ class Service(xbmc.Monitor):
 	def onNotification(self, sender, method, data):
 		if method.startswith('VideoLibrary.'):
 			self.library.told(method, data)
+			self.folders.told(method)
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):

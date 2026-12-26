@@ -115,6 +115,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'mine_filter': lambda p: _m('browse').filter_(p),
 	'mine_missing': lambda p: _m('browse').missing(p),
 	'mine_manage': lambda p: _m('identify').manage(p),
+	'mine_fix': lambda p: _m('correct').fix(p),
 	'dl_pause': lambda p: _m('downloads').pause_toggle(p),
 	'dl_folder': lambda p: _m('downloads').pick_folder(tv=p.get('kind') == 'tv'),  # Lumen settings > Downloads > Download folder
 	'dl_add': lambda p: _m('downloads').add(p),

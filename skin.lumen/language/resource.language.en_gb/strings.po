@@ -757,6 +757,18 @@ msgctxt "#31236"
 msgid "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify."
 msgstr ""
 
+msgctxt "#31237"
+msgid "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files."
+msgstr ""
+
+msgctxt "#31238"
+msgid "When Kodi starts"
+msgstr ""
+
+msgctxt "#31239"
+msgid "Every day"
+msgstr ""
+
 msgctxt "#31240"
 msgid "Collections"
 msgstr ""
@@ -783,6 +795,14 @@ msgstr ""
 #. Surprise page, a button that is on or off: picks from what the user has
 msgctxt "#31245"
 msgid "From your library"
+msgstr ""
+
+msgctxt "#31246"
+msgid "Every 6 hours"
+msgstr ""
+
+msgctxt "#31247"
+msgid "Wrong title? Correct it"
 msgstr ""
 
 #: /xml/Includes_Lumen.xml

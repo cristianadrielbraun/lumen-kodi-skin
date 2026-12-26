@@ -564,6 +564,8 @@ def _journal(since, reserve, changed):
 			return False
 		rows += [r for r in page.get('journal') or [] if r.get('category') == 'watched' and r.get('item_type') in ('movie', 'episode') and _tmdb(r)]
 
+	gone = set()
+
 	def work(con):
 		unsent = _unsent(con)
 		for r in sorted(rows, key=lambda r: r.get('action_at') or ''):
@@ -575,13 +577,19 @@ def _journal(since, reserve, changed):
 				when = r.get('value_at') or r.get('action_at') or ''
 				if here and abs(epoch(here[0]) - epoch(when)) <= SAME:
 					continue  # Lumen's own mark, coming back
+				gone.discard(k)
 				con.execute('INSERT OR REPLACE INTO watched_status VALUES (?, ?, ?, ?, ?, ?)', _row(k) + (when, ''))
 			elif here:
 				con.execute('DELETE FROM watched_status WHERE ' + THIS, _row(k))
+				gone.add(k)
 			else:
 				continue
 			changed.add('watched')
 	_run(work)
+	if gone:  # Kodi's library too, or it would still count as watched here
+		from lumen import library
+		for k in gone:
+			library.mark(k[0], k[1], *(k[2:] or (None, None)), False)
 	return True
 
 

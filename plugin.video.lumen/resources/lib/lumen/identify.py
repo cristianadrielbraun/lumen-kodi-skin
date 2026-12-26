@@ -6,14 +6,17 @@ it is, and so does what the library has under no number that TMDb knows, as Lume
 
 What you say about a file is kept here, in the profile: nothing is written in your folders, and Kodi's library doesn't change. library.py takes
 these files into its index under numbers below 0 (adopt()), so Lumen has them as it has Kodi's: they play, and their cards say they are yours.
-What you say about a title of Kodi's library goes into that library.
+What you say about a title of Kodi's library goes into that library (correct.py: also when Kodi took it for another one). One you leave out stays there,
+and Lumen doesn't show it.
 
   action=mine_manage   the Manage button of Home's Library tab: the files that wait, look for new files, add a folder. do=identify, do=scan,
                        do=add: that one straight away
 
 Files, in the profile:
-  unidentified.json   {t, files: [{path, media, root, folder}], shows: {folder: Kodi's id of the show in it}}: what the last look() found
-  identified.json     {last, files: {path: {id, media, tmdb, title, year, season, episode, added, gone}}, out: [path, or movie:<id>, show:<id>]}
+  unidentified.json   {t, files: [{path, media, root, folder}], shows: {folder: Kodi's id of the show in it}, gone: [{kind, id, path}] (folders.py),
+                      mounts: [the drives that Kodi's titles are on]}: what the last look() found
+  identified.json     {last, files: {path: {id, media, tmdb, title, year, season, episode, added, gone}}, out: [path, or movie:<id>, show:<id>,
+                      episode:<id>]}
 """
 import collections
 import glob
@@ -28,7 +31,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import paths
+from lumen import folders, paths
 from lumen.lang import t
 from lumen.store import save
 
@@ -67,10 +70,13 @@ def _key(path):
 
 # --- Your folders, and what Kodi's library has of them ------------------------------------------------------------------
 
+# From Kodi's own database. roots: [(path, media, how many folders deep)] it scans; shut: the folders left out of that; has: the files in the library;
+# shows: {file: Kodi's id of its show}; titles: {file: (its path, movie or episode, Kodi's id, a movie's other versions)}
+Kodi = collections.namedtuple('Kodi', 'roots shut has shows titles')
+
+
 def _kodi():
-	"""(roots, shut, has, shows) from Kodi's own database, as no call tells which folders it scans: roots [(path, media, how many folders deep)];
-	shut: the folders left out of the scan; has: the files in the library; shows: {file: Kodi's id of its show}. LookupError when it isn't on this
-	device (MySQL)."""
+	"""What no call tells. LookupError when it isn't on this device (MySQL)."""
 	try:
 		with open(xbmcvfs.translatePath('special://profile/advancedsettings.xml'), encoding='utf-8', errors='replace') as f:
 			if '<videodatabase>' in f.read():
@@ -90,9 +96,18 @@ def _kodi():
 			else:
 				roots.append((path, 'movie' if content == 'movies' else 'tv', deep or 0))
 		whole = lambda path, name: name if '://' in name else path + name
-		shows = {}
-		for path, name, show in con.execute('SELECT strPath, strFilename, idShow FROM episode JOIN files USING (idFile) JOIN path USING (idPath)'):
+		shows, titles, more = {}, {}, {}
+		for path, name, show, number in con.execute('SELECT strPath, strFilename, idShow, idEpisode FROM episode JOIN files USING (idFile) JOIN path USING (idPath)'):
 			shows[_key(whole(path, name))] = show
+			titles[_key(whole(path, name))] = whole(path, name), 'episode', number, ()
+		try:
+			for path, name, number in con.execute("SELECT strPath, strFilename, idMedia FROM videoversion JOIN files USING (idFile) JOIN path USING (idPath) WHERE media_type = 'movie'"):
+				more.setdefault(number, []).append(whole(path, name))
+		except sqlite3.OperationalError:  # Kodi 20
+			pass
+		for path, name, number in con.execute('SELECT strPath, strFilename, idMovie FROM movie JOIN files USING (idFile) JOIN path USING (idPath)'):
+			file = whole(path, name)
+			titles[_key(folders.first(file))] = file, 'movie', number, tuple(one for one in more.get(number, ()) if one != file)
 		has = set(shows)
 		for table in ('movie', 'musicvideo', 'videoversion'):  # the last one since Kodi 21: a movie's other versions and its extras
 			try:
@@ -100,14 +115,14 @@ def _kodi():
 					has.update(map(_key, whole(path, name)[8:].split(' , ') if name.startswith('stack://') else [whole(path, name)]))
 			except sqlite3.OperationalError:
 				pass
-		return roots, shut, has, shows
+		return Kodi(roots, shut, has, shows, titles)
 	finally:
 		con.close()
 
 
 def _list(folder):
-	folders, files = xbmcvfs.listdir(folder)
-	return sorted(name.rstrip('/\\') for name in folders), sorted(files)
+	inside, files = xbmcvfs.listdir(folder)
+	return sorted(name.rstrip('/\\') for name in inside), sorted(files)
 
 
 def _walk(root, deep, shut, stop):
@@ -121,8 +136,8 @@ def _walk(root, deep, shut, stop):
 		folder, between = to_do.pop()
 		if xbmcvfs.exists(folder + '.nomedia'):  # as Kodi's scan does: a list of the folder leaves out what is hidden
 			continue
-		folders, files = _list(folder)
-		disc = next((name for name in folders if name.lower() in DISCS), None)
+		inside, files = _list(folder)
+		disc = next((name for name in inside if name.lower() in DISCS), None)
 		if disc:
 			yield folder + disc + line + DISCS[disc.lower()], between
 			continue
@@ -131,17 +146,17 @@ def _walk(root, deep, shut, stop):
 			if kind.lower() in VIDEO and not name.startswith('.') and not NOT_ONE.search(stem):
 				yield folder + name, between
 		if len(between) < deep:
-			for name in reversed(folders):
+			for name in reversed(inside):
 				path = folder + name + line
 				if name.lower() not in EXTRAS and not name.startswith('.') and _key(path) not in shut:
 					to_do.append((path, between + (name,)))
 
 
 def look(stop=lambda: False):
-	"""Find the files in Kodi's folders that its library doesn't have. False: told to stop, nothing was changed."""
-	began, before = time.time(), _load(LEFT, files=[], shows={})
+	"""Find the files in Kodi's folders that its library doesn't have, and the titles whose file is gone. False: told to stop, nothing was changed."""
+	began, before = time.time(), _load(LEFT, files=[], shows={}, mounts=[])
 	try:
-		roots, shut, has, of = _kodi()
+		roots, shut, has, of, titles = _kodi()
 	except (LookupError, sqlite3.Error, OSError) as e:
 		log('no way to tell which files the library lacks: %s' % e)
 		save(LEFT, {'t': int(began), 'files': [], 'shows': {}})
@@ -165,7 +180,8 @@ def look(stop=lambda: False):
 			unread.add(root)
 	left += [f for f in before['files'] if f['root'] in unread]
 	shows.update((folder, show) for folder, show in before['shows'].items() if any(folder.startswith(root) for root in unread))
-	save(LEFT, {'t': int(began), 'files': left, 'shows': shows})
+	without = folders.missing(titles, seen, roots, unread, before['mounts'])
+	save(LEFT, {'t': int(began), 'files': left, 'shows': shows, 'gone': without, 'mounts': folders.holding((path for path, *_ in titles.values()), before['mounts'])})
 	said, changed = _said(), False
 	for path, one in said['files'].items():  # Kodi has it by now, or it isn't there any more: what you said is kept, in case it comes back
 		gone = _key(path) in has or _key(path) not in seen and not any(path.startswith(root) for root in unread)
@@ -173,7 +189,7 @@ def look(stop=lambda: False):
 			one['gone'], changed = gone, True
 	if changed:
 		save(SAID, said)
-	log('%d folders, %d files, %d not in the library, in %.1fs' % (len(roots), len(seen), len(left), time.time() - began))
+	log('%d folders, %d files, %d not in the library, %d titles without their file, in %.1fs' % (len(roots), len(seen), len(left), len(without), time.time() - began))
 	return True
 
 
@@ -206,10 +222,55 @@ def _say(some):
 	save(SAID, said)
 
 
+def lost(path):
+	"""A file you identified isn't there any more: as look() has it."""
+	said = _said()
+	if path in said['files']:
+		said['files'][path]['gone'] = True
+		save(SAID, said)
+
+
+def renumber(path, season, episode):
+	"""A file you identified is another episode of its show."""
+	said = _said()
+	said['files'][path].update(season=season, episode=episode)
+	save(SAID, said)
+
+
+def forget_gone(some):
+	"""These titles, {(kind, Kodi's id)}, are out of Kodi's library: they don't wait any more."""
+	data = _load(LEFT, gone=[])
+	data['gone'] = [one for one in data['gone'] if (one['kind'], one['id']) not in some]
+	save(LEFT, data)
+
+
 def _leave_out(keys):
+	from lumen import library
 	said = _said()
 	said['out'] = sorted({*said['out'], *keys})
+	for key in keys:  # you had said what it is
+		said['files'].pop(key, None)
 	save(SAID, said)
+	some = _titles(keys)
+	if some:
+		library.update(some)
+
+
+def _titles(keys):
+	"""{(kind, Kodi's id)} of those of these that are titles of its library, not files."""
+	return {(kind, int(number)) for kind, _, number in (key.partition(':') for key in keys) if kind in ('movie', 'show', 'episode') and number.isdigit()}
+
+
+def left_out(there=None):
+	"""{(kind, Kodi's id)} of the titles of its library that you left out. there: all it has; what you said about others is forgotten, as Kodi gives
+	their numbers to new titles."""
+	said = _said()
+	out = _titles(said['out'])
+	old = out - there if there is not None else ()
+	if old:
+		said['out'] = [key for key in said['out'] if not _titles([key]) & old]
+		save(SAID, said)
+	return out - set(old)
 
 
 # --- What waits ---------------------------------------------------------------------------------------------------------
@@ -399,14 +460,26 @@ def _identify(f, group):
 	return bool(some or out)
 
 
+def _called(key):
+	"""The name of a title of Kodi's library: movie:<id>..."""
+	from lumen import library
+	for kind, number in _titles([key]):
+		name = 'tvshow' if kind == 'show' else kind
+		got = library._rpc('VideoLibrary.Get%sDetails' % {'show': 'TVShow'}.get(kind, kind.capitalize()), **{name + 'id': number}).get(name + 'details')
+		if got:
+			return got['label']
+	return t("A title of Kodi's library")
+
+
 def _again():
-	"""What you said before: choosing one makes it wait again."""
+	"""What you said before: choosing one makes it wait again; a title of Kodi's library that you left out is back."""
+	from lumen import library
 	changed = False
 	while True:
 		said = _said()
 		rows = [(path, '%s (%s)' % (one['title'], one['year']) if one['media'] == 'movie' else '%s S%02dE%02d' % (one['title'], one['season'], one['episode']), _tail(path))
 		        for path, one in said['files'].items() if not one.get('gone')]
-		rows += [(key, _tail(key) if '/' in key or '\\' in key else t("A title of Kodi's library"), t('Left out')) for key in said['out']]
+		rows += [(key, _tail(key) if '/' in key or '\\' in key else _called(key), t('Left out')) for key in said['out']]
 		if not rows:
 			return changed
 		pick = dialog.select(t('Choose one to say it again'), [_row(label, label2, 'DefaultVideo.png') for _, label, label2 in rows], useDetails=True)
@@ -415,6 +488,9 @@ def _again():
 		said['files'].pop(rows[pick][0], None)
 		said['out'] = [key for key in said['out'] if key != rows[pick][0]]
 		save(SAID, said)
+		back = _titles([rows[pick][0]])
+		if back:
+			library.update(back)
 		changed = True
 
 
@@ -480,7 +556,7 @@ def add_folder():
 def _folders():
 	"""The folders Kodi goes through; none when there is no telling."""
 	try:
-		return {root[0] for root in _kodi()[0]}
+		return {root[0] for root in _kodi().roots}
 	except (LookupError, sqlite3.Error, OSError):
 		return set()
 
@@ -493,10 +569,10 @@ def _expect():
 
 def scan():
 	try:
-		folders = bool(_kodi()[0])
+		some = bool(_kodi().roots)
 	except (LookupError, sqlite3.Error, OSError):
-		folders = True
-	if not folders:
+		some = True
+	if not some:
 		if dialog.yesno(t('Look for new files'), t('Kodi has no folder to look in yet.'), yeslabel=t('Add a folder'), nolabel=t('Cancel'), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
 			add_folder()
 		return
@@ -515,10 +591,12 @@ def finished():
 	if not before:
 		return
 	home.clearProperty(ASKED)
-	new, wait = len(library.have()) - int(before), len(waiting())
+	new, wait, gone = len(library.have()) - int(before), len(waiting()), folders.count()
 	line = (t('1 new title') if new == 1 else t('%d new titles') % new) if new > 0 else t('Nothing new')
 	if wait:
 		line += ' · ' + t('%d to identify') % wait
+	if gone:
+		line += ' · ' + t('%d gone') % gone
 	dialog.notification(t('Your library'), line, xbmcgui.NOTIFICATION_INFO, 5000, False)
 
 
@@ -562,6 +640,10 @@ def manage(params):
 		gaps = sum(bool(gap.missing) for gap in browse.gaps().values())
 		if gaps:
 			choices.append(('missing', _row(t('Missing episodes'), t('In 1 show') if gaps == 1 else t('In %d shows') % gaps, 'DefaultTVShows.png')))
+		gone = folders.count()
+		if gone:
+			choices.insert(bool(wait), ('gone', _row(t('1 title without its file') if gone == 1 else t('%d titles without their file') % gone,
+			                                         t('Moved, renamed or deleted'), 'DefaultVideoDeleted.png')))
 		if before:
 			choices.append(('again', _row(t('What you identified or left out'), t('%d files. Choose one to change it') % before, 'DefaultFile.png')))
 		at = dialog.select(t('Your library'), [row for _, row in choices], useDetails=True)
@@ -575,7 +657,7 @@ def manage(params):
 			if browse.missing({}):
 				break
 			continue
-		if _go_through(f) if what == 'identify' else _again():
+		if _go_through(f) if what == 'identify' else folders.review() if what == 'gone' else _again():
 			library.adopt()
 			changed = True
 	return library.spread if changed else None
