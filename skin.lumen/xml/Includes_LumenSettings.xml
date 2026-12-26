@@ -1308,6 +1308,13 @@
 					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
 					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
 				</control>
+				<control type="radiobutton" id="881">
+					<label>$LOCALIZE[31248]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_no_splash)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_splash)</onclick>
+					<onclick>NotifyAll(plugin.video.lumen,start_picture)</onclick>
+				</control>
 				<control type="radiobutton" id="804">
 					<label>$LOCALIZE[31926]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -2179,6 +2186,7 @@
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31919]</value>
 		<value condition="Control.HasFocus(806)">$LOCALIZE[31923]</value>
 		<value condition="Control.HasFocus(807)">$LOCALIZE[31925]</value>
+		<value condition="Control.HasFocus(881)">$LOCALIZE[31249]</value>
 		<value condition="Control.HasFocus(804)">$LOCALIZE[31927]</value>
 		<value condition="Control.HasFocus(808)">$LOCALIZE[31727]</value>
 		<value condition="Control.HasFocus(858)">$LOCALIZE[31732]</value>

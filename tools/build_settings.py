@@ -88,6 +88,7 @@ STRINGS = {
     'Performance': 31914,
     'Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Find sources ahead off.': 31915,
     'Lite': 31916, 'Standard': 31917,
+    'Lumen start picture': 31248, "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.": 31249,
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
     'Show the Surprise tab': 31920,
@@ -376,6 +377,8 @@ TABS = [
   (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Off in Lite mode.',
      dict(name='lumen_no_zoom', invert=True, lite=True)),
   (807, 'toggle', 'Top 10 rank numbers', 'The big 1 to 10 numbers on the Top 10 rows.', dict(name='lumen_no_rank', invert=True)),
+  (881, 'toggle', 'Lumen start picture', "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.",
+     dict(name='lumen_no_splash', invert=True, also='NotifyAll(plugin.video.lumen,start_picture)')),  # Startup.xml, and the add-on's splash.py
   (804, 'toggle', 'Slide animations', 'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),
  ]),
  ('appearance', 'Corners', 'Round, soft or square, for everything or for each part of the screen.', [

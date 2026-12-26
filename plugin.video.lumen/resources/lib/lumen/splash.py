@@ -1,11 +1,13 @@
-"""The picture Kodi shows while it starts, before it has a skin: Lumen's (tools/make_splash.py), as long as Lumen is the skin.
+"""The picture Kodi shows while it starts, before it has a skin: Lumen's (tools/make_splash.py), as long as Lumen is the skin and
+Lumen settings > Appearance > Screen > Lumen start picture is on.
 
 Kodi takes the first there is of splash.jpg and splash.png in the media folder of the user's data, then its own. So Lumen's is put there and
-counts from the next start; it goes again when another skin is chosen. One that the user put there stays as it is.
+counts from the next start; it goes again when another skin is chosen, or the switch is off. One that the user put there stays as it is.
 On CoreELEC Kodi shows none (its advancedsettings.xml says so), only the skin's first picture, which is the same (Startup.xml).
 """
 import os
 import shutil
+import threading
 
 import xbmcaddon
 import xbmcvfs
@@ -14,6 +16,7 @@ from lumen import config
 
 MARKER = b'Lumen splash'  # the picture's comment: this one is Lumen's, of whichever version
 FOLDER = xbmcvfs.translatePath('special://home/media/')
+_lock = threading.Lock()  # the service's own turn and the switch can come together
 _seen = None  # the skin's picture then: nothing to do until that changes
 
 
@@ -28,10 +31,16 @@ def _same(a, b):
 
 
 def sync(log):
-	"""From the service, every few seconds: puts it there, renews it or takes it away. Costs a look at one file when nothing changed."""
+	"""From the service, every few seconds and as the switch is used: puts it there, renews it or takes it away. Costs a look at one file when
+	nothing changed."""
+	with _lock:
+		_sync(log)
+
+
+def _sync(log):
 	global _seen
 	picture = mine = None
-	if config.lumen_skin():
+	if config.lumen_skin() and not config.skin_bool('lumen_no_splash'):
 		picture = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon('skin.lumen').getAddonInfo('path')), 'media', 'lumen', 'splash.jpg')
 		try:
 			mine = os.path.getmtime(picture)

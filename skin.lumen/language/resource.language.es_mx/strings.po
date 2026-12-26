@@ -2177,3 +2177,15 @@ msgstr "Suspender"
 msgctxt "#31698"
 msgid "Power off"
 msgstr "Apagar"
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31248"
+msgid "Lumen start picture"
+msgstr "Imagen de inicio de Lumen"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31249"
+msgid "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed."
+msgstr "La imagen con la que inicia Kodi: el logo de Kodi y el nombre de Lumen sobre una luz cálida, hasta que aparece Inicio. Desactivado: la de Kodi. El cambio se ve la próxima vez que inicie Kodi. En un dispositivo donde Kodi no muestra ninguna imagen propia, como CoreELEC, desactivado significa ninguna. Un splash.jpg o splash.png tuyo en la carpeta media de Kodi no se cambia nunca."

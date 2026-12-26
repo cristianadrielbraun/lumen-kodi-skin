@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.39.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.40.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.29.0"/>
+		<import addon="plugin.video.lumen" version="0.30.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.39.0: Kodi starts with a picture that goes with Lumen: Kodi's logo over a rim of warm light, with Lumen's name small below it. It stays until the first cards of Home are there, and fades into them; there is no black screen in between. You see it from the next time Kodi starts. On CoreELEC, which shows no picture of Kodi's, it comes as Home loads. In Lite it goes without a fade. A start picture of your own, splash.jpg or splash.png in Kodi's media folder, stays.
+		<news>0.40.0: The picture Kodi starts with has a switch: Lumen settings, Appearance, Screen, Lumen start picture. Off, Kodi shows its own again from the next start.
+0.39.0: Kodi starts with a picture that goes with Lumen: Kodi's logo over a rim of warm light, with Lumen's name small below it. It stays until the first cards of Home are there, and fades into them; there is no black screen in between. You see it from the next time Kodi starts. On CoreELEC, which shows no picture of Kodi's, it comes as Home loads. In Lite it goes without a fade. A start picture of your own, splash.jpg or splash.png in Kodi's media folder, stays.
 0.38.0: Back from a video is there at once. Closing a video can take the device several seconds, and until now the page had to wait for it, behind the title's picture. Now the video is only paused, the page comes right away as you left it, and the video is closed behind it, once you haven't pressed a key for three seconds; after an HDR video, one second. While it closes, a key waits. On a show's page the episode's name no longer shows through the line that takes its place.
 0.37.0: From Play to the video and back as one movement. Press Play, and the title's picture stays, darker, with its logo where it was: over it come the search, the sources, the question where to resume, and what is being opened, until the video fades in; there is no black screen in between. Stop brings that picture back over the video, and the page fades in under it, with the light where you left it. That goes for the pages, the cards and their menu, your own files, downloads, and for an episode's page, which is there again after its video. When Up Next goes on to the next episode, its picture leads there; its card, Skip Intro's and the subtitles' panel come in with a smaller movement. Back takes back a play that hasn't begun yet. In Lite the picture is there too, without movement. The marks in the corners of the cards are bigger, to be made out from the sofa: what is in your library, downloads, what you have watched and the language of the subtitles. The drawing in each is twice the size, on a solid disc with a shadow, so that it stands out from any picture. The text on the cards is larger too.
 0.36.0: What is in your files. The page of a movie or an episode of yours says how good the file is, its sound, its languages, subtitles and size. With more than one file of the same title, a button next to Play chooses which one plays; another has the extras that are next to a movie. Your shows say how many of their episodes you have.

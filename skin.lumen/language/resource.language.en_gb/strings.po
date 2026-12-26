@@ -2204,3 +2204,15 @@ msgstr ""
 msgctxt "#31698"
 msgid "Power off"
 msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31248"
+msgid "Lumen start picture"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31249"
+msgid "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed."
+msgstr ""

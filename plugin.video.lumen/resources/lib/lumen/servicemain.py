@@ -488,11 +488,7 @@ class Service(xbmc.Monitor):
 				lane.offer()
 			except Exception as e:
 				refresh.log('long press keymap: %s' % e, xbmc.LOGWARNING)
-			try:  # the picture Kodi starts with: Lumen's while it is the skin (lumen/splash.py)
-				from lumen import splash
-				splash.sync(refresh.log)
-			except Exception as e:
-				refresh.log('start picture: %s' % e, xbmc.LOGWARNING)
+			self.start_picture()
 			config._gui.clear()
 			font = config.gui_font()
 			if self.font not in (None, font):
@@ -670,6 +666,8 @@ class Service(xbmc.Monitor):
 			self.watch_downloads()
 		elif sender == 'plugin.video.lumen' and method.endswith('.left'):
 			self.player.left()
+		elif sender == 'plugin.video.lumen' and method.endswith('start_picture'):
+			self.start_picture()
 		elif sender == 'plugin.video.lumen' and method.endswith('kodi_values'):
 			self.show_kodi_values()
 		elif sender == 'plugin.video.lumen' and method.endswith(PAGES):
@@ -680,6 +678,14 @@ class Service(xbmc.Monitor):
 				kodivalues.addon()
 			except Exception as e:  # the page keeps the title Kodi gives it
 				refresh.log("An add-on's name not read: %s" % e, xbmc.LOGWARNING)
+
+	def start_picture(self):
+		"""The picture Kodi starts with: Lumen's while it is the skin (lumen/splash.py). At once as the switch is used, as Kodi may be closed next."""
+		try:
+			from lumen import splash
+			splash.sync(refresh.log)
+		except Exception as e:
+			refresh.log('start picture: %s' % e, xbmc.LOGWARNING)
 
 	def show_kodi_values(self):
 		"""How Kodi's settings are set, for the settings' first page (lumen/kodivalues.py) and Lumen's Subtitles page. On a
