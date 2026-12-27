@@ -259,6 +259,12 @@ def list_light(c):
 	return clocks + [control('group', *moves, light) if moves else light]
 
 
+# The first page of add-ons. Kodi's own folder for it, addons://, is only listed once every repository's add-ons have been read, to know if there are updates, and
+# Kodi's main thread does that while the page opens: on a TV it stood still for a second. So the page opens on a folder that costs nothing, with a file in it,
+# as Kodi leaves empty ones by itself; which one doesn't matter. Two, in turns (build_pages.py addon_browser). Kodi's own is the first page too.
+ADDONS_AT = 'special://skin/colors/', 'special://skin/resources/'
+AT_FIRST = '[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]'
+
 # Into a folder and out of it, in Kodi's own windows. Kodi empties their one list and fills it again, so what was in it is gone at once and only the new
 # rows can move: they fade in from FOLDER_BY px away, from the right into a folder and from the left out of it. Nothing says that the folder changed but its
 # path, and nothing which one it was before; Kodi's skin timers only look every half second. But a text box has the text it was last drawn with until it
@@ -283,7 +289,7 @@ def folder_way(window):
 	before, after = [], []
 	for nth, (path, root) in enumerate(FOLDERS_OF[window]):
 		was, starts = 'Control.GetLabel(%d)' % folder_id(nth, 0), lambda text, by: 'String.StartsWith(%s,%s)' % (text, by)
-		out = ' | '.join([starts(was, path), *([root] if root else ['!ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,%s)' % was,
+		out = ' | '.join([starts(was, path), *([AT_FIRST] if window == 'addonbrowser' else []), *([root] if root else ['!ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,%s)' % was,
 			'%s + !%s' % (starts(path, 'library://'), starts(was, 'library://')), '%s + !%s' % (starts(path, 'sources://'), starts(was, 'library://'))])])
 		before.append(use_if('!' + LITE, 'L_FolderWay', n=nth, window=window, path=path, out=out))
 		after.append(use_if('!' + LITE, 'L_FolderWas', n=nth, path=path))

@@ -2285,3 +2285,9 @@ msgstr "Cuando falte espacio"
 msgctxt "#31267"
 msgid "None yet"
 msgstr "Ninguna todavía"
+
+#: /xml/AddonBrowser.xml
+#. add-ons page, while its add-ons are read
+msgctxt "#31268"
+msgid "Loading your add-ons…"
+msgstr "Cargando tus complementos…"

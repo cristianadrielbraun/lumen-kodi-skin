@@ -4,21 +4,23 @@
 	<defaultcontrol always="true">9599</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
 	<onload>SetProperty(lumen.addon.opens,1,home)</onload>
+	<onload condition="String.StartsWith(Container.FolderPath,special://skin/colors/)">SetProperty(lumen.addons.next,1,home)</onload>
+	<onload condition="String.StartsWith(Container.FolderPath,special://skin/resources/)">ClearProperty(lumen.addons.next,home)</onload>
 	<onload>SetProperty(lumen.folder.in,addonbrowser,home)</onload>
 	<onunload>ClearProperty(lumen.folder.in,home)</onunload>
 	<views>50,51</views>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.0,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.1,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.2,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.3,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(4) + String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab5.4,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
-	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + !String.StartsWith(System.Language,English)] + [String.IsEqual(Container.FolderPath,addons://)]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.3,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(4) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.4,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
+	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
 	</include>
@@ -29,7 +31,7 @@
 			<param name="n" value="0" />
 			<param name="window" value="addonbrowser" />
 			<param name="path" value="Container.FolderPath" />
-			<param name="out" value="String.StartsWith(Control.GetLabel(76000),Container.FolderPath) | !ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,Control.GetLabel(76000)) | String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Control.GetLabel(76000),library://) | String.StartsWith(Container.FolderPath,sources://) + !String.StartsWith(Control.GetLabel(76000),library://)" />
+			<param name="out" value="String.StartsWith(Control.GetLabel(76000),Container.FolderPath) | [String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] | !ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,Control.GetLabel(76000)) | String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Control.GetLabel(76000),library://) | String.StartsWith(Container.FolderPath,sources://) + !String.StartsWith(Control.GetLabel(76000),library://)" />
 		</include>
 		<control type="group" id="9599">
 			<defaultcontrol>9509</defaultcontrol>
@@ -67,7 +69,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="n" value="0" />
 					<param name="window" value="addonbrowser" />
@@ -109,7 +111,7 @@
 				</control>
 			</control>
 			<control type="group" id="9500">
-				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="n" value="0" />
 					<param name="window" value="addonbrowser" />
@@ -211,138 +213,67 @@
 						<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 					</control>
 				</control>
-				<control type="panel" id="9501">
-					<left>20</left>
-					<top>310</top>
-					<width>1280</width>
-					<height>704</height>
-					<orientation>vertical</orientation>
-					<onup>9510</onup>
-					<ondown>noop</ondown>
-					<onleft>noop</onleft>
-					<onright>noop</onright>
-					<pagecontrol>61</pagecontrol>
-					<include content="L_Scroll">
-						<param name="time" value="240" />
-					</include>
-					<onclick>Action(Info)</onclick>
-					<itemlayout width="256" height="352">
-						<control type="group">
-							<left>20</left>
-							<top>20</top>
-							<width>216</width>
-							<height>216</height>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>216</width>
-								<height>216</height>
-								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
-								<visible>String.StartsWith(ListItem.Icon,default)</visible>
-							</control>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>216</width>
-								<height>216</height>
-								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPicture]</texture>
-							</control>
-							<control type="image">
-								<left>54</left>
-								<top>54</top>
-								<width>108</width>
-								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>252</top>
-							<width>216</width>
-							<height>36</height>
-							<font>L_Meta</font>
-							<textcolor>D0FFFFFF</textcolor>
-							<selectedcolor>D0FFFFFF</selectedcolor>
-							<aligny>center</aligny>
-							<label>$INFO[ListItem.Label]</label>
-							<scroll>false</scroll>
-						</control>
-						<control type="label">
-							<left>20</left>
-							<top>284</top>
-							<width>216</width>
-							<height>32</height>
-							<font>L_Small</font>
-							<textcolor>lumen_text_dim</textcolor>
-							<selectedcolor>lumen_text_dim</selectedcolor>
-							<aligny>center</aligny>
-							<label>$VAR[L_AddonUnder]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout width="256" height="352">
-						<control type="group">
-							<animation type="Conditional" condition="!Control.HasFocus(9501)" reversible="false">
-								<effect type="fade" start="100" end="82" time="1" />
-							</animation>
+				<control type="group">
+					<animation type="Conditional" condition="!Skin.HasSetting(lumen_lite) + ![Integer.IsEqual(Container(9501).NumItems,0)]" reversible="false">
+						<effect type="fade" start="0" end="100" time="220" delay="60" />
+						<effect type="slide" start="0,20" end="0,0" time="300" delay="60" tween="cubic" easing="out" />
+					</animation>
+					<control type="panel" id="9501">
+						<left>20</left>
+						<top>310</top>
+						<width>1280</width>
+						<height>704</height>
+						<orientation>vertical</orientation>
+						<onup>9510</onup>
+						<ondown>noop</ondown>
+						<onleft>noop</onleft>
+						<onright>noop</onright>
+						<pagecontrol>61</pagecontrol>
+						<include content="L_Scroll">
+							<param name="time" value="240" />
+						</include>
+						<onclick>Action(Info)</onclick>
+						<itemlayout width="256" height="352">
 							<control type="group">
-								<include content="L_CardGlide">
-									<param name="zoom" value="105" />
-									<param name="center" value="128,128" />
-								</include>
-								<control type="group">
-									<left>20</left>
-									<top>20</top>
+								<left>20</left>
+								<top>20</top>
+								<width>216</width>
+								<height>216</height>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
 									<width>216</width>
 									<height>216</height>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>216</width>
-										<height>216</height>
-										<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
-										<visible>String.StartsWith(ListItem.Icon,default)</visible>
-									</control>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>216</width>
-										<height>216</height>
-										<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$VAR[L_AddonPicture]</texture>
-									</control>
-									<control type="image">
-										<left>54</left>
-										<top>54</top>
-										<width>108</width>
-										<height>108</height>
-										<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
-										<aspectratio>keep</aspectratio>
-									</control>
+									<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+									<visible>String.StartsWith(ListItem.Icon,default)</visible>
 								</control>
-								<include content="L_CardSettle">
-									<param name="id" value="9501" />
-									<param name="w" value="216" />
-									<param name="h" value="216" />
-									<param name="mask" value="mask_square.png" />
-									<param name="dark" value="2F000000" />
-								</include>
-							</control>
-							<control type="group">
-								<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite)">
-									<effect type="fade" start="100" end="82" time="180" />
-								</animation>
-								<control type="label">
-									<left>20</left>
-									<top>252</top>
+								<control type="image">
+									<left>0</left>
+									<top>0</top>
 									<width>216</width>
-									<height>36</height>
-									<font>L_Meta</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<aligny>center</aligny>
-									<label>$INFO[ListItem.Label]</label>
-									<scroll>false</scroll>
+									<height>216</height>
+									<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPicture]</texture>
 								</control>
+								<control type="image">
+									<left>54</left>
+									<top>54</top>
+									<width>108</width>
+									<height>108</height>
+									<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
+									<aspectratio>keep</aspectratio>
+								</control>
+							</control>
+							<control type="label">
+								<left>20</left>
+								<top>252</top>
+								<width>216</width>
+								<height>36</height>
+								<font>L_Meta</font>
+								<textcolor>D0FFFFFF</textcolor>
+								<selectedcolor>D0FFFFFF</selectedcolor>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+								<scroll>false</scroll>
 							</control>
 							<control type="label">
 								<left>20</left>
@@ -355,14 +286,107 @@
 								<aligny>center</aligny>
 								<label>$VAR[L_AddonUnder]</label>
 							</control>
-						</control>
-					</focusedlayout>
-					<content sortby="label" sortorder="ascending">addons://user/all/</content>
-					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
-						<effect type="fade" start="100" end="0" time="1" />
-					</animation>
-					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)]" reversible="false">
-						<effect type="fade" start="0" end="100" time="1" delay="439" />
+						</itemlayout>
+						<focusedlayout width="256" height="352">
+							<control type="group">
+								<animation type="Conditional" condition="!Control.HasFocus(9501)" reversible="false">
+									<effect type="fade" start="100" end="82" time="1" />
+								</animation>
+								<control type="group">
+									<include content="L_CardGlide">
+										<param name="zoom" value="105" />
+										<param name="center" value="128,128" />
+									</include>
+									<control type="group">
+										<left>20</left>
+										<top>20</top>
+										<width>216</width>
+										<height>216</height>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>216</width>
+											<height>216</height>
+											<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+											<visible>String.StartsWith(ListItem.Icon,default)</visible>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>216</width>
+											<height>216</height>
+											<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="FFFFFFFF">$VAR[L_AddonPicture]</texture>
+										</control>
+										<control type="image">
+											<left>54</left>
+											<top>54</top>
+											<width>108</width>
+											<height>108</height>
+											<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
+											<aspectratio>keep</aspectratio>
+										</control>
+									</control>
+									<include content="L_CardSettle">
+										<param name="id" value="9501" />
+										<param name="w" value="216" />
+										<param name="h" value="216" />
+										<param name="mask" value="mask_square.png" />
+										<param name="dark" value="2F000000" />
+									</include>
+								</control>
+								<control type="group">
+									<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite)">
+										<effect type="fade" start="100" end="82" time="180" />
+									</animation>
+									<control type="label">
+										<left>20</left>
+										<top>252</top>
+										<width>216</width>
+										<height>36</height>
+										<font>L_Meta</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<scroll>false</scroll>
+									</control>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnder]</label>
+								</control>
+							</control>
+						</focusedlayout>
+						<content sortby="label" sortorder="ascending">addons://user/all/</content>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+							<effect type="fade" start="100" end="0" time="1" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+							<effect type="fade" start="0" end="100" time="1" delay="439" />
+						</animation>
+					</control>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>568</top>
+					<width>1240</width>
+					<height>80</height>
+					<font>L_Menu</font>
+					<textcolor>lumen_text_dim</textcolor>
+					<selectedcolor>lumen_text_dim</selectedcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31268]</label>
+					<visible>Integer.IsEqual(Container(9501).NumItems,0) + String.IsEqual(Window(Home).Property(lumen.folder.in),addonbrowser)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="200" delay="1000" />
 					</animation>
 				</control>
 				<control type="group">
@@ -411,7 +435,7 @@
 				</animation>
 			</control>
 			<control type="group">
-				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="n" value="0" />
 					<param name="window" value="addonbrowser" />
@@ -448,13 +472,28 @@
 				<width>100</width>
 				<height>100</height>
 				<orientation>vertical</orientation>
-				<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<onfocus>SetFocus(9509)</onfocus>
 				<animation type="Focus">
 					<effect type="fade" start="100" end="100" time="1" />
 				</animation>
 				<itemlayout width="100" height="10" />
 				<focusedlayout width="100" height="10" />
+				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+					<effect type="fade" start="100" end="0" time="200" delay="80" />
+					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+				</animation>
+			</control>
+			<control type="list" id="9505">
+				<left>-200</left>
+				<top>-200</top>
+				<width>100</width>
+				<height>100</height>
+				<orientation>vertical</orientation>
+				<enable>false</enable>
+				<itemlayout width="100" height="10" />
+				<focusedlayout width="100" height="10" />
+				<content>$VAR[L_AddonsThere]</content>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -499,7 +538,7 @@
 				<width>1240</width>
 				<height>720</height>
 				<orientation>vertical</orientation>
-				<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<onup>9000</onup>
 				<ondown>50</ondown>
 				<pagecontrol>60</pagecontrol>
@@ -688,9 +727,9 @@
 				</animation>
 			</control>
 			<control type="group" id="9502">
-				<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<control type="group">
-					<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+					<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)">
 						<effect type="fade" start="0" end="100" time="180" />
 					</animation>
@@ -819,7 +858,7 @@
 					</control>
 				</control>
 				<control type="group">
-					<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+					<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 					<animation type="Visible" condition="!Skin.HasSetting(lumen_lite)">
 						<effect type="fade" start="0" end="100" time="180" />
 					</animation>
@@ -1535,7 +1574,7 @@
 						<param name="time" value="180" />
 					</include>
 					<ondown>SetFocus(9510)</ondown>
-					<ondown>SetFocus(9501)</ondown>
+					<ondown condition="!Integer.IsEqual(Container(9501).NumItems,0)">SetFocus(9501)</ondown>
 					<onup>9509</onup>
 					<control type="togglebutton" id="9510">
 						<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
@@ -1554,10 +1593,10 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31109]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>Control.HasFocus(9501)</usealttexture>
 						<altlabel>[COLOR lumen_text]$LOCALIZE[31109][/COLOR]</altlabel>
-						<onclick>SetFocus(9501)</onclick>
+						<onclick condition="!Integer.IsEqual(Container(9501).NumItems,0)">SetFocus(9501)</onclick>
 					</control>
 					<control type="togglebutton" id="9511">
 						<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
@@ -1576,7 +1615,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31087]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://user/)</onclick>
 					</control>
@@ -1597,7 +1636,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31088]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://outdated/)</onclick>
 					</control>
@@ -1618,7 +1657,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31089]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://downloading/)</onclick>
 					</control>
@@ -1639,7 +1678,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31090]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://) + [String.StartsWith(Container(51).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(51).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://recently_updated/)</onclick>
 					</control>
@@ -1660,7 +1699,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31091]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://repos/)</onclick>
 					</control>
@@ -1681,7 +1720,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31092]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>InstallFromZip</onclick>
 					</control>
@@ -1702,7 +1741,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[137]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://search/)</onclick>
 					</control>
@@ -1723,7 +1762,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31110]</label>
-						<visible>String.IsEqual(Container.FolderPath,addons://)</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
 					</control>
 				</control>

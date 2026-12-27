@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
-from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
@@ -147,7 +147,7 @@ HUB = (
 		('tv', 19020, 'pvrsettings', None, 31071, None),
 		('games', 15016, 'gamesettings', None, 31072, None))),
 	('$LOCALIZE[31054]', (
-		('addons', 24001, 'addonbrowser,addons://', None, 31073, None),  # its first page: Kodi would open the folder it was left in
+		('addons', 24001, 'addonbrowser,$VAR[L_AddonsAt],return', None, 31073, None),  # its first page (AT_FIRST): Kodi would open the folder it was left in
 		('files', 744, 'filemanager', None, 31074, None),
 		('profiles', 13200, 'profiles', None, 31075, None),
 		('sysinfo', 31055, 'systeminfo', None, 31076, None),
@@ -1612,6 +1612,12 @@ WALL_ACROSS, WALL_DOWN = 5, 2  # the installed add-ons in sight
 ADDON_ITEMS = {'': 'ListItem', '1': 'Container(9501).ListItem', '50': 'Container(50).ListItem', **{'P%d' % n: 'Container(9501).ListItemPosition(%d)' % n for n in range(WALL_ACROSS * WALL_DOWN)}}
 
 
+def addons_at_vars():
+	"""L_AddonsAt: where the page opens. L_AddonsThere: what ADDONS_THERE lists; nothing as the page opens and in a folder, so that Kodi asks again each time."""
+	return [E('variable', E('value', ADDONS_AT[1], condition='!String.IsEmpty(Window(Home).Property(%s))' % ADDONS_NEXT), E('value', ADDONS_AT[0]), name='L_AddonsAt'),
+	        E('variable', E('value', 'addons://', condition='String.IsEqual(%s,addonbrowser) + %s' % (FOLDER_IN, AT_FIRST)), name='L_AddonsThere')]
+
+
 def addon_vars():
 	"""The add-on windows' texts and pictures. Variables, not <visible> on the controls: a list works its rows' texts and pictures out
 	when a row changes, their conditions in every frame. L_AddonPicture, L_AddonGlyph: an add-on's own icon, or else Kodi's line
@@ -1718,7 +1724,9 @@ ADDON_FOLDERS = (('user', 31087, 31093, ()), ('outdated', 31088, 31094, (1,)), (
                  ('repos', 31091, 31097, ()), ('install', 31092, 31098, ()), ('search', 137, 31099, ()))
 ADDON_TABS = 9510  # the first page's tabs: what is installed, and then those folders
 ADDON_LINE = 9509  # the line they are in
-AT_FIRST = 'String.IsEqual(Container.FolderPath,addons://)'  # Kodi's first page of add-ons
+ADDONS_NEXT = 'lumen.addons.next'  # Home property: the page opens on the second of ADDONS_AT; Kodi ignores a start folder that is the last one's, and shows the folder it was left in
+ADDONS_THERE = 9505  # Kodi's first page as a list of the skin's own, which is filled while the page is there already: which folders there are
+WALL_EMPTY = 'Integer.IsEqual(Container(9501).NumItems,0)'  # only until it is filled: Lumen itself is in it
 
 
 # From an add-on to its page and back. That page (DialogAddonInfo.xml) is a dialog, so the browser stays under it, on the screen until the page's own
@@ -1828,7 +1836,8 @@ def addon_browser():
 	one of the two views: 51 on its first page, 50 in its folders. Lumen: both are pages as a settings section. The first: Kodi's folders are
 	the tabs, after one for what is installed, a wall under them (9501, the skin's own list); beside it what the focused tab or add-on is. Kodi's
 	own list of the folders isn't seen, as a list's items are all as wide: it says which there are, and when Kodi gives it the focus (back from
-	one) it passes it on to the tab that was left. A folder: its name, the options in a line, the rows, and beside them what the focused add-on
+	one) it passes it on to the tab that was left. What it has there is nothing (ADDONS_AT): the page is there at once, and the add-ons and the folders that
+	can be missing come when Kodi has them, with a word about it if that takes a second. A folder: its name, the options in a line, the rows, and beside them what the focused add-on
 	is."""
 	on = 'Control.HasFocus(%d)'
 	one = 'Container(9501).ListItem'
@@ -1866,19 +1875,24 @@ def addon_browser():
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)
 	# down from any of them: to the first, as what is under them is its, and from there to the wall. All in one frame, in which Kodi doesn't count the
 	# first one's place (Container.Position keeps the one that was left): so the pill is held while the first is the one the line would go back to
-	bar, (*light_, names) = over_rows(tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)'), lit=on % 9501),
+	bar, (*light_, names) = over_rows(tab_line(ADDON_LINE, 9501, '!' + on % 9501, folder(ADDON_TABS, 31109, E('altlabel', '[COLOR lumen_text]$LOCALIZE[31109][/COLOR]'), E('onclick', 'SetFocus(9501)', condition='!' + WALL_EMPTY), lit=on % 9501),
 	                 # one that comes and goes is looked for where it can be in Kodi's list
-	                 *[folder(ADDON_TABS + n, name, opens(path), there=['String.StartsWith(Container(51).ListItemAbsolute(%d).FolderPath,addons://%s)' % (at, path) for at in places])
+	                 *[folder(ADDON_TABS + n, name, opens(path), there=['String.StartsWith(Container(%d).ListItemAbsolute(%d).FolderPath,addons://%s)' % (ADDONS_THERE, at, path) for at in places])
 	                   for n, (path, name, _, places) in enumerate(ADDON_FOLDERS, 1)], folder(9, 31110),
-	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % id) for id in (ADDON_TABS, 9501)], row=2))
+	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % ADDON_TABS), E('ondown', 'SetFocus(9501)', condition='!' + WALL_EMPTY)], row=2))
 	# the animation does nothing, but without one Kodi doesn't run an <onfocus>
 	folders = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), vis(AT_FIRST), E('onfocus', 'SetFocus(%d)' % ADDON_LINE), anim('Focus', effect('fade', '100', '100', '1')),
 	                  E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), id=51)
+	# never enabled: in a folder Kodi would give it the focus, as the first that can have it
+	there = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), E('enable', 'false'), E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), E('content', '$VAR[L_AddonsThere]'), id=ADDONS_THERE)
+	# it fades in when it is filled; the light on its first card is only there once it has the focus
+	wall = control('group', anim('Conditional', effect('fade', '0', '100', '220', delay='60'), effect('slide', '0,20', '0,0', '300', delay='60', **OUT), condition='!%s + ![%s]' % (LITE, WALL_EMPTY), reversible='false'), installed)
+	loads = label(40, ROWS_Y + 250, ROWS_W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31268]', None, 'center', vis('%s + String.IsEqual(%s,addonbrowser)' % (WALL_EMPTY, FOLDER_IN)), anim('Visible', effect('fade', '0', '100', '200', delay='1000')))  # the second: Kodi skips the animation of what is there as a page opens
 	head = control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), page_title('$LOCALIZE[24001]'))
 	first = control('group', vis(AT_FIRST), new_folder('addonbrowser'),
 		control('group', vis('!' + on % 9501), *drifts(0, 20), help_beside('$VAR[L_AddonTabAbout]')),
 		control('group', vis(on % 9501), *drifts(0, 20), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
-		installed, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
+		wall, loads, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
 
 	# a folder
 	W, R = ROWS_W, 80
@@ -1905,11 +1919,12 @@ def addon_browser():
 		label(40, ROWS_Y, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center', vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')), id=9502)
 	ways = folder_way('addonbrowser')
 	# Kodi's two views are beside the groups, not in them: it asks each for its own condition only, to tell which is on (GUIViewControl.cpp)
-	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onload', 'SetProperty(%s,1,home)' % ADDON_OPENS), *tells_folder('addonbrowser'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onload', 'SetProperty(%s,1,home)' % ADDON_OPENS),
+	         *[E('onload', does % ADDONS_NEXT, condition='String.StartsWith(Container.FolderPath,%s)' % at) for does, at in zip(('SetProperty(%s,1,home)', 'ClearProperty(%s,home)'), ADDONS_AT)], *tells_folder('addonbrowser'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightAddons', [('addons', None)], *gives_way((effect('fade', '100', '0', '300'),), (effect('fade', '0', '100', '300'),)),
 	                                 under=while_away(control('group', *then_gone(), control('group', *gives_way((effect('fade', '0', '100', '120'),), (effect('fade', '100', '0', '300'),)), background())))),
 	           *ways[0], control('group', E('defaultcontrol', ADDON_LINE), under_page('addonsettings'), under_page('addoninformation', only=LITE), *then_gone(), control('group', *drifts(0, 0), *art_above('lumen/settings/addons_art.png')), head,
-	             *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), *bar), folders, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, control('group', new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), names)),
+	             *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), *bar), folders, there, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, control('group', new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), names)),
 	             use_if('!' + LITE, 'L_AddonsPart'), CLOCK, id=9599), *ways[1], leaves(2)))
 
 
@@ -2434,5 +2449,5 @@ if __name__ == '__main__':
 			('Custom_1164_LumenStop.xml', stop_window, 'stopping the video')):
 		write(name, build(), about)
 	# after the pages: their lights are in it (LIGHTS)
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *folder_includes(), *come_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), addons_part(), *profile_vars(), who_covers(), who_is_here(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *folder_includes(), *come_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addons_at_vars(), *addon_vars(), addons_part(), *profile_vars(), who_covers(), who_is_here(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
 	print('ok')

@@ -580,7 +580,7 @@
 							<property name="art">lumen/settings/addons_art.png</property>
 							<property name="on">lumen/settings/addons_on.png</property>
 							<property name="about">$LOCALIZE[31073]</property>
-							<onclick>ActivateWindow(addonbrowser,addons://)</onclick>
+							<onclick>ActivateWindow(addonbrowser,$VAR[L_AddonsAt],return)</onclick>
 							<onclick>SetFocus(9510)</onclick>
 						</item>
 						<item>

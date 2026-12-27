@@ -14057,6 +14057,13 @@
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31916]</value>
 		<value>$LOCALIZE[31917]</value>
 	</variable>
+	<variable name="L_AddonsAt">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.addons.next))">special://skin/resources/</value>
+		<value>special://skin/colors/</value>
+	</variable>
+	<variable name="L_AddonsThere">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.folder.in),addonbrowser) + [String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]">addons://</value>
+	</variable>
 	<variable name="L_AddonPicture">
 		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
 		<value condition="!String.StartsWith(ListItem.Icon,default)">$INFO[ListItem.Icon]</value>
@@ -14276,7 +14283,7 @@
 				<effect type="fade" start="100" end="100" time="440" />
 			</animation>
 			<control type="group">
-				<visible>String.IsEqual(Container.FolderPath,addons://) + Control.HasFocus(9501)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + Control.HasFocus(9501)</visible>
 				<animation type="Conditional" condition="Window.IsActive(addoninformation)" reversible="false">
 					<effect type="fade" start="0" end="100" time="1" />
 				</animation>
@@ -15492,7 +15499,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>String.IsEqual(Container.FolderPath,addons://) + Control.HasFocus(9501)</visible>
+				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + Control.HasFocus(9501)</visible>
 				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
 					<effect type="slide" start="-1582,0" end="0,0" time="380" tween="sine" easing="inout" />
 				</animation>
@@ -15580,7 +15587,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+				<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="slide" start="-346,298" end="0,0" time="380" tween="sine" easing="inout" />
 				</animation>
