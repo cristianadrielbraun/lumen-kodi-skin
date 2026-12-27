@@ -15310,16 +15310,16 @@
 		<animation type="Conditional" condition="Window.IsActive(1155) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
-		<animation type="Conditional" condition="!Window.IsActive(1155) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+		<animation type="Conditional" condition="![Window.IsActive(1155) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]]" reversible="false">
 			<effect type="slide" start="0,-70" end="0,0" time="360" tween="cubic" easing="out" />
 		</animation>
 		<animation type="Conditional" condition="Window.IsActive(1155) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
-		<animation type="Conditional" condition="!Window.IsActive(1155) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+		<animation type="Conditional" condition="![Window.IsActive(1155) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]]" reversible="false">
 			<effect type="slide" start="0,-30" end="0,0" time="360" tween="cubic" easing="out" />
 		</animation>
-		<animation type="Conditional" condition="!Window.IsActive(1155) + $EXP[L_TripLogo]" reversible="false">
+		<animation type="Conditional" condition="![Window.IsActive(1155) + $EXP[L_TripLogo]]" reversible="false">
 			<effect type="zoom" start="94.34" end="100" time="360" center="0,310" tween="cubic" easing="out" />
 		</animation>
 	</include>
@@ -15328,7 +15328,7 @@
 			<effect type="fade" start="100" end="100" time="101" />
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
-		<animation type="Conditional" condition="!Window.IsActive(1155) + $EXP[L_TripLogo]" reversible="false">
+		<animation type="Conditional" condition="![Window.IsActive(1155) + $EXP[L_TripLogo]]" reversible="false">
 			<effect type="fade" start="0" end="100" time="1" delay="100" />
 		</animation>
 	</include>
@@ -15407,14 +15407,14 @@
 			<animation type="Conditional" condition="Window.IsActive(1155) + Control.HasFocus($PARAM[id])" reversible="false">
 				<effect type="fade" start="100" end="0" time="130" />
 			</animation>
-			<animation type="Conditional" condition="!Window.IsActive(1155) + Control.HasFocus($PARAM[id])" reversible="false">
+			<animation type="Conditional" condition="![Window.IsActive(1155) + Control.HasFocus($PARAM[id])]" reversible="false">
 				<effect type="fade" start="0" end="100" time="200" delay="100" />
 			</animation>
 			<animation type="Conditional" condition="Window.IsActive(1155) + !Control.HasFocus($PARAM[id])" reversible="false">
 				<effect type="fade" start="100" end="0" time="140" />
 				<effect type="slide" start="0,0" end="0,60" time="300" tween="cubic" easing="out" />
 			</animation>
-			<animation type="Conditional" condition="!Window.IsActive(1155) + !Control.HasFocus($PARAM[id])" reversible="false">
+			<animation type="Conditional" condition="![Window.IsActive(1155) + !Control.HasFocus($PARAM[id])]" reversible="false">
 				<effect type="fade" start="0" end="100" time="200" delay="120" />
 				<effect type="slide" start="0,80" end="0,0" time="380" delay="120" tween="cubic" easing="out" />
 				<effect type="fade" start="99" end="100" time="1" delay="520" />
@@ -15437,14 +15437,14 @@
 			<animation type="Conditional" condition="Window.IsActive(1155) + Control.HasFocus($PARAM[id])" reversible="false">
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
-			<animation type="Conditional" condition="!Window.IsActive(1155) + Control.HasFocus($PARAM[id])" reversible="false">
+			<animation type="Conditional" condition="![Window.IsActive(1155) + Control.HasFocus($PARAM[id])]" reversible="false">
 				<effect type="fade" start="0" end="100" time="1" delay="469" />
 			</animation>
 			<animation type="Conditional" condition="Window.IsActive(1155) + !Control.HasFocus($PARAM[id])" reversible="false">
 				<effect type="fade" start="100" end="0" time="140" />
 				<effect type="slide" start="0,0" end="0,60" time="300" tween="cubic" easing="out" />
 			</animation>
-			<animation type="Conditional" condition="!Window.IsActive(1155) + !Control.HasFocus($PARAM[id])" reversible="false">
+			<animation type="Conditional" condition="![Window.IsActive(1155) + !Control.HasFocus($PARAM[id])]" reversible="false">
 				<effect type="fade" start="0" end="100" time="200" delay="120" />
 				<effect type="slide" start="0,80" end="0,0" time="380" delay="120" tween="cubic" easing="out" />
 				<effect type="fade" start="99" end="100" time="1" delay="520" />

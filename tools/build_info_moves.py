@@ -82,6 +82,7 @@ PHOTO = 40, 80, 280, 420  # the person's, on their page
 
 UNDER = 'Window.IsActive(%d)' % EPISODE  # an episode's page is a dialog: a show's page stays under it, on the screen for 300 ms more (L_Covered), and
 UNCOVERED = '!' + UNDER  # is there again as it closes
+UNCOVERED_LOGO = '![%s + $EXP[L_TripLogo]]' % UNDER  # the same for a title with a logo. Not UNCOVERED + L_TripLogo: that becomes true at each change of page or row that brings a logo, and the title moved again
 
 
 def from_there(where, *effects):
@@ -91,9 +92,10 @@ def from_there(where, *effects):
 	return anim('Conditional', *effects, condition=where, reversible='false')
 
 
-def covered(goes_, comes, when=''):
-	"""What a part of a show's page, or of Home, does as an episode's opens over it, and as it closes."""
-	return [from_there(UNDER + when, *goes_), from_there(UNCOVERED + when, *comes)]
+def covered(goes_, comes, when='', stays=False):
+	"""What a part of a show's page, or of Home, does as an episode's opens over it, and as it closes. stays: it is on the screen without them too, so its way
+	back is ![UNDER + when], as UNCOVERED_LOGO: UNCOVERED + when starts with every step on Home that makes when true (0.45.0: the posters of a row went and came back)."""
+	return [from_there(UNDER + when, *goes_), from_there('![%s%s]' % (UNDER, when) if stays else UNCOVERED + when, *comes)]
 
 
 def landing(time, *controls):
@@ -1182,7 +1184,7 @@ def home_back():
 	rises = lambda cond: from_there('%s + %s' % (COMES, cond), effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500))
 	# under an episode's page
 	above = covered((effect('fade', '100', '0', '130'), slides('0,0', '0,-50', 300)), (effect('fade', '0', '100', '200', delay='60'), slides('0,-60', '0,0', 380, 60), settled(440)))
-	below = lambda cond: covered((effect('fade', '100', '0', '140'), slides('0,0', '0,60', 300)), (effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), ' + ' + cond)
+	below = lambda cond: covered((effect('fade', '100', '0', '140'), slides('0,0', '0,60', 300)), (effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), ' + ' + cond, stays=True)
 	drifts = lambda by: covered((effect('fade', '100', '0', '160'), slides('0,0', '0,-%d' % by)), (effect('fade', '0', '100', '160'), slides('0,-%d' % by, '0,0'), settled(FLIGHT)))
 	at_once = lambda *back: covered((effect('fade', '100', '0', '1'),), back)
 	ours = lambda cond, *effects: from_there(cond, *effects)
@@ -1196,16 +1198,16 @@ def home_back():
 		include('L_BackHero', from_there('%s + %s' % (CLOSING, ON_SURPRISE), slides('0,-%d' % LOWER, '0,0')), from_there(ROLLS, effect('fade', '0', '100', '240', delay='140'), slides('-90,0', '0,0', 380, 60), settled(440))),
 		include('L_BackTitle', from_there(ELSE, effect('fade', '0', '100', '200', delay='80'), slides('0,40', '0,0', FLIGHT)), from_there('%s + %s' % (FROM_MOVIE, SCROLLED), effect('fade', '0', '100', '200', delay='60')), from_there(FROM_MOVIE, slides('0,-40', '0,0')), from_there('%s + %s' % (FROM_SHOW, on_episode), slides('0,-90', '0,0')),
 			*[from_there('%s + $EXP[L_TripLogo]' % when, effect('zoom', size, '100', str(FLIGHT), center='0,310', **OUT)) for when, size in (('%s + !%s' % (BACK, on_episode), '111'), ('%s + %s' % (FROM_SHOW, on_episode), '72'))],
-			*[a for when, by in ((' + !' + TITLED_TWICE, TITLE_HOME), (' + ' + TITLED_TWICE, TITLE_HOME - 40)) for a in covered((effect('fade', '100', '0', '1'),), (slides('0,-%d' % by, '0,0'),), when)],
-			from_there('%s + $EXP[L_TripLogo]' % UNCOVERED, effect('zoom', '%.2f' % (10000 / LOGO_HOME), '100', str(FLIGHT), center='0,310', **OUT))),
-		include('L_BackName', *[from_there('%s + $EXP[L_TripLogo]' % when, effect('fade', '0', '100', '1', delay='100')) for when in (COMES, UNCOVERED)]),  # until its logo is there it would take the logo's place
+			*[a for when, by in ((' + !' + TITLED_TWICE, TITLE_HOME), (' + ' + TITLED_TWICE, TITLE_HOME - 40)) for a in covered((effect('fade', '100', '0', '1'),), (slides('0,-%d' % by, '0,0'),), when, stays=True)],
+			from_there(UNCOVERED_LOGO, effect('zoom', '%.2f' % (10000 / LOGO_HOME), '100', str(FLIGHT), center='0,310', **OUT))),
+		include('L_BackName', *[from_there(when, effect('fade', '0', '100', '1', delay='100')) for when in (COMES + ' + $EXP[L_TripLogo]', UNCOVERED_LOGO)]),  # until its logo is there it would take the logo's place
 		include('L_BackTranslated', from_there(UNCOVERED, effect('fade', '0', '100', '160', delay='100'))),  # an episode's page has its name there
 		include('L_BackMeta', *each(lambda p: [effect('fade', '0', '100', '160'), slides('0,%d' % (p.meta - 330), '0,0'), settled(FLIGHT)]), *drifts(HOME_META)),
 		include('L_BackPlot', *each(lambda p: [effect('fade', '0', '100', '160'), slides('0,%d' % (p.plot - 374), '0,0'), settled(FLIGHT)]), *drifts(HOME_PLOT)),
 		include('L_RowTitleBack', ours('%s + %s' % (CLOSING, focus), effect('fade', '0', '100', '200', delay='100')), ours('%s + !%s + %s' % (ROLLS, SAME_ROW, focus), effect('fade', '0', '100', '200', delay='100')), rises('!' + focus),
-			*covered((effect('fade', '100', '0', '130'),), (effect('fade', '0', '100', '200', delay='100'),), ' + ' + focus), *below('!' + focus), params={'id': '0'}),
+			*covered((effect('fade', '100', '0', '130'),), (effect('fade', '0', '100', '200', delay='100'),), ' + ' + focus, stays=True), *below('!' + focus), params={'id': '0'}),
 		include('L_RowBack', ours('%s + %s' % (COMES, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), rises('!' + focus),
-			*covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus), *below('!' + focus), params={'id': '0'}),  # in the second frame, as L_ShList
+			*covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True), *below('!' + focus), params={'id': '0'}),  # in the second frame, as L_ShList
 		include('L_RingBack', ours(CLOSING, effect('fade', '0', '100', '120', delay='300')), ours(ROLLS, effect('fade', '0', '100', '1', delay=str(COMING - 1))), *at_once(effect('fade', '0', '100', '120', delay='300'))),
 		include('L_CardsBack', standing('%s + ![%s] + !%s + !%s + [%s | $EXP[L_OnRow]]' % (CLOSING, ON_SURPRISE, ON_WALL, JOBS, BACK), COMING, *[control('group', vis(focus_on(look)), *cards(IN_OF[look], look, 'L_PartIn')) for look in LOOKS])),
 		include('L_JobsBack', rises('Window.IsActive(home)')),
