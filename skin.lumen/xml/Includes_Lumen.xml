@@ -1165,7 +1165,8 @@
 	<!-- Surprise page (the dice tab): Movies / TV Shows tabs, then the pick (Home.xml's hero, moved down 90 px)
 	     with Open / Roll again, then a row of alternatives (lumen/surprise.py). Row 1710 holds the pick first;
 	     the hero and the "why" line follow whichever card is selected. Each media keeps its own roll
-	     (lumen.rnd.movie / lumen.rnd.tv, set when the tab is first opened and by Roll again). -->
+	     (lumen.rnd.movie / lumen.rnd.tv, set when the tab is first opened and by Roll again).
+	     lumen.rnd.way: which way the next picks come in, left, right or up (L_TabRolls, tools/build_home.py) -->
 	<!-- its button From your library (lumen_surprise_own) goes for the kind of titles that shows, while you have some of it -->
 	<expression name="L_SurpriseHave">[String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies))]</expression>
 	<expression name="L_SurpriseOwn">Skin.HasSetting(lumen_surprise_own) + $EXP[L_SurpriseHave]</expression>
@@ -1226,6 +1227,7 @@
 					<label />
 					<texturefocus />
 					<texturenofocus />
+					<onfocus condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.way,left,home)</onfocus>
 					<onfocus>SetProperty(lumen.rnd.media,movie,home)</onfocus>
 					<onleft>noop</onleft>
 					<onright>1722</onright>
@@ -1265,6 +1267,7 @@
 					<label />
 					<texturefocus />
 					<texturenofocus />
+					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.way,right,home)</onfocus>
 					<onfocus>SetProperty(lumen.rnd.media,tv,home)</onfocus>
 					<onleft>1721</onleft>
 					<onright>noop</onright>
@@ -1320,7 +1323,7 @@
 			<textcolor>99FFFFFF</textcolor>
 			<label>$VAR[L_SurpriseNothing]</label>
 			<visible>$EXP[L_SurpriseNone]</visible>
-			<animation effect="fade" start="0" end="100" delay="150" time="1">Visible</animation>  <!-- the list hasn't begun to load on the page's first frame -->
+			<animation effect="fade" start="0" end="100" delay="400" time="1">Visible</animation>  <!-- the list hasn't begun to load on the page's first frames -->
 		</control>
 		<control type="grouplist" id="1700">
 			<left>40</left>
@@ -1365,6 +1368,7 @@
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onback>SetFocus(9005)</onback>
+				<onclick>SetProperty(lumen.rnd.way,up,home)</onclick>
 				<onclick condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.tv,$INFO[System.Time(hh:mm:ss)],home)</onclick>
 				<onclick condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">SetProperty(lumen.rnd.movie,$INFO[System.Time(hh:mm:ss)],home)</onclick>
 			</control>
@@ -1383,6 +1387,7 @@
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onback>SetFocus(9005)</onback>
+				<onclick>SetProperty(lumen.rnd.way,up,home)</onclick>
 				<onclick>Skin.ToggleSetting(lumen_surprise_own)</onclick>
 			</control>
 		</control>

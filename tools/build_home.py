@@ -28,6 +28,7 @@ TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png la
         (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
 # Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
 SURPRISE = 1710
+RND_WAY = 'String.IsEqual(Window(Home).Property(lumen.rnd.way),%s)'  # where Surprise's next picks come from: left or right (from a tab at that side), up (Roll again)
 PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
 LOWER = 98  # how much further down its title, facts and plot are: under its Movies / TV Shows tabs, which a tall logo came to touch at 90
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
@@ -237,11 +238,21 @@ def tab_moves():
 		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="200" delay="40" reversible="false">Visible</animation>',
 		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % 320))
 	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')
-	# Surprise's picks, on Roll again and from Movies to TV Shows: the last ones are dim until the next are there, which come up from below, one part after the other
+	# Surprise's picks load on the first visit, from Movies to TV Shows and on Roll again. lumen.rnd.way says which (RND_WAY): from tab to tab they pass like
+	# the pages do, once the next are there; on Roll again the last ones are dim until then, and the next come up from below, one part after the other.
+	# What comes in starts with ![rolling + way], not with !rolling + way: that would be true too as the way changes and nothing loads
 	rolling = 'Container(%d).IsUpdating' % SURPRISE
-	out.append('\t<include name="L_TabRolls"><definition><animation effect="fade" start="100" end="25" time="200" reversible="false" condition="%s">Conditional</animation>'
-	           '<animation type="Conditional" reversible="false" condition="!%s"><effect type="fade" start="0" end="100" time="280" delay="$PARAM[delay]" />'
-	           '<effect type="slide" start="0,36" end="0,0" time="400" delay="$PARAM[delay]" tween="cubic" easing="out" /></animation></definition></include>' % (rolling, rolling))
+	way = lambda which: RND_WAY % which
+	sides = '%s | %s' % (way('left'), way('right'))
+	moves = lambda cond, *effects: '<animation type="Conditional" reversible="false" condition="%s">%s</animation>' % (cond, ''.join(effects))
+	fade = lambda start, end, time, more='': '<effect type="fade" start="%d" end="%d" time="%d"%s />' % (start, end, time, more)
+	slide = lambda start, end, time, more='': '<effect type="slide" start="%s" end="%s" time="%d"%s />' % (start, end, time, more)
+	comes = ' delay="$PARAM[delay]" tween="cubic" easing="out"'
+	out.append('\t<include name="L_TabRolls"><definition>%s</definition></include>' % ''.join((
+		moves('%s + ![%s]' % (rolling, sides), fade(100, 25, 200)), moves('%s + [%s]' % (rolling, sides), fade(100, 0, TAB_AWAY)),
+		moves('!' + rolling, fade(0, 100, 280, ' delay="$PARAM[delay]"')), moves('![%s + %s]' % (rolling, way('up')), slide('0,36', '0,0', 400, comes)),
+		*[moves('%s + %s' % (rolling, way(name)), slide('0,0', '%d,0' % (-to * TAB_AWAY_BY), TAB_AWAY)) + moves('![%s + %s]' % (rolling, way(name)), slide('%d,0' % (to * TAB_BY), '0,0', TAB_TIME, comes))
+		  for name, to in (('left', -1), ('right', 1))])))
 	out.append('\t<include name="L_TabAppears"><animation effect="fade" start="0" end="100" time="250">Visible</animation></include>')  # in a row that closes up: what goes can't fade there
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
@@ -726,8 +737,12 @@ def top_bar(moves):
 			for media in ('movie', 'tv'):
 				live += ('<onfocus condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]">'
 				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (media, media))
-		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />'
-		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, page)) + live +
+		n, first = ORDER.index(page), ''
+		if page == 'surprise':  # before lumen.page is this one
+			first = ''.join('<onfocus condition="%s">SetProperty(lumen.rnd.way,%s,home)</onfocus>' % (' | '.join(PAGE % p for p in there), way)
+			                for way, there in (('right', ORDER[:n]), ('left', ORDER[n + 1:])))
+		w(('\t<control type="button" id="%d"><width>%d</width><height>64</height><label /><texturefocus /><texturenofocus />%s'
+		   '<onfocus>SetProperty(lumen.page,%s,home)</onfocus>' % (tid, width, first, page)) + live +
 		  into(page, rows) + '</control>')
 	w('</control>')
 	for tid, left, width, label, page, _ in TABS:
