@@ -63,7 +63,7 @@ def seen(focus, part):
 
 def moves_with(e):
 	"""What moves a button, or the line, as its page opens and closes: the light over it goes with it."""
-	return ['<include>%s</include>' % i.text for i in e.findall('include') if i.get('condition') == '!' + LITE and i.text and i.text != 'L_ButtonUnder']
+	return ['<include>%s</include>' % i.text for i in e.findall('include') if i.get('condition') == '!' + LITE and i.text and i.text not in ('L_ButtonUnder', 'L_EpToShow')]
 
 
 def ways(row, ids, i):

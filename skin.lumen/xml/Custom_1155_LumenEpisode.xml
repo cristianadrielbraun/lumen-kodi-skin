@@ -9,7 +9,7 @@ Ids: 1190 Play, 1184 versions, 1193 watched toggle, 1191 Go to show (only when n
 the person page, Custom_1157).
 -->
 <window type="dialog" id="1155">
-	<zorder>0</zorder>  <!-- under what else is open, as the curtain between it and the video -->
+	<zorder>-1</zorder>  <!-- under what else is open, as the curtain between it and the video, and the dark that a card's menu leaves behind (Custom_1167) -->
 	<defaultcontrol always="true">1190</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
@@ -25,16 +25,10 @@ the person page, Custom_1157).
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
-			<visible>String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
-			<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include>
-		</control>
-		<!-- The episode's own still when there is one -->
-		<control type="group">
-			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
-			<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.still))</visible>
-			<include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.ep.still)]" /></include>
+			<include content="L_InfoBackdrop"><param name="art" value="$VAR[LumenEpisodePicture]" /></include>
 		</control>
 
+		<include condition="!Skin.HasSetting(lumen_lite)">L_EpArtEdge</include>  <!-- from Home -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpGrows</include>  <!-- from the show's page: the still of the episode's card -->
 		<control type="group">
 			<left>40</left>
@@ -401,6 +395,7 @@ the person page, Custom_1157).
 				<aligny>center</aligny>
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_EpToShow</include>  <!-- as one movement: tools/build_info_moves.py -->
 				<onclick>Dialog.Close(1155,true)</onclick>
 				<onclick>ActivateWindow(1150)</onclick>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>

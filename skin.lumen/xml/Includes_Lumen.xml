@@ -361,6 +361,12 @@
 	     backdrop, Full screen, or Large, Small or Card as on Home; Lite offers Small and Card only (anything else counts as
 	     Small). Small is bigger than Home's (nothing beside it here): 1000 x 563 in a frame from y 60 to 623, the 60 px it sits
 	     lower now 70. Read when the window loads -->
+	<!-- Behind an episode's page: its own still when there is one. One picture, not one for each: a still that comes later fades
+	     over the show's once it is loaded, where the page was black until then -->
+	<variable name="LumenEpisodePicture">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.still))">$INFO[Window(Home).Property(lumen.ep.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.show.fanart)]</value>
+	</variable>
 	<include name="L_InfoBackdrop">
 		<definition>
 			<include content="L_BackdropPicture" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
@@ -491,6 +497,7 @@
 		<param name="ids">890</param>
 		<definition>
 			<control type="label" id="$PARAM[ids]3">
+				<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_BackTranslated</include>
 				<top>276</top>
 				<width>1000</width>
 				<height>40</height>

@@ -517,6 +517,9 @@
 							<item>
 								<label>$LOCALIZE[31882]</label>
 								<property name="lumen.icon">lumen/menu_info.png</property>
+								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.at,$INFO[Window(Home).Property(lumen.card.place)],home)</onclick>
+								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.way,menu,home)</onclick>
+								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.ep,1,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1155,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>

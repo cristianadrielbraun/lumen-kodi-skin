@@ -19,6 +19,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 		<include>L_ShadedPage</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.show.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control><include condition="!Skin.HasSetting(lumen_lite)">L_ShShrinks</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_EpArtLeft</include>  <!-- the episode's, from its page over Home -->
 
 		<!-- Show details (while not browsing episodes) -->
 		<control type="group">

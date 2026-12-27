@@ -489,7 +489,7 @@ def build():
 		w('\t\t<include content="%s">%s%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown), ''.join(
 			param(k, v) for k, v in around(*ids).items())))
 	w('\t\t</control>')
-	w('\t\t' + inc('L_CardsBack') + inc('L_RollBack') + wall_inc('L_WallBack'))
+	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
 
 	x.extend(lite_snap(top_bar(moves)))

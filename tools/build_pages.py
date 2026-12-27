@@ -1859,7 +1859,8 @@ def card_menu():
 	# the info pages; an episode's own page, and its show's
 	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1154)')], mv))
 	entries.append(('$LOCALIZE[31881]', 'info', [(None, 'ActivateWindow(1150)')], tv))
-	entries.append(('$LOCALIZE[31882]', 'info', [(None, 'ActivateWindow(1155)')], ep))
+	from_home = '!%s + Window.IsActive(home)' % LITE  # as one movement from the card, whose place the click noted (tools/build_info_moves.py over_home)
+	entries.append(('$LOCALIZE[31882]', 'info', [*[(from_home, 'SetProperty(lumen.trip%s,home)' % what) for what in ('.at,' + prop('lumen.card.place'), '.way,menu', '.ep,1')], (None, 'ActivateWindow(1155)')], ep))
 	entries.append(('$LOCALIZE[31830]', 'tv', [(None, 'ActivateWindow(1150)')], ep))
 	# a show in Kodi's library with episodes missing (lumen/browse.py)
 	entries.append((prop('lumen.show.missing'), 'tv', [(None, plugin % ('mine_missing&tmdb_id=' + prop('lumen.show.id')))],
