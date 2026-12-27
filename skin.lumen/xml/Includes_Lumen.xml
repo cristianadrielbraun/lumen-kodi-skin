@@ -1196,7 +1196,8 @@
 			<top>126</top>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_PicksTabsBack</include>
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),surprise)</visible><include content="L_Tab_surprise" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
-			<!-- one light for both tabs, as in the Library tab (tools/build_library_tab.py tabs) -->
+			<!-- one light for both tabs, as in the Library tab (tools/build_library_tab.py tabs). Their texts lie a quarter of a pixel to the right: a centred text can
+			     come to lie on half a pixel, which Kodi rounds to one side while the page still moves and to the other when it has stopped -->
 			<control type="image"><width>496</width><height>72</height><texture border="32" colordiffuse="14FFFFFF">lumen/pill.png</texture></control>
 			<control type="group">
 				<left>4</left>
@@ -1233,6 +1234,7 @@
 					<onback>SetFocus(9005)</onback>
 				</control>
 				<control type="label">
+					<left>0.25</left>
 					<width>244</width>
 					<height>64</height>
 					<label>$LOCALIZE[31800]</label>
@@ -1243,6 +1245,7 @@
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1721)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 				<control type="label">
+					<left>0.25</left>
 					<width>244</width>
 					<height>64</height>
 					<label>$LOCALIZE[31800]</label>
@@ -1270,6 +1273,7 @@
 					<onback>SetFocus(9005)</onback>
 				</control>
 				<control type="label">
+					<left>0.25</left>
 					<width>244</width>
 					<height>64</height>
 					<label>$LOCALIZE[31801]</label>
@@ -1280,6 +1284,7 @@
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1722)] + !Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation><animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1722)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 				</control>
 				<control type="label">
+					<left>0.25</left>
 					<width>244</width>
 					<height>64</height>
 					<label>$LOCALIZE[31801]</label>
