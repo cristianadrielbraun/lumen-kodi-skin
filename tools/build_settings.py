@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, use_if
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -628,8 +628,8 @@ def look(x, y, w_, h):
                             E('textcolor', '00FFFFFF'), E('texturefocus'), E('texturenofocus', 'lumen/white.png', colordiffuse='D9000000'),
                             E('label', loc('The sea was never this quiet.')), E('enable', 'true'))),
             text(0, 0, colour)))
-    return control('group', *box(x, y, w_, h), vis('%s + !%s' % (here(LOOKS), LOOK)), image(0, 0, w_, h, 'lumen/card_scene.png'),
-                   control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds))
+    return turns(control('group', *box(x, y, w_, h), vis('%s + !%s' % (here(LOOKS), LOOK)), image(0, 0, w_, h, 'lumen/card_scene.png'),
+                   control('group', *[snap('slide', '0,-%d' % up, cond) for cond, up in bands('up', [(4, 13), (8, 32), (13, 65), (None, 104)])], *kinds)), name='L_TabCrossfades')
 
 
 IN_TABS = 'ControlGroup(9000).HasFocus()'
@@ -647,12 +647,14 @@ BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, 
     tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)), E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)),
         E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name in GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
     for n, (key, name, _, _) in enumerate(TABS)]))
+HELP = help_beside('$VAR[LumenSettingHelp]')
+HELP.children.append(use_if('!' + LITE, 'L_TabHelp', odd=' | '.join(here(n) for n in range(1, len(TABS), 2))))
 put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
-    control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')),
+    turns(control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')), name='L_TabCrossfades'),
     use_if(of_poster(TABS[LOOKS][0]), 'L_LumenLook'),
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
     page_title('$VAR[LumenPosterName]'),
-    *arrives(FROM_HUB, help_beside('$VAR[LumenSettingHelp]'), *BAR))
+    *arrives(FROM_HUB, HELP, *BAR))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n, (key, *_) in enumerate(TABS):
     mark = len(L)
@@ -674,7 +676,8 @@ for pos, (key, name, _, items) in enumerate(TABS):
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)
     w('\t\t\t\t<visible>%s</visible>' % here(pos))
-    w('\t\t\t\t<include>L_SwapIn</include>')
+    # from one tab to the next (build_pages.py turn_includes); only among its own poster's
+    L.extend(turns(control('group'), *[' | '.join(here(n) for n, tab_ in enumerate(TABS) if tab_[0] == key and side(n, pos)) for side in (int.__lt__, int.__gt__)]).children[-1].lines(4))
     for iid, kind, label, help_, spec in items:
         helps.append((iid, loc(help_) + spec.get('help_more', '')))
         ctype = 'radiobutton' if kind in ('toggle', 'action_toggle') else 'button'

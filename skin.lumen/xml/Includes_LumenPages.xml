@@ -713,6 +713,152 @@
 	<include name="L_TabPlace4">
 		<width>310</width>
 	</include>
+	<include name="L_TabTurns">
+		<param name="before" default="false" />
+		<param name="since" default="false" />
+		<definition>
+			<animation type="Conditional" condition="$PARAM[before]" reversible="false">
+				<effect type="slide" start="0,0" end="10,0" time="100" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[before]]" reversible="false">
+				<effect type="slide" start="16,0" end="0,0" time="240" delay="40" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="$PARAM[since]" reversible="false">
+				<effect type="slide" start="0,0" end="-10,0" time="100" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[since]]" reversible="false">
+				<effect type="slide" start="-16,0" end="0,0" time="240" delay="40" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="180" delay="40" />
+				<effect type="fade" start="99" end="100" time="1" delay="300" />
+			</animation>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="0" time="100" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_TabTurnsIn">
+		<param name="before" default="false" />
+		<param name="since" default="false" />
+		<definition>
+			<animation type="Conditional" condition="$PARAM[before]" reversible="false">
+				<effect type="slide" start="0,0" end="10,0" time="100" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[before]]" reversible="false">
+				<effect type="slide" start="16,0" end="0,0" time="240" delay="40" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="$PARAM[since]" reversible="false">
+				<effect type="slide" start="0,0" end="-10,0" time="100" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[since]]" reversible="false">
+				<effect type="slide" start="-16,0" end="0,0" time="240" delay="40" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="180" delay="40" />
+				<effect type="fade" start="99" end="100" time="1" delay="300" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_TabCrossfades">
+		<animation type="Visible">
+			<effect type="fade" start="0" end="100" time="180" />
+		</animation>
+		<animation type="Hidden">
+			<effect type="fade" start="100" end="0" time="100" />
+		</animation>
+	</include>
+	<include name="L_TabWay">
+		<param name="of" />
+		<definition>
+			<control type="group" id="75$PARAM[of]91">
+				<visible>[[Control.IsVisible(75$PARAM[of]01) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,1)] | [Control.IsVisible(75$PARAM[of]02) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,2)] | [Control.IsVisible(75$PARAM[of]03) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,3)] | [Control.IsVisible(75$PARAM[of]04) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,4)] | [Control.IsVisible(75$PARAM[of]05) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,5)] | [Control.IsVisible(75$PARAM[of]06) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,6)] | [Control.IsVisible(75$PARAM[of]07) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,7)] | [Control.IsVisible(75$PARAM[of]08) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,8)] | [Control.IsVisible(75$PARAM[of]09) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,9)] | [Control.IsVisible(75$PARAM[of]10) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,10)] | [Control.IsVisible(75$PARAM[of]11) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,11)] | [Control.IsVisible(75$PARAM[of]12) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,12)] | [Control.IsVisible(75$PARAM[of]13) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,13)] | [Control.IsVisible(75$PARAM[of]14) + Integer.IsGreater(Container($PARAM[of]).CurrentItem,14)]] | [Control.IsVisible(75$PARAM[of]91) + ![[Control.IsVisible(75$PARAM[of]01) + Integer.IsLess(Container($PARAM[of]).CurrentItem,1)] | [Control.IsVisible(75$PARAM[of]02) + Integer.IsLess(Container($PARAM[of]).CurrentItem,2)] | [Control.IsVisible(75$PARAM[of]03) + Integer.IsLess(Container($PARAM[of]).CurrentItem,3)] | [Control.IsVisible(75$PARAM[of]04) + Integer.IsLess(Container($PARAM[of]).CurrentItem,4)] | [Control.IsVisible(75$PARAM[of]05) + Integer.IsLess(Container($PARAM[of]).CurrentItem,5)] | [Control.IsVisible(75$PARAM[of]06) + Integer.IsLess(Container($PARAM[of]).CurrentItem,6)] | [Control.IsVisible(75$PARAM[of]07) + Integer.IsLess(Container($PARAM[of]).CurrentItem,7)] | [Control.IsVisible(75$PARAM[of]08) + Integer.IsLess(Container($PARAM[of]).CurrentItem,8)] | [Control.IsVisible(75$PARAM[of]09) + Integer.IsLess(Container($PARAM[of]).CurrentItem,9)] | [Control.IsVisible(75$PARAM[of]10) + Integer.IsLess(Container($PARAM[of]).CurrentItem,10)] | [Control.IsVisible(75$PARAM[of]11) + Integer.IsLess(Container($PARAM[of]).CurrentItem,11)] | [Control.IsVisible(75$PARAM[of]12) + Integer.IsLess(Container($PARAM[of]).CurrentItem,12)] | [Control.IsVisible(75$PARAM[of]13) + Integer.IsLess(Container($PARAM[of]).CurrentItem,13)] | [Control.IsVisible(75$PARAM[of]14) + Integer.IsLess(Container($PARAM[of]).CurrentItem,14)]]]</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_TabWas">
+		<param name="of" />
+		<definition>
+			<control type="group" id="75$PARAM[of]01">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]02">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,2)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]03">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,3)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]04">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,4)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]05">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,5)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]06">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,6)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]07">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,7)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]08">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,8)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]09">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,9)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]10">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,10)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]11">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,11)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]12">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,12)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]13">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,13)</visible>
+			</control>
+			<control type="group" id="75$PARAM[of]14">
+				<visible>Integer.IsEqual(Container($PARAM[of]).CurrentItem,14)</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_TabRows">
+		<param name="of" />
+		<definition>
+			<animation type="Conditional" condition="Integer.IsOdd(Container($PARAM[of]).CurrentItem) + Control.IsVisible(75$PARAM[of]91)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="16,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsOdd(Container($PARAM[of]).CurrentItem) + !Control.IsVisible(75$PARAM[of]91)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="-16,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsEven(Container($PARAM[of]).CurrentItem) + Control.IsVisible(75$PARAM[of]91)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="16,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="Integer.IsEven(Container($PARAM[of]).CurrentItem) + !Control.IsVisible(75$PARAM[of]91)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="-16,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_TabHelp">
+		<param name="odd" />
+		<definition>
+			<animation type="Conditional" condition="$PARAM[odd]" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[odd]]" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+			</animation>
+		</definition>
+	</include>
 	<variable name="L_HubSpeed">
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31188]</value>
 		<value>$LOCALIZE[31187]</value>

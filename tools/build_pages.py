@@ -829,6 +829,50 @@ def tab_includes():
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
+AWAY, NEAR, LEAVES_IN, COMES_IN = 10, 16, 100, 240  # px and ms: a hint of what Home's tabs do (build_home.py tab_moves), as these are gone through quickly
+
+
+def turn_includes():
+	"""What is under the tabs, from one to the next: what is left fades as it goes a little way against the light, and the next one fades in with the end of
+	that way. L_TabTurns: for a control of one tab; before, since: while the focus is on an earlier tab, on a later one. L_TabTurnsIn: the same without
+	the way out, for what Kodi changes itself. L_TabCrossfades: only the fade, for what is beside the rows.
+	Kodi has only one list for all categories of its own sections, and fills it again as the focus comes to a tab: what was in it is gone at once, and
+	only the new rows can move (L_TabRows, asking L_TabWay, which stands before them, and L_TabWas, after them)."""
+	slide = lambda start, end, when, time, delay=None: anim('Conditional', effect('slide', '%d,0' % start, '%d,0' % end, str(time), **({'delay': str(delay)} if delay else {}), tween='cubic', easing='out'), reversible='false', condition=when)
+	way = [e for when, side in (('$PARAM[before]', 1), ('$PARAM[since]', -1)) for e in (slide(0, side * AWAY, when, LEAVES_IN), slide(side * NEAR, 0, '![%s]' % when, COMES_IN, 40))]
+	fade_in = anim('Visible', effect('fade', '0', '100', '180', delay='40'), settled(COMES_IN + 40))
+	fade_out = anim('Hidden', effect('fade', '100', '0', str(LEAVES_IN)))
+	was = lambda n: 'Control.IsVisible(75$PARAM[of]%02d)' % n
+	now = 'Container($PARAM[of]).CurrentItem'
+	went = lambda how: ' | '.join('[%s + Integer.Is%s(%s,%d)]' % (was(n), how, now, n) for n in range(1, CATEGORIES + 1))
+	parity = lambda which: 'Integer.Is%s(%s)' % (which, now)
+	return [include('L_TabTurns', *way, fade_in, fade_out, params={'before': 'false', 'since': 'false'}),
+	        include('L_TabTurnsIn', *way, fade_in, params={'before': 'false', 'since': 'false'}),
+	        include('L_TabCrossfades', anim('Visible', effect('fade', '0', '100', '180')), fade_out),
+	        # there since the light went on to a later tab, and until it goes back
+	        include('L_TabWay', control('group', vis('[%s] | [Control.IsVisible(75$PARAM[of]91) + ![%s]]' % (went('Greater'), went('Less'))), id='75$PARAM[of]91'), params={'of': None}),
+	        include('L_TabWas', *[control('group', vis('Integer.IsEqual(%s,%d)' % (now, n)), id='75$PARAM[of]%02d' % n) for n in range(1, CATEGORIES + 1)], params={'of': None}),
+	        include('L_TabRows', *[anim('Conditional', effect('fade', '0', '100', '180'), effect('slide', '%d,0' % by, '0,0', str(COMES_IN), tween='cubic', easing='out'), settled(COMES_IN), reversible='false',
+	                                    condition='%s + %sControl.IsVisible(75$PARAM[of]91)' % (parity(which), no)) for which in ('Odd', 'Even') for no, by in (('', NEAR), ('!', -NEAR))], params={'of': None}),
+	        include('L_TabHelp', *[anim('Conditional', effect('fade', '0', '100', '180'), reversible='false', condition=when) for when in ('$PARAM[odd]', '![$PARAM[odd]]')], params={'odd': None})]
+
+
+CATEGORIES = 14  # the most that a section of Kodi's or an add-on's settings has here; past them the rows just change
+
+
+def turns(e, before='', since='', name='L_TabTurns'):
+	"""e, the content of one tab (turn_includes)."""
+	e.children.append(use_if('!' + LITE, name, **{k: v for k, v in (('before', before), ('since', since)) if v}))
+	return e
+
+
+def category_turns(rows, help_):
+	"""Kodi's rows and the help beside them, with what tells them where the tabs' light went: (before the rows, after them)."""
+	rows.children.append(use_if('!' + LITE, 'L_TabRows', of='3'))
+	help_.children.append(use_if('!' + LITE, 'L_TabHelp', odd='Integer.IsOdd(Container(3).CurrentItem)'))
+	return use_if('!' + LITE, 'L_TabWay', of='3'), use_if('!' + LITE, 'L_TabWas', of='3')
+
+
 def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
 	"""A tab's name, over the bar (tab_includes). A toggle button: its second look is the current tab's while the focus is in the rows; the pill
 	under it is the bar's."""
@@ -910,14 +954,14 @@ def settings_category():
 	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the categories in a line as its
 	seasons, and the settings under them; beside those, the section's drawing and the focused setting's help."""
 	bar, names = over_rows(tab_line(3, 5, IN_TABS, rows=KODI_ROWS, row=1))
+	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5), E('onright', 9001), id=5)
+	help_ = help_beside(id=6, lines=13)
+	way, was = category_turns(rows, help_)
 	return E('window', *light_left(3, IN_TABS, rows=KODI_ROWS), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightCategory', [(art, 'Window.IsActive(%s)' % window) for window, art in SECTIONS.items()]),
 	           *art_above('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
-	           help_beside(id=6, lines=13),
-	           *bar), *arrives(FROM_HUB,
-	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5),
-	                          E('onright', 9001), id=5), *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), spread=True), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *names,
+	           help_, *bar), way, *arrives(FROM_HUB, copies(rows, *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), spread=True), was, use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *names,
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))), leaves(1),
 	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
@@ -1226,6 +1270,12 @@ def settings_system_info():
 	                  E('orientation', 'vertical'), E('showonepage', 'false'), E('onup', 9000), E('onleft', 9000), id=60))]
 	thanks = control('group', *box(40, ROWS_Y + 16, ROWS_W, 400), label(0, 0, ROWS_W, 64, 'L_PageTitle', 'lumen_text', '$LOCALIZE[12398]'),
 	                 control('textbox', *box(0, 84, 1000, plot(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$LOCALIZE[12397]')), id=102)
+	at = lambda some: ' | '.join(on % id for id in some)
+	order = [id for id, _ in sections]
+	# in what Kodi writes itself the old lines are gone as it is left
+	for id, whole, *parts in ((95, True, moons, summary), (94, True, storage), (96, True, network), (97, False, video), (98, True, hardware), (99, False, tv), (100, False, policy[0]), (101, False, thanks)):
+		for e in parts:
+			turns(e, at(order[:order.index(id)]), at(order[order.index(id) + 1:]), 'L_TabTurns' if whole else 'L_TabTurnsIn')
 	return E('window', E('defaultcontrol', 95, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,system_values)'), *light_left(9000, '!' + on % 60), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightSysinfo', [('sysinfo', None)]), *art_above('lumen/settings/sysinfo_art.png'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$VAR[L_SysCrumbs]'), CLOCK, *arrives(FROM_HUB,
@@ -1638,19 +1688,21 @@ def dialog_addon_settings():
 	small = lambda id: round_pill(id, pad=26, min_=110)
 	row = lambda id, y, ids, *more: control('grouplist', *box(BESIDE_X, y, BESIDE_W, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 12), E('usecontrolcoords', 'true'),
 	                                        E('onleft', 5), *more, *[small(i) if i != 20 else round_pill(20, None, E('onclick', 'SettingsLevelChange'), pad=26, min_=110) for i in ids], id=id)
+	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5)
+	help_ = control('textbox', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, plot(8)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
+	                E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6)
+	way, was = category_turns(rows, help_)
 	return E('window', E('onload', 'NotifyAll(plugin.video.lumen,addon_settings)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
 	         E('controls', background(),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), CLOCK,
 	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', '$INFO[%s]' % (of % 'name'), None, None, vis(known)),
 	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', None, 2, None, E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='500', time='1'), vis('!' + known)),
 	           control('image', *box(BESIDE_X, ROWS_Y + 4, 224, 224), E('texture', '$INFO[%s]' % (of % 'icon'), background='true', diffuse='lumen/mask_square.png'), vis(known)),
-	           control('textbox', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, plot(8)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
-	                   E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6),
+	           help_,
 	           control('label', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
 	                   E('label', '$LOCALIZE[31108]'), vis('String.IsEmpty(Control.GetLabel(6))')),
 	           *tab_line(3, 5, IN_TABS, rows=KODI_ROWS),
-	           copies(control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5),
-	                  *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS),
+	           way, copies(rows, *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), was,
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           row(9002, 900, (20, 30), E('onup', 3), E('ondown', 9001)), row(9001, 976, (28, 29), E('onup', 9002), E('ondown', 3)),
 	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)),
@@ -2053,5 +2105,5 @@ if __name__ == '__main__':
 			('Custom_1164_LumenStop.xml', stop_window, 'stopping the video')):
 		write(name, build(), about)
 	# after the pages: their lights are in it (LIGHTS)
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
 	print('ok')

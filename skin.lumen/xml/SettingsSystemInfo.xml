@@ -732,6 +732,9 @@
 					<info>System.Memory(used)</info>
 				</control>
 			</control>
+			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="since" value="Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="100" time="330" />
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -1020,6 +1023,9 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="since" value="Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="100" time="400" />
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -1172,6 +1178,10 @@
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.sys.disk.6.name))</visible>
 				</item>
 			</content>
+			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95)" />
+				<param name="since" value="Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -1393,6 +1403,10 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94)" />
+				<param name="since" value="Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -1570,6 +1584,10 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96)" />
+				<param name="since" value="Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -1824,6 +1842,10 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97)" />
+				<param name="since" value="Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -2103,6 +2125,10 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98)" />
+				<param name="since" value="Control.HasFocus(100) | Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -2235,6 +2261,10 @@
 			<font>L_Plot</font>
 			<textcolor>lumen_text_dim</textcolor>
 			<pagecontrol>60</pagecontrol>
+			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99)" />
+				<param name="since" value="Control.HasFocus(101)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -2285,6 +2315,9 @@
 				<textcolor>lumen_text_dim</textcolor>
 				<label>$LOCALIZE[12397]</label>
 			</control>
+			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100)" />
+			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />

@@ -962,6 +962,7 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_TabCrossfades" condition="!Skin.HasSetting(lumen_lite)" />
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -990,7 +991,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
 				<onup>9000</onup><ondown>600</ondown>
 				<visible>ControlGroup(9000).HasFocus(9020)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9021) | ControlGroup(9000).HasFocus(9022)" />
+				</include>
 				<control type="button" id="800">
 					<label>$LOCALIZE[31910]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1057,7 +1060,10 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>619</pagecontrol>
 				<onup>9000</onup><ondown>610</ondown>
 				<visible>ControlGroup(9000).HasFocus(9021)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9020)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9022)" />
+				</include>
 				<control type="button" id="863">
 					<label>$LOCALIZE[31742]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1105,7 +1111,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>629</pagecontrol>
 				<onup>9000</onup><ondown>620</ondown>
 				<visible>ControlGroup(9000).HasFocus(9022)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9020) | ControlGroup(9000).HasFocus(9021)" />
+				</include>
 				<control type="radiobutton" id="879">
 					<label>$LOCALIZE[31895]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1145,7 +1153,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>639</pagecontrol>
 				<onup>9000</onup><ondown>630</ondown>
 				<visible>ControlGroup(9000).HasFocus(9023)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9024) | ControlGroup(9000).HasFocus(9025)" />
+				</include>
 				<control type="button" id="816">
 					<label>$LOCALIZE[31907]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1210,7 +1220,10 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>649</pagecontrol>
 				<onup>9000</onup><ondown>640</ondown>
 				<visible>ControlGroup(9000).HasFocus(9024)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9023)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9025)" />
+				</include>
 				<control type="radiobutton" id="805">
 					<label>$LOCALIZE[31920]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1251,7 +1264,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>659</pagecontrol>
 				<onup>9000</onup><ondown>650</ondown>
 				<visible>ControlGroup(9000).HasFocus(9025)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9023) | ControlGroup(9000).HasFocus(9024)" />
+				</include>
 				<control type="radiobutton" id="827">
 					<label>$LOCALIZE[31233]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1303,7 +1318,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>669</pagecontrol>
 				<onup>9000</onup><ondown>660</ondown>
 				<visible>ControlGroup(9000).HasFocus(9026)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9027)" />
+				</include>
 				<control type="button" id="809">
 					<label>$LOCALIZE[31778]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1377,7 +1394,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>679</pagecontrol>
 				<onup>9000</onup><ondown>670</ondown>
 				<visible>ControlGroup(9000).HasFocus(9027)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9026)" />
+				</include>
 				<control type="button" id="808">
 					<label>$LOCALIZE[31726]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1442,7 +1461,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>689</pagecontrol>
 				<onup>9000</onup><ondown>680</ondown>
 				<visible>ControlGroup(9000).HasFocus(9028)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030)" />
+				</include>
 				<control type="radiobutton" id="819">
 					<label>$LOCALIZE[31856]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1529,7 +1550,10 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>699</pagecontrol>
 				<onup>9000</onup><ondown>690</ondown>
 				<visible>ControlGroup(9000).HasFocus(9029)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9028)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9030)" />
+				</include>
 				<control type="radiobutton" id="831">
 					<label>$LOCALIZE[31944]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1591,7 +1615,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
 				<onup>9000</onup><ondown>700</ondown>
 				<visible>ControlGroup(9000).HasFocus(9030)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9028) | ControlGroup(9000).HasFocus(9029)" />
+				</include>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1643,7 +1669,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
 				<onup>9000</onup><ondown>710</ondown>
 				<visible>ControlGroup(9000).HasFocus(9031)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9032)" />
+				</include>
 				<control type="button" id="843">
 					<label>$LOCALIZE[31952]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1690,7 +1718,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
 				<onup>9000</onup><ondown>720</ondown>
 				<visible>ControlGroup(9000).HasFocus(9032)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9031)" />
+				</include>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1764,7 +1794,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
 				<onup>9000</onup><ondown>730</ondown>
 				<visible>ControlGroup(9000).HasFocus(9033)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="since" value="ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				</include>
 				<control type="radiobutton" id="841">
 					<label>$LOCALIZE[31754]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1821,7 +1853,10 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
 				<onup>9000</onup><ondown>740</ondown>
 				<visible>ControlGroup(9000).HasFocus(9034)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9033)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				</include>
 				<control type="button" id="868">
 					<label>$LOCALIZE[31758]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1872,7 +1907,10 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
 				<onup>9000</onup><ondown>750</ondown>
 				<visible>ControlGroup(9000).HasFocus(9035)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9036)" />
+				</include>
 				<control type="button" id="882">
 					<label>$LOCALIZE[31256]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -1916,7 +1954,9 @@
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
 				<onup>9000</onup><ondown>760</ondown>
 				<visible>ControlGroup(9000).HasFocus(9036)</visible>
-				<include>L_SwapIn</include>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035)" />
+				</include>
 				<control type="button" id="885">
 					<label>$LOCALIZE[31264]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
