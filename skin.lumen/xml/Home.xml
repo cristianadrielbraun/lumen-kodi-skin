@@ -69,6 +69,10 @@
 		</control>
 		</control>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeWords</include>
+		<control type="group" id="1714"><visible>Control.IsVisible(1713)</visible></control>
+		<control type="group" id="1713"><visible>Control.IsVisible(1712)</visible></control>
+		<control type="group" id="1712"><visible>!Container(1710).IsUpdating + [String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + Control.IsVisible(1711) | !String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !Control.IsVisible(1711)]</visible></control>
+		<control type="group" id="1711"><visible>String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)</visible><include condition="!Skin.HasSetting(lumen_lite)">L_TabWaits</include></control>
 		<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->
 		<control type="group">
 			<animation effect="slide" end="0,98" time="1" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise)">Conditional</animation>

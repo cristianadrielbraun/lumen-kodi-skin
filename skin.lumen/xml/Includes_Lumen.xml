@@ -1166,9 +1166,10 @@
 	     with Open / Roll again, then a row of alternatives (lumen/surprise.py). Row 1710 holds the pick first;
 	     the hero and the "why" line follow whichever card is selected. Each media keeps its own roll
 	     (lumen.rnd.movie / lumen.rnd.tv, set when the tab is first opened and by Roll again).
-	     lumen.rnd.way: which way the next picks come in, left, right or up (L_TabRolls, tools/build_home.py) -->
+	     lumen.rnd.way: which way the next picks come in, left, right or up (L_TabRolls, tools/build_home.py).
+	     Control 1711 of Home is there while the list is that of TV Shows: it follows lumen.rnd.media as soon as the last picks are gone (SHOWS_TV there) -->
 	<!-- its button From your library (lumen_surprise_own) goes for the kind of titles that shows, while you have some of it -->
-	<expression name="L_SurpriseHave">[String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies))]</expression>
+	<expression name="L_SurpriseHave">[Control.IsVisible(1711) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!Control.IsVisible(1711) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies))]</expression>
 	<expression name="L_SurpriseOwn">Skin.HasSetting(lumen_surprise_own) + $EXP[L_SurpriseHave]</expression>
 	<variable name="L_SurpriseFrom">
 		<value condition="Skin.HasSetting(lumen_surprise_own)">✓  $LOCALIZE[31245]</value>
@@ -1180,8 +1181,8 @@
 	</variable>
 	<variable name="L_SurprisePath">  <!-- no roll: the tab was not opened yet -->
 		<value condition="String.IsEmpty(Window(Home).Property(lumen.rnd.movie))" />
-		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + $EXP[L_SurpriseOwn]">$VAR[L_Call]action=surprise&amp;media=tv&amp;own=1&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">$VAR[L_Call]action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
+		<value condition="Control.IsVisible(1711) + $EXP[L_SurpriseOwn]">$VAR[L_Call]action=surprise&amp;media=tv&amp;own=1&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
+		<value condition="Control.IsVisible(1711)">$VAR[L_Call]action=surprise&amp;media=tv&amp;roll=$INFO[Window(Home).Property(lumen.rnd.tv)]</value>
 		<value condition="$EXP[L_SurpriseOwn]">$VAR[L_Call]action=surprise&amp;media=movie&amp;own=1&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
 		<value>$VAR[L_Call]action=surprise&amp;media=movie&amp;roll=$INFO[Window(Home).Property(lumen.rnd.movie)]</value>
 	</variable>

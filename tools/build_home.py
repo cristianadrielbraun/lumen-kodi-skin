@@ -28,6 +28,8 @@ TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png la
         (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
 # Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
 SURPRISE = 1710
+SHOWS_TV = 1711  # nothing to be seen: there while Surprise's list is that of TV Shows, which follows lumen.rnd.media once the last picks are gone (TAB_AWAY)
+BUILT = (1712, 1713, 1714)  # nothing to be seen: each is there one frame after the one before it, the first when Surprise's picks are loaded
 RND_WAY = 'String.IsEqual(Window(Home).Property(lumen.rnd.way),%s)'  # where Surprise's next picks come from: left or right (from a tab at that side), up (Roll again)
 PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
 LOWER = 98  # how much further down its title, facts and plot are: under its Movies / TV Shows tabs, which a tall logo came to touch at 90
@@ -241,7 +243,9 @@ def tab_moves():
 	# Surprise's picks load on the first visit, from Movies to TV Shows and on Roll again. lumen.rnd.way says which (RND_WAY): from tab to tab they pass like
 	# the pages do, once the next are there; on Roll again the last ones are dim until then, and the next come up from below, one part after the other.
 	# What comes in starts with ![rolling + way], not with !rolling + way: that would be true too as the way changes and nothing loads
-	rolling = 'Container(%d).IsUpdating' % SURPRISE
+	# The last ones go first and the list gets its new path then (SHOWS_TV). The next start when their cards have been drawn (BUILT): building them holds the
+	# picture up on a slow device, while the clock of a movement that started with IsUpdating's end ran on, and the cards were in their place at once
+	rolling = '[%s]' % ' | '.join('!Control.IsVisible(%d)' % b for b in BUILT)
 	way = lambda which: RND_WAY % which
 	sides = '%s | %s' % (way('left'), way('right'))
 	moves = lambda cond, *effects: '<animation type="Conditional" reversible="false" condition="%s">%s</animation>' % (cond, ''.join(effects))
@@ -250,9 +254,11 @@ def tab_moves():
 	comes = ' delay="$PARAM[delay]" tween="cubic" easing="out"'
 	out.append('\t<include name="L_TabRolls"><definition>%s</definition></include>' % ''.join((
 		moves('%s + ![%s]' % (rolling, sides), fade(100, 25, 200)), moves('%s + [%s]' % (rolling, sides), fade(100, 0, TAB_AWAY)),
-		moves('!' + rolling, fade(0, 100, 280, ' delay="$PARAM[delay]"')), moves('![%s + %s]' % (rolling, way('up')), slide('0,36', '0,0', 400, comes)),
+		moves('!' + rolling, fade(0, 100, TAB_TIME * 2 // 3, ' delay="$PARAM[delay]"')), moves('![%s + %s]' % (rolling, way('up')), slide('0,36', '0,0', 400, comes)),
 		*[moves('%s + %s' % (rolling, way(name)), slide('0,0', '%d,0' % (-to * TAB_AWAY_BY), TAB_AWAY)) + moves('![%s + %s]' % (rolling, way(name)), slide('%d,0' % (to * TAB_BY), '0,0', TAB_TIME, comes))
 		  for name, to in (('left', -1), ('right', 1))])))
+	# Control.IsVisible says it TAB_AWAY later: a control isn't there yet while its Visible animation waits, and is until its Hidden one is over
+	out.append('\t<include name="L_TabWaits"><animation effect="fade" start="100" end="100" delay="%d" time="1">Visible</animation><animation effect="fade" start="100" end="0" time="%d">Hidden</animation></include>' % (TAB_AWAY, TAB_AWAY))
 	out.append('\t<include name="L_TabAppears"><animation effect="fade" start="0" end="100" time="250">Visible</animation></include>')  # in a row that closes up: what goes can't fade there
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
@@ -428,6 +434,11 @@ def build():
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeWords'))
+	tv, shows = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)', 'Control.IsVisible(%d)' % SHOWS_TV
+	# the last one first: each looks at how the next was on the frame before
+	for n, when in reversed(list(zip(BUILT, ['!Container(%d).IsUpdating + [%s + %s | !%s + !%s]' % (SURPRISE, tv, shows, tv, shows)] + ['Control.IsVisible(%d)' % b for b in BUILT]))):
+		w('\t\t<control type="group" id="%d"><visible>%s</visible></control>' % (n, when))
+	w('\t\t<control type="group" id="%d"><visible>%s</visible><include condition="!%s">L_TabWaits</include></control>' % (SHOWS_TV, tv, LITE))
 	w('\t\t<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,%d" time="%d" condition="%s">Conditional</animation>' % (LOWER, INSTANT, escape(PAGE % 'surprise')))
