@@ -247,6 +247,12 @@
 		<param name="id" default="0" />
 		<definition>
 			<control type="button" id="$PARAM[id]">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<width min="140">auto</width>
 				<height>64</height>
 				<font>L_MenuFocus</font>

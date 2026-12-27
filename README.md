@@ -136,6 +136,7 @@ Several skin files are generated. Edit the generator, then run it:
 | `Defaults.xml`, `Font.xml`, `Timers.xml` | `tools/build_foundation.py` |
 | The dialogs (`Dialog*.xml`, `FileBrowser.xml`, `Pointer.xml`...) and `Includes_LumenCore.xml`, `Includes_LumenDialogs.xml` | `tools/build_dialogs.py` |
 | Kodi's settings and add-on windows (`Settings*.xml`, `AddonBrowser.xml`...) and `Includes_LumenPages.xml` | `tools/build_pages.py` |
+| The light of the buttons: `Includes_LumenButtons.xml` (the pages of films, shows, episodes and people, and Surprise) and `Includes_LumenLights.xml` with what stands between `<!-- its light -->` and `<!-- /light -->` in the other pages. Run both in this order after a change to any button, before `build_info_moves.py` | `tools/build_button_lights.py`, `tools/build_all_lights.py` |
 | `Includes_LumenTrip.xml`, the movement between Home, the full list and the pages of films and shows, and `Includes_LumenTripTabs.xml` and `Includes_LumenTripColumns.xml`, the same from the posters of Home's Library tab: Kodi reads only that of the look which is chosen. Run it last, after a change to Home's rows, its top bar, the Library tab, the Surprise page, the cards or those pages | `tools/build_info_moves.py` |
 | The player windows (`VideoOSD.xml`, `VideoFullScreen.xml`, `PlayerControls.xml`...) | `tools/build_player.py` |
 | The video library and media windows (`MyVideoNav.xml`, `MyPrograms.xml`...) and `Includes_LumenMedia.xml` | `tools/build_media.py` |

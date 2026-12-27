@@ -113,6 +113,12 @@
 				<ondown>10</ondown>
 				<onup>9000</onup>
 				<control type="button" id="28">
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<focusedcolor>lumen_text</focusedcolor>
+						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
+					</include>
+					<!-- /light -->
 					<width min="110">auto</width>
 					<height>64</height>
 					<font>L_MenuFocus</font>
@@ -126,6 +132,114 @@
 					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 				</control>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="grouplist">
+					<left>40</left>
+					<top>336</top>
+					<width>900</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<control type="button">
+						<enable>false</enable>
+						<width min="110">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>30</textoffsetx>
+						<label>$INFO[Control.GetLabel(28)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="32,32,48,32" colordiffuse="lumen_focus">lumen/fill/l16.png</texturefocus>
+						<texturenofocus border="32,32,48,32" colordiffuse="lumen_focus">lumen/fill/l16.png</texturenofocus>
+						<visible>Control.IsVisible(28)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(28)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(28)]">Conditional</animation>
+						<animation effect="slide" start="0,0" end="8,0" time="100" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(28)]">Conditional</animation>
+						<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(28)]]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>40</left>
+					<top>336</top>
+					<width>900</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<control type="button">
+						<enable>false</enable>
+						<width min="110">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>30</textoffsetx>
+						<label>$INFO[Control.GetLabel(28)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="40,32,40,32" colordiffuse="lumen_focus">lumen/fill/m16.png</texturefocus>
+						<texturenofocus border="40,32,40,32" colordiffuse="lumen_focus">lumen/fill/m16.png</texturenofocus>
+						<visible>Control.IsVisible(28)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(28)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(28)]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>40</left>
+					<top>336</top>
+					<width>900</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<control type="button">
+						<enable>false</enable>
+						<width min="110">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>30</textoffsetx>
+						<label>$INFO[Control.GetLabel(28)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="48,32,32,32" colordiffuse="lumen_focus">lumen/fill/r16.png</texturefocus>
+						<texturenofocus border="48,32,32,32" colordiffuse="lumen_focus">lumen/fill/r16.png</texturenofocus>
+						<visible>Control.IsVisible(28)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(28)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(28)]">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-8,0" time="100" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(28)]">Conditional</animation>
+						<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(28)]]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>40</left>
+					<top>336</top>
+					<width>900</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<control type="button">
+						<enable>false</enable>
+						<width min="110">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>30</textoffsetx>
+						<label>$INFO[Control.GetLabel(28)]</label>
+						<textcolor>lumen_focus_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_focus_text</disabledcolor>
+						<texturefocus />
+						<texturenofocus />
+						<visible>Control.IsVisible(28)</visible>
+						<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(28)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(28)]">Conditional</animation>
+					</control>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="epggrid" id="10">
 				<left>40</left>
 				<top>412</top>

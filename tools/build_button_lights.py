@@ -2,30 +2,63 @@
 """The light of the buttons in a line on the info pages and on Surprise (Includes_LumenButtons.xml), and its place in those pages.
 
 A ring or a tab's pill is one picture that glides: it knows how far it is to the next one. These buttons are as wide as their texts, which a skin
-can't know, so each has a light of its own. Over the buttons lie two more lines of them, with the same texts and so in the same places:
-one of white pills, and one of dark texts, which stay where they are (a text that slid would be seen twice). There each one is seen while its button
-has the focus. As that moves on, the light that is left goes a little way (WAY) towards the
-one that comes, fading, and that one comes from there: together they look like one that goes over. The time and easing are the ring's
-(L_GlideStep). Under it the button itself doesn't change (L_ButtonUnder). Not in Lite, where a button changes at once.
+can't know, so each has a light of its own, which fills its button from the side the focus comes from, and draws back to the side it goes to. From above or
+below, or from elsewhere, it opens from the middle, and closes to it. Its ends are round all the way: a picture that grew would have them squashed. It is three
+pills, each shorter than the button by the way it grows (fill_of): one at the left end, one in the middle, one at the right, together as wide as the button. With the
+focus elsewhere all three lie over one another where the light will come from, and as it comes they spread. That they are shorter is in their pictures
+(lumen/fill/, make_textures.py): empty at one end or at both, so that the buttons over the button are as wide as it is.
+
+So over the buttons lie four more lines of them, with the same texts and so in the same places: three of pills, and one of dark texts, which don't move.
+Under them the button itself doesn't change (L_ButtonUnder). Not in Lite, where a button changes at once.
 
 Run it after changing those buttons, then build_info_moves.py."""
+import glob
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
+from button_widths import Widths
+
 XML = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skin.lumen', 'xml')
 LITE = 'Skin.HasSetting(lumen_lite)'
-WAY = 16
+FILLS = (16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 192, 224, 256, 320)  # the ways a light can grow: each has its pictures
+PARTS = ('l', 'm', 'r')
+IN, OUT = 220, 100  # ms
 ROWS = {1159: 'Custom_1150_LumenShow.xml', 1179: 'Custom_1154_LumenMovie.xml', 1189: 'Custom_1155_LumenEpisode.xml', 1172: 'Custom_1157_LumenPerson.xml', 1700: 'Includes_Lumen.xml'}
 UNDER = '<include condition="!%s">L_ButtonUnder</include>' % LITE
 
 
-def glides(effect, there, away, when):
+def glides(effect, there, away, when, back=180, time=180, delay=0, more=''):
 	"""To `away` while the condition holds, and back; two animations, as Kodi plays one backwards on the way back, slow at first."""
-	return ['<animation effect="%s" start="%s" end="%s" time="180" tween="cubic" easing="out" reversible="false" condition="%s">Conditional</animation>' % (effect, a, b, c)
-	        for a, b, c in ((there, away, when), (away, there, '![%s]' % when))]
+	return ['<animation effect="%s" start="%s" end="%s"%s time="%d"%s tween="cubic" easing="out" reversible="false" condition="%s">Conditional</animation>' % (effect, a, b, more, ms, wait, c)
+	        for a, b, ms, wait, c in ((there, away, time, ' delay="%d"' % delay if delay else '', when), (away, there, back, '', '![%s]' % when))]
+
+
+def fill_of(width, height=64):
+	"""How far a light grows: the pills are to overlap enough for their round ends not to be seen."""
+	return max([f for f in FILLS if f <= (width - height) * 2 / 3], default=0)
+
+
+def fill_picture(part, way, round_=32):
+	"""(name, border) of a pill of the light."""
+	left, right = {'l': (0, way), 'm': (way // 2, way // 2), 'r': (way, 0)}[part]
+	return 'lumen/fill/%s%s%d.png' % ('' if round_ == 32 else 'chip_', part, way), '%d,%d,%d,%d' % (round_ + left, round_, round_ + right, round_)
+
+
+def fills(part, way, left, right, elsewhere):
+	"""Where a pill of the light is while its button hasn't the focus. left, right, elsewhere: when the focus is there ('': never)."""
+	out = []
+	for when, by in {'l': ((right, way), (elsewhere, way // 2)), 'm': ((left, -way // 2), (right, way // 2)), 'r': ((left, -way), (elsewhere, -way // 2))}[part]:
+		if when and way:
+			out += glides('slide', '0,0', '%d,0' % by, when, IN, OUT)
+	return out
+
+
+def seen(focus, part):
+	"""A pill is there at once and grows; it goes once it has drawn back: while they are apart one could see them through each other. The text only fades."""
+	return glides('fade', '100', '0', '!' + focus, 50, 90, 50) if part else glides('fade', '100', '0', '!' + focus, 150, 120)
 
 
 def moves_with(e):
@@ -48,30 +81,35 @@ def ways(row, ids, i):
 	        ' | '.join('[%s]' % c for c in right + (['[%s] + %s' % (focus(before), around_right)] if before else [])))
 
 
-def light(row, b, ids, i, pill):
-	look = '00FFFFFF' if pill else 'FF141418'
+def light(row, b, ids, i, part, way):
+	"""part: of the light (PARTS), or None for the text."""
+	look = '00FFFFFF' if part else 'FF141418'
 	out = ['<control type="button">', *moves_with(b), '<enable>false</enable>']
 	out += ['<%s>%s</%s>' % (tag, escape(b.findtext(tag)), tag) for tag in ('width', 'height', 'label', 'font', 'textoffsetx', 'aligny')]
 	out += ['<%s>%s</%s>' % (tag, look, tag) for tag in ('textcolor', 'focusedcolor', 'disabledcolor')]
-	out += ['<%s border="32" colordiffuse="lumen_focus">lumen/pill.png</%s>' % (tag, tag) if pill else '<%s />' % tag for tag in ('texturefocus', 'texturenofocus')]
+	picture, border = fill_picture(part, way) if part else ('', '')
+	out += ['<%s border="%s" colordiffuse="lumen_focus">%s</%s>' % (tag, border, picture, tag) if part else '<%s />' % tag for tag in ('texturefocus', 'texturenofocus')]
 	out += ['<visible>%s</visible>' % escape(v.text) for v in b.findall('visible')]
-	out += glides('fade', '100', '0', '!Control.HasFocus(%s)' % ids[i])
-	if pill and len(ids) > 1:
-		for when, way in zip(ways(row, ids, i), (-WAY, WAY)):
-			out += glides('slide', '0,0', '%d,0' % way, when)
+	out += seen('Control.HasFocus(%s)' % ids[i], part)
+	if part:
+		out += fills(part, way, *(ways(row, ids, i) if len(ids) > 1 else ('', '')), '!ControlGroup(%s).HasFocus()' % row)
 	return out + ['</control>']
 
 
-def line(row):
+def line(row, widths):
 	buttons = row.findall('control')
 	ids = [b.get('id') for b in buttons]
+	of = lambda b: fill_of(widths.of('', b.get('id'), lambda tag: b.findtext(tag) or '', b.findtext('width')))
+	grow = [of(b) for b in buttons]
+	assert all(grow), (row.get('id'), grow)
+	print(row.get('id'), dict(zip(ids, grow)))
 	out = ['<include name="L_Lights%s">' % row.get('id')]
-	for pill in (True, False):
+	for part in (*PARTS, None):
 		out += ['<control type="grouplist">', *moves_with(row)]
 		out += ['<%s>%s</%s>' % (tag, escape(row.findtext(tag)), tag) for tag in ('left', 'top', 'width', 'height', 'orientation', 'itemgap')]
 		out += ['<visible>%s</visible>' % escape(v.text) for v in row.findall('visible')]
 		for i, b in enumerate(buttons):
-			out += light(row.get('id'), b, ids, i, pill)
+			out += light(row.get('id'), b, ids, i, part, grow[i])
 		out += ['</control>']
 	return out + ['</include>']
 
@@ -91,11 +129,12 @@ def put_in(name, id):
 
 
 def main():
+	widths = Widths(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(XML, '*.xml')))
 	out = ['<include name="L_ButtonUnder">', '<focusedcolor>FFFFFFFF</focusedcolor>', '<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>', '</include>']
 	for id, name in ROWS.items():
 		row = put_in(name, id)
 		assert all((b.find('texturenofocus').get('colordiffuse'), b.findtext('textcolor')) == ('40FFFFFF', 'FFFFFFFF') for b in row.findall('control')), id
-		out += line(row)
+		out += line(row, widths)
 	depth, lines = 1, []
 	for l in out:
 		if l.startswith('</'):

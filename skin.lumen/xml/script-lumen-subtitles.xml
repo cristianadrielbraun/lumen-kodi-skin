@@ -467,9 +467,69 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 				<onup>3500</onup>
 				<ondown>noop</ondown>
 				<control type="button" id="3602">
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<focusedcolor>FFFFFFFF</focusedcolor>
+						<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
+					</include>
+					<!-- /light -->
 					<include>L_OSDPill</include>
 				</control>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="grouplist">
+					<left>40</left>
+					<top>816</top>
+					<width>700</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<itemgap>16</itemgap>
+					<control type="button">
+						<enable>false</enable>
+						<width>auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(3602)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturenofocus>
+						<visible>Control.IsVisible(3602)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(3602)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3602)]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>40</left>
+					<top>816</top>
+					<width>700</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<itemgap>16</itemgap>
+					<control type="button">
+						<enable>false</enable>
+						<width>auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(3602)]</label>
+						<textcolor>FF141418</textcolor>
+						<focusedcolor>FF141418</focusedcolor>
+						<disabledcolor>FF141418</disabledcolor>
+						<texturefocus />
+						<texturenofocus />
+						<visible>Control.IsVisible(3602)</visible>
+						<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(3602)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3602)]">Conditional</animation>
+					</control>
+				</control>
+			</include>
+			<!-- /light -->
 		</control>
 	</controls>
 </window>

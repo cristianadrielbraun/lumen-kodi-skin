@@ -120,6 +120,12 @@ the person page, Custom_1157).
 			</control>
 			<!-- Show anyway: this time only (movie.py keeps the hidden plot and still in lumen.ep.plot_full / still_full) -->
 			<control type="button" id="1188">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>DDFFFFFF</focusedcolor>
+					<texturefocus border="26" colordiffuse="26FFFFFF">lumen/pill.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1188" /></include>
 				<top>428</top>
 				<width>auto</width>
@@ -139,6 +145,90 @@ the person page, Custom_1157).
 				<onclick condition="!String.IsEmpty(Window(Home).Property(lumen.ep.still_full))">SetProperty(lumen.ep.still,$ESCINFO[Window(Home).Property(lumen.ep.still_full)],home)</onclick>
 				<onclick>ClearProperty(lumen.ep.spoiler,home)</onclick>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<top>428</top>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<enable>false</enable>
+					<width>auto</width>
+					<height>52</height>
+					<font>L_Meta</font>
+					<aligny>center</aligny>
+					<textoffsetx>28</textoffsetx>
+					<label>$INFO[Control.GetLabel(1188)]</label>
+					<textcolor>00FFFFFF</textcolor>
+					<focusedcolor>00FFFFFF</focusedcolor>
+					<disabledcolor>00FFFFFF</disabledcolor>
+					<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
+					<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
+					<visible>Control.IsVisible(1188)</visible>
+					<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+				</control>
+				<control type="button">
+					<top>428</top>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<enable>false</enable>
+					<width>auto</width>
+					<height>52</height>
+					<font>L_Meta</font>
+					<aligny>center</aligny>
+					<textoffsetx>28</textoffsetx>
+					<label>$INFO[Control.GetLabel(1188)]</label>
+					<textcolor>00FFFFFF</textcolor>
+					<focusedcolor>00FFFFFF</focusedcolor>
+					<disabledcolor>00FFFFFF</disabledcolor>
+					<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
+					<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
+					<visible>Control.IsVisible(1188)</visible>
+					<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+				</control>
+				<control type="button">
+					<top>428</top>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<enable>false</enable>
+					<width>auto</width>
+					<height>52</height>
+					<font>L_Meta</font>
+					<aligny>center</aligny>
+					<textoffsetx>28</textoffsetx>
+					<label>$INFO[Control.GetLabel(1188)]</label>
+					<textcolor>00FFFFFF</textcolor>
+					<focusedcolor>00FFFFFF</focusedcolor>
+					<disabledcolor>00FFFFFF</disabledcolor>
+					<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
+					<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+					<visible>Control.IsVisible(1188)</visible>
+					<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+				</control>
+				<control type="button">
+					<top>428</top>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<enable>false</enable>
+					<width>auto</width>
+					<height>52</height>
+					<font>L_Meta</font>
+					<aligny>center</aligny>
+					<textoffsetx>28</textoffsetx>
+					<label>$INFO[Control.GetLabel(1188)]</label>
+					<textcolor>FF141418</textcolor>
+					<focusedcolor>FF141418</focusedcolor>
+					<disabledcolor>FF141418</disabledcolor>
+					<texturefocus />
+					<texturenofocus />
+					<visible>Control.IsVisible(1188)</visible>
+					<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpLate</include>
 				<include content="L_SkelBar"><param name="left" value="0" /><param name="top" value="328" /><param name="width" value="360" /><param name="height" value="24" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include>

@@ -46,6 +46,12 @@
 				<disabledcolor>lumen_text_dim</disabledcolor>
 			</control>
 			<control type="button" id="11">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>48</left>
 				<top>236</top>
 				<width>128</width>
@@ -65,7 +71,37 @@
 				<onleft>23</onleft>
 				<onright>12</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>48</left>
+					<top>236</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(11)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(11)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(11)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(11)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="12">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>188</left>
 				<top>236</top>
 				<width>128</width>
@@ -85,7 +121,37 @@
 				<onleft>11</onleft>
 				<onright>13</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>188</left>
+					<top>236</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(12)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(12)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(12)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(12)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="13">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>328</left>
 				<top>236</top>
 				<width>128</width>
@@ -105,7 +171,37 @@
 				<onleft>12</onleft>
 				<onright>23</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>328</left>
+					<top>236</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(13)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(13)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(13)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(13)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="14">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>48</left>
 				<top>336</top>
 				<width>128</width>
@@ -125,7 +221,37 @@
 				<onleft>21</onleft>
 				<onright>15</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>48</left>
+					<top>336</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(14)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(14)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(14)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(14)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="15">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>188</left>
 				<top>336</top>
 				<width>128</width>
@@ -145,7 +271,37 @@
 				<onleft>14</onleft>
 				<onright>16</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>188</left>
+					<top>336</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(15)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(15)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(15)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(15)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="16">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>328</left>
 				<top>336</top>
 				<width>128</width>
@@ -165,7 +321,37 @@
 				<onleft>15</onleft>
 				<onright>21</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>328</left>
+					<top>336</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(16)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(16)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(16)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(16)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="17">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>48</left>
 				<top>436</top>
 				<width>128</width>
@@ -185,7 +371,37 @@
 				<onleft>21</onleft>
 				<onright>18</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>48</left>
+					<top>436</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(17)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(17)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(17)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(17)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="18">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>188</left>
 				<top>436</top>
 				<width>128</width>
@@ -205,7 +421,37 @@
 				<onleft>17</onleft>
 				<onright>19</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>188</left>
+					<top>436</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(18)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(18)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(18)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(18)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="button" id="19">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>328</left>
 				<top>436</top>
 				<width>128</width>
@@ -225,7 +471,50 @@
 				<onleft>18</onleft>
 				<onright>21</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="image">
+					<left>48</left>
+					<top>536</top>
+					<width>128</width>
+					<height>88</height>
+					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
+					<visible>Control.IsVisible(20)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(20)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(20)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>328</left>
+					<top>436</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(19)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(19)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(19)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(19)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="radiobutton" id="20">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>48</left>
 				<top>536</top>
 				<width>128</width>
@@ -247,6 +536,12 @@
 				<onright>10</onright>
 			</control>
 			<control type="button" id="10">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>188</left>
 				<top>536</top>
 				<width>128</width>
@@ -266,7 +561,50 @@
 				<onleft>20</onleft>
 				<onright>22</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="image">
+					<left>328</left>
+					<top>536</top>
+					<width>128</width>
+					<height>88</height>
+					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
+					<visible>Control.IsVisible(22)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(22)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(22)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>188</left>
+					<top>536</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>88</height>
+					<font>L_Search</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(10)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(10)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(10)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(10)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="radiobutton" id="22">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>328</left>
 				<top>536</top>
 				<width>128</width>
@@ -287,7 +625,26 @@
 				<onleft>10</onleft>
 				<onright>21</onright>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="image">
+					<left>468</left>
+					<top>236</top>
+					<width>128</width>
+					<height>88</height>
+					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
+					<visible>Control.IsVisible(23)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(23)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(23)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 			<control type="radiobutton" id="23">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>468</left>
 				<top>236</top>
 				<width>128</width>
@@ -309,6 +666,12 @@
 				<onup>21</onup>
 			</control>
 			<control type="button" id="21">
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<texturefocus border="14" colordiffuse="DDFFFFFF">lumen/card14.png</texturefocus>
+				</include>
+				<!-- /light -->
 				<left>468</left>
 				<top>336</top>
 				<width>128</width>
@@ -327,6 +690,30 @@
 				<onup>23</onup>
 				<ondown>23</ondown>
 			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="button">
+					<left>468</left>
+					<top>336</top>
+					<enable>false</enable>
+					<width>128</width>
+					<height>288</height>
+					<font>L_MenuFocus</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>0</textoffsetx>
+					<label>$INFO[Control.GetLabel(21)]</label>
+					<textcolor>lumen_focus_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_focus_text</disabledcolor>
+					<texturefocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturefocus>
+					<texturenofocus border="14" colordiffuse="lumen_focus">lumen/card14.png</texturenofocus>
+					<visible>Control.IsVisible(21)</visible>
+					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(21)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(21)]">Conditional</animation>
+				</control>
+			</include>
+			<!-- /light -->
 		</control>
 	</controls>
 </window>

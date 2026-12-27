@@ -18,6 +18,7 @@ import subprocess
 import math
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+import build_button_lights
 import xbt
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lumen')
@@ -712,6 +713,38 @@ def nib(canvas, disc, shadow_alpha):
 	return img
 
 
+def check_ink():
+	"""The check mark of the season row's pill alone, a light mark on a dark disc: a button's light fills it with pills that have none
+	(build_all_lights.py)."""
+	lit = Image.open(os.path.join(OUT, 'pill_check_fo.png')).convert('RGBA') if SHAPE == 'round' else DONE['pill_check_fo.png']
+	dark, white = lit.getpixel((85, 22)), lit.getpixel((40, 32))
+	out = lit.copy()
+	px = out.load()
+	near = lit.convert('L').point(lambda v: 255 if v > 200 else 0)
+	ImageDraw.floodfill(near, (40, 32), 128)  # what the pill's colour reaches: not the mark, which the disc surrounds
+	outside = near.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(3))
+	edge = outside.load()
+	for y in range(64):
+		for x in range(128):
+			if edge[x, y]:  # the disc's own colour, as much of it as covers the pill
+				px[x, y] = dark[:3] + (max(0, min(255, round(255 * (white[1] - px[x, y][1]) / (white[1] - dark[1])))) if px[x, y][3] == 255 else 0,)
+	return out
+
+
+def fills():
+	"""The pills a button's light is made of as it fills the button (build_button_lights.py): each empty at one end or both, by the way it still has to go.
+	They lie over one another, and what is under an edge shows through it: that is as on the pill itself."""
+	for way in build_button_lights.FILLS:
+		for part in build_button_lights.PARTS:
+			for size in (64, 52):
+				name, border = build_button_lights.fill_picture(part, way, size // 2)
+				left = int(border.split(',')[0]) - size // 2
+				pic = Image.new('RGBA', (size + way, size), (255, 255, 255, 0))
+				pic.paste(rounded(size, size, size // 2), (left, 0))
+				if size == 64 or way <= 112:  # the source list's chips are short
+					save(pic, name[len('lumen/'):])
+
+
 def generate(shape):
 	"""Every texture, drawn for one shape: {name: image}."""
 	global SHAPE, DONE
@@ -868,6 +901,8 @@ def generate(shape):
 	save(rounded(32, 32, 5), 'skel_line.png')
 	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
 		save(season_pill(name), name)
+	fills()
+	save(check_ink(), 'pill_check_ink.png')
 	return DONE
 
 

@@ -407,6 +407,14 @@
 					<onup>SetFocus(3,3,absolute)</onup>
 					<ondown>SetFocus(3,0,absolute)</ondown>
 					<control type="radiobutton" id="9010">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_reload.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_reload.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -424,6 +432,14 @@
 						<onclick>ReloadSkin()</onclick>
 					</control>
 					<control type="radiobutton" id="9011">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -442,6 +458,14 @@
 						<visible>System.HasAddon(service.coreelec.settings)</visible>
 					</control>
 					<control type="radiobutton" id="9012">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -460,6 +484,14 @@
 						<visible>!System.HasAddon(service.coreelec.settings)</visible>
 					</control>
 					<control type="radiobutton" id="9013">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_restart.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_restart.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -478,6 +510,14 @@
 						<visible>System.HasAddon(service.coreelec.settings) + System.CanReboot</visible>
 					</control>
 					<control type="radiobutton" id="9014">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_moon.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_moon.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -496,6 +536,14 @@
 						<visible>System.HasAddon(service.coreelec.settings) + System.CanSuspend</visible>
 					</control>
 					<control type="radiobutton" id="9015">
+						<!-- its light -->
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>FFFFFFFF</focusedcolor>
+							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_power.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_power.png</textureradioofffocus>
+						</include>
+						<!-- /light -->
 						<width>76</width>
 						<height>76</height>
 						<label></label>
@@ -514,6 +562,326 @@
 						<visible>System.HasAddon(service.coreelec.settings) + System.CanPowerDown</visible>
 					</control>
 				</control>
+				<!-- its light -->
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<control type="grouplist">
+						<left>26</left>
+						<top>496</top>
+						<width>640</width>
+						<height>76</height>
+						<orientation>horizontal</orientation>
+						<itemgap>52</itemgap>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9010)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9010)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9010)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9010)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9010)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9011)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9011)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9011)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9011)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9011)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9012)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9012)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9012)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9012)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9012)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9013)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9013)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9013)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9013)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9013)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9014)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9014)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9014)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9014)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9014)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+							<textureradioonfocus />
+							<textureradioonnofocus />
+							<textureradioondisabled />
+							<textureradioofffocus />
+							<textureradiooffnofocus />
+							<textureradiooffdisabled />
+							<visible>Control.IsVisible(9015)</visible>
+							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9015)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9015)]">Conditional</animation>
+							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9015)">Conditional</animation>
+							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9015)]">Conditional</animation>
+						</control>
+					</control>
+					<control type="grouplist">
+						<left>26</left>
+						<top>496</top>
+						<width>640</width>
+						<height>76</height>
+						<orientation>horizontal</orientation>
+						<itemgap>52</itemgap>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_reload.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9010)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9010)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9010)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9011)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9011)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9011)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9012)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9012)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9012)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_restart.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9013)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9013)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9013)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_moon.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9014)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9014)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9014)]">Conditional</animation>
+						</control>
+						<control type="radiobutton">
+							<enable>false</enable>
+							<width>76</width>
+							<height>76</height>
+							<radioposx>16</radioposx>
+							<radioposy>16</radioposy>
+							<radiowidth>44</radiowidth>
+							<radioheight>44</radioheight>
+							<label />
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_power.png</textureradiooffdisabled>
+							<visible>Control.IsVisible(9015)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9015)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9015)]">Conditional</animation>
+						</control>
+					</control>
+				</include>
+				<!-- /light -->
 			</control>
 			<control type="group">
 				<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
