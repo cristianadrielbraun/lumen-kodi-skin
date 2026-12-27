@@ -35,7 +35,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<expression name="L_PlayerTakenOver">Window.IsActive(pvrguideinfo) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(sliderdialog)</expression>
 	<!-- the bottom (DialogSeekBar): with the controls, the plot, process information, a seek, a pause, a speed, a typed time or channel -->
 	<expression name="L_SeekBarWanted">Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(fullscreeninfo) | Window.IsActive(playerprocessinfo) | Player.ShowInfo | Player.ShowTime | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | [Player.Paused + !Player.Caching + !$EXP[L_CurtainBack]] | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</expression>
-	<expression name="L_SeekBarShown">$EXP[L_PlayerOnScreen] + !$EXP[L_PlayerTakenOver] + $EXP[L_SeekBarWanted]</expression>
+	<!-- not over a video that is going dark, to be stopped or left (Custom_1164) -->
+	<expression name="L_SeekBarShown">$EXP[L_PlayerOnScreen] + !$EXP[L_PlayerTakenOver] + $EXP[L_SeekBarWanted] + String.IsEmpty(Window(Home).Property(lumen.over.stop))</expression>
 	<!-- the clock at the top (Custom_1109): with the bottom, and with the channel list and guide -->
 	<expression name="L_TopBarShown">$EXP[L_PlayerOnScreen] + [Window.IsActive(seekbar) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]</expression>
 	<expression name="L_ClockWanted">$EXP[L_SeekBarShown] | [$EXP[L_PlayerOnScreen] + [Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels)]]</expression>

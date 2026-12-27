@@ -159,7 +159,7 @@
 					<include content="L_OSDDisc">
 						<param name="icon" value="lumen/osd_stop.png" />
 					</include>
-					<onclick>PlayerControl(Stop)</onclick>
+					<onclick>ActivateWindow(1164)</onclick>
 				</control>
 			</control>
 			<!-- its light -->

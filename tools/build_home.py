@@ -283,7 +283,8 @@ def start_picture():
 	        '\t\t\t<width>1920</width><height>1080</height><texture>lumen/splash.jpg</texture>',
 	        '\t\t\t<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![%s]</visible>' % cards,
 	        '\t\t\t<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>',
-	        '\t\t</control>']
+	        '\t\t</control>',
+	        '\t\t<include condition="!%s">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->' % LITE]
 
 
 def gap_condition(rows, i, left=GAP):
@@ -386,6 +387,8 @@ def build():
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
+	for lite, when in ((1, LITE), (0, '!' + LITE)):  # for the login (build_pages.py login_screen)
+		w('\t<onload condition="%s">SetProperty(lumen.lite,%d,home)</onload>' % (escape(when), lite))
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
 	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home

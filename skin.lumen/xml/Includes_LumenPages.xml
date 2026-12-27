@@ -967,6 +967,144 @@
 			</animation>
 		</definition>
 	</include>
+	<expression name="L_TVLater_channels">[Window.Previous(tvchannels) + [Window.IsActive(radiochannels)]]</expression>
+	<expression name="L_TVEarlier_channels">[Window.Previous(tvguide)] | [Window.Previous(radioguide)] | [Window.Previous(tvrecordings)] | [Window.Previous(radiorecordings)] | [Window.Previous(tvtimers)] | [Window.Previous(tvtimerrules)] | [Window.Previous(radiotimers)] | [Window.Previous(radiotimerrules)] | [Window.Previous(tvsearch)] | [Window.Previous(radiosearch)] | [Window.Previous(10712)] | [Window.Previous(10713)] | [Window.Previous(radiochannels) + [Window.IsActive(tvchannels)]]</expression>
+	<expression name="L_TVLater_guide">[Window.Previous(tvchannels)] | [Window.Previous(radiochannels)] | [Window.Previous(tvguide) + [Window.IsActive(radioguide)]]</expression>
+	<expression name="L_TVEarlier_guide">[Window.Previous(tvrecordings)] | [Window.Previous(radiorecordings)] | [Window.Previous(tvtimers)] | [Window.Previous(tvtimerrules)] | [Window.Previous(radiotimers)] | [Window.Previous(radiotimerrules)] | [Window.Previous(tvsearch)] | [Window.Previous(radiosearch)] | [Window.Previous(10712)] | [Window.Previous(10713)] | [Window.Previous(radioguide) + [Window.IsActive(tvguide)]]</expression>
+	<expression name="L_TVLater_recordings">[Window.Previous(tvchannels)] | [Window.Previous(radiochannels)] | [Window.Previous(tvguide)] | [Window.Previous(radioguide)] | [Window.Previous(tvrecordings) + [Window.IsActive(radiorecordings)]]</expression>
+	<expression name="L_TVEarlier_recordings">[Window.Previous(tvtimers)] | [Window.Previous(tvtimerrules)] | [Window.Previous(radiotimers)] | [Window.Previous(radiotimerrules)] | [Window.Previous(tvsearch)] | [Window.Previous(radiosearch)] | [Window.Previous(10712)] | [Window.Previous(10713)] | [Window.Previous(radiorecordings) + [Window.IsActive(tvrecordings)]]</expression>
+	<expression name="L_TVLater_timers">[Window.Previous(tvchannels)] | [Window.Previous(radiochannels)] | [Window.Previous(tvguide)] | [Window.Previous(radioguide)] | [Window.Previous(tvrecordings)] | [Window.Previous(radiorecordings)] | [Window.Previous(tvtimers) + [Window.IsActive(tvtimerrules) | Window.IsActive(radiotimers) | Window.IsActive(radiotimerrules)]] | [Window.Previous(tvtimerrules) + [Window.IsActive(radiotimers) | Window.IsActive(radiotimerrules)]] | [Window.Previous(radiotimers) + [Window.IsActive(radiotimerrules)]]</expression>
+	<expression name="L_TVEarlier_timers">[Window.Previous(tvsearch)] | [Window.Previous(radiosearch)] | [Window.Previous(10712)] | [Window.Previous(10713)] | [Window.Previous(tvtimerrules) + [Window.IsActive(tvtimers)]] | [Window.Previous(radiotimers) + [Window.IsActive(tvtimers) | Window.IsActive(tvtimerrules)]] | [Window.Previous(radiotimerrules) + [Window.IsActive(tvtimers) | Window.IsActive(tvtimerrules) | Window.IsActive(radiotimers)]]</expression>
+	<expression name="L_TVLater_search">[Window.Previous(tvchannels)] | [Window.Previous(radiochannels)] | [Window.Previous(tvguide)] | [Window.Previous(radioguide)] | [Window.Previous(tvrecordings)] | [Window.Previous(radiorecordings)] | [Window.Previous(tvtimers)] | [Window.Previous(tvtimerrules)] | [Window.Previous(radiotimers)] | [Window.Previous(radiotimerrules)] | [Window.Previous(tvsearch) + [Window.IsActive(radiosearch)]]</expression>
+	<expression name="L_TVEarlier_search">[Window.Previous(10712)] | [Window.Previous(10713)] | [Window.Previous(radiosearch) + [Window.IsActive(tvsearch)]]</expression>
+	<expression name="L_TVLater_providers">[Window.Previous(tvchannels)] | [Window.Previous(radiochannels)] | [Window.Previous(tvguide)] | [Window.Previous(radioguide)] | [Window.Previous(tvrecordings)] | [Window.Previous(radiorecordings)] | [Window.Previous(tvtimers)] | [Window.Previous(tvtimerrules)] | [Window.Previous(radiotimers)] | [Window.Previous(radiotimerrules)] | [Window.Previous(tvsearch)] | [Window.Previous(radiosearch)] | [Window.Previous(10712) + [Window.IsActive(10713)]]</expression>
+	<expression name="L_TVEarlier_providers">[Window.Previous(10713) + [Window.IsActive(10712)]]</expression>
+	<include name="L_Comes">
+		<param name="opens" />
+		<definition>
+			<animation type="Conditional" condition="[$PARAM[opens]]">
+				<effect type="fade" start="100" end="40" time="200" delay="61" />
+				<effect type="slide" start="0,0" end="0,28" time="240" tween="cubic" easing="in" delay="21" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_ComesFade">
+		<param name="opens" />
+		<definition>
+			<animation type="Conditional" condition="[$PARAM[opens]]">
+				<effect type="fade" start="100" end="0" time="200" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_ComesTV">
+		<param name="opens" />
+		<param name="later" />
+		<param name="earlier" />
+		<definition>
+			<animation type="Conditional" condition="[$PARAM[opens]] + ![$PARAM[later]] + ![$PARAM[earlier]]">
+				<effect type="fade" start="100" end="40" time="200" delay="61" />
+				<effect type="slide" start="0,0" end="0,28" time="240" tween="cubic" easing="in" delay="21" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [$PARAM[later]]">
+				<effect type="fade" start="100" end="0" time="200" delay="61" />
+				<effect type="slide" start="0,0" end="20,0" time="240" tween="cubic" easing="in" delay="21" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [$PARAM[earlier]]">
+				<effect type="fade" start="100" end="0" time="200" delay="61" />
+				<effect type="slide" start="0,0" end="-20,0" time="240" tween="cubic" easing="in" delay="21" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_ComesTVLight">
+		<param name="opens" />
+		<param name="later" />
+		<param name="earlier" />
+		<definition>
+			<include content="L_ComesTV">
+				<param name="opens" value="[$PARAM[opens]] + ![[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row))]" />
+				<param name="later" value="$PARAM[later]" />
+				<param name="earlier" value="$PARAM[earlier]" />
+			</include>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),1)">
+				<effect type="slide" start="0,0" end="0,80" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),2)">
+				<effect type="slide" start="0,0" end="0,160" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),3)">
+				<effect type="slide" start="0,0" end="0,240" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),4)">
+				<effect type="slide" start="0,0" end="0,320" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),5)">
+				<effect type="slide" start="0,0" end="0,400" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),6)">
+				<effect type="slide" start="0,0" end="0,480" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),7)">
+				<effect type="slide" start="0,0" end="0,560" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + String.IsEqual(Window(Home).Property(lumen.tv.row),8)">
+				<effect type="slide" start="0,0" end="0,640" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(1)">
+				<effect type="slide" start="0,0" end="0,-80" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(2)">
+				<effect type="slide" start="0,0" end="0,-160" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(3)">
+				<effect type="slide" start="0,0" end="0,-240" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(4)">
+				<effect type="slide" start="0,0" end="0,-320" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(5)">
+				<effect type="slide" start="0,0" end="0,-400" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(6)">
+				<effect type="slide" start="0,0" end="0,-480" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(7)">
+				<effect type="slide" start="0,0" end="0,-560" time="240" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="[$PARAM[opens]] + [[$PARAM[later]] | [$PARAM[earlier]]] + !String.IsEmpty(Window(Home).Property(lumen.tv.row)) + Container(50).Position(8)">
+				<effect type="slide" start="0,0" end="0,-640" time="240" tween="cubic" easing="in" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_OverGround">
+		<param name="opens" />
+		<definition>
+			<animation type="Conditional" condition="[$PARAM[opens]]">
+				<effect type="fade" start="100" end="0" time="90" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="140" delay="70" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_OverIn">
+		<param name="opens" />
+		<definition>
+			<animation type="Conditional" condition="[$PARAM[opens]]">
+				<effect type="fade" start="100" end="100" time="351" />
+				<effect type="fade" start="100" end="0" time="200" delay="81" />
+				<effect type="slide" start="0,0" end="28,0" time="240" tween="cubic" easing="in" delay="41" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" />
+				<effect type="slide" start="0,0" end="14,0" time="90" tween="sine" easing="in" />
+			</animation>
+		</definition>
+	</include>
 	<variable name="L_HubSpeed">
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31188]</value>
 		<value>$LOCALIZE[31187]</value>
@@ -13631,7 +13769,7 @@
 		</control>
 	</include>
 	<include name="L_HomeOpens">
-		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash))">
+		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who))">
 			<effect type="fade" start="40" end="100" time="200" />
 		</animation>
 	</include>
@@ -13655,6 +13793,9 @@
 			<effect type="slide" start="0,0" end="0,-80" time="360" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_WhoCovers] + !Skin.HasSetting(lumen_lite)">
+			<effect type="slide" start="0,0" end="0,-28" time="460" tween="cubic" easing="in" />
+		</animation>
 	</include>
 	<include name="L_HomeWords">
 		<animation type="WindowClose" condition="Window.Next(settings)">
@@ -13667,6 +13808,9 @@
 			<effect type="slide" start="0,0" end="0,-56" time="360" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_WhoCovers] + !Skin.HasSetting(lumen_lite)">
+			<effect type="slide" start="0,0" end="0,28" time="460" tween="cubic" easing="in" />
+		</animation>
 	</include>
 	<include name="L_HomeRows">
 		<animation type="WindowClose" condition="Window.Next(settings)">
@@ -13678,6 +13822,9 @@
 			<effect type="fade" start="100" end="0" time="200" delay="221" />
 			<effect type="slide" start="0,0" end="0,-90" time="400" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_WhoCovers] + !Skin.HasSetting(lumen_lite)">
+			<effect type="slide" start="0,0" end="0,56" time="520" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_HomeClock">
@@ -15524,6 +15671,70 @@
 		<value condition="String.IsEqual(Container(2).ListItem.CurrentItem,1)">$LOCALIZE[31125] $LOCALIZE[31135]</value>
 		<value>$LOCALIZE[31124]</value>
 	</variable>
+	<expression name="L_WhoCovers">!String.IsEmpty(Window(Home).Property(lumen.who)) + ![Integer.IsGreater(Container(1101).NumItems,0) | Integer.IsGreater(Container(1102).NumItems,0) | Integer.IsGreater(Container(1103).NumItems,0) | Integer.IsGreater(Container(1201).NumItems,0) | Integer.IsGreater(Container(1202).NumItems,0) | Integer.IsGreater(Container(1203).NumItems,0) | [String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) | String.IsEqual(Window(Home).Property(lumen.page),surprise)] + Skin.TimerIsRunning(lumen_who)]</expression>
+	<include name="L_WhoIsHere">
+		<control type="group">
+			<visible>$EXP[L_WhoCovers]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="0" time="360" tween="sine" easing="inout" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="FF000000">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>64</left>
+				<top>-164</top>
+				<width>1792</width>
+				<height>1408</height>
+				<texture>lumen/glow_face.png</texture>
+			</control>
+			<control type="group">
+				<animation type="Hidden">
+					<effect type="zoom" start="100" end="112" time="360" center="960,540" tween="cubic" easing="out" />
+				</animation>
+				<control type="group">
+					<left>780</left>
+					<top>360</top>
+					<width>360</width>
+					<height>360</height>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>360</width>
+						<height>360</height>
+						<texture colordiffuse="FFEADBC0">lumen/mask_face.png</texture>
+						<visible>String.IsEmpty(Window(Home).Property(lumen.who.face))</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>360</width>
+						<height>360</height>
+						<texture diffuse="lumen/mask_face.png">$INFO[Window(Home).Property(lumen.who.face)]</texture>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.who.face))</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>0</top>
+						<width>360</width>
+						<height>360</height>
+						<font>L_InitialLarge</font>
+						<textcolor>FF141418</textcolor>
+						<selectedcolor>FF141418</selectedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.who.letter)]</label>
+						<visible>String.IsEmpty(Window(Home).Property(lumen.who.face))</visible>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
 	<variable name="L_AsksWho">
 		<value condition="System.HasLoginScreen">$LOCALIZE[31112]</value>
 		<value>$LOCALIZE[31113]</value>

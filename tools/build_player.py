@@ -171,19 +171,34 @@ def video_osd():
 
 # --- VideoFullScreen.xml -------------------------------------------------------------------------------------------
 
+def numbered(root, first=1700):
+	"""root with an id on each control that has none."""
+	def go(e):
+		nonlocal first
+		if getattr(e, 'tag', None) == 'control' and e.attrs.get('id') is None:
+			e.attrs['id'], first = first, first + 1
+		for c in getattr(e, 'children', ()):
+			go(c)
+	go(root)
+	return root
+
+
 def video_full_screen():
 	"""VideoFullScreen.xml: the video itself (WINDOW_FULLSCREEN_VIDEO). Kodi writes three lines into labels 10, 11
 	and 12 for a few seconds after the view mode or zoom changes, and shows or hides them with control 0
 	(LABEL_ROW1..3 and BLUE_BAR in GUIWindowFullScreenDefines.h, filled in GUIWindowFullScreen.cpp): here a card at
-	the top left. Also Lumen's busy disc, with how much is buffered, while the player fills its cache. Back on Home goes to a video that is still open;
-	one that is about to be stopped (Custom_1164) is stopped then."""
+	the top left. What has no id is control 0 as well, so everything has one here (numbered). Also Lumen's busy disc, with how much is buffered, while the player fills its cache. Back on Home goes to a video that is still open;
+	one that is about to be stopped (Custom_1164) is stopped then.
+	What isn't Lumen's, which has its curtain, comes out of black here, and goes into it again (build_pages.py opens_window). Kodi draws the video under this
+	window, not in it, so black goes over it: as it opens, until the first frame has been drawn; as it closes, from beside the screen, as Kodi doesn't move
+	what isn't there yet. That is where Back leaves it playing; where it stops it, the dark comes before (build_pages.py leaves_window)."""
 	left = '!String.IsEmpty(Window(Home).Property(lumen.stopping)) + Player.Paused'
 	rowl = lambda id, y: label(28, y, 1040, 40, 'L_Meta', 'lumen_text', '', id)
 	view = control('group', *box(80, 64),
 	               image(0, 0, 1100, 160, 'lumen/panel.png', 'E61C1C21', '32', 'Control.IsVisible(10)'),
 	               control('group', rowl(10, 20), rowl(11, 60), rowl(12, 100), id=0))
 	busy = control('group', E('depth', 'L_DepthFront'), *box(894, 474, 132, 132),
-	               vis('Player.Caching + Integer.IsGreater(Player.CacheLevel,0)'),
+	               vis('Player.Caching'),
 	               Comment('only when it lasts: in after 0.4 s, out at once'),
 	               E('animation', 'Hidden', effect='fade', start='100', end='0', time='120'),
 	               E('animation', 'Visible', effect='fade', start='0', end='100', delay='400', time='240'),
@@ -192,8 +207,14 @@ def video_full_screen():
 	                     E('animation', 'Conditional', effect='rotate', start='0', end='360', center='auto', time='1000',
 	                       loop='true', condition='true')),
 	               label(-84, 150, 300, 36, 'L_Meta', 'CCFFFFFF', '$INFO[Player.CacheLevel,,%]', None, 'center',
-	                     E('shadowcolor', '80000000')))
-	return E('window', E('defaultcontrol', ''), E('onload', 'PlayerControl(Stop)', condition=left), E('onload', 'ClearProperty(lumen.stopping,home)', condition=left), E('controls', view, busy))
+	                     E('shadowcolor', '80000000'), vis('Integer.IsGreater(Player.CacheLevel,0)')))
+	plain = '!%s + !$EXP[L_Curtain] + !$EXP[L_ComesBack]' % LITE
+	black = lambda x, *more: image(x, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000', None, None, *more)
+	comes = control('group', vis('String.IsEmpty(Window(Home).Property(lumen.over.video)) + ' + plain), anim('Hidden', effect('fade', '100', '0', '360', tween='sine', easing='inout')), black(0))
+	goes = black(SCREEN_W, anim('WindowClose', effect('slide', '-%d,0' % SCREEN_W, '-%d,0' % SCREEN_W, '140'), effect('fade', '0', '100', '140'), condition=plain + ' + Player.HasVideo + String.IsEmpty(Window(Home).Property(lumen.over.stop)) + !Window.IsVisible(1164)'))
+	return E('window', E('defaultcontrol', ''), E('onload', 'PlayerControl(Stop)', condition=left), E('onload', 'ClearProperty(lumen.stopping,home)', condition=left),
+	         E('onload', 'SetProperty(lumen.over.video,1,home)'), E('onload', 'ClearProperty(lumen.over.stop,home)'), E('onunload', 'ClearProperty(lumen.over.video,home)'),
+	         numbered(E('controls', view, comes, goes, busy)))
 
 
 # --- DialogFullScreenInfo.xml --------------------------------------------------------------------------------------

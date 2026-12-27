@@ -14,7 +14,7 @@ Includes_Lumen.xml).
 from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
                            column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
 from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, dims, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
-                         CLOCK, DOT, STILL, INVALID, background, long_name)
+                         CLOCK, DOT, STILL, INVALID, background, long_name, comes, tv_leaves, over_page)
 
 ENABLED = 'Control.IsEnabled(%d)'
 ROW, ROWS_SHOWN = 80, 9  # a list's rows: a pill 76 high and the gap to the next one
@@ -53,26 +53,29 @@ def page_head(crumbs, title, width=SCREEN_W - 80):
 	return [label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', crumbs), CLOCK, label(40, 114, width, 96, 'L_Title', 'lumen_text', title)]
 
 
-def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), crumbs='$VAR[L_MediaCrumbs]', default=50, hidden=(12,), folders=None):
+def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), crumbs='$VAR[L_MediaCrumbs]', default=50, hidden=(12,), folders=None, key=None, tv=False):
 	"""A media window. walls: its views of cards, over the focused item's fanart (in a list the fanart is beside it). hidden: labels Kodi
 	fills (12: how many items) and crumbs reads: Kodi's id, out of sight. folders: the window's name for Kodi, when it has folders: what is new in one moves
-	(build_dialogs.py FOLDERS_OF)."""
-	head, before, after = page_head(crumbs, title), [], []
+	(build_dialogs.py FOLDERS_OF). key: a name for one that has none. tv: it is one of live TV's (build_pages.py TV_PAGES)."""
+	(crumb, clock, name), before, after = page_head(crumbs, title), [], []
+	in_, fades_, light = comes(folders or key, folders if tv else None)
+	rows, words = [], []
 	if folders:
 		before, after = folder_way(folders)
-		# Kodi asks each view for its own condition only: they stay beside the groups
-		views = [moving(v, new_folder(folders)) if v.attrs.get('id') in [int(i) for i in views_ids.split(',')] else v if getattr(v, 'stays', False) else control('group', new_folder(folders), v) for v in views]
-		head = [head[1], *[control('group', new_folder(folders, 'L_FolderFades'), h) for h in (head[0], head[2])]]
+		rows, words = [new_folder(folders)], [new_folder(folders, 'L_FolderFades')]
+	# Kodi asks each view for its own condition only: they stay beside the groups
+	views = [moving(v, *rows, in_, light=[*rows, light]) if v.attrs.get('id') in [int(i) for i in views_ids.split(',')] else control('group', *(() if getattr(v, 'stays', False) else rows), in_, v) for v in views]
+	head = [clock, control('group', *words, fades_, crumb), control('group', *words, in_, name)]
 	fan = 'Container.ListItem.Art(fanart)'
 	in_wall = ' | '.join('Control.IsVisible(%d)' % w for w in walls)
 	return E('window',
-	         E('defaultcontrol', default), E('menucontrol', 9000), *(tells_folder(folders) if folders else ()), E('views', views_ids), E('include', 'L_PageOpen'),
+	         E('defaultcontrol', default), E('menucontrol', 9000), *tells_folder(folders or key), *(tv_leaves() if tv else ()), E('views', views_ids),
 	         E('controls', control('group', use('L_Covered', by='$EXP[L_OverPage]'),  # Kodi's info page over it
 	           background(),
 	           # as Home's backdrop (Includes_Lumen.xml), whatever its size there: a wall of cards lies over it
-	           control('group', vis('[%s] + !%s' % (in_wall, LITE)), use('L_BackdropPicture', art='$INFO[%s]' % fan, left='480', top='0', width='1440', height='810', mask='bd_large.png')) if walls else None,
+	           control('group', vis('[%s] + !%s' % (in_wall, LITE)), fades_, use('L_BackdropPicture', art='$INFO[%s]' % fan, left='480', top='0', width='1440', height='810', mask='bd_large.png')) if walls else None,
 	           *[control('label', *box(0, 0, 1, 1), vis('false'), id=i) for i in hidden],
-	           *before, *head, pill_line(9000, default, *opts) if opts else None, *views, *more, *after)))
+	           *before, *head, control('group', in_, pill_line(9000, default, *opts)) if opts else None, *views, *[control('group', in_, m) for m in more], *after)))
 
 
 # --- Views ---------------------------------------------------------------------------------------------------------
@@ -265,7 +268,7 @@ def my_playlist():
 	                   opt(24, '$LOCALIZE[209]', 'Player.HasMedia + ' + ENABLED % 24),
 	                   opt(21, '$LOCALIZE[190]', ENABLED % 21), opt(22, '$LOCALIZE[192]', ENABLED % 22)],
 	                  [list_of(50, content, E('viewtype', 'list', label='535')), scroll_bar(50), control('group', vis('!Player.HasMedia'), *beside('lumen/settings/playlist_art.png')), now],
-	                  views_ids='50', walls=(), crumbs='$VAR[L_PlaylistOf]$INFO[Control.GetLabel(12),%s]' % DOT)
+	                  views_ids='50', walls=(), crumbs='$VAR[L_PlaylistOf]$INFO[Control.GetLabel(12),%s]' % DOT, key='playlist')
 
 
 def my_favourites():
@@ -277,7 +280,7 @@ def my_favourites():
 	return media_page('$LOCALIZE[1036]', [], view_square(50, True, '$INFO[ListItem.Label2]', away, shown='Integer.IsGreater(Container(%d).NumItems,0)'),
 	                  label(40, 232, 900, 40, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31153]', None, None, vis(some)),
 	                  control('group', vis('!' + some), *beside('lumen/settings/favourites_art.png'), control('label', *box(40, ROWS_Y + 16, 1100, 90), E('font', 'L_Menu'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[31154]'))),
-	                  views_ids='50', walls=(), crumbs='$INFO[Control.GetLabel(12)]')
+	                  views_ids='50', walls=(), crumbs='$INFO[Control.GetLabel(12)]', key='favourites')
 
 
 def smart_playlist_editor():
@@ -298,8 +301,8 @@ def smart_playlist_editor():
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 		return [label(36, 0, rw - 72, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'), label(rw - 300, 0, 264, 76, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', STILL)]
 	head = lambda x, text: label(x, 232, 860, 44, 'L_Header', 'lumen_text', text)
-	return E('window', E('defaultcontrol', 22), E('include', 'L_PageOpen'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', background(), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[559]'), CLOCK,
+	return E('window', E('defaultcontrol', 22), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('smartplaylist', [background()], label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[559]'), CLOCK,
 	           control('label', *box(40, 114, 1500, 96), E('font', 'L_Title'), E('textcolor', 'lumen_text'), E('aligny', 'center'), id=2),
 	           head(x, '$LOCALIZE[128]'), settings, scroll_bar(9000, x + w + 12, top, n, id=61),
 	           head(rx, '$LOCALIZE[21422]'), list_of(10, rule, E('onleft', 9000), E('ondown', 9002), x=rx, y=top, w=rw, n=n, up=9002), scroll_bar(10, rx + rw + 12, top, n),
@@ -378,8 +381,8 @@ def dialog_video_info():
 	                 E('focusedlayout', *person(True),
 	                   control('image', *box(6, 6, CW + 20, CH + 20), E('texture', 'lumen/ring_poster.png'), vis(has)),
 	                   height=CH + 100, width=CW + 24), id=50)
-	return E('window', E('defaultcontrol', 8, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
-	         E('controls', *back, *head, thumb, buttons, people,
+	return E('window', E('defaultcontrol', 8, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('info', back, *head, thumb, buttons, people,
 	           CLOCK),
 	         type='dialog')
 
@@ -399,8 +402,8 @@ def dialog_video_manager():
 		        label(136, 56, ROWS_W - 172, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, None, STILL)]
 	row, n = 112, 6
 	# from the list Kodi takes the focus back at once after Up and Down (OnAction): what to do with a version is beside it, not over it
-	return E('window', E('defaultcontrol', 50), E('include', 'L_PageOpen'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', background(), label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[3]'), CLOCK,
+	return E('window', E('defaultcontrol', 50), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('versions', [background()], label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[3]'), CLOCK,
 	           control('label', *box(40, 114, 1840, 96), E('font', 'L_Title'), E('textcolor', 'lumen_text'), E('aligny', 'center'), id=2),
 	           list_of(50, content, E('onright', 9000), E('onleft', 9000), y=PILLS_Y + 20, n=n, row=row, up=None), scroll_bar(50, y=PILLS_Y + 20, n=n, row=row),
 	           control('grouplist', *box(BESIDE_X, PILLS_Y + 20, BESIDE_W, 8 * ROW - 4), E('itemgap', 4), E('onleft', 50), E('onright', 50),

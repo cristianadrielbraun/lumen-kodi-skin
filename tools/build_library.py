@@ -6,11 +6,11 @@ As in build_dialogs.py and build_media.py, every window is written from Kodi's i
 control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
 (github.com/xbmc/xbmc, branches Omega for Kodi 21 and master for Kodi 22; where only one of them has an id it says so).
 """
-from build_dialogs import (E, Comment, write, copies, heading_height, control, box, item_icon, use, vis, fades, label, image, pill, pill_button,
+from build_dialogs import (E, Comment, write, copies, moving, tells_folder, folder_way, new_folder, heading_height, control, box, item_icon, use, vis, fades, label, image, pill, pill_button,
                            buttons_row, column, column_opening, column_title, veil, veil_side, WIDE_X, WIDE_W, LITE,
                            SCREEN_W, SCREEN_H)
 from build_media import (media_page, opt, opt_toggle, filters, sort_options, still, view_list, view_square, view_wide, list_of, scroll_bar, background, page_head, ENABLED)
-from build_pages import (row_look, side_toggle, variable, pill_line, plot as text_h, ROW, SETTINGS_ROW, INVALID, ROWS_Y, CLOCK, DOT, STILL, long_name)
+from build_pages import (row_look, side_toggle, variable, pill_line, plot as text_h, ROW, SETTINGS_ROW, INVALID, ROWS_Y, CLOCK, DOT, STILL, long_name, comes, tv_leaves, tv_light_was, over_page)
 from build_player import disc, osd_pill, play_pause_disc, scrub_bar
 
 ROW_H = SETTINGS_ROW  # a list's row, with the gap to the next one
@@ -51,10 +51,12 @@ def my_music_playlist_editor():
 		         control('group', *[E('animation', 'Conditional', effect='fade', start='100', end='40', time=time, condition='%s + %s%s' % (away, no, LITE)) for time, no in (('160', '!'), ('1', ''))],
 		                 list_of(lst, row, E('onleft' if side else 'onright', other), E('onright' if side else 'onleft', 'noop'), x=x, y=top, w=W, n=N, page=60 + side),
 		                 scroll_bar(lst, x + W + 12, top, N, id=60 + side))]
-	return E('window', E('defaultcontrol', 50), E('menucontrol', 9000), E('views', 50), E('include', 'L_PageOpen'),
-	         E('controls', background(), *page_head('$LOCALIZE[2]', '$LOCALIZE[10503]'),
+	in_, fades_, _ = comes('playlisteditor')
+	crumb, clock, name = page_head('$LOCALIZE[2]', '$LOCALIZE[10503]')
+	return E('window', E('defaultcontrol', 50), E('menucontrol', 9000), *tells_folder('playlisteditor'), E('views', 50),
+	         E('controls', background(), clock, control('group', fades_, crumb), control('group', in_, name,
 	           pill_line(9000, 50, opt(6, '$LOCALIZE[502]'), opt(7, '$LOCALIZE[190]', ENABLED % 7), opt(8, '$LOCALIZE[192]', ENABLED % 8)),
-	           label(980 + 28, top, W - 56, 76, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31159]', None, None, vis('Integer.IsEqual(Container(100).NumItems,0)')), *cols))
+	           label(980 + 28, top, W - 56, 76, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31159]', None, None, vis('Integer.IsEqual(Container(100).NumItems,0)')), *cols)))
 
 
 def my_pics():
@@ -74,9 +76,9 @@ def my_games():
 
 # --- Live TV browsers ----------------------------------------------------------------------------------------------
 
-def pvr_page(opts, views, views_ids, *more, default=50, title='$VAR[L_PVRTitle]', walls=()):
-	"""A live TV window: over its name, TV or radio and what it shows (Kodi's labels 29 and 30: the group or the provider)."""
-	return media_page(title, opts, views, *more, views_ids=views_ids, walls=walls, crumbs='$VAR[L_PVRCrumbs]', default=default, hidden=(29, 30))
+def pvr_page(name, opts, views, views_ids, *more, default=50, title='$VAR[L_PVRTitle]', walls=()):
+	"""A live TV window (name: of build_pages.py TV_PAGES): over its name, TV or radio and what it shows (Kodi's labels 29 and 30: the group or the provider)."""
+	return media_page(title, opts, views, *more, views_ids=views_ids, walls=walls, crumbs='$VAR[L_PVRCrumbs]', default=default, hidden=(29, 30), folders=name, tv=True)
 
 
 def progress_line(x, y, w, h, on, cond):
@@ -103,14 +105,14 @@ def my_pvr_channels():
 	"""MyPVRChannels.xml: TV and radio channels (WINDOW_TV_CHANNELS, WINDOW_RADIO_CHANNELS; GUIWindowPVRChannels.cpp on
 	GUIWindowPVRBase.cpp): 28 the group (Kodi labels it 'Group: ...' and opens a picker), 2, 3, 4, 6 hidden channels
 	(Kodi marks it), 31 filter, 29 / 30 what is shown. Views: the channels with now and next, and their logos."""
-	return pvr_page([opt(28), *sort_options(), opt_toggle(6, '$LOCALIZE[19022]'), opt(31, '$LOCALIZE[587]')],
+	return pvr_page('channels', [opt(28), *sort_options(), opt_toggle(6, '$LOCALIZE[19022]'), opt(31, '$LOCALIZE[587]')],
 	                view_channels() + view_square(kept=True), '50,53')
 
 
 def my_pvr_recordings():
 	"""MyPVRRecordings.xml (WINDOW_TV_RECORDINGS, WINDOW_RADIO_RECORDINGS; GUIWindowPVRRecordings.cpp): 2, 3, 4,
 	5 grouped in folders and 7 deleted ones (Kodi marks both), 10 which are shown (Kodi labels it), 29 / 30."""
-	return pvr_page([*sort_options(), opt_toggle(5, '$LOCALIZE[19145]'), opt_toggle(7, '$LOCALIZE[19179]'), opt(10)],
+	return pvr_page('recordings', [*sort_options(), opt_toggle(5, '$LOCALIZE[19145]'), opt_toggle(7, '$LOCALIZE[19179]'), opt(10)],
 	                view_list(50, drawn='lumen/settings/tv_art.png') + view_wide(), '50,52')
 
 
@@ -121,20 +123,20 @@ def my_pvr_timers():
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 		return [item_icon(28, 12, 52, 52, on), *long_name(on, 104, 0, 560, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(684, 0, w - 684 - 36, 76, 'L_Meta', dim, '$VAR[L_TimerRow]', None, 'right')]
-	return pvr_page([*sort_options(), opt_toggle(8, '$LOCALIZE[19077]')],
+	return pvr_page('timers', [*sort_options(), opt_toggle(8, '$LOCALIZE[19077]')],
 	                view_list(50, facts='$INFO[Container(50).ListItem.TimerType]', plot='$VAR[L_TimerSays]', row_extra=timer_row, drawn='lumen/settings/tv_art.png', name='$VAR[L_TimerName]'), '50')
 
 
 def my_pvr_search():
 	"""MyPVRSearch.xml (WINDOW_TV_SEARCH, WINDOW_RADIO_SEARCH; GUIWindowPVRSearch.cpp): 2, 3, 4, 29 / 30 (the search,
 	saved or not). The results are guide entries."""
-	return pvr_page(sort_options(), view_list(50, facts='$VAR[L_GuideWhen]', drawn='lumen/settings/tv_art.png'), '50')
+	return pvr_page('search', sort_options(), view_list(50, facts='$VAR[L_GuideWhen]', drawn='lumen/settings/tv_art.png'), '50')
 
 
 def my_pvr_providers():
 	"""MyPVRProviders.xml: TV and radio providers (Kodi 22 only: WINDOW_TV_PROVIDERS, WINDOW_RADIO_PROVIDERS;
 	GUIWindowPVRProviders.cpp): 2, 3, 4."""
-	return pvr_page(sort_options(), view_list(50, facts='$INFO[Container(50).ListItem.Label2]', plot=' ', drawn='lumen/settings/tv_art.png') +
+	return pvr_page('providers', sort_options(), view_list(50, facts='$INFO[Container(50).ListItem.Label2]', plot=' ', drawn='lumen/settings/tv_art.png') +
 	                view_square(kept=True), '50,53')
 
 
@@ -191,9 +193,12 @@ def my_pvr_guide():
 	                  label(40, 204, 1420, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_GuideFocused]'),
 	                  still(10, control('textbox', *box(40, 250, 1420, text_h(2)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$INFO[%s.Plot]' % li))))
 	group = control('grouplist', *box(40, 336, 900, 64), E('orientation', 'horizontal'), E('ondown', 10), E('onup', 9000), opt(28), id=9000)
-	return E('window', E('defaultcontrol', 10), E('menucontrol', 9000), E('views', 10), E('include', 'L_PageOpen'),
+	in_, fades_, _ = comes('guide', 'guide')
+	before, after = folder_way('guide')
+	crumb, clock, name = page_head('$VAR[L_GuideCrumbs]', '$VAR[L_GuideTitle]', 1420)
+	return E('window', E('defaultcontrol', 10), E('menucontrol', 9000), *tells_folder('guide'), *tv_leaves(False), E('views', 10),
 	         E('controls', control('group', use('L_Covered', by='$EXP[L_OverPage]'), background(), *[control('label', *box(0, 0, 1, 1), vis('false'), id=i) for i in (29, 30)],
-	           *page_head('$VAR[L_GuideCrumbs]', '$VAR[L_GuideTitle]', 1420), details, group, epg_grid())))
+	           *before, tv_light_was(), clock, control('group', fades_, crumb), control('group', in_, name, details, group), moving(epg_grid(), new_folder('guide'), in_), *after)))
 
 
 # --- Information dialogs -------------------------------------------------------------------------------------------
@@ -248,8 +253,8 @@ def dialog_music_info():
 		        label(RW - 236, 4, 196, RH - 8, 'L_Meta', dim, '$VAR[L_MusicInfoRowEnd]', None, 'right')]
 	songs = control('panel', *box(40, 700, 1840, RH * 4), E('orientation', 'horizontal'), E('onup', 9000),
 	                E('scrolltime', 200, tween='cubic', easing='out'), *focus_rows(50, RW - 16, RH, row), id=50)
-	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
-	         E('controls', *info_backdrop(), *cover, *head, buttons, songs,
+	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('music', info_backdrop(), *cover, *head, buttons, songs,
 	           CLOCK),
 	         type='dialog')
 
@@ -501,8 +506,8 @@ def dialog_pvr_channel_manager():
 	                   control('button', *row_look(inner), E('label', '$LOCALIZE[19202]'), id=9),
 	                   toggle_row(12, '$LOCALIZE[19206]', inner), spin_row(13, '$LOCALIZE[19200]', inner),
 	                   toggle_row(14, '$LOCALIZE[19267]', inner), id=9000)
-	return E('window', E('defaultcontrol', 20, always='true'), E('include', 'L_PageOpen'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', background(), *page_head('$VAR[L_PVRKind]', '$LOCALIZE[19199]'),
+	return E('window', E('defaultcontrol', 20, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('channels', [background()], *page_head('$VAR[L_PVRKind]', '$LOCALIZE[19199]'),
 	           pill_line(9001, 20, opt(34, '$VAR[L_PVROtherKind]'), opt(30, '$LOCALIZE[19205]'), opt(35, '$LOCALIZE[19041]'), opt(31, '$LOCALIZE[19204]', ENABLED % 31)),
 	           list_of(20, row, E('onright', 7), w=w, n=n, up=9001), scroll_bar(20, 40 + w + 16, n=n), logo, settings,
 	           buttons_row(9002, x, 976, inner, [pill_button(4, '$LOCALIZE[186]'), pill_button(5, '$LOCALIZE[14070]', ENABLED % 5), pill_button(6, '$LOCALIZE[222]')],
@@ -530,8 +535,8 @@ def dialog_pvr_group_manager():
 	for x, lst, content, left, right, title, title_id, says in ((cols[0], 13, group_row, 11, 12, '$VAR[L_PVRGroupsTitle]', None, 31155), (cols[1], 12, row, 13, 11, None, 22, 31156), (cols[2], 11, row, 12, 13, None, 21, 31157)):
 		out += [label(x, 316, w, 40, 'L_Header', 'lumen_text', title, title_id), label(x, 356, w, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[%d]' % says),
 		        list_of(lst, content, E('onleft', left), E('onright', right), x=x, y=top, w=w, n=n, page=47 + lst), scroll_bar(lst, x + w + 14, top, n, id=47 + lst)]
-	return E('window', E('defaultcontrol', 13, always='true'), E('include', 'L_PageOpen'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', background(), *page_head('$VAR[L_PVRKind]', '$LOCALIZE[19048]'), control('label', *box(0, 0, 1, 1), vis('false'), id=20),
+	return E('window', E('defaultcontrol', 13, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('groups', [background()], *page_head('$VAR[L_PVRKind]', '$LOCALIZE[19048]'), control('label', *box(0, 0, 1, 1), vis('false'), id=20),
 	           pill_line(9000, 13, opt(29, '$LOCALIZE[186]'), opt(26, '$LOCALIZE[15019]'), opt(27, '$LOCALIZE[118]'), opt(28, '$LOCALIZE[117]', ENABLED % 28), opt(35, '$LOCALIZE[20019]'),
 	                     opt_toggle(25, '$LOCALIZE[19289]'), opt(34, '$VAR[L_PVROtherKind]')), *out),
 	         type='dialog')
@@ -648,7 +653,8 @@ def game_osd():
 	"""GameOSD.xml: the menu over a game (WINDOW_DIALOG_GAME_OSD; DialogGameOSD.cpp, DialogGameOSDHelp.cpp): 1101 the
 	hint (Kodi sets 'Press ... to open the in-game menu' and, once it has been seen, turns off Kodi's setting
 	gamesgeneral.showosdhelp, which shows it); in Kodi 22 also 1200 the players (Kodi fills it). The game's name at
-	the top; at the bottom resume, saves, reset, the game settings (Lumen's menu, Custom_1101) and stop."""
+	the top; at the bottom resume, saves, reset, the game settings (Lumen's menu, Custom_1101) and stop
+	(build_pages.py stop_window)."""
 	menu = [E('onclick', 'SetProperty(lumen.menu,games,home)'), E('onclick', 'ActivateWindow(1101)')]
 	row = control('grouplist', *box(80, 960, 1760, 64), E('orientation', 'horizontal'), E('itemgap', 18),
 	              E('onup', 'noop'), E('ondown', 'noop'),
@@ -656,7 +662,7 @@ def game_osd():
 	              osd_pill(612, '$LOCALIZE[35249]', E('onclick', 'ActivateWindow(ingamesaves)')),
 	              osd_pill(613, '$LOCALIZE[13007]', E('onclick', 'PlayerControl(Reset)')),
 	              disc(614, 'osd_settings', *menu),
-	              disc(615, 'osd_stop', E('onclick', 'PlayerControl(Stop)')), id=610)
+	              disc(615, 'osd_stop', E('onclick', 'ActivateWindow(1164)')), id=610)
 	players = control('list', *box(1920 - 80 - 600, 64, 600, 72), E('orientation', 'horizontal'),
 	                  E('itemlayout', image(0, 4, 64, 64, '$INFO[ListItem.Icon]', None, None, None, E('aspectratio', 'keep')),
 	                    label(76, 4, 104, 64, 'L_Meta', 'lumen_text_dim', '$INFO[ListItem.Label]'), height=72, width=200),
@@ -685,8 +691,8 @@ def dialog_game_controllers():
 	controllers on the left, the picture in the middle, the inputs on the right."""
 	w, x, inner, h = 420, 1200, 640, 716
 	middle = 40 + w + 40
-	return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_PageOpen'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls', background(), *page_head('$LOCALIZE[15016]', '$LOCALIZE[35234]'),
+	return E('window', E('defaultcontrol', 3, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	         *over_page('controllers', [background()], *page_head('$LOCALIZE[15016]', '$LOCALIZE[35234]'),
 	           pill_line(9001, 3, opt(17, '$LOCALIZE[10043]'), opt(19, '$LOCALIZE[13007]'), opt(21, '$LOCALIZE[35019]'), opt(20, '$LOCALIZE[21452]', ENABLED % 20),
 	                     opt(22, '$LOCALIZE[35021]', ENABLED % 22), opt(18, '$LOCALIZE[15067]')),
 	           copies(control('grouplist', *box(40, ROWS_Y, w, h), E('itemgap', 4), E('onright', 5), E('onup', 9001), id=3), 10),

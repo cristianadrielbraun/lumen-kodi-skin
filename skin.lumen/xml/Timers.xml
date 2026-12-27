@@ -176,4 +176,24 @@
 		<stop>String.IsEmpty(Window(Home).Property(lumen.splash)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_splash),3)</stop>
 		<onstop>ClearProperty(lumen.splash,home)</onstop>
 	</timer>
+	<timer>
+		<name>lumen_who</name>
+		<description>Counts the seconds the face from the login has been over Home</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.who)) + Window.IsActive(home)</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.who)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_who),3)</stop>
+		<onstop>ClearProperty(lumen.who,home)</onstop>
+	</timer>
+	<timer>
+		<name>lumen_opens</name>
+		<description>Counts the seconds a page waits in the dark for a video</description>
+		<start reset="true">Window.IsVisible(1168) + Player.HasVideo</start>
+		<stop>![Window.IsVisible(1168) + Player.HasVideo]</stop>
+	</timer>
+	<timer>
+		<name>lumen_leaves</name>
+		<description>Counts the seconds a video has been dark, to be left</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.over.stop))</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.over.stop)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_leaves),3)</stop>
+		<onstop>ClearProperty(lumen.over.stop,home)</onstop>
+	</timer>
 </timers>

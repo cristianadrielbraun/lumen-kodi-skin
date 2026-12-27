@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *opens_timer(), *leaves_timer())
 
 
 def focus_timers():
@@ -268,6 +268,30 @@ def splash_timer():
 	          E('start', '!String.IsEmpty(%s) + !Window.IsActive(startup)' % of, reset='true'),
 	          E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_splash),3)' % of),
 	          E('onstop', 'ClearProperty(lumen.splash,home)'))]
+
+
+def who_timer():
+	"""The same for who was chosen at the login (build_pages.py who_is_here), once Home is there."""
+	of = 'Window(Home).Property(lumen.who)'
+	return [E('timer', E('name', 'lumen_who'), E('description', 'Counts the seconds the face from the login has been over Home'),
+	          E('start', '!String.IsEmpty(%s) + Window.IsActive(home)' % of, reset='true'),
+	          E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_who),3)' % of),
+	          E('onstop', 'ClearProperty(lumen.who,home)'))]
+
+
+def opens_timer():
+	"""How long the page has been dark for a video that is there but not on the screen (build_pages.py opens_window)."""
+	waits = 'Window.IsVisible(1168) + Player.HasVideo'
+	return [E('timer', E('name', 'lumen_opens'), E('description', 'Counts the seconds a page waits in the dark for a video'),
+	          E('start', waits, reset='true'), E('stop', '![%s]' % waits))]
+
+
+def leaves_timer():
+	"""A video that went dark to be stopped or left, and is still there: that didn't happen (build_pages.py leaves_window)."""
+	of = 'Window(Home).Property(lumen.over.stop)'
+	return [E('timer', E('name', 'lumen_leaves'), E('description', 'Counts the seconds a video has been dark, to be left'),
+	          E('start', '!String.IsEmpty(%s)' % of, reset='true'), E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_leaves),3)' % of),
+	          E('onstop', 'ClearProperty(lumen.over.stop,home)'))]
 
 
 def curtain_timer():

@@ -267,6 +267,7 @@ def list_light(c):
 FOLDER_BY = 20
 FOLDER_IN = 'Window(Home).Property(lumen.folder.in)'  # the window that is open; empty while one opens, when that text box isn't right yet
 FOLDERS_OF = {**{name: [('Container.FolderPath', None)] for name in ('videos', 'music', 'pictures', 'programs', 'games', 'addonbrowser')},
+              **{name: [('Container.FolderPath', None)] for name in ('channels', 'guide', 'recordings', 'timers', 'search', 'providers')},
               'filemanager': [('Control.GetLabel(%d)' % n, 'String.IsEqual(Control.GetLabel(%d),$LOCALIZE[20108])' % n) for n in (101, 102)]}
 folder_id = lambda nth, what: int('760%d%d' % (nth, what))  # 0 the text box, 1 there after every other change, 2 the last way led out, 3 it changed just now
 
@@ -294,10 +295,10 @@ def new_folder(window, name='L_FolderRows', nth=0):
 	return use_if('!' + LITE, name, n=nth, window=window, path=FOLDERS_OF[window][nth][0])
 
 
-def moving(c, *moves):
-	"""A list with animations that its light, which isn't in it, has too."""
+def moving(c, *moves, light=None):
+	"""A list with animations that its light, which isn't in it, has too; light: what that has instead."""
 	c.children += moves
-	c.moves = [*getattr(c, 'moves', ()), *moves]
+	c.moves = [*getattr(c, 'moves', ()), *(moves if light is None else light)]
 	return c
 
 
@@ -1417,11 +1418,12 @@ def pointer_window():
 def startup_window():
 	"""Startup.xml (WINDOW_STARTUP_ANIM): shown while Kodi starts; it opens the start window (System.StartupWindow,
 	Home for Lumen, whose Start on setting picks Movies or TV Shows). It has the picture Kodi began with (tools/make_splash.py), and
-	lumen.splash keeps that over the start window until its first cards are there (build_home.py start_picture); in Lite it goes at once. Lumen settings > Appearance > Screen has a switch for it."""
-	off = 'Skin.HasSetting(lumen_no_splash)'
-	return E('window', E('onload', 'SetProperty(lumen.splash,1,home)', condition='!%s + !%s' % (LITE, off)),
+	lumen.splash keeps that over the start window until its first cards are there (build_home.py start_picture); in Lite it goes at once. Lumen settings > Appearance > Screen has a switch for it.
+	Kodi also goes through it from the login: then the face of who was chosen is there instead (build_pages.py who_is_here)."""
+	off, who = 'Skin.HasSetting(lumen_no_splash)', '!String.IsEmpty(Window(Home).Property(lumen.who))'
+	return E('window', E('onload', 'SetProperty(lumen.splash,1,home)', condition='!%s + !%s + !%s' % (LITE, off, who)),
 	         E('onload', 'ReplaceWindow($INFO[System.StartupWindow])'),
-	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/splash.jpg', None, None, '!' + off)))
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/splash.jpg', None, None, '!%s + !%s' % (off, who)), E('include', 'L_WhoIsHere', condition='!' + LITE)))
 
 
 if __name__ == '__main__':

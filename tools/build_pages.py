@@ -577,12 +577,14 @@ def home_moves():
 	again from them."""
 	there = 'Window.Next(settings)'
 	away = lambda by, *more: anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), by and effect('slide', '0,0', '0,%d' % by, str(LEAVE), tween='cubic', easing='in'), *more, condition=there)
+	# from the login: under the face of who was chosen, until that goes
+	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
 	down = lambda by, delay, time='360', *more: from_there(FROM_SETTINGS, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', time, delay=str(delay), **OUT), settled(delay + int(time)), *more)
-	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash))' % FROM_SETTINGS)),  # as L_PageFade_Anim; not under the start picture (build_home.py), it would dim that too
+	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who))' % FROM_SETTINGS)),  # as L_PageFade_Anim; not under the start picture (build_home.py), it would dim that too
 	        include('L_HomePicture', away(0), from_there(FROM_SETTINGS, effect('zoom', '106', '100', '460', center='1920,0', **OUT))),
-	        include('L_HomeBar', away(-60), down(-80, 20)),
-	        include('L_HomeWords', away(-50), down(-56, 80)),
-	        include('L_HomeRows', away(-40), down(-90, 80, '400')),
+	        include('L_HomeBar', away(-60), down(-80, 20), up(-28, '460')),
+	        include('L_HomeWords', away(-50), down(-56, 80), up(28, '460')),
+	        include('L_HomeRows', away(-40), down(-90, 80, '400'), up(56, '520')),
 	        # the clock goes over to its place on the other page
 	        include('L_HomeClock', from_there(FROM_SETTINGS, effect('slide', '100,-4', '0,0', FLIGHT, **OUT))),
 	        include('L_HomeGear', anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), effect('rotate', '0', '-60', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in'), condition=there),
@@ -781,6 +783,90 @@ def folder_includes():
 	        include('L_FolderWas', control('textbox', *box(-900, -100, 800, 40), E('font', 'L_Small'), E('label', '$INFO[$PARAM[path]]'), id='760$PARAM[n]0'), params=dict(n='0', path=None)),
 	        include('L_FolderRows', waits, *each(*rows_(FOLDER_BY), out='!' + there(2)), *each(*rows_(-FOLDER_BY), out=there(2)), params=of),
 	        include('L_FolderFades', waits, *each(fades), params=of)]
+
+
+# Kodi's own pages (build_media.py media_page, the guide, the login), and those that are dialogs to Kodi (the channel and group managers, a game's
+# controls...): what is in them comes in as they open. The page itself, black with its light and the time, is there at once: so is the one before, mostly.
+# Between two of live TV's it comes from the side of the one that opens, in the order of TV_PAGES, and the light on the rows glides from where it was.
+OVER = 'Window(Home).Property(lumen.over.%s)'  # a dialog that is a page is open
+TV_ROW = 'Window(Home).Property(lumen.tv.row)'  # the row the light was on in the page of live TV that closed; empty: on none
+TV_PAGES = (('channels', ('channels',)), ('guide', ('guide',)), ('recordings', ('recordings',)), ('timers', ('timers', 'timerrules')), ('search', ('search',)), ('providers', ('providers',)))
+RISE, SIDE = '0,28', 20  # from how far
+
+
+def tv_windows(name):
+	"""Kodi's windows that show this page: TV's before the radio's. The providers', which are new in Kodi 22, by their numbers, as Kodi 21 logs an error for a name it
+	doesn't know."""
+	if name == 'providers':
+		return ['10712', '10713']
+	return [kind + w for kind in ('tv', 'radio') for w in dict(TV_PAGES)[name]]
+
+
+def tv_ways():
+	"""Expressions: this page of live TV opens from one that comes before it, or after it."""
+	names, out = [name for name, _ in TV_PAGES], []
+	for i, name in enumerate(names):
+		mine = tv_windows(name)
+		others = lambda some: ['Window.Previous(%s)' % w for n in some for w in tv_windows(n)]
+		among = lambda way: ['Window.Previous(%s) + [%s]' % (w, ' | '.join('Window.IsActive(%s)' % v for v in rest)) for n, w in enumerate(mine) for rest in (mine[n + 1:] if way > 0 else mine[:n],) if rest]
+		out += [E('expression', ' | '.join('[%s]' % c for c in others(names[:i]) + among(1)), name='L_TVLater_' + name),
+		        E('expression', ' | '.join('[%s]' % c for c in others(names[i + 1:]) + among(-1)), name='L_TVEarlier_' + name)]
+	return out
+
+
+def comes(window, tv=None):
+	"""(what most of a page does as it opens, what the line over its title does, what the light on its rows does). window: its name for tells_folder();
+	tv: of TV_PAGES."""
+	opens = '!String.IsEqual(%s,%s)' % (FOLDER_IN, window)
+	only = lambda name, **more: use_if('!' + LITE, name, opens=opens, **more)
+	if not tv:
+		return only('L_Comes'), only('L_ComesFade'), only('L_Comes')
+	ways = dict(later='$EXP[L_TVLater_%s]' % tv, earlier='$EXP[L_TVEarlier_%s]' % tv)
+	return only('L_ComesTV', **ways), only('L_ComesFade'), only('L_ComesTVLight', **ways)
+
+
+def tv_leaves(rows=True):
+	"""What a page of live TV does as it closes, for the next one's light."""
+	has = 'Control.HasFocus(50)'
+	return ([E('onunload', 'SetProperty(lumen.tv.row,$INFO[Container(50).Position],home)', condition=has)] if rows else []) + [E('onunload', 'ClearProperty(lumen.tv.row,home)', condition='![%s]' % has if rows else None)]
+
+
+def tv_light_was():
+	"""For the guide, whose light is in its grid: the one on a row of the page before goes out where it was."""
+	opens = '!String.IsEqual(%s,guide) + [$EXP[L_TVLater_guide] | $EXP[L_TVEarlier_guide]]' % FOLDER_IN
+	return control('group', vis('!%s + %s' % (LITE, opens)), anim('Hidden', effect('fade', '100', '0', '160')),
+	               *[image(40, ROWS_Y + n * (ROW + 4), ROWS_W, ROW, 'lumen/list_pill.png', 'lumen_focus', '32', 'String.IsEqual(%s,%d)' % (TV_ROW, n)) for n in range(ROWS_SEEN)])
+
+
+def over_page(name, back, *controls):
+	"""A page that is a dialog to Kodi, over the one it was opened from: its background fades in, what is in it comes from the right as into a folder, and
+	both go again. For the window."""
+	only = lambda include_: use_if('!' + LITE, include_, opens='String.IsEmpty(%s)' % OVER % name)
+	return [E('onload', 'SetProperty(lumen.over.%s,1,home)' % name), E('onunload', 'ClearProperty(lumen.over.%s,home)' % name),
+	        E('controls', control('group', only('L_OverGround'), *back), control('group', only('L_OverIn'), *controls))]
+
+
+def come_includes():
+	opens = '[$PARAM[opens]]'
+	later, earlier = '[$PARAM[later]]', '[$PARAM[earlier]]'
+	way = lambda when, by, first='0': from_there(when, effect('fade', first, '100', '200'), effect('slide', by, '0,0', str(COMES_IN), **OUT), settled(COMES_IN))
+	rise = lambda when: way(when, RISE, '40')  # not from nothing: the page before is gone at once
+	pitch, rows_ = ROW + 4, range(1, ROWS_SEEN)
+	known = '%s + [%s | %s] + !String.IsEmpty(%s)' % (opens, later, earlier, TV_ROW)
+	glide = lambda when, by: from_there('%s + %s' % (known, when), effect('slide', '0,%d' % by, '0,0', str(COMES_IN), **OUT))
+	tv = {'opens': None, 'later': None, 'earlier': None}
+	goes = lambda *effects: anim('WindowClose', *effects, reversible='false')
+	out, in_ = 90, 90  # the page under it is out of sight before what is on this one comes, and this one before that is back: else their titles are over each other
+	return [*tv_ways(),
+	        include('L_Comes', rise(opens), params={'opens': None}),
+	        include('L_ComesFade', from_there(opens, effect('fade', '0', '100', '200')), params={'opens': None}),
+	        include('L_ComesTV', rise('%s + !%s + !%s' % (opens, later, earlier)), way('%s + %s' % (opens, later), '%d,0' % SIDE), way('%s + %s' % (opens, earlier), '-%d,0' % SIDE), params=tv),
+	        # it was on row n and will be on row m: n rows further down at first, and m less
+	        include('L_ComesTVLight', use('L_ComesTV', opens='%s + ![%s]' % (opens, known), later='$PARAM[later]', earlier='$PARAM[earlier]'),
+	                *[glide('String.IsEqual(%s,%d)' % (TV_ROW, n), n * pitch) for n in rows_], *[glide('Container(50).Position(%d)' % n, -n * pitch) for n in rows_], params=tv),
+	        include('L_OverGround', from_there(opens, effect('fade', '0', '100', str(out))), goes(effect('fade', '100', '0', '140', delay=str(out - 20))), params={'opens': None}),
+	        include('L_OverIn', from_there(opens, effect('fade', '0', '100', '200', delay=str(in_ - 20)), effect('slide', '28,0', '0,0', str(COMES_IN), delay=str(in_ - 20), **OUT), settled(COMES_IN + in_)),
+	                goes(effect('fade', '100', '0', str(out)), effect('slide', '0,0', '14,0', str(out), tween='sine', easing='in')), params={'opens': None})]
 
 
 def tab_includes():
@@ -1037,6 +1123,7 @@ NO_FACE = 'String.IsEmpty(%s.Icon) | String.StartsWith(%s.Icon,default)'  # Kodi
 IN_USE = 'String.IsEqual(%s.Label,System.ProfileName)'
 
 
+WHO_GLIDES = 320  # ms: how long the face of who was chosen takes to the middle of the login
 LIT, UNLIT, INK = 'FFEADBC0', 'FF2C2C33', 'FF141418'  # the light in Lumen's mark; a disc it doesn't reach; what is written on the light
 
 
@@ -1116,32 +1203,77 @@ def login_screen():
 	(label: the name, label2: the last login, the picture); Kodi's heading (2) and 'Profile n / m' (3) are left out. Lumen: a
 	question and everyone's face in the middle of the screen, the one with the focus larger and lit, with its light on the page behind
 	it; up to five stay where they are and the focus moves among them, more than that scroll. The power menu is under them. Lumen's
-	service isn't running yet."""
+	service isn't running yet.
+	It opens with the light, the question and the faces, one after the other. Once Kodi has loaded who was chosen (the picture stands still until then) the
+	rest goes and their face glides to the middle of the screen, where Home has it over itself until it is ready (build_home.py start_picture).
+	For Kodi the first picture after the standstill is still in the time before it: what starts there is over in the next one. All of this starts one
+	picture later (LoginScreen's last control, 9110, is seen by the controls before it only then), and so does what keeps the page open for it: its group is
+	hidden for that one picture, and Kodi leaves alone what is in a hidden group. (One that was hidden all the time would not close with the page at all.)
+	The faces are new to Kodi then, and what is so from the start doesn't move: the fades and the glide wait for one more picture (9111).
+	After a change of profile Kodi mistakes one setting of the skin for another until it has loaded the skin again: whether Lite is on is what Home said last
+	(lumen.lite), and only where Home hasn't been there yet, as Kodi starts, the setting."""
+	lite = '[String.IsEqual(Window(Home).Property(lumen.lite),1) | String.IsEmpty(Window(Home).Property(lumen.lite)) + %s]' % LITE
 	small, large, gap, most = 260, 360, 88, 5
 	cell, wide, middle = small + gap, large + gap, 20 + large // 2
 	x, width = (SCREEN_W - (most - 1) * cell - wide) // 2, (most - 1) * cell + wide
-	grows = anim('Focus', effect('zoom', '80', '100', '220', tween='cubic', easing='out', center='%d,%d' % (wide // 2, middle)), condition='!%s + !Skin.HasSetting(lumen_no_zoom)' % LITE,
+	grows = anim('Focus', effect('zoom', '80', '100', '220', tween='cubic', easing='out', center='%d,%d' % (wide // 2, middle)), condition='!%s + !Skin.HasSetting(lumen_no_zoom)' % lite,
 	             reversible='false')  # see L_CardGlide
-	others = [face(gap // 2, middle - small // 2, small, False, 'L_Initial'),
-	          label(0, middle + small // 2 + 22, cell, 44, 'L_MenuFocus', 'C8FFFFFF', '$INFO[ListItem.Label]', None, 'center', STILL)]
+	opens, chosen_ = '!String.IsEqual(%s,login) + !%s' % (FOLDER_IN, lite), '[Window.Next(startup) | Window.Next(home)] + !%s' % lite  # Startup.xml, and from there Home
+	comes_ = lambda delay, by, *more: from_there(opens, effect('fade', '0', '100', '260', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', '420', delay=str(delay), **OUT), settled(delay + 420), *more)
+	begins, moves_on = 'Control.IsVisible(9110)', 'Control.IsVisible(9111) + ' + chosen_  # in a page's first picture every control counts as visible
+	goes = lambda: anim('Conditional', effect('fade', '100', '0', '160'), condition=moves_on)
+	# from where the face is to the middle: the row of n people is centred, and it is the one at `place` in it
+	to_middle = lambda: [anim('Conditional', effect('slide', '0,0', '%d,0' % by, str(WHO_GLIDES), tween='cubic', easing='inout'), condition='%s + %s' % (moves_on, when))
+	                     for by, when in [*[((n - 1) * cell // 2, 'Integer.Is%s(Container(52).NumItems,%d)' % (('Equal', n) if n < most else ('Greater', most - 1))) for n in range(2, most + 1)],
+	                                      *[(-cell, 'Integer.IsGreater(Container(52).Position,%d)' % n) for n in range(most - 1)]]]
+	others = [control('group', goes(), face(gap // 2, middle - small // 2, small, False, 'L_Initial'),
+	          label(0, middle + small // 2 + 22, cell, 44, 'L_MenuFocus', 'C8FFFFFF', '$INFO[ListItem.Label]', None, 'center', STILL))]
 	chosen = [control('group', grows, face(gap // 2, middle - large // 2, large, True, 'L_InitialLarge')),
-	          label(0, middle + large // 2 + 22, wide, 44, 'L_MenuFocus', 'lumen_text', '$INFO[ListItem.Label]', None, 'center', STILL),
+	          control('group', goes(), label(0, middle + large // 2 + 22, wide, 44, 'L_MenuFocus', 'lumen_text', '$INFO[ListItem.Label]', None, 'center', STILL),
 	          # two lines, which a label can't have in a list: Kodi's 'Last login: ...' is long in Spanish
-	          control('textbox', *box(0, middle + large // 2 + 68, wide, 54), E('font', 'L_Small'), E('textcolor', 'lumen_text_dim'), E('align', 'center'), E('label', '$INFO[ListItem.Label2]'))]
+	          control('textbox', *box(0, middle + large // 2 + 68, wide, 54), E('font', 'L_Small'), E('textcolor', 'lumen_text_dim'), E('align', 'center'), E('label', '$INFO[ListItem.Label2]')))]
 	# fewer than five: to the middle
 	aside = lambda: [anim('Conditional', effect('slide', '0,0', '%d,0' % ((most - n) * cell // 2), '1'), condition='Integer.IsEqual(Container(52).NumItems,%d)' % n) for n in range(1, most)]
-	people = control('list', *box(x, 540 - middle, width, 520), *aside(), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('ondown', 9100), E('onup', 52),
+	people = control('list', *box(x, 540 - middle, width, 520), *aside(), *to_middle(), comes_(130, 36), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('ondown', 9100), E('onup', 52),
 	                 E('itemlayout', *others, height=520, width=cell),
 	                 E('focusedlayout', control('group', *chosen), height=520, width=wide), id=52)
-	light = control('group', *box(x, 0, width, SCREEN_H), *aside(),
+	light = control('group', *box(x, 0, width, SCREEN_H), *aside(), *to_middle(), from_there(opens, effect('fade', '0', '100', '520'), effect('zoom', '70', '100', '620', center='%d,540' % (width // 2), **OUT)),
 	                control('image', *box(wide // 2 - 896, 540 - 704, 2 * 896, 2 * 704), *[m for n in range(1, most) for m in moves('slide', '%d,0' % cell, 'Integer.IsGreater(Container(52).Position,%d)' % (n - 1))],
 	                        E('texture', 'lumen/glow_face.png')))
-	return E('window', E('defaultcontrol', 52, always='true'), E('include', 'L_PageOpen'),
-	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000'), light, image(40, 32, 76, 76, 'lumen/mark.png'), CLOCK,
-	           label(0, 172, SCREEN_W, 96, 'L_Title', 'lumen_text', '$LOCALIZE[31114]', None, 'center'), people,
-	           control('grouplist', *box(0, 930, SCREEN_W, 64), E('orientation', 'horizontal'), E('align', 'center'), E('usecontrolcoords', 'true'), E('onup', 52),
+	one, none = 'Container(52).ListItem', NO_FACE.replace('%s', 'Container(52).ListItem')
+	who = [E('onunload', 'SetProperty(lumen.who.face,$ESCINFO[%s.Icon],home)' % one, condition='%s + ![%s]' % (chosen_, none)), E('onunload', 'ClearProperty(lumen.who.face,home)', condition=none),
+	       E('onunload', 'SetProperty(lumen.who.letter,$ESCINFO[%s.SortLetter],home)' % one, condition=chosen_), E('onunload', 'SetProperty(lumen.who,1,home)', condition=chosen_)]
+	return E('window', E('defaultcontrol', 52, always='true'), *tells_folder('login'), *who, anim('WindowClose', effect('fade', '100', '100', '60'), condition=chosen_),
+	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000'), light, control('group', goes(), from_there(opens, effect('fade', '0', '100', '400')), image(40, 32, 76, 76, 'lumen/mark.png'), CLOCK),
+	           control('group', goes(), comes_(60, 24), label(0, 172, SCREEN_W, 96, 'L_Title', 'lumen_text', '$LOCALIZE[31114]', None, 'center')), people,
+	           control('group', goes(), comes_(220, 24), control('grouplist', *box(0, 930, SCREEN_W, 64), E('orientation', 'horizontal'), E('align', 'center'), E('usecontrolcoords', 'true'), E('onup', 52),
 	                   pill_button(9100, '$LOCALIZE[31990]', None, E('onclick', 'ActivateWindow(shutdownmenu)')), id=9101)),
+	           control('group', E('visible', '%s | ![%s]' % (begins, chosen_)), control('group', anim('WindowClose', effect('fade', '100', '100', str(WHO_GLIDES + 40)), condition=chosen_))),
+	           control('group', E('visible', begins), id=9111), control('group', E('visible', chosen_), id=9110)),
 	         type='window')
+
+
+READY = ' | '.join(['Integer.IsGreater(Container(%d).NumItems,0)' % row for row in (1101, 1102, 1103, 1201, 1202, 1203)])  # Home has cards
+
+
+def who_covers():
+	"""The expression: Home was opened from the login, and has no cards yet; its other pages have none to wait for, and come once the timer runs, within half a second.
+	After three seconds in any case (Timers.xml lumen_who)."""
+	elsewhere = ' | '.join('String.IsEqual(Window(Home).Property(lumen.page),%s)' % page for page in ('search', 'library', 'surprise'))
+	return E('expression', '!String.IsEmpty(Window(Home).Property(lumen.who)) + ![%s | [%s] + Skin.TimerIsRunning(lumen_who)]' % (READY, elsewhere), name='L_WhoCovers')
+
+
+def who_is_here():
+	"""Over Home, from the login until it is ready: the light and the face of who was chosen, where the login left them. They go as Home comes up."""
+	size, picture = 360, '$INFO[Window(Home).Property(lumen.who.face)]'
+	none = 'String.IsEmpty(Window(Home).Property(lumen.who.face))'
+	at = lambda *c: control('group', *box((SCREEN_W - size) // 2, (SCREEN_H - size) // 2, size, size), *c)
+	return include('L_WhoIsHere', control('group', vis('$EXP[L_WhoCovers]'), anim('Hidden', effect('fade', '100', '0', '360', tween='sine', easing='inout')), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000'),
+	               image(960 - 896, 540 - 704, 2 * 896, 2 * 704, 'lumen/glow_face.png'),
+	               control('group', anim('Hidden', effect('zoom', '100', '112', '360', center='960,540', **OUT)), at(
+	                 image(0, 0, size, size, 'lumen/mask_face.png', LIT, None, none),
+	                 control('image', *box(0, 0, size, size), E('texture', picture, diffuse='lumen/mask_face.png'), E('aspectratio', 'scale', scalediffuse='false'), vis('!' + none)),
+	                 label(0, 0, size, size, 'L_InitialLarge', INK, '$INFO[Window(Home).Property(lumen.who.letter)]', None, 'center', vis(none))))))
 
 
 # --- FileManager.xml ---------------------------------------------------------------------------------------------------
@@ -2179,19 +2311,53 @@ def stop_window():
 	picture it came out of (Includes_LumenCurtain.xml) comes over it first, and the page opens under that. Pressed again, it stops at once.
 	The closing animation is the wait. Kodi leaves it out of a dialog that it hasn't drawn yet, so the picture is called for by the focus of a button:
 	what an <onfocus> does comes a frame later, what an <onload> does at once. The animation can't ask for the picture, as that was asked in the same
-	frame, and Kodi keeps the answer."""
+	frame, and Kodi keeps the answer. What isn't Lumen's goes dark first in the same way (lumen.over.stop: leaves_window). The
+	video's window has no closing animation then: it is closed from in here, as this one closes, and Kodi crashes if it has to draw in the middle of that."""
 	later = 'Window.IsActive(fullscreenvideo) + Player.HasVideo + Player.PauseEnabled + !VideoPlayer.Content(LiveTV)'
 	fast = '[Player.Forwarding | Player.Rewinding]'  # PlayerControl reaches the player past the controls that are still closing, but only turns these to normal speed
 	pause = lambda tag, when: [E(tag, does, condition='%s + %s + !Player.Paused + %s' % (when, later, speed)) for does, speed in (('PlayerControl(Play)', '!' + fast), ('Action(Pause)', fast))]
 	back, ours = '$EXP[L_CurtainBack]', '!String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + Window.IsActive(fullscreenvideo) + !Skin.HasSetting(lumen_lite)'
+	dark = 'String.IsEmpty(Window(Home).Property(lumen.curtain.art)) + [Window.IsActive(fullscreenvideo) | Window.IsActive(fullscreengame)] + Player.HasMedia + !%s' % LITE
+	still, either = 'String.IsEmpty(%s)' % (OVER % 'stop'), '[%s | %s]' % (ours, dark)
 	button = E('control', E('width', 1), E('height', 1), E('texturefocus', ''), E('texturenofocus', ''), E('label', ''),
-	           E('onfocus', 'SetProperty(lumen.curtain,back,home)', condition=ours), *pause('onfocus', ours), type='button', id=1640)
+	           E('onfocus', 'SetProperty(lumen.curtain,back,home)', condition=ours), E('onfocus', 'SetProperty(lumen.over.stop,1,home)', condition=dark), *pause('onfocus', either), type='button', id=1640)
 	return key_window(1164, E('defaultcontrol', '1640', always='true'), E('onload', 'SetProperty(lumen.curtain.over,1,home)'), E('onload', 'SetProperty(lumen.show.focus_index,$INFO[Window(Home).Property(lumen.ep.at)],home)', condition='!String.IsEmpty(Window(Home).Property(lumen.curtain.from))'),
-	                  E('onload', 'Action(Stop)', condition=back), *pause('onload', '![%s]' % ours),
-	                  anim('WindowClose', effect('fade', '100', '100', '250'), condition=ours),
+	                  E('onload', 'Action(Stop)', condition=back), *pause('onload', '![%s]' % either),
+	                  anim('WindowClose', effect('fade', '100', '100', '250'), condition=ours), anim('WindowClose', effect('fade', '100', '100', '170'), condition=dark),
 	                  E('onunload', 'SetProperty(lumen.stopping,$ESCINFO[Player.FilenameAndPath],home)', condition=later), E('onunload', 'NotifyAll(plugin.video.lumen,left)', condition=later), E('onunload', 'Action(FullScreen,fullscreenvideo)', condition=later),
 	                  E('onunload', 'Action(Stop)', condition='Player.HasMedia + ![%s]' % later),
-	                  E('controls', button), visible='Window.IsActive(1164) + %s + !%s' % (ours, back))
+	                  E('controls', button), visible='Window.IsActive(1164) + [%s + !%s | %s + %s]' % (ours, back, dark, still))
+
+
+def opens_window():
+	"""Custom_1168_LumenOpens.xml: what Kodi plays by itself (a channel, a file of its library, a trailer, a game) comes out of the dark. The page darkens
+	while it is opened, which can take seconds, with the name of a channel on it, and VideoFullScreen.xml comes in from black. If nothing comes of it the
+	page is back. What Lumen plays has its curtain (Includes_LumenCurtain.xml).
+	Kodi has the video before its first picture (Player.HasVideo), and only then goes to the full screen: so the dark that is there stays that long: as
+	long as Kodi shows its busy disc, or else as the timer lumen_opens says, as an add-on can play a video in the background. It darkens a frame after it opened: Kodi stands still before it
+	gets there, and for it the first picture is still in the time before that (login_screen)."""
+	shows = '[%s]' % ' | '.join('Window.IsActive(%s)' % w for w in ('fullscreenvideo', 'fullscreengame', 'visualisation', 'slideshow'))
+	sounds = '[%s]' % ' | '.join('Window.IsActive(%s)' % w for w in ('music', 'musicplaylist', 'radiochannels', 'radioguide', 'radiorecordings', 'radiotimers', 'radiosearch', *tv_windows('providers')[1:]))
+	plain = '!%s + !$EXP[L_Curtain] + !$EXP[L_ComesBack] + String.IsEmpty(Window(Home).Property(lumen.stopping))' % LITE
+	starts = 'Player.HasMedia + !Player.HasAudio + [!Player.HasVideo | Window.IsVisible(1168) + [Window.IsActive(busydialog) | !Integer.IsGreater(Skin.TimerElapsedSecs(lumen_opens),2)]]'
+	return E('window', E('visible', '%s + !%s + !%s + %s' % (starts, shows, sounds, plain)), anim('WindowClose', effect('fade', '100', '0', '240', tween='sine', easing='inout'), condition='!' + shows, reversible='false'),
+	         E('onload', 'SetProperty(lumen.over.opens,1,home)'), E('onunload', 'ClearProperty(lumen.over.opens,home)'),
+	         E('controls', control('group', from_there('String.IsEmpty(%s) | !Control.IsVisible(1680)' % (OVER % 'opens'), effect('fade', '0', '100', '200', tween='sine', easing='inout')), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000'),
+	                               label(260, 640, 1400, 64, 'L_Header', 'lumen_text', '$INFO[VideoPlayer.ChannelName]', None, 'center')),
+	           control('group', vis('!String.IsEmpty(%s)' % (OVER % 'opens')), id=1680)), type='dialog', id=1168)
+
+
+def leaves_window():
+	"""Custom_1169_LumenLeaves.xml: the way back from what isn't Lumen's: over the video and all that is on it as it goes dark, before it is stopped or left
+	(stop_window), and still there when the page comes, any page, which it then uncovers. Kodi stands still while it stops a video and loads the page, so
+	that starts one picture later, as in login_screen(): 1690 is seen by the controls before it only then. If the video stays after all, the timer
+	lumen_leaves (Timers.xml) gives it back."""
+	video, begins = '[Window.IsActive(fullscreenvideo) | Window.IsActive(fullscreengame)]', 'Control.IsVisible(1690)'
+	hold = lambda time: anim('WindowClose', effect('fade', '100', '100', str(time)))
+	return E('window', E('visible', '!String.IsEmpty(%s) + %s' % (OVER % 'stop', video)), E('onunload', 'ClearProperty(lumen.over.stop,home)'), anim('WindowOpen', effect('fade', '0', '100', '150')), hold(60),
+	         E('controls', control('group', anim('Conditional', effect('fade', '100', '0', '260', tween='sine', easing='inout'), condition=begins), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000')),
+	           control('group', E('visible', '%s | %s' % (begins, video)), control('group', hold(280))),
+	           control('group', E('visible', '!' + video), id=1690)), type='dialog', id=1169)
 
 
 def card_key(id, means, action, unless=None):
@@ -2256,6 +2422,8 @@ if __name__ == '__main__':
 			('Custom_1103_LumenMenu.xml', gear_menu, 'the gear menu'),
 			('Custom_1156_LumenCardMenu.xml', card_menu, "a card's menu"),
 			('Custom_1167_LumenDusk.xml', dusk_window, 'the dark that dialogs leave behind'),  # after the menus: it does what they ask for
+			('Custom_1168_LumenOpens.xml', opens_window, 'the dark that what Kodi plays by itself comes out of'),
+			('Custom_1169_LumenLeaves.xml', leaves_window, 'the dark that it goes back into'),
 			('Custom_1158_LumenMenuKey.xml', lambda: card_key(1158, '1', 'ContextMenu'), 'the menu key on a card'),
 			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
@@ -2266,5 +2434,5 @@ if __name__ == '__main__':
 			('Custom_1164_LumenStop.xml', stop_window, 'stopping the video')):
 		write(name, build(), about)
 	# after the pages: their lights are in it (LIGHTS)
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *folder_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), addons_part(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *folder_includes(), *come_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), addons_part(), *profile_vars(), who_covers(), who_is_here(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
 	print('ok')

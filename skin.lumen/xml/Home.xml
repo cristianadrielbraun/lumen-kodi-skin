@@ -9,6 +9,8 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started)) + !String.IsEqual(Skin.String(lumen_start),tv)">SetFocus(9002)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),library)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
 	<onload>SetProperty(lumen.started,1,home)</onload>
+	<onload condition="Skin.HasSetting(lumen_lite)">SetProperty(lumen.lite,1,home)</onload>
+	<onload condition="!Skin.HasSetting(lumen_lite)">SetProperty(lumen.lite,0,home)</onload>
 	<onload>ClearProperty(lumen.nav,home)</onload>
 	<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
@@ -1001,5 +1003,6 @@
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![Integer.IsGreater(Container(1101).NumItems,0) | Integer.IsGreater(Container(1102).NumItems,0) | Integer.IsGreater(Container(1103).NumItems,0) | Integer.IsGreater(Container(1201).NumItems,0) | Integer.IsGreater(Container(1202).NumItems,0) | Integer.IsGreater(Container(1203).NumItems,0)]</visible>
 			<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->
 	</controls>
 </window>
