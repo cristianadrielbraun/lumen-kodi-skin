@@ -992,6 +992,7 @@
 				<onup>9000</onup><ondown>600</ondown>
 				<visible>ControlGroup(9000).HasFocus(9020)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9021) | ControlGroup(9000).HasFocus(9022)" />
 				</include>
 				<control type="button" id="800">
@@ -1061,6 +1062,7 @@
 				<onup>9000</onup><ondown>610</ondown>
 				<visible>ControlGroup(9000).HasFocus(9021)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9020)" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9022)" />
 				</include>
@@ -1112,6 +1114,7 @@
 				<onup>9000</onup><ondown>620</ondown>
 				<visible>ControlGroup(9000).HasFocus(9022)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9020) | ControlGroup(9000).HasFocus(9021)" />
 				</include>
 				<control type="radiobutton" id="879">
@@ -1154,6 +1157,7 @@
 				<onup>9000</onup><ondown>630</ondown>
 				<visible>ControlGroup(9000).HasFocus(9023)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9024) | ControlGroup(9000).HasFocus(9025)" />
 				</include>
 				<control type="button" id="816">
@@ -1221,6 +1225,7 @@
 				<onup>9000</onup><ondown>640</ondown>
 				<visible>ControlGroup(9000).HasFocus(9024)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9023)" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9025)" />
 				</include>
@@ -1265,6 +1270,7 @@
 				<onup>9000</onup><ondown>650</ondown>
 				<visible>ControlGroup(9000).HasFocus(9025)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9023) | ControlGroup(9000).HasFocus(9024)" />
 				</include>
 				<control type="radiobutton" id="827">
@@ -1319,6 +1325,7 @@
 				<onup>9000</onup><ondown>660</ondown>
 				<visible>ControlGroup(9000).HasFocus(9026)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9027)" />
 				</include>
 				<control type="button" id="809">
@@ -1395,6 +1402,7 @@
 				<onup>9000</onup><ondown>670</ondown>
 				<visible>ControlGroup(9000).HasFocus(9027)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9026)" />
 				</include>
 				<control type="button" id="808">
@@ -1462,6 +1470,7 @@
 				<onup>9000</onup><ondown>680</ondown>
 				<visible>ControlGroup(9000).HasFocus(9028)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030)" />
 				</include>
 				<control type="radiobutton" id="819">
@@ -1551,6 +1560,7 @@
 				<onup>9000</onup><ondown>690</ondown>
 				<visible>ControlGroup(9000).HasFocus(9029)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9028)" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9030)" />
 				</include>
@@ -1616,6 +1626,7 @@
 				<onup>9000</onup><ondown>700</ondown>
 				<visible>ControlGroup(9000).HasFocus(9030)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9028) | ControlGroup(9000).HasFocus(9029)" />
 				</include>
 				<control type="radiobutton" id="833">
@@ -1670,6 +1681,7 @@
 				<onup>9000</onup><ondown>710</ondown>
 				<visible>ControlGroup(9000).HasFocus(9031)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9032)" />
 				</include>
 				<control type="button" id="843">
@@ -1719,6 +1731,7 @@
 				<onup>9000</onup><ondown>720</ondown>
 				<visible>ControlGroup(9000).HasFocus(9032)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9031)" />
 				</include>
 				<control type="button" id="846">
@@ -1795,6 +1808,7 @@
 				<onup>9000</onup><ondown>730</ondown>
 				<visible>ControlGroup(9000).HasFocus(9033)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
 				</include>
 				<control type="radiobutton" id="841">
@@ -1854,6 +1868,7 @@
 				<onup>9000</onup><ondown>740</ondown>
 				<visible>ControlGroup(9000).HasFocus(9034)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9033)" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
 				</include>
@@ -1908,6 +1923,7 @@
 				<onup>9000</onup><ondown>750</ondown>
 				<visible>ControlGroup(9000).HasFocus(9035)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034)" />
 					<param name="since" value="ControlGroup(9000).HasFocus(9036)" />
 				</include>
@@ -1955,6 +1971,7 @@
 				<onup>9000</onup><ondown>760</ondown>
 				<visible>ControlGroup(9000).HasFocus(9036)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035)" />
 				</include>
 				<control type="button" id="885">

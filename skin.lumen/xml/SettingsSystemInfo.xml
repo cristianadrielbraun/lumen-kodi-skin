@@ -409,6 +409,10 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
+		<include content="L_TabWay" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="set" value="90" />
+		</include>
 		<control type="group" id="104">
 			<left>40</left>
 			<top>334</top>
@@ -733,6 +737,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="since" value="Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -1024,6 +1029,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="since" value="Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -1179,6 +1185,7 @@
 				</item>
 			</content>
 			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95)" />
 				<param name="since" value="Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
@@ -1404,6 +1411,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94)" />
 				<param name="since" value="Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
@@ -1585,6 +1593,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96)" />
 				<param name="since" value="Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
@@ -1843,6 +1852,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97)" />
 				<param name="since" value="Control.HasFocus(99) | Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
@@ -2126,6 +2136,7 @@
 				</control>
 			</control>
 			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98)" />
 				<param name="since" value="Control.HasFocus(100) | Control.HasFocus(101)" />
 			</include>
@@ -2262,6 +2273,7 @@
 			<textcolor>lumen_text_dim</textcolor>
 			<pagecontrol>60</pagecontrol>
 			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99)" />
 				<param name="since" value="Control.HasFocus(101)" />
 			</include>
@@ -2316,6 +2328,7 @@
 				<label>$LOCALIZE[12397]</label>
 			</control>
 			<include content="L_TabTurnsIn" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="set" value="90" />
 				<param name="before" value="Control.HasFocus(95) | Control.HasFocus(94) | Control.HasFocus(96) | Control.HasFocus(97) | Control.HasFocus(98) | Control.HasFocus(99) | Control.HasFocus(100)" />
 			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -2323,6 +2336,10 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
+		<include content="L_TabWas" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="set" value="90" />
+		</include>
 		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

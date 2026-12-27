@@ -778,8 +778,8 @@ def tab_includes():
 
 	def glide(places, time):
 		return include('L_TabGlide%d%s' % (places, '' if time > 1 else 'Lite'), *[
-			E('include', *[E('param', name=k, value=v) for k, v in (('at', '[%s] + $PARAM[held]' % ' | '.join(at(m) for m in range(n, places))), ('by', '%d,0' % TAB_PLACES[places]), ('time', str(time)))], content='$PARAM[step]') for n in range(1, places)],
-			params={'of': None, 'held': None, 'step': 'L_GlideStep'})
+			E('include', *[E('param', name=k, value=v) for k, v in (('at', '[%s | [$PARAM[soon] + Integer.IsGreater(%s,%d)]] + $PARAM[held]' % (' | '.join(at(m) for m in range(n, places)), count, n)), ('by', '%d,0' % TAB_PLACES[places]), ('time', str(time)))], content='$PARAM[step]') for n in range(1, places)],
+			params={'of': None, 'held': None, 'step': 'L_GlideStep', 'soon': 'false'})  # soon: at the last place already
 
 	def bar(places):
 		w = TAB_PLACES[places]
@@ -795,9 +795,9 @@ def tab_includes():
 			use_if('!' + LITE, 'L_TabAround%d' % places, of='$PARAM[of]', lit='$PARAM[lit]', held='$PARAM[held]'))
 
 	def around_(places):
-		light = lambda name: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='12'), pill_(TAB_PLACES[places], 'lumen_focus'))
-		return include('L_TabAround%d' % places, use('L_WrapGroup', of='$PARAM[of]', has='$PARAM[lit]'), light('L_WrapStart'),
-			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep'), light('L_WrapEnd')))
+		light = lambda name, at: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='12', left='!Integer.IsEqual(Container($PARAM[of]).CurrentItem,%s)' % at), pill_(TAB_PLACES[places], 'lumen_focus'))
+		return include('L_TabAround%d' % places, use('L_WrapTabs', of='$PARAM[of]', has='$PARAM[lit]'), light('L_WrapStart', '1'),
+			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep', soon='Control.IsVisible(76$PARAM[of]2)'), light('L_WrapEnd', count)))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
 	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels', 'lands')]
 
@@ -834,43 +834,57 @@ AWAY, NEAR, LEAVES_IN, COMES_IN = 10, 16, 100, 240  # px and ms: a hint of what 
 
 def turn_includes():
 	"""What is under the tabs, from one to the next: what is left fades as it goes a little way against the light, and the next one fades in with the end of
-	that way. L_TabTurns: for a control of one tab; before, since: while the focus is on an earlier tab, on a later one. L_TabTurnsIn: the same without
+	that way. Around the end too: from the last tab on to the first one the rows go as to any later tab, the way that was pressed.
+	L_TabWay, before all of it, and L_TabWas, after it, say which way that was. L_TabTurns: for a control of one tab; before, since: while the focus is on
+	an earlier tab, on a later one; set: for the ids of L_TabWay and L_TabWas (WAYS). L_TabTurnsIn: the same without
 	the way out, for what Kodi changes itself. L_TabCrossfades: only the fade, for what is beside the rows.
 	Kodi has only one list for all categories of its own sections, and fills it again as the focus comes to a tab: what was in it is gone at once, and
-	only the new rows can move (L_TabRows, asking L_TabWay, which stands before them, and L_TabWas, after them)."""
+	only the new rows can move (L_TabRows)."""
 	slide = lambda start, end, when, time, delay=None: anim('Conditional', effect('slide', '%d,0' % start, '%d,0' % end, str(time), **({'delay': str(delay)} if delay else {}), tween='cubic', easing='out'), reversible='false', condition=when)
-	way = [e for when, side in (('$PARAM[before]', 1), ('$PARAM[since]', -1)) for e in (slide(0, side * AWAY, when, LEAVES_IN), slide(side * NEAR, 0, '![%s]' % when, COMES_IN, 40))]
+	later, gone = 'Control.IsVisible(75$PARAM[set]91)', '[$PARAM[before]] | [$PARAM[since]]'
+	way = [e for which, side in ((later, 1), ('!' + later, -1)) for e in (slide(0, -side * AWAY, '[%s] + %s' % (gone, which), LEAVES_IN), slide(side * NEAR, 0, '![%s] + %s' % (gone, which), COMES_IN, 40))]
 	fade_in = anim('Visible', effect('fade', '0', '100', '180', delay='40'), settled(COMES_IN + 40))
 	fade_out = anim('Hidden', effect('fade', '100', '0', str(LEAVES_IN)))
-	was = lambda n: 'Control.IsVisible(75$PARAM[of]%02d)' % n
+	was = lambda n: 'Control.IsVisible(75$PARAM[set]%02d)' % n
 	now = 'Container($PARAM[of]).CurrentItem'
 	went = lambda how: ' | '.join('[%s + Integer.Is%s(%s,%d)]' % (was(n), how, now, n) for n in range(1, CATEGORIES + 1))
-	parity = lambda which: 'Integer.Is%s(%s)' % (which, now)
-	return [include('L_TabTurns', *way, fade_in, fade_out, params={'before': 'false', 'since': 'false'}),
-	        include('L_TabTurnsIn', *way, fade_in, params={'before': 'false', 'since': 'false'}),
+	count, last = 'Container($PARAM[of]).NumItems', 'Integer.IsEqual(%s,Container($PARAM[of]).NumItems)' % now
+	# around the end; two tabs have none
+	on, back = '%s + Integer.IsEqual(%s,1)' % (was(0), now), '%s + %s + Integer.IsGreater(%s,2)' % (was(1), last, count)
+	on_later, earlier = '[%s] | [[%s] + ![%s]]' % (on, went('Greater'), back), '[%s] | [[%s] + ![%s]]' % (back, went('Less'), on)
+	# from one tab to any that a key goes to, one of the three begins; two wouldn't do: the first and the last can both be odd
+	thirds = [last, '!%s + Integer.IsOdd(%s)' % (last, now), '!%s + Integer.IsEven(%s)' % (last, now)]
+	return [include('L_TabTurns', *way, fade_in, fade_out, params={'set': None, 'before': 'false', 'since': 'false'}),
+	        include('L_TabTurnsIn', *way, fade_in, params={'set': None, 'before': 'false', 'since': 'false'}),
 	        include('L_TabCrossfades', anim('Visible', effect('fade', '0', '100', '180')), fade_out),
 	        # there since the light went on to a later tab, and until it goes back
-	        include('L_TabWay', control('group', vis('[%s] | [Control.IsVisible(75$PARAM[of]91) + ![%s]]' % (went('Greater'), went('Less'))), id='75$PARAM[of]91'), params={'of': None}),
-	        include('L_TabWas', *[control('group', vis('Integer.IsEqual(%s,%d)' % (now, n)), id='75$PARAM[of]%02d' % n) for n in range(1, CATEGORIES + 1)], params={'of': None}),
+	        include('L_TabWay', control('group', vis('%s | [Control.IsVisible(75$PARAM[set]91) + ![%s]]' % (on_later, earlier)), id='75$PARAM[set]91'), params={'of': None, 'set': None}),
+	        include('L_TabWas', *[control('group', vis('Integer.IsEqual(%s,%d)' % (now, n)), id='75$PARAM[set]%02d' % n) for n in range(1, CATEGORIES + 1)],
+	                control('group', vis('%s + Integer.IsGreater(%s,2)' % (last, count)), id='75$PARAM[set]00'), params={'of': None, 'set': None}),
 	        include('L_TabRows', *[anim('Conditional', effect('fade', '0', '100', '180'), effect('slide', '%d,0' % by, '0,0', str(COMES_IN), tween='cubic', easing='out'), settled(COMES_IN), reversible='false',
-	                                    condition='%s + %sControl.IsVisible(75$PARAM[of]91)' % (parity(which), no)) for which in ('Odd', 'Even') for no, by in (('', NEAR), ('!', -NEAR))], params={'of': None}),
-	        include('L_TabHelp', *[anim('Conditional', effect('fade', '0', '100', '180'), reversible='false', condition=when) for when in ('$PARAM[odd]', '![$PARAM[odd]]')], params={'odd': None})]
+	                                    condition='%s + %sControl.IsVisible(75$PARAM[set]91)' % (which, no)) for which in thirds for no, by in (('', NEAR), ('!', -NEAR))], params={'of': None, 'set': None}),
+	        include('L_TabHelp', *[anim('Conditional', effect('fade', '0', '100', '180'), reversible='false', condition=when) for when in thirds], params={'of': None})]
 
 
+WAYS = {3: '3', 9000: '90'}  # of a page's tabs, by their id: Kodi keeps 24 bits of the id in Control.IsVisible, and 75900091 is more
 CATEGORIES = 14  # the most that a section of Kodi's or an add-on's settings has here; past them the rows just change
 
 
 def turns(e, before='', since='', name='L_TabTurns'):
 	"""e, the content of one tab (turn_includes)."""
-	e.children.append(use_if('!' + LITE, name, **{k: v for k, v in (('before', before), ('since', since)) if v}))
+	e.children.append(use_if('!' + LITE, name, **({'set': WAYS[9000]} if name != 'L_TabCrossfades' else {}), **{k: v for k, v in (('before', before), ('since', since)) if v}))
 	return e
 
 
 def category_turns(rows, help_):
 	"""Kodi's rows and the help beside them, with what tells them where the tabs' light went: (before the rows, after them)."""
-	rows.children.append(use_if('!' + LITE, 'L_TabRows', of='3'))
-	help_.children.append(use_if('!' + LITE, 'L_TabHelp', odd='Integer.IsOdd(Container(3).CurrentItem)'))
-	return use_if('!' + LITE, 'L_TabWay', of='3'), use_if('!' + LITE, 'L_TabWas', of='3')
+	rows.children.append(use_if('!' + LITE, 'L_TabRows', of='3', set=WAYS[3]))
+	help_.children.append(use_if('!' + LITE, 'L_TabHelp', of='3'))
+	return which_way(3)
+
+
+def which_way(of):
+	return use_if('!' + LITE, 'L_TabWay', of=str(of), set=WAYS[of]), use_if('!' + LITE, 'L_TabWas', of=str(of), set=WAYS[of])
 
 
 def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
@@ -1271,6 +1285,7 @@ def settings_system_info():
 	thanks = control('group', *box(40, ROWS_Y + 16, ROWS_W, 400), label(0, 0, ROWS_W, 64, 'L_PageTitle', 'lumen_text', '$LOCALIZE[12398]'),
 	                 control('textbox', *box(0, 84, 1000, plot(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$LOCALIZE[12397]')), id=102)
 	at = lambda some: ' | '.join(on % id for id in some)
+	way, was = which_way(9000)
 	order = [id for id, _ in sections]
 	# in what Kodi writes itself the old lines are gone as it is left
 	for id, whole, *parts in ((95, True, moons, summary), (94, True, storage), (96, True, network), (97, False, video), (98, True, hardware), (99, False, tv), (100, False, policy[0]), (101, False, thanks)):
@@ -1285,7 +1300,7 @@ def settings_system_info():
 	           *tab_line(9000, 60, '!' + on % 60, *tabs, row=2),
 	           # Kodi's lines, for line(). Not shown, instead of off the screen: the memory left changes in every frame, and each would be drawn
 	           control('group', vis('false'), *[label(0, 0, 100, 40, 'L_Small', 'lumen_text', None, n) for n in range(2, 14)])),
-	           *arrives(FROM_HUB, moons, after=50), *arrives(FROM_HUB, summary, after=120), *arrives(FROM_HUB, storage, network, video, hardware, tv, as_kodi, *policy, thanks), leaves(2)))
+	           way, *arrives(FROM_HUB, moons, after=50), *arrives(FROM_HUB, summary, after=120), *arrives(FROM_HUB, storage, network, video, hardware, tv, as_kodi, *policy, thanks), was, leaves(2)))
 
 
 def usage(x, y, w, info):

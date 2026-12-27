@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if
+from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -648,12 +648,12 @@ BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, 
         E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name in GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
     for n, (key, name, _, _) in enumerate(TABS)]))
 HELP = help_beside('$VAR[LumenSettingHelp]')
-HELP.children.append(use_if('!' + LITE, 'L_TabHelp', odd=' | '.join(here(n) for n in range(1, len(TABS), 2))))
+HELP.children.append(use_if('!' + LITE, 'L_TabHelp', of='9000'))
 put(*lit_page('L_LightLumen', [(key, of_poster(key)) for key, *_ in POSTERS]),
     turns(control('group', vis('!%s | %s' % (here(LOOKS), LOOK)), *art_above('$VAR[LumenPosterArt]')), name='L_TabCrossfades'),
     use_if(of_poster(TABS[LOOKS][0]), 'L_LumenLook'),
     label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK,
-    page_title('$VAR[LumenPosterName]'),
+    page_title('$VAR[LumenPosterName]'), which_way(9000)[0],
     *arrives(FROM_HUB, HELP, *BAR))
 # each tab's rows have their own bar (a shared one keeps the last tab's length), right of them
 for n, (key, *_) in enumerate(TABS):
@@ -763,7 +763,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
     w('\t\t\t</control>')
     part('L_LumenRows_' + key, key, mark, 3)
 w('\t\t</control>')
-put(use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0))
+put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0))
 w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)

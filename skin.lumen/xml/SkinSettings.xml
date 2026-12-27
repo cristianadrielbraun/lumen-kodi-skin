@@ -85,6 +85,10 @@
 				<effect type="slide" start="0,0" end="0,90" time="320" tween="cubic" easing="in" />
 			</animation>
 		</control>
+		<include content="L_TabWay" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="set" value="90" />
+		</include>
 		<control type="textbox">
 			<left>1340</left>
 			<top>512</top>
@@ -95,7 +99,7 @@
 			<label>$VAR[LumenSettingHelp]</label>
 			<autoscroll delay="4000" time="1500" repeat="6000">!System.IdleTime(60)</autoscroll>
 			<include content="L_TabHelp" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="odd" value="ControlGroup(9000).HasFocus(9021) | ControlGroup(9000).HasFocus(9023) | ControlGroup(9000).HasFocus(9025) | ControlGroup(9000).HasFocus(9027) | ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9031) | ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9035)" />
+				<param name="of" value="9000" />
 			</include>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -190,6 +194,10 @@
 			<include condition="String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">L_LumenRows_subtitles</include>
 			<include condition="String.IsEqual(Window(Home).Property(lumen.settings),downloads)">L_LumenRows_downloads</include>
 		</control>
+		<include content="L_TabWas" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="set" value="90" />
+		</include>
 		<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
 		<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + true">
 			<param name="at0" value="Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)" />

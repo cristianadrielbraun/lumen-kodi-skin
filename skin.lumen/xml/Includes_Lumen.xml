@@ -634,25 +634,31 @@
 	<include name="L_WrapGroup">
 		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="[Control.IsVisible(76$PARAM[of]3) | [Control.IsVisible(76$PARAM[of]1) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)]]] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)" /><param name="back" value="Control.IsVisible(76$PARAM[of]0) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)] + [$PARAM[has]]" /><param name="start" value="Container($PARAM[of]).Position(0) + [$PARAM[has]]" /><param name="far" value="[$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /></include>
 	</include>
+	<!-- the same for a page's tabs, which all have the same width: where the last one will be is known before Kodi has scrolled there
+	     (build_pages.py L_TabAround), so back around to the end doesn't wait either: from the first to the last, and until Kodi says where that is -->
+	<include name="L_WrapTabs">
+		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="[Control.IsVisible(76$PARAM[of]3) | [Control.IsVisible(76$PARAM[of]1) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)]]] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)" /><param name="back" value="[Control.IsVisible(76$PARAM[of]0) | [Control.IsVisible(76$PARAM[of]2) + Container($PARAM[of]).Position(0)]] + [$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /><param name="start" value="Integer.IsEqual(Container($PARAM[of]).CurrentItem,1) + [$PARAM[has]]" /><param name="far" value="[$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /></include>
+	</include>
 	<include name="L_EndStep">
 		<animation effect="slide" start="0,0" end="$PARAM[by]" time="1" reversible="false" condition="$PARAM[at]">Conditional</animation>
 		<animation effect="slide" start="$PARAM[by]" end="0,0" delay="140" time="1" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
 	</include>
-	<!-- $PARAM[x], $PARAM[y]: how far beyond the end it goes: a few pixels, only a hint of the way; the rest is the fade -->
+	<!-- $PARAM[x], $PARAM[y]: how far beyond the end it goes: a few pixels, only a hint of the way; the rest is the fade.
+	     $PARAM[left]: the light isn't there any more, or again: with quick keys one flag can still be up as the other one comes -->
 	<include name="L_WrapStart">
-		<param name="x">0</param><param name="y">0</param><param name="shown">true</param>
+		<param name="x">0</param><param name="y">0</param><param name="shown">true</param><param name="left">true</param>
 		<definition>
 			<visible>[$PARAM[shown]] + [Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
 			<include content="L_WrapIn"><param name="when" value="Control.IsVisible(76$PARAM[set]1)" /><param name="from" value="-$PARAM[x],-$PARAM[y]" /></include>
-			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]2)" /><param name="to" value="-$PARAM[x],-$PARAM[y]" /></include>
+			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]2) + [$PARAM[left]]" /><param name="to" value="-$PARAM[x],-$PARAM[y]" /></include>
 		</definition>
 	</include>
 	<include name="L_WrapEnd">
-		<param name="x">0</param><param name="y">0</param><param name="shown">true</param>
+		<param name="x">0</param><param name="y">0</param><param name="shown">true</param><param name="left">true</param>
 		<definition>
 			<visible>[$PARAM[shown]] + [Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
 			<include content="L_WrapIn"><param name="when" value="Control.IsVisible(76$PARAM[set]2)" /><param name="from" value="$PARAM[x],$PARAM[y]" /></include>
-			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]1)" /><param name="to" value="$PARAM[x],$PARAM[y]" /></include>
+			<include content="L_WrapOut"><param name="when" value="Control.IsVisible(76$PARAM[set]1) + [$PARAM[left]]" /><param name="to" value="$PARAM[x],$PARAM[y]" /></include>
 		</definition>
 	</include>
 	<include name="L_WrapIn">
