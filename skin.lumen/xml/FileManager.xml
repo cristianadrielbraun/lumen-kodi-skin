@@ -3,6 +3,8 @@
 <window>
 	<defaultcontrol>20</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,page_files)</onload>
+	<onload>SetProperty(lumen.folder.in,filemanager,home)</onload>
+	<onunload>ClearProperty(lumen.folder.in,home)</onunload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
@@ -60,6 +62,18 @@
 				<effect type="slide" start="0,0" end="0,90" time="320" tween="cubic" easing="in" />
 			</animation>
 		</control>
+		<include content="L_FolderWay" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="n" value="0" />
+			<param name="window" value="filemanager" />
+			<param name="path" value="Control.GetLabel(101)" />
+			<param name="out" value="String.StartsWith(Control.GetLabel(76000),Control.GetLabel(101)) | String.IsEqual(Control.GetLabel(101),$LOCALIZE[20108])" />
+		</include>
+		<include content="L_FolderWay" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="n" value="1" />
+			<param name="window" value="filemanager" />
+			<param name="path" value="Control.GetLabel(102)" />
+			<param name="out" value="String.StartsWith(Control.GetLabel(76010),Control.GetLabel(102)) | String.IsEqual(Control.GetLabel(102),$LOCALIZE[20108])" />
+		</include>
 		<control type="label" id="101">
 			<left>-900</left>
 			<top>-100</top>
@@ -92,6 +106,11 @@
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(20)</visible>
+			<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="0" />
+				<param name="window" value="filemanager" />
+				<param name="path" value="Control.GetLabel(101)" />
+			</include>
 			<control type="label">
 				<left>40</left>
 				<top>220</top>
@@ -135,80 +154,71 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
-		<control type="label">
-			<left>66</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text</textcolor>
-			<aligny>center</aligny>
-			<scroll>true</scroll>
-			<label>$VAR[L_FilesIn20]</label>
-			<visible>Control.HasFocus(20) + !System.IdleTime(30)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>66</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text</textcolor>
-			<selectedcolor>lumen_text</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesIn20]</label>
-			<visible>Control.HasFocus(20) + System.IdleTime(30)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>66</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text_dim</textcolor>
-			<selectedcolor>lumen_text_dim</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesIn20]</label>
-			<visible>!Control.HasFocus(20)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>496</left>
-			<top>388</top>
-			<width>360</width>
-			<height>36</height>
-			<font>L_Meta</font>
-			<textcolor>lumen_text_dim</textcolor>
-			<selectedcolor>lumen_text_dim</selectedcolor>
-			<align>right</align>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesCount20]</label>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>66</left>
-			<top>426</top>
-			<width>796</width>
-			<height>34</height>
-			<font>L_Meta</font>
-			<textcolor>80FFFFFF</textcolor>
-			<selectedcolor>80FFFFFF</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesDo20]</label>
+		<control type="group">
+			<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="0" />
+				<param name="window" value="filemanager" />
+				<param name="path" value="Control.GetLabel(101)" />
+			</include>
+			<control type="label">
+				<left>66</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text</textcolor>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$VAR[L_FilesIn20]</label>
+				<visible>Control.HasFocus(20) + !System.IdleTime(30)</visible>
+			</control>
+			<control type="label">
+				<left>66</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesIn20]</label>
+				<visible>Control.HasFocus(20) + System.IdleTime(30)</visible>
+			</control>
+			<control type="label">
+				<left>66</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesIn20]</label>
+				<visible>!Control.HasFocus(20)</visible>
+			</control>
+			<control type="label">
+				<left>496</left>
+				<top>388</top>
+				<width>360</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesCount20]</label>
+			</control>
+			<control type="label">
+				<left>66</left>
+				<top>426</top>
+				<width>796</width>
+				<height>34</height>
+				<font>L_Meta</font>
+				<textcolor>80FFFFFF</textcolor>
+				<selectedcolor>80FFFFFF</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesDo20]</label>
+			</control>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -224,20 +234,27 @@
 			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="20" />
 			</include>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="20" />
-				<param name="left" value="40" />
-				<param name="top" value="466" />
-				<param name="w" value="848" />
-				<param name="h" value="68" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,72" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(20) + Integer.IsGreater(Container(20).NumAllItems,0)" />
-			</include>
+			<control type="group">
+				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="0" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(101)" />
+				</include>
+				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="20" />
+					<param name="left" value="40" />
+					<param name="top" value="466" />
+					<param name="w" value="848" />
+					<param name="h" value="68" />
+					<param name="at" value="Position" />
+					<param name="by" value="0,72" />
+					<param name="first" value="false" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="shown" value="Control.HasFocus(20) + Integer.IsGreater(Container(20).NumAllItems,0)" />
+				</include>
+			</control>
 			<control type="list" id="20">
 				<left>40</left>
 				<top>466</top>
@@ -496,14 +513,26 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="0" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(101)" />
+				</include>
 			</control>
-			<include content="L_ScrollBar">
-				<param name="id" value="60" />
-				<param name="of" value="20" />
-				<param name="left" value="894" />
-				<param name="top" value="470" />
-				<param name="height" value="564" />
-			</include>
+			<control type="group">
+				<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="0" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(101)" />
+				</include>
+				<include content="L_ScrollBar">
+					<param name="id" value="60" />
+					<param name="of" value="20" />
+					<param name="left" value="894" />
+					<param name="top" value="470" />
+					<param name="height" value="564" />
+				</include>
+			</control>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -541,6 +570,11 @@
 		</control>
 		<control type="group">
 			<visible>Control.HasFocus(21)</visible>
+			<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="1" />
+				<param name="window" value="filemanager" />
+				<param name="path" value="Control.GetLabel(102)" />
+			</include>
 			<control type="label">
 				<left>40</left>
 				<top>220</top>
@@ -584,80 +618,71 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
-		<control type="label">
-			<left>1050</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text</textcolor>
-			<aligny>center</aligny>
-			<scroll>true</scroll>
-			<label>$VAR[L_FilesIn21]</label>
-			<visible>Control.HasFocus(21) + !System.IdleTime(30)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>1050</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text</textcolor>
-			<selectedcolor>lumen_text</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesIn21]</label>
-			<visible>Control.HasFocus(21) + System.IdleTime(30)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>1050</left>
-			<top>388</top>
-			<width>428</width>
-			<height>36</height>
-			<font>L_SrcL1</font>
-			<textcolor>lumen_text_dim</textcolor>
-			<selectedcolor>lumen_text_dim</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesIn21]</label>
-			<visible>!Control.HasFocus(21)</visible>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>1480</left>
-			<top>388</top>
-			<width>360</width>
-			<height>36</height>
-			<font>L_Meta</font>
-			<textcolor>lumen_text_dim</textcolor>
-			<selectedcolor>lumen_text_dim</selectedcolor>
-			<align>right</align>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesCount21]</label>
-			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="200" delay="80" />
-				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
-			</animation>
-		</control>
-		<control type="label">
-			<left>1050</left>
-			<top>426</top>
-			<width>796</width>
-			<height>34</height>
-			<font>L_Meta</font>
-			<textcolor>80FFFFFF</textcolor>
-			<selectedcolor>80FFFFFF</selectedcolor>
-			<aligny>center</aligny>
-			<label>$VAR[L_FilesDo21]</label>
+		<control type="group">
+			<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="1" />
+				<param name="window" value="filemanager" />
+				<param name="path" value="Control.GetLabel(102)" />
+			</include>
+			<control type="label">
+				<left>1050</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text</textcolor>
+				<aligny>center</aligny>
+				<scroll>true</scroll>
+				<label>$VAR[L_FilesIn21]</label>
+				<visible>Control.HasFocus(21) + !System.IdleTime(30)</visible>
+			</control>
+			<control type="label">
+				<left>1050</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesIn21]</label>
+				<visible>Control.HasFocus(21) + System.IdleTime(30)</visible>
+			</control>
+			<control type="label">
+				<left>1050</left>
+				<top>388</top>
+				<width>428</width>
+				<height>36</height>
+				<font>L_SrcL1</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesIn21]</label>
+				<visible>!Control.HasFocus(21)</visible>
+			</control>
+			<control type="label">
+				<left>1480</left>
+				<top>388</top>
+				<width>360</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
+				<align>right</align>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesCount21]</label>
+			</control>
+			<control type="label">
+				<left>1050</left>
+				<top>426</top>
+				<width>796</width>
+				<height>34</height>
+				<font>L_Meta</font>
+				<textcolor>80FFFFFF</textcolor>
+				<selectedcolor>80FFFFFF</selectedcolor>
+				<aligny>center</aligny>
+				<label>$VAR[L_FilesDo21]</label>
+			</control>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -673,20 +698,27 @@
 			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="21" />
 			</include>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="21" />
-				<param name="left" value="1024" />
-				<param name="top" value="466" />
-				<param name="w" value="848" />
-				<param name="h" value="68" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,72" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="Control.HasFocus(21) + Integer.IsGreater(Container(21).NumAllItems,0)" />
-			</include>
+			<control type="group">
+				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="1" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(102)" />
+				</include>
+				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="21" />
+					<param name="left" value="1024" />
+					<param name="top" value="466" />
+					<param name="w" value="848" />
+					<param name="h" value="68" />
+					<param name="at" value="Position" />
+					<param name="by" value="0,72" />
+					<param name="first" value="false" />
+					<param name="texture" value="lumen/list_pill.png" />
+					<param name="colour" value="lumen_focus" />
+					<param name="border" value="32" />
+					<param name="shown" value="Control.HasFocus(21) + Integer.IsGreater(Container(21).NumAllItems,0)" />
+				</include>
+			</control>
 			<control type="list" id="21">
 				<left>1024</left>
 				<top>466</top>
@@ -945,14 +977,26 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="1" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(102)" />
+				</include>
 			</control>
-			<include content="L_ScrollBar">
-				<param name="id" value="61" />
-				<param name="of" value="21" />
-				<param name="left" value="1878" />
-				<param name="top" value="470" />
-				<param name="height" value="564" />
-			</include>
+			<control type="group">
+				<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="n" value="1" />
+					<param name="window" value="filemanager" />
+					<param name="path" value="Control.GetLabel(102)" />
+				</include>
+				<include content="L_ScrollBar">
+					<param name="id" value="61" />
+					<param name="of" value="21" />
+					<param name="left" value="1878" />
+					<param name="top" value="470" />
+					<param name="height" value="564" />
+				</include>
+			</control>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
@@ -1080,6 +1124,14 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 		</control>
+		<include content="L_FolderWas" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="n" value="0" />
+			<param name="path" value="Control.GetLabel(101)" />
+		</include>
+		<include content="L_FolderWas" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="n" value="1" />
+			<param name="path" value="Control.GetLabel(102)" />
+		</include>
 		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
 	</controls>
 </window>

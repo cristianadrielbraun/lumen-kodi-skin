@@ -890,6 +890,83 @@
 			</animation>
 		</definition>
 	</include>
+	<include name="L_FolderWay">
+		<param name="n" default="0" />
+		<param name="window" />
+		<param name="path" />
+		<param name="out" />
+		<definition>
+			<control type="group" id="760$PARAM[n]1">
+				<visible>[[String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)] + [!Control.IsVisible(760$PARAM[n]1)]] | [![String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)] + Control.IsVisible(760$PARAM[n]1)]</visible>
+			</control>
+			<control type="group" id="760$PARAM[n]2">
+				<visible>[[String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)] + [$PARAM[out]]] | [![String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)] + Control.IsVisible(760$PARAM[n]2)]</visible>
+			</control>
+			<control type="group" id="760$PARAM[n]3">
+				<visible>String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0))</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="L_FolderWas">
+		<param name="n" default="0" />
+		<param name="path" />
+		<definition>
+			<control type="textbox" id="760$PARAM[n]0">
+				<left>-900</left>
+				<top>-100</top>
+				<width>800</width>
+				<height>40</height>
+				<font>L_Small</font>
+				<label>$INFO[$PARAM[path]]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="L_FolderRows">
+		<param name="n" default="0" />
+		<param name="window" />
+		<param name="path" />
+		<definition>
+			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)]" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" delay="150" />
+			</animation>
+			<animation type="Conditional" condition="Control.IsVisible(760$PARAM[n]1) + !Control.IsVisible(760$PARAM[n]2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="20,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="!Control.IsVisible(760$PARAM[n]1) + !Control.IsVisible(760$PARAM[n]2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="20,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="Control.IsVisible(760$PARAM[n]1) + Control.IsVisible(760$PARAM[n]2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="-20,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+			<animation type="Conditional" condition="!Control.IsVisible(760$PARAM[n]1) + Control.IsVisible(760$PARAM[n]2)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+				<effect type="slide" start="-20,0" end="0,0" time="240" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="260" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_FolderFades">
+		<param name="n" default="0" />
+		<param name="window" />
+		<param name="path" />
+		<definition>
+			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.folder.in),$PARAM[window]) + !String.IsEqual($PARAM[path],Control.GetLabel(760$PARAM[n]0)) + !Control.IsVisible(760$PARAM[n]3)]" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" delay="150" />
+			</animation>
+			<animation type="Conditional" condition="Control.IsVisible(760$PARAM[n]1)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+			</animation>
+			<animation type="Conditional" condition="!Control.IsVisible(760$PARAM[n]1)" reversible="false">
+				<effect type="fade" start="0" end="100" time="180" />
+			</animation>
+		</definition>
+	</include>
 	<variable name="L_HubSpeed">
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31188]</value>
 		<value>$LOCALIZE[31187]</value>
@@ -13698,12 +13775,47 @@
 		</control>
 	</include>
 	<include name="L_LightAddons">
+		<control type="group">
+			<visible>Window.IsActive(addoninformation)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="440" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+					<effect type="fade" start="100" end="0" time="1" delay="580" />
+				</animation>
+				<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+					<effect type="fade" start="100" end="100" time="1" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="fade" start="0" end="100" time="120" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="300" />
+					</animation>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1920</width>
+						<height>1080</height>
+						<texture>lumen/glow_page.png</texture>
+					</control>
+				</control>
+			</control>
+		</control>
 		<control type="image">
 			<left>1072</left>
 			<top>-245</top>
 			<width>1320</width>
 			<height>1160</height>
 			<texture>lumen/glow_light.png</texture>
+			<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<effect type="fade" start="100" end="0" time="300" />
+			</animation>
+			<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<effect type="fade" start="0" end="100" time="300" />
+			</animation>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="slide" start="0,0" end="-120,24" time="320" tween="cubic" easing="in" />
 			</animation>
@@ -13819,6 +13931,76 @@
 	<variable name="L_AddonGlyph50">
 		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + ![String.StartsWith(Container(50).ListItem.Icon,default) + String.Contains(Container(50).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(50).ListItem.Icon]</value>
 	</variable>
+	<variable name="L_AddonPictureP0">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + String.Contains(Container(9501).ListItemPosition(0).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(0).Icon,default)">$INFO[Container(9501).ListItemPosition(0).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP0">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + String.Contains(Container(9501).ListItemPosition(0).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(0).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP1">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + String.Contains(Container(9501).ListItemPosition(1).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(1).Icon,default)">$INFO[Container(9501).ListItemPosition(1).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP1">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + String.Contains(Container(9501).ListItemPosition(1).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(1).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP2">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + String.Contains(Container(9501).ListItemPosition(2).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(2).Icon,default)">$INFO[Container(9501).ListItemPosition(2).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP2">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + String.Contains(Container(9501).ListItemPosition(2).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(2).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP3">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + String.Contains(Container(9501).ListItemPosition(3).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(3).Icon,default)">$INFO[Container(9501).ListItemPosition(3).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP3">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + String.Contains(Container(9501).ListItemPosition(3).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(3).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP4">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + String.Contains(Container(9501).ListItemPosition(4).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(4).Icon,default)">$INFO[Container(9501).ListItemPosition(4).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP4">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + String.Contains(Container(9501).ListItemPosition(4).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(4).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP5">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + String.Contains(Container(9501).ListItemPosition(5).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(5).Icon,default)">$INFO[Container(9501).ListItemPosition(5).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP5">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + String.Contains(Container(9501).ListItemPosition(5).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(5).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP6">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + String.Contains(Container(9501).ListItemPosition(6).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(6).Icon,default)">$INFO[Container(9501).ListItemPosition(6).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP6">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + String.Contains(Container(9501).ListItemPosition(6).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(6).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP7">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + String.Contains(Container(9501).ListItemPosition(7).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(7).Icon,default)">$INFO[Container(9501).ListItemPosition(7).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP7">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + String.Contains(Container(9501).ListItemPosition(7).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(7).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP8">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + String.Contains(Container(9501).ListItemPosition(8).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(8).Icon,default)">$INFO[Container(9501).ListItemPosition(8).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP8">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + String.Contains(Container(9501).ListItemPosition(8).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(8).Icon]</value>
+	</variable>
+	<variable name="L_AddonPictureP9">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + String.Contains(Container(9501).ListItemPosition(9).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="!String.StartsWith(Container(9501).ListItemPosition(9).Icon,default)">$INFO[Container(9501).ListItemPosition(9).Icon]</value>
+	</variable>
+	<variable name="L_AddonGlyphP9">
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + String.Contains(Container(9501).ListItemPosition(9).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(9).Icon]</value>
+	</variable>
 	<variable name="L_AddonIcon">
 		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
 		<value>$INFO[ListItem.Icon]</value>
@@ -13831,6 +14013,56 @@
 		<value condition="String.IsEqual(ListItem.Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
 		<value condition="String.IsEqual(ListItem.Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
 		<value>$INFO[ListItem.AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP0">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(0).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(0).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(0).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP1">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(1).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(1).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(1).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP2">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(2).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(2).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(2).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP3">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(3).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(3).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(3).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP4">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(4).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(4).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(4).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP5">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(5).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(5).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(5).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP6">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(6).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(6).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(6).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP7">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(7).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(7).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(7).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP8">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(8).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(8).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(8).AddonVersion]</value>
+	</variable>
+	<variable name="L_AddonUnderP9">
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(9).Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>
+		<value condition="String.IsEqual(Container(9501).ListItemPosition(9).Property(Addon.HasUpdate),true)">$LOCALIZE[24068]</value>
+		<value>$INFO[Container(9501).ListItemPosition(9).AddonVersion]</value>
 	</variable>
 	<variable name="L_AddonNow">
 		<value condition="String.IsEqual(Container(9501).ListItem.Property(Addon.IsEnabled),false)">$INFO[Container(9501).ListItem.AddonVersion]  •  $LOCALIZE[31113]</value>
@@ -13890,6 +14122,1364 @@
 		<value condition="!String.IsEmpty(ListItem.AddonNews)">$INFO[ListItem.AddonNews]</value>
 		<value condition="!String.IsEmpty(ListItem.AddonSummary) + !String.IsEmpty(ListItem.AddonDescription) + !String.IsEqual(ListItem.AddonSummary,ListItem.AddonDescription)">$INFO[ListItem.AddonDescription]</value>
 	</variable>
+	<include name="L_AddonsPart">
+		<control type="group">
+			<visible>Window.IsActive(addoninformation)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="440" />
+			</animation>
+			<control type="group">
+				<visible>String.IsEqual(Container.FolderPath,addons://) + Control.HasFocus(9501)</visible>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation)" reversible="false">
+					<effect type="fade" start="0" end="100" time="1" />
+				</animation>
+				<control type="group">
+					<left>20</left>
+					<top>310</top>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="-66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="-66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="-92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="-92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="24" />
+						<effect type="slide" start="0,0" end="-118,0" time="300" delay="24" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="92" />
+						<effect type="slide" start="-118,0" end="0,0" time="270" delay="92" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="36" />
+						<effect type="slide" start="0,0" end="-144,0" time="300" delay="36" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="116" />
+						<effect type="slide" start="-144,0" end="0,0" time="270" delay="116" tween="cubic" easing="out" />
+					</animation>
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(0).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,-66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,-66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(0)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(0).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP0]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP0]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(0)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(0)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(0)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(0).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP0]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(0)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(0).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP0]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>0</left>
+						<top>352</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(5).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(5)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(5).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP5]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP5]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(5)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(5)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(5)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(5).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP5]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(5)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(5).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP5]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+				<control type="group">
+					<left>276</left>
+					<top>310</top>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="-66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="-66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="-92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="-92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="24" />
+						<effect type="slide" start="0,0" end="-118,0" time="300" delay="24" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="92" />
+						<effect type="slide" start="-118,0" end="0,0" time="270" delay="92" tween="cubic" easing="out" />
+					</animation>
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(1).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,-66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,-66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(1)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(1).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP1]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP1]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(1)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(1)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(1)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(1).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP1]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(1)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(1).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP1]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>0</left>
+						<top>352</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(6).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(6)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(6).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP6]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP6]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(6)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(6)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(6)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(6).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP6]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(6)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(6).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP6]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+				<control type="group">
+					<left>532</left>
+					<top>310</top>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="-66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="-66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="-92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="-92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(2).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,-66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,-66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(2)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(2).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP2]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP2]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(2)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(2)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(2)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(2).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP2]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(2)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(2).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP2]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>0</left>
+						<top>352</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(7).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(7)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(7).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP7]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP7]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(7)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(7)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(7)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(7).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP7]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(7)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(7).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP7]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+				<control type="group">
+					<left>788</left>
+					<top>310</top>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="24" />
+						<effect type="slide" start="0,0" end="118,0" time="300" delay="24" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="92" />
+						<effect type="slide" start="118,0" end="0,0" time="270" delay="92" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="-66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="-66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(3).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,-66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,-66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(3)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(3).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP3]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP3]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(3)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(3)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(3)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(3).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP3]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(3)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(3).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP3]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>0</left>
+						<top>352</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(8).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(8)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(8).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP8]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP8]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(8)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(8)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(8)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(8).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP8]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(8)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(8).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP8]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+				<control type="group">
+					<left>1044</left>
+					<top>310</top>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="36" />
+						<effect type="slide" start="0,0" end="144,0" time="300" delay="36" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="116" />
+						<effect type="slide" start="144,0" end="0,0" time="270" delay="116" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="24" />
+						<effect type="slide" start="0,0" end="118,0" time="300" delay="24" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="92" />
+						<effect type="slide" start="118,0" end="0,0" time="270" delay="92" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" delay="12" />
+						<effect type="slide" start="0,0" end="92,0" time="300" delay="12" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="68" />
+						<effect type="slide" start="92,0" end="0,0" time="270" delay="68" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+						<effect type="fade" start="100" end="0" time="140" />
+						<effect type="slide" start="0,0" end="66,0" time="300" tween="cubic" easing="out" />
+					</animation>
+					<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]]" reversible="false">
+						<effect type="fade" start="0" end="100" time="160" delay="44" />
+						<effect type="slide" start="66,0" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+					</animation>
+					<control type="group">
+						<left>0</left>
+						<top>0</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(4).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,-66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,-66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(4)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(4).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP4]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP4]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(4)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(4)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(4)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(4).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP4]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(4)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(4).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP4]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>0</left>
+						<top>352</top>
+						<visible>!String.IsEmpty(Container(9501).ListItemPosition(9).Label)</visible>
+						<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+							<effect type="fade" start="100" end="0" time="140" />
+							<effect type="slide" start="0,0" end="0,66" time="300" tween="cubic" easing="out" />
+						</animation>
+						<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]]" reversible="false">
+							<effect type="fade" start="0" end="100" time="160" delay="44" />
+							<effect type="slide" start="0,66" end="0,0" time="270" delay="44" tween="cubic" easing="out" />
+						</animation>
+						<control type="group">
+							<left>20</left>
+							<top>20</top>
+							<width>216</width>
+							<height>216</height>
+							<visible>!Container(9501).Position(9)</visible>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+								<visible>String.StartsWith(Container(9501).ListItemPosition(9).Icon,default)</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>216</width>
+								<height>216</height>
+								<texture background="true" diffuse="lumen/mask_square.png" colordiffuse="D0FFFFFF">$VAR[L_AddonPictureP9]</texture>
+							</control>
+							<control type="image">
+								<left>54</left>
+								<top>54</top>
+								<width>108</width>
+								<height>108</height>
+								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP9]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+						</control>
+						<control type="group">
+							<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(9)]" reversible="false">
+								<effect type="fade" start="100" end="0" time="120" />
+							</animation>
+							<animation type="Conditional" condition="![Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Position(9)]]" reversible="false">
+								<effect type="fade" start="0" end="100" time="160" delay="200" />
+							</animation>
+							<control type="group">
+								<visible>Container(9501).Position(9)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<selectedcolor>FFFFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(9).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP9]</label>
+								</control>
+							</control>
+							<control type="group">
+								<visible>!Container(9501).Position(9)</visible>
+								<control type="label">
+									<left>20</left>
+									<top>252</top>
+									<width>216</width>
+									<height>36</height>
+									<font>L_Meta</font>
+									<textcolor>D0FFFFFF</textcolor>
+									<selectedcolor>D0FFFFFF</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Container(9501).ListItemPosition(9).Label]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>20</left>
+									<top>284</top>
+									<width>216</width>
+									<height>32</height>
+									<font>L_Small</font>
+									<textcolor>lumen_text_dim</textcolor>
+									<selectedcolor>lumen_text_dim</selectedcolor>
+									<aligny>center</aligny>
+									<label>$VAR[L_AddonUnderP9]</label>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Container.FolderPath,addons://) + Control.HasFocus(9501)</visible>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+					<effect type="slide" start="-1582,0" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(0)]" reversible="false">
+					<effect type="slide" start="0,0" end="-1582,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+					<effect type="slide" start="-1326,0" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(1)]" reversible="false">
+					<effect type="slide" start="0,0" end="-1326,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+					<effect type="slide" start="-1070,0" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(2)]" reversible="false">
+					<effect type="slide" start="0,0" end="-1070,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+					<effect type="slide" start="-814,0" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(3)]" reversible="false">
+					<effect type="slide" start="0,0" end="-814,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+					<effect type="slide" start="-558,0" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Column(4)]" reversible="false">
+					<effect type="slide" start="0,0" end="-558,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+					<effect type="slide" start="0,180" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(0)]" reversible="false">
+					<effect type="slide" start="0,0" end="0,180" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+					<effect type="slide" start="0,532" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Container(9501).Row(1)]" reversible="false">
+					<effect type="slide" start="0,0" end="0,532" time="380" tween="sine" easing="inout" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [!Skin.HasSetting(lumen_no_zoom)]" reversible="false">
+						<effect type="zoom" start="75.60" end="100" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [!Skin.HasSetting(lumen_no_zoom)]" reversible="false">
+						<effect type="zoom" start="100" end="75.60" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Skin.HasSetting(lumen_no_zoom)]" reversible="false">
+						<effect type="zoom" start="72.00" end="100" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite) + [Skin.HasSetting(lumen_no_zoom)]" reversible="false">
+						<effect type="zoom" start="100" end="72.00" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<control type="group">
+						<left>1580</left>
+						<top>108</top>
+						<width>300</width>
+						<height>300</height>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>300</width>
+							<height>300</height>
+							<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+							<visible>String.StartsWith(Container(9501).ListItem.Icon,default)</visible>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>300</width>
+							<height>300</height>
+							<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture1]</texture>
+						</control>
+						<control type="image">
+							<left>75</left>
+							<top>75</top>
+							<width>150</width>
+							<height>150</height>
+							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph1]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEqual(Container.FolderPath,addons://)</visible>
+				<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+					<effect type="slide" start="-346,298" end="0,0" time="380" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+					<effect type="slide" start="0,0" end="-346,298" time="380" tween="sine" easing="inout" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="zoom" start="29.33" end="100" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="!Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
+						<effect type="zoom" start="100" end="29.33" time="380" center="1730,258" tween="sine" easing="inout" />
+					</animation>
+					<control type="group">
+						<left>1580</left>
+						<top>108</top>
+						<width>300</width>
+						<height>300</height>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>300</width>
+							<height>300</height>
+							<texture diffuse="lumen/mask_square.png" colordiffuse="FF1E1E23">lumen/white.png</texture>
+							<visible>String.StartsWith(Container(50).ListItem.Icon,default)</visible>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>300</width>
+							<height>300</height>
+							<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonPicture50]</texture>
+						</control>
+						<control type="image">
+							<left>75</left>
+							<top>75</top>
+							<width>150</width>
+							<height>150</height>
+							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
 	<variable name="L_FaceDisc">
 		<value condition="String.IsEqual(ListItem.Label,$LOCALIZE[20058]) | ![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,default)]">00FFFFFF</value>
 		<value>FF2C2C33</value>

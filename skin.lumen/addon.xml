@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.46.5" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.47.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.46.5: In the settings, going left past the first tab or right past the last one looks like any other change of tab: the rows come in from the side you go to, the help text fades, and the light moves to the other end at once, without waiting for the tabs to scroll.
+		<news>0.47.0: Add-ons and folders have their movement. An add-on's page opens from its icon, and goes back to it: the icon flies to its place on the page while the others part, or it grows out of the small one beside a list of add-ons. From the page to the add-on's settings the name stays and the icon glides to its new place. In Videos, Music, Pictures, Programs, Files and the lists of add-ons, what is in a folder fades in with a very small slide: one way into a folder, the other way back out. Kodi empties the list before it fills it again, so what was in it is gone at once. When a question over an add-on's page closes, the page lights up softly, where it did in one step. Lite changes at once, as before.
+0.46.5: In the settings, going left past the first tab or right past the last one looks like any other change of tab: the rows come in from the side you go to, the help text fades, and the light moves to the other end at once, without waiting for the tabs to scroll.
 0.46.4: Between Movies and TV Shows on Surprise the cards move like those of the main tabs: the last ones leave first, and the next come in once they are ready. On a slow device they were in their place almost at once.
 0.46.3: On Surprise the picks come in from the side, as on any other change of tab: on the first visit after Kodi starts or the skin reloads, and between its Movies and TV Shows. They came up from below, which only Roll again does now.
 0.46.2: On Surprise the word on the Movies tab no longer jumps by a pixel just after the page has come in.

@@ -253,8 +253,52 @@ def list_light(c):
 		focused.children[1:] = blend(of, focused.children[1:], texts)
 		clocks = [list_clocks(of)]
 	taken = getattr(c, 'taken', None)  # a condition: something else draws it now (build_pages.py: menu_light)
-	return clocks + [row_light(of, int(child(c, 'left') or 0) + x, int(child(c, 'top') or 0) + y, w, h, *steps, look=look,
-	                 shown='Control.HasFocus(%s) + Integer.IsGreater(Container(%s).NumAllItems,0)' % (of, of) + (' + ![%s]' % taken if taken else ''))]
+	moves = getattr(c, 'moves', None)
+	light = (row_light(of, int(child(c, 'left') or 0) + x, int(child(c, 'top') or 0) + y, w, h, *steps, look=look,
+	                 shown='Control.HasFocus(%s) + Integer.IsGreater(Container(%s).NumAllItems,0)' % (of, of) + (' + ![%s]' % taken if taken else '')))
+	return clocks + [control('group', *moves, light) if moves else light]
+
+
+# Into a folder and out of it, in Kodi's own windows. Kodi empties their one list and fills it again, so what was in it is gone at once and only the new
+# rows can move: they fade in from FOLDER_BY px away, from the right into a folder and from the left out of it. Nothing says that the folder changed but its
+# path, and nothing which one it was before; Kodi's skin timers only look every half second. But a text box has the text it was last drawn with until it
+# is its turn again: one after the list has the path of the folder before while the list's conditions are worked out (build_pages.py folder_includes).
+# FOLDERS_OF: the window's name for Kodi: [(the path, its roots: a condition, there every way leads out)].
+FOLDER_BY = 20
+FOLDER_IN = 'Window(Home).Property(lumen.folder.in)'  # the window that is open; empty while one opens, when that text box isn't right yet
+FOLDERS_OF = {**{name: [('Container.FolderPath', None)] for name in ('videos', 'music', 'pictures', 'programs', 'games', 'addonbrowser')},
+              'filemanager': [('Control.GetLabel(%d)' % n, 'String.IsEqual(Control.GetLabel(%d),$LOCALIZE[20108])' % n) for n in (101, 102)]}
+folder_id = lambda nth, what: int('760%d%d' % (nth, what))  # 0 the text box, 1 there after every other change, 2 the last way led out, 3 it changed just now
+
+
+def tells_folder(window):
+	"""What a window with folders does as it opens and closes, for these."""
+	return [E('onload', 'SetProperty(lumen.folder.in,%s,home)' % window), E('onunload', 'ClearProperty(lumen.folder.in,home)')]
+
+
+def folder_way(window):
+	"""(what goes before a window's lists, what goes after them), in no group that hides. Out: the folder before was in this one, or the row with the focus is that
+	one, as Kodi puts it there (not '..', which has it going in); and Kodi's own lists of the library and of the sources are over everything they lead to."""
+	before, after = [], []
+	for nth, (path, root) in enumerate(FOLDERS_OF[window]):
+		was, starts = 'Control.GetLabel(%d)' % folder_id(nth, 0), lambda text, by: 'String.StartsWith(%s,%s)' % (text, by)
+		out = ' | '.join([starts(was, path), *([root] if root else ['!ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,%s)' % was,
+			'%s + !%s' % (starts(path, 'library://'), starts(was, 'library://')), '%s + !%s' % (starts(path, 'sources://'), starts(was, 'library://'))])])
+		before.append(use_if('!' + LITE, 'L_FolderWay', n=nth, window=window, path=path, out=out))
+		after.append(use_if('!' + LITE, 'L_FolderWas', n=nth, path=path))
+	return before, after
+
+
+def new_folder(window, name='L_FolderRows', nth=0):
+	"""The movement of what is new in the folder; nth: of its folders, where it shows two. name: L_FolderFades for what only fades."""
+	return use_if('!' + LITE, name, n=nth, window=window, path=FOLDERS_OF[window][nth][0])
+
+
+def moving(c, *moves):
+	"""A list with animations that its light, which isn't in it, has too."""
+	c.children += moves
+	c.moves = [*getattr(c, 'moves', ()), *moves]
+	return c
 
 
 def rows_light(c, beside):
@@ -291,6 +335,9 @@ def copies(grouplist, *templates, first='false', comes=None):
 
 
 # --- Components --------------------------------------------------------------------------------------------------
+DIALOG_PAGES = ('1155', 'addoninformation', 'addonsettings', 'movieinformation', 'musicinformation', 'managevideoversions', 'managevideoextras', 'gamecontrollers', 'smartplaylisteditor', 'pvrchannelmanager', 'pvrgroupmanager')  # 1155: an episode's page
+
+
 
 def components():
 	c = []
@@ -323,9 +370,11 @@ def components():
 	c.append(include('L_DialogOpen', E('onunload', 'Skin.TimerStart(lumen_let_go)')))
 	c.append(Comment('What a dialog darkens the page with: it comes up with it, and stays until the dialog has gone, to be taken over (Custom_1167); not over a video'))
 	c.append(E('expression', '!%s + !VideoPlayer.IsFullscreen + String.IsEmpty(Window(Home).Property(lumen.curtain))' % LITE, name='L_DuskComes'))
+	c.append(Comment('Pages that are dialogs to Kodi: that dark comes to lie under them, so what is over them takes its own along'))
+	c.append(E('expression', ' | '.join('Window.IsVisible(%s)' % w for w in DIALOG_PAGES), name='L_OnDialogPage'))
 	c.append(include('L_DarkFades', E('include', 'L_DarkFades_Anim', condition='!' + LITE)))
 	c.append(include('L_DarkFades_Anim', anim('WindowOpen', effect('fade', '0', '100', '160'), reversible='false'),
-	                 anim('WindowClose', effect('fade', '100', '0', '100'), condition='!$EXP[L_DuskComes]', reversible='false')))
+	                 anim('WindowClose', effect('fade', '100', '0', '100'), condition='!$EXP[L_DuskComes] | $EXP[L_OnDialogPage]', reversible='false')))
 	for what in ('veil', 'dim'):
 		c.append(include('L_Leaves_%s' % what, E('onunload', 'SetProperty(lumen.dusk.of,%s,home)' % what, condition='$EXP[L_DuskComes] + [$PARAM[when]]'),
 		                 E('onunload', 'SetProperty(lumen.dusk,1,home)', condition='$EXP[L_DuskComes] + [$PARAM[when]]'), params={'when': 'true'}))

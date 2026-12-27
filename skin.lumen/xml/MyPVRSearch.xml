@@ -696,6 +696,7 @@
 			</include>
 			<control type="group">
 				<visible>Control.IsVisible(50) + !![[String.StartsWith(Container(50).ListItem.Icon,default) | String.IsEmpty(Container(50).ListItem.Icon)] + ![!String.IsEmpty(Container(50).ListItem.Art(fanart)) | !String.IsEmpty(Container(50).ListItem.Art(landscape)) | [!String.IsEmpty(Container(50).ListItem.Art(thumb)) + [String.IsEqual(Container(50).ListItem.DBType,episode) | String.IsEqual(Container(50).ListItem.DBType,musicvideo)]]]]</visible>
+				<animation effect="fade" start="0" end="100" time="180" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 				<control type="image">
 					<left>1278</left>
 					<top>304</top>

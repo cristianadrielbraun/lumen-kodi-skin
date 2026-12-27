@@ -11,7 +11,7 @@ options in a line, the items under them in one of three views: a list with the f
 posters and one of wide pictures, both over the focused item's fanart. The cards are Home's (masks, ring, shadow and zoom of
 Includes_Lumen.xml).
 """
-from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
+from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
                            column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
 from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, dims, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
                          CLOCK, DOT, STILL, INVALID, background, long_name)
@@ -53,19 +53,26 @@ def page_head(crumbs, title, width=SCREEN_W - 80):
 	return [label(40, 48, 1300, 40, 'L_Header', 'lumen_text_dim', crumbs), CLOCK, label(40, 114, width, 96, 'L_Title', 'lumen_text', title)]
 
 
-def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), crumbs='$VAR[L_MediaCrumbs]', default=50, hidden=(12,)):
+def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), crumbs='$VAR[L_MediaCrumbs]', default=50, hidden=(12,), folders=None):
 	"""A media window. walls: its views of cards, over the focused item's fanart (in a list the fanart is beside it). hidden: labels Kodi
-	fills (12: how many items) and crumbs reads: Kodi's id, out of sight."""
+	fills (12: how many items) and crumbs reads: Kodi's id, out of sight. folders: the window's name for Kodi, when it has folders: what is new in one moves
+	(build_dialogs.py FOLDERS_OF)."""
+	head, before, after = page_head(crumbs, title), [], []
+	if folders:
+		before, after = folder_way(folders)
+		# Kodi asks each view for its own condition only: they stay beside the groups
+		views = [moving(v, new_folder(folders)) if v.attrs.get('id') in [int(i) for i in views_ids.split(',')] else v if getattr(v, 'stays', False) else control('group', new_folder(folders), v) for v in views]
+		head = [head[1], *[control('group', new_folder(folders, 'L_FolderFades'), h) for h in (head[0], head[2])]]
 	fan = 'Container.ListItem.Art(fanart)'
 	in_wall = ' | '.join('Control.IsVisible(%d)' % w for w in walls)
 	return E('window',
-	         E('defaultcontrol', default), E('menucontrol', 9000), E('views', views_ids), E('include', 'L_PageOpen'),
+	         E('defaultcontrol', default), E('menucontrol', 9000), *(tells_folder(folders) if folders else ()), E('views', views_ids), E('include', 'L_PageOpen'),
 	         E('controls', control('group', use('L_Covered', by='$EXP[L_OverPage]'),  # Kodi's info page over it
 	           background(),
 	           # as Home's backdrop (Includes_Lumen.xml), whatever its size there: a wall of cards lies over it
 	           control('group', vis('[%s] + !%s' % (in_wall, LITE)), use('L_BackdropPicture', art='$INFO[%s]' % fan, left='480', top='0', width='1440', height='810', mask='bd_large.png')) if walls else None,
 	           *[control('label', *box(0, 0, 1, 1), vis('false'), id=i) for i in hidden],
-	           *page_head(crumbs, title), pill_line(9000, default, *opts) if opts else None, *views, *more)))
+	           *before, *head, pill_line(9000, default, *opts) if opts else None, *views, *more, *after)))
 
 
 # --- Views ---------------------------------------------------------------------------------------------------------
@@ -135,7 +142,9 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, row_extr
 	up = [] if pictured == 'true' or H == 304 else [E('animation', 'Conditional', effect='slide', end='0,%d' % (304 - H), time='1', condition=default)]
 	shown = 'Control.IsVisible(%d)' % id
 	lines = 9 if H == 304 else 6
-	details = [control('group', vis('%s + !%s' % (shown, pictured)), *beside(drawn)) if pictured != 'true' else None,
+	drawing_ = control('group', vis('%s + !%s' % (shown, pictured)), E('animation', 'Visible', effect='fade', start='0', end='100', time='180', condition='!' + LITE), *beside(drawn))
+	drawing_.stays = True  # the same for most folders
+	details = [drawing_ if pictured != 'true' else None,
 	           control('group', *box(BESIDE_X, ROWS_Y + 4), vis('%s + !%s.IsParentFolder' % (shown, li)),
 	                   control('group', vis(pictured), *pictures) if pictured != 'true' else control('group', *pictures),
 	                   control('group', *box(0, H + 14), *up,
@@ -217,13 +226,13 @@ def my_video_nav():
 	                   opt(10, None, lib),
 	                   opt(8, '$LOCALIZE[137]', lib),
 	                   opt(20, '$LOCALIZE[653]', '%s + %s' % (lib, ENABLED % 20))],
-	                  three_views())
+	                  three_views(), folders='videos')
 
 
 def my_programs():
 	"""MyPrograms.xml: programs and program add-ons (WINDOW_PROGRAMS; GUIWindowPrograms.cpp): 2, 3, 4, 12 as in every
 	media window."""
-	return media_page('$VAR[L_MediaTitle]', sort_options(), three_views())
+	return media_page('$VAR[L_MediaTitle]', sort_options(), three_views(), folders='programs')
 
 
 def my_playlist():

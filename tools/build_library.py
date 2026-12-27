@@ -30,7 +30,7 @@ def my_music_nav():
 	                   opt(8, '$LOCALIZE[137]', lib),
 	                   opt_toggle(16, '$LOCALIZE[589]', lib),
 	                   opt(20, '$LOCALIZE[653]', '%s + %s' % (lib, ENABLED % 20))],
-	                  view_list(50, 'square', '$VAR[L_MusicFacts]', '$VAR[L_MusicPlot]') + view_square(), views_ids='50,53', walls=(53,))
+	                  view_list(50, 'square', '$VAR[L_MusicFacts]', '$VAR[L_MusicPlot]') + view_square(), views_ids='50,53', walls=(53,), folders='music')
 
 
 def my_music_playlist_editor():
@@ -63,13 +63,13 @@ def my_pics():
 	return media_page('$VAR[L_MediaTitle]',
 	                  [*sort_options(), opt(6, '$LOCALIZE[108]', ENABLED % 6), opt(7, '$LOCALIZE[361]', ENABLED % 7),
 	                   opt_toggle(9, '$LOCALIZE[191]')],
-	                  view_list(50, facts='$INFO[Container(50).ListItem.Label2]', plot=' ') + view_square(), views_ids='50,53', walls=(53,))
+	                  view_list(50, facts='$INFO[Container(50).ListItem.Label2]', plot=' ') + view_square(), views_ids='50,53', walls=(53,), folders='pictures')
 
 
 def my_games():
 	"""MyGames.xml: games and game add-ons (WINDOW_GAMES; GUIWindowGames.cpp): 2, 3, 4, 12."""
 	return media_page('$VAR[L_MediaTitle]', sort_options(),
-	                  view_list(50, facts='$INFO[Container(50).ListItem.Label2]') + view_square(), views_ids='50,53', walls=(53,))
+	                  view_list(50, facts='$INFO[Container(50).ListItem.Label2]') + view_square(), views_ids='50,53', walls=(53,), folders='games')
 
 
 # --- Live TV browsers ----------------------------------------------------------------------------------------------

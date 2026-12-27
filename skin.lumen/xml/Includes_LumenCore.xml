@@ -57,6 +57,8 @@
 	</include>
 	<!-- What a dialog darkens the page with: it comes up with it, and stays until the dialog has gone, to be taken over (Custom_1167); not over a video -->
 	<expression name="L_DuskComes">!Skin.HasSetting(lumen_lite) + !VideoPlayer.IsFullscreen + String.IsEmpty(Window(Home).Property(lumen.curtain))</expression>
+	<!-- Pages that are dialogs to Kodi: that dark comes to lie under them, so what is over them takes its own along -->
+	<expression name="L_OnDialogPage">Window.IsVisible(1155) | Window.IsVisible(addoninformation) | Window.IsVisible(addonsettings) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(managevideoversions) | Window.IsVisible(managevideoextras) | Window.IsVisible(gamecontrollers) | Window.IsVisible(smartplaylisteditor) | Window.IsVisible(pvrchannelmanager) | Window.IsVisible(pvrgroupmanager)</expression>
 	<include name="L_DarkFades">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_DarkFades_Anim</include>
 	</include>
@@ -64,7 +66,7 @@
 		<animation type="WindowOpen" reversible="false">
 			<effect type="fade" start="0" end="100" time="160" />
 		</animation>
-		<animation type="WindowClose" condition="!$EXP[L_DuskComes]" reversible="false">
+		<animation type="WindowClose" condition="!$EXP[L_DuskComes] | $EXP[L_OnDialogPage]" reversible="false">
 			<effect type="fade" start="100" end="0" time="100" />
 		</animation>
 	</include>

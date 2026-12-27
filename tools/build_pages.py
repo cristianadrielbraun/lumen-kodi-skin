@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
-from build_dialogs import (E, write, control, child, box, include, item_icon, use, use_if, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
@@ -315,9 +315,10 @@ def light(places, *more, x, y):
 	             *[anim('Conditional', effect('slide', '0,0', '%d,%d' % by, '420', tween='sine', easing='inout'), condition=' | '.join('[%s]' % c for c in when)) for by, when in steps.items()])
 
 
-def lit_page(name, places):
-	"""A settings page's background: its light (light()), carried over from the first page. name: of the include that holds it."""
-	LIGHTS[name] = include(name, light(places, carried(ART[0] - ART_X, ART[1] - ART_Y, FROM_HUB), x=ART_X, y=ART_Y))
+def lit_page(name, places, *more, under=None):
+	"""A settings page's background: its light (light()), carried over from the first page. name: of the include that holds it; more: what else the light
+	does; under: what is under it."""
+	LIGHTS[name] = include(name, under, light(places, *more, carried(ART[0] - ART_X, ART[1] - ART_Y, FROM_HUB), x=ART_X, y=ART_Y))
 	return [E('include', 'L_PageGlow', condition=LITE), E('include', name, condition='!' + LITE)]
 
 
@@ -763,6 +764,25 @@ TAB_PLACES = {5: ROWS_W // 5, 4: ROWS_W // 4}  # the tabs' bar: how many places,
 ENGLISH = 'String.StartsWith(System.Language,English)'
 
 
+def folder_includes():
+	"""What is new as a folder opens, or the one it is in (build_dialogs.py folder_way, new_folder)."""
+	there = lambda what: 'Control.IsVisible(760$PARAM[n]%d)' % what
+	was = 'Control.GetLabel(760$PARAM[n]0)'
+	new = 'String.IsEqual(%s,$PARAM[window]) + !String.IsEqual($PARAM[path],%s)' % (FOLDER_IN, was)
+	changed = '[%s + !%s]' % (new, there(3))  # for one picture
+	held = lambda what, then: control('group', vis('[%s + [%s]] | [!%s + %s]' % (changed, then, changed, there(what))), id='760$PARAM[n]%d' % what)
+	fades = effect('fade', '0', '100', '180')
+	# in that picture the lists don't know yet which way it was: the new rows aren't drawn
+	waits = anim('Conditional', effect('fade', '0', '100', '180', delay='150'), condition=changed, reversible='false')
+	each = lambda *effects, out='': [anim('Conditional', *effects, condition=' + '.join(c for c in (odd + there(1), out) if c), reversible='false') for odd in ('', '!')]
+	rows_ = lambda by: [fades, effect('slide', '%d,0' % by, '0,0', str(COMES_IN), **OUT), settled(COMES_IN)]
+	of = dict(n='0', window=None, path=None)
+	return [include('L_FolderWay', held(1, '!' + there(1)), held(2, '$PARAM[out]'), control('group', vis(new), id='760$PARAM[n]3'), params={**of, 'out': None}),
+	        include('L_FolderWas', control('textbox', *box(-900, -100, 800, 40), E('font', 'L_Small'), E('label', '$INFO[$PARAM[path]]'), id='760$PARAM[n]0'), params=dict(n='0', path=None)),
+	        include('L_FolderRows', waits, *each(*rows_(FOLDER_BY), out='!' + there(2)), *each(*rows_(-FOLDER_BY), out=there(2)), params=of),
+	        include('L_FolderFades', waits, *each(fades), params=of)]
+
+
 def tab_includes():
 	"""The tabs over a page's rows (tab_line): one bar as wide as the rows, and one light pill in it that slides to the tab that gets the focus, as
 	the posters' ring does (Includes_Lumen.xml L_GlideStep: the same time and easing). More tabs than places: at the bar's ends the names slide under
@@ -1141,6 +1161,7 @@ def file_manager():
 	middle, disc = (FOLDERS[0][0] + W + FOLDERS[1][0]) // 2 + 3, 84  # 3: the left list's scroll bar
 	cols = []
 	for side, (x, lst, path, count, other) in enumerate(FOLDERS):
+		new = lambda *controls: control('group', new_folder('filemanager', 'L_FolderFades', side), *controls)
 		has, away = 'Control.HasFocus(%d)' % lst, 'Control.HasFocus(%d)' % other
 		where = '$VAR[L_FilesIn%d]' % lst
 		still = 'System.IdleTime(30)'
@@ -1151,35 +1172,36 @@ def file_manager():
 			        label(W - 260, 0, 200, 68, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right'),
 			        control('group', *box(W - 52, 14, 40, 40), vis('ListItem.IsSelected'), image(0, 0, 40, 40, 'lumen/disc.png', 'lumen_focus_text' if on else 'lumen_text'),
 			                image(0, 0, 40, 40, 'lumen/tick.png', 'lumen_text' if on else 'lumen_focus_text'))]
-		files = control('list', *box(x, TOP, W, N * R), E('orientation', 'vertical'), use('L_Scroll', time='200'),
+		files = moving(control('list', *box(x, TOP, W, N * R), E('orientation', 'vertical'), use('L_Scroll', time='200'),
 		                E('onleft' if side else 'onright', other), E('onright' if side else 'onleft', 'noop'), E('pagecontrol', 60 + side),
 		                E('itemlayout', *row(False), height=R, width=W),
 		                E('focusedlayout', pill(0, 0, W, 68, 'lumen_focus', has), pill(0, 0, W, 68, 'lumen_soft', '!' + has),
-		                  control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=lst)
+		                  control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=lst), new_folder('filemanager', nth=side))
 		fades = lambda: [anim('Conditional', effect('fade', '100', '40', time), condition='%s + %s%s' % (away, no, LITE)) for time, no in ((160, '!'), (1, ''))]
 		one = 'Container(%d).ListItem' % lst
 		name = lambda *more: label(40, 220, 1160, 40, 'L_Menu', 'lumen_text', '$VAR[L_FilesOn%d]' % lst, None, None, *more)
 		cols += [label(-900, -100, 800, 40, 'L_Small', None, '', path), label(-900, -100, 800, 40, 'L_Small', None, '', count),  # Kodi writes them here; L_FilesIn and L_FilesCount read them
-		         control('group', vis(has), name(vis('!System.IdleTime(15)'), E('scroll', 'true')), name(vis('System.IdleTime(15)'), STILL),
+		         control('group', vis(has), new_folder('filemanager', 'L_FolderFades', side), name(vis('!System.IdleTime(15)'), E('scroll', 'true')), name(vis('System.IdleTime(15)'), STILL),
 		                 label(40, 264, 1160, 36, 'L_Meta', 'lumen_text_dim', '$INFO[%s.Size,,%s]$INFO[%s.Date]' % (one, DOT, one), None, None, vis('!%s.IsParentFolder' % one))),
 		         # a path too long for its line moves along it, for as long as someone is looking
-		         control('label', *box(x + 26, HEAD, W - 420, 36), E('font', 'L_SrcL1'), E('textcolor', 'lumen_text'), E('aligny', 'center'), E('scroll', 'true'), E('label', where), vis('%s + !%s' % (has, still))),
+		         new(control('label', *box(x + 26, HEAD, W - 420, 36), E('font', 'L_SrcL1'), E('textcolor', 'lumen_text'), E('aligny', 'center'), E('scroll', 'true'), E('label', where), vis('%s + !%s' % (has, still))),
 		         label(x + 26, HEAD, W - 420, 36, 'L_SrcL1', 'lumen_text', where, None, None, vis('%s + %s' % (has, still))),
 		         label(x + 26, HEAD, W - 420, 36, 'L_SrcL1', 'lumen_text_dim', where, None, None, vis('!' + has)),
 		         label(x + W - 392, HEAD, 360, 36, 'L_Meta', 'lumen_text_dim', '$VAR[L_FilesCount%d]' % lst, None, 'right'),
-		         label(x + 26, HEAD + 38, W - 52, 34, 'L_Meta', '80FFFFFF', '$VAR[L_FilesDo%d]' % lst),
-		         control('group', *fades(), files, use('L_ScrollBar', id=str(60 + side), of=str(lst), left=str(x + W + 6), top=str(TOP + 4), height=str(N * R - 12)))]
+		         label(x + 26, HEAD + 38, W - 52, 34, 'L_Meta', '80FFFFFF', '$VAR[L_FilesDo%d]' % lst)),
+		         control('group', *fades(), files, new(use('L_ScrollBar', id=str(60 + side), of=str(lst), left=str(x + W + 6), top=str(TOP + 4), height=str(N * R - 12))))]
 	centre = TOP + N * R // 2
 	arrow = []
 	for (_, lst, _, _, _), (_, _, to, _, _), way in ((FOLDERS[0], FOLDERS[1], 'right'), (FOLDERS[1], FOLDERS[0], 'left')):
 		for lit, cond in ((True, '!'), (False, '')):
 			arrow.append(control('group', *box(middle - disc // 2, centre - disc // 2, disc, disc), vis('Control.HasFocus(%d) + %s%s' % (lst, cond, AT_ROOT % to)),
 			                     image(0, 0, disc, disc, 'lumen/disc.png', LIT if lit else UNLIT), image(20, 20, 44, 44, 'lumen/spin_%s.png' % way, INK if lit else '80FFFFFF')))
+	ways = folder_way('filemanager')
 	line = lambda y, h: image(middle - 1, y, 2, h, 'lumen/white.png', '24FFFFFF')
-	return E('window', E('defaultcontrol', 20), E('onload', 'NotifyAll(plugin.video.lumen,page_files)'), *section_page(), page_opens(FROM_HUB),
+	return E('window', E('defaultcontrol', 20), E('onload', 'NotifyAll(plugin.video.lumen,page_files)'), *tells_folder('filemanager'), *section_page(), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightFiles', [('files', None)]), *art_above('lumen/settings/files_art.png'),
-	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title('$LOCALIZE[744]'), *arrives(FROM_HUB, *cols,
-	           line(HEAD, centre - disc // 2 - 10 - HEAD), line(centre + disc // 2 + 10, TOP + N * R - 4 - (centre + disc // 2 + 10)), *arrow), leaves(2)))
+	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title('$LOCALIZE[744]'), *ways[0], *arrives(FROM_HUB, *cols,
+	           line(HEAD, centre - disc // 2 - 10 - HEAD), line(centre + disc // 2 + 10, TOP + N * R - 4 - (centre + disc // 2 + 10)), *arrow), *ways[1], leaves(2)))
 
 
 def file_manager_vars():
@@ -1454,12 +1476,16 @@ def about_texts(item):
 	        (ill + '$INFO[%s]$INFO[%s,[CR][CR]]' % (summary, text), None)]
 
 
+WALL_ACROSS, WALL_DOWN = 5, 2  # the installed add-ons in sight
+ADDON_ITEMS = {'': 'ListItem', '1': 'Container(9501).ListItem', '50': 'Container(50).ListItem', **{'P%d' % n: 'Container(9501).ListItemPosition(%d)' % n for n in range(WALL_ACROSS * WALL_DOWN)}}
+
+
 def addon_vars():
 	"""The add-on windows' texts and pictures. Variables, not <visible> on the controls: a list works its rows' texts and pictures out
 	when a row changes, their conditions in every frame. L_AddonPicture, L_AddonGlyph: an add-on's own icon, or else Kodi's line
-	drawing; for the item itself, and (…1, …50) for the one focused in those lists."""
+	drawing; for the item itself, (…1, …50) for the one focused in those lists, and (…P0 on) for each place of the wall (addons_part)."""
 	out = []
-	for n, item in (('', 'ListItem'), ('1', 'Container(9501).ListItem'), ('50', 'Container(50).ListItem')):
+	for n, item in ADDON_ITEMS.items():
 		pov, unknown = POV_ICON % (item, item), UNKNOWN_ICON % item
 		out += [variable('L_AddonPicture' + n, ('$INFO[System.AddonIcon(plugin.video.pov)]', pov), ('$INFO[%s.Icon]' % item, '!' + unknown)),
 		        variable('L_AddonGlyph' + n, ('$INFO[%s.Icon]' % item, '%s + ![%s]' % (unknown, pov)))]
@@ -1468,8 +1494,8 @@ def addon_vars():
 	# the first page: a card's second line; what is said of the focused one
 	of = lambda name, value, item='Container(9501).ListItem': 'String.IsEqual(%s.Property(Addon.%s),%s)' % (item, name, value)
 	by_itself = 'Container(9501).ListItem.IsAutoUpdateable + String.IsEqual(Window(Home).Property(lumen.kodi.addons),auto)'
-	out += [variable('L_AddonUnder', ('$LOCALIZE[31113]', of('IsEnabled', 'false', 'ListItem')), ('$LOCALIZE[24068]', of('HasUpdate', 'true', 'ListItem')),
-	                 ('$INFO[ListItem.AddonVersion]', None)),
+	out += [*[variable('L_AddonUnder' + n, ('$LOCALIZE[31113]', of('IsEnabled', 'false', item)), ('$LOCALIZE[24068]', of('HasUpdate', 'true', item)),
+	                   ('$INFO[%s.AddonVersion]' % item, None)) for n, item in ADDON_ITEMS.items() if n not in ('1', '50')],
 	        variable('L_AddonNow', *[('$INFO[Container(9501).ListItem.AddonVersion]' + ''.join(DOT + '$LOCALIZE[%d]' % s for s in said), when) for said, when in (
 	                 ((31113,), of('IsEnabled', 'false')), ((31112, 24068), of('HasUpdate', 'true')), ((31112, 31102), by_itself), ((31112,), None))])]
 	says = lambda what: '$INFO[Container(9501).ListItem.AddonLifecycleDesc,[COLOR lumen_text],[/COLOR] ]$INFO[Container(9501).ListItem.%s]' % what
@@ -1503,7 +1529,7 @@ def addon_icon(x, y, size, n='', colour=None, *more, cond=None):
 	glyph, inset = '$VAR[L_AddonGlyph%s]' % n, size // 4
 	return control('group', *box(x, y, size, size), vis(cond),
 	               control('image', *box(0, 0, size, size), E('texture', 'lumen/white.png', diffuse='lumen/mask_square.png', colordiffuse='FF1E1E23'),
-	                       vis('String.StartsWith(%s.Icon,default)' % {'': 'ListItem', '1': 'Container(9501).ListItem', '50': 'Container(50).ListItem'}[n])),
+	                       vis('String.StartsWith(%s.Icon,default)' % ADDON_ITEMS[n])),
 	               control('image', *box(0, 0, size, size), E('texture', '$VAR[L_AddonPicture%s]' % n, background='true', diffuse='lumen/mask_square.png', colordiffuse=colour), *more),
 	               image(inset, inset, size - 2 * inset, size - 2 * inset, glyph, 'B0FFFFFF', None, None, E('aspectratio', 'keep')))
 
@@ -1533,10 +1559,11 @@ def left_at(id, *controls):
 	return control('group', anim('Conditional', effect('fade', '100', '82', '1'), condition='!Control.HasFocus(%d)' % id, reversible='false'), *controls)
 
 
-def under_page(*windows):
+def under_page(*windows, only=None):
 	"""A page is not drawn while one of these is open over it: they fill the screen too, and two texts one over the other can't be
-	read while the new one fades in. It is back at once as they close (not reversible)."""
-	return anim('Conditional', effect('fade', '100', '0', '1'), condition=' | '.join('Window.IsVisible(%s)' % w for w in windows), reversible='false')
+	read while the new one fades in. It is back at once as they close (not reversible). only: a further condition."""
+	on = ' | '.join('Window.IsVisible(%s)' % w for w in windows)
+	return anim('Conditional', effect('fade', '100', '0', '1'), condition='[%s] + %s' % (on, only) if only else on, reversible='false')
 
 
 def round_pill(id, text=None, *more, on=False, pad=36, min_=140):
@@ -1562,6 +1589,107 @@ ADDON_LINE = 9509  # the line they are in
 AT_FIRST = 'String.IsEqual(Container.FolderPath,addons://)'  # Kodi's first page of add-ons
 
 
+# From an add-on to its page and back. That page (DialogAddonInfo.xml) is a dialog, so the browser stays under it, on the screen until the page's own
+# background is there, and moves its parts itself, as over_show() in build_info_moves.py: the add-on's icon goes from the wall, or from beside a folder's
+# rows, to its place on the page, and the wall parts around it; back, it all closes in again. The page's texts come and go by themselves. Not in Lite.
+ON_ADDON = 'Window.IsActive(addoninformation)'  # not while that closes
+ON_SETTINGS = 'Window.IsActive(addonsettings)'
+SETTINGS_OPENS = 'lumen.addon.settings'  # the same for the add-on's settings, over its page
+FROM_ADDON = '%s + !String.IsEmpty(Window(Home).Property(%s)) + !%s' % (ON_ADDON, SETTINGS_OPENS, LITE)
+SETTINGS_ICON = BESIDE_X, ROWS_Y + 4, 224  # the icon there
+ADDON_OPENS = 'lumen.addon.opens'  # as OPENS: for the page, which fills it as it closes; the browser does as it opens
+FROM_ADDONS = 'Window.IsActive(addonbrowser) + !String.IsEmpty(Window(Home).Property(%s)) + !%s' % (ADDON_OPENS, LITE)
+ICON_AT = 1580, 108, 300  # on the page
+ICON_FLIES, WALL_CLOSES = 380, 440  # how long; the wall itself is back once it has closed in
+CARD_ICON, CARD_WIDE, CARD_HIGH, WALL_AT = 216, 256, 352, (20, ROWS_Y - 8)  # the wall: an icon, a card's cell: five to a row, as wide as the rows of the other pages
+
+
+def gives_way(goes_, comes, when=None, stays=True, under=ON_ADDON):
+	"""What a part of the browser does as an add-on's page opens over it, and as that closes. The way back of what stays on the screen isn't '!ON_ADDON + when',
+	which would start each time that when does (build_info_moves.py covered()); of what doesn't, it is: it may end elsewhere than it is at rest. under: what is over the page."""
+	on = ' + '.join(c for c in (under, '!' + LITE, when and '[%s]' % when) if c)
+	return [anim('Conditional', *goes_, condition=on, reversible='false'), anim('Conditional', *comes, condition='![%s]' % on if stays else '!' + on, reversible='false')]
+
+
+def drifts(x, y, **more):
+	"""Out of the way of an add-on's page, by so much, and back."""
+	return gives_way((effect('fade', '100', '0', '140'), effect('slide', '0,0', '%d,%d' % (x, y), '300', **OUT)),
+	                 (effect('fade', '0', '100', '200', delay='80'), effect('slide', '%d,%d' % (x, y), '0,0', '300', delay='80', **OUT), settled(380)), **more)
+
+
+def handed_over(back=WALL_CLOSES - 1):
+	"""Something that another draws meanwhile. It goes in the second frame, when that one is there."""
+	return gives_way((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(back)),))
+
+
+def then_gone(**more):
+	"""Not drawn any more once the page over it has its own background."""
+	return gives_way((effect('fade', '100', '0', '1', delay=str(ICON_FLIES + 200)),), (effect('fade', '100', '100', '1'),), **more)
+
+
+def comes_over(where, over):
+	"""For the page over another one: (taken, rises_). taken(*controls): what the one under it draws until its icon is in its place, and again as soon as this one
+	closes. rises_(n, *controls, by): the n-th of the parts that come one after another, and go. where: a condition for from_there(); over: one for the way back."""
+	def taken(*controls):
+		return control('group', from_there(where, effect('fade', '0', '100', '1', delay=str(ICON_FLIES))), anim('WindowClose', effect('fade', '100', '0', '1'), condition=over), *controls)
+
+	def rises_(n, *controls, by=28):
+		after = 80 + 30 * n
+		return control('group', from_there(where, effect('fade', '0', '100', '200', delay=str(after)), effect('slide', '0,%d' % by, '0,0', '300', delay=str(after), **OUT) if by else None, settled(after + 300) if by else None),
+		               anim('WindowClose', effect('fade', '100', '0', '110'), effect('slide', '0,0', '0,%d' % (by // 2), '110', tween='sine', easing='in') if by else None, condition=over), *controls)
+	return taken, rises_
+
+
+def while_away(*controls):
+	"""What the browser draws only then."""
+	return control('group', vis(ON_ADDON), anim('Hidden', effect('fade', '100', '100', str(WALL_CLOSES))), *controls)
+
+
+def icon_flies(n, when, froms):
+	"""The icon on its way; froms: [(its middle's x and y or None, its size or None, a further condition)]."""
+	x, y, size = ICON_AT
+	cx, cy, how = x + size // 2, y + size // 2, dict(tween='sine', easing='inout')
+	slides_, zooms = [], []
+	for fx, fy, wide, cond in froms:
+		if wide:
+			ends = '%.2f' % (100 * wide / size)
+			zooms += gives_way((effect('zoom', ends, '100', str(ICON_FLIES), center='%d,%d' % (cx, cy), **how),), (effect('zoom', '100', ends, str(ICON_FLIES), center='%d,%d' % (cx, cy), **how),), cond, stays=False)
+		if fx is not None or fy is not None:
+			by = '%d,%d' % (0 if fx is None else fx - cx, 0 if fy is None else fy - cy)
+			slides_ += gives_way((effect('slide', by, '0,0', str(ICON_FLIES), **how),), (effect('slide', '0,0', by, str(ICON_FLIES), **how),), cond, stays=False)
+	return control('group', vis(when), *slides_, control('group', *zooms, addon_icon(x, y, size, n)))
+
+
+def addons_part():
+	"""L_AddonsPart: the wall as cards of their own, which part and close in again, as a list can't; and the icon that flies, over them."""
+	at = lambda what, n: 'Container(9501).%s(%d)' % (what, n)
+
+	def aside_(k, others, what, axis):
+		out = []
+		for p in others:
+			far, by = abs(k - p), axis % ((40 + 26 * abs(k - p)) * (1 if k > p else -1))
+			if far:
+				late, after = {'delay': str(12 * (far - 1))} if far > 1 else {}, {'delay': str(20 + 24 * far)}
+				out += gives_way((effect('fade', '100', '0', '140', **late), effect('slide', '0,0', by, '300', **late, **OUT)),
+				                 (effect('fade', '0', '100', '160', **after), effect('slide', by, '0,0', '270', **after, **OUT)), at(what, p))
+		return out
+
+	def card_(n):
+		item, chosen = 'Container(9501).ListItemPosition(%d)' % n, at('Position', n)
+		texts = lambda colour, cond: control('group', vis(cond), label(20, 252, CARD_ICON, 36, 'L_Meta', colour, '$INFO[%s.Label]' % item, None, None, STILL),
+		                                     label(20, 284, CARD_ICON, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_AddonUnderP%d]' % n))
+		names = control('group', *gives_way((effect('fade', '100', '0', '120'),), (effect('fade', '0', '100', '160', delay='200'),), chosen), texts('FFFFFFFF', chosen), texts(OTHERS, '!' + chosen))
+		return control('group', *box(0, CARD_HIGH * (n // WALL_ACROSS)), vis('!String.IsEmpty(%s.Label)' % item), *aside_(n // WALL_ACROSS, range(WALL_DOWN), 'Row', '0,%d'),
+		               addon_icon(20, 20, CARD_ICON, 'P%d' % n, OTHERS, cond='!' + chosen), names)
+	middle = lambda k: WALL_AT[k] + 20 + CARD_ICON // 2
+	return include('L_AddonsPart', while_away(
+		control('group', vis('%s + Control.HasFocus(9501)' % AT_FIRST), anim('Conditional', effect('fade', '0', '100', '1'), condition=ON_ADDON, reversible='false'),
+			*[control('group', *box(WALL_AT[0] + CARD_WIDE * c, WALL_AT[1]), *aside_(c, range(WALL_ACROSS), 'Column', '%d,0'), *[card_(r * WALL_ACROSS + c) for r in range(WALL_DOWN)]) for c in range(WALL_ACROSS)]),
+		icon_flies('1', '%s + Control.HasFocus(9501)' % AT_FIRST, [*[(middle(0) + CARD_WIDE * c, None, None, at('Column', c)) for c in range(WALL_ACROSS)], *[(None, middle(1) + CARD_HIGH * r, None, at('Row', r)) for r in range(WALL_DOWN)],
+			(None, None, CARD_ICON * 1.05, '!Skin.HasSetting(lumen_no_zoom)'), (None, None, CARD_ICON, 'Skin.HasSetting(lumen_no_zoom)')]),
+		icon_flies('50', '!' + AT_FIRST, [(BESIDE_X + BESIDE_ICON // 2, HELP_Y + BESIDE_ICON // 2, BESIDE_ICON, None)])))
+
+
 def addon_browser():
 	"""AddonBrowser.xml (WINDOW_ADDON_BROWSER, a media window; xbmc/addons/gui/GUIWindowAddonBrowser.cpp): 5 settings,
 	7 hide foreign, 8 hide incompatible (Kodi selects them), 9 check for updates, 3 sort by (CGUIMediaWindow), and Kodi's list, in
@@ -1572,11 +1700,11 @@ def addon_browser():
 	is."""
 	on = 'Control.HasFocus(%d)'
 	one = 'Container(9501).ListItem'
-	about = lambda n, item, text, lines=12: beside_one(lambda *at: addon_icon(*at, n), ('L_MenuFocus', 'lumen_text', '$INFO[%s.Label]' % item, None, None, STILL),
+	about = lambda n, item, text, lines=12, own=(): beside_one(lambda *at: control('group', *own, addon_icon(*at, n)) if own else addon_icon(*at, n), ('L_MenuFocus', 'lumen_text', '$INFO[%s.Label]' % item, None, None, STILL),
 	                                                   ('L_Meta', 'lumen_text_dim', '$INFO[%s.AddonCreator,$LOCALIZE[31104] ]' % item), text, lines)
 
 	# the first page
-	size, wide, high = 216, 256, 352  # an icon, and a card's cell: five to a row, as wide as the rows of the other pages
+	size, wide, high = CARD_ICON, CARD_WIDE, CARD_HIGH
 
 	def card_(focused):
 		colour = 'FFFFFFFF' if focused else OTHERS
@@ -1591,7 +1719,7 @@ def addon_browser():
 	installed = control('panel', *box(20, ROWS_Y - 8, 5 * wide, 2 * high), E('orientation', 'vertical'), E('onup', ADDON_TABS), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
 	                    E('pagecontrol', 61), use('L_Scroll', time='240'), E('onclick', 'Action(Info)'),
 	                    E('itemlayout', *card_(False), width=wide, height=high), E('focusedlayout', *card_(True), width=wide, height=high),
-	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), id=9501)
+	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), id=9501)
 	ring = use('L_GlideRing', wall='true', of='9501', left='20', top=str(ROWS_Y - 8), pitch=str(wide), drop=str(high), w=str(size + 20), h=str(size + 20), texture='ring_square.png',
 	           zoom='105', center='128,128', shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
 
@@ -1614,11 +1742,11 @@ def addon_browser():
 	# the animation does nothing, but without one Kodi doesn't run an <onfocus>
 	folders = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), vis(AT_FIRST), E('onfocus', 'SetFocus(%d)' % ADDON_LINE), anim('Focus', effect('fade', '100', '100', '1')),
 	                  E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), id=51)
-	head = control('group', vis(AT_FIRST), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), page_title('$LOCALIZE[24001]'))
-	first = control('group', vis(AT_FIRST),
-		control('group', vis('!' + on % 9501), help_beside('$VAR[L_AddonTabAbout]')),
-		control('group', vis(on % 9501), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
-		installed, ring, use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)), id=9500)
+	head = control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), page_title('$LOCALIZE[24001]'))
+	first = control('group', vis(AT_FIRST), new_folder('addonbrowser'),
+		control('group', vis('!' + on % 9501), *drifts(0, 20), help_beside('$VAR[L_AddonTabAbout]')),
+		control('group', vis(on % 9501), *drifts(0, 20), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
+		installed, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
 
 	# a folder
 	W, R = ROWS_W, 80
@@ -1629,23 +1757,28 @@ def addon_browser():
 		return [image(28, 12, 52, 52, '$VAR[L_AddonIcon]', '$VAR[L_AddonIconColor]' if focused else None, None, None, E('aspectratio', 'keep')),
 		        label(104, 0, W - 104 - 460, 76, 'L_MenuFocus' if focused else 'L_Menu', text, '$VAR[L_AddonRow]'),
 		        label(W - 450, 0, 414, 76, 'L_Meta', dim, '$VAR[L_AddonState]', None, 'right')]
-	addons = control('list', *box(40, ROWS_Y, W, 9 * R), E('orientation', 'vertical'), vis('!' + AT_FIRST), E('onup', 9000), E('ondown', 50), E('pagecontrol', 60), use('L_Scroll', time='200'),
+	addons = moving(control('list', *box(40, ROWS_Y, W, 9 * R), E('orientation', 'vertical'), vis('!' + AT_FIRST), E('onup', 9000), E('ondown', 50), E('pagecontrol', 60), use('L_Scroll', time='200'),
 	                 E('itemlayout', *row(False), height=R, width=W),
 	                 E('focusedlayout', pill(0, 0, W, 76, 'lumen_focus', has), pill(0, 0, W, 76, 'lumen_soft', '!' + has),
-	                   control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=50)
+	                   control('group', vis(has), *row(True)), control('group', vis('!' + has), *row(False)), height=R, width=W), id=50), *drifts(0, 28), new_folder('addonbrowser'))
 	of_one = '!String.IsEmpty(Container(50).ListItem.AddonName)'
+	new_ = [vis('!' + AT_FIRST), anim('Visible', effect('fade', '0', '100', '180'), condition='!' + LITE)]  # what all the folders have
 	inside = control('group', vis('!' + AT_FIRST),
-		label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS),
-		label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$INFO[Container.FolderName]'),
-		control('group', vis(of_one), *about('50', 'Container(50).ListItem', '$VAR[L_AddonAbout]')),
-		pill_line(9000, 50, round_pill(3, None, vis('Control.IsEnabled(3)')), round_pill(7, '$LOCALIZE[25001]', vis('Control.IsEnabled(7)'), on=True), round_pill(8, '$LOCALIZE[24999]', vis('Control.IsEnabled(8)'), on=True),
-		          round_pill(9601, '$LOCALIZE[31110]', vis('!Control.IsEnabled(7)'), E('onclick', 'SendClick(9)')), round_pill(5, '$LOCALIZE[5]')),
-		use('L_ScrollBar', of='50', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
+		control('group', *new_, label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS)),
+		label(40, 114, 1160, 96, 'L_Title', 'lumen_text', '$INFO[Container.FolderName]', None, None, new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24)),
+		control('group', vis(of_one), new_folder('addonbrowser'), *drifts(0, 20), *about('50', 'Container(50).ListItem', '$VAR[L_AddonAbout]', own=handed_over())),
+		control('group', *new_, *drifts(0, -24), pill_line(9000, 50, round_pill(3, None, vis('Control.IsEnabled(3)')), round_pill(7, '$LOCALIZE[25001]', vis('Control.IsEnabled(7)'), on=True), round_pill(8, '$LOCALIZE[24999]', vis('Control.IsEnabled(8)'), on=True),
+		          round_pill(9601, '$LOCALIZE[31110]', vis('!Control.IsEnabled(7)'), E('onclick', 'SendClick(9)')), round_pill(5, '$LOCALIZE[5]'))),
+		control('group', new_folder('addonbrowser'), *drifts(0, 0), use('L_ScrollBar', of='50', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))),
 		label(40, ROWS_Y, W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[2080]', None, 'center', vis('Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating')), id=9502)
+	ways = folder_way('addonbrowser')
 	# Kodi's two views are beside the groups, not in them: it asks each for its own condition only, to tell which is on (GUIViewControl.cpp)
-	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
-	         E('controls', *lit_page('L_LightAddons', [('addons', None)]),
-	           control('group', E('defaultcontrol', ADDON_LINE), under_page('addoninformation', 'addonsettings'), *art_above('lumen/settings/addons_art.png'), head, *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), *bar), folders, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, names), CLOCK, id=9599), leaves(2)))
+	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onload', 'SetProperty(%s,1,home)' % ADDON_OPENS), *tells_folder('addonbrowser'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
+	         E('controls', *lit_page('L_LightAddons', [('addons', None)], *gives_way((effect('fade', '100', '0', '300'),), (effect('fade', '0', '100', '300'),)),
+	                                 under=while_away(control('group', *then_gone(), control('group', *gives_way((effect('fade', '0', '100', '120'),), (effect('fade', '100', '0', '300'),)), background())))),
+	           *ways[0], control('group', E('defaultcontrol', ADDON_LINE), under_page('addonsettings'), under_page('addoninformation', only=LITE), *then_gone(), control('group', *drifts(0, 0), *art_above('lumen/settings/addons_art.png')), head,
+	             *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), *bar), folders, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, control('group', new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), names)),
+	             use_if('!' + LITE, 'L_AddonsPart'), CLOCK, id=9599), *ways[1], leaves(2)))
 
 
 # --- DialogAddonInfo.xml -------------------------------------------------------------------------------------------------
@@ -1679,15 +1812,27 @@ def dialog_addon_info():
 	shots_ = control('list', *box(20, 820, 1032, 220), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 9000), E('ondown', 50), vis(shots),
 	                 E('itemlayout', *shot(), width=340, height=220), E('focusedlayout', *shot(), width=340, height=220), id=50)
 	ring = use('L_GlideRing', **around(50), left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', shown='Control.HasFocus(50) + ' + shots)
-	return E('window', E('defaultcontrol', 9000, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
-	         E('controls', background(), control('group', under_page('addonsettings'),
-	           addon_icon(1580, 108, 300),
-	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), CLOCK,
-	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', '$INFO[ListItem.AddonName]'),
-	           label(40, 216, 1500, 40, 'L_Meta', 'CCFFFFFF', '$INFO[ListItem.AddonVersion]' + DOT + '$VAR[L_AddonIs]$INFO[ListItem.AddonCreator,%s$LOCALIZE[31104] ]' % DOT),
-	           control('textbox', *box(40, 268, 1240, plot(4)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonFirst]'),
-	                   E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000')),
-	           buttons, label(40, 568, 960, 40, 'L_Header', 'lumen_text', '$VAR[L_AddonThenTitle]'), text(plot(5), shots), text(plot(12), '![%s]' % shots), shots_, ring, *details, *unseen)),
+	taken, rises_ = comes_over(FROM_ADDONS, 'Window.IsActive(addonbrowser) + !' + LITE)
+	# under its settings: the icon goes to its place there; the name is the same in both
+	x, y, size = ICON_AT
+	to = [size_ + SETTINGS_ICON[2] // 2 - (at + size // 2) for size_, at in zip(SETTINGS_ICON, (x, y))]
+	middle, smaller, how = '%d,%d' % (x + size // 2, y + size // 2), '%.2f' % (100 * SETTINGS_ICON[2] / size), dict(tween='sine', easing='inout')
+	way = lambda start, end: effect('slide', start, end, str(ICON_FLIES), **how)
+	icon = control('group', *gives_way((way('0,0', '%d,%d' % tuple(to)),), (way('%d,%d' % tuple(to), '0,0'),), under=ON_SETTINGS), control('group',
+		*gives_way((effect('zoom', '100', smaller, str(ICON_FLIES), center=middle, **how),), (effect('zoom', smaller, '100', str(ICON_FLIES), center=middle, **how),), under=ON_SETTINGS), addon_icon(*ICON_AT)))
+	off = lambda y: drifts(0, y, under=ON_SETTINGS)
+	# what its settings say it is, from the start (plugin.video.lumen lumen/kodivalues.py addon())
+	tells = [E('onload', 'SetProperty(lumen.addon.%s,%s,home)' % (name, value), condition='![%s]' % UNKNOWN_ICON % 'ListItem') for name, value in (('id', '$INFO[ListItem.Property(Addon.ID)]'), ('name', '$ESCINFO[ListItem.AddonName]'), ('icon', '$ESCINFO[ListItem.Icon]'))]
+	return E('window', E('defaultcontrol', 9000, always='true'), *tells, E('onload', 'SetProperty(%s,1,home)' % SETTINGS_OPENS), E('onload', 'ClearProperty(%s,home)' % ADDON_OPENS), E('onunload', 'SetProperty(%s,1,home)' % ADDON_OPENS), E('onunload', 'Skin.TimerStart(lumen_let_go)'), page_opens(FROM_ADDONS),
+	         E('controls', taken(background()), control('group', under_page('addonsettings', only=LITE), *then_gone(under=ON_SETTINGS),
+	           taken(icon, CLOCK),
+	           rises_(0, label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), by=0),
+	           rises_(0, label(40, 114, 1500, 96, 'L_Title', 'lumen_text', '$INFO[ListItem.AddonName]')),
+	           rises_(1, *off(-16), label(40, 216, 1500, 40, 'L_Meta', 'CCFFFFFF', '$INFO[ListItem.AddonVersion]' + DOT + '$VAR[L_AddonIs]$INFO[ListItem.AddonCreator,%s$LOCALIZE[31104] ]' % DOT)),
+	           rises_(2, *off(-8), control('textbox', *box(40, 268, 1240, plot(4)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonFirst]'),
+	                   E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'))),
+	           rises_(3, *off(20), buttons), rises_(4, *off(28), label(40, 568, 960, 40, 'L_Header', 'lumen_text', '$VAR[L_AddonThenTitle]'), text(plot(5), shots), text(plot(12), '![%s]' % shots), *details),
+	           rises_(5, *off(28), shots_, ring), *unseen)),
 	         type='dialog')
 
 
@@ -1707,20 +1852,21 @@ def dialog_addon_settings():
 	help_ = control('textbox', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, plot(8)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	                E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6)
 	way, was = category_turns(rows, help_)
-	return E('window', E('onload', 'NotifyAll(plugin.video.lumen,addon_settings)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'), E('include', 'L_PageOpen'),
-	         E('controls', background(),
+	taken, rises_ = comes_over(FROM_ADDON, '%s + !%s' % (ON_ADDON, LITE))
+	return E('window', E('onload', 'NotifyAll(plugin.video.lumen,addon_settings)'), E('onload', 'ClearProperty(%s,home)' % SETTINGS_OPENS), E('onunload', 'SetProperty(%s,1,home)' % SETTINGS_OPENS), E('onunload', 'Skin.TimerStart(lumen_let_go)'), page_opens(FROM_ADDON),
+	         E('controls', taken(background(),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), CLOCK,
 	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', '$INFO[%s]' % (of % 'name'), None, None, vis(known)),
-	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', None, 2, None, E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='500', time='1'), vis('!' + known)),
-	           control('image', *box(BESIDE_X, ROWS_Y + 4, 224, 224), E('texture', '$INFO[%s]' % (of % 'icon'), background='true', diffuse='lumen/mask_square.png'), vis(known)),
-	           help_,
+	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', None, 2, None, E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='500', time='1', condition=LITE), E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='320', time='180', condition='!' + LITE), vis('!' + known)),
+	           control('image', *box(SETTINGS_ICON[0], SETTINGS_ICON[1], SETTINGS_ICON[2], SETTINGS_ICON[2]), E('texture', '$INFO[%s]' % (of % 'icon'), background='true', diffuse='lumen/mask_square.png'), vis(known))),
+	           rises_(1, help_,
 	           control('label', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
 	                   E('label', '$LOCALIZE[31108]'), vis('String.IsEmpty(Control.GetLabel(6))')),
 	           *tab_line(3, 5, IN_TABS, rows=KODI_ROWS),
 	           way, copies(rows, *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), was,
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
 	           row(9002, 900, (20, 30), E('onup', 3), E('ondown', 9001)), row(9001, 976, (28, 29), E('onup', 9002), E('ondown', 3)),
-	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)),
+	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44))),
 	         type='dialog')
 
 
@@ -2120,5 +2266,5 @@ if __name__ == '__main__':
 			('Custom_1164_LumenStop.xml', stop_window, 'stopping the video')):
 		write(name, build(), about)
 	# after the pages: their lights are in it (LIGHTS)
-	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
+	write('Includes_LumenPages.xml', E('includes', *category_vars(), *tab_includes(), *turn_includes(), *folder_includes(), *hub_vars(), *hub_includes(), *settings_list_vars(), *gear_menu_vars(), *addon_vars(), addons_part(), *profile_vars(), *file_manager_vars(), *system_info_vars(), *event_vars(), *card_menu_vars()), 'variables and the tabs of the settings pages')
 	print('ok')
