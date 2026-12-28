@@ -183,7 +183,7 @@
 							<param name="texture" value="lumen/list_pill.png" />
 							<param name="colour" value="lumen_focus" />
 							<param name="border" value="32" />
-							<param name="of" value="3" />
+							<param name="on" value="[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]" />
 						</include>
 						<control type="group">
 							<include content="L_InkUnder">
@@ -242,7 +242,7 @@
 							</control>
 						</control>
 						<control type="group">
-							<visible>!Control.HasFocus(3)</visible>
+							<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]</visible>
 							<control type="image">
 								<left>26</left>
 								<top>22</top>
@@ -300,7 +300,7 @@
 								<param name="of" value="3" />
 							</include>
 							<control type="group">
-								<visible>Control.HasFocus(3)</visible>
+								<visible>[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]</visible>
 								<control type="image">
 									<left>26</left>
 									<top>22</top>
@@ -390,6 +390,14 @@
 							<onclick condition="!$EXP[L_DuskComes]">$VAR[L_Run]action=display_mode)</onclick>
 						</item>
 					</content>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.Custom_1103_LumenMenu.3,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.Custom_1103_LumenMenu.3,home)</onunfocus>
 				</control>
 			</control>
 			<control type="group">

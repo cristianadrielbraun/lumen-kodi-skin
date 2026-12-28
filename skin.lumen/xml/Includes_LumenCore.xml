@@ -676,7 +676,7 @@
 		<param name="texture" default="0" />
 		<param name="colour" default="0" />
 		<param name="border" default="0" />
-		<param name="of" default="0" />
+		<param name="on" default="false" />
 		<definition>
 			<control type="image">
 				<left>$PARAM[left]</left>
@@ -684,7 +684,7 @@
 				<width>$PARAM[w]</width>
 				<height>$PARAM[h]</height>
 				<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
-				<visible>Control.HasFocus($PARAM[of])</visible>
+				<visible>$PARAM[on]</visible>
 			</control>
 		</definition>
 	</include>
@@ -787,7 +787,7 @@
 	<include name="L_InkUnder">
 		<param name="of" default="0" />
 		<definition>
-			<visible>!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)</visible>
+			<visible>!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2) + Control.IsVisible($PARAM[of])</visible>
 		</definition>
 	</include>
 	<include name="L_InkOver">

@@ -106,7 +106,7 @@
 								<param name="texture" value="lumen/list_pill.png" />
 								<param name="colour" value="lumen_focus" />
 								<param name="border" value="32" />
-								<param name="of" value="11" />
+								<param name="on" value="[Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelGuide.11))]]" />
 							</include>
 							<control type="image">
 								<left>0</left>
@@ -114,7 +114,7 @@
 								<width>760</width>
 								<height>76</height>
 								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-								<visible>!Control.HasFocus(11)</visible>
+								<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelGuide.11))]]</visible>
 							</control>
 							<control type="image">
 								<left>712</left>
@@ -152,7 +152,7 @@
 								</control>
 							</control>
 							<control type="group">
-								<visible>!Control.HasFocus(11)</visible>
+								<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelGuide.11))]]</visible>
 								<control type="label">
 									<left>28</left>
 									<top>0</top>
@@ -181,7 +181,7 @@
 									<param name="of" value="11" />
 								</include>
 								<control type="group">
-									<visible>Control.HasFocus(11)</visible>
+									<visible>[Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelGuide.11))]]</visible>
 									<control type="label">
 										<left>28</left>
 										<top>0</top>
@@ -207,6 +207,14 @@
 								</control>
 							</control>
 						</focusedlayout>
+						<animation type="Focus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<animation type="Unfocus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<onfocus>SetProperty(lumen.on.DialogPVRChannelGuide.11,1,home)</onfocus>
+						<onunfocus>ClearProperty(lumen.on.DialogPVRChannelGuide.11,home)</onunfocus>
 					</control>
 					<control type="group">
 						<left>28</left>

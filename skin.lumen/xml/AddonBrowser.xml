@@ -297,7 +297,7 @@
 						</itemlayout>
 						<focusedlayout width="256" height="352">
 							<control type="group">
-								<animation type="Conditional" condition="!Control.HasFocus(9501)" reversible="false">
+								<animation type="Conditional" condition="![Control.HasFocus(9501) | [!Control.IsVisible(9501) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.9501))]]" reversible="false">
 									<effect type="fade" start="100" end="82" time="1" />
 								</animation>
 								<control type="group">
@@ -379,6 +379,14 @@
 						<animation type="Conditional" condition="![[Window.IsActive(addoninformation) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 							<effect type="fade" start="0" end="100" time="1" delay="439" />
 						</animation>
+						<animation type="Focus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<animation type="Unfocus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<onfocus>SetProperty(lumen.on.AddonBrowser.9501,1,home)</onfocus>
+						<onunfocus>ClearProperty(lumen.on.AddonBrowser.9501,home)</onunfocus>
 					</control>
 				</control>
 				<include content="L_WallWave" condition="!Skin.HasSetting(lumen_lite)" />
@@ -647,7 +655,7 @@
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="50" />
+						<param name="on" value="[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -655,7 +663,7 @@
 						<width>1240</width>
 						<height>76</height>
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(50)</visible>
+						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
 					</control>
 					<control type="group">
 						<include content="L_InkUnder">
@@ -694,7 +702,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
+						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
 						<control type="image">
 							<left>28</left>
 							<top>12</top>
@@ -732,7 +740,7 @@
 							<param name="of" value="50" />
 						</include>
 						<control type="group">
-							<visible>Control.HasFocus(50)</visible>
+							<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
 							<control type="image">
 								<left>28</left>
 								<top>12</top>
@@ -785,6 +793,14 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="Focus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<animation type="Unfocus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<onfocus>SetProperty(lumen.on.AddonBrowser.50,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.AddonBrowser.50,home)</onunfocus>
 			</control>
 			<control type="group" id="9502">
 				<visible>![String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>

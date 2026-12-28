@@ -644,7 +644,7 @@
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="20" />
+						<param name="on" value="[Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelManager.20))]]" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -652,7 +652,7 @@
 						<width>1080</width>
 						<height>76</height>
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(20)</visible>
+						<visible>![Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelManager.20))]]</visible>
 					</control>
 					<control type="image">
 						<left>92</left>
@@ -725,7 +725,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(20)</visible>
+						<visible>![Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelManager.20))]]</visible>
 						<control type="label">
 							<left>12</left>
 							<top>0</top>
@@ -789,7 +789,7 @@
 							<param name="of" value="20" />
 						</include>
 						<control type="group">
-							<visible>Control.HasFocus(20)</visible>
+							<visible>[Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelManager.20))]]</visible>
 							<control type="label">
 								<left>12</left>
 								<top>0</top>
@@ -850,6 +850,14 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<animation type="Focus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<animation type="Unfocus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<onfocus>SetProperty(lumen.on.DialogPVRChannelManager.20,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.DialogPVRChannelManager.20,home)</onunfocus>
 			</control>
 			<include content="L_ScrollBar">
 				<param name="of" value="20" />

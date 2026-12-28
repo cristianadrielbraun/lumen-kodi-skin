@@ -76,6 +76,11 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3500" /></include>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3500" /><param name="left" value="24" /><param name="top" value="174" /><param name="w" value="732" /><param name="h" value="80" /><param name="at" value="Position" /><param name="by" value="0,88" /><param name="first" value="false" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFFFFFFF" /><param name="border" value="22" /><param name="shown" value="Control.HasFocus(3500) + Integer.IsGreater(Container(3500).NumAllItems,0)" /></include>
 			<control type="list" id="3500">
+				<!-- for its rows under a dialog: build_dialogs.py had_focus() -->
+				<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+				<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+				<onfocus>SetProperty(lumen.on.script-lumen-subtitles.3500,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.script-lumen-subtitles.3500,home)</onunfocus>
 				<left>24</left>
 				<top>174</top>
 				<width>732</width>
@@ -177,7 +182,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 					</control>
 				</itemlayout>
 				<focusedlayout height="88" width="732">
-					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="732" /><param name="h" value="80" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFFFFFFF" /><param name="border" value="22" /><param name="of" value="3500" /></include>
+					<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="732" /><param name="h" value="80" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFFFFFFF" /><param name="border" value="22" /><param name="on" value="[Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]" /></include>
 					<!-- as it was without the focus, under the dark text while that fades in (build_dialogs.py: blend) -->
 					<control type="group">
 						<include content="L_InkUnder"><param name="of" value="3500" /></include>
@@ -275,7 +280,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 							<width>732</width>
 							<height>80</height>
 							<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>
-							<visible>!Control.HasFocus(3500)</visible>
+							<visible>![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 						</control>
 						<control type="label">
 							<left>20</left>
@@ -286,9 +291,9 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 							<textcolor>FF141416</textcolor>
 							<scroll>true</scroll>
 							<label>$INFO[ListItem.Property(l1)]</label>
-							<visible>Control.HasFocus(3500)</visible>
+							<visible>[Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 						</control>
-						<include content="L_SubsLine"><param name="color" value="99141416" /><param name="when" value="Control.HasFocus(3500)" /></include>
+						<include content="L_SubsLine"><param name="color" value="99141416" /><param name="when" value="[Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]" /></include>
 						<control type="label">
 							<left>20</left>
 							<top>10</top>
@@ -297,14 +302,14 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 							<font>L_SrcL1</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$INFO[ListItem.Property(l1)]</label>
-							<visible>!Control.HasFocus(3500)</visible>
+							<visible>![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 						</control>
-						<include content="L_SubsLine"><param name="color" value="80FFFFFF" /><param name="when" value="!Control.HasFocus(3500)" /></include>
+						<include content="L_SubsLine"><param name="color" value="80FFFFFF" /><param name="when" value="![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]" /></include>
 						<!-- which variant (Spanish, Portuguese, Chinese): filled, a muted green, ✓ LATAM / ✓ BR / ✓ SC... = the site's own data says so; outlined ES / POR / ZH = the language, which variant unknown -->
 						<control type="group">
 							<left>540</left>
 							<top>23</top>
-							<visible>ListItem.Property(chip_ok) + String.IsEqual(ListItem.Property(chip),LATAM) + Control.HasFocus(3500)</visible>
+							<visible>ListItem.Property(chip_ok) + String.IsEqual(ListItem.Property(chip),LATAM) + [Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>116</width>
 								<height>34</height>
@@ -323,7 +328,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<control type="group">
 							<left>566</left>
 							<top>23</top>
-							<visible>ListItem.Property(chip_ok) + !String.IsEqual(ListItem.Property(chip),LATAM) + Control.HasFocus(3500)</visible>
+							<visible>ListItem.Property(chip_ok) + !String.IsEqual(ListItem.Property(chip),LATAM) + [Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>90</width>
 								<height>34</height>
@@ -342,7 +347,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<control type="group">
 							<left>596</left>
 							<top>23</top>
-							<visible>!ListItem.Property(chip_ok) + ListItem.Property(chip) + Control.HasFocus(3500)</visible>
+							<visible>!ListItem.Property(chip_ok) + ListItem.Property(chip) + [Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>60</width>
 								<height>34</height>
@@ -362,7 +367,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<control type="group">
 							<left>540</left>
 							<top>23</top>
-							<visible>ListItem.Property(chip_ok) + String.IsEqual(ListItem.Property(chip),LATAM) + !Control.HasFocus(3500)</visible>
+							<visible>ListItem.Property(chip_ok) + String.IsEqual(ListItem.Property(chip),LATAM) + ![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>116</width>
 								<height>34</height>
@@ -381,7 +386,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<control type="group">
 							<left>566</left>
 							<top>23</top>
-							<visible>ListItem.Property(chip_ok) + !String.IsEqual(ListItem.Property(chip),LATAM) + !Control.HasFocus(3500)</visible>
+							<visible>ListItem.Property(chip_ok) + !String.IsEqual(ListItem.Property(chip),LATAM) + ![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>90</width>
 								<height>34</height>
@@ -400,7 +405,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 						<control type="group">
 							<left>596</left>
 							<top>23</top>
-							<visible>!ListItem.Property(chip_ok) + ListItem.Property(chip) + !Control.HasFocus(3500)</visible>
+							<visible>!ListItem.Property(chip_ok) + ListItem.Property(chip) + ![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							<control type="image">
 								<width>60</width>
 								<height>34</height>
@@ -424,13 +429,13 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 								<width>34</width>
 								<height>34</height>
 								<texture colordiffuse="FF141416">lumen/disc34.png</texture>
-								<visible>Control.HasFocus(3500)</visible>
+								<visible>[Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							</control>
 							<control type="image">
 								<width>34</width>
 								<height>34</height>
 								<texture colordiffuse="FFFFFFFF">lumen/disc34.png</texture>
-								<visible>!Control.HasFocus(3500)</visible>
+								<visible>![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							</control>
 							<control type="label">
 								<width>34</width>
@@ -440,7 +445,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 								<font>L_SrcChip</font>
 								<textcolor>FFFFFFFF</textcolor>
 								<label>✓</label>
-								<visible>Control.HasFocus(3500)</visible>
+								<visible>[Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							</control>
 							<control type="label">
 								<width>34</width>
@@ -450,7 +455,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 								<font>L_SrcChip</font>
 								<textcolor>FF141416</textcolor>
 								<label>✓</label>
-								<visible>!Control.HasFocus(3500)</visible>
+								<visible>![Control.HasFocus(3500) | [!Control.IsVisible(3500) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-subtitles.3500))]]</visible>
 							</control>
 						</control>
 					</control>

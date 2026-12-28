@@ -309,7 +309,7 @@
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="10" />
+						<param name="on" value="[Control.HasFocus(10) | [!Control.IsVisible(10) + !String.IsEmpty(Window(Home).Property(lumen.on.SmartPlaylistEditor.10))]]" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -317,7 +317,7 @@
 						<width>888</width>
 						<height>76</height>
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(10)</visible>
+						<visible>![Control.HasFocus(10) | [!Control.IsVisible(10) + !String.IsEmpty(Window(Home).Property(lumen.on.SmartPlaylistEditor.10))]]</visible>
 					</control>
 					<control type="group">
 						<include content="L_InkUnder">
@@ -349,7 +349,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(10)</visible>
+						<visible>![Control.HasFocus(10) | [!Control.IsVisible(10) + !String.IsEmpty(Window(Home).Property(lumen.on.SmartPlaylistEditor.10))]]</visible>
 						<control type="label">
 							<left>36</left>
 							<top>0</top>
@@ -380,7 +380,7 @@
 							<param name="of" value="10" />
 						</include>
 						<control type="group">
-							<visible>Control.HasFocus(10)</visible>
+							<visible>[Control.HasFocus(10) | [!Control.IsVisible(10) + !String.IsEmpty(Window(Home).Property(lumen.on.SmartPlaylistEditor.10))]]</visible>
 							<control type="label">
 								<left>36</left>
 								<top>0</top>
@@ -408,6 +408,14 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<animation type="Focus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<animation type="Unfocus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<onfocus>SetProperty(lumen.on.SmartPlaylistEditor.10,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.SmartPlaylistEditor.10,home)</onunfocus>
 			</control>
 			<include content="L_ScrollBar">
 				<param name="of" value="10" />

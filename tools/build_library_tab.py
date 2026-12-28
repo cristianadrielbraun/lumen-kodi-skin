@@ -534,7 +534,7 @@ def library_columns():
 		        control('list', *box(452, 226, 1400, 854), E('orientation', 'vertical'), *nav('onup', (1165, QUEUE) if key == 'downloading' else (1166, HAS % 'lumen.lib.done'), TAB),
 		                E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), E('onback', 1440), E('pagecontrol', bar_id),
 		                E('onclick', RUN % ('dl_menu&whole=1&id=$INFO[Container(%d).ListItem.Property(id)]' % id)), use('L_Scroll', time='250'),
-		                E('itemlayout', item(), width=1400, height=128), E('focusedlayout', use_if(LITE, 'L_RowLit', left=4, top=4, of=id, **light), item(), width=1400, height=128),
+		                E('itemlayout', item(), width=1400, height=128), E('focusedlayout', use_if(LITE, 'L_RowLit', left=4, top=4, on='Control.HasFocus(%d)' % id, **light), item(), width=1400, height=128),
 		                E('content', '$VAR[%s]' % path, sortby='playlist'), id=id)]
 	beside['downloaded'].append(nothing(1455, 236, 472, '$LOCALIZE[31822]', 'true'))
 	beside['manage'] = [*[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],

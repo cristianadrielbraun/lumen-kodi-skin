@@ -4875,7 +4875,7 @@
 							<param name="texture" value="lumen/list_pill.png" />
 							<param name="colour" value="lumen_focus" />
 							<param name="border" value="32" />
-							<param name="of" value="1440" />
+							<param name="on" value="[Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]" />
 						</include>
 						<control type="image">
 							<left>0</left>
@@ -4883,7 +4883,7 @@
 							<width>372</width>
 							<height>80</height>
 							<texture border="32" colordiffuse="FF4A4A52">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(1440)</visible>
+							<visible>![Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
 						</control>
 						<control type="group">
 							<include content="L_InkUnder">
@@ -4934,7 +4934,7 @@
 							</control>
 						</control>
 						<control type="group">
-							<visible>!Control.HasFocus(1440)</visible>
+							<visible>![Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
 							<control type="image">
 								<left>28</left>
 								<top>24</top>
@@ -4984,7 +4984,7 @@
 								<param name="of" value="1440" />
 							</include>
 							<control type="group">
-								<visible>Control.HasFocus(1440)</visible>
+								<visible>[Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
 								<control type="image">
 									<left>28</left>
 									<top>24</top>
@@ -5090,6 +5090,14 @@
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.rev))</visible>
 						</item>
 					</content>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1440,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1440,home)</onunfocus>
 				</control>
 				<control type="list" id="1449">
 					<left>68</left>
@@ -5948,7 +5956,7 @@
 						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
 							<param name="left" value="4" />
 							<param name="top" value="4" />
-							<param name="of" value="1454" />
+							<param name="on" value="[Control.HasFocus(1454) | [!Control.IsVisible(1454) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1454))]]" />
 							<param name="w" value="1376" />
 							<param name="h" value="120" />
 							<param name="texture" value="lumen/panel.png" />
@@ -5961,6 +5969,14 @@
 						</include>
 					</focusedlayout>
 					<content sortby="playlist">$VAR[L_LibraryListRunning]</content>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1454,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1454,home)</onunfocus>
 				</control>
 			</control>
 			<control type="group">
@@ -6018,7 +6034,7 @@
 						<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
 							<param name="left" value="4" />
 							<param name="top" value="4" />
-							<param name="of" value="1455" />
+							<param name="on" value="[Control.HasFocus(1455) | [!Control.IsVisible(1455) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1455))]]" />
 							<param name="w" value="1376" />
 							<param name="h" value="120" />
 							<param name="texture" value="lumen/panel.png" />
@@ -6031,6 +6047,14 @@
 						</include>
 					</focusedlayout>
 					<content sortby="playlist">$VAR[L_LibraryListDone]</content>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1455,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1455,home)</onunfocus>
 				</control>
 				<control type="label">
 					<left>472</left>

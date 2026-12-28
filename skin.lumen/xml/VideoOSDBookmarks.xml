@@ -102,7 +102,7 @@
 							<param name="texture" value="lumen/card14.png" />
 							<param name="colour" value="lumen_focus" />
 							<param name="border" value="14" />
-							<param name="of" value="11" />
+							<param name="on" value="[Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.VideoOSDBookmarks.11))]]" />
 						</include>
 						<control type="image">
 							<left>0</left>
@@ -110,7 +110,7 @@
 							<width>760</width>
 							<height>132</height>
 							<texture border="14" colordiffuse="lumen_soft">lumen/card14.png</texture>
-							<visible>!Control.HasFocus(11)</visible>
+							<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.VideoOSDBookmarks.11))]]</visible>
 						</control>
 						<control type="image">
 							<left>12</left>
@@ -148,7 +148,7 @@
 							</control>
 						</control>
 						<control type="group">
-							<visible>!Control.HasFocus(11)</visible>
+							<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.VideoOSDBookmarks.11))]]</visible>
 							<control type="label">
 								<left>232</left>
 								<top>24</top>
@@ -177,7 +177,7 @@
 								<param name="of" value="11" />
 							</include>
 							<control type="group">
-								<visible>Control.HasFocus(11)</visible>
+								<visible>[Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.VideoOSDBookmarks.11))]]</visible>
 								<control type="label">
 									<left>232</left>
 									<top>24</top>
@@ -203,6 +203,14 @@
 							</control>
 						</control>
 					</focusedlayout>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.VideoOSDBookmarks.11,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.VideoOSDBookmarks.11,home)</onunfocus>
 				</control>
 				<include content="L_ScrollBar">
 					<param name="of" value="11" />

@@ -776,6 +776,11 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3100" /></include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="3100" /><param name="left" value="102" /><param name="top" value="289" /><param name="w" value="1086" /><param name="h" value="102" /><param name="at" value="Position" /><param name="by" value="0,110" /><param name="first" value="false" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="shown" value="Control.HasFocus(3100) + Integer.IsGreater(Container(3100).NumAllItems,0)" /></include>
 		<control type="list" id="3100">
+			<!-- for its rows under a dialog: build_dialogs.py had_focus() -->
+			<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+			<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+			<onfocus>SetProperty(lumen.on.script-lumen-sources.3100,1,home)</onfocus>
+			<onunfocus>ClearProperty(lumen.on.script-lumen-sources.3100,home)</onunfocus>
 			<left>110</left>
 			<top>290</top>
 			<width>1070</width>
@@ -811,13 +816,13 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<control type="group">
 						<include content="L_InkOver"><param name="of" value="3100" /></include>
 						<control type="group">
-							<visible>Control.HasFocus(3100)</visible>
-							<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="1070" /><param name="h" value="100" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="of" value="3100" /></include>
+							<visible>[Control.HasFocus(3100) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources.3100))]]</visible>
+							<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="0" /><param name="top" value="0" /><param name="w" value="1070" /><param name="h" value="100" /><param name="texture" value="lumen/card22.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="22" /><param name="on" value="[Control.HasFocus(3100) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources.3100))]]" /></include>
 							<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="17000000">lumen/card14.png</texture></control>
 							<include content="L_SrcRow"><param name="text" value="FF141416" /><param name="dim" value="8C141416" /><param name="lane" value="FF08080A" /><param name="chiptext" value="FFFFFFFF" /><param name="ring" value="59141416" /></include>
 						</control>
 						<control type="group">
-							<visible>!Control.HasFocus(3100)</visible>
+							<visible>![Control.HasFocus(3100) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources.3100))]]</visible>
 							<control type="image"><width>1070</width><height>100</height><texture border="22" colordiffuse="2EFFFFFF">lumen/card22.png</texture></control>
 							<control type="image"><left>14</left><top>14</top><width>112</width><height>72</height><texture border="14" colordiffuse="14FFFFFF">lumen/card14.png</texture></control>
 							<include content="L_SrcRow"><param name="text" value="FFFFFFFF" /><param name="dim" value="80FFFFFF" /><param name="lane" value="FFFFFFFF" /><param name="chiptext" value="FF141416" /><param name="ring" value="47FFFFFF" /></include>

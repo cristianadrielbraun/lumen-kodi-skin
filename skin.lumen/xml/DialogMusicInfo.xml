@@ -721,10 +721,10 @@
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="50" />
+						<param name="on" value="[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogMusicInfo.50))]]" />
 					</include>
 					<control type="group">
-						<visible>Control.HasFocus(50)</visible>
+						<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogMusicInfo.50))]]</visible>
 						<control type="label">
 							<left>24</left>
 							<top>4</top>
@@ -762,7 +762,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
+						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogMusicInfo.50))]]</visible>
 						<control type="label">
 							<left>24</left>
 							<top>4</top>
@@ -800,6 +800,14 @@
 						</control>
 					</control>
 				</focusedlayout>
+				<animation type="Focus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<animation type="Unfocus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<onfocus>SetProperty(lumen.on.DialogMusicInfo.50,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.DialogMusicInfo.50,home)</onunfocus>
 			</control>
 			<control type="label">
 				<left>1380</left>

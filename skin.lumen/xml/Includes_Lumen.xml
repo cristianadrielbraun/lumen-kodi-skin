@@ -2184,6 +2184,11 @@
 		<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /></include>
 		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)"><param name="of" value="1160" /><param name="left" value="64" /><param name="top" value="358" /><param name="w" value="652" /><param name="h" value="128" /><param name="at" value="Position" /><param name="by" value="0,140" /><param name="first" value="false" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="shown" value="Control.HasFocus(1160) + Integer.IsGreater(Container(1160).NumAllItems,0)" /></include>
 		<control type="list" id="1160">
+			<!-- for its rows under a dialog: build_dialogs.py had_focus() -->
+			<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+			<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+			<onfocus>SetProperty(lumen.on.Includes_Lumen.1160,1,home)</onfocus>
+			<onunfocus>ClearProperty(lumen.on.Includes_Lumen.1160,home)</onunfocus>
 			<left>60</left>
 			<top>352</top>
 			<width>660</width>
@@ -2205,7 +2210,7 @@
 					<width>652</width>
 					<height>128</height>
 					<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
-					<visible>!Control.HasFocus(1160) + String.IsEqual(ListItem.Property(group),Container(1160).ListItem.Property(group))</visible>
+					<visible>![Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]] + String.IsEqual(ListItem.Property(group),Container(1160).ListItem.Property(group))</visible>
 				</control>
 				<control type="image">
 					<left>24</left>
@@ -2236,14 +2241,14 @@
 				</control>
 			</itemlayout>
 			<focusedlayout width="660" height="140">
-				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="6" /><param name="w" value="652" /><param name="h" value="128" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="of" value="1160" /></include>  <!-- light grey, not full white -->
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="6" /><param name="w" value="652" /><param name="h" value="128" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="FFD4D4D8" /><param name="border" value="32" /><param name="on" value="[Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]" /></include>  <!-- light grey, not full white -->
 				<control type="image">
 					<left>4</left>
 					<top>6</top>
 					<width>652</width>
 					<height>128</height>
 					<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
-					<visible>!Control.HasFocus(1160)</visible>
+					<visible>![Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]</visible>
 				</control>
 				<control type="image">
 					<left>24</left>
@@ -2287,7 +2292,7 @@
 						<textcolor>E6FFFFFF</textcolor>
 						<focusedcolor>FF141418</focusedcolor>
 						<label>$INFO[ListItem.Label]</label>
-							<visible>!Control.HasFocus(1160)</visible>
+							<visible>![Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]</visible>
 					</control>
 					<control type="label">
 						<left>164</left>
@@ -2298,7 +2303,7 @@
 						<textcolor>FF141418</textcolor>
 						<focusedcolor>FF141418</focusedcolor>
 						<label>$INFO[ListItem.Label]</label>
-							<visible>Control.HasFocus(1160)</visible>
+							<visible>[Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -2308,7 +2313,7 @@
 						<font>L_Small</font>
 						<textcolor>99FFFFFF</textcolor>
 						<label>$INFO[ListItem.Property(label2)]</label>
-						<visible>!Control.HasFocus(1160)</visible>
+						<visible>![Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]</visible>
 					</control>
 					<control type="label">
 						<left>112</left>
@@ -2318,7 +2323,7 @@
 						<font>L_Small</font>
 						<textcolor>B3141418</textcolor>
 						<label>$INFO[ListItem.Property(label2)]</label>
-						<visible>Control.HasFocus(1160)</visible>
+						<visible>[Control.HasFocus(1160) | [!Control.IsVisible(1160) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_Lumen.1160))]]</visible>
 					</control>
 				</control>
 			</focusedlayout>
@@ -2345,7 +2350,7 @@
 				<include content="L_DlPageItem" />
 			</itemlayout>
 			<focusedlayout width="1140" height="128">
-				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="4" /><param name="w" value="1132" /><param name="h" value="120" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="of" value="1162" /></include>
+				<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)"><param name="left" value="4" /><param name="top" value="4" /><param name="w" value="1132" /><param name="h" value="120" /><param name="texture" value="lumen/panel.png" /><param name="colour" value="26FFFFFF" /><param name="border" value="32" /><param name="on" value="Control.HasFocus(1162)" /></include>
 				<include content="L_DlPageItem" />
 			</focusedlayout>
 		</control>

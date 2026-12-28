@@ -574,7 +574,7 @@
 						<param name="texture" value="lumen/list_pill.png" />
 						<param name="colour" value="lumen_focus" />
 						<param name="border" value="32" />
-						<param name="of" value="50" />
+						<param name="on" value="[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRSearch.50))]]" />
 					</include>
 					<control type="image">
 						<left>0</left>
@@ -582,7 +582,7 @@
 						<width>1240</width>
 						<height>76</height>
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-						<visible>!Control.HasFocus(50)</visible>
+						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRSearch.50))]]</visible>
 					</control>
 					<control type="group">
 						<include content="L_InkUnder">
@@ -630,7 +630,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<visible>!Control.HasFocus(50)</visible>
+						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRSearch.50))]]</visible>
 						<control type="image">
 							<left>28</left>
 							<top>12</top>
@@ -677,7 +677,7 @@
 							<param name="of" value="50" />
 						</include>
 						<control type="group">
-							<visible>Control.HasFocus(50)</visible>
+							<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRSearch.50))]]</visible>
 							<control type="image">
 								<left>28</left>
 								<top>12</top>
@@ -746,6 +746,14 @@
 					<param name="later" value="$EXP[L_TVLater_search]" />
 					<param name="earlier" value="$EXP[L_TVEarlier_search]" />
 				</include>
+				<animation type="Focus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<animation type="Unfocus" reversible="false">
+					<effect type="fade" start="100" end="100" time="0" />
+				</animation>
+				<onfocus>SetProperty(lumen.on.MyPVRSearch.50,1,home)</onfocus>
+				<onunfocus>ClearProperty(lumen.on.MyPVRSearch.50,home)</onunfocus>
 			</control>
 			<control type="group">
 				<include content="L_FolderRows" condition="!Skin.HasSetting(lumen_lite)">

@@ -56,7 +56,7 @@ def row_layout(tag, focused):
 	x = ['\t\t\t\t<%s height="%d" width="%d">' % (tag, ROW_H + ROW_GAP, w)]
 	looks = [('FFFFFFFF', '!Control.HasFocus($PARAM[list])' if focused else '')]
 	if focused:
-		x += use_if(LITE, 'L_RowLit', left=0, top=0, w=w, h=ROW_H, texture=LIGHT[0], colour=LIGHT[1], border=LIGHT[2], of='$PARAM[list]').lines(5)
+		x += use_if(LITE, 'L_RowLit', left=0, top=0, w=w, h=ROW_H, texture=LIGHT[0], colour=LIGHT[1], border=LIGHT[2], on='Control.HasFocus($PARAM[list])').lines(5)
 		looks.append(('FF141416', 'Control.HasFocus($PARAM[list])'))
 		x.append('\t\t\t\t\t<control type="image"><width>%d</width><height>%d</height>'
 		         '<texture border="22" colordiffuse="1FFFFFFF">lumen/card22.png</texture>'

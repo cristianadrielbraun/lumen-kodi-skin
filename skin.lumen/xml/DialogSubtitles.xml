@@ -73,7 +73,7 @@
 								<width>288</width>
 								<height>64</height>
 								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-								<visible>Control.HasFocus(150)</visible>
+								<visible>[Control.HasFocus(150) | [!Control.IsVisible(150) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.150))]]</visible>
 							</control>
 							<control type="image">
 								<left>0</left>
@@ -81,7 +81,7 @@
 								<width>288</width>
 								<height>64</height>
 								<texture border="32" colordiffuse="FF55555C">lumen/pill.png</texture>
-								<visible>!Control.HasFocus(150)</visible>
+								<visible>![Control.HasFocus(150) | [!Control.IsVisible(150) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.150))]]</visible>
 							</control>
 							<control type="label">
 								<left>20</left>
@@ -94,7 +94,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
-								<visible>Control.HasFocus(150)</visible>
+								<visible>[Control.HasFocus(150) | [!Control.IsVisible(150) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.150))]]</visible>
 							</control>
 							<control type="label">
 								<left>20</left>
@@ -107,9 +107,17 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
-								<visible>!Control.HasFocus(150)</visible>
+								<visible>![Control.HasFocus(150) | [!Control.IsVisible(150) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.150))]]</visible>
 							</control>
 						</focusedlayout>
+						<animation type="Focus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<animation type="Unfocus" reversible="false">
+							<effect type="fade" start="100" end="100" time="0" />
+						</animation>
+						<onfocus>SetProperty(lumen.on.DialogSubtitles.150,1,home)</onfocus>
+						<onunfocus>ClearProperty(lumen.on.DialogSubtitles.150,home)</onunfocus>
 					</control>
 					<control type="button" id="160">
 						<!-- its light -->
@@ -369,7 +377,7 @@
 							<param name="texture" value="lumen/list_pill.png" />
 							<param name="colour" value="lumen_focus" />
 							<param name="border" value="32" />
-							<param name="of" value="120" />
+							<param name="on" value="[Control.HasFocus(120) | [!Control.IsVisible(120) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.120))]]" />
 						</include>
 						<control type="image">
 							<left>0</left>
@@ -377,7 +385,7 @@
 							<width>760</width>
 							<height>100</height>
 							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(120)</visible>
+							<visible>![Control.HasFocus(120) | [!Control.IsVisible(120) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.120))]]</visible>
 						</control>
 						<control type="group">
 							<include content="L_InkUnder">
@@ -459,7 +467,7 @@
 							</control>
 						</control>
 						<control type="group">
-							<visible>!Control.HasFocus(120)</visible>
+							<visible>![Control.HasFocus(120) | [!Control.IsVisible(120) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.120))]]</visible>
 							<control type="label">
 								<left>28</left>
 								<top>8</top>
@@ -540,7 +548,7 @@
 								<param name="of" value="120" />
 							</include>
 							<control type="group">
-								<visible>Control.HasFocus(120)</visible>
+								<visible>[Control.HasFocus(120) | [!Control.IsVisible(120) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogSubtitles.120))]]</visible>
 								<control type="label">
 									<left>28</left>
 									<top>8</top>
@@ -618,6 +626,14 @@
 							</control>
 						</control>
 					</focusedlayout>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.DialogSubtitles.120,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.DialogSubtitles.120,home)</onunfocus>
 				</control>
 				<!-- while it searches or fetches one: Kodi says so in 140, with these words; under the line about the subtitles the video has -->
 			</control>

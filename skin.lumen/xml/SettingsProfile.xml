@@ -292,7 +292,7 @@
 			</itemlayout>
 			<focusedlayout width="304" height="372">
 				<control type="group">
-					<visible>Control.HasFocus(2)</visible>
+					<visible>[Control.HasFocus(2) | [!Control.IsVisible(2) + !String.IsEmpty(Window(Home).Property(lumen.on.SettingsProfile.2))]]</visible>
 					<control type="group">
 						<include content="L_CardGlide">
 							<param name="zoom" value="103" />
@@ -434,7 +434,7 @@
 					</control>
 				</control>
 				<control type="group">
-					<visible>!Control.HasFocus(2)</visible>
+					<visible>![Control.HasFocus(2) | [!Control.IsVisible(2) + !String.IsEmpty(Window(Home).Property(lumen.on.SettingsProfile.2))]]</visible>
 					<control type="group">
 						<left>20</left>
 						<top>20</top>
@@ -513,6 +513,14 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+			<animation type="Focus" reversible="false">
+				<effect type="fade" start="100" end="100" time="0" />
+			</animation>
+			<animation type="Unfocus" reversible="false">
+				<effect type="fade" start="100" end="100" time="0" />
+			</animation>
+			<onfocus>SetProperty(lumen.on.SettingsProfile.2,1,home)</onfocus>
+			<onunfocus>ClearProperty(lumen.on.SettingsProfile.2,home)</onunfocus>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">

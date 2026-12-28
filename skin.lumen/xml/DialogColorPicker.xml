@@ -123,7 +123,7 @@
 							<param name="texture" value="lumen/ring_swatch.png" />
 							<param name="colour" value="lumen_focus" />
 							<param name="border" value="0" />
-							<param name="of" value="6" />
+							<param name="on" value="[Control.HasFocus(6) | [!Control.IsVisible(6) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogColorPicker.6))]]" />
 						</include>
 						<control type="image">
 							<left>12</left>
@@ -133,6 +133,14 @@
 							<texture colordiffuse="$INFO[ListItem.Label2]">lumen/swatch.png</texture>
 						</control>
 					</focusedlayout>
+					<animation type="Focus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<animation type="Unfocus" reversible="false">
+						<effect type="fade" start="100" end="100" time="0" />
+					</animation>
+					<onfocus>SetProperty(lumen.on.DialogColorPicker.6,1,home)</onfocus>
+					<onunfocus>ClearProperty(lumen.on.DialogColorPicker.6,home)</onunfocus>
 				</control>
 				<include content="L_ScrollBar">
 					<param name="of" value="6" />
