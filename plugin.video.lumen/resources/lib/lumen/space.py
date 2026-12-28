@@ -5,7 +5,7 @@
   make_room()  for the automatic downloads (follow.py): only with Delete watched downloads set to When space is needed, only what you
                watched, the longest ago first, and only as much as the new one needs.
 
-Only Lumen's downloads: the files of your own library are never touched.
+Only Lumen's downloads: the files of your own library are never touched, nor what is on its way there (keep.py).
 """
 import os
 import shutil
@@ -14,7 +14,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import downloads
+from lumen import downloads, keep
 from lumen.lang import t
 
 NEEDED = 'space'  # downloads.AUTODELETE: when space is needed
@@ -53,7 +53,8 @@ def spare(jobs=None):
 	"""The downloads that may go when space is needed: watched ones, the longest ago first; none unless that is set."""
 	if not by_itself():
 		return []
-	done = [j for j in (downloads.index() if jobs is None else jobs).values() if j['status'] == 'done']
+	kept = keep.waiting()
+	done = [j for j in (downloads.index() if jobs is None else jobs).values() if j['status'] == 'done' and j['id'] not in kept]
 	seen, playing = downloads.watched(done), _playing()
 	return sorted((j for j in done if seen.get(j['id']) and downloads.local_path(j) != playing), key=lambda j: seen[j['id']])
 
@@ -131,7 +132,8 @@ def _also(job):
 def _groups(jobs):
 	"""[(jobs, title, about them, whether they are watched)]: a season's episodes together, by what they are to you; in the order they would be missed least."""
 	from lumen import library
-	done = [j for j in jobs if j['status'] == 'done']
+	kept = keep.waiting()
+	done = [j for j in jobs if j['status'] == 'done' and j['id'] not in kept]
 	seen, own = downloads.watched(done), library.have()
 	kinds = {}
 	for j in done:

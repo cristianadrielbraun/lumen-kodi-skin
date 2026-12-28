@@ -215,8 +215,9 @@ def delete_watched_after(playing):
 	days = config.skin_num(AUTODELETE, 0)
 	if days <= 0 or playing:
 		return 0
-	seen, now = watched(), time.time()
-	old = [j for j in status().get('jobs', []) if j.get('status') == 'done' and seen.get(j['id']) and now - seen[j['id']] > days * 86400]
+	from lumen import keep
+	seen, now, kept = watched(), time.time(), keep.waiting()
+	old = [j for j in status().get('jobs', []) if j.get('status') == 'done' and j['id'] not in kept and seen.get(j['id']) and now - seen[j['id']] > days * 86400]
 	for j in old:
 		send('delete', id=j['id'])
 		xbmc.log('[lumen] download deleted, watched %d days ago: %s' % ((now - seen[j['id']]) // 86400, j['id']), xbmc.LOGINFO)
@@ -552,8 +553,11 @@ def cancel(params):
 		return
 	dialog = xbmcgui.Dialog()
 	if job['status'] == 'done':
+		from lumen import keep
 		if not dialog.yesno(t('Delete download'), t('%s[CR]Delete it from the disk (%s)?') % (job['title'], gb(int(job.get('size') or 0))),
 		                    nolabel=t('Keep'), yeslabel=t('Delete')):
+			return
+		if not keep.stop(job['id']):  # it was on its way to your library, and is there by now
 			return
 		send('delete', id=job['id'])
 		dialog.notification('Lumen', t('Deleted'), xbmcgui.NOTIFICATION_INFO, 2000, False)
@@ -919,6 +923,9 @@ def item_label(job, hold=None, seen=False):
 	if status_ == 'done':
 		from lumen import subs
 		e = subs.entry(job['id'])
+		from lumen import keep
+		if job['id'] in keep.waiting():
+			return t('Moving to your library') + '  ·  ' + gb(size)
 		text = (t('Watched  ·  %s') if seen else t('Downloaded  ·  %s')) % gb(size)
 		return text + ('  ·  ' + subs.label(e) if e else '')
 	if status_ == 'failed':
@@ -1050,7 +1057,7 @@ def item_menu(params):
 	job = index().get(params.get('id'))
 	if not job:
 		return
-	from lumen import subs
+	from lumen import keep, subs
 	options = []  # (label, action, reload the page afterwards)
 	if job['status'] == 'done':
 		options.append((t('Play'), lambda: play({'id': job['id']}), False))
@@ -1058,6 +1065,10 @@ def item_menu(params):
 		e = subs.entry(job['id'])
 		if e and e['state'] in ('partial', 'none'):
 			options.append((t('Find more subtitles'), lambda: (subs.retry({'id': job['id']}), _after()), False))
+		if job['id'] in keep.waiting():
+			options.append((t('Leave it in the downloads'), lambda: (keep.stop(job['id']), _after()), False))
+		elif enabled():
+			options.append((t('Keep in library'), lambda: keep.ask([job]) and _after(), False))
 		options.append((t('Delete download'), lambda: cancel({'id': job['id']}), True))
 	elif job['status'] in RUNNING:
 		options.append((t('Stop and discard'), lambda: cancel({'id': job['id']}), True))
@@ -1091,7 +1102,9 @@ def group_menu(params):
 	title = t('%s  ·  Season %d') % (jobs[0]['title'], int(jobs[0]['season'])) if tv else t('Movies')
 	waiting = [j for j in jobs if j['status'] in ('queued', 'failed')]
 	active = [j for j in jobs if j['status'] in ACTIVE]
-	done = [j for j in jobs if j['status'] == 'done']
+	from lumen import keep
+	kept = keep.waiting()  # on their way to your library: they aren't to be deleted
+	done = [j for j in jobs if j['status'] == 'done' and j['id'] not in kept]
 	dialog = xbmcgui.Dialog()
 	options = []
 	if waiting:
@@ -1115,6 +1128,8 @@ def group_menu(params):
 				send('cancel', id=j['id'])
 			_after()
 		options.append((t('Remove the %d failed') % len(failed), clear))
+	if done and enabled():
+		options.append((t('Keep the %d downloaded in your library') % len(done), lambda: keep.ask(done) and _after()))
 	seen = watched(done)
 	old = [j for j in done if j['id'] in seen]
 	if old:

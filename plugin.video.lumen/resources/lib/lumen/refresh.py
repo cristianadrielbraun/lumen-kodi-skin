@@ -49,9 +49,9 @@ def downloads_signature():
 			jobs = json.load(f).get('jobs', [])
 	except (OSError, ValueError):
 		return 0
-	from lumen import subs
-	es = subs.with_subtitles()
-	return zlib.crc32(','.join(sorted('%s=%s%s' % (j.get('id'), j.get('status'), '+' + es[j['id']] if j.get('id') in es else '')
+	from lumen import keep, subs
+	es, kept = subs.with_subtitles(), keep.waiting()
+	return zlib.crc32(','.join(sorted('%s=%s%s%s' % (j.get('id'), j.get('status'), '+' + es[j['id']] if j.get('id') in es else '', '>' if j.get('id') in kept else '')
 	                                  for j in jobs)).encode()) % 100000
 
 

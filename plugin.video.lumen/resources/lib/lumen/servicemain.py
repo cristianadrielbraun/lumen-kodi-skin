@@ -627,6 +627,11 @@ class Service(xbmc.Monitor):
 				except Exception as e:
 					refresh.log('automatic downloads: %s' % e, xbmc.LOGWARNING)
 				try:
+					from lumen import keep
+					keep.tick(self.pause)
+				except Exception as e:
+					refresh.log('downloads to keep: %s' % e, xbmc.LOGWARNING)
+				try:
 					from lumen import subs
 					subs.service_tick(self.player.isPlaying())
 				except Exception as e:
@@ -666,6 +671,9 @@ class Service(xbmc.Monitor):
 			self.folders.told(method)
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
+		elif sender == 'plugin.video.lumen' and method.endswith('.keep'):
+			from lumen import keep
+			keep.tick(self.pause)
 		elif sender == 'plugin.video.lumen' and method.endswith('.left'):
 			self.player.left()
 		elif sender == 'plugin.video.lumen' and method.endswith('start_picture'):
