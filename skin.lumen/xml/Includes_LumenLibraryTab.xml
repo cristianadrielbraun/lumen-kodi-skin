@@ -761,6 +761,50 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library)">$VAR[L_Call]action=mine_continue&amp;v=$INFO[Window(Home).Property(lumen.over.go)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1501).ListItem.Property(rev))">$VAR[L_Call]action=mine_continue&amp;v=$INFO[Window(Home).Property(lumen.over.go)]</value>
 	</variable>
+	<expression name="L_OverRingX0">[ControlGroup(1500).HasFocus(1502)] + !String.IsEmpty(Window(Home).Property(lumen.over.go))</expression>
+	<expression name="L_OverRingX1">!!String.IsEmpty(Window(Home).Property(lumen.over.go)) + ![ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)]</expression>
+	<expression name="L_OverRingX2">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]</expression>
+	<expression name="L_OverRingX3">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]</expression>
+	<expression name="L_OverRingX4">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]</expression>
+	<expression name="L_OverRingX5">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
+	<expression name="L_OverRingX6">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
+	<expression name="L_OverRingX7">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
+	<expression name="L_OverRingX8">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX9">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX10">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX11">[ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX12">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingX13">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
+	<expression name="L_OverRingX14">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
+	<expression name="L_OverRingX15">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX16">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX17">[ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX18">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX19">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX20">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingY0">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),1) | String.IsEqual(Window(Home).Property(lumen.over.n),2) | String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4)]</expression>
+	<expression name="L_OverRingY1">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingY2">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<include name="L_OverOpens">
+		<animation type="Conditional" condition="Control.HasFocus($PARAM[id])">
+			<effect type="slide" start="0,0" end="$PARAM[by],0" time="$PARAM[time]" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_OverGrows">
+		<animation type="Conditional" condition="Control.HasFocus($PARAM[id])">
+			<effect type="zoom" start="100" end="106" time="240" center="auto" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_OverRingStill">
+		<control type="image">
+			<left>-10</left>
+			<top>-10</top>
+			<width>$PARAM[w]</width>
+			<height>$PARAM[h]</height>
+			<texture border="48">lumen/ring_landscape_tile.png</texture>
+			<visible>Control.HasFocus($PARAM[id])</visible>
+		</control>
+	</include>
 	<include name="L_OverTile">
 		<control type="image">
 			<left>0</left>
@@ -784,32 +828,77 @@
 			<top>$PARAM[py]</top>
 			<width>$PARAM[w]</width>
 			<height>150</height>
-			<control type="image">
-				<right>112</right>
-				<top>0</top>
-				<width>100</width>
-				<height>150</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p3)]</texture>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p3))</visible>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o3]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o3]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<right>80</right>
+					<top>0</top>
+					<width>100</width>
+					<height>150</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p3)]</texture>
+					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="id" value="$PARAM[id]" />
+					</include>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p3))</visible>
+				</control>
 			</control>
-			<control type="image">
-				<right>66</right>
-				<top>0</top>
-				<width>100</width>
-				<height>150</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p2)]</texture>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p2))</visible>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o2]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o2]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<right>50</right>
+					<top>0</top>
+					<width>100</width>
+					<height>150</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p2)]</texture>
+					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="id" value="$PARAM[id]" />
+					</include>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p2))</visible>
+				</control>
 			</control>
-			<control type="image">
-				<right>20</right>
-				<top>0</top>
-				<width>100</width>
-				<height>150</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p1)]</texture>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p1))</visible>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o1]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[o1]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<right>20</right>
+					<top>0</top>
+					<width>100</width>
+					<height>150</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p1)]</texture>
+					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="id" value="$PARAM[id]" />
+					</include>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p1))</visible>
+				</control>
 			</control>
 		</control>
 		<control type="image">
@@ -945,15 +1034,1554 @@
 				<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),space)</visible>
 			</control>
 		</control>
-		<control type="image">
-			<left>-10</left>
-			<top>-10</top>
-			<width>$PARAM[rw]</width>
-			<height>$PARAM[rh]</height>
-			<texture border="48">lumen/ring_landscape_tile.png</texture>
-			<visible>Control.HasFocus($PARAM[id])</visible>
-			<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-			<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+		<include content="L_OverRingStill" condition="Skin.HasSetting(lumen_lite)">
+			<param name="id" value="$PARAM[id]" />
+			<param name="w" value="$PARAM[rw]" />
+			<param name="h" value="$PARAM[rh]" />
+		</include>
+	</include>
+	<include name="L_OverRing">
+		<control type="group">
+			<left>30</left>
+			<top>140</top>
+			<width>920</width>
+			<height>450</height>
+			<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="[!ControlGroup(1500).HasFocus] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<animation effect="fade" start="0" end="100" time="120" tween="cubic" easing="out" reversible="false" condition="[![!ControlGroup(1500).HasFocus]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[!ControlGroup(1500).HasFocus] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="[![!ControlGroup(1500).HasFocus]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<control type="group">
+				<left>0</left>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX0]" />
+					<param name="by" value="924,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX4]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX6]" />
+					<param name="by" value="621,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX7]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX9]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX10]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX11]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX14]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX16]" />
+					<param name="by" value="621,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX18]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX19]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX20]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<control type="group">
+					<top>0</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>402</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,284" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>48</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>160</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,369" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,342" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>273</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,284" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<left>872</left>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX0]" />
+					<param name="by" value="940,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX1]" />
+					<param name="by" value="940,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX2]" />
+					<param name="by" value="940,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX3]" />
+					<param name="by" value="8,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX4]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX5]" />
+					<param name="by" value="-303,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX6]" />
+					<param name="by" value="621,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX7]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX8]" />
+					<param name="by" value="-458,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX9]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX10]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX11]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX12]" />
+					<param name="by" value="1398,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX13]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX14]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX15]" />
+					<param name="by" value="155,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX16]" />
+					<param name="by" value="621,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX18]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX19]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX20]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<control type="group">
+					<top>0</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>402</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,284" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>48</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,454" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>43</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>160</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,369" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,342" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>43</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<top>273</top>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY0]" />
+						<param name="by" value="0,284" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY1]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>43</left>
+						<top>0</top>
+						<width>5</width>
+						<height>129</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<top>0</top>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY0]" />
+					<param name="by" value="0,454" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY1]" />
+					<param name="by" value="0,454" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY2]" />
+					<param name="by" value="0,229" />
+					<param name="time" value="180" />
+				</include>
+				<control type="group">
+					<left>48</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="924,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>162</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="928,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="235,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="235,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="2,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-76,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-114,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="39,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>277</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="470,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="470,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="4,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-152,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-229,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="699,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="233,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="78,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>392</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="936,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="705,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="705,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="6,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-227,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-344,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="1048,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>506</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="8,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-303,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-458,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="1398,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="155,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<top>445</top>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY0]" />
+					<param name="by" value="0,284" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY1]" />
+					<param name="by" value="0,229" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY2]" />
+					<param name="by" value="0,229" />
+					<param name="time" value="180" />
+				</include>
+				<control type="group">
+					<left>48</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="924,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>162</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="928,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="235,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="235,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="2,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-76,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-114,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="39,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>277</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="470,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="470,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="4,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-152,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-229,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="699,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="233,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="78,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>392</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="936,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="705,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="705,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="6,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-227,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-344,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="1048,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>506</left>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX0]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX1]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX2]" />
+						<param name="by" value="940,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX3]" />
+						<param name="by" value="8,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX4]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX5]" />
+						<param name="by" value="-303,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX6]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX7]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX8]" />
+						<param name="by" value="-458,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX9]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX10]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX11]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX12]" />
+						<param name="by" value="1398,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX13]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX14]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="155,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="621,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX19]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>366</width>
+						<height>5</height>
+						<texture>lumen/white.png</texture>
+					</control>
+				</control>
+			</control>
 		</control>
 	</include>
 	<include name="L_LibraryOverview">
@@ -1397,16 +3025,11 @@
 					<width>900</width>
 					<height>430</height>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.go))</visible>
-					<control type="image">
-						<left>-10</left>
-						<top>-10</top>
-						<width>920</width>
-						<height>450</height>
-						<texture border="48">lumen/ring_landscape_tile.png</texture>
-						<visible>Control.HasFocus(1501)</visible>
-						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
-					</control>
+					<include content="L_OverRingStill" condition="Skin.HasSetting(lumen_lite)">
+						<param name="id" value="1501" />
+						<param name="w" value="920" />
+						<param name="h" value="450" />
+					</include>
 				</control>
 				<control type="group">
 					<left>964</left>
@@ -1442,48 +3065,91 @@
 						<aligny>center</aligny>
 						<label>$LOCALIZE[31278]</label>
 					</control>
-					<control type="image">
-						<left>28</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.1)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-318" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-318" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>346</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.4)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>246</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.2)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-212" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-212" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>458</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.3)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>464</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.3)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-106" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-106" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>570</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.2)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>682</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.4)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="0" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="0" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>682</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.1)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>-10</left>
-						<top>-10</top>
-						<width>936</width>
-						<height>450</height>
-						<texture border="48">lumen/ring_landscape_tile.png</texture>
-						<visible>Control.HasFocus(1502)</visible>
-						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
-					</control>
+					<include content="L_OverRingStill" condition="Skin.HasSetting(lumen_lite)">
+						<param name="id" value="1502" />
+						<param name="w" value="936" />
+						<param name="h" value="450" />
+					</include>
 				</control>
 				<control type="group">
 					<left>40</left>
@@ -1519,80 +3185,171 @@
 						<aligny>center</aligny>
 						<label>$LOCALIZE[31278]</label>
 					</control>
-					<control type="image">
-						<left>28</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.1)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-742" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-742" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>822</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.8)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>246</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.2)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-636" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-636" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>934</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.7)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>464</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.3)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-530" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-530" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1046</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.6)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>682</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.4)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-424" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-424" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1158</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.5)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>900</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.5)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-318" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-318" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1270</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.4)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>1118</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.6)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-212" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-212" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1382</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.3)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>1336</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.7)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-106" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="-106" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1494</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.2)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>1554</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.8)]</texture>
+					<control type="group">
+						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="0" />
+							<param name="time" value="240" />
+						</include>
+						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+							<param name="id" value="1502" />
+							<param name="by" value="0" />
+							<param name="time" value="1" />
+						</include>
+						<control type="image">
+							<left>1606</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.1)]</texture>
+						</control>
 					</control>
-					<control type="image">
-						<left>-10</left>
-						<top>-10</top>
-						<width>1860</width>
-						<height>450</height>
-						<texture border="48">lumen/ring_landscape_tile.png</texture>
-						<visible>Control.HasFocus(1502)</visible>
-						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
-					</control>
+					<include content="L_OverRingStill" condition="Skin.HasSetting(lumen_lite)">
+						<param name="id" value="1502" />
+						<param name="w" value="1860" />
+						<param name="h" value="450" />
+					</include>
 				</control>
 				<control type="group">
 					<left>40</left>
@@ -1610,6 +3367,9 @@
 						<param name="bw" value="1784" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1628,6 +3388,9 @@
 						<param name="bw" value="852" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1646,6 +3409,9 @@
 						<param name="bw" value="852" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1664,6 +3430,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1682,6 +3451,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1700,6 +3472,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1718,6 +3493,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1736,6 +3514,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1754,6 +3535,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1772,6 +3556,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="55" />
 						<param name="big" value="88" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1790,6 +3577,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1808,6 +3598,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1826,6 +3619,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1844,6 +3640,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1862,6 +3661,9 @@
 						<param name="bw" value="1784" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1880,6 +3682,9 @@
 						<param name="bw" value="852" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1898,6 +3703,9 @@
 						<param name="bw" value="852" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1916,6 +3724,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1934,6 +3745,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1952,6 +3766,9 @@
 						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
 					</include>
 				</control>
 				<control type="group">
@@ -1970,6 +3787,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -1988,6 +3808,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -2006,6 +3829,9 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
 				<control type="group">
@@ -2024,8 +3850,12 @@
 						<param name="bw" value="386" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
 					</include>
 				</control>
+				<include content="L_OverRing" condition="!Skin.HasSetting(lumen_lite)" />
 				<defaultcontrol>1501</defaultcontrol>
 			</control>
 		</control>

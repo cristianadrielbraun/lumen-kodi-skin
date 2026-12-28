@@ -28,7 +28,7 @@ import itertools
 import os
 import re
 
-from build_dialogs import E, LITE, Comment, box, control, image, include, label, nav, pill, pill_button, row_light, use, use_if, vis, write
+from build_dialogs import E, LITE, Comment, anim, box, control, effect, image, include, label, nav, pill, pill_button, row_light, use, use_if, vis, write
 
 VIEW = 'String.IsEqual(Skin.String(lumen_library_view),%s)'
 COLUMNS, DETAILS, DETAILS_SIDE = VIEW % 'columns', VIEW % 'details', VIEW % 'details_side'
@@ -580,13 +580,100 @@ def over_vars():
 	        titles_path('L_OverGo', TOP_ONE, PAGE, call('mine_continue', v='$INFO[%s]' % (PROP % 'lumen.over.go')))]
 
 
+RING, RING_LINE, RING_CORNER, RING_OUT, RING_TIME = 1500, 5, 48, 10, 180  # whose tiles; how thick, its corners, how far around a tile, ms
+ON_TILE = lambda *ids: '[%s]' % ' | '.join('ControlGroup(%d).HasFocus(%d)' % (RING, id) for id in ids)  # also said of the last one that had the focus
+
+
+def ring_ways():
+	"""Where the ring goes from the first tile, by its edges: ([(when, left edge, right edge)], [(when, top, bottom)]), which add up. A step for each column and line, that holds
+	from there on, as the other rings' (L_GlideSteps): keys that come fast go on in the same direction."""
+	across, down = {}, {}
+	def way(where, ids, n, by):
+		if any(by):
+			where.setdefault((tuple(ids), by), []).append(n)
+	buttons = [SLOT + k for k in range(SLOTS_)]
+	for n in range(1, SLOTS_ + 1):
+		places = tile_places(n)
+		rows = [row for row in (places[:4], places[4:]) if row]
+		way(down, buttons, n, (rows[0][0][1] - FIRST_Y, rows[0][0][1] + rows[0][0][3] - FIRST_Y - FIRST_H))
+		way(across, buttons, n, (0, rows[0][0][2] - CONTINUE_W))
+		if len(rows) > 1:
+			way(down, buttons[4:], n, (rows[1][0][1] - rows[0][0][1],) * 2)
+			way(across, buttons[4:], n, (0, rows[1][0][2] - rows[0][0][2]))
+		steps = [[(b[0] - a[0], b[0] + b[2] - a[0] - a[2]) for a, b in zip(row, row[1:])] for row in rows]
+		for r, row in enumerate(steps):
+			for c, by in enumerate(row):
+				both = len(rows) > 1 and steps[0] == steps[1]
+				if not (both and r):
+					way(across, buttons[r * 4 + c + 1:r * 4 + 4] + (buttons[c + 5:] if both else []), n, by)
+	when = lambda some: '[%s]' % ' | '.join('String.IsEqual(%s,%d)' % (TILE_N, n) for n in some)
+	said = lambda where: [('%s + %s' % (ON_TILE(*ids), when(some)), *by) for (ids, by), some in where.items()]
+	return ([('%s + %s' % (ON_TILE(NEW_ONE), GO), 964 - 40, 940), ('!%s + !%s' % (GO, ON_TILE(*buttons)), 0, 940), *said(across)], said(down))
+
+
+def ring_vars():
+	across, down = ring_ways()
+	return [E('expression', way[0], name='L_OverRing%s%d' % (name, k)) for name, ways in (('X', across), ('Y', down)) for k, way in enumerate(ways)]
+
+
+def tiles_ring():
+	"""The ring of the Overview: one for all tiles, that glides from one to the next and gets its size on the way. Each piece only slides, for its corners to stay round and its
+	lines as thick: a line is so many that they reach from corner to corner of the widest tile, and lie over each other in a narrow one. In Lite each tile has its own (tile_look)."""
+	across, down = ring_ways()
+	x, y, w, h = 40 - RING_OUT, FIRST_Y - RING_OUT, CONTINUE_W + 2 * RING_OUT, FIRST_H + 2 * RING_OUT
+	def moved(name, ways, at):
+		"""The steps of a piece that is so far between the first edge and the second one, 0 to 1."""
+		out = []
+		for k, (_, first, second) in enumerate(ways):
+			by = round(first + at * (second - first))
+			if by:
+				out.append(use('L_GlideStep', at='$EXP[L_OverRing%s%d]' % (name, k), by='%d,0' % by if name == 'X' else '0,%d' % by, time=str(RING_TIME)))
+		return out
+	every = [place for n in range(1, SLOTS_ + 1) for place in tile_places(n)] + [(0, 0, CONTINUE_W, FIRST_H), (0, 0, 1840, FIRST_H)]
+	inner = lambda size: size + 2 * RING_OUT - 2 * RING_CORNER
+	def parts(sizes):
+		"""(how long a piece of a line is, how many there are)."""
+		long = inner(min(sizes))
+		return long, max(2, -(-inner(max(sizes)) // (long - 2)))
+	(wide, many), (high, several) = parts([p[2] for p in every]), parts([p[3] for p in every])
+	line = lambda *place: image(*place, 'lumen/white.png')
+	def corner(right, low):
+		return control('image', *box(0, 0, RING_CORNER, RING_CORNER), E('texture', 'lumen/ring_tile_corner.png', **({'flipx': 'true'} if right else {}), **({'flipy': 'true'} if low else {})))
+	def upright(right, *pieces):
+		"""What moves with the left or right side: pieces of (y in the ring, 0 to 1 between its top and bottom, control)."""
+		return control('group', E('left', w - RING_CORNER if right else 0), *moved('X', across, int(right)), *[control('group', E('top', top), *moved('Y', down, at), piece) for top, at, piece in pieces])
+	sides = [upright(right, (0, 0, corner(right, False)), (h - RING_CORNER, 1, corner(right, True)),
+	                 *[(RING_CORNER + round(k / (several - 1) * (inner(FIRST_H) - high)), k / (several - 1), line(RING_CORNER - RING_LINE if right else 0, 0, RING_LINE, high)) for k in range(several)])
+	         for right in (False, True)]
+	lines_ = [control('group', E('top', top), *moved('Y', down, at), *[control('group', E('left', RING_CORNER + round(k / (many - 1) * (inner(CONTINUE_W) - wide))), *moved('X', across, k / (many - 1)),
+	                                                                           line(0, 0, wide, RING_LINE)) for k in range(many)]) for top, at in ((0, 0), (h - RING_LINE, 1))]
+	return include('L_OverRing', control('group', *box(x, y, w, h), *fade_out('!ControlGroup(%d).HasFocus' % RING, 120), *sides, *lines_))
+
+
 def tile_look(id, w, h):
-	"""What is under a tile, and the ring around it while it has the focus."""
+	"""What is under a tile, and in Lite the ring around it while it has the focus (tiles_ring())."""
 	on = 'Control.HasFocus(%s)' % id
 	more = lambda size: size.replace('PARAM[', 'PARAM[r') if isinstance(size, str) else size + 20  # tile()'s: another parameter
 	quick = lambda: [E('animation', kind, effect='fade', start=a, end=b, time='120', condition='!' + LITE) for kind, a, b in (('Visible', '0', '100'), ('Hidden', '100', '0'))]
 	return ([image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32'), image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32', on, *quick())],
-	        [image(-10, -10, more(w), more(h), 'lumen/ring_landscape_tile.png', None, '48', on, *quick())])
+	        [use_if(LITE, 'L_OverRingStill', id=str(id), w=str(more(w)), h=str(more(h)))])
+
+
+# The posters on a tile lie over each other, the newest on top at the right, and are drawn apart while the tile has the focus. In px: how much of each one below shows
+STACK, GROWN, NAME_ENDS, OPEN_MS = 30, 106, 228, 240  # of a small tile at rest; its posters' size then, in %; where the longest name (Not watched) and a gap after it end; ms
+NEW_STACK, NEW_PITCH = 112, 218  # the same of Recently added, and there with a gap between them
+
+
+def opens(id, by, *what):
+	"""what, moved by so many px while the tile has the focus. One animation both ways, which Kodi plays back from where it is: tiles are passed quickly. The same pace at both ends for that."""
+	return control('group', *[use_if(lite, 'L_OverOpens', id=str(id), by=str(by), time=str(ms)) for lite, ms in (('!' + LITE, OPEN_MS), (LITE, 1))], *what)
+
+
+def opened(w):
+	"""How far the 1st, 2nd and 3rd poster of a small tile go: apart, if there is room beside its name."""
+	wide = GROWN  # a poster is 100
+	pitch = min(wide + 8, (w - 12 - wide - NAME_ENDS) // 2)
+	return [5 - k * (pitch - STACK) for k in range(3)]
 
 
 def tile():
@@ -595,12 +682,15 @@ def tile():
 	says = lambda what: '$INFO[%s]' % of(what)
 	under, ring_ = tile_look('$PARAM[id]', '$PARAM[w]', '$PARAM[h]')
 	low = lambda up, h, *what: control('group', E('bottom', up), E('height', h), *what)  # from the tile's lower side
-	poster_ = lambda k: control('image', E('right', 20 + 46 * (k - 1)), *box(None, 0, 100, 150), E('aspectratio', 'scale', scalediffuse='false'),
-	                            E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png'), vis('!String.IsEmpty(%s)' % of('p%d' % k)))
+	poster_ = lambda k: opens('$PARAM[id]', '$PARAM[o%d]' % k, control('image', E('right', 20 + STACK * (k - 1)), *box(None, 0, 100, 150), E('aspectratio', 'scale', scalediffuse='false'),
+	                            E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png'), use_if('!' + LITE, 'L_OverGrows', id='$PARAM[id]'),
+	                            vis('!String.IsEmpty(%s)' % of('p%d' % k))))
 	sign = lambda kind, icon: control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), vis(KIND('$PARAM[n]', kind)))
 	bar = lambda kind, step: low(26, 8, control('image', *box(28, 0, '$PARAM[bw]', 8), E('texture', 'lumen/prog/%s.png' % step), vis(KIND('$PARAM[n]', kind))))
 	text = lambda colour, what, when: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, None, vis(when))
-	return include('L_OverTile', *under,
+	moving = lambda effect_: anim('Conditional', effect_, condition='Control.HasFocus($PARAM[id])')
+	return include('L_OverOpens', moving(effect('slide', '0,0', '$PARAM[by],0', '$PARAM[time]', tween='sine', easing='inout'))), \
+	       include('L_OverGrows', moving(effect('zoom', '100', str(GROWN), str(OPEN_MS), center='auto', tween='sine', easing='inout'))), include('L_OverRingStill', image(-10, -10, '$PARAM[w]', '$PARAM[h]', 'lumen/ring_landscape_tile.png', None, '48', 'Control.HasFocus($PARAM[id])')), include('L_OverTile', *under,
 	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), *[poster_(k) for k in (3, 2, 1)]),
 	               sign('downloading', 'arrow_down'), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
 	               label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name')),
@@ -651,8 +741,9 @@ def overview():
 	def recent(x, w, many, when):
 		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
 		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 600, 40, 'L_Header', 'E6FFFFFF', RECENT),
-		               *[control('image', *box(28 + k * 218, 84, 206, 309), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$INFO[%s]' % (PROP % ('lumen.over.new.%d' % (k + 1))), background='true', diffuse='lumen/mask_poster.png'))
-		                 for k in range(many)], *ring_)
+		               *[opens(NEW_ONE, -k * (NEW_PITCH - NEW_STACK), control('image', *box(w - 28 - 206 - k * NEW_STACK, 84, 206, 309), E('aspectratio', 'scale', scalediffuse='false'),
+		                                                                      E('texture', '$INFO[%s]' % (PROP % ('lumen.over.new.%d' % (k + 1))), background='true', diffuse='lumen/mask_poster.png')))
+		                 for k in reversed(range(many))], *ring_)
 	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
 	             *[E('ondown', id.children[0], condition='%s + %s' % (when, id.attrs['condition'])) for when, x in ((GO, 1422), ('!' + GO, 960)) for id in below_top(x) if id.attrs.get('condition')],
 	             E('onclick', RUN % 'mine_go&to=recent'))
@@ -672,8 +763,8 @@ def overview():
 		for k, place in enumerate(places[n]):
 			seen.setdefault((k, place), []).append(n)
 	for (k, (x, y, w, h)), some in seen.items():
-		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42)))
-	body = one_below_other(0, [OVER, '!' + OVER], control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, 4, GO), recent(40, 1840, 8, '!' + GO), *drawn)
+		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))})))
+	body = one_below_other(0, [OVER, '!' + OVER], control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, 4, GO), recent(40, 1840, 8, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'))
 	body.attrs['id'] = 1500
 	body.children.append(E('defaultcontrol', TOP_ONE))
 	return include('L_LibraryOverview', comes(1, body))
@@ -699,7 +790,7 @@ VIEW_FILES = {name: 'Includes_Lumen%s.xml' % name[2:] for _, name in VIEWS}
 
 
 def main():
-	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), tile(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
+	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), *ring_vars(), *tile(), tiles_ring(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
 	views = [library_wall(), library_wall(True)]
 	both += [Comment('The sections in a menu'), *column_vars()]
 	views += [library_columns(), library_columns(True)]

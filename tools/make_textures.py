@@ -959,7 +959,9 @@ def generate(shape):
 	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
 	# Phase 3 (build_pages.py): the settings groups' separator, calibration markers
 	# the tiles of the Library tab's Overview (build_library_tab.py), on panel.png's outline: the ring, 9-slice, border 48, and the first one's picture
-	save(ring(112, 112, around(panel_r, 10), 5, exact=True), 'ring_landscape_tile.png')
+	tiles = ring(112, 112, around(panel_r, 10), 5, exact=True)
+	save(tiles, 'ring_landscape_tile.png')
+	save(tiles.crop((0, 0, 48, 48)), 'ring_tile_corner.png')  # the ring that glides between them is put together from its corners and lines
 	save(rounded(900, 430, panel_r), 'mask_tile.png')
 	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
 	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
