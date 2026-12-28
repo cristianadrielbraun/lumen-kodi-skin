@@ -868,7 +868,6 @@
 					<control type="group">
 						<visible>String.IsEqual(Window.Property(l.tab),search) + !!String.IsEmpty(Window.Property(l.person))</visible>
 						<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<control type="button" id="40">
 							<!-- its light -->
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -1007,7 +1006,6 @@
 					<control type="group">
 						<visible>![String.IsEqual(Window.Property(l.tab),search) + !!String.IsEmpty(Window.Property(l.person))]</visible>
 						<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<control type="group">
 							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(l.flip),a)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(l.flip),b)">Conditional</animation>
@@ -1017,7 +1015,7 @@
 								<left>48</left>
 								<top>180</top>
 								<width>912</width>
-								<height>744</height>
+								<height>778</height>
 								<orientation>vertical</orientation>
 								<scrolltime tween="cubic" easing="out">200</scrolltime>
 								<onup condition="String.IsEqual(Window.Property(l.tab),official) + !!String.IsEmpty(Window.Property(l.person))">31</onup>
@@ -1362,6 +1360,23 @@
 									</control>
 								</focusedlayout>
 							</control>
+							<control type="image">
+								<left>48</left>
+								<top>916</top>
+								<width>884</width>
+								<height>42</height>
+								<texture colordiffuse="lumen_panel">lumen/fade_under.png</texture>
+							</control>
+							<control type="image">
+								<left>474</left>
+								<top>922</top>
+								<width>32</width>
+								<height>32</height>
+								<texture colordiffuse="E6FFFFFF">lumen/icon_down.png</texture>
+								<visible>Container(50).HasNext | !String.IsEmpty(Window.Property(l.further))</visible>
+								<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+								<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+							</control>
 						</control>
 						<control type="group">
 							<visible>Control.HasFocus(50)</visible>
@@ -1409,7 +1424,6 @@
 					<control type="group">
 						<visible>String.IsEqual(Window.Property(l.tab),search) + !!String.IsEmpty(Window.Property(l.person))</visible>
 						<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<control type="group">
 							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(l.flip),a)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(l.flip),b)">Conditional</animation>
@@ -1419,7 +1433,7 @@
 								<left>48</left>
 								<top>264</top>
 								<width>912</width>
-								<height>496</height>
+								<height>694</height>
 								<orientation>vertical</orientation>
 								<scrolltime tween="cubic" easing="out">200</scrolltime>
 								<onup>40</onup>
@@ -1758,6 +1772,23 @@
 									</control>
 								</focusedlayout>
 							</control>
+							<control type="image">
+								<left>48</left>
+								<top>752</top>
+								<width>884</width>
+								<height>206</height>
+								<texture colordiffuse="lumen_panel">lumen/fade_under.png</texture>
+							</control>
+							<control type="image">
+								<left>474</left>
+								<top>922</top>
+								<width>32</width>
+								<height>32</height>
+								<texture colordiffuse="E6FFFFFF">lumen/icon_down.png</texture>
+								<visible>Container(51).HasNext | !String.IsEmpty(Window.Property(l.further))</visible>
+								<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+								<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+							</control>
 						</control>
 						<control type="group">
 							<visible>Control.HasFocus(51)</visible>
@@ -1800,18 +1831,22 @@
 						<texture>lumen/backlight.gif</texture>
 						<visible>!String.IsEmpty(Window.Property(l.loading))</visible>
 					</control>
-					<control type="label">
-						<left>88</left>
-						<top>480</top>
-						<width>804</width>
-						<height>120</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<selectedcolor>lumen_text_dim</selectedcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<label>$INFO[Window.Property(l.note)]</label>
-						<wrapmultiline>true</wrapmultiline>
+					<control type="group">
+						<visible>!String.IsEmpty(Window.Property(l.note))</visible>
+						<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+						<control type="label">
+							<left>88</left>
+							<top>480</top>
+							<width>804</width>
+							<height>120</height>
+							<font>L_Meta</font>
+							<textcolor>lumen_text_dim</textcolor>
+							<selectedcolor>lumen_text_dim</selectedcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[Window.Property(l.note)]</label>
+							<wrapmultiline>true</wrapmultiline>
+						</control>
 					</control>
 					<control type="group">
 						<visible>!String.IsEmpty(Window.Property(l.has))</visible>
@@ -2042,14 +2077,17 @@
 								<texture colordiffuse="14FFFFFF">lumen/mask_poster_small.png</texture>
 								<visible>!String.IsEmpty(Window.Property(l.dloading)) | !String.IsEmpty(Window.Property(l.p1))</visible>
 							</control>
-							<control type="image">
-								<left>980</left>
-								<top>580</top>
-								<width>130</width>
-								<height>195</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<fadetime>200</fadetime>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p1)]</texture>
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window.Property(l.p1))">Conditional</animation>
+								<control type="image">
+									<left>980</left>
+									<top>580</top>
+									<width>130</width>
+									<height>195</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<fadetime>200</fadetime>
+									<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p1)]</texture>
+								</control>
 							</control>
 							<control type="label">
 								<left>980</left>
@@ -2070,14 +2108,17 @@
 								<texture colordiffuse="14FFFFFF">lumen/mask_poster_small.png</texture>
 								<visible>!String.IsEmpty(Window.Property(l.dloading)) | !String.IsEmpty(Window.Property(l.p2))</visible>
 							</control>
-							<control type="image">
-								<left>1130</left>
-								<top>580</top>
-								<width>130</width>
-								<height>195</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<fadetime>200</fadetime>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p2)]</texture>
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window.Property(l.p2))">Conditional</animation>
+								<control type="image">
+									<left>1130</left>
+									<top>580</top>
+									<width>130</width>
+									<height>195</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<fadetime>200</fadetime>
+									<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p2)]</texture>
+								</control>
 							</control>
 							<control type="label">
 								<left>1130</left>
@@ -2098,14 +2139,17 @@
 								<texture colordiffuse="14FFFFFF">lumen/mask_poster_small.png</texture>
 								<visible>!String.IsEmpty(Window.Property(l.dloading)) | !String.IsEmpty(Window.Property(l.p3))</visible>
 							</control>
-							<control type="image">
-								<left>1280</left>
-								<top>580</top>
-								<width>130</width>
-								<height>195</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<fadetime>200</fadetime>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p3)]</texture>
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window.Property(l.p3))">Conditional</animation>
+								<control type="image">
+									<left>1280</left>
+									<top>580</top>
+									<width>130</width>
+									<height>195</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<fadetime>200</fadetime>
+									<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p3)]</texture>
+								</control>
 							</control>
 							<control type="label">
 								<left>1280</left>
@@ -2126,14 +2170,17 @@
 								<texture colordiffuse="14FFFFFF">lumen/mask_poster_small.png</texture>
 								<visible>!String.IsEmpty(Window.Property(l.dloading)) | !String.IsEmpty(Window.Property(l.p4))</visible>
 							</control>
-							<control type="image">
-								<left>1430</left>
-								<top>580</top>
-								<width>130</width>
-								<height>195</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<fadetime>200</fadetime>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p4)]</texture>
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window.Property(l.p4))">Conditional</animation>
+								<control type="image">
+									<left>1430</left>
+									<top>580</top>
+									<width>130</width>
+									<height>195</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<fadetime>200</fadetime>
+									<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p4)]</texture>
+								</control>
 							</control>
 							<control type="label">
 								<left>1430</left>
@@ -2154,14 +2201,17 @@
 								<texture colordiffuse="14FFFFFF">lumen/mask_poster_small.png</texture>
 								<visible>!String.IsEmpty(Window.Property(l.dloading)) | !String.IsEmpty(Window.Property(l.p5))</visible>
 							</control>
-							<control type="image">
-								<left>1580</left>
-								<top>580</top>
-								<width>130</width>
-								<height>195</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<fadetime>200</fadetime>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p5)]</texture>
+							<control type="group">
+								<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window.Property(l.p5))">Conditional</animation>
+								<control type="image">
+									<left>1580</left>
+									<top>580</top>
+									<width>130</width>
+									<height>195</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<fadetime>200</fadetime>
+									<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window.Property(l.p5)]</texture>
+								</control>
 							</control>
 							<control type="label">
 								<left>1580</left>

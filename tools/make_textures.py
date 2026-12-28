@@ -579,7 +579,7 @@ def sym_key(kind, size=96):
 # size inside it, when the skin wants a margin around it (the player's buttons: the icon sits inside a disc).
 ICON_FILES = {
 	# Home's top bar (36) and the gear menu's (rows 36, round buttons 44, its gear 52; menu_reload also marks calibration: 64)
-	'icon_heart.png': ('heart', 72, 64), 'icon_heart_on.png': ('heart_fill', 72, 64),  # the list picker
+	'icon_down.png': ('chevron_down', 64, 60), 'icon_heart.png': ('heart', 72, 64), 'icon_heart_on.png': ('heart_fill', 72, 64),  # the list picker
 	'icon_search.png': ('search', 72, 64), 'icon_drive.png': ('drive', 72, 64), 'icon_dice.png': ('dice', 72, 64),
 	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sliders', 'gear', 'reload', 'exit', 'restart',
 	                                         'moon', 'power',
@@ -996,6 +996,10 @@ def generate(shape):
 	shade = gradient(SIDE_W, HERO_H, False, [(0, 0), (0.25, 0), (1, 235)])
 	shade.putalpha(ImageChops.multiply(shade.getchannel('A'), rounded(SIDE_W, HERO_H, 22).getchannel('A')))
 	save(shade, 'shade_hero.png')
+	# under the lists the next row shows and goes into the panel: white, for the panel's colour
+	under = Image.new('RGBA', (16, 128), (255, 255, 255, 255))
+	under.putalpha(gradient(16, 128, False, [(0, 0), (0.35, 110), (1, 255)]).getchannel('A'))
+	save(under, 'fade_under.png')
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
 		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and

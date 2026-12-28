@@ -11,6 +11,7 @@ properties of the window:
   l.person          someone's lists are shown instead of a tab's: the heading; l.face, l.initial   their picture, or a letter
   l.query, l.asked  the search
   l.count, l.note, l.loading    how many lists, why there are none, they are being fetched
+  l.further         MDBList has more lists than are here
   l.has             there is a list with the focus: l.name, .by, .bface, .binitial, .text, .n, .nlikes, .when, .what, .fan, .p1-5, .t1-5, .empty, .dloading
   l.add, l.on, l.more, l.canmore, l.canlike, l.liked     its buttons
   l.flip, l.turn, l.beat, l.picked    a, then b, then a: other lists, another list with the focus, liked, added (l.pickedid): their movements start
@@ -42,6 +43,8 @@ def window():
 	def starts(when, effect, start, end, time, **more):
 		return E('animation', 'Conditional', effect=effect, start=start, end=end, time=str(time), tween='cubic', easing='out', reversible='false', condition=when, **more)
 	turns = lambda key, effect, start, end, time=180, also='', **more: [starts('String.IsEqual(%s,%s)%s' % (prop(key), ab, also), effect, start, end, time, **more) for ab in 'ab']
+	# for what changes places with something else there: a fade out would lie under what comes, and l.flip would light it up again
+	comes = lambda when: (vis(when), E('animation', 'Visible', effect='fade', start='0', end='100', time='160', condition='!' + LITE))
 	bare = lambda id, w, h, *more: control('button', *box(0, 0, w, h), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *more, id=id)
 	shown = lambda texture, mask, x, y, w, h, *more: control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), *more, E('texture', texture, background='true', diffuse=mask))
 
@@ -93,19 +96,23 @@ def window():
 		here = lambda what: 'Container(%d).%s' % (id, what)
 		ways = [use_if(lite, 'L_GlideStep', at=at, by=by, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for at, by in (
 			(here('Column(1)'), '%d,0' % ACROSS), *[(' | '.join(here('Row(%d)' % k) for k in range(n, rows)), '0,%d' % DOWN) for n in range(1, rows)])]
-		return control('group', vis(when), *fades(), control('group', *turns('flip', 'fade', '0', '100'), *turns('flip', 'slide', '10,0', '0,0'),
-			control('panel', *box(PAD, y, 2 * ACROSS, rows * DOWN), E('orientation', 'vertical'), E('scrolltime', 200, tween='cubic', easing='out'),
+		ends, more = y + rows * DOWN - 8, '%s | %s' % (here('HasNext'), has('further'))
+		return control('group', *comes(when), control('group', *turns('flip', 'fade', '0', '100'), *turns('flip', 'slide', '10,0', '0,0'),
+			control('panel', *box(PAD, y, 2 * ACROSS, H - 2 - y), E('orientation', 'vertical'), E('scrolltime', 200, tween='cubic', easing='out'),
 				*up, E('ondown', 'noop'), E('onleft', 'noop'), E('onright', ADD, condition=has('has')), E('onright', 'noop'),
-				E('itemlayout', *card(False), width=ACROSS, height=DOWN), E('focusedlayout', *card(True), width=ACROSS, height=DOWN), id=id)),
+				E('itemlayout', *card(False), width=ACROSS, height=DOWN), E('focusedlayout', *card(True), width=ACROSS, height=DOWN), id=id),
+				# the row after the last whole one shows and goes into the panel, and an arrow between its cards says that it goes on
+				image(PAD, ends, LEFT_W, H - 2 - ends, 'lumen/fade_under.png', 'lumen_panel'),
+				image(PAD + (CARD_W + ACROSS) // 2 - 16, H - 38, 32, 32, 'lumen/icon_down.png', 'E6FFFFFF', None, more, *fades(120))),
 			control('group', vis('Control.HasFocus(%d)' % id), *fades(120), image(PAD - 6, y - 6, CARD_W + 12, CARD_H + 12, 'lumen/ring_list.png', None, None, None, *ways)))
 	to_tab = [E('onup', FIRST_TAB + n, condition='String.IsEqual(%s,%s) + !%s' % (prop('tab'), key, has('person'))) for n, key in enumerate(TABS)]
-	field = control('group', vis(searching), *fades(),
+	field = control('group', *comes(searching),
 		control('button', *box(PAD, FIELD_Y, bar_w, 64), E('font', 'L_MenuFocus'), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'), E('align', 'left'), E('aligny', 'center'), E('textoffsetx', 78),
 			E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'), E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse='lumen_soft'), E('label', said('query')),
 			E('onup', FIRST_TAB + TABS.index('search')), E('ondown', FOUND, condition='Integer.IsGreater(Container(%d).NumItems,0)' % FOUND), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), id=FIELD),
 		*[image(PAD + 28, FIELD_Y + 14, 36, 36, 'lumen/icon_search.png', ink, None, '%sControl.HasFocus(%d)' % (no, FIELD), *fades(120)) for ink, no in (('lumen_focus_text', ''), ('lumen_text', '!'))])
 	left = [field, grid(GRID, GRID_Y, 3, [*to_tab, E('onup', 'noop')], '![%s]' % searching), grid(FOUND, FOUND_Y, 2, [E('onup', FIELD)], searching),
-		backlight(PAD + LEFT_W // 2, 540, 84, has('loading')), label(PAD + 40, 480, LEFT_W - 80, 120, 'L_Meta', 'lumen_text_dim', said('note'), None, 'center', E('wrapmultiline', 'true'))]
+		backlight(PAD + LEFT_W // 2, 540, 84, has('loading')), control('group', *comes(has('note')), label(PAD + 40, 480, LEFT_W - 80, 120, 'L_Meta', 'lumen_text_dim', said('note'), None, 'center', E('wrapmultiline', 'true')))]
 
 	# the list with the focus
 	x = SIDE
@@ -121,7 +128,9 @@ def window():
 	for n in range(5):
 		p = 'p%d' % (n + 1)
 		titles += [image(x + n * step, 580, wide, tall, 'lumen/mask_poster_small.png', '14FFFFFF', None, '%s | %s' % (has('dloading'), has(p))),
-			control('image', *box(x + n * step, 580, wide, tall), E('aspectratio', 'scale', scalediffuse='false'), E('fadetime', '200'), E('texture', said(p), background='true', diffuse='lumen/mask_poster_small.png')),
+			# Kodi keeps a picture on until the next one is there: without a new one it goes unseen (not by visible, as Kodi would keep it then)
+			control('group', E('animation', 'Conditional', effect='fade', start='100', end='0', time='0', condition='String.IsEmpty(%s)' % prop(p)),
+				control('image', *box(x + n * step, 580, wide, tall), E('aspectratio', 'scale', scalediffuse='false'), E('fadetime', '200'), E('texture', said(p), background='true', diffuse='lumen/mask_poster_small.png'))),
 			label(x + n * step, 780, wide + 8, 28, 'L_Small', 'lumen_text_dim', said('t%d' % (n + 1)))]
 	to_grid = [E('onleft', FOUND, condition=searching), E('onleft', GRID)]
 	icons = [image(24, 14, 36, 36, 'lumen/icon_heart%s.png' % name, ink, None, '%s%s + %sControl.HasFocus(%d)' % (liked, has('liked'), no, LIKE), *fades(120))

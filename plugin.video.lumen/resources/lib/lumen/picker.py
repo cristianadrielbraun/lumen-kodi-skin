@@ -139,6 +139,7 @@ class Picker(stage.Stage):
 		v = self.view
 		n = len(v.lists)
 		waiting = v.kind != 'search' or v.what
+		self.say('further', '1' if n and v.next is not None and not v.error else '')
 		loading = lambda: not v.lists and waiting and not v.error and v.next is not None
 		if not loading():
 			self.say('loading', '')
@@ -175,9 +176,9 @@ class Picker(stage.Stage):
 			                  ('canmore', '' if self.person or l['mine'] or l['kind'] == 'official' or not l['by'] else '1'), ('more', t('More by %s') % l['by'])):
 				self.say(key, text)
 			self.button()
-			self.titles(l)
-		if new and l['id'] not in self.known:
-			self.later('titles', .3, lambda: self.ask_titles(l))
+			self.titles(l, not new)
+		if new:
+			self.later('titles', .3, lambda: self.rested(l))
 		if new and not l['updated'] and self.dates.get(l['id']) is None and l['kind'] != 'official':
 			self.later('date', .3, lambda: self.ask_dates([l]))
 
@@ -186,9 +187,20 @@ class Picker(stage.Stage):
 		self.say('on', '1' if on else '')
 		self.say('add', t('On Movies' if movies else 'On TV Shows') if on else t('Add to Movies' if movies else 'Add to TV Shows'))
 
-	def titles(self, l):
+	def rested(self, l):
+		if l['id'] not in self.known:
+			return self.ask_titles(l)
+		with self.lock:
+			if self.shown == l['id'] and not self.gone:
+				with self.together():
+					self.titles(l)
+
+	def titles(self, l, pictures=True):
+		"""pictures: False as the focus comes to the list. The ones of the last list go first, or they would show again until the new ones are there."""
 		found = self.known.get(l['id'])
 		self.say('fan', next((m['fanart'] for m in found if m['fanart']), '') if found else '')
+		if not pictures:
+			found = None
 		for n in range(5):
 			m = found[n] if found and n < len(found) else None
 			self.say('p%d' % (n + 1), m['poster'] if m else '')
@@ -287,7 +299,8 @@ class Picker(stage.Stage):
 		seen = [l for l in on_screen if not l['updated'] and l['kind'] != 'official' and self.dates.get(l['id']) is None]
 		if seen:
 			self.later('days', .5, lambda: self.ask_dates(seen))
-		bare = [l for l in on_screen if not l['posters'] and l['id'] not in self.known]
+		visible = v.lists[v.top * ACROSS:(v.top + 3) * ACROSS]  # under the two rows of a search the third shows
+		bare = [l for l in visible if not l['posters'] and l['id'] not in self.known]
 		if bare:
 			self.later('posters', .6, lambda: self.ask_posters(bare))
 
