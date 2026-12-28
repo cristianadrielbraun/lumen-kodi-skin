@@ -592,6 +592,29 @@ def image(x, y, w, h, texture, colour=None, border=None, cond=None, *more, id=No
 	return control('image', *box(x, y, w, h), E('texture', texture, border=border, colordiffuse=colour), vis(cond), *more, id=id)
 
 
+def backlight(x, y, size, cond=None, *more):
+	"""Lumen's loading sign, its mark with the light going round behind it, its middle at x, y. size: the mark's; the picture is 1.4 times as
+	large, for the glow (make_textures.py). It moves by itself, and only while it is seen."""
+	full = round(size * 1.4)
+	return image(x - full // 2, y - full // 2, full, full, 'lumen/backlight.gif', None, None, cond, *more)
+
+
+def beam(x, y, w, *more):
+	"""The loading line: a light that glides along a hairline, for a part of a page that fills. x: its left end, y: its middle. It is a group, so
+	that what hides it stops it: a hidden control's own endless animation keeps Kodi drawing."""
+	inner, half = round(w * .4), 850
+	ease = dict(tween='sine', easing='inout')
+	far = round(w * .3)
+	glides = lambda: E('animation', effect('slide', '%d,0' % -far, '0,0', half, **ease), effect('slide', '0,0', '%d,0' % far, half, delay=half, **ease),
+	                   effect('zoom', '40,100', '100,100', half, center='auto', **ease), effect('zoom', '100,100', '40,100', half, delay=half, center='auto', **ease),
+	                   effect('fade', 0, 100, half // 2), effect('fade', 100, 0, half // 2, delay=half * 3 // 2),
+	                   type='Conditional', condition='true', loop='true', reversible='false')
+	return control('group', *box(x, y - 20, w, 40), *more,
+	               image((w - inner) // 2, 0, inner, 40, 'lumen/beam_glow.png', None, None, None, glides()),
+	               image(0, 18, w, 3, 'lumen/white.png', '1FFFFFFF'),
+	               image((w - inner) // 2, 12, inner, 16, 'lumen/beam.png', None, None, None, glides()))
+
+
 def item_icon(x, y, w, h, on, cond=None):
 	"""An item's icon in a row. On the focused row (on: drawn on the white pill) Kodi's Default*.png line icons take
 	the label's dark colour (L_RowIcon); artwork (add-on icons, logos, covers) keeps its own colours."""
@@ -1067,9 +1090,7 @@ def signin_window():
 	white = control('group', *box(left, top, QR + 24, QR + 24),
 	                image(0, 0, QR + 24, QR + 24, 'lumen/card22.png', 'FFFFFFFF', '22', ready),
 	                image(0, 0, QR + 24, QR + 24, 'lumen/card22.png', 'lumen_soft', '22', waiting),
-	                image((QR + 24 - 96) // 2, (QR + 24 - 96) // 2, 96, 96, 'lumen/spinner.png', None, None, waiting,
-	                      E('animation', 'Conditional', effect='rotate', end='-360', center='auto', time='1000', loop='true',
-	                        reversible='false', condition='true')),
+	                backlight((QR + 24) // 2, (QR + 24) // 2, 110, waiting),
 	                control('image', *box(12, 12, QR, QR), E('aspectratio', 'keep'), id='20'))
 	steps = control('group', *box(right, top, W - right - 56, QR + 24), vis(ready), *fades(),
 	                label(0, 10, W - right - 56, 44, 'L_MenuFocus', 'lumen_text', prop % 'scan'),
@@ -1090,17 +1111,14 @@ def signin_window():
 
 def dialog_busy():
 	"""DialogBusy.xml: Kodi's busy dialogs (WINDOW_DIALOG_BUSY, and WINDOW_DIALOG_BUSY_NOCANCEL); Kodi drives no control
-	in them. Lumen: a light dim and a spinner turning clockwise on a dark disc; not over the player's own buffering
-	indicator (VideoFullScreen.xml, while Player.Caching), nor over the curtain (Includes_LumenCurtain.xml), which has a spinner of its own
+	in them. Lumen: a light dim and its loading sign; not over the player's own buffering
+	indicator (VideoFullScreen.xml, while Player.Caching), nor over the curtain (Includes_LumenCurtain.xml), which has a sign of its own
 	except under the source list."""
 	return E('window', E('include', E('param', name='open', value='300'), E('param', name='close', value='100'), content='L_WinFade'),
 	         E('controls',
 	           control('group', vis('!Player.Caching + [!$EXP[L_Curtain] | $EXP[L_CurtainList]]'),
 	                   image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', '66000000'),
-	                   image((SCREEN_W - 132) // 2, (SCREEN_H - 132) // 2, 132, 132, 'lumen/disc132.png', 'B31C1C21'),
-	                   image((SCREEN_W - 96) // 2, (SCREEN_H - 96) // 2, 96, 96, 'lumen/spinner.png', None, None, None,
-	                         E('animation', 'Conditional', effect='rotate', end='-360', center='auto', time='1000',
-	                           loop='true', reversible='false', condition='true')))),
+	                   backlight(SCREEN_W // 2, SCREEN_H // 2, 160))),
 	         type='dialog')
 
 
@@ -1444,7 +1462,7 @@ if __name__ == '__main__':
 			('DialogNotification.xml', dialog_notification, 'notifications'),
 			('DialogExtendedProgressBar.xml', dialog_extended_progress, 'background progress'),
 			('script-lumen-signin.xml', signin_window, 'signing in to MDBList'),
-			('DialogBusy.xml', dialog_busy, 'the busy spinner'),
+			('DialogBusy.xml', dialog_busy, 'the loading sign'),
 			('DialogKeyboard.xml', dialog_keyboard, 'the on-screen keyboard'),
 			('DialogNumeric.xml', dialog_numeric, 'the number pad'),
 			('DialogTextViewer.xml', dialog_text_viewer, 'the text viewer'),

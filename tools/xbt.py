@@ -167,26 +167,31 @@ def lzo1x_pack(src):
 
 def write(path, images):
 	"""A version 2 bundle from {name under media/ ('lumen/pill.png'): PIL image}, one ARGB frame each, LZO1X-compressed
+	(what moves is a (list of images, milliseconds each) instead, for ever; Kodi takes it for that only if its name ends in .gif)
 	(checked by unpacking it again). Names with the same pixels share one copy of the data (each entry gives the
 	offset and size Kodi reads its frame from)."""
 	names = sorted(images)
-	head = len(b'XBTF2') + 4 + len(names) * (256 + 8 + 12 + 16 + 4 + 8)
+	frames = {n: images[n] if isinstance(images[n], tuple) else ([images[n]], 0) for n in names}
+	head = len(b'XBTF2') + 4 + sum(256 + 8 + len(frames[n][0]) * (12 + 16 + 4 + 8) for n in names)
 	blobs, entries, offset, stored = [], [], head, {}
 	for name in names:
-		im = images[name].convert('RGBA')
-		raw = im.tobytes('raw', 'BGRA')
-		key = (im.size, raw)
-		if key not in stored:
-			packed = lzo1x_pack(raw)
-			assert lzo1x(packed, len(raw)) == raw, name
-			stored[key] = (offset, len(packed))
-			blobs.append(packed)
-			offset += len(packed)
-		at, size = stored[key]
+		pictures, time = frames[name]
 		path_bytes = name.lower().encode('utf-8')
 		assert len(path_bytes) < 256, name
-		entries.append(path_bytes.ljust(256, b'\0') + struct.pack('<II', 0, 1)
-		               + struct.pack('<III', im.size[0], im.size[1], 16) + struct.pack('<QQ', size, len(raw))
-		               + struct.pack('<I', 0) + struct.pack('<Q', at))
+		entry = path_bytes.ljust(256, b'\0') + struct.pack('<II', 0, len(pictures))
+		for im in pictures:
+			im = im.convert('RGBA')
+			raw = im.tobytes('raw', 'BGRA')
+			key = (im.size, raw)
+			if key not in stored:
+				packed = lzo1x_pack(raw)
+				assert lzo1x(packed, len(raw)) == raw, name
+				stored[key] = (offset, len(packed))
+				blobs.append(packed)
+				offset += len(packed)
+			at, size = stored[key]
+			entry += (struct.pack('<III', im.size[0], im.size[1], 16) + struct.pack('<QQ', size, len(raw))
+			          + struct.pack('<I', time) + struct.pack('<Q', at))
+		entries.append(entry)
 	with open(path, 'wb') as f:
 		f.write(b'XBTF2' + struct.pack('<I', len(names)) + b''.join(entries) + b''.join(blobs))

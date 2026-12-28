@@ -27,14 +27,14 @@ and in the moments between the page under it still has them.
 			<visible>!$EXP[L_CurtainBack] + String.IsEmpty(Window(Home).Property(lumen.curtain.over)) + [String.IsEqual(Window(Home).Property(lumen.curtain.step),search) | $EXP[L_CurtainOpens] | String.IsEqual(Window(Home).Property(lumen.curtain.step),file) + !System.HasActiveModalDialog]</visible>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_CurtainWorkFades</include>
 			<control type="image">
-				<top>2</top>
-				<width>52</width>
-				<height>52</height>
-				<texture>lumen/spinner.png</texture>
-				<animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+				<left>-15</left>  <!-- its glow reaches over the edge: the sign itself is 76 -->
+				<top>-25</top>
+				<width>106</width>
+				<height>106</height>
+				<texture>lumen/backlight.gif</texture>
 			</control>
 			<control type="label">
-				<left>76</left>
+				<left>104</left>
 				<width>1000</width>
 				<height>56</height>
 				<aligny>center</aligny>
@@ -46,7 +46,7 @@ and in the moments between the page under it still has them.
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.curtain.head))</visible>
 				<control type="label">
-					<left>76</left>
+					<left>104</left>
 					<width>1000</width>
 					<height>56</height>
 					<aligny>center</aligny>
@@ -55,7 +55,7 @@ and in the moments between the page under it still has them.
 					<label>$INFO[Window(Home).Property(lumen.curtain.head)]</label>
 				</control>
 				<control type="label">
-					<left>76</left>
+					<left>104</left>
 					<top>66</top>
 					<width>1400</width>
 					<height>36</height>
@@ -64,7 +64,7 @@ and in the moments between the page under it still has them.
 					<label>$INFO[Window(Home).Property(lumen.curtain.src)]</label>
 				</control>
 				<control type="label">
-					<left>76</left>
+					<left>104</left>
 					<top>110</top>
 					<width>1400</width>
 					<height>36</height>

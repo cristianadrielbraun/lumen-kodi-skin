@@ -81,10 +81,10 @@
 		</control>
 		<control type="group" id="1705">
 			<depth>L_DepthFront</depth>
-			<left>894</left>
-			<top>474</top>
-			<width>132</width>
-			<height>132</height>
+			<left>848</left>
+			<top>428</top>
+			<width>224</width>
+			<height>224</height>
 			<visible>Player.Caching</visible>
 			<!-- only when it lasts: in after 0.4 s, out at once -->
 			<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
@@ -92,21 +92,13 @@
 			<control type="image" id="1706">
 				<left>0</left>
 				<top>0</top>
-				<width>132</width>
-				<height>132</height>
-				<texture colordiffuse="B31C1C21">lumen/disc132.png</texture>
+				<width>224</width>
+				<height>224</height>
+				<texture>lumen/backlight.gif</texture>
 			</control>
-			<control type="image" id="1707">
-				<left>30</left>
-				<top>30</top>
-				<width>72</width>
-				<height>72</height>
-				<texture>lumen/spinner.png</texture>
-				<animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
-			</control>
-			<control type="label" id="1708">
-				<left>-84</left>
-				<top>150</top>
+			<control type="label" id="1707">
+				<left>-38</left>
+				<top>232</top>
 				<width>300</width>
 				<height>36</height>
 				<font>L_Meta</font>

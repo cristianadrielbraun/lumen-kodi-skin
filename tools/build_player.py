@@ -11,7 +11,7 @@ Player.Process(amlogic.*)); they are empty, and their rows hidden, on any other 
 The bottom of the player (title, bar, times: DialogSeekBar.xml), the clock (Custom_1109_TopBarOverlay.xml) and what
 they share (Includes_LumenPlayer.xml) are written by hand; the track popovers come from build_osd_tracks.py.
 """
-from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, pill, nav, button, pill_button, buttons_row,
+from build_dialogs import (E, Comment, write, control, box, use, vis, label, image, backlight, beam, pill, nav, button, pill_button, buttons_row,
                            column, column_opening, column_title, veil_side, anim, effect, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 
 LIVE = 'VideoPlayer.Content(livetv)'
@@ -187,7 +187,7 @@ def video_full_screen():
 	"""VideoFullScreen.xml: the video itself (WINDOW_FULLSCREEN_VIDEO). Kodi writes three lines into labels 10, 11
 	and 12 for a few seconds after the view mode or zoom changes, and shows or hides them with control 0
 	(LABEL_ROW1..3 and BLUE_BAR in GUIWindowFullScreenDefines.h, filled in GUIWindowFullScreen.cpp): here a card at
-	the top left. What has no id is control 0 as well, so everything has one here (numbered). Also Lumen's busy disc, with how much is buffered, while the player fills its cache. Back on Home goes to a video that is still open;
+	the top left. What has no id is control 0 as well, so everything has one here (numbered). Also Lumen's loading sign, with how much is buffered, while the player fills its cache. Back on Home goes to a video that is still open;
 	one that is about to be stopped (Custom_1164) is stopped then.
 	What isn't Lumen's, which has its curtain, comes out of black here, and goes into it again (build_pages.py opens_window). Kodi draws the video under this
 	window, not in it, so black goes over it: as it opens, until the first frame has been drawn; as it closes, from beside the screen, as Kodi doesn't move
@@ -197,16 +197,13 @@ def video_full_screen():
 	view = control('group', *box(80, 64),
 	               image(0, 0, 1100, 160, 'lumen/panel.png', 'E61C1C21', '32', 'Control.IsVisible(10)'),
 	               control('group', rowl(10, 20), rowl(11, 60), rowl(12, 100), id=0))
-	busy = control('group', E('depth', 'L_DepthFront'), *box(894, 474, 132, 132),
+	busy = control('group', E('depth', 'L_DepthFront'), *box(848, 428, 224, 224),
 	               vis('Player.Caching'),
 	               Comment('only when it lasts: in after 0.4 s, out at once'),
 	               E('animation', 'Hidden', effect='fade', start='100', end='0', time='120'),
 	               E('animation', 'Visible', effect='fade', start='0', end='100', delay='400', time='240'),
-	               image(0, 0, 132, 132, 'lumen/disc132.png', 'B31C1C21'),
-	               image(30, 30, 72, 72, 'lumen/spinner.png', None, None, None,
-	                     E('animation', 'Conditional', effect='rotate', start='0', end='360', center='auto', time='1000',
-	                       loop='true', condition='true')),
-	               label(-84, 150, 300, 36, 'L_Meta', 'CCFFFFFF', '$INFO[Player.CacheLevel,,%]', None, 'center',
+	               backlight(112, 112, 160),
+	               label(-38, 232, 300, 36, 'L_Meta', 'CCFFFFFF', '$INFO[Player.CacheLevel,,%]', None, 'center',
 	                     E('shadowcolor', '80000000'), vis('Integer.IsGreater(Player.CacheLevel,0)')))
 	plain = '!%s + !$EXP[L_Curtain] + !$EXP[L_ComesBack]' % LITE
 	black = lambda x, *more: image(x, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'FF000000', None, None, *more)
@@ -356,6 +353,9 @@ def dialog_subtitles():
 	           Comment('100 and 110, the name and the logo of the service being asked: its pill says it already'),
 	           control('label', *box(0, 0, 1, 1), vis('false'), id=100), control('image', *box(0, 0, 1, 1), E('texture', ''), id=110),
 	           label(28, 256, w - 56, 36, 'L_Meta', 'CCFFFFFF', '', 140), subs,
+	           Comment('while it searches or fetches one: Kodi says so in 140, with these words; under the line about the subtitles the video has'),
+	           beam(28, 308, w - 56, vis(' | '.join('String.IsEqual(Control.GetLabel(140),$LOCALIZE[%d])' % n for n in (24107, 24110))),
+	                anim('Conditional', effect('slide', '0,0', '0,20', 0), condition='Control.IsVisible(130)')),
 	           use('L_ScrollBar', of='120', id='60', left=str(w + 14), top=str(top + 4), height=str(n * h - 12)),
 	           control('group', *box(28, 290, w - 56, 36), label(0, 0, w - 56, 36, 'L_Meta', 'lumen_text_dim', '$LOCALIZE[31997]'), id=130), x=WIDE_X)),
 	         type='dialog')

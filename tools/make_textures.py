@@ -479,21 +479,46 @@ def progress_steps(w, h, folder):
 		save(big.resize((w, h), Image.BOX), '%s/p%d.png' % (folder, pct))
 
 
-def spinner(size, spokes=12):
-	"""Activity indicator: rounded spokes, the leading one opaque and the rest fading behind it (clockwise)."""
-	import math
-	big = Image.new('RGBA', (size * SS, size * SS), (0, 0, 0, 0))
-	d = ImageDraw.Draw(big)
-	c, r_in, r_out, w = size * SS / 2, size * SS * 0.24, size * SS * 0.46, size * SS * 0.085
-	for i in range(spokes):
-		a = math.radians(-90 - i * 360 / spokes)  # i = 0 at the top, then counter-clockwise: trailing behind
-		alpha = int(255 * max(0.16, 1 - i / spokes))
-		x1, y1 = c + r_in * math.cos(a), c + r_in * math.sin(a)
-		x2, y2 = c + r_out * math.cos(a), c + r_out * math.sin(a)
-		d.line((x1, y1, x2, y2), fill=(255, 255, 255, alpha), width=int(w))
-		for x, y in ((x1, y1), (x2, y2)):
-			d.ellipse((x - w / 2, y - w / 2, x + w / 2, y + w / 2), fill=(255, 255, 255, alpha))
-	return big.resize((size, size), Image.BOX)
+# Lumen's loading sign: its mark, the light circling behind the poster. LIGHT_SIZE px, of which the mark itself takes 100 / 140; the rest is
+# room for its glow. Kodi can move a picture but not cut the gap round the poster out of it, so the whole round is drawn, in frames.
+# Kodi shows one for at least LIGHT_TIME and changes only as it draws: two pictures of 60 a second, 2.4 s a round
+LIGHT_SIZE, LIGHT_FRAMES, LIGHT_TIME = 224, 72, 30
+
+
+def backlight():
+	"""The frames of backlight.gif: on a grid of 100 a poster of 46 x 68, and a disc whose centre goes round 17 from the middle, faster on one side."""
+	import numpy as np
+	n = LIGHT_SIZE * 4
+	y, x = (np.mgrid[0:n, 0:n] + .5) * 140 / n - 20
+	shrink = lambda a: a.reshape(LIGHT_SIZE, 4, LIGHT_SIZE, 4).mean((1, 3))
+
+	def poster(w, h, r):
+		qx, qy = abs(x - 50) - w / 2 + r, abs(y - 50) - h / 2 + r
+		return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) <= r
+	card, beside, out = shrink(poster(46, 68, 7) * 1.0), ~poster(57, 79, 12), []
+	for i in range(LIGHT_FRAMES):
+		turn = 2 * math.pi * i / LIGHT_FRAMES
+		a = turn - math.radians(26) * math.cos(turn)
+		far = np.hypot(x - 50 - 17 * math.sin(a), y - 50 + 17 * math.cos(a))
+		light = shrink(np.where(far <= 37, 1, .35 * np.clip((1 - far / 53) / .42, 0, 1)) * beside)
+		colour = np.array((234, 219, 192)) + (np.array((120, 120, 132)) - np.array((234, 219, 192))) * card[..., None]
+		out.append(Image.fromarray(np.dstack([colour, (light + card) * 255]).round().astype('uint8'), 'RGBA'))
+	return out
+
+
+def beam_light(w, h, thick, strength=255):
+	"""Light that fades to both ends, and from the middle up and down (thick: as high as h) or with a plain edge."""
+	img = Image.new('RGBA', (w, h), (255, 243, 220, 0))
+	for x in range(w):
+		along = 1 - abs((x + .5) / w * 2 - 1)
+		for y in range(h):
+			off = abs(y + .5 - h / 2)
+			if thick == h:
+				a = max(0, 1 - math.hypot((x + .5) / w * 2 - 1, off * 2 / h)) ** 1.5
+			else:
+				a = along * min(1, max(0, thick / 2 - off + .5))
+			img.putpixel((x, y), (255, 243, 220, round(strength * a)))
+	return img
 
 
 # Icons: tools/icons/<name>.svg, line drawings on a 24 unit grid (stroke 1.75, round ends), white; the skin tints them.
@@ -824,8 +849,9 @@ def generate(shape):
 	rank = gradient(220, 140, False, [(0, 0), (1, 215)])
 	rank.putalpha(ImageChops.multiply(rank.getchannel('A'), rounded(220, 330, 16).getchannel('A').crop((0, 190, 220, 330))))
 	save(rank, 'grad_rank.png')
-	save(spinner(160), 'spinner.png')  # DialogBusy
-	save(rounded(132, 132, 66), 'disc132.png')  # DialogBusy backing
+	# the loading line (build_dialogs.py beam()): its light, and the glow round it
+	save(beam_light(256, 16, 5), 'beam.png')
+	save(beam_light(256, 64, 64, 64), 'beam_glow.png')
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
 	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
@@ -948,5 +974,5 @@ if __name__ == '__main__':
 		print('%s.xbt: %d textures' % (name, len(changed)))
 	defaults = default_icons()
 	skin = packed()
-	pack({**skin, **defaults}, 'Textures')
+	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME)}, 'Textures')
 	print('Textures.xbt: %d textures and %d Default*.png icons' % (len(skin), len(defaults)))

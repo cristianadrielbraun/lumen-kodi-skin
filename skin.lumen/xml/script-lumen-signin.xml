@@ -49,13 +49,12 @@
 					<visible>String.IsEmpty(Window.Property(signin.code))</visible>
 				</control>
 				<control type="image">
-					<left>149</left>
-					<top>149</top>
-					<width>96</width>
-					<height>96</height>
-					<texture>lumen/spinner.png</texture>
+					<left>120</left>
+					<top>120</top>
+					<width>154</width>
+					<height>154</height>
+					<texture>lumen/backlight.gif</texture>
 					<visible>String.IsEmpty(Window.Property(signin.code))</visible>
-					<animation effect="rotate" end="-360" center="auto" time="1000" loop="true" reversible="false" condition="true">Conditional</animation>
 				</control>
 				<control type="image" id="20">
 					<left>12</left>

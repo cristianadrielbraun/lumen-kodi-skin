@@ -397,6 +397,53 @@
 					</animation>
 				</control>
 				<control type="group">
+					<left>484</left>
+					<top>638</top>
+					<width>352</width>
+					<height>40</height>
+					<visible>Integer.IsEqual(Container(9501).NumItems,0) + String.IsEqual(Window(Home).Property(lumen.folder.in),addonbrowser)</visible>
+					<animation type="Visible">
+						<effect type="fade" start="0" end="100" time="200" delay="1000" />
+					</animation>
+					<control type="image">
+						<left>105</left>
+						<top>0</top>
+						<width>141</width>
+						<height>40</height>
+						<texture>lumen/beam_glow.png</texture>
+						<animation type="Conditional" condition="true" loop="true" reversible="false">
+							<effect type="slide" start="-106,0" end="0,0" time="850" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="106,0" time="850" delay="850" tween="sine" easing="inout" />
+							<effect type="zoom" start="40,100" end="100,100" time="850" center="auto" tween="sine" easing="inout" />
+							<effect type="zoom" start="100,100" end="40,100" time="850" delay="850" center="auto" tween="sine" easing="inout" />
+							<effect type="fade" start="0" end="100" time="425" />
+							<effect type="fade" start="100" end="0" time="425" delay="1275" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>18</top>
+						<width>352</width>
+						<height>3</height>
+						<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>105</left>
+						<top>12</top>
+						<width>141</width>
+						<height>16</height>
+						<texture>lumen/beam.png</texture>
+						<animation type="Conditional" condition="true" loop="true" reversible="false">
+							<effect type="slide" start="-106,0" end="0,0" time="850" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="106,0" time="850" delay="850" tween="sine" easing="inout" />
+							<effect type="zoom" start="40,100" end="100,100" time="850" center="auto" tween="sine" easing="inout" />
+							<effect type="zoom" start="100,100" end="40,100" time="850" delay="850" center="auto" tween="sine" easing="inout" />
+							<effect type="fade" start="0" end="100" time="425" />
+							<effect type="fade" start="100" end="0" time="425" delay="1275" />
+						</animation>
+					</control>
+				</control>
+				<control type="group">
 					<animation type="Conditional" condition="Window.IsActive(addoninformation) + !Skin.HasSetting(lumen_lite)" reversible="false">
 						<effect type="fade" start="100" end="0" time="100" />
 					</animation>

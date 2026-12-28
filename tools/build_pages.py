@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
-from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, pill, heading, nav,
+from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
@@ -1908,11 +1908,12 @@ def addon_browser():
 	# it fades in when it is filled; the light on its first card is only there once it has the focus
 	wall = control('group', anim('Conditional', effect('fade', '0', '100', '220', delay='60'), effect('slide', '0,20', '0,0', '300', delay='60', **OUT), condition='!%s + ![%s]' % (LITE, WALL_EMPTY), reversible='false'), installed)
 	loads = label(40, ROWS_Y + 250, ROWS_W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31268]', None, 'center', vis('%s + String.IsEqual(%s,addonbrowser)' % (WALL_EMPTY, FOLDER_IN)), anim('Visible', effect('fade', '0', '100', '200', delay='1000')))  # the second: Kodi skips the animation of what is there as a page opens
+	loads_light = beam(40 + ROWS_W // 2 - 176, ROWS_Y + 340, 352, vis('%s + String.IsEqual(%s,addonbrowser)' % (WALL_EMPTY, FOLDER_IN)), anim('Visible', effect('fade', '0', '100', '200', delay='1000')))
 	head = control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), page_title('$LOCALIZE[24001]'))
 	first = control('group', vis(AT_FIRST), new_folder('addonbrowser'),
 		control('group', vis('!' + on % 9501), *drifts(0, 20), help_beside('$VAR[L_AddonTabAbout]')),
 		control('group', vis(on % 9501), *drifts(0, 20), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
-		wall, loads, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
+		wall, loads, loads_light, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
 
 	# a folder
 	W, R = ROWS_W, 80

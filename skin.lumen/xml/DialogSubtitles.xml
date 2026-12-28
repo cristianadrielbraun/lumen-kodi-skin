@@ -619,6 +619,60 @@
 						</control>
 					</focusedlayout>
 				</control>
+				<!-- while it searches or fetches one: Kodi says so in 140, with these words; under the line about the subtitles the video has -->
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn2</include>
+				<control type="group">
+					<left>28</left>
+					<top>288</top>
+					<width>704</width>
+					<height>40</height>
+					<visible>String.IsEqual(Control.GetLabel(140),$LOCALIZE[24107]) | String.IsEqual(Control.GetLabel(140),$LOCALIZE[24110])</visible>
+					<animation type="Conditional" condition="Control.IsVisible(130)">
+						<effect type="slide" start="0,0" end="0,20" time="0" />
+					</animation>
+					<control type="image">
+						<left>211</left>
+						<top>0</top>
+						<width>282</width>
+						<height>40</height>
+						<texture>lumen/beam_glow.png</texture>
+						<animation type="Conditional" condition="true" loop="true" reversible="false">
+							<effect type="slide" start="-211,0" end="0,0" time="850" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="211,0" time="850" delay="850" tween="sine" easing="inout" />
+							<effect type="zoom" start="40,100" end="100,100" time="850" center="auto" tween="sine" easing="inout" />
+							<effect type="zoom" start="100,100" end="40,100" time="850" delay="850" center="auto" tween="sine" easing="inout" />
+							<effect type="fade" start="0" end="100" time="425" />
+							<effect type="fade" start="100" end="0" time="425" delay="1275" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>18</top>
+						<width>704</width>
+						<height>3</height>
+						<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>211</left>
+						<top>12</top>
+						<width>282</width>
+						<height>16</height>
+						<texture>lumen/beam.png</texture>
+						<animation type="Conditional" condition="true" loop="true" reversible="false">
+							<effect type="slide" start="-211,0" end="0,0" time="850" tween="sine" easing="inout" />
+							<effect type="slide" start="0,0" end="211,0" time="850" delay="850" tween="sine" easing="inout" />
+							<effect type="zoom" start="40,100" end="100,100" time="850" center="auto" tween="sine" easing="inout" />
+							<effect type="zoom" start="100,100" end="40,100" time="850" delay="850" center="auto" tween="sine" easing="inout" />
+							<effect type="fade" start="0" end="100" time="425" />
+							<effect type="fade" start="100" end="0" time="425" delay="1275" />
+						</animation>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ColumnIn1</include>
 				<include content="L_ScrollBar">
 					<param name="of" value="120" />
 					<param name="id" value="60" />
