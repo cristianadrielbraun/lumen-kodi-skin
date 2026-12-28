@@ -5402,8 +5402,8 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /></include>
 							<include content="L_CardShadow"><param name="id" value="1152" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 							<include content="L_LandscapeCard" />
-							<include content="L_DlBadge" />
 							<include content="L_CardSettle"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
+							<include content="L_DlBadge" />
 						</control>
 					</control>
 				</focusedlayout>

@@ -3125,7 +3125,6 @@
 								<textcolor>FFFFFFFF</textcolor>
 								<label>$VAR[L_LibraryJobCaption]</label>
 							</control>
-							<include content="L_DlBadge" />
 							<include content="L_CardSettle">
 								<param name="id" value="$PARAM[id]" />
 								<param name="w" value="400" />
@@ -3133,6 +3132,7 @@
 								<param name="mask" value="mask_landscape.png" />
 								<param name="dark" value="47000000" />
 							</include>
+							<include content="L_DlBadge" />
 						</control>
 					</focusedlayout>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>

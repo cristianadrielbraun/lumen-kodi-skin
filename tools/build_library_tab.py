@@ -428,7 +428,7 @@ def job_row():
 		        E('onclick', RUN % 'dl_menu&whole=1&id=$INFO[Container($PARAM[id]).ListItem.Property(id)]'), use('L_Scroll', time='300'), E('preloaditems', 2),
 		        E('itemlayout', *card(), use('L_CardDim', **size), badge(), width=428, height=310),
 		        E('focusedlayout', control('group', use('L_CardGlide', zoom='104', center='220,132'), use('L_CardShadow', id=of, w='480', h='305', texture='shadow_landscape.png'),
-		                                   *card(), badge(), use('L_CardSettle', **size, dark='47000000')), width=428, height=310),
+		                                   *card(), use('L_CardSettle', **size, dark='47000000'), badge()), width=428, height=310),
 		        E('content', '$PARAM[path]', target='videos', sortby='playlist'), id=of)),
 		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
 
