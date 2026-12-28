@@ -6,6 +6,7 @@ changed, only once. The titles of a row that is added are fetched meanwhile, one
 import contextlib
 import queue
 import threading
+import time
 
 import xbmc
 import xbmcgui
@@ -19,6 +20,7 @@ XML = 'script-lumen-rows.xml'
 FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
+COMES = .3  # seconds: the panel's movement (L_PanelIn), and a little
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'hint': 'Up and Down move the row, OK leaves it there'}
@@ -30,6 +32,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 	lock = threading.RLock()  # Kodi calls onFocus, onClick and onAction from this script's thread, and also while a dialog that one of them opened is there
 	page, at, moving, trying, started = 'movie', FIRST, None, False, False
 	hold, shown, turns, off = None, (None, []), {}, 0  # together(), move(), again(), scroll()
+	gone = False
 	changed, after = False, None  # after: what to do once this is closed
 
 	def onInit(self):
@@ -37,14 +40,36 @@ class Builder(xbmcgui.WindowXMLDialog):
 			return
 		self.started, self.said, self.choices, self.offers, self.turns = True, {}, [], [], {}
 		self.still = config.lite()  # nothing moves
+		opened = time.time()
+		with self.together():
+			for key, text in WORDS.items():
+				self.say(key, t(text))
+			self.say('open', '1')  # the panel comes in now that the window has been loaded; what is on it is kept until that has come to rest
 		self.rows, self.fetch = refresh.rows(), queue.Queue()
 		self.fetcher = threading.Thread(target=self._fetch, name='lumen-rows', daemon=True)
 		self.fetcher.start()
-		for key, text in WORDS.items():
-			self.say(key, t(text))
 		self.draw()
 		self.select(FIRST)
-		self.setFocusId(FIRST)
+		if not self.still:
+			xbmc.sleep(max(1, int(1000 * (opened + COMES - time.time()))))
+		self.say('ready', '1')
+		for _ in range(50):  # the rows can have the focus once they have been drawn
+			xbmc.sleep(20)
+			if self.gone:
+				return
+			self.setFocusId(FIRST)
+			if self.focused() == FIRST:
+				break
+
+	def focused(self):
+		try:
+			return self.getFocusId()
+		except RuntimeError:  # nothing has it
+			return 0
+
+	def close(self):
+		self.gone = True
+		super().close()
 
 	def say(self, key, value):
 		value = str(value)
@@ -180,7 +205,6 @@ class Builder(xbmcgui.WindowXMLDialog):
 			self.turn('tell')
 		self.say('what', t(rowstyles.NAMES[style or now]))
 		self.say('about', t(ABOUT[style or now]))
-		self.say('use', t('In use') if style in (None, now) else t('OK to use it'))
 
 	def offer(self):
 		"""What can be added: (its name, whose it is, the row or how to get to one)."""

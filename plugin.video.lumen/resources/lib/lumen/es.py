@@ -128,8 +128,6 @@ ES = {
 	'A page holds up to %d lists; remove one first': 'Una página admite hasta %d listas; quita una primero',
 	'Add a row': 'Agregar una fila',
 	'Move': 'Mover',
-	'In use': 'En uso',
-	'OK to use it': 'OK para usarlo',
 	'Always the first row': 'Siempre es la primera fila',
 	'From your library': 'De tu biblioteca',
 	'A list from MDBList': 'Una lista de MDBList',

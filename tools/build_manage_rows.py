@@ -8,7 +8,8 @@ its name, the styles it can have, and what else can be done with it; for Add a r
 
   b.page   movie or tv      b.at      the id of the selected row's button        b.moving  a row is being moved
   b.name, b.from   the selected row, and where its titles come from
-  b.what, b.about, b.use   under the styles: the name of the one the focus is on, what it is, and whether the row has it
+  b.open, b.ready   the window has been loaded: its panel comes in; that has come to rest: what is on it fades in
+  b.what, b.about   under the styles: the name of the one the focus is on, and what it is
   b.<n>.go    how row n comes to where it is and to its look (rides()), and b.<n>.was, .wasroom   the look it had; b.199.go   the same for Add a row
   b.turn, b.tell, b.grid, b.picked   a, then b, then a: another row is selected, other words are under the styles, other styles are there, one was chosen; b.flip   the page changed: r or l
   b.<n>.name, .style, .label, .look, .room   row n: its name, the style, its name, which set of colours, and how much room it takes (ROOM)
@@ -25,7 +26,7 @@ HEAD = 40  # a row's name, over its cards
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}  # keep in sync with lumen/builder.py
 SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
 TIME = 220  # ms, as long as the page takes to scroll
-ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 199, 30, 31, 50, 60, 9000, 41, 42, 43
+WAIT, ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 9, 199, 30, 31, 50, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
 CARD_W, CARD_H, STEP, TALL = 228, 122, 251, 180  # a style's drawing, and from one to the next
@@ -92,7 +93,8 @@ def window():
 		bare(ADD, PAGE_W, 104, *[E('onup', FIRST + n, condition=there(n)) for n in range(SLOTS - 1, -1, -1)], E('ondown', 'noop'), E('onleft', 'noop'), E('onright', MORE)))
 	# from Movies to TV Shows and back: a small step to the side
 	flips = [starts('String.IsEqual(%s,%s)' % (prop('flip'), way), effect, start, end) for way, by in (('r', 10), ('l', -10)) for effect, start, end in (('slide', '%d,0' % by, '0,0'), ('fade', '0', '100'))]
-	page = [image(PAD, PAGE_Y, PAGE_W, PAGE_H, 'lumen/card22.png', 'FF0D0D10', '22'),
+	plate = image(PAD, PAGE_Y, PAGE_W, PAGE_H, 'lumen/card22.png', 'FF0D0D10', '22')
+	page = [
 		control('group', *flips, control('grouplist', *box(PAD, PAGE_Y + 8, PAGE_W, PAGE_H - 16), E('orientation', 'vertical'), E('itemgap', LEAST - SLOT), E('usecontrolcoords', 'true'), use('L_Scroll', time='220'),
 			# what is over the rows of Home; as with the rows, the next begins over its end
 			control('group', E('height', 206 + SLOT - LEAST), E('width', PAGE_W), image(20, 0, 845, 210, 'lumen/settings/rows_top_%s.png' % said('page'), 'B3FFFFFF')),
@@ -132,7 +134,7 @@ def window():
 	actions = control('grouplist', *box(LEFT, PAGE_Y + PAGE_H - 64, WIDE, 64), vis(acts), E('orientation', 'horizontal'), E('itemgap', STEP - CARD_W), E('usecontrolcoords', 'true'),
 		back, E('onright', 'noop'), E('onup', STYLES), E('ondown', 'noop'), action(MOVE, 'move'), action(RENAME, 'rename'), action(REMOVE, 'remove'), id=ACTIONS)
 	under = 738
-	about = [label(LEFT, under + 14, 480, 38, 'L_SrcL1', 'lumen_text', said('what'), None, None), label(LEFT + WIDE - 240, under + 14, 240, 38, 'L_Small', 'lumen_text_dim', said('use'), None, 'right'),
+	about = [label(LEFT, under + 14, WIDE, 38, 'L_SrcL1', 'lumen_text', said('what')),
 		label(LEFT, under + 52, WIDE, 36, 'L_Meta', 'lumen_text_dim', said('about'))]
 	adding = selected(ADD)
 	side = control('group', vis('!' + adding), *fades(),
@@ -143,8 +145,14 @@ def window():
 	more = control('group', vis(adding), *fades(),
 		label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('add')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('addto')),
 		row_list(MORE, SIDE, 184, SIDE_W, 72, 10, 'plain', back, E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop')))
-	return dialog(control('group', *box((1920 - W) // 2, (1080 - H) // 2, W, H), use('L_Panel', width=str(W), height=str(H)), heading(PAD, 42, 400, None, said('title')),
-		*tabs, *page, side, more), default=str(FIRST))
+	# the first time all of this is drawn takes long, so it is while nothing moves: 60 ms in which it can't be seen yet (the first effect: else Kodi gives it no focus)
+	content = control('group', vis('!String.IsEmpty(%s)' % prop('ready')), E('animation', E('effect', type='fade', start='100', end='100', time='1'),
+		E('effect', type='fade', start='0', end='100', delay='60', time='200'), type='Visible', condition='!' + LITE, reversible='false'), *page, side, more)
+	window = dialog(control('group', *box((1920 - W) // 2, (1080 - H) // 2, W, H), use('L_Panel', width=str(W), height=str(H)), heading(PAD, 42, 400, None, said('title')),
+		*tabs, plate, content), default=str(WAIT), once='!String.IsEmpty(%s)' % prop('open'))
+	# has the focus until the rows are there
+	next(c for c in window.children if getattr(c, 'tag', None) == 'controls').children.append(bare(WAIT, 1, 1, *[E('on' + way, 'noop') for way in ('up', 'down', 'left', 'right')]))
+	return window
 
 
 if __name__ == '__main__':

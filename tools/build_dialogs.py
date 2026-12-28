@@ -691,14 +691,16 @@ def nav(kind, *targets):
 	return [E(kind, t[0], condition=t[1]) if isinstance(t, tuple) else E(kind, t) for t in targets]
 
 
-def dialog(*controls, default=None, dim=True, opening='L_DialogOpen', more=()):
-	"""A panel in the middle; opening: something else than that (a notice)."""
+def dialog(*controls, default=None, dim=True, opening='L_DialogOpen', more=(), once=None):
+	"""A panel in the middle; opening: something else than that (a notice). once: a condition, for a window that takes long to load: Kodi counts
+	WindowOpen animations from before that, but those of what is in a hidden group only begin when the group is there."""
 	if opening == 'L_DialogOpen':
 		controls = [arriving(c, 'L_PanelIn') for c in controls]
+	controls = [E('include', 'L_Dim') if dim else None, *controls]
 	return E('window',
 	         E('defaultcontrol', default, always='true') if default is not None else None,
 	         E('include', opening) if opening else None, *more,
-	         E('controls', E('include', 'L_Dim') if dim else None, *controls),
+	         E('controls', *([control('group', vis(once), *controls)] if once else controls)),
 	         type='dialog')
 
 
