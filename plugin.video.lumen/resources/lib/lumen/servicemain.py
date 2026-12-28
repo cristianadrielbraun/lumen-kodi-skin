@@ -438,6 +438,11 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('download flags: %s' % e, xbmc.LOGWARNING)
 		refresh.publish()  # rows show straight away from the files on disk; the refresh below updates them
+		try:
+			from lumen import rowstyles
+			rowstyles.sync(refresh.rows())
+		except Exception as e:
+			refresh.log('row styles not told: %s' % e, xbmc.LOGWARNING)
 		self.library_tab()
 		if paths.COREELEC:
 			try:

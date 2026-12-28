@@ -770,6 +770,63 @@ def fills():
 					save(pic, name[len('lumen/'):])
 
 
+def row_styles():
+	"""What the rows' other styles need (build_row_styles.py): masks and rings of their cards, and the places of a Top 10."""
+	save(rounded(587, 330, 16), 'mask_open.png')
+	save(ring(607, 350, around(16, 10), 4, exact=True), 'ring_landscape_open.png')
+	save(shadow(587, 330, 16, 40, 18, 170), 'shadow_open.png')
+	save(rounded(122, 330, 12), 'mask_spine.png')
+	save(rounded(300, 170, 14), 'mask_logo.png')
+	save(ring(320, 190, around(14, 10), 4, exact=True), 'ring_landscape_logo.png')
+	save(rounded(1560, 640, 22).resize((780, 320), Image.BOX), 'mask_bill.png')  # drawn at twice this
+	save(ring(96, 96, around(22, 10), 5, exact=True), 'ring_landscape_bill.png')  # 9-slice, border 40
+	left = rounded(240, 330, 16).crop((0, 0, 220, 330))  # a fact card's poster: its right side is the panel's
+	save(left, 'mask_poster_left.png')
+	save(rounded(240, 330, 16).crop((20, 0, 240, 330)), 'card_right.png')  # 9-slice, border 24
+	save(rounded(590, 330, 16), 'mask_facts.png')
+	save(ring(610, 350, around(16, 10), 4, exact=True), 'ring_landscape_facts.png')
+	save(rounded(140, 210, 10), 'mask_poster_small.png')
+	save(ring(160, 230, around(10, 10), 4, exact=True), 'ring_poster_small.png')
+	if SHAPE == 'round':  # no corners
+		for n in range(1, 11):
+			save(place(n, False), 'place_%d.png' % n)
+			save(place(n, True), 'place_%d_on.png' % n)
+		# over a billboard's picture, for the words on it
+		save(gradient(256, 16, True, [(0, 215), (0.5, 95), (0.75, 0), (1, 0)]), 'bill_left.png')
+
+
+def place(n, on):
+	"""The place in a ranking, as large as the poster beside it: 230 x 270, the number's right side goes behind the poster. on: white, else its outline."""
+	from PIL import ImageFont
+	w, h, line, k = 230, 270, 4, 4
+	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), 350 * k)
+	glyphs = []
+	for c in str(n):
+		x0, y0, x1, y1 = font.getbbox(c)
+		one = Image.new('L', (x1 - x0, y1 - y0))
+		ImageDraw.Draw(one).text((-x0, -y0), c, font=font, fill=255)
+		glyphs.append(one)
+	room, tall = (w - 2 * line) * k, (h - 2 * line) * k
+	gap = -8 * k if len(glyphs) > 1 else 0
+	wide = sum(g.width for g in glyphs) + gap * (len(glyphs) - 1)
+	shrink = min(1, room / wide)  # 10 is narrower, not smaller
+	mask = Image.new('L', (w * k, h * k))
+	x = w * k - line * k - round(wide * shrink)
+	for g in glyphs:
+		g = g.resize((round(g.width * shrink), g.height), Image.LANCZOS)
+		mask.paste(ImageChops.lighter(g, mask.crop((x, line * k + tall - g.height, x + g.width, line * k + tall))), (x, line * k + tall - g.height))
+		x += g.width + round(gap * shrink)
+	if not on:
+		inner = mask
+		for _ in range(line * k // 2):  # 3 x 3 at a time, by turns a square and a cross: about round
+			inner = inner.filter(ImageFilter.MinFilter(3))
+			inner = ImageChops.darker(ImageChops.darker(inner, ImageChops.offset(inner, 1, 0)), ImageChops.darker(ImageChops.offset(inner, 0, 1), ImageChops.darker(ImageChops.offset(inner, -1, 0), ImageChops.offset(inner, 0, -1))))
+		mask = ImageChops.subtract(mask, inner)
+	out = Image.new('RGBA', (w, h), (255, 255, 255, 0) if on else (0x8E, 0x8E, 0x96, 0))
+	out.putalpha(mask.resize((w, h), Image.BOX))
+	return out
+
+
 def generate(shape):
 	"""Every texture, drawn for one shape: {name: image}."""
 	global SHAPE, DONE
@@ -801,6 +858,7 @@ def generate(shape):
 	save(ring(240, 350, around(16, 10), 4, exact=True), 'ring_poster.png')
 	save(ring(420, 245, around(16, 10), 4, exact=True), 'ring_landscape.png')
 	save(ring(260, 260, around(16, 10), 4, exact=True), 'ring_square.png')
+	row_styles()
 	# the guide's progress indicator (epggrid progresstexture, border="0,0,8,0"): drawn from the grid's left edge to
 	# now; a faint tint over what has passed and a line at now
 	now = Image.new('RGBA', (32, 8), (255, 255, 255, 14))

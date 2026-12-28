@@ -12,6 +12,7 @@ import re
 from xml.sax.saxutils import escape, quoteattr
 
 import build_library_tab as library
+import build_row_styles as styles
 from build_dialogs import around
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
@@ -327,6 +328,36 @@ def shown_condition(rows, i):
 	return has_cards(rows[i]) + ('' if i < ALWAYS else ' + ' + near_condition(rows, i, len(rows)))
 
 
+def after_condition(rows, i):
+	"""The gap after row i (L_Gap) comes in the same frame as the row below it, not before: going down to the last row there is, Kodi scrolls to the page's
+	end, and with the gap already there that is further than the row."""
+	near = [near_condition(rows, i + 1, len(rows))] if ALWAYS <= i + 1 < len(rows) else []
+	return ' + '.join([slot(rows[i]['conf_page'], rows[i]['n'], 'Property(after)')] + near)
+
+
+LOOKS_OF_ROWS = {'L_LandscapeRow': 'L_HomeFirst', 'L_PosterRow': 'L_HomeRow'}  # what each is unless its user chose another look
+
+
+def home_rows():
+	"""L_HomeFirst (Continue Watching) and L_HomeRow: a row of Movies or TV Shows, as posters, wide cards or in one of the other looks (build_row_styles.py). And
+	what tells which cards the focus is on, for when all rows are as they come: with other looks Kodi reads that file first, and has these from there."""
+	takes = 'id', 'title', 'path', 'shown', 'up', 'down', 'back', 'passed', 'far', 'home', 'cards', 'autoscroll'
+	id = '$PARAM[id]'
+	out = []
+	for name, usual, other, style in (('L_HomeFirst', 'L_LandscapeRow', 'L_PosterRow', 'poster'), ('L_HomeRow', 'L_PosterRow', 'L_LandscapeRow', 'wide')):
+		as_ = lambda look, when, *more: '<include content="%s" condition="%s">%s</include>' % (look, escape(when), ''.join([param(k, '$PARAM[%s]' % k) for k in takes] + list(more)))
+		first = [param('watched', 'true')] if name == 'L_HomeFirst' else []
+		out.append('\t<include name="%s"><definition>%s%s%s</definition></include>' % (name,
+			as_(usual, '!' + styles.has(id), param('tall', styles.IS_TALL)), as_(other, styles.has(id, style), param('tall', styles.IS_TALL), *first),
+			as_('L_StyledRow', '%s + !%s' % (styles.has(id), styles.has(id, style)), param('after', '$PARAM[after]'))))
+	rows = [r for p in pages() for r in p['rows'] if 'n' in r]
+	of = lambda look: [r for r in rows if r['include'] == look]
+	moved = lambda way: ' | '.join('Container(%d).%s' % (r['id'], way) for r in rows)
+	return out + [expression('L_OnPosterRow', on_rows(of('L_PosterRow'))), expression('L_OnWideRow', on_rows(of('L_LandscapeRow'))), expression('L_OnStyledRow', 'false'), expression('L_NextStyled', 'false'),
+	              expression('L_Rows_next', moved('OnNext')), expression('L_Rows_prev', moved('OnPrevious')),
+	              '\t<include name="L_TallRow"><height>%d</height></include>' % styles.TALL, '\t<include name="L_TallPage"><height>%d</height><itemgap>-%d</itemgap></include>' % (styles.TALL, styles.TALL_PEEK)]
+
+
 def far_condition(rows, i):
 	"""The focus is more than KEEP rows below."""
 	return on_rows(rows[i + 1 + KEEP:])
@@ -425,6 +456,7 @@ def build():
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
 	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + !%s' % (LITE, library.SHELVES)), name)  # of the Library tab's two looks with walls
 	w('\t' + inc('L_HomeLeaves'))
+	bare = lambda name: '<include condition="%s">%s</include>' % (escape(styles.IS_TALL), name)  # a row that takes the hero's place (build_row_styles.py)
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
 	w('\t' + inc('L_HomeOpens'))
 	w('\t<controls>')
@@ -435,7 +467,7 @@ def build():
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
 	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack') + wall_inc('L_WallPictureBack'))
-	w('\t\t<control type="group">%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), param('art', '$VAR[L_Hero_fanart]')))
+	w('\t\t<control type="group">%s%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), bare('L_BareFades'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible>%s</control>' % (escape(PAGE % 'search'), inc('L_TabFades')))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_SunkUnder'))
@@ -458,7 +490,7 @@ def build():
 	x.extend(lite_snap(top_bar_background()))
 	w('\t\t</control>')
 
-	w('\t\t<control type="group">' + moves('L_HomeWords'))
+	w('\t\t<control type="group">' + moves('L_HomeWords') + bare('L_BareFades'))
 	# the last one first: each looks at how the next was on the frame before
 	for media, built in BUILT.items():
 		for n, when in reversed(list(zip(built, ['!Container(%d).IsUpdating' % SURPRISE[media]] + ['Control.IsVisible(%d)' % b for b in built]))):
@@ -497,8 +529,11 @@ def build():
 		w('\t\t\t' + layer(p['page'], 2))
 		w('\t\t\t<control type="group">')
 		w('\t\t\t\t<top>%d</top>' % ROWS_TOP)
+		tall = bare('L_TallPage') if 'n' in rows[0] else ''
+		if tall:
+			w('\t\t\t\t' + bare('L_BareLift'))
 		w('\t\t\t\t<control type="grouplist" id="%d">' % p['group'])
-		w('\t\t\t\t\t<width>1920</width>')
+		w('\t\t\t\t\t<width>1920</width>' + tall)  # of two heights Kodi takes the first
 		w('\t\t\t\t\t<height>%d</height>' % (ROW_HEIGHT + PEEK))
 		w('\t\t\t\t\t<itemgap>%d</itemgap>' % -PEEK)
 		w('\t\t\t\t\t<include content="L_Scroll"><param name="time" value="250" /></include>')  # Lite: quicker
@@ -506,8 +541,8 @@ def build():
 		for i, r in enumerate(rows):
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
-			w('\t\t\t\t\t<include content="%s">' % r['include'])
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'),
+			w('\t\t\t\t\t<include content="%s">' % (LOOKS_OF_ROWS[r['include']] if 'n' in r else r['include']))
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'), *([('after', after_condition(rows, i))] if 'n' in r else []),
 			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
@@ -529,16 +564,18 @@ def build():
 	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
 	w('\t\t<!-- the ring -->')
 	w('\t\t<control type="group">' + inc('L_RingBack'))
-	wide = ' | '.join(on_rows([r]) if 'n' in r else '[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
-	                  for p in ps for r in p['rows'] if r['include'] == 'L_LandscapeRow')
-	posters = on_rows([r for p in ps for r in p['rows'] if r['include'] == 'L_PosterRow'])
+	wide = ' | '.join(['$EXP[L_OnWideRow]'] + ['[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
+	                  for p in ps for r in p['rows'] if 'n' not in r])
+	posters = '$EXP[L_OnPosterRow]'
 	shelves = {name: ' | '.join('[%s + %s]' % (on_rows([r]), has_items(r['id'])) for r in LIBRARY_ROWS if r['include'] == name) for name in ('L_PosterRow', 'L_LibraryJobRow')}
 	posters, wide = '%s | %s' % (posters, shelves['L_PosterRow']), '%s | %s' % (wide, shelves['L_LibraryJobRow'])
-	every = [r for p in ps for r in p['rows']] + LIBRARY_ROWS
+	every = [r for p in ps for r in p['rows'] if 'n' not in r] + LIBRARY_ROWS
 	for name, shown, sort in (('L_GlidePosters', posters, ('L_PosterRow',)), ('L_GlideWide', wide, ('L_LandscapeRow', 'L_LibraryJobRow'))):
-		ids = [r['id'] for r in every if r['include'] in sort]
+		turned = around(*[r['id'] for r in every if r['include'] in sort])
+		turned = dict(turned, set={'L_GlidePosters': '1102', 'L_GlideWide': '1101'}[name], next='$EXP[L_Rows_next] | ' + turned['next'], prev='$EXP[L_Rows_prev] | ' + turned['prev'])
 		w('\t\t<include content="%s">%s%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown), ''.join(
-			param(k, v) for k, v in around(*ids).items())))
+			param(k, v) for k, v in turned.items())))
+	w('\t\t<include condition="%s">L_StyledRings</include>' % escape(styles.STYLED))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
@@ -632,7 +669,7 @@ def top_bar_background():
 		out.append('\t\t<control type="group"><left>%d</left><top>%d</top><visible>%s</visible>%s' % (gx, gy, escape(shown), fade_out(SEARCH)))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
 		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture></control>' % (gw, gh, mask))
+		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include></control>' % (gw, gh, mask, escape(styles.IS_TALL)))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
@@ -828,6 +865,7 @@ def slot_vars():
 		out.append(variable('L_Search_' + name, (*(((LOCAL, EMPTY_DIR),) if name != 'mine' else ()),
 			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % action), (None, EMPTY_DIR))))
 	out.append(variable('L_HomeSetup', [(at, '$INFO[Window(Home).Property(lumen.none.%s)]' % media) for media, at in NONE.items()] + [(None, '$INFO[Window(Home).Property(lumen.setup)]')]))
+	out.extend(home_rows())
 	out.extend(hero_vars(pages()))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'

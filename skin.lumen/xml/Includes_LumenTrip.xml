@@ -240,6 +240,7 @@
 		<value condition="$EXP[L_TripBelow1508]">posters</value>
 		<value condition="$EXP[L_TripBelow1506]">wide</value>
 		<value condition="$EXP[L_TripBelow1507]">buttons</value>
+		<value condition="$EXP[L_NextStyled]">styled</value>
 		<value>posters</value>
 	</variable>
 	<variable name="L_TripNext0">
@@ -1446,11 +1447,11 @@
 	<expression name="L_TripPlace6">[$EXP[L_TripInPlace] + [$EXP[L_MvAt1] + Container(1191).Position(6) | $EXP[L_MvAt2] + Container(1193).Position(6) | $EXP[L_MvAt3] + Container(1195).Position(6)] | !$EXP[L_TripInPlace] + Integer.IsGreaterOrEqual(Window(Home).Property(lumen.nav.pos),6)]</expression>
 	<expression name="L_TripComes">[[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Skin.String(lumen_library_view),shelves)] + ![Control.HasFocus(1501) | Control.HasFocus(1506)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]]] | [Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Skin.String(lumen_library_view),shelves)] + ![Control.HasFocus(1501) | Control.HasFocus(1506)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]] | $EXP[L_TripElse] | [Window.Previous(1153) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !Window.IsActive(1153) + [$EXP[L_OnRow] | $EXP[L_TripOnWall]]]]</expression>
 	<expression name="L_TripLogo">[Container.ListItem.Property(clearlogo) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + Container(1710).ListItem.Property(clearlogo) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + Container(1715).ListItem.Property(clearlogo)]]</expression>
-	<expression name="L_TripOnWide">[Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302) | [Control.HasFocus(1501) | Control.HasFocus(1506)] | Control.HasFocus(1710) | Control.HasFocus(1715)]</expression>
+	<expression name="L_TripOnWide">[$EXP[L_OnWideRow] | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302) | [Control.HasFocus(1501) | Control.HasFocus(1506)] | Control.HasFocus(1710) | Control.HasFocus(1715)]</expression>
 	<expression name="L_TripLeaves">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)]</expression>
 	<expression name="L_TripPicks">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + String.IsEqual(Window(Home).Property(lumen.page),surprise)</expression>
-	<expression name="L_TripPoster">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [Control.HasFocus(1102) | Control.HasFocus(1103) | Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | Control.HasFocus(1202) | Control.HasFocus(1203) | Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | Control.HasFocus(1502) | Control.HasFocus(1503) | Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508)]</expression>
-	<expression name="L_TripWide">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [Control.HasFocus(1101) | Control.HasFocus(1201) | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)]</expression>
+	<expression name="L_TripPoster">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [$EXP[L_OnPosterRow] | Control.HasFocus(1502) | Control.HasFocus(1503) | Control.HasFocus(1504) | Control.HasFocus(1505) | Control.HasFocus(1508)]</expression>
+	<expression name="L_TripWide">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [$EXP[L_OnWideRow] | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)]</expression>
 	<include name="L_HomeArt00">
 		<control type="group">
 			<visible>$EXP[L_TripFolds]</visible>
@@ -6855,7 +6856,7 @@
 			<control type="group">
 				<visible>[$EXP[L_TripBack] | $EXP[L_OnRow] | Control.HasFocus(1702)]</visible>
 				<control type="group">
-					<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+					<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + Container.Position(0)">
 							<effect type="slide" start="34.5,586" end="0,0" time="360" tween="sine" easing="inout" />
@@ -7557,7 +7558,7 @@
 				<effect type="fade" start="100" end="100" time="360" />
 			</animation>
 			<control type="group">
-				<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+				<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripFilm] + Container.Position(0)">
 						<effect type="slide" start="34.5,656" end="0,0" time="360" tween="sine" easing="inout" />
@@ -9560,7 +9561,7 @@
 			<control type="group">
 				<visible>[$EXP[L_TripBack] | $EXP[L_OnRow] | Control.HasFocus(1702)]</visible>
 				<control type="group">
-					<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+					<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + Container.Position(0)">
 							<effect type="slide" start="34.5,586" end="0,0" time="360" tween="sine" easing="inout" />
@@ -10274,7 +10275,7 @@
 				<effect type="fade" start="100" end="100" time="360" />
 			</animation>
 			<control type="group">
-				<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+				<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(0)">
 						<effect type="slide" start="34.5,656" end="0,0" time="360" tween="sine" easing="inout" />
@@ -11365,7 +11366,7 @@
 			<control type="group">
 				<visible>[$EXP[L_TripBack] | $EXP[L_OnRow] | Control.HasFocus(1702)]</visible>
 				<control type="group">
-					<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+					<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripSomeone] + Container.Position(0)">
 							<effect type="slide" start="34.5,586" end="0,0" time="360" tween="sine" easing="inout" />
@@ -15451,6 +15452,37 @@
 			</animation>
 		</definition>
 	</include>
+	<include name="L_StyledBack">
+		<param name="id" default="0" />
+		<definition>
+			<animation type="Conditional" condition="$EXP[L_TripComes] + Control.HasFocus($PARAM[id])">
+				<effect type="fade" start="100" end="100" time="400" />
+				<effect type="fade" start="100" end="0" time="220" delay="100" />
+				<effect type="slide" start="0,0" end="0,30" time="320" tween="cubic" easing="in" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripComes] + !Control.HasFocus($PARAM[id])">
+				<effect type="fade" start="100" end="100" time="521" />
+				<effect type="fade" start="100" end="0" time="200" delay="201" />
+				<effect type="slide" start="0,0" end="0,80" time="380" tween="cubic" easing="in" delay="21" />
+				<effect type="fade" start="100" end="99" time="1" />
+			</animation>
+			<animation type="Conditional" condition="Window.IsActive(1155) + Control.HasFocus($PARAM[id])" reversible="false">
+				<effect type="fade" start="100" end="0" time="140" />
+			</animation>
+			<animation type="Conditional" condition="![Window.IsActive(1155) + Control.HasFocus($PARAM[id])]" reversible="false">
+				<effect type="fade" start="0" end="100" time="200" delay="80" />
+			</animation>
+			<animation type="Conditional" condition="Window.IsActive(1155) + !Control.HasFocus($PARAM[id])" reversible="false">
+				<effect type="fade" start="100" end="0" time="140" />
+				<effect type="slide" start="0,0" end="0,60" time="300" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![Window.IsActive(1155) + !Control.HasFocus($PARAM[id])]" reversible="false">
+				<effect type="fade" start="0" end="100" time="200" delay="120" />
+				<effect type="slide" start="0,80" end="0,0" time="380" delay="120" tween="cubic" easing="out" />
+				<effect type="fade" start="99" end="100" time="1" delay="520" />
+			</animation>
+		</definition>
+	</include>
 	<include name="L_RingBack">
 		<animation type="Conditional" condition="$EXP[L_TripClosing]">
 			<effect type="fade" start="100" end="100" time="420" />
@@ -15474,7 +15506,7 @@
 				<effect type="fade" start="100" end="100" time="470" />
 			</animation>
 			<control type="group">
-				<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+				<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 				<control type="group">
 					<left>20</left>
 					<top>570</top>
@@ -16706,7 +16738,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>[!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) | $EXP[L_TripOnWide]]</visible>
+				<visible>[!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) | $EXP[L_TripOnWide]]</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls]">
 					<effect type="fade" start="100" end="100" time="240" />
 					<effect type="fade" start="0" end="100" time="200" />
@@ -16729,22 +16761,22 @@
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),6)">
 					<effect type="slide" start="-1488,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(1)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(1)">
 					<effect type="slide" start="248,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(2)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(2)">
 					<effect type="slide" start="496,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(3)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(3)">
 					<effect type="slide" start="744,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(4)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(4)">
 					<effect type="slide" start="992,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(5)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(5)">
 					<effect type="slide" start="1240,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(6)">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) + Container.Position(6)">
 					<effect type="slide" start="1488,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_TripOnWide] + Container.Position(1)">
@@ -16838,7 +16870,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>!$EXP[L_TripOnWide] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
+				<visible>!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(1)">
 						<effect type="slide" start="0,0" end="-248,0" time="380" tween="cubic" easing="in" />
@@ -18205,6 +18237,8 @@
 		<onunload condition="$EXP[L_TripLeaves] + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search) | String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Skin.String(lumen_library_view),shelves)]">SetProperty(lumen.trip.stage,rows,home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + String.IsEqual(Window(Home).Property(lumen.page),surprise)">SetProperty(lumen.trip.stage,surprise,home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnWall]">SetProperty(lumen.trip.stage,wall,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnStyledRow]">SetProperty(lumen.trip.stage,styled,home)</onunload>
+		<onunload>ClearProperty(lumen.trip.row,home)</onunload>
 		<onunload condition="$EXP[L_TripPoster]">SetProperty(lumen.trip.row,poster,home)</onunload>
 		<onunload condition="$EXP[L_TripWide]">SetProperty(lumen.trip.row,wide,home)</onunload>
 		<onunload condition="$EXP[L_TripPicks]">SetProperty(lumen.trip.row,wide,home)</onunload>

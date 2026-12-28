@@ -7,6 +7,8 @@
 	<include file="Includes_LumenPages.xml" />
 	<!-- the movements between Home and the pages, which Lite doesn't have, and those of the walls of Home's Library tab, for the look it has: changing
 	     either loads the skin again -->
+	<!-- the other looks of the rows of Movies and TV Shows, when one has one (Manage rows): before the files that say how it is without -->
+	<include file="Includes_LumenRowStyles.xml" condition="!String.IsEmpty(Skin.String(lumen_styles))" />
 	<include file="Includes_LumenHomeTabs.xml" condition="!Skin.HasSetting(lumen_lite)" />
 	<include file="Includes_LumenTrip.xml" condition="!Skin.HasSetting(lumen_lite)" />
 	<include file="Includes_LumenTripTabs.xml" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),shelves) + !String.IsEqual(Skin.String(lumen_library_view),columns)" />

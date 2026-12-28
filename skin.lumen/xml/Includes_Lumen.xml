@@ -861,7 +861,20 @@
 
 	<!-- A poster row's cards (L_PosterRow, the person page's Known for): poster, Top 10 number, badges, download
 	     badge; focused: zoom, shadow. The ring is the page's: L_GlidePosters. $PARAM[id]: the row -->
+	<include name="L_PosterWatched">
+		<control type="progress">
+			<left>36</left>
+			<top>330</top>
+			<width>188</width>
+			<height>8</height>
+			<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg>
+			<midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
+			<info>ListItem.Property(percent)</info>
+			<visible>ListItem.Property(percent)</visible>
+		</control>
+	</include>
 	<include name="L_PosterLayouts">
+		<param name="watched">false</param>
 		<definition>
 			<itemlayout width="248" height="370">
 				<control type="image">
@@ -879,6 +892,7 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
+				<include condition="$PARAM[watched]">L_PosterWatched</include>
 				<control type="group">  <!-- most cards have none of these: one check instead of ten, each frame -->
 					<visible>ListItem.Property(extra)</visible>
 					<include>L_PosterExtras</include>
@@ -908,6 +922,7 @@
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
 					</control>
+					<include condition="$PARAM[watched]">L_PosterWatched</include>
 					<control type="group">
 						<visible>ListItem.Property(extra)</visible>
 						<include>L_PosterExtras</include>
@@ -1037,11 +1052,14 @@
 		<param name="lasts">false</param>  <!-- when far, it is drawn a moment longer (Surprise) -->
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
+		<param name="tall">false</param>  <!-- a row of Home, on a page with a billboard or fact cards (tools/build_row_styles.py) -->
 		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<param name="list">false</param>  <!-- the full list's -->
 		<param name="only" />  <!-- L_RowClick's -->
+		<param name="watched">false</param>  <!-- Continue Watching as posters: with how far each was watched -->
 		<definition>
 			<control type="group">
+				<include condition="$PARAM[tall]">L_TallRow</include>
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<visible>$PARAM[shown]</visible>
@@ -1076,7 +1094,7 @@
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
-					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
+					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /><param name="watched" value="$PARAM[watched]" /></include>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
@@ -1093,9 +1111,11 @@
 		<param name="lasts">false</param>  <!-- when far, it is drawn a moment longer (Surprise) -->
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
+		<param name="tall">false</param>  <!-- a row of Home, on a page with a billboard or fact cards (tools/build_row_styles.py) -->
 		<param name="cards">true</param>  <!-- a row of Home: it has cards. When its last one goes, the focus does too (L_RowGoes) -->
 		<definition>
 			<control type="group">
+				<include condition="$PARAM[tall]">L_TallRow</include>
 				<height>550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<visible>$PARAM[shown]</visible>

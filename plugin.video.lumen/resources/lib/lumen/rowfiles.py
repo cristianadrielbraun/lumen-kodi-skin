@@ -9,7 +9,7 @@ In addon_data/plugin.video.lumen/rows:
                             in it, or not fetched yet: refresh.py publishes each one as it comes) has neither, and Home
                             leaves it out without loading it. hero marks the row of each page whose card the hero shows
                             while the focus is in the top bar; the page's first entry has turns when it goes through that
-                            row's cards by itself (the Top 10)
+                            row's cards by itself (the Top 10); after: it has others below it
   index.<version>.m3u8      the same under a name of its own, given to Home as Window(Home).Property(lumen.rows) when it
                             changes: Kodi loads a list again when its path does. Same for a row's file
   state.json                what each file was made from: publish() writes only the rows that changed
@@ -28,7 +28,7 @@ import zlib
 import xbmc
 import xbmcgui
 
-from lumen import cards, config, lang, nav
+from lumen import cards, config, lang, nav, rowstyles
 from lumen.store import save
 
 VERSION = 2  # bump when what a file holds changes, so that every row is written again
@@ -97,6 +97,7 @@ class _Publisher:
 		self.folder = os.path.join(store.base, 'rows')
 		self.store = store
 		self.mine = {row['key'] for page in config.PAGES for row in rows[page] if row['source'] == 'library'}
+		self.brief = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'facts'}
 		self.pages = [rows[page][:config.SLOTS] for page in config.PAGES]
 		self.look = cards.Look()
 		self.limit = config.row_limit()
@@ -115,7 +116,7 @@ class _Publisher:
 	def sign(self, key, ids):
 		"""What a row's file depends on; ids: its titles' download ids."""
 		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs},
-		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else [])
+		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else []) + (['brief'] if key in self.brief else [])
 
 	def write(self, name, text):
 		"""Whole or not at all: Kodi may be reading."""
@@ -137,17 +138,17 @@ class _Publisher:
 		made['row'] = name = row_name(key, version)
 		if not self.plain:
 			try:
-				self.write(name + '.m3u8', self.text(row, name, key in self.mine))
+				self.write(name + '.m3u8', self.text(row, name, key in self.mine, key in self.brief))
 				return dict(made, path=FOLDER + name + '.m3u8')
 			except (OSError, ValueError) as e:
 				xbmc.log('[lumen] row %s not written: %s' % (key, e), xbmc.LOGWARNING)
 		return dict(made, path=PLUGIN % (key, version))
 
-	def text(self, row, name, mine):
-		"""A row's file; name: row_name(); mine: cards.facts()."""
+	def text(self, row, name, mine, brief):
+		"""A row's file; name: row_name(); mine, brief: cards.facts()."""
 		out = ['#EXTM3U\n']
 		for it in row:
-			label, props, _ = cards.facts(it, self.look, mine)
+			label, props, _ = cards.facts(it, self.look, mine, brief)
 			path = it['path']
 			if it.get('mediatype') in ('movie', 'episode'):
 				props['isplayable'] = 'true'  # for the remote's Play key
@@ -175,6 +176,8 @@ class _Publisher:
 					row = rows[n]
 					title = self.title(row, made)
 					props.update((k, made[row['key']][k]) for k in ('path', 'row') if made[row['key']][k])
+				if any(made[r['key']]['path'] for r in rows[n + 1:]):
+					props['after'] = '1'
 				if n == hero[page][0]:
 					props['hero'] = '1'
 				if n == 0 and hero[page][1]:

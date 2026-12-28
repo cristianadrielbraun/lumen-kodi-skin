@@ -1,0 +1,371 @@
+"""Generates skin.lumen/xml/Includes_LumenRowStyles.xml: the looks a row of Movies and TV Shows can have besides posters and wide cards.
+
+Run: python3 tools/build_row_styles.py (build_home.py takes the expressions and the page's geometry from here: run it after)
+
+Which row has which is in the skin string lumen_styles, "1102spine.1204bill": the row's id and its style, only of those that aren't as
+they come (lumen/rowstyles.py, Manage rows). It is read as the skin loads, which it does again when it changes. Kodi reads this file only
+when there is one (Includes.xml), before the one that says how it is without (Includes_LumenSlots.xml, build_home.py home_rows()): of two
+expressions with one name it keeps the first. So who has no styles pays nothing for them.
+
+A page of Home scrolls right as long as each row's group is as tall as the page's window (build_home.py). A row that takes more or less
+room than ROW_HEIGHT has a gap after it, a group with nothing in it, while there is a row below (after, lumen/rowfiles.py): how far
+it is from one row to the next is ROW_HEIGHT and that. A billboard and fact cards take the place of the hero, as they say the same:
+while the focus is on them the page's rows are LIFT higher, and the hero is gone (bare). Then the window has to reach down to
+the bottom of the screen from there, so all the groups are taller (tall).
+
+A card that opens (unfold, spine) is Kodi's focusedlayout, which is wider than the itemlayout. Kodi changes them at once, so the card that opens slides in from
+where it was, and the one that closes too: which of them moves depends on the way the list goes.
+"""
+import os
+from xml.sax.saxutils import escape, quoteattr
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenRowStyles.xml')
+SETTING = 'Skin.String(lumen_styles)'
+LITE = 'Skin.HasSetting(lumen_lite)'
+SLOTS, FIRST = 24, (1101, 1201)  # keep in sync with build_home.py and lumen/rowstyles.py
+IDS = [first + n for first in FIRST for n in range(SLOTS)]
+ROW_HEIGHT, PEEK = 440, 110  # build_home.py
+LIFT = 380  # a bare row's title is this much higher
+TALL, TALL_PEEK = 940, 500  # the page's window with a bare row in it: from there to the bottom of the screen; ROW_HEIGHT + TALL_PEEK
+STYLES = {  # from one row to the next, the list's height
+	'unfold': (440, 370), 'spine': (440, 370), 'bill': (780, 680), 'logo': (340, 220), 'facts': (450, 370), 'double': (560, 482), 'num': (440, 370)}
+BARE = 'bill', 'facts'
+OPEN = 587  # as wide as a picture 330 tall is
+FULL = 615  # an open card and the space after it
+
+
+def has(id, style=''):
+	return 'String.Contains(%s,%s%s)' % (SETTING, id, style)
+
+
+STYLED = '!String.IsEmpty(%s)' % SETTING
+IS_TALL = '[%s]' % ' | '.join('String.Contains(%s,%s)' % (SETTING, style) for style in BARE)
+
+
+def on(style):
+	"""The focus is on a row that looks so. Kodi works each Control.HasFocus out once a frame, and doesn't ask the rest when it is false."""
+	return ' | '.join('[Control.HasFocus(%d) + %s]' % (id, has(id, style)) for id in IDS)
+
+
+def on_poster():
+	return ' | '.join('[Control.HasFocus(%d) + %s]' % (id, has(id, 'poster') if id in FIRST else '!' + has(id)) for id in IDS)
+
+
+def on_wide():
+	return ' | '.join('[Control.HasFocus(%d) + %s]' % (id, '!' + has(id) if id in FIRST else has(id, 'wide')) for id in IDS)
+
+
+def moved(way):
+	return ' | '.join('Container(%d).%s' % (id, way) for id in IDS)
+
+
+def param(name, value):
+	return '<param name="%s" value=%s />' % (name, quoteattr(str(value)))
+
+
+def use(name, when=None, **params):
+	return '<include content="%s"%s>%s</include>' % (name, ' condition=%s' % quoteattr(when) if when else '', ''.join(param(k, v) for k, v in params.items()))
+
+
+def anim(kind, effect, start, end, time, when=None, more=''):
+	return '<animation effect="%s" start="%s" end="%s" time="%d" reversible="false"%s%s>%s</animation>' % (effect, start, end, time, more, ' condition=%s' % quoteattr(when) if when else '', kind)
+
+
+OUTWARD = ' tween="cubic" easing="out"'
+
+
+def there_and_back(at, by, time, effect='slide', at_rest='0,0'):
+	return anim('Conditional', effect, at_rest, by, time, at, OUTWARD) + anim('Conditional', effect, by, at_rest, time, '![%s]' % at, OUTWARD)
+
+
+def not_lite(name):
+	return '<include condition="!%s">%s</include>' % (LITE, name)
+
+
+# --- What cards are made of ---------------------------------------------------------------------------------------------
+
+P = 'ListItem.Property(%s)'
+ID = '$PARAM[id]'
+ON = 'Control.HasFocus(%s)' % ID
+
+
+def box(x, y, w, h):
+	return '<left>%d</left><top>%d</top><width>%d</width><height>%d</height>' % (x, y, w, h)
+
+
+def vis(when):
+	return '<visible>%s</visible>' % escape(when) if when else ''
+
+
+def group(*parts, x=0, y=0, when=None):
+	return '<control type="group">%s%s%s</control>' % ('<left>%d</left><top>%d</top>' % (x, y) if x or y else '', vis(when), ''.join(parts))
+
+
+def image(x, y, w, h, texture, colour=None, when=None, border=None, mask=None, more=''):
+	attrs = ''.join(' %s="%s"' % (k, v) for k, v in (('border', border), ('diffuse', mask and 'lumen/' + mask), ('colordiffuse', colour)) if v)
+	return '<control type="image">%s<texture%s>%s</texture>%s%s</control>' % (box(x, y, w, h), attrs, texture, vis(when), more)
+
+
+def picture(x, y, w, h, of, mask, when=None, more=''):
+	return '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture>%s%s</control>' % (box(x, y, w, h), mask, P % of, vis(when), more)
+
+
+def blank(x, y, w, h, mask):
+	"""Under a picture that may still be missing."""
+	return image(x, y, w, h, 'lumen/white.png', '1FFFFFFF', mask=mask)
+
+
+def words(x, y, w, h, font, text, colour='FFFFFFFF', align='left', aligny='center', when=None, more='', lines=False):
+	return '<control type="%s">%s<align>%s</align><aligny>%s</aligny><font>%s</font><textcolor>%s</textcolor><label>%s</label>%s%s</control>' % (
+		'textbox' if lines else 'label', box(x, y, w, h), align, aligny, font, colour, text, vis(when), more)
+
+
+NAME = '$INFO[ListItem.Label]'
+SHADED = '<shadowcolor>99000000</shadowcolor>'
+FACTS = '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(genre),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]$INFO[ListItem.Property(mins),  •  , $LOCALIZE[31810]]'
+
+
+def logo(x, y, w, h, align='left', aligny='bottom', font='L_Header'):
+	"""The title's logo, or its name."""
+	return ('<control type="image">%s<aspectratio align="%s" aligny="%s">keep</aspectratio><texture background="true">$INFO[%s]</texture></control>' % (box(x, y, w, h), align, aligny, P % 'clearlogo') +
+	        words(x, y, w, h, font, NAME, align=align, aligny=aligny, when='!%s + !%s' % (P % 'clearlogo', P % 'tile'), more=SHADED))
+
+
+def bar(x, y, w):
+	"""How much of it was watched."""
+	return ('<control type="progress">%s<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg><midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture><info>%s</info>%s</control>' % (
+		box(x, y, w, 8), P % 'percent', vis(P % 'percent')))
+
+
+def chip(x, y, w, of, font='L_SrcL2', when=None):
+	"""A small dark label over a picture."""
+	when = when or P % of
+	return image(x, y, w, 40, 'lumen/chip9.png', 'E60B0B0F', when, 9) + words(x - 3, y, w + 6, 40, font, '$INFO[%s]' % (P % of), align='center', when=when)
+
+
+def place(x, y):
+	"""Its place in a Top 10, where the card has no room for the poster's large number."""
+	return chip(x, y, 52, 'rank', 'L_SrcL1', '%s + !Skin.HasSetting(lumen_no_rank)' % (P % 'rank'))
+
+
+def tile(x, y, w, h, mask, font='L_Header'):
+	"""A genre: its name over the picture, dim."""
+	return image(x, y, w, h, 'lumen/white.png', '99000000', P % 'tile', mask=mask) + words(x + 10, y, w - 20, h, font, NAME, align='center', when=P % 'tile', more=SHADED, lines=True)
+
+
+def extras(*parts):
+	"""Most cards have none of these: one question instead of many, each frame."""
+	return group(*parts, when=P % 'extra')
+
+
+def marks(**params):
+	return extras(use('L_DlBadge', **params))
+
+
+def dim(w, h, mask):
+	return use('L_CardDim', id=ID, w=w, h=h, mask=mask)
+
+
+def settle(w, h, mask, dark='47000000'):
+	return use('L_CardSettle', id=ID, w=w, h=h, mask=mask, dark=dark)
+
+
+def shadow(w, h, texture):
+	return use('L_CardShadow', id=ID, w=w + 80, h=h + 80, texture=texture)
+
+
+def grows(zoom, x, y):
+	return use('L_CardGlide', zoom=zoom, center='%d,%d' % (x, y))
+
+
+POSTER = 20, 20, 220, 330
+a_poster = lambda: blank(*POSTER, 'mask_poster.png') + picture(*POSTER, 'poster', 'mask_poster.png')
+
+
+# --- The cards: (a card, the selected one, how far from one to the next, how wide the selected one is) ----------------------
+
+
+STEPPED = '%s + [Container(%s).OnNext | Container(%s).OnPrevious]' % (ON, ID, ID)  # along the row, not into it
+
+
+def opens(closed, narrow, pitch, mask):
+	"""A card that opens into its wide picture. closed: what is seen of it closed; narrow: how wide that is."""
+	by = FULL - pitch
+	slides = group(  # Focus and Unfocus in one: Kodi leaves out the one whose condition doesn't hold
+		'<include condition="!%s">L_%s</include>' % (LITE, 'Slides%d' % by),
+		shadow(OPEN, 330, 'shadow_open.png'), closed,
+		group(not_lite('L_Opens'),
+			blank(20, 20, OPEN, 330, 'mask_open.png'), image(20, 20, OPEN, 330, 'lumen/white.png', 'FF26262B', '!' + P % 'fanart', mask='mask_open.png'),
+			picture(20, 20, OPEN, 330, 'fanart', 'mask_open.png'),
+			group(picture(20, 20, 220, 330, 'poster', 'mask_poster_left.png'), when='!' + P % 'fanart'),
+			group(logo(46, 210, 330, 110), when=P % 'fanart'), words(262, 20, 320, 330, 'L_Header', NAME, when='!' + P % 'fanart'),
+			bar(46, 328, 535), extras(tile(20, 20, OPEN, 330, 'mask_open.png'), chip(382, 290, 210, 'badge'), place(540, 30))),
+		settle(narrow, 330, mask), marks())
+	return slides
+
+
+def slide_includes(by):
+	"""To the right: the next card opens and its left edge comes back from beyond the one that was open. To the left: that is what the one that closes does."""
+	return ('<include name="L_Slides%d">%s%s</include>' % (by, anim('Focus', 'slide', '%d,0' % by, '0,0', 200, '%s + Container(%s).OnNext' % (ON, ID), OUTWARD),
+		anim('Unfocus', 'slide', '-%d,0' % by, '0,0', 200, '%s + Container(%s).OnPrevious' % (ON, ID), OUTWARD)))
+
+
+def unfold():
+	extra = '<include>L_PosterExtras</include>'
+	return (a_poster() + bar(36, 330, 188) + extras(extra) + dim(220, 330, 'mask_poster.png') + marks(),
+	        opens(a_poster() + extras(extra), 220, 248, 'mask_poster.png'), 248, FULL)
+
+
+def spine():
+	# Its name runs up it: a label turned around its middle. Kodi cuts a text at the list's edge as if it weren't turned, which takes the beginning of the first spine's.
+	# So it is there twice, in the same place: one as it is, and one that begins further right and is moved back. What one lacks at an edge the other has
+	mask = 'mask_spine.png'
+	name = lambda x: group('<animation effect="rotate" start="90" end="90" center="%d,185" time="1" condition="true">Conditional</animation>' % (81 + x), words(x - 69, 160, 300, 50, 'L_MenuFocus', NAME))
+	names = group(name(0), group('<animation effect="slide" start="0,0" end="-72,0" time="1" condition="true">Conditional</animation>', name(72)), when='!' + P % 'more')
+	side = blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask) + image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask=mask) + names
+	return side + dim(122, 330, mask) + marks(), opens(side, 122, 138, mask), 138, FULL
+
+
+def bill():
+	w, h = 1560, 640
+	card = lambda: blank(20, 20, w, h, 'mask_bill.png') + picture(20, 20, w, h, 'fanart', 'mask_bill.png')
+	text = group(not_lite('L_BillWords'),
+		image(20, 20, w, h, 'lumen/bill_left.png', mask='mask_bill.png'),
+		logo(76, 260, 700, 170, font='L_Title'), words(76, 452, 1100, 40, 'L_Meta', FACTS, 'E6FFFFFF'),
+		words(76, 500, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'), bar(76, 628, 600), when='!' + P % 'more')
+	more = words(20, 20, w, h, 'L_Title', NAME, align='center', when=P % 'more')
+	return (card() + more + dim(w, h, 'mask_bill.png') + marks(left=36, top=36, es_left=94, es_top=40),
+	        card() + text + more + extras(chip(1340, 44, 210, 'badge'), place(1500, 44)) + settle(w, h, 'mask_bill.png') + marks(left=36, top=36, es_left=94, es_top=40), 1588, 1588)
+
+
+def logos():
+	w, h, mask = 300, 170, 'mask_logo.png'
+	ground = lambda: image(20, 20, w, h, 'lumen/white.png', 'FF26262B', mask=mask) + picture(20, 20, w, h, 'bar', mask)
+	on_it = lambda: group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + words(30, 20, 280, h, 'L_Header', NAME, align='center', when=P % 'more')
+	extra = lambda: bar(40, 172, 260) + extras(tile(20, 20, w, h, mask), chip(65, 142, 210, 'badge'), place(258, 30))
+	return (ground() + on_it() + extra() + dim(w, h, mask) + marks(),
+	        group(grows(105, 170, 100), shadow(w, h, 'shadow_landscape.png'), ground(),
+	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks()), 328, 328)
+
+
+def facts():
+	def card(ink, lit=''):
+		return (image(240, 20, 370, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + blank(*POSTER, 'mask_poster_left.png') + picture(*POSTER, 'poster', 'mask_poster_left.png') +
+			words(262, 36, 330, 40, 'L_Header', NAME) + words(262, 78, 330, 30, 'L_Small', '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]', 'D9FFFFFF') +
+			words(262, 108, 330, 30, 'L_Small', '$INFO[%s]' % (P % 'genre'), '99FFFFFF') + words(262, 146, 340, 160, 'L_Small', '$INFO[%s]' % (P % 'brief'), ink, aligny='top') +
+			bar(262, 326, 326) + extras('<include>L_PosterExtras</include>'))
+	return (card('A6FFFFFF') + dim(590, 330, 'mask_facts.png') + marks(),
+	        card('D9FFFFFF', image(240, 20, 370, 330, 'lumen/card_right.png', 'FF33333A', ON, 24)) + settle(590, 330, 'mask_facts.png') + marks(), 618, 618)
+
+
+def double():
+	w, h, mask = 140, 210, 'mask_poster_small.png'
+	card = lambda: (blank(20, 20, w, h, mask) + picture(20, 20, w, h, 'poster', mask) + extras(tile(20, 20, w, h, mask, 'L_SrcL1'), place(100, 182)))
+	mark = marks(left=17, top=17, size=52, es_left=62, es_top=22, es_h=44, es_w=68, es_wide=94, es_font='L_SrcL2')
+	return card() + dim(w, h, mask) + mark, group(grows(106, 90, 110), card(), settle(w, h, mask), mark), 160, 160
+
+
+def num():
+	number = lambda on: image(0, 80, 230, 270, 'lumen/place_$INFO[%s]%s.png' % (P % 'rank', '_on' if on else ''), when=P % 'rank' + (' + ' + ON if on else ''), more=not_lite('L_Lights') if on else '')
+	poster = lambda *more: group(*more, a_poster())
+	mark = marks()
+	return (number(False) + group(a_poster(), dim(220, 330, 'mask_poster.png'), mark, x=170),
+	        number(False) + number(True) + group(group(grows(105, 130, 100), shadow(220, 330, 'shadow_poster.png'), poster(), settle(220, 330, 'mask_poster.png'), mark), x=170), 410, 410)
+
+
+CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts': facts, 'double': double, 'num': num}
+
+
+# --- The rows ---------------------------------------------------------------------------------------------------------
+
+
+TAKEN = 'id', 'path', 'up', 'down', 'back', 'far', 'cards', 'autoscroll'
+
+
+def cards_of(style):
+	"""L_Cards_<style>: the row's list."""
+	one, selected, pitch, wide = CARDS[style]()
+	height = STYLES[style][1]
+	each = 226 if style == 'double' else height
+	return ('<include name="L_Cards_%s"><definition><control type="%s" id="%s">%s' % (style, 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
+		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
+		use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
+		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) + '<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>' +
+		'<preloaditems>%d</preloaditems>' % (1 if style == 'bill' else 2) +
+		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +
+		'<content target="videos" sortby="playlist">$PARAM[path]</content></control></definition></include>')
+
+
+def styled_row():
+	"""L_StyledRow: as L_PosterRow, with the cards of its style, and the gap after it."""
+	given = {k: '$PARAM[%s]' % k for k in TAKEN}
+	return ('<include name="L_StyledRow"><definition><control type="group"><include condition="%s">L_TallRow</include><height>%d</height>' % (escape(IS_TALL), ROW_HEIGHT + PEEK) +
+		'<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation><visible>$PARAM[shown]</visible><include>L_RowGoes</include>' +
+		'<control type="label"><left>40</left><top>-10</top><width>1200</width><height>40</height><font>L_Header</font><textcolor>E6FFFFFF</textcolor><label>$PARAM[title]</label>' +
+		use('L_RowTitleBack', '!' + LITE, id=ID) + '</control>' + ''.join(use('L_Cards_' + style, has(ID, style), **given) for style in STYLES) + '</control>' +
+		''.join(use('L_Gap', '%s + %s%s' % (has(ID, style), '' if tall else '!', IS_TALL), height=room - TALL_PEEK + TALL_PEEK * 2 - ROW_HEIGHT if tall else room - ROW_HEIGHT + PEEK, shown='$PARAM[shown]', after='$PARAM[after]')
+		        for style, (room, _) in STYLES.items() if room != ROW_HEIGHT for tall in (True, False) if tall or style not in BARE) + '</definition></include>')
+
+
+def rings():
+	"""L_StyledRings: one for each style in use, over the rows (Includes_Lumen.xml L_GlideRing)."""
+	top = 570
+	ring = lambda style, set, **more: use('L_GlideRing', 'String.Contains(%s,%s)' % (SETTING, style), **{**dict(set=set, next='$EXP[L_Rows_next]', prev='$EXP[L_Rows_prev]', left=20, top=top - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0'), **more})
+	return '<include name="L_StyledRings">' + ''.join((
+		ring('unfold', 81, pitch=248, w=607, h=350, texture='ring_landscape_open.png'),
+		ring('spine', 82, pitch=138, ten='true', w=607, h=350, texture='ring_landscape_open.png'),
+		ring('logo', 83, pitch=328, w=320, h=190, texture='ring_landscape_logo.png', zoom=105, center='170,100'),
+		ring('facts', 84, pitch=618, w=610, h=350, texture='ring_landscape_facts.png'),
+		ring('num', 85, pitch=410, left=190, w=240, h=350, texture='ring_poster.png', zoom=105, center='130,100'),
+		use('L_BillRing', 'String.Contains(%s,bill)' % SETTING), use('L_DoubleRing', 'String.Contains(%s,double)' % SETTING))) + '</include>' + (
+		# one card at a time: it stays where it is
+		'<include name="L_BillRing"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_bill]</visible>%s%s</control></include>' % (
+			top - LIFT, '<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE, image(10, 10, 1580, 660, 'lumen/ring_landscape_bill.png', border=40))) + double_ring(top)
+
+
+def double_ring(top):
+	"""Over a panel of two lines. As the focus comes to such a row it waits until it is at the place (it starts from where it last was), and around the ends too."""
+	steps = lambda time: ''.join(there_and_back(' | '.join('Container.Column(%d)' % c for c in range(k, 11)), '160,0', time) for k in range(1, 11)) + there_and_back('Container.Row(1)', '0,226', time)
+	look = use('L_RingLook', w=160, h=230, texture='ring_poster_small.png', zoom=106, center='90,110')
+	return ('<include name="L_DoubleRing"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_double]</visible>' % top +
+		'<animation effect="fade" start="0" end="100" delay="180" time="80" reversible="false" condition="!%s">Visible</animation>' % LITE +
+		use('L_WrapList', '!' + LITE, set=86, next='$EXP[L_Rows_next]', prev='$EXP[L_Rows_prev]', first='Container.Column(0)') +
+		'<control type="group"><visible>![Control.IsVisible(76861) | Control.IsVisible(76862)]</visible><animation effect="fade" start="0" end="100" time="80" reversible="false" condition="!%s">Visible</animation>' % LITE +
+		'<include condition="!%s">L_DoubleSteps</include><include condition="%s">L_DoubleStepsLite</include>%s</control></control></include>' % (LITE, LITE, look) +
+		'<include name="L_DoubleSteps">%s</include><include name="L_DoubleStepsLite">%s</include>' % (steps(180), steps(1)))
+
+
+def bare():
+	"""While the focus is on a row that takes the hero's place."""
+	each = lambda name, *args: '<include name="%s"><include condition="!%s">%sSlow</include><include condition="%s">%sNow</include></include><include name="%sSlow">%s</include><include name="%sNow">%s</include>' % (
+		name, LITE, name, LITE, name, name, there_and_back('$EXP[L_OnBare]', args[0], 250, *args[1:]), name, there_and_back('$EXP[L_OnBare]', args[0], 1, *args[1:]))
+	return each('L_BareLift', '0,-%d' % LIFT) + each('L_BareFades', '0', 'fade', '100')
+
+
+def expressions():
+	named = {'L_OnPosterRow': on_poster(), 'L_OnWideRow': on_wide(), **{'L_On_' + style: on(style) for style in STYLES},
+	         'L_OnStyledRow': ' | '.join('$EXP[L_On_%s]' % style for style in STYLES), 'L_OnBare': ' | '.join('$EXP[L_On_%s]' % style for style in BARE),
+	         'L_NextStyled': ' | '.join('[%s + $EXP[L_TripBelow%d]]' % (has(id), id) for id in IDS if id not in FIRST),  # it isn't drawn on the info page
+	         'L_Rows_next': moved('OnNext'), 'L_Rows_prev': moved('OnPrevious')}
+	return ''.join('<expression name="%s">%s</expression>\n' % (name, escape(what)) for name, what in named.items())
+
+
+def build():
+	parts = [expressions(), styled_row(), '<include name="L_Gap"><definition><control type="group"><height>$PARAM[height]</height><visible>[$PARAM[shown]] + $PARAM[after]</visible></control></definition></include>',
+		*[cards_of(style) for style in STYLES], *[slide_includes(FULL - pitch) for pitch in (248, 138)],
+		'<include name="L_Opens">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, STEPPED), anim('Unfocus', 'fade', 100, 0, 180, STEPPED)),
+		'<include name="L_BillWords">%s</include>' % anim('Focus', 'fade', 0, 100, 220, STEPPED, ' delay="160"'),
+		'<include name="L_LogoPicture">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
+		'<include name="L_Lights">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
+		rings(), bare()]
+	return '<?xml version="1.0" encoding="UTF-8"?>\n<!-- GENERATED by tools/build_row_styles.py: the other looks of the rows of Movies and TV Shows -->\n<includes>\n%s\n</includes>\n' % '\n'.join(parts)
+
+
+if __name__ == '__main__':
+	import xml.dom.minidom
+	text = build()
+	xml.dom.minidom.parseString(text.encode('utf-8'))
+	with open(OUT, 'w', encoding='utf-8') as f:
+		f.write(text)
+	print('wrote', os.path.abspath(OUT))

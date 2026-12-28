@@ -2,11 +2,11 @@
 import xbmc
 import xbmcgui
 
-from lumen import config, refresh
+from lumen import config, refresh, rowstyles
 from lumen.lang import t
 
 # Whole sentences per page (Spanish word order and gender differ between "películas" and "series").
-TITLES = {'movie': 'Movies rows  (Continue Watching is always first)', 'tv': 'TV Shows rows  (Continue Watching is always first)'}
+TITLES = {'movie': 'Movies rows', 'tv': 'TV Shows rows'}
 REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
 ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
 ALREADY = {'movie': 'That row is already on Movies', 'tv': 'That row is already on TV Shows'}
@@ -314,6 +314,7 @@ def local_only():
 			from lumen import identify
 			identify.manage({'do': 'add'})
 		return None
+	rowstyles.sync(refresh.rows())  # other rows, in the same places
 	notify(t('Home shows only what you have') if on else t('Home shows everything again'))
 	return lambda: _make(rest, 0 if on else LATELY)
 
@@ -329,12 +330,18 @@ def _make(keys, max_age=0):
 		refresh.log('rows not made: %s' % e, xbmc.LOGWARNING)
 
 
+_open = False  # Manage rows is: it tells the skin the rows' styles as it closes
+
+
 def manage():
+	global _open
+	_open = True
 	while True:
 		choice = dialog.select(t('Manage rows'), [t('Movies'), t('TV Shows')])
 		if choice < 0:
-			return
+			break
 		page_menu(config.PAGES[choice])
+	rowstyles.sync(refresh.rows())  # not at each change: the skin is loaded again
 
 
 def _save(rows):
@@ -347,28 +354,34 @@ def page_menu(page):
 	pos = 0
 	while True:
 		rows = refresh.rows()
-		lists = rows[page][1:]  # first row is Continue Watching, always there
-		labels = ['%d.  %s' % (i + 1, t(r['title'])) for i, r in enumerate(lists)] + ['[B]+  %s[/B]' % t('Add a list')]
+		lists = rows[page]  # the first is Continue Watching, always there
+		labels = ['%d.  %s   [COLOR FF808088]%s[/COLOR]' % (i + 1, t(r['title']), t(rowstyles.NAMES[rowstyles.of(r)])) for i, r in enumerate(lists)] + ['[B]+  %s[/B]' % t('Add a list')]
 		choice = dialog.select(t(TITLES[page]), labels, preselect=pos)
 		if choice < 0:
 			return
 		if choice == len(lists):
-			if len(lists) >= config.SLOTS - 1:
+			if len(lists) >= config.SLOTS:
 				notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
 			else:
 				had = {r['key'] for r in rows[page]}
 				add_list(page, rows)
-				pos = next((n for n, r in enumerate(refresh.rows()[page][1:]) if r['key'] not in had), len(lists))
+				pos = next((n for n, r in enumerate(refresh.rows()[page]) if r['key'] not in had), len(lists))
 			continue
 		pos = row_menu(page, rows, choice)
 
 
 def row_menu(page, rows, index):
 	"""Edit one row; returns the position to preselect afterwards."""
-	lists = rows[page][1:]
+	lists = rows[page]
 	row = lists[index]
-	choice = dialog.select(t(row['title']), [t('Move up'), t('Move down'), t('Rename'), t('Remove')])
-	if choice == 0 and index > 0:
+	choices = ['%s   [COLOR FF808088]%s[/COLOR]' % (t('Style'), t(rowstyles.NAMES[rowstyles.of(row)]))]
+	if row['source'] != 'continue':  # that one is always there, and first
+		choices += [t('Move up'), t('Move down'), t('Rename'), t('Remove')]
+	choice = dialog.select(t(row['title']), choices) - 1
+	if choice == -1:
+		if not rowstyles.choose(row):
+			return index
+	elif choice == 0 and index > 1:
 		lists[index - 1], lists[index] = lists[index], lists[index - 1]
 		index -= 1
 	elif choice == 1 and index < len(lists) - 1:
@@ -383,10 +396,9 @@ def row_menu(page, rows, index):
 		if not dialog.yesno(t('Remove row'), t(REMOVE[page]) % t(row['title'])):
 			return index
 		lists.pop(index)
-		index = max(0, index - 1)
+		index -= 1
 	else:
 		return index
-	rows[page] = rows[page][:1] + lists
 	_save(rows)
 	return index
 
@@ -481,6 +493,8 @@ def _add_own(page, row):
 	at = dialog.select(t(row['title']), [t('Right after Continue Watching'), t('At the end of the page')])
 	if at >= 0:
 		_add(page, rows, row, first=not at)
+		if not _open:  # the rows after it have other places, and the skin knows their styles by those
+			rowstyles.sync(refresh.rows())
 	return at >= 0
 
 

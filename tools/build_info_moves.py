@@ -61,6 +61,7 @@ CHOSEN = 'String.IsEqual(Window(Home).Property(lumen.%s.id),%s.ListItem.Property
 # frame, and what it said before the click that sets the title still holds as the page closes: this one isn't asked before
 ON_THEM = 'String.IsEqual(Container(%d).ListItem.Property(person),Window(Home).Property(lumen.person.id))' % CAST + ' + ' + SAME % ('Container(%d)' % CAST, 'movie')
 EP_ON_THEM = ' + '.join('String.IsEqual(Container(%d).ListItem.Property(%s),Window(Home).Property(lumen.%s))' % (EP_CAST, a, b) for a, b in (('person', 'person.id'), ('tmdb_id', 'show.id'), ('season', 'ep.season'), ('episode', 'ep.number')))
+STYLED = 'styled'  # as stage: a row of Home with a look that isn't drawn here (build_row_styles.py): the page opens without its cards
 ROWS, FULL, SURPRISE, KNOWN_FOR, MORE_ROWS, WALLED = 'rows', 'list', 'surprise', 'person', 'film', 'wall'  # the stage the card was on
 ON_LIST = 'Window.IsActive(%d)' % LIST
 ON_PERSON = 'Window.IsActive(%d)' % PERSON
@@ -113,6 +114,11 @@ def rows_of(look):
 	return [r for r in [r for p in home.pages() for r in p['rows']] + home.LIBRARY_ROWS if r['include'] == ('L_LandscapeRow' if look is WIDE else 'L_PosterRow')]
 
 
+def on_look(look):
+	"""The focus is on such cards. A row of Movies or TV Shows can have another look (build_row_styles.py): of those this draws posters and wide cards only."""
+	return ' | '.join(['$EXP[%s]' % ('L_OnWideRow' if look is WIDE else 'L_OnPosterRow')] + [home.on_rows([r]) for r in rows_of(look) if 'n' not in r])
+
+
 def leaves(what='Leaves'):
 	return '$EXP[L_Trip%s]' % what
 
@@ -148,7 +154,7 @@ def expressions():
 	there = '[%s]' % ' | '.join('Window.Next(%d)' % w for w in (MOVIE, SHOW, LIST))
 	elsewhere = '[[%s] + %s + String.IsEmpty(Window(Home).Property(%s)) + Window.IsActive(home) + !%s + !%s]' % (' | '.join('Window.Previous(%d)' % w for w in (MOVIE, SHOW, PERSON)), OPENING, EP_OPENS, FROM_MOVIE, FROM_SHOW)
 	walls = '[Window.IsActive(home) + %s + [%s]]' % (ON_LIBRARY, ' | '.join('Control.HasFocus(%d)' % id for wall in WALLS for id in wall.ids))
-	wide = home.on_rows(rows_of(WIDE))
+	wide = on_look(WIDE)
 	return [E('expression', what, name='L_Trip' + name) for name, what in (
 		('Out', '[[Window.Previous(home) + !%s + !%s | Window.Previous(%d) + !%s] + %s]' % (stage(WALLED), WAY('toshow'), LIST, WAY('row'), OPENING)), ('ToShow', '[Window.Previous(home) + %s + %s]' % (OPENING, WAY('toshow'))), ('Wall', '[Window.Previous(home) + %s + %s]' % (stage(WALLED), OPENING)), ('OnWall', walls), ('WallLeaves', '%s + %s' % (there, ON_WALL)), ('Titled', '[Window.Previous(%d) + %s + %s]' % (PERSON, OPENING, WAY('title'))),
 		*((name, '[Window.Previous(%d) + %s + %s]' % (TURN, OPENING, WAY(way))) for name, way in (('More', 'more'), ('Less', 'less'))),
@@ -162,7 +168,7 @@ def expressions():
 		('Folds', '[Window.Previous(%d) + %s + %s]' % (LIST, OPENING, WAY('row'))), ('InPlace', '[%s + [%s]]' % (FOLDS, ' | '.join('$EXP[L_MvAt%d] + $EXP[L_MvRow%d]' % (n, n) for n in (1, 2, 3)))),
 		*(('Place%d' % p, '[%s + [%s] | !%s + %s]' % (IN_PLACE, ' | '.join('$EXP[L_MvAt%d] + Container(%d).Position(%d)' % (n + 1, id, p) for n, id in enumerate(MORE)), IN_PLACE, loads_at(p))) for p in range(POSTERS.stops)), ('Comes', '[%s | %s | %s | %s]' % (film, show, ELSE, rolls)),
 		('Logo', '[Container.ListItem.Property(clearlogo) | %s + %s]' % (ON_SURPRISE, of_picks('{}.ListItem.Property(clearlogo)'.format))),
-		('OnWide', '[%s | %s | %s]' % (wide, JOBS, ' | '.join('Control.HasFocus(%d)' % of for of in home.SURPRISE.values()))), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, home.on_rows(rows_of(look)))) for look in LOOKS))]
+		('OnWide', '[%s | %s | %s]' % (wide, JOBS, ' | '.join('Control.HasFocus(%d)' % of for of in home.SURPRISE.values()))), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, on_look(look))) for look in LOOKS))]
 
 
 class Look:
@@ -217,7 +223,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name == 'L_FadeTime' or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
+		if name in ('L_FadeTime', 'L_BareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}
@@ -598,7 +604,7 @@ def light_to_open(where, starts):
 
 def focus_on(look):
 	"""Which light it is: the focus is on a card of this kind."""
-	return '$EXP[L_TripOnWide]' if look is WIDE else '!$EXP[L_TripOnWide] + !%s + !Control.HasFocus(%d)' % (ON_WALL, OPEN)
+	return '$EXP[L_TripOnWide]' if look is WIDE else '!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !%s + !Control.HasFocus(%d)' % (ON_WALL, OPEN)
 
 
 wall_lights = []  # the same to a card of a wall of the Library tab: [(name of an include, where, starts)]
@@ -1209,6 +1215,8 @@ def home_back():
 			*covered((effect('fade', '100', '0', '130'),), (effect('fade', '0', '100', '200', delay='100'),), ' + ' + focus, stays=True), *below('!' + focus), params={'id': '0'}),
 		include('L_RowBack', ours('%s + %s' % (COMES, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), rises('!' + focus),
 			*covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True), *below('!' + focus), params={'id': '0'}),  # in the second frame, as L_ShList
+		include('L_StyledBack', ours('%s + %s' % (COMES, focus), effect('fade', '0', '100', '220', delay='80'), slides('0,30', '0,0', 320, 80)), rises('!' + focus),
+			*covered((effect('fade', '100', '0', '140'),), (effect('fade', '0', '100', '200', delay='80'),), ' + ' + focus, stays=True), *below('!' + focus), params={'id': '0'}),
 		include('L_RingBack', ours(CLOSING, effect('fade', '0', '100', '120', delay='300')), ours(ROLLS, effect('fade', '0', '100', '1', delay=str(COMING - 1))), *at_once(effect('fade', '0', '100', '120', delay='300'))),
 		include('L_CardsBack', standing('%s + ![%s] + !%s + !%s + [%s | $EXP[L_OnRow]]' % (CLOSING, ON_SURPRISE, ON_WALL, JOBS, BACK), COMING, *[control('group', vis(focus_on(look)), *cards(IN_OF[look], look, 'L_PartIn')) for look in LOOKS])),
 		include('L_JobsBack', rises('Window.IsActive(home)')),
@@ -1539,7 +1547,7 @@ def home_leaves():
 	there, picks = leaves(), leaves('Picks')
 	to_list = 'Window.Next(%d)' % LIST
 	out = [E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True)))]
-	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL))]
+	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL))] + [put('stage', STYLED, '%s + $EXP[L_OnStyledRow]' % there), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
 	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
@@ -1604,7 +1612,7 @@ def row_vars():
 	of_cards = [r for r in nexts if is_(r) != BUTTONS_BELOW]
 	picture = lambda r: {'L_LandscapeRow': 'fanart', 'L_LibraryJobRow': 'thumb'}.get(r['include'], 'poster')
 	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], of_cards)),
-	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
+	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), ('$EXP[L_NextStyled]', STYLED), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
 	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), of_cards)) for c in range(8)]]
 
 
@@ -1612,7 +1620,7 @@ def twice():
 	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and name != 'Includes_LumenTripColumns.xml':
+		if name.startswith('Includes') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)

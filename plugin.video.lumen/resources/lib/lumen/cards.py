@@ -8,6 +8,7 @@ makes cards sets the same ones. A stored title's (facts()):
   dbtype (movie, tvshow, episode), tmdb_id (an episode has its show's)
   label2, year, plot (broken into the lines it takes: wrap.py), genre, rating, mins, translated (the title in the metadata language, when the original one is shown)
   title, season, episode, ep_index (from 0): episodes
+  brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py)
   percent (how far it was watched), watched
   rank (Top 10), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
     the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
@@ -24,6 +25,7 @@ from lumen import config, paths, wrap
 from lumen.lang import t
 
 PICTURES = ('poster', 'fanart', 'clearlogo', 'bar')  # of a title's art, what the cards and the page behind them show
+BRIEF = 330, 'L_Small', 6  # a fact card's plot: how wide, its font, how many lines (tools/build_row_styles.py)
 UNWATCHED = {0: 'movie', 1: 'episode'}  # the values of Kodi's setting videolibrary.showunwatchedplots
 PLUGIN = 'plugin://plugin.video.lumen/?'
 
@@ -39,9 +41,9 @@ class Card:
 		self.art = art or {k: self.props[k] for k in ('poster', 'thumb', 'fanart') if k in self.props}
 
 
-def of(it, look, mine=False, **more):
-	"""The card of a stored title, with more properties. mine: facts()."""
-	label, props, art = facts(it, look, mine)
+def of(it, look, mine=False, brief=False, **more):
+	"""The card of a stored title, with more properties. mine, brief: facts()."""
+	label, props, art = facts(it, look, mine, brief)
 	return Card(label, it['path'], dict(props, **more), it, art)
 
 
@@ -144,9 +146,9 @@ def art(it, lite):
 	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
 
 
-def facts(it, look, mine=False):
+def facts(it, look, mine=False, brief=False):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
-	an empty property is left out. mine: a list of what you have, which needn't mark it so."""
+	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it."""
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
@@ -167,6 +169,8 @@ def facts(it, look, mine=False):
 		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'rank': it.get('rank'), 'badge': it.get('badge'),
 		'download': state, 'mark': mark, 'subs_es': '1' if chip else '', 'subs_code': chip,
 		'local': '1' if local else '', 'extra': '1' if mark or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+	if brief:
+		props['brief'] = wrap.lines(' '.join(look.plot(m['plot'], kind).split()), *BRIEF)
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')

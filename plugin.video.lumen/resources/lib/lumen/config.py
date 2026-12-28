@@ -58,7 +58,9 @@ def load(profile, addon_path, local=None):
 		rows = {page: [dict(row, media=page) for row in LOCAL[page]] for page in PAGES} if local else _default(addon_path)
 	for page in PAGES:  # Continue Watching is always present and first
 		page_rows = [r for r in rows.get(page, []) if r['source'] != 'continue']
-		rows[page] = [{'key': CONTINUE[page], 'source': 'continue', 'media': page, 'title': 'Continue Watching'}] + page_rows
+		style = next((r['style'] for r in rows.get(page, []) if r['source'] == 'continue' and r.get('style')), None)
+		first = {'key': CONTINUE[page], 'source': 'continue', 'media': page, 'title': 'Continue Watching'}
+		rows[page] = [dict(first, style=style) if style else first] + page_rows
 	return rows
 
 
