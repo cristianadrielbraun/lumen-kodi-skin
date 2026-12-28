@@ -24,7 +24,7 @@
 					<param name="opens" value="!String.IsEqual(Window(Home).Property(lumen.folder.in),videos)" />
 				</include>
 				<include content="L_BackdropPicture">
-					<param name="art" value="$INFO[Container.ListItem.Art(fanart)]" />
+					<param name="art" value="$VAR[L_VideosBackdrop]" />
 					<param name="left" value="480" />
 					<param name="top" value="0" />
 					<param name="width" value="1440" />

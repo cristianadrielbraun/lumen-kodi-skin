@@ -77,7 +77,23 @@ def icon(disc, card, bg):
 
 
 def pov_icon():
-	"""POV's icon on Lumen's pages: its name, the O a small cut of the mark, the poster standing on the letters' line. On the 256 grid."""
+	"""POV's icon on Lumen's pages: its name on a tile."""
+	img = Image.new('RGBA', (512, 512), INK + (255,))
+	img.alpha_composite(pov_name(512))
+	return img.convert('RGB')
+
+
+def pov_backdrop():
+	"""1920x1080, behind a page while POV is focused there: its name right of the middle, in the light of its O, as fanart() has the mark."""
+	size, name, x, y = (1920, 1080), 860, 1390, 540
+	img = Image.new('RGBA', size, (11, 11, 15, 255))
+	img.alpha_composite(glow(size, (x - name * 4 // 256, y), name * 0.3, WARM, 0.30))
+	img.alpha_composite(pov_name(name), (x - name // 2, y - name // 2))
+	return img.convert('RGB')
+
+
+def pov_name(size):
+	"""The word POV, the O a small cut of the mark, the poster standing on the letters' line; on the 256 grid, without a ground."""
 	n, u = 256 * 8, 8
 	at = lambda *v: [i * u for i in v]
 	cap, middle = 78, 128
@@ -92,10 +108,12 @@ def pov_icon():
 		ImageDraw.Draw(ink).text((n // 4, n // 4), letter, font=font, fill=255)
 		ink = ink.crop(ink.getbbox())
 		light.paste(255, (int(left * u if left else right * u - ink.width), int(middle * u - ink.height / 2)), ink)
-	img = Image.new('RGB', (n, n), INK)
-	img.paste(WARM, (0, 0), light)
-	img.paste(POSTER_SMALL, (0, 0), poster)
-	return img.resize((512, 512), Image.LANCZOS)
+	img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+	for shape, colour in ((light, WARM), (poster, POSTER_SMALL)):
+		layer = Image.new('RGBA', (size, size), colour + (255,))
+		layer.putalpha(shape.resize((size, size), Image.LANCZOS))
+		img.alpha_composite(layer)
+	return img
 
 
 def glow(size, centre, radius, colour, strength):
@@ -165,6 +183,7 @@ if __name__ == '__main__':
 	wide = Image.new('RGB', (912, 513), INK)  # 16:9, for where an add-on's fanart is shown
 	wide.paste(pov, ((912 - 512) // 2, 0))
 	wide.save(os.path.join(ROOT, 'skin.lumen', 'media', 'lumen', 'pov_wide.png'), optimize=True)
+	pov_backdrop().save(os.path.join(ROOT, 'skin.lumen', 'media', 'lumen', 'pov_backdrop.jpg'), quality=92, optimize=True)
 	# lockups and small sizes, for anywhere else
 	lockup(None, (0, 0, 0), black, black).save(os.path.join(BRAND, 'lumen-lockup-black.png'))
 	lockup(None, (255, 255, 255), white, white).save(os.path.join(BRAND, 'lumen-lockup-white.png'))

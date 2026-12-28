@@ -46,6 +46,10 @@
 		<value condition="!String.IsEmpty(Container.ListItem.Art(landscape))">$INFO[Container.ListItem.Art(landscape)]</value>
 		<value condition="String.IsEqual(Container.ListItem.DBType,episode) | String.IsEqual(Container.ListItem.DBType,musicvideo)">$INFO[Container.ListItem.Art(thumb)]</value>
 	</variable>
+	<variable name="L_VideosBackdrop">
+		<value condition="String.IsEqual(Container.ListItem.Property(Addon.ID),plugin.video.pov)">lumen/pov_backdrop.jpg</value>
+		<value>$INFO[Container.ListItem.Art(fanart)]</value>
+	</variable>
 	<variable name="L_MediaWideItem">
 		<value condition="String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) + !String.IsEmpty(ListItem.Art(fanart))">lumen/pov_wide.png</value>
 		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>

@@ -617,7 +617,8 @@ def beam(x, y, w, *more):
 
 # POV, which Lumen plays with, has an icon in Lumen's look (make_brand.py pov_icon): shown in its place, POV's own files stay as they are
 POV_PICTURE = 'lumen/pov.png'
-POV_WIDE = 'lumen/pov_wide.png'  # where its fanart would be
+POV_WIDE = 'lumen/pov_wide.png'  # on a card, where its fanart would be
+POV_BACKDROP = 'lumen/pov_backdrop.jpg'  # and behind the page
 
 
 def is_pov(item):

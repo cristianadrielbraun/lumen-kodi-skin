@@ -11,7 +11,7 @@ options in a line, the items under them in one of three views: a list with the f
 posters and one of wide pictures, both over the focused item's fanart. The cards are Home's (masks, ring, shadow and zoom of
 Includes_Lumen.xml).
 """
-from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, is_pov, POV_PICTURE, POV_WIDE, pill_button, buttons_row, text_column, column,
+from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, is_pov, POV_PICTURE, POV_WIDE, POV_BACKDROP, pill_button, buttons_row, text_column, column,
                            column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
 from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, dims, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
                          CLOCK, DOT, STILL, INVALID, background, long_name, comes, tv_leaves, over_page)
@@ -73,7 +73,7 @@ def media_page(title, opts, views, *more, views_ids='50,51,52', walls=(51, 52), 
 	         E('controls', control('group', use('L_Covered', by='$EXP[L_OverPage]'),  # Kodi's info page over it
 	           background(),
 	           # as Home's backdrop (Includes_Lumen.xml), whatever its size there: a wall of cards lies over it
-	           control('group', vis('[%s] + !%s' % (in_wall, LITE)), fades_, use('L_BackdropPicture', art='$INFO[%s]' % fan, left='480', top='0', width='1440', height='810', mask='bd_large.png')) if walls else None,
+	           control('group', vis('[%s] + !%s' % (in_wall, LITE)), fades_, use('L_BackdropPicture', art='$VAR[L_VideosBackdrop]' if folders == 'videos' else '$INFO[%s]' % fan, left='480', top='0', width='1440', height='810', mask='bd_large.png')) if walls else None,
 	           *[control('label', *box(0, 0, 1, 1), vis('false'), id=i) for i in hidden],
 	           *before, *head, control('group', in_, pill_line(9000, default, *opts)) if opts else None, *views, *[control('group', in_, m) for m in more], *after)))
 
@@ -466,6 +466,7 @@ def variables():
 	           E('value', '$INFO[%s.Art(thumb)]' % li,
 	             condition='String.IsEqual(%s.DBType,episode) | String.IsEqual(%s.DBType,musicvideo)' % (li, li)),
 	           name='L_MediaWide'))
+	v.append(variable('L_VideosBackdrop', (POV_BACKDROP, pov % 'Container.ListItem'), ('$INFO[Container.ListItem.Art(fanart)]', None)))  # behind the walls of cards
 	# a card's wide picture (wide view): episodes their still, the rest their landscape or fanart
 	v.append(E('variable', E('value', POV_WIDE, condition='%s + !String.IsEmpty(ListItem.Art(fanart))' % pov % 'ListItem'),
 	           E('value', '$INFO[ListItem.Art(thumb)]', condition='String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))'),
