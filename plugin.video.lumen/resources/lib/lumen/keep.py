@@ -1,6 +1,6 @@
-"""Keep in library: a download becomes a file of your own library, in one of the folders that Kodi goes through.
+"""Convert to local library: a download becomes a file of your own library, in one of the folders that Kodi goes through.
 
-A download is there for a while: Free up space offers to delete it, and Delete watched downloads does it unasked. What you keep is moved to the
+A download is there for a while: Free up space offers to delete it, and Delete watched downloads does it unasked. What you convert is moved to the
 folder you choose (ask()), Lumen's downloads forget it, and from then on it is as any other file of yours: nothing of Lumen deletes it.
 
 The service moves them, one after the other (run()), as only Kodi can write to a folder on the network:
@@ -202,14 +202,14 @@ def _writable(root):
 
 def _pick(some, now=None):
 	rows = [_label(root.path) for root in some]
-	at = xbmcgui.Dialog().select(t('Which folder of your library?'), rows, preselect=some.index(now) if now in some else -1)
+	at = xbmcgui.Dialog().select(t('Which folder of your local library?'), rows, preselect=some.index(now) if now in some else -1)
 	return some[at] if at >= 0 else None
 
 
 def ask(jobs):
 	"""Finished downloads, of one kind, are to be kept: ask where, and have the service move them. Whether any will be."""
 	from lumen import space
-	dialog, title = xbmcgui.Dialog(), t('Keep in library')
+	dialog, title = xbmcgui.Dialog(), t('Convert to local library')
 	busy = waiting()
 	jobs = [job for job in jobs if job['status'] == 'done' and job['id'] not in busy]
 	if not jobs:
@@ -243,20 +243,20 @@ def ask(jobs):
 				if not jobs:
 					return False
 	name = downloads.short_name(jobs[0]) if len(jobs) == 1 else t('%d downloads') % len(jobs)
-	after = t("From then on it is a file of your library, and Lumen doesn't delete it.") if len(jobs) == 1 else \
-		t("From then on they are files of your library, and Lumen doesn't delete them.")
+	after = t("Part of your local library from then on, no longer a download: Lumen doesn't delete it.") if len(jobs) == 1 else \
+		t("Part of your local library from then on, no longer downloads: Lumen doesn't delete them.")
 	if all(_inside(job, some) for job in jobs):  # nothing to move
 		root = _inside(jobs[0], some)[0]
-		if not dialog.yesno(title, '%s[CR]%s[CR]%s' % (name, t("Already in your library's folder %s.") % _label(root.path), after), yeslabel=t('Keep'), nolabel=t('Cancel')):
+		if not dialog.yesno(title, '%s[CR]%s[CR]%s' % (name, t("Already in your library's folder %s.") % _label(root.path), after), yeslabel=t('Convert'), nolabel=t('Cancel')):
 			return False
 	else:
 		root = theirs[0] if theirs else next((root for root in some if root.path == _load(CHOSEN).get(kind)), some[0] if len(some) == 1 else None) or _pick(some)
 		while root:
-			text = '%s[CR]%s[CR]%s' % (name, t('Move to %s?') % _label(theirs[1] if theirs else root.path), after)
+			text = '%s[CR]%s[CR]%s' % (name, (t('The file moves to %s.') if len(jobs) == 1 else t('The files move to %s.')) % _label(theirs[1] if theirs else root.path), after)
 			if len(some) > 1 and not theirs:
-				answer = dialog.yesnocustom(title, text, customlabel=t('Another folder'), yeslabel=t('Move'), nolabel=t('Cancel'))
+				answer = dialog.yesnocustom(title, text, customlabel=t('Another folder'), yeslabel=t('Convert'), nolabel=t('Cancel'))
 			else:
-				answer = int(dialog.yesno(title, text, yeslabel=t('Move'), nolabel=t('Cancel')))
+				answer = int(dialog.yesno(title, text, yeslabel=t('Convert'), nolabel=t('Cancel')))
 			if answer == 2:
 				root = _pick(some, root) or root
 				continue
@@ -521,7 +521,7 @@ def _move(path, one, job, pause):
 		drawn[0] = time.monotonic()
 		if not bar:
 			bar.append(xbmcgui.DialogProgressBG())
-			bar[0].create(t('Moving to your library'), downloads.short_name(job))
+			bar[0].create(t('Converting to local library'), downloads.short_name(job))
 		bar[0].update(min(100, 100 * done // max(1, size)))
 
 	hold(now=True)
@@ -648,7 +648,7 @@ def run(pause):
 				if one.get('placed'):  # it is in the library: the rest at the next round
 					break
 				_forget(path)
-				xbmcgui.Dialog().notification(t("Couldn't move %s") % downloads.short_name(job), getattr(e, 'strerror', None) or str(e), xbmcgui.NOTIFICATION_WARNING, 6000)
+				xbmcgui.Dialog().notification(t("Couldn't convert %s") % downloads.short_name(job), getattr(e, 'strerror', None) or str(e), xbmcgui.NOTIFICATION_WARNING, 6000)
 				continue
 			kept.append(job)
 			_scan_later(one['root'])
@@ -659,7 +659,7 @@ def run(pause):
 		if kept:
 			library.spread()
 			downloads.publish_page(force=True)
-			text = t('In your library: %s') % downloads.short_name(kept[0]) if len(kept) == 1 else t('%d more in your library') % len(kept)
+			text = t('Now in your local library: %s') % downloads.short_name(kept[0]) if len(kept) == 1 else t('%d more in your local library') % len(kept)
 			xbmcgui.Dialog().notification('Lumen', text, xbmcgui.NOTIFICATION_INFO, 4000, False)
 		_scan(pause)
 	except Exception:

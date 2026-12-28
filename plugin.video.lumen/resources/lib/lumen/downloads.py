@@ -925,7 +925,7 @@ def item_label(job, hold=None, seen=False):
 		e = subs.entry(job['id'])
 		from lumen import keep
 		if job['id'] in keep.waiting():
-			return t('Moving to your library') + '  ·  ' + gb(size)
+			return t('Converting to local library') + '  ·  ' + gb(size)
 		text = (t('Watched  ·  %s') if seen else t('Downloaded  ·  %s')) % gb(size)
 		return text + ('  ·  ' + subs.label(e) if e else '')
 	if status_ == 'failed':
@@ -1066,9 +1066,9 @@ def item_menu(params):
 		if e and e['state'] in ('partial', 'none'):
 			options.append((t('Find more subtitles'), lambda: (subs.retry({'id': job['id']}), _after()), False))
 		if job['id'] in keep.waiting():
-			options.append((t('Leave it in the downloads'), lambda: (keep.stop(job['id']), _after()), False))
+			options.append((t('Leave it as a download'), lambda: (keep.stop(job['id']), _after()), False))
 		elif enabled():
-			options.append((t('Keep in library'), lambda: keep.ask([job]) and _after(), False))
+			options.append((t('Convert to local library'), lambda: keep.ask([job]) and _after(), False))
 		options.append((t('Delete download'), lambda: cancel({'id': job['id']}), True))
 	elif job['status'] in RUNNING:
 		options.append((t('Stop and discard'), lambda: cancel({'id': job['id']}), True))
@@ -1129,7 +1129,7 @@ def group_menu(params):
 			_after()
 		options.append((t('Remove the %d failed') % len(failed), clear))
 	if done and enabled():
-		options.append((t('Keep the %d downloaded in your library') % len(done), lambda: keep.ask(done) and _after()))
+		options.append((t('Convert %d to local library') % len(done), lambda: keep.ask(done) and _after()))
 	seen = watched(done)
 	old = [j for j in done if j['id'] in seen]
 	if old:
