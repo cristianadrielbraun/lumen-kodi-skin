@@ -57,42 +57,42 @@
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at1]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at1]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at2]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at2]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at3]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at3]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at4]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at4]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at5]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at5]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at6]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at6]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at7]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at7]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at8]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at8]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
@@ -194,6 +194,9 @@
 					</control>
 				</control>
 			</control>
+			<control type="group" id="76$PARAM[of]4">
+				<visible>![$PARAM[lit]]</visible>
+			</control>
 		</definition>
 	</include>
 	<include name="L_TabTravel4">
@@ -232,42 +235,42 @@
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at1]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at1]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at2]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at2]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at3]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at3]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at4]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at4]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at5]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at5]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at6]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at6]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at7]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at7]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="![$PARAM[lit]] + [$PARAM[at8]]" />
+						<param name="at" value="![$PARAM[lit]] + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at8]]" />
 						<param name="by" value="0,80" />
 						<param name="time" value="180" />
 					</include>
@@ -367,6 +370,9 @@
 						</control>
 					</control>
 				</control>
+			</control>
+			<control type="group" id="76$PARAM[of]4">
+				<visible>![$PARAM[lit]]</visible>
 			</control>
 		</definition>
 	</include>

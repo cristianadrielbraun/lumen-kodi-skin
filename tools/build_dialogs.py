@@ -455,7 +455,8 @@ def components():
 	OF, UP = '$PARAM[of]', '$PARAM[of]9'
 	c.append(include('L_RowSteps', *[E('include', E('param', name='at', value='Integer.IsGreater(Container($PARAM[of]).$PARAM[at],%d)%s' % (n, '' if n else ' | [$PARAM[first]]')), E('param', name='by', value='$PARAM[by]'), E('param', name='time', value='180'),
 	                                   content='$PARAM[step]') for n in range(places)], params={k: '0' for k in ('of', 'at', 'by', 'first', 'step')}))
-	c.append(include('L_RowLight', control('group', *box('$PARAM[left]', '$PARAM[top]'), vis('Control.IsVisible($PARAM[of])'),
+	arrives, there = '!$PARAM[wall] + !$PARAM[waits]', 'Control.IsVisible(76$PARAM[of]4)'  # Includes_Lumen.xml L_ArriveFlags; from the tabs another one comes (L_TabTravel)
+	c.append(include('L_RowLight', use_if(arrives, 'L_ArriveFlags', set=OF, shown='$PARAM[shown]', list='Container($PARAM[of])'), control('group', *box('$PARAM[left]', '$PARAM[top]'), vis('Control.IsVisible($PARAM[of])'),
 	                 # around the end of the list (Includes_Lumen.xml L_WrapFlags); a wall's lines, and from its last line to the first
 	                 use_if('$PARAM[group]', 'L_WrapGroup', of=OF, has='$PARAM[shown]'),
 	                 use_if('!$PARAM[group] + !$PARAM[wall]', 'L_WrapList', set=OF, next=line % 'OnNext', prev=line % 'OnPrevious', first=line % 'Position(0)'),
@@ -464,10 +465,12 @@ def components():
 	                 control('group', *turn(OF), *steps_('L_GlideStep'),
 	                         control('group', across_('L_GlideStep', '$PARAM[wall]'), E('include', *[E('param', name='set', value=UP)], content='L_WrapHides', condition='$PARAM[wall]'),
 	                                 # hidden by itself, not with its group: that goes on following the rows, and is in its place once they have the focus
-	                                 look(vis('$PARAM[shown]'), E('include', E('param', name='when', value='$PARAM[comes]'), content='L_AfterTravel', condition='$PARAM[waits]')))),
+	                                 control('group', use_if(arrives, 'L_RingSettled', set=OF), look(vis('$PARAM[shown]'), E('include', E('param', name='when', value='$PARAM[comes]'), content='L_AfterTravel', condition='$PARAM[waits]'))))),
+	                 use_if(arrives, 'L_RowArrives', **{k: '$PARAM[%s]' % k for k in ('of', 'at', 'by', 'first', 'w', 'h', 'texture', 'colour', 'border', 'shown')}),
 	                 *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown', 'first', 'right')], content=name, condition=on)
 	                   for name, on in (('L_RowAround', '!$PARAM[wall]'), ('L_RowAroundWall', '$PARAM[wall]'))]),
 	                 params={**{k: '0' for k in ('of', 'left', 'top', 'w', 'h', 'at', 'by', 'texture', 'colour', 'border', 'shown')}, 'first': 'false', 'wall': 'false', 'group': 'false', 'right': '0,0', 'waits': 'false', 'comes': 'true'}))
+	c.append(include('L_RowArrives', control('group', *turn(OF), *steps_('L_SnapStep'), look(vis('$PARAM[shown] + !' + there)))))
 	c.append(include('L_WrapHides', *turn('$PARAM[set]'), params={'set': '0'}))
 	c.append(include('L_RowAround', control('group', use('L_GlideStep', at='$PARAM[first]', by='$PARAM[by]', time='1'), end('L_WrapStart', OF, y='8')),
 	                 control('group', *steps_('L_EndStep'), end('L_WrapEnd', OF, y='8'))))

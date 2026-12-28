@@ -630,9 +630,10 @@
 		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="Container($PARAM[of]).OnPrevious + Container($PARAM[of]).Column(0) + Control.IsVisible(76$PARAM[of]3)" /><param name="back" value="Container($PARAM[of]).OnNext + ![Container($PARAM[of]).Column(0) | Container($PARAM[of]).Column(1)] + Control.IsVisible(76$PARAM[of]0)" /><param name="start" value="Container($PARAM[of]).Column(0)" /><param name="far" value="![Container($PARAM[of]).Column(0) | Container($PARAM[of]).Column(1)]" /></include>
 	</include>
 	<!-- a grouplist of three or more, while $PARAM[has]. It counts the focus at once (CurrentItem, from 1), but where that is on screen (Position) a frame later,
-	     and once it has scrolled there: until then the one that glides stays hidden. The other way it waits for it -->
+	     and once it has scrolled there: until then the one that glides stays hidden. The other way it waits for it. So start wants the first one to have had the
+	     focus: where a page opens again and goes to the row it had, Position still says 0, and that isn't a way around -->
 	<include name="L_WrapGroup">
-		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="[Control.IsVisible(76$PARAM[of]3) | [Control.IsVisible(76$PARAM[of]1) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)]]] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)" /><param name="back" value="Control.IsVisible(76$PARAM[of]0) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)] + [$PARAM[has]]" /><param name="start" value="Container($PARAM[of]).Position(0) + [$PARAM[has]]" /><param name="far" value="[$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /></include>
+		<include content="L_WrapFlags"><param name="set" value="$PARAM[of]" /><param name="on" value="[Control.IsVisible(76$PARAM[of]3) | [Control.IsVisible(76$PARAM[of]1) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)]]] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,1)" /><param name="back" value="Control.IsVisible(76$PARAM[of]0) + ![Container($PARAM[of]).Position(0) | Container($PARAM[of]).Position(1)] + [$PARAM[has]] + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /><param name="start" value="Container($PARAM[of]).Position(0) + [$PARAM[has]] + [Integer.IsEqual(Container($PARAM[of]).CurrentItem,1) | Control.IsVisible(76$PARAM[of]0)]" /><param name="far" value="[$PARAM[has]] + Integer.IsGreater(Container($PARAM[of]).NumItems,2) + Integer.IsEqual(Container($PARAM[of]).CurrentItem,Container($PARAM[of]).NumItems)" /></include>
 	</include>
 	<!-- the same for a page's tabs, which all have the same width: where the last one will be is known before Kodi has scrolled there
 	     (build_pages.py L_TabAround), so back around to the end doesn't wait either: from the first to the last, and until Kodi says where that is -->
@@ -667,6 +668,28 @@
 	<include name="L_WrapOut">
 		<animation type="Conditional" reversible="false" condition="$PARAM[when]"><effect type="fade" start="100" end="0" time="130" /><effect type="slide" start="0,0" end="$PARAM[to]" time="130" tween="cubic" easing="out" /></animation>
 	</include>
+	<!-- Just there: a ring or a light that wasn't there has no way to go, but what glides starts from where it last was: on another row or page, or at
+	     what a menu had when it closed. So for its first 180 ms, and for as long as it moves on sooner than that, another one stands at the place at once
+	     (L_SnapStep), while the one that glides gets there unseen. 76$PARAM[set]4: that is over; shown: a condition, it is there; list: Container, or with an id.
+	     5 to 8: the place one frame ago (its bits), so they come after it. In no group that hides -->
+	<include name="L_ArriveFlags">
+		<param name="list">Container</param>
+		<definition>
+			<control type="group" id="76$PARAM[set]4">
+				<visible>[$PARAM[shown]] + [Control.IsVisible(76$PARAM[set]4) | ![[[$PARAM[list].Position(1) | $PARAM[list].Position(3) | $PARAM[list].Position(5) | $PARAM[list].Position(7) | $PARAM[list].Position(9) | $PARAM[list].Position(11)] + !Control.IsVisible(76$PARAM[set]5)] | [![$PARAM[list].Position(1) | $PARAM[list].Position(3) | $PARAM[list].Position(5) | $PARAM[list].Position(7) | $PARAM[list].Position(9) | $PARAM[list].Position(11)] + Control.IsVisible(76$PARAM[set]5)] | [[$PARAM[list].Position(2) | $PARAM[list].Position(3) | $PARAM[list].Position(6) | $PARAM[list].Position(7) | $PARAM[list].Position(10) | $PARAM[list].Position(11)] + !Control.IsVisible(76$PARAM[set]6)] | [![$PARAM[list].Position(2) | $PARAM[list].Position(3) | $PARAM[list].Position(6) | $PARAM[list].Position(7) | $PARAM[list].Position(10) | $PARAM[list].Position(11)] + Control.IsVisible(76$PARAM[set]6)] | [[$PARAM[list].Position(4) | $PARAM[list].Position(5) | $PARAM[list].Position(6) | $PARAM[list].Position(7)] + !Control.IsVisible(76$PARAM[set]7)] | [![$PARAM[list].Position(4) | $PARAM[list].Position(5) | $PARAM[list].Position(6) | $PARAM[list].Position(7)] + Control.IsVisible(76$PARAM[set]7)] | [[$PARAM[list].Position(8) | $PARAM[list].Position(9) | $PARAM[list].Position(10) | $PARAM[list].Position(11)] + !Control.IsVisible(76$PARAM[set]8)] | [![$PARAM[list].Position(8) | $PARAM[list].Position(9) | $PARAM[list].Position(10) | $PARAM[list].Position(11)] + Control.IsVisible(76$PARAM[set]8)]]]</visible>
+				<animation effect="fade" start="100" end="100" delay="180" time="1" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="100" delay="180" time="1" reversible="false">WindowOpen</animation>
+			</control>
+			<control type="group" id="76$PARAM[set]5"><visible>$PARAM[list].Position(1) | $PARAM[list].Position(3) | $PARAM[list].Position(5) | $PARAM[list].Position(7) | $PARAM[list].Position(9) | $PARAM[list].Position(11)</visible></control>
+			<control type="group" id="76$PARAM[set]6"><visible>$PARAM[list].Position(2) | $PARAM[list].Position(3) | $PARAM[list].Position(6) | $PARAM[list].Position(7) | $PARAM[list].Position(10) | $PARAM[list].Position(11)</visible></control>
+			<control type="group" id="76$PARAM[set]7"><visible>$PARAM[list].Position(4) | $PARAM[list].Position(5) | $PARAM[list].Position(6) | $PARAM[list].Position(7)</visible></control>
+			<control type="group" id="76$PARAM[set]8"><visible>$PARAM[list].Position(8) | $PARAM[list].Position(9) | $PARAM[list].Position(10) | $PARAM[list].Position(11)</visible></control>
+		</definition>
+	</include>
+	<include name="L_SnapStep">
+		<animation effect="slide" start="0,0" end="$PARAM[by]" time="1" reversible="false" condition="$PARAM[at]">Conditional</animation>
+		<animation effect="slide" start="$PARAM[by]" end="0,0" time="1" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
+	</include>
 	<!-- $PARAM[left], $PARAM[top]: where the rows' list is once its row has the focus; pitch: from one card to the next; w, h, texture,
 	     zoom, center: the ring's, and the card's under it (L_CardGlide); ten: the row shows up to ten cards, not seven. shown: a row has
 	     the focus and holds its cards (Kodi can focus an empty list while it loads). Lite: at once, and no zoom -->
@@ -675,12 +698,13 @@
 		<param name="wall">false</param><param name="of">0</param><param name="drop">0</param>  <!-- L_GlideWallAcross, L_GlideWallDown -->
 		<param name="set">0</param><param name="next">false</param><param name="prev">false</param>  <!-- a row: L_WrapList -->
 		<definition>
+			<include content="L_ArriveFlags" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="shown" value="$PARAM[shown]" /></include>
 			<control type="group">
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
 				<visible>$PARAM[shown]</visible>
-				<!-- from the top bar it comes from the row's start: seen only once it is nearly there -->
-				<animation effect="fade" start="0" end="100" delay="60" time="100" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<!-- not reversible: left before it is all there, it would fade out again at the place in the row that has the focus now -->
+				<animation effect="fade" start="0" end="100" time="100" reversible="false" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 				<include content="L_WrapList" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="next" value="$PARAM[next]" /><param name="prev" value="$PARAM[prev]" /><param name="first" value="Container.Position(0)" /></include>
 				<include content="L_WrapLine" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /></include>
 				<include content="L_WrapList" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[of]9" /><param name="next" value="Container($PARAM[of]).OnNext" /><param name="prev" value="Container($PARAM[of]).OnPrevious" /><param name="first" value="Container($PARAM[of]).Row(0)" /></include>
@@ -694,12 +718,27 @@
 					<include content="L_GlideStepsTen" condition="$PARAM[ten] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
 					<include content="L_GlideWallAcross" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
 					<include content="L_GlideWallDown" condition="$PARAM[wall] + Skin.HasSetting(lumen_lite)"><param name="step" value="L_GlideStep" /><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="time" value="1" /></include>
-					<include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
+					<control type="group">
+						<include content="L_RingSettled" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /></include>
+						<include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
+					</control>
 				</control>
+				<include content="L_RingArrives" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="ten" value="$PARAM[ten]" /><param name="pitch" value="$PARAM[pitch]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 				<include content="L_RingAroundRow" condition="!$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="set" value="$PARAM[set]" /><param name="ten" value="$PARAM[ten]" /><param name="pitch" value="$PARAM[pitch]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 				<include content="L_RingAroundWall" condition="$PARAM[wall] + !Skin.HasSetting(lumen_lite)"><param name="of" value="$PARAM[of]" /><param name="pitch" value="$PARAM[pitch]" /><param name="drop" value="$PARAM[drop]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
 			</control>
 		</definition>
+	</include>
+	<include name="L_RingSettled">
+		<visible>Control.IsVisible(76$PARAM[set]4)</visible>
+	</include>
+	<include name="L_RingArrives">
+		<control type="group">
+			<visible>![Control.IsVisible(76$PARAM[set]4) | Control.IsVisible(76$PARAM[set]1) | Control.IsVisible(76$PARAM[set]2)]</visible>
+			<include content="L_GlideSteps"><param name="step" value="L_SnapStep" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
+			<include content="L_GlideStepsTen" condition="$PARAM[ten]"><param name="step" value="L_SnapStep" /><param name="pitch" value="$PARAM[pitch]" /><param name="time" value="1" /></include>
+			<include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /></include>
+		</control>
 	</include>
 	<include name="L_RingLook">
 		<control type="image">

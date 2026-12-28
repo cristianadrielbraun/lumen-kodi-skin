@@ -353,6 +353,11 @@
 		<param name="waits" default="false" />
 		<param name="comes" default="true" />
 		<definition>
+			<include content="L_ArriveFlags" condition="!$PARAM[wall] + !$PARAM[waits]">
+				<param name="set" value="$PARAM[of]" />
+				<param name="shown" value="$PARAM[shown]" />
+				<param name="list" value="Container($PARAM[of])" />
+			</include>
 			<control type="group">
 				<left>$PARAM[left]</left>
 				<top>$PARAM[top]</top>
@@ -394,19 +399,36 @@
 						<include content="L_WrapHides" condition="$PARAM[wall]">
 							<param name="set" value="$PARAM[of]9" />
 						</include>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>$PARAM[w]</width>
-							<height>$PARAM[h]</height>
-							<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
-							<visible>$PARAM[shown]</visible>
-							<include content="L_AfterTravel" condition="$PARAM[waits]">
-								<param name="when" value="$PARAM[comes]" />
+						<control type="group">
+							<include content="L_RingSettled" condition="!$PARAM[wall] + !$PARAM[waits]">
+								<param name="set" value="$PARAM[of]" />
 							</include>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>$PARAM[w]</width>
+								<height>$PARAM[h]</height>
+								<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+								<visible>$PARAM[shown]</visible>
+								<include content="L_AfterTravel" condition="$PARAM[waits]">
+									<param name="when" value="$PARAM[comes]" />
+								</include>
+							</control>
 						</control>
 					</control>
 				</control>
+				<include content="L_RowArrives" condition="!$PARAM[wall] + !$PARAM[waits]">
+					<param name="of" value="$PARAM[of]" />
+					<param name="at" value="$PARAM[at]" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="first" value="$PARAM[first]" />
+					<param name="w" value="$PARAM[w]" />
+					<param name="h" value="$PARAM[h]" />
+					<param name="texture" value="$PARAM[texture]" />
+					<param name="colour" value="$PARAM[colour]" />
+					<param name="border" value="$PARAM[border]" />
+					<param name="shown" value="$PARAM[shown]" />
+				</include>
 				<include content="L_RowAround" condition="!$PARAM[wall]">
 					<param name="of" value="$PARAM[of]" />
 					<param name="w" value="$PARAM[w]" />
@@ -435,6 +457,26 @@
 				</include>
 			</control>
 		</definition>
+	</include>
+	<include name="L_RowArrives">
+		<control type="group">
+			<visible>![Control.IsVisible(76$PARAM[of]1) | Control.IsVisible(76$PARAM[of]2)]</visible>
+			<include content="L_RowSteps">
+				<param name="of" value="$PARAM[of]" />
+				<param name="at" value="$PARAM[at]" />
+				<param name="by" value="$PARAM[by]" />
+				<param name="first" value="$PARAM[first]" />
+				<param name="step" value="L_SnapStep" />
+			</include>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="$PARAM[border]" colordiffuse="$PARAM[colour]">$PARAM[texture]</texture>
+				<visible>$PARAM[shown] + !Control.IsVisible(76$PARAM[of]4)</visible>
+			</control>
+		</control>
 	</include>
 	<include name="L_WrapHides">
 		<param name="set" default="0" />

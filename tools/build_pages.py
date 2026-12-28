@@ -949,10 +949,12 @@ def tab_includes():
 				anim('Conditional', effect('zoom', a, b, '180', center='0,0', tween='cubic', easing='out'), reversible='false', condition=when) for a, b, when in (('100', end, rows), (end, '100', '$PARAM[lit]'))]))
 		return include('L_TabTravel%d' % places, control('group', *box(40, PILLS_Y, ROWS_W, PILL_H), vis('$PARAM[shown]'),
 			*[anim('Conditional', effect('fade', '100', '0', '1', delay='220'), reversible='false', condition=when) for when in ('$PARAM[lit]', rows)],
-			control('group', step('0,%d' % (ROWS_Y - PILLS_Y)), *[step('0,%d' % SETTINGS_ROW, '%s + [$PARAM[at%d]]' % (rows, n)) for n in range(1, ROWS_SEEN)],
+			control('group', step('0,%d' % (ROWS_Y - PILLS_Y)), *[step('0,%d' % SETTINGS_ROW, '%s + Control.IsVisible(76$PARAM[of]4) + [$PARAM[at%d]]' % (rows, n)) for n in range(1, ROWS_SEEN)],
 			        control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='[$PARAM[lit]]', **kept(places)),
 			                between(31, 0, w - 62, PILL_H, ROWS_W - 62, ROW), between(0, 31, w, PILL_H - 62, ROWS_W, ROW - 62),
 			                corner(0, 0), corner(0, 0, higher), corner(w - 64, 0, wider), corner(w - 64, 0, wider, higher)))),
+			# the rows had the focus a frame ago: before that Kodi still says which one it was the last time, maybe on another page
+			control('group', vis(rows), id='76$PARAM[of]4'),
 			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}, **unsaid})
 	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES], *[around_(places) for places in TAB_PLACES],
 	        include('L_TabBar', control('group', *box(40, PILLS_Y, ROWS_W, PILL_H),
