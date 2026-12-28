@@ -221,9 +221,10 @@
 					</control>
 				</control>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_lite) + ![Integer.IsEqual(Container(9501).NumItems,0)]" reversible="false">
-						<effect type="fade" start="0" end="100" time="220" delay="60" />
-						<effect type="slide" start="0,20" end="0,0" time="300" delay="60" tween="cubic" easing="out" />
+					<animation type="Conditional" condition="Integer.IsEqual(Container(9501).NumItems,0) + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="400" />
+						<effect type="fade" start="100" end="0" time="200" delay="100" />
+						<effect type="slide" start="0,0" end="0,20" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="panel" id="9501">
 						<left>20</left>
@@ -380,6 +381,7 @@
 						</animation>
 					</control>
 				</control>
+				<include content="L_WallWave" condition="!Skin.HasSetting(lumen_lite)" />
 				<control type="label">
 					<left>40</left>
 					<top>568</top>
@@ -474,6 +476,10 @@
 						<effect type="fade" start="0" end="100" time="200" delay="80" />
 						<effect type="slide" start="0,0" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 						<effect type="fade" start="99" end="100" time="1" delay="400" />
+					</animation>
+					<animation type="Conditional" condition="Integer.IsEqual(Container(9501).NumItems,0) + !Skin.HasSetting(lumen_lite)">
+						<effect type="fade" start="100" end="100" time="300" />
+						<effect type="fade" start="100" end="0" time="200" />
 					</animation>
 					<include content="L_ScrollBar">
 						<param name="id" value="61" />

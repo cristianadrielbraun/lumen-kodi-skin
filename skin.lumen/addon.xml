@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.51.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.51.2" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,8 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.51.1: The large picture behind Videos &gt; Add-ons is in Lumen's look too while POV is selected, in the Poster and Wide views.
+		<news>0.51.2: In the settings, the first time you open Add-ons after Kodi starts, the add-ons come in one row after the other, as they do every other time. They all lit up at once after a moment of black, as Kodi has their list a little later then.
+0.51.1: The large picture behind Videos &gt; Add-ons is in Lumen's look too while POV is selected, in the Poster and Wide views.
 0.51.0: POV has an icon in Lumen's look: its name, with Lumen's mark as the O. You see it in Settings &gt; Add-ons, on POV's page and in its settings, and in Videos &gt; Add-ons. Only Lumen shows it; POV itself stays as it is, and other skins show its own icon.
 0.50.1: A loading sign while Kodi loads the skin again. In Lumen settings, choosing another Library view, Home backdrop or Info page backdrop takes a few seconds, in which nothing moved and Lumen looked frozen; now Lumen's loading sign is on the screen until the settings are back.
 0.50.0: See the Library tab's looks before you choose one. In Lumen settings, Home, Library, OK on Library view opens a window with Tabs, Rows and List side by side, each with a small drawing and what it is, and the one in use marked; before, each press changed to the next one and loaded the skin again. And after a setting that reloads the skin, the mark on the tabs stays on the tab you are in; it went to the first one.

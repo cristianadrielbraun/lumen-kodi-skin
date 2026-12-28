@@ -404,12 +404,17 @@ def left_behind(n):
 		*parting(n, 'Window.IsActive', FROM_HUB, lambda c, here: here)))
 
 
+def slides_off(where, delay=0):
+	"""The black of wave(): it covers the rows while where holds, and then slides off them."""
+	top, soft = ROWS_Y + 90, 300  # it starts under the page's drawing
+	return visiting(where, control('group', *box(0, top), from_there(where, effect('slide', '0,0', '0,%d' % (SCREEN_H - top), str(GOING), tween='sine', easing='in', **({'delay': str(delay)} if delay else {}))),
+		image(0, 0, 1296, soft, 'lumen/grad_bottom.png'), image(0, soft, 1296, SCREEN_H - top - soft, 'lumen/white.png', 'FF000000')), time=GOING + delay)
+
+
 def wave():
 	"""Over a section's rows, down to the page's end: black that slides off them, so that they come one after another. Kodi makes the rows of its own
 	settings from one template, so they can't each have their own time."""
-	top, soft = ROWS_Y + 90, 300  # it starts under the page's drawing
-	return include('L_Wave', visiting(FROM_HUB, control('group', *box(0, top), from_there(FROM_HUB, effect('slide', '0,0', '0,%d' % (SCREEN_H - top), str(GOING), tween='sine', easing='in')),
-		image(0, 0, 1296, soft, 'lumen/grad_bottom.png'), image(0, soft, 1296, SCREEN_H - top - soft, 'lumen/white.png', 'FF000000'))))
+	return [include('L_Wave', slides_off(FROM_HUB)), include('L_WallWave', slides_off(WALL_LATE, WALL_WAIT))]  # the second: addon_browser()
 
 
 def light_goes():
@@ -702,7 +707,7 @@ def hub_includes():
 	        # passes goes dark from as bright as it got, instead of lighting up as it is left
 	        include('L_HubPosterOn', control('image', *box(20, 20, 220, 330), E('texture', '$INFO[ListItem.Property(on)]', diffuse='lumen/mask_poster.png'), *shows('Control.HasFocus($PARAM[id])', 0, 240, 150),
 	                                         anim('Focus', effect('fade', '0', '100', '240', delay='60')), anim('Unfocus', effect('fade', '100', '0', '180')))),
-	        *left_vars(), *[left_behind(n) for n in range(len(HUB))], wave(), *light_goes(),
+	        *left_vars(), *[left_behind(n) for n in range(len(HUB))], *wave(), *light_goes(),
 	        # the first page, back from a section: its row closes around the poster that was opened. Not from Kodi's 'Configure skin', which leads there
 	        # through Lumen's own settings without any of them opened
 	        include('L_Closes', *[visiting(came(n), control('group', vis('Control.HasFocus(%d)' % id), *parting(n, 'Window.Previous', FROM_SECTION, lambda c, _: 'Container(%d).Position(%d)' % (id, c), back=True)))
@@ -1752,6 +1757,8 @@ ADDON_LINE = 9509  # the line they are in
 ADDONS_NEXT = 'lumen.addons.next'  # Home property: the page opens on the second of ADDONS_AT; Kodi ignores a start folder that is the last one's, and shows the folder it was left in
 ADDONS_THERE = 9505  # Kodi's first page as a list of the skin's own, which is filled while the page is there already: which folders there are
 WALL_EMPTY = 'Integer.IsEqual(Container(9501).NumItems,0)'  # only until it is filled: Lumen itself is in it
+WALL_LATE = '%s + !%s' % (WALL_EMPTY, LITE)
+WALL_WAIT = 100  # ms from there to its movement
 
 
 # From an add-on to its page and back. That page (DialogAddonInfo.xml) is a dialog, so the browser stays under it, on the screen until the page's own
@@ -1910,15 +1917,18 @@ def addon_browser():
 	                  E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), id=51)
 	# never enabled: in a folder Kodi would give it the focus, as the first that can have it
 	there = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), E('enable', 'false'), E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), E('content', '$VAR[L_AddonsThere]'), id=ADDONS_THERE)
-	# it fades in when it is filled; the light on its first card is only there once it has the focus
-	wall = control('group', anim('Conditional', effect('fade', '0', '100', '220', delay='60'), effect('slide', '0,20', '0,0', '300', delay='60', **OUT), condition='!%s + ![%s]' % (LITE, WALL_EMPTY), reversible='false'), installed)
+	# filled when the page has come in already (the first time after Kodi starts), it comes as it does with the page: one row after the other, a moment
+	# later, for its icons to be there. The light on its first card is only there once it has the focus
+	wait = str(WALL_WAIT)
+	fills = lambda *more: from_there(WALL_LATE, effect('fade', '0', '100', '200', delay=wait), *more)
+	wall = [control('group', fills(effect('slide', '0,%d' % FOLDER_BY, '0,0', '300', delay=wait, **OUT)), installed), use_if('!' + LITE, 'L_WallWave')]
 	loads = label(40, ROWS_Y + 250, ROWS_W, 80, 'L_Menu', 'lumen_text_dim', '$LOCALIZE[31268]', None, 'center', vis('%s + String.IsEqual(%s,addonbrowser)' % (WALL_EMPTY, FOLDER_IN)), anim('Visible', effect('fade', '0', '100', '200', delay='1000')))  # the second: Kodi skips the animation of what is there as a page opens
 	loads_light = beam(40 + ROWS_W // 2 - 176, ROWS_Y + 340, 352, vis('%s + String.IsEqual(%s,addonbrowser)' % (WALL_EMPTY, FOLDER_IN)), anim('Visible', effect('fade', '0', '100', '200', delay='1000')))
 	head = control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), page_title('$LOCALIZE[24001]'))
 	first = control('group', vis(AT_FIRST), new_folder('addonbrowser'),
 		control('group', vis('!' + on % 9501), *drifts(0, 20), help_beside('$VAR[L_AddonTabAbout]')),
 		control('group', vis(on % 9501), *drifts(0, 20), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
-		wall, loads, loads_light, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
+		*wall, loads, loads_light, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), fills(), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
 
 	# a folder
 	W, R = ROWS_W, 80
