@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.35.1" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.36.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,7 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.35.1: Once a row of your library is added to Home, from the Library tab's Filter or its Manage button, the menu closes, so that the message that it was added can be seen.</news>
+		<news>0.36.0: Home can show only what you have. In Lumen settings &gt; Home &gt; Rows, set Show on Home to Only what you have: Movies and TV Shows get rows of your own library and your downloads, Continue Watching keeps to them, and Search and Surprise find nothing else. The rows you chose before are kept, and come back when you choose Everything again.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -62,7 +62,7 @@ def _page(action, params):
 		data = read_widget(params['key']) or {}
 		first = data.get('items', [{}])[0] if data.get('items') else {}
 		# row: which row they are from (build_home.py slot_var)
-		return Page(_titles(cards.row(data, params['key'], config.row_limit()), mine='_library_' in params['key'], row=rowfiles.row_name(params['key'], params.get('v', ''))),
+		return Page(_titles(cards.row(data, params['key'], config.row_limit()), mine='_library_' in params['key'] or config.local_only(), row=rowfiles.row_name(params['key'], params.get('v', ''))),
 		            CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos'))
 	media = params.get('media', 'movie')
 	content = CONTENT.get(media, 'videos')
@@ -89,13 +89,13 @@ def _page(action, params):
 	if action == 'similar':  # the card menu's More like this
 		return Page(_titles(similar_list(PROFILE, media, params['tmdb_id'])), content)
 	if action == 'search':
-		if not params.get('query'):
+		if not params.get('query') or config.local_only():
 			return Page()
 		from lumen import refresh
 		return Page(_titles(refresh.fetcher().search(media, params['query'])), content)
 	if action == 'surprise':
 		from lumen import surprise
-		look, own = cards.Look(), bool(params.get('own'))
+		look, own = cards.Look(), bool(params.get('own')) or config.local_only()
 		return Page([cards.of(title, look, mine=own, why=why) for title, why in surprise.pick(media, params.get('roll') or '', own=own)], content)
 	if action in ('dl_groups', 'dl_items'):
 		from lumen import downloads

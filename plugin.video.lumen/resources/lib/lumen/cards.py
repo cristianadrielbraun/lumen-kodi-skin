@@ -121,6 +121,9 @@ def more(title, path):
 def row(data, key, limit):
 	"""The cards of a stored row (refresh.py): its titles, as many as a row shows, then See all when there are more."""
 	items = data.get('items') or []
+	if key in config.CONTINUE.values() and config.local_only():
+		from lumen import mine
+		items = mine.owned(items)
 	cut = bool(limit) and len(items) > limit
 	out = items[:limit] if limit else list(items)
 	if key in config.CONTINUE.values():  # the card menu offers Remove from Continue Watching

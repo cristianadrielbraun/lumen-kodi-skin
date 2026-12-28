@@ -78,6 +78,7 @@ SEARCH_PATH = '$VAR[L_Call]action=%s&query=$INFO[Window(Home).Property(lumen.que
 SEARCHES = ('mine', 'mine_find$INFO[Window(Home).Property(lumen.lib.rev),&v=,]'), ('movie', 'search&media=movie'), ('tv', 'search&media=tv')
 # The search page's row of what you have (lumen/find.py): there when the search field found some of it, and drawn once its cards are this search's
 FOUND = '!String.IsEmpty(Window(Home).Property(lumen.query.mine))'
+LOCAL = 'Skin.HasSetting(lumen_local)'  # Lumen settings > Home > Rows > Show on Home: only what you have. Then it is the only row, there also when nothing is found
 FOUND_CARDS = 'String.IsEqual(Container(1303).ListItem.Property(asked),Window(Home).Property(lumen.query_raw))'
 
 
@@ -102,9 +103,9 @@ def pages():
 		out.append({'page': page, 'group': base, 'tab': tab, 'rows': rows})
 	# Search rows stay visible: "No results" shows in an empty one. But not the first, which most searches don't have.
 	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [
-		{'id': 1303, 'include': 'L_LandscapeRow', 'title': '$LOCALIZE[31244]', 'path': '$VAR[L_Search_mine]', 'shown': FOUND, 'far': '!' + FOUND_CARDS},
-		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true'},
-		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true'},
+		{'id': 1303, 'include': 'L_LandscapeRow', 'title': '$LOCALIZE[31244]', 'path': '$VAR[L_Search_mine]', 'shown': '[%s | %s]' % (FOUND, LOCAL), 'far': '!' + FOUND_CARDS, 'search': LOCAL},
+		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true', 'shown': '!' + LOCAL},
+		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true', 'shown': '!' + LOCAL},
 	]})
 	return out
 
@@ -153,7 +154,7 @@ def top_cards(ps, page):
 		if 'n' in rows[0]:
 			out += [(featured(r), str(r['id'])) for r in rows]
 		else:
-			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'shown' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
+			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'far' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
 			out.append(('true', str(rows[-1]['id'])))
 	if page == 'library':
 		out += [('%s + %s + %s' % (library.SHELVES, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
@@ -372,12 +373,16 @@ def param(name, value):
 	return '<param name="%s" value=%s />' % (name, quoteattr(value))
 
 
+# a page that is to show only what you have, when you have none of its kind (lumen/refresh.py publish_none)
+NONE = {media: '%s + !String.IsEmpty(Window(Home).Property(lumen.none.%s))' % (PAGE % page, media) for page, media in (('movies', 'movie'), ('tv', 'tv'))}
+
+
 def setup_panel():
 	"""What the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop."""
-	setup = '!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]' % ' | '.join(PAGE % p['page'] for p in pages())
+	setup = '[!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]] | %s' % (' | '.join(PAGE % p['page'] for p in pages()), ' | '.join('[%s]' % at for at in NONE.values()))
 	return ['\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible><include condition="!%s">L_TabFades</include>' % (escape(setup), LITE),
 	        '\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>',
-	        '\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window(Home).Property(lumen.setup)]</label></control>',
+	        '\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$VAR[L_HomeSetup]</label></control>',
 	        '\t\t</control>']
 
 
@@ -820,8 +825,9 @@ def slot_vars():
 		if p['page'] in ('movies', 'tv'):
 			out.extend(slot_var(p, i) for i in range(len(p['rows'])))
 	for name, action in SEARCHES:  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
-		out.append(variable('L_Search_' + name, (
+		out.append(variable('L_Search_' + name, (*(((LOCAL, EMPTY_DIR),) if name != 'mine' else ()),
 			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % action), (None, EMPTY_DIR))))
+	out.append(variable('L_HomeSetup', [(at, '$INFO[Window(Home).Property(lumen.none.%s)]' % media) for media, at in NONE.items()] + [(None, '$INFO[Window(Home).Property(lumen.setup)]')]))
 	out.extend(hero_vars(pages()))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'

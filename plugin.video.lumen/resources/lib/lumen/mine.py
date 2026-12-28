@@ -65,6 +65,17 @@ def titles(media):
 	return list(have.values())
 
 
+def files():
+	"""{'movie:<tmdb>', 'episode:<show's tmdb>:<season>:<episode>'} of all you have (cards.job_id)."""
+	return library.have() | {i for i, job in cards.downloads().items() if job.get('status') == 'done'}
+
+
+def owned(items):
+	"""Of stored movies and episodes, those you have: Continue Watching, when Home shows nothing else."""
+	have = files()
+	return [item for item in items if cards.job_id(item) in have]
+
+
 def shown(titles):
 	"""Titles as they are stored in a row, with what is known of them; TMDb is only asked about some that have no picture otherwise."""
 	from lumen import refresh

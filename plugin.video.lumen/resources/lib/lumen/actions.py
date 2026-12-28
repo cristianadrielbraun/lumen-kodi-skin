@@ -151,6 +151,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'corners': lambda p: _m('corners').pick(),  # Appearance: Corners, and per section
 	'corners_custom': lambda p: _m('corners').toggle_custom(),
 	'corners_section': lambda p: _m('corners').pick_section(p.get('section')),
+	'local_only': lambda p: _m('manager').local_only(),
 	'manage': lambda p: _m('manager').manage(),
 	'send_history': lambda p: _m('manager').send_history(),
 	'mdblist': lambda p: _m('manager').mdblist_signin(),

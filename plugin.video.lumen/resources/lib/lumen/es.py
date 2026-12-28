@@ -154,6 +154,20 @@ ES = {
 	'It follows what you have': 'Sigue lo que tienes',
 	'%s in Your Library': '%s en tu biblioteca',
 	'Rated %s or more': 'Con %s o más',
+	'Recently Added': 'Agregado recientemente',
+	'Not Watched': 'Sin ver',
+	'Best Rated': 'Lo mejor valorado',
+	'Under 90 Minutes': 'De menos de 90 minutos',
+	'All Movies': 'Todas las películas',
+	'All TV Shows': 'Todas las series',
+	'Home shows only what you have': 'Inicio muestra solo lo que tienes',
+	'Home shows everything again': 'Inicio vuelve a mostrar todo',
+	"You have nothing yet: Kodi's library is empty, and so are your downloads. Add the folder your movies or shows are in, and Kodi finds out what each one is.":
+		'Todavía no tienes nada: la biblioteca de Kodi está vacía, y tus descargas también. Agrega la carpeta donde están tus películas o series, y Kodi averigua qué es cada una.',
+	'You have no movies yet. Add their folder in Lumen settings > Home > Library, or set Show on Home to Everything.':
+		'Todavía no tienes películas. Agrega su carpeta en Ajustes de Lumen > Inicio > Biblioteca, o elige Todo en Mostrar en Inicio.',
+	'You have no shows yet. Add their folder in Lumen settings > Home > Library, or set Show on Home to Everything.':
+		'Todavía no tienes series. Agrega su carpeta en Ajustes de Lumen > Inicio > Biblioteca, o elige Todo en Mostrar en Inicio.',
 	'Best Rated in Your Library': 'Lo mejor valorado de tu biblioteca',
 	'Under 90 Minutes in Your Library': 'De menos de 90 minutos en tu biblioteca',
 	"Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.":

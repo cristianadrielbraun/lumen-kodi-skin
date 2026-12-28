@@ -1173,6 +1173,12 @@
 					<label2>$INFO[Window(Home).Property(lumen.mdblist.quota)]</label2>
 					<visible>String.IsEqual(Window(Home).Property(lumen.mdblist),in)</visible>
 				</control>
+				<control type="button" id="886">
+					<label>$LOCALIZE[31290]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=local_only)</onclick>
+					<label2>$VAR[LumenSetting886]</label2>
+				</control>
 				<control type="button" id="811">
 					<label>$LOCALIZE[31928]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -2055,6 +2061,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),in)">$LOCALIZE[31909]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.mdblist),out)">$LOCALIZE[31960]</value>
 	</variable>
+	<variable name="LumenSetting886">
+		<value condition="Skin.HasSetting(lumen_local)">$LOCALIZE[31291]</value>
+		<value condition="!Skin.HasSetting(lumen_local)">$LOCALIZE[31292]</value>
+	</variable>
 	<variable name="LumenSetting815">
 		<value condition="Skin.HasSetting(lumen_lite)">20</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
@@ -2367,6 +2377,7 @@
 		<value condition="Control.HasFocus(880)">$LOCALIZE[31896]</value>
 		<value condition="Control.HasFocus(816)">$LOCALIZE[31908]</value>
 		<value condition="Control.HasFocus(817)">$LOCALIZE[31852] $INFO[Window(Home).Property(lumen.mdblist.reset)]</value>
+		<value condition="Control.HasFocus(886)">$LOCALIZE[31293]</value>
 		<value condition="Control.HasFocus(811)">$LOCALIZE[31929]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>

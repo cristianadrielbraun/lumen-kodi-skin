@@ -3,6 +3,9 @@
 User config lives in addon_data/plugin.video.lumen/rows.json; until the user edits it, the bundled
 resources/widgets.json is the default. Each page's first row is always its Continue Watching row.
 
+With Lumen settings > Home > Rows > Show on Home at Only what you have (local_only()) Home has rows of its own, in rows_local.json; the
+others stay as they are in rows.json, and come back when it is switched back.
+
 The skin has SLOTS fixed row slots per page. rowfiles.py tells it which row each one shows.
 """
 import json
@@ -31,12 +34,28 @@ def _default(addon_path):
 	return rows
 
 
-def load(profile, addon_path):
+def local_only():
+	"""Home, Search and Surprise show only what you have: Kodi's library and Lumen's finished downloads (mine.py). manager.local_only() switches it."""
+	return skin_bool(LOCAL_SETTING)
+
+
+def _file(profile, local):
+	return os.path.join(profile, 'rows_local.json' if local else 'rows.json')
+
+
+def chosen(profile, local):
+	"""Whether the rows of that kind were ever kept: else they are those Lumen comes with."""
+	return os.path.exists(_file(profile, local))
+
+
+def load(profile, addon_path, local=None):
+	"""{page: [rows]}. local: those of what you have, or the others; None: whichever Home has now."""
+	local = local_only() if local is None else local
 	try:
-		with open(os.path.join(profile, 'rows.json'), encoding='utf-8') as f:
+		with open(_file(profile, local), encoding='utf-8') as f:
 			rows = json.load(f)
 	except (OSError, ValueError):
-		rows = _default(addon_path)
+		rows = {page: [dict(row, media=page) for row in LOCAL[page]] for page in PAGES} if local else _default(addon_path)
 	for page in PAGES:  # Continue Watching is always present and first
 		page_rows = [r for r in rows.get(page, []) if r['source'] != 'continue']
 		rows[page] = [{'key': CONTINUE[page], 'source': 'continue', 'media': page, 'title': 'Continue Watching'}] + page_rows
@@ -45,8 +64,7 @@ def load(profile, addon_path):
 
 def save(profile, rows):
 	os.makedirs(profile, exist_ok=True)
-	path = os.path.join(profile, 'rows.json')
-	store.save(path, json.dumps(rows, ensure_ascii=False, indent=1))
+	store.save(_file(profile, local_only()), json.dumps(rows, ensure_ascii=False, indent=1))
 
 
 def flat(rows):
@@ -56,6 +74,7 @@ def flat(rows):
 	return {r['key']: r for r in first + [page[n] for n in range(3, SLOTS) for page in pages if n < len(page)]}
 
 
+LOCAL_SETTING = 'lumen_local'  # skin bool: local_only()
 LITE_SETTING = 'lumen_lite'  # skin bool; set from the gear menu
 SETTINGS_WINDOW = 10035  # Lumen settings (Kodi: skinsettings)
 LITE_ROW = 20  # titles per home row in lite mode (Standard: sources.LIST_LIMIT)
@@ -262,8 +281,23 @@ BUILTIN = {
 }
 
 
+# The rows Home begins with when it shows only what you have (manager.local_only() adds some genres), and that Manage rows offers then. Lumen's downloads
+# are in all of them.
+LOCAL = {page: tuple(dict(row, source='library', mode='filter') for row in (
+	{'key': page + '_library_own_new', 'by': {}, 'sort': 'added', 'title': 'Recently Added'},
+	{'key': page + '_library_own_unwatched', 'by': {'only': 'unwatched'}, 'sort': 'added', 'title': 'Not Watched'},
+	{'key': page + '_library_own_best', 'by': {}, 'sort': 'rating', 'title': 'Best Rated'},
+	*([{'key': page + '_library_own_short', 'by': {'length': 'short'}, 'sort': 'added', 'title': 'Under 90 Minutes'}] if page == 'movie' else []),
+	{'key': page + '_library_own_all', 'by': {}, 'sort': 'title', 'title': 'All Movies' if page == 'movie' else 'All TV Shows'})) for page in PAGES}
+
+
+def ready(page):
+	"""The rows of what you have that are ready to add."""
+	return LOCAL[page] if local_only() else [row for row in BUILTIN[page] if row['source'] == 'library']
+
+
 def builtin_row(page, key):
-	return dict(next(r for r in BUILTIN[page] if r['key'] == key), media=page)
+	return dict(next(r for r in (*BUILTIN[page], *LOCAL[page]) if r['key'] == key), media=page)
 
 
 def own_row(page, by, sort, title):

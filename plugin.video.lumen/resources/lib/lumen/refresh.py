@@ -32,13 +32,18 @@ def store():
 	return Store(PROFILE)
 
 
-def rows():
-	return config.load(PROFILE, xbmcaddon.Addon(ADDON_ID).getAddonInfo('path'))
+def rows(local=None):
+	return config.load(PROFILE, xbmcaddon.Addon(ADDON_ID).getAddonInfo('path'), local)
 
 
 def widgets():
 	"""{key: spec} for every configured row."""
 	return config.flat(rows())
+
+
+def every_widget():
+	"""widgets(), and the rows Home has when it is switched between everything and only what you have: those are kept."""
+	return {**config.flat(rows(False)), **config.flat(rows(True))}
 
 
 def downloads_signature():
@@ -60,6 +65,21 @@ def publish():
 	just those rows again."""
 	from lumen import rowfiles
 	rowfiles.publish(rows(), store())
+	publish_none()
+
+
+NONE_YET = {'movie': 'You have no movies yet. Add their folder in Lumen settings > Home > Library, or set Show on Home to Everything.',
+            'tv': 'You have no shows yet. Add their folder in Lumen settings > Home > Library, or set Show on Home to Everything.'}
+
+
+def publish_none():
+	"""Home properties lumen.none.movie and lumen.none.tv: what a page says that is to show only what you have, when that is nothing."""
+	from lumen import lang, mine
+	home, local = xbmcgui.Window(10000), config.local_only()
+	for media, text in NONE_YET.items():
+		said = lang.t(text) if local and not mine.titles(media) else ''
+		if home.getProperty('lumen.none.' + media) != said:
+			home.setProperty('lumen.none.' + media, said)
 
 
 def add_glass():
@@ -80,7 +100,7 @@ def add_glass():
 
 def prune():
 	"""Delete widget files of rows that are no longer configured."""
-	keep = set(widgets())
+	keep = set(every_widget())
 	folder = os.path.join(PROFILE, 'widgets')
 	for name in os.listdir(folder) if os.path.isdir(folder) else []:
 		if name.endswith('.json') and name[:-5] not in keep:
@@ -95,7 +115,7 @@ def sweep():
 	titles' details (metadb.py), and the blurred slices of titles no longer in a row (bar/). The service, once a day."""
 	s, before = store(), time.time() - CACHE_KEEP
 	s.meta(log).prune()
-	used = {os.path.basename((i.get('art') or {}).get('bar') or '') for key in widgets() for i in (s.read_widget(key) or {}).get('items') or []}
+	used = {os.path.basename((i.get('art') or {}).get('bar') or '') for key in every_widget() for i in (s.read_widget(key) or {}).get('items') or []}
 	gone = 0
 	for folder, keep in (('tmdb', ()), ('bar', used)):
 		try:
@@ -208,7 +228,7 @@ def publish_account(token):
 	home = xbmcgui.Window(10000)
 	if config.service and account.ended():
 		xbmcgui.Dialog().notification(lang.t('Your MDBList sign-in ended'), lang.t('Sign in again in Lumen settings > Home'), xbmcgui.NOTIFICATION_WARNING, 8000)
-	if token:
+	if token or config.local_only():  # the rows of what you have need none
 		home.setProperty(SETUP, '')
 	else:  # rows from an account all the same: Lumen's sign-in ended, or it is from when it used POV's
 		s = store()
@@ -378,7 +398,7 @@ def _refresh(keys=None, reserve=sources.RESERVE_USER, max_age=0):
 		publish()
 	if limited:
 		raise limited
-	return changed if f.mdblist_token else None
+	return changed if f.mdblist_token or config.local_only() else None
 
 
 def _fetch(f, s, key, spec, lite):
@@ -411,7 +431,7 @@ def own_keys():
 
 def account_keys():
 	"""Rows that come from the MDBList account: what is left of them when nobody is signed in is out of date."""
-	return [k for k, v in widgets().items() if v['source'] not in TMDB_ONLY]
+	return [k for k, v in every_widget().items() if v['source'] not in TMDB_ONLY]
 
 
 def forget_account():

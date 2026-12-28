@@ -261,6 +261,74 @@ def send_history():
 		notify(t('Nothing missing on MDBList'))
 
 
+GENRES, FEWEST = 4, 5  # rows of this many genres when Home begins to show only what you have, each with at least so many titles
+NOTHING = "You have nothing yet: Kodi's library is empty, and so are your downloads. Add the folder your movies or shows are in, and Kodi finds out what each one is."
+
+
+def _switch(on):
+	"""The skin's setting; Kodi sets it a moment later."""
+	xbmc.executebuiltin('Skin.%s(%s)' % ('SetBool' if on else 'Reset', config.LOCAL_SETTING), True)
+	for _ in range(40):
+		if config.local_only() == on:
+			return
+		xbmc.sleep(50)
+
+
+def _begin_local():
+	"""The first time, the rows of what you have are those that are ready and the genres you have most of."""
+	import collections
+	from lumen import browse
+	rows = refresh.rows(True)
+	for page in config.PAGES:
+		count = collections.Counter(genre for one in browse.choices_for(page) for genre in one.genres)
+		rows[page] += [config.own_row(page, {'genre': genre}, 'added', genre) for genre, n in count.most_common(GENRES) if n >= FEWEST]
+	return rows
+
+
+def local_only():
+	"""Lumen settings > Home > Rows > Show on Home: everything, or only what you have, in Kodi's library or among Lumen's downloads. Each has rows of its own
+	(config.py). Returns what is left to do once Home has them: the rows further down, or those that weren't fetched meanwhile."""
+	from lumen import library, mine
+	on, rows = not config.local_only(), None
+	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+	try:
+		if on:
+			for page in config.PAGES:  # the first time, the whole library is read
+				library.titles(page)
+			nothing = not any(mine.titles(page) for page in config.PAGES)
+			if not nothing and not config.chosen(refresh.PROFILE, True):
+				rows = _begin_local()
+		if not on or not nothing:
+			_switch(on)
+			if rows:
+				config.save(refresh.PROFILE, rows)
+			refresh.publish_account(refresh.tokens()[0])
+			refresh.publish()
+			todo = list(refresh.widgets())
+			first, rest = (todo[:6], todo[6:]) if on else ([], todo)  # the others are there from before: shown as they are, then brought up to date
+			_make(first)
+	finally:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	if on and nothing:
+		if dialog.yesno(t('Your library'), t(NOTHING), yeslabel=t('Add a folder'), nolabel=t('Cancel'), defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
+			from lumen import identify
+			identify.manage({'do': 'add'})
+		return None
+	notify(t('Home shows only what you have') if on else t('Home shows everything again'))
+	return lambda: _make(rest, 0 if on else LATELY)
+
+
+LATELY = 600  # seconds: rows fetched since then are left as they are when Home shows everything again
+
+
+def _make(keys, max_age=0):
+	try:
+		if keys:
+			refresh.refresh(keys, max_age=max_age)
+	except Exception as e:  # the service goes on with them
+		refresh.log('rows not made: %s' % e, xbmc.LOGWARNING)
+
+
 def manage():
 	while True:
 		choice = dialog.select(t('Manage rows'), [t('Movies'), t('TV Shows')])
@@ -325,7 +393,9 @@ def row_menu(page, rows, index):
 
 def _in_library(page):
 	"""Whether Kodi's library has movies, or shows; when it hasn't, how they get there is said."""
-	from lumen import library
+	from lumen import library, mine
+	if config.local_only() and mine.titles(page):  # its rows have the downloads too
+		return True
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')  # the first time, the whole library is read
 	try:
 		has, known = library.titles(page)
@@ -371,7 +441,7 @@ def add_library(page):
 	if not _in_library(page):
 		return
 	have = {r['key'] for r in refresh.rows()[page]}
-	free = [r for r in config.BUILTIN[page] if r['key'] not in have and r['source'] == 'library']
+	free = [r for r in config.ready(page) if r['key'] not in have]
 	kinds = (('genre', t('Genre'), t('A genre…')), ('years', t('Years'), t('Some years…')))
 	while True:
 		pick = dialog.select(t('Your library'), [t(r['title']) for r in free] + [name for _, _, name in kinds])
@@ -415,6 +485,8 @@ def _add_own(page, row):
 
 
 def add_list(page, rows):
+	if config.local_only():
+		return add_library(page)
 	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)'), t(
 		'Your library (new, a genre...)')] + [t(s[0]) for s in SOURCES])
 	if choice < 0:

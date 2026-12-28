@@ -2309,3 +2309,33 @@ msgstr "Todo en una página, una fila debajo de la otra, con la imagen y la sino
 msgctxt "#31271"
 msgid "The sections on the left, and the posters of the one you choose beside them."
 msgstr "Las secciones a la izquierda y, al lado, los pósteres de la que elijas."
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31290"
+msgid "Show on Home"
+msgstr "Mostrar en Inicio"
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31291"
+msgid "Only what you have"
+msgstr "Solo lo que tienes"
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31292"
+msgid "Everything"
+msgstr "Todo"
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31293"
+msgid "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back."
+msgstr "Todo: las filas que elegiste, y Buscar y Sorpresa miran en todas partes. Solo lo que tienes: Películas y Series tienen filas de tu biblioteca y tus descargas, y Buscar y Sorpresa no encuentran nada más. Cada opción guarda sus propias filas para cuando vuelvas a ella."
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31294"
+msgid "You have none of these yet."
+msgstr "Todavía no tienes nada de esto."

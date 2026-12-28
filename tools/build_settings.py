@@ -35,6 +35,8 @@ STRINGS = {
     'When space is needed': 31266,
     'None yet': 31267,
     'Movies': 31800, 'TV Shows': 31801,
+    'Show on Home': 31290, 'Only what you have': 31291, 'Everything': 31292,
+    "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back.": 31293,
     # the tabs, and what each is for
     'Basics': 31171, 'Metadata': 31749, 'Advanced': 31894, 'Rows': 31901, 'Surprise': 31902, 'Screen': 31172, 'Corners': 31726, 'Sources': 31751,
     'While watching': 31173, 'Finding them': 31174, 'How they look': 31175, 'What and where': 31176, 'When and how fast': 31177,
@@ -376,6 +378,8 @@ TABS = [
   (817, 'action', 'MDBList usage', "Calls to MDBList today: your account's daily allowance is shared by every app that uses it (1,000 on the free plan). Lumen keeps the last ones for what you watch. OK checks again now.",
      dict(onclick=PLUGIN % 'mdblist_quota&amp;force=1', label2='$INFO[Window(Home).Property(lumen.mdblist.quota)]',
           help_more=' $INFO[Window(Home).Property(lumen.mdblist.reset)]', visible='String.IsEqual(Window(Home).Property(lumen.mdblist),in)')),
+  (886, 'action', 'Show on Home', "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back.",
+     dict(onclick=PLUGIN % 'local_only', label2=[('Skin.HasSetting(lumen_local)', loc('Only what you have')), ('!Skin.HasSetting(lumen_local)', loc('Everything'))])),
   (811, 'action', 'Manage rows', 'Choose which lists appear on the Movies and TV Shows pages, and their order.', dict(onclick=PLUGIN % 'manage')),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],

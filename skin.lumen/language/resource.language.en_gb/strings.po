@@ -2336,3 +2336,33 @@ msgstr ""
 msgctxt "#31271"
 msgid "The sections on the left, and the posters of the one you choose beside them."
 msgstr ""
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31290"
+msgid "Show on Home"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31291"
+msgid "Only what you have"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31292"
+msgid "Everything"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31293"
+msgid "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+#. Home shows everything, or only your own titles
+msgctxt "#31294"
+msgid "You have none of these yet."
+msgstr ""

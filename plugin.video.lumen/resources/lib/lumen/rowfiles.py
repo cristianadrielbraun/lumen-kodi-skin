@@ -23,6 +23,7 @@ offers Information, Play and the like only on cards with video details.
 import json
 import os
 import time
+import zlib
 
 import xbmc
 import xbmcgui
@@ -101,6 +102,11 @@ class _Publisher:
 		self.limit = config.row_limit()
 		config._gui.clear()  # the service lives long: the interface's size as it is now
 		self.plain = plain()
+		self.local = config.local_only()
+		if self.local:  # what is in Continue Watching goes by what you have, all of it: its cards needn't say so
+			from lumen import mine
+			self.mine.update(config.CONTINUE.values())
+			self.have = zlib.crc32(','.join(sorted(mine.files())).encode())
 		self.basis = [VERSION, self.look.lite, config.small_gui(), list(config.gui_font()), self.limit, lang.signature(), sorted(self.look.hidden), self.plain]
 
 	def version(self):
@@ -109,7 +115,7 @@ class _Publisher:
 	def sign(self, key, ids):
 		"""What a row's file depends on; ids: its titles' download ids."""
 		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs},
-		                     [i for i in ids if i in self.look.own]]
+		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else [])
 
 	def write(self, name, text):
 		"""Whole or not at all: Kodi may be reading."""

@@ -1965,7 +1965,7 @@
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
-			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseHave]</visible>
+			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
 				<enable>false</enable>
@@ -2024,7 +2024,7 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturefocus>
 				<texturenofocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturenofocus>
-				<visible>$EXP[L_SurpriseHave]</visible>
+				<visible>$EXP[L_SurpriseAsks]</visible>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1704)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1704)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1702) | Control.HasFocus(1703)] + Integer.IsGreater(Container(1700).NumItems,2) + Integer.IsEqual(Container(1700).CurrentItem,1)]">Conditional</animation>
@@ -2040,7 +2040,7 @@
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
-			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseHave]</visible>
+			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
 				<enable>false</enable>
@@ -2099,7 +2099,7 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturefocus>
 				<texturenofocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturenofocus>
-				<visible>$EXP[L_SurpriseHave]</visible>
+				<visible>$EXP[L_SurpriseAsks]</visible>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1704)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1704)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-72,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1702) | Control.HasFocus(1703)] + ![Integer.IsGreater(Container(1700).NumItems,2) + Integer.IsEqual(Container(1700).CurrentItem,1)]]">Conditional</animation>
@@ -2115,7 +2115,7 @@
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
-			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseHave]</visible>
+			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
 				<enable>false</enable>
@@ -2174,7 +2174,7 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturefocus>
 				<texturenofocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturenofocus>
-				<visible>$EXP[L_SurpriseHave]</visible>
+				<visible>$EXP[L_SurpriseAsks]</visible>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1704)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1704)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1702) | Control.HasFocus(1703)] + ![Integer.IsGreater(Container(1700).NumItems,2) + Integer.IsEqual(Container(1700).CurrentItem,1)]]">Conditional</animation>
@@ -2190,7 +2190,7 @@
 			<height>64</height>
 			<orientation>horizontal</orientation>
 			<itemgap>20</itemgap>
-			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseHave]</visible>
+			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
 				<enable>false</enable>
@@ -2241,7 +2241,7 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
-				<visible>$EXP[L_SurpriseHave]</visible>
+				<visible>$EXP[L_SurpriseAsks]</visible>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1704)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1704)]">Conditional</animation>
 			</control>

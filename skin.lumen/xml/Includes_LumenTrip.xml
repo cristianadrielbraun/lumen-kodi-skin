@@ -5662,7 +5662,7 @@
 					<control type="group">
 						<left>1160</left>
 						<top>130</top>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.setup)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)]</visible>
+						<visible>[!String.IsEmpty(Window(Home).Property(lumen.setup)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + !String.IsEmpty(Window(Home).Property(lumen.none.movie))] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEmpty(Window(Home).Property(lumen.none.tv))]</visible>
 						<control type="image">
 							<width>720</width>
 							<height>176</height>
@@ -5675,7 +5675,7 @@
 							<height>124</height>
 							<font>L_Plot</font>
 							<textcolor>E6FFFFFF</textcolor>
-							<label>$INFO[Window(Home).Property(lumen.setup)]</label>
+							<label>$VAR[L_HomeSetup]</label>
 						</control>
 					</control>
 				</control>
@@ -6180,7 +6180,7 @@
 							<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 						</control>
 						<control type="button">
-							<visible>$EXP[L_SurpriseHave]</visible>
+							<visible>$EXP[L_SurpriseAsks]</visible>
 							<width>auto</width>
 							<height>64</height>
 							<label>$VAR[L_SurpriseFrom]</label>
