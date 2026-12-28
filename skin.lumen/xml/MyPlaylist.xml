@@ -280,6 +280,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<textoffsetx>30</textoffsetx>
+							<selected>String.Contains(Control.GetLabel(20),___)</selected>
 							<label>$LOCALIZE[191]</label>
 							<altlabel>$LOCALIZE[191][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 							<textcolor>00FFFFFF</textcolor>
@@ -449,6 +450,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<textoffsetx>30</textoffsetx>
+							<selected>String.Contains(Control.GetLabel(20),___)</selected>
 							<label>$LOCALIZE[191]</label>
 							<altlabel>$LOCALIZE[191][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 							<textcolor>00FFFFFF</textcolor>
@@ -618,6 +620,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<textoffsetx>30</textoffsetx>
+							<selected>String.Contains(Control.GetLabel(20),___)</selected>
 							<label>$LOCALIZE[191]</label>
 							<altlabel>$LOCALIZE[191][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 							<textcolor>00FFFFFF</textcolor>
@@ -783,6 +786,7 @@
 							<align>center</align>
 							<aligny>center</aligny>
 							<textoffsetx>30</textoffsetx>
+							<selected>String.Contains(Control.GetLabel(20),___)</selected>
 							<label>$LOCALIZE[191]</label>
 							<altlabel>$LOCALIZE[191][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 							<textcolor>lumen_focus_text</textcolor>

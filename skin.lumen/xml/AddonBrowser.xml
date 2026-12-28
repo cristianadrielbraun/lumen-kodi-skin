@@ -1115,6 +1115,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(7),___)</selected>
 								<label>$LOCALIZE[25001]</label>
 								<altlabel>$LOCALIZE[25001][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1140,6 +1141,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(8),___)</selected>
 								<label>$LOCALIZE[24999]</label>
 								<altlabel>$LOCALIZE[24999][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1243,6 +1245,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(7),___)</selected>
 								<label>$LOCALIZE[25001]</label>
 								<altlabel>$LOCALIZE[25001][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1268,6 +1271,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(8),___)</selected>
 								<label>$LOCALIZE[24999]</label>
 								<altlabel>$LOCALIZE[24999][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1371,6 +1375,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(7),___)</selected>
 								<label>$LOCALIZE[25001]</label>
 								<altlabel>$LOCALIZE[25001][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1396,6 +1401,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(8),___)</selected>
 								<label>$LOCALIZE[24999]</label>
 								<altlabel>$LOCALIZE[24999][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>00FFFFFF</textcolor>
@@ -1495,6 +1501,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(7),___)</selected>
 								<label>$LOCALIZE[25001]</label>
 								<altlabel>$LOCALIZE[25001][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>lumen_focus_text</textcolor>
@@ -1516,6 +1523,7 @@
 								<align>center</align>
 								<aligny>center</aligny>
 								<textoffsetx>36</textoffsetx>
+								<selected>String.Contains(Control.GetLabel(8),___)</selected>
 								<label>$LOCALIZE[24999]</label>
 								<altlabel>$LOCALIZE[24999][COLOR 00FFFFFF]___[/COLOR]</altlabel>
 								<textcolor>lumen_focus_text</textcolor>

@@ -24,6 +24,7 @@ OPEN, CLOSE = '<include content="L_NotLite" condition="!%s">' % LITE, '</include
 LOOKS = ('lumen/pill.png', 'lumen/pill52.png', 'lumen/disc.png', 'lumen/card14.png', 'lumen/pill_check_fo.png')
 PLACE = ('left', 'right', 'top', 'bottom', 'width', 'height', 'orientation', 'align', 'itemgap', 'usecontrolcoords')
 DARK = 'lumen_focus_text'
+ROOM = '___'  # for the check mark, in the text of a button that is on (build_pages.round_pill)
 SEASONS, SLOTS = '1170', 14  # more seasons than these don't fit without scrolling
 CHECKED = {'lumen/pill_check_nf.png': 'FF2B2B30', 'lumen/pill_check_sel.png': 'FF4A4A52'}  # the colour of their pill
 
@@ -221,6 +222,9 @@ def light(b, layer, focus, shift=(), place=(), there=None, way=0):
 	out += [element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('width', 'height') if t in b.has]
 	out += [element(t, escape(unescape(b.has[t].text.strip()))) for t in ('font', 'align', 'aligny', 'textoffsetx', 'textoffsety', 'radioposx', 'radioposy', 'radiowidth', 'radioheight', 'selected', 'usealttexture') if t in b.has]
 	if kind == 'togglebutton':
+		if 'selected' not in b.has and 'usealttexture' not in b.has:  # Kodi turns it on and off, but not its lights: they see it by its text
+			assert ROOM in b.value('altlabel'), b.id  # else a light has another width than its button, and all after it are beside theirs
+			out.append(element('selected', 'String.Contains(Control.GetLabel(%s),%s)' % (b.id, ROOM)))
 		out += [element(t, b.has[t].text.strip()) for t in ('label', 'altlabel') if t in b.has]
 	elif kind == 'radiobutton':
 		out.append('<label />')

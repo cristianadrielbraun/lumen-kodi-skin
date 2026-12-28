@@ -2000,8 +2000,10 @@ def dialog_addon_info():
 	                  round_pill(12, None, can(12)), round_pill(9, '$LOCALIZE[24020]', can(9)),
 	                  # Kodi's 8 and 14 in one
 	                  round_pill(9008, '$VAR[L_AddonUpdateOr]', E('onclick', 'SendClick(8)', condition=update), E('onclick', 'SendClick(14)', condition='!' + update)),
-	                  round_pill(13, None, can(13), on=True, pad=62), round_pill(10, '$LOCALIZE[39024]', can(10)), round_pill(7, None, can(7)), round_pill(6, None, can(6)), id=9000)
-	unseen = [control('button', *box(-200, -200, 10, 10), E('label', ''), id=id) for id in (8, 14)]
+	                  # Kodi writes 13's text itself, on both its looks: no room for the check, and nothing that tells its light that it is on. 9013 stands for
+	                  # it; as a radio button 13's text ends in (*) when it is on, and Kodi reads from it what was chosen, so it has to be pressed itself
+	                  round_pill(9013, '$LOCALIZE[21340]', can(13), E('selected', 'String.Contains(Control.GetLabel(13),*)'), *[E('onclick', do) for do in ('SetFocus(13)', 'Action(Select)', 'SetFocus(9013)')], on=True), round_pill(10, '$LOCALIZE[39024]', can(10)), round_pill(7, None, can(7)), round_pill(6, None, can(6)), id=9000)
+	unseen = [control('button', *box(-200, -200, 10, 10), E('label', ''), id=id) for id in (8, 14)] + [control('radiobutton', *box(-200, -200, 10, 10), E('label', ''), id=13)]
 	shots = 'Integer.IsGreater(Container(50).NumItems,0)'
 	text = lambda h, cond: control('textbox', *box(40, 616, 960, h), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonThen]'), vis(cond),
 	                               E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'))
