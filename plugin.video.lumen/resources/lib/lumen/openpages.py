@@ -19,6 +19,11 @@ DAYS = 60  # as many as get a name
 # pause(seconds): the service's, True when it is stopping
 
 
+def _covered():
+	"""A menu or a dialog is over the page. Kodi then looks for the page's list and labels in that one and finds nothing: what is told stays as it is."""
+	return xbmc.getCondVisibility('System.HasActiveModalDialog')
+
+
 def _put(home, texts):
 	for name, text in texts.items():
 		if home.getProperty('lumen.' + name) != text:
@@ -49,11 +54,13 @@ def events(pause):
 		today = datetime.date.today()
 		count = int(xbmc.getInfoLabel('Container(50).NumItems') or 0)
 		now = (today, count, of(0, 'Property(Event.ID)'), of(count - 1, 'Property(Event.ID)') if count else '')
-		if now != seen:
+		if now != seen and not _covered():
 			days = edges(count, lambda n: of(n, 'Date')) if now[2] else []
-			_put(home, {'events.today': today.strftime(short), 'events.yesterday': (today - datetime.timedelta(1)).strftime(short),
-			            'events.first': ' '.join(of(a, 'Property(Event.ID)') for a, _ in days), 'events.last': ' '.join(of(b, 'Property(Event.ID)') for _, b in days)})
-			seen = now
+			told = {'events.today': today.strftime(short), 'events.yesterday': (today - datetime.timedelta(1)).strftime(short),
+			            'events.first': ' '.join(of(a, 'Property(Event.ID)') for a, _ in days), 'events.last': ' '.join(of(b, 'Property(Event.ID)') for _, b in days)}
+			if not _covered():  # nor since it began to read
+				_put(home, told)
+				seen = now
 		if pause(.3):
 			return
 
@@ -74,7 +81,7 @@ def files(pause):
 	home, seen, turns = xbmcgui.Window(10000), None, 0
 	while xbmc.getCondVisibility('Window.IsActive(filemanager)'):
 		now = [xbmc.getInfoLabel('Control.GetLabel(%d)' % n) for n in (101, 102)]
-		if now != seen or turns % 10 == 0:  # a copy leaves less
+		if (now != seen or turns % 10 == 0) and not _covered():  # a copy leaves less
 			_put(home, {'files.1': room(now[0]), 'files.2': room(now[1])})
 			seen = now
 		turns += 1
