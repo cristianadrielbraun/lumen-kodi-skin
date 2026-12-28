@@ -9,7 +9,8 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
+from build_dialogs import E, control, box, heading, image, ink_clocks, in_place, label, row_light, use, vis, write
+from build_dialogs import label as _label  # the rows' loops below have a label of their own
 from build_pages import BESIDE_W, builds_home, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
@@ -45,7 +46,7 @@ STRINGS = {
     'Show the Library tab': 31233, 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.': 31234, 'Folders and files': 31235, "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.": 31236, 'to identify': 31228,
     'Look for new files': 31230, "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.": 31237, 'When Kodi starts': 31238, 'Every day': 31239, 'Every 6 hours': 31246,
     'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
-    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.": 31217,
+    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads: as tabs, as rows or as a list. OK shows a picture of each to choose from. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
     'Round, soft or square, for everything or for each part of the screen.': 31179,
     'Before you press Play: what Lumen looks for inside the files, and how far ahead.': 31062,
@@ -303,6 +304,10 @@ def label2(name, values, default, fmt):
 # An action's label2 is a list of (condition, text key) or a plain label string.
 
 
+# Library view: {value of lumen_library_view: (name, what it is: a string's id)}; the first is the default. Its row opens a window with a picture of each
+VIEWS = {'wall': ('Tabs', 31269), 'shelves': ('Rows', 31270), 'columns': ('List', 31271)}
+VIEWS_WINDOW = 1170
+
 # The tabs: (the poster they are under, name, what it is for, rows). A poster's tabs are together, in the order of the posters
 # (build_pages.py: HUB). At most nine rows, so that no tab scrolls.
 TABS = [
@@ -376,9 +381,8 @@ TABS = [
   (820, 'cycle', 'Look for new files', "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.",
      dict(name='lumen_library_scan', values=['never', 'start', '24', '6'], default='24',
           fmt=lambda v: loc({'never': 'Never', 'start': 'When Kodi starts', '24': 'Every day', '6': 'Every 6 hours'}[v]))),
-  (829, 'cycle', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads. Tabs: walls of posters for movies, shows and collections, and the downloads. Rows: one under the other, as on Home. List: the sections on the left and their posters beside them. Kodi reloads the skin to change it.",
-     dict(name='lumen_library_view', values=['wall', 'shelves', 'columns'], default='wall', fmt=lambda v: loc({'wall': 'Tabs', 'shelves': 'Rows', 'columns': 'List'}[v]),
-          also='ReloadSkin()')),  # Home reads it when it loads (tools/build_library_tab.py)
+  (829, 'action', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads: as tabs, as rows or as a list. OK shows a picture of each to choose from. Kodi reloads the skin to change it.",
+     dict(onclick='ActivateWindow(%d)' % VIEWS_WINDOW, label2=label2('lumen_library_view', ['wall', 'shelves', 'columns'], 'wall', lambda v: loc(VIEWS[v][0])))),  # library_views()
  ]),
  ('appearance', 'Screen', 'The picture behind each page, the clock, and what the cards do when you reach them.', [
   (809, 'cycle', 'Home backdrop', 'The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.',
@@ -773,6 +777,42 @@ put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES)
 w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)
+
+
+def library_views():
+    """Custom_1170_LumenLibraryView.xml: the looks of the Library tab side by side, each drawn small (setting_art.py looks), with its name and what it is. It
+    opens on the one in use; OK on another changes to it. Home reads which one when it loads (tools/build_library_tab.py), so Kodi loads the skin again,
+    and the settings come back to the row this was opened from."""
+    w_, h, gap, pad, now = 528, 297, 28, 48, 'Skin.String(lumen_library_view)'
+    step, panel_h = w_ + gap, 640
+    panel_w = 3 * w_ + 2 * gap + 2 * pad
+    pos = next(n for n, tab_ in enumerate(TABS) if any(row[0] == 829 for row in tab_[3]))
+    chosen = lambda key: '[String.IsEqual(%s,%s)%s]' % (now, key, ' | String.IsEmpty(%s)' % now if key == next(iter(VIEWS)) else '')
+    items = [E('item', E('label', loc(name)), E('label2', '$LOCALIZE[%d]' % about), E('icon', 'lumen/settings/view_%s.png' % key), E('property', key, name='key'),
+               # closed first, and at once: nothing of it is left when the skin goes
+               E('onclick', 'Dialog.Close(%d)' % VIEWS_WINDOW, condition=chosen(key)),
+               *[E('onclick', what, condition='!' + chosen(key)) for what in (
+                   'Dialog.Close(%d,true)' % VIEWS_WINDOW, 'Skin.SetString(lumen_return_cat,%d)' % (LUMEN_PILLS % 100 + pos), 'Skin.SetString(lumen_return_row,829)',
+                   'Skin.SetString(lumen_library_view,%s)' % key, 'ReloadSkin()')], id=n) for n, key in enumerate(VIEWS, 1) for name, about in (VIEWS[key],)]
+    used = 'String.IsEqual(ListItem.Property(key),%s) | String.IsEmpty(%s) + String.IsEqual(ListItem.Property(key),%s)' % (now, now, next(iter(VIEWS)))
+
+    def card(on):
+        words = 'lumen_text' if on else 'lumen_text_dim'
+        return [image(10, 10, w_, h, '$INFO[ListItem.Icon]', None if on else 'B3FFFFFF'),
+                _label(12, 327, 300, 40, 'L_Header', words, '$INFO[ListItem.Label]'),
+                _label(300, 327, w_ + 6 - 300, 40, 'L_Meta', words, '$LOCALIZE[31120]', None, 'right', vis(used)),
+                control('textbox', *box(12, 376, w_ - 4, 140), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$INFO[ListItem.Label2]'))]
+    glide = [use_if(lite, 'L_GlideStep', at=' | '.join('Container(3).Position(%d)' % k for k in range(n, len(VIEWS))), by='%d,0' % step, time=time)
+             for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(VIEWS))]
+    lst = control('list', *box(pad - 10, 106, 3 * step, 520), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
+                  E('itemlayout', *card(False), width=step, height=520), E('focusedlayout', *card(True), width=step, height=520), E('content', *items), id=3)
+    ring = image(pad - 10, 106, w_ + 20, h + 20, 'lumen/ring_landscape.png', None, '30', None, *glide)
+    return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(VIEWS)],
+             E('controls', E('include', 'L_Dim'), control('group', *box((1920 - panel_w) // 2, (1080 - panel_h) // 2, panel_w, panel_h), E('include', 'L_PanelIn'),
+               use('L_Panel', width=str(panel_w), height=str(panel_h)), control('group', E('include', 'L_PanelIn1'), heading(pad, 36, panel_w - 2 * pad, None, loc('Library view')), lst, ring))),
+             type='dialog', id=str(VIEWS_WINDOW))
+
+
 # label2 values and the help line are <variable>s, which live in an includes file
 var = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by tools/build_settings.py -->', '<includes>']
 for name, lines in PARTS.items():
@@ -815,4 +855,5 @@ for one in LIGHTS.values():
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')
 open(os.path.join(OUT, 'Includes_LumenSettings.xml'), 'w').write('\n'.join(var) + '\n')
+write('Custom_%d_LumenLibraryView.xml' % VIEWS_WINDOW, library_views(), 'the looks of the Library tab, to choose one')
 print('ok')

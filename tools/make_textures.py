@@ -909,6 +909,10 @@ def generate(shape):
 	scene = setting_art.scene(540, 248)
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
+	# the looks of the Library tab, for the page that chooses one (SkinSettings.xml's Library view), at a third of their size on screen
+	for name, look in setting_art.looks(corner, 528, 297).items():
+		look.putalpha(rounded(528, 297, 16).getchannel('A'))
+		save(look, 'settings/view_%s.png' % name)
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
 		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and
