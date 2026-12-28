@@ -9,7 +9,7 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, control, box, heading, image, ink_clocks, in_place, label, row_light, use, vis, write
+from build_dialogs import E, backlight, control, box, heading, image, ink_clocks, in_place, label, row_light, use, vis, write
 from build_dialogs import label as _label  # the rows' loops below have a label of their own
 from build_pages import BESIDE_W, builds_home, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
@@ -307,6 +307,23 @@ def label2(name, values, default, fmt):
 # Library view: {value of lumen_library_view: (name, what it is: a string's id)}; the first is the default. Its row opens a window with a picture of each
 VIEWS = {'wall': ('Tabs', 31269), 'shelves': ('Rows', 31270), 'columns': ('List', 31271)}
 VIEWS_WINDOW = 1170
+
+# Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
+# (reload_sign) and only then goes on: the focus goes through buttons nobody sees, from one to the next by an alarm of no seconds. Kodi's alarm clock has a
+# thread of its own, which looks ten times a second and hands what is due to the loop that draws: so there is at least a picture for each, and 0.3 s in all.
+# (An <onfocus> that goes to the next by itself doesn't do: Kodi goes through all of them at once.) No key does anything meanwhile. The last one puts the
+# focus back, as Kodi gives it to the same control again afterwards. No dialog is open by then: with one Kodi can crash.
+RELOADS, FIRST, PICTURES = 'lumen.reloads', 9091, 4
+RELOAD = ['SetProperty(%s,1,home)' % RELOADS, 'SetFocus(%d)' % FIRST]  # after lumen_return_cat and lumen_return_row are set
+
+
+def reload_sign():
+    on = '!String.IsEmpty(Window(Home).Property(%s))' % RELOADS
+    last = FIRST + PICTURES - 1
+    does = lambda id: ['AlarmClock(lumen_reload,SetFocus(%d),00:00,silent)' % (id + 1)] if id < last else ['SetFocus($INFO[Skin.String(lumen_return_row)])', 'ClearProperty(%s,home)' % RELOADS, 'ReloadSkin()']
+    return [control('group', vis(on), image(0, 0, 1920, 1080, 'lumen/white.png', 'lumen_dim'), backlight(960, 540, 160)),
+            *[control('button', *box(0, 0, 1, 1), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *[E('onfocus', what, condition=on) for what in does(id)], id=id) for id in range(FIRST, last + 1)]]
+
 
 # The tabs: (the poster they are under, name, what it is for, rows). A poster's tabs are together, in the order of the posters
 # (build_pages.py: HUB). At most nine rows, so that no tab scrolls.
@@ -737,7 +754,8 @@ for pos, (key, name, _, items) in enumerate(TABS):
                     if 'ReloadSkin' in spec['also']:  # come back to this row (the window's onload)
                         w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_cat,%d)</onclick>' % (only, LUMEN_PILLS % 100 + pos))
                         w('\t\t\t\t\t<onclick%s>Skin.SetString(lumen_return_row,%d)</onclick>' % (only, iid))
-                    w('\t\t\t\t\t<onclick%s>%s</onclick>' % (only, spec['also']))
+                    for what in RELOAD if 'ReloadSkin' in spec['also'] else [spec['also']]:
+                        w('\t\t\t\t\t<onclick%s>%s</onclick>' % (only, what))
                 if spec.get('warn'):  # a step that raises it past the default: say what it can cost
                     when = warn_when(spec) if not spec.get('lite') else '!%s + [%s]' % (LITE, warn_when(spec))
                     w('\t\t\t\t\t<onclick condition="%s">Notification(Lumen,%s,10000)</onclick>' % (escape(when), loc("This can use up your debrid service's limits sooner. Check your plan.")))
@@ -773,7 +791,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
     w('\t\t\t</control>')
     part('L_LumenRows_' + key, key, mark, 3)
 w('\t\t</control>')
-put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0))
+put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0), *reload_sign())
 w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)
@@ -789,11 +807,11 @@ def library_views():
     pos = next(n for n, tab_ in enumerate(TABS) if any(row[0] == 829 for row in tab_[3]))
     chosen = lambda key: '[String.IsEqual(%s,%s)%s]' % (now, key, ' | String.IsEmpty(%s)' % now if key == next(iter(VIEWS)) else '')
     items = [E('item', E('label', loc(name)), E('label2', '$LOCALIZE[%d]' % about), E('icon', 'lumen/settings/view_%s.png' % key), E('property', key, name='key'),
-               # closed first, and at once: nothing of it is left when the skin goes
+               # closed at once: the loading sign is there with the next picture (reload_sign), and nothing of this when the skin goes
                E('onclick', 'Dialog.Close(%d)' % VIEWS_WINDOW, condition=chosen(key)),
                *[E('onclick', what, condition='!' + chosen(key)) for what in (
-                   'Dialog.Close(%d,true)' % VIEWS_WINDOW, 'Skin.SetString(lumen_return_cat,%d)' % (LUMEN_PILLS % 100 + pos), 'Skin.SetString(lumen_return_row,829)',
-                   'Skin.SetString(lumen_library_view,%s)' % key, 'ReloadSkin()')], id=n) for n, key in enumerate(VIEWS, 1) for name, about in (VIEWS[key],)]
+                   RELOAD[0], 'Dialog.Close(%d,true)' % VIEWS_WINDOW, 'Skin.SetString(lumen_return_cat,%d)' % (LUMEN_PILLS % 100 + pos), 'Skin.SetString(lumen_return_row,829)',
+                   'Skin.SetString(lumen_library_view,%s)' % key, RELOAD[1])], id=n) for n, key in enumerate(VIEWS, 1) for name, about in (VIEWS[key],)]
     used = 'String.IsEqual(ListItem.Property(key),%s) | String.IsEmpty(%s) + String.IsEqual(ListItem.Property(key),%s)' % (now, now, next(iter(VIEWS)))
 
     def card(on):
@@ -807,10 +825,12 @@ def library_views():
     lst = control('list', *box(pad - 10, 106, 3 * step, 520), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
                   E('itemlayout', *card(False), width=step, height=520), E('focusedlayout', *card(True), width=step, height=520), E('content', *items), id=3)
     ring = image(pad - 10, 106, w_ + 20, h + 20, 'lumen/ring_landscape.png', None, '30', None, *glide)
-    return E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(VIEWS)],
+    window = E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(VIEWS)],
              E('controls', E('include', 'L_Dim'), control('group', *box((1920 - panel_w) // 2, (1080 - panel_h) // 2, panel_w, panel_h), E('include', 'L_PanelIn'),
                use('L_Panel', width=str(panel_w), height=str(panel_h)), control('group', E('include', 'L_PanelIn1'), heading(pad, 36, panel_w - 2 * pad, None, loc('Library view')), lst, ring))),
              type='dialog', id=str(VIEWS_WINDOW))
+    window.leaves_when = 'String.IsEmpty(Window(Home).Property(%s))' % RELOADS  # its dark isn't left behind then: the sign has its own
+    return window
 
 
 # label2 values and the help line are <variable>s, which live in an includes file

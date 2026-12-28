@@ -1331,7 +1331,8 @@
 					<onclick>Skin.SetString(lumen_backdrop,$VAR[LumenNext809])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,26)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,809)</onclick>
-					<onclick>ReloadSkin()</onclick>
+					<onclick>SetProperty(lumen.reloads,1,home)</onclick>
+					<onclick>SetFocus(9091)</onclick>
 					<label2>$VAR[LumenSetting809]</label2>
 				</control>
 				<control type="button" id="810">
@@ -1340,7 +1341,8 @@
 					<onclick>Skin.SetString(lumen_info_backdrop,$VAR[LumenNext810])</onclick>
 					<onclick>Skin.SetString(lumen_return_cat,26)</onclick>
 					<onclick>Skin.SetString(lumen_return_row,810)</onclick>
-					<onclick>ReloadSkin()</onclick>
+					<onclick>SetProperty(lumen.reloads,1,home)</onclick>
+					<onclick>SetFocus(9091)</onclick>
 					<label2>$VAR[LumenSetting810]</label2>
 				</control>
 				<control type="radiobutton" id="803">

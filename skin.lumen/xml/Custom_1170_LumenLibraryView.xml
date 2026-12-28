@@ -6,7 +6,9 @@
 	<onload condition="[String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">SetFocus(3,0,absolute)</onload>
 	<onload condition="[String.IsEqual(Skin.String(lumen_library_view),shelves)]">SetFocus(3,1,absolute)</onload>
 	<onload condition="[String.IsEqual(Skin.String(lumen_library_view),columns)]">SetFocus(3,2,absolute)</onload>
-	<include content="L_Leaves_dim" />
+	<include content="L_Leaves_dim">
+		<param name="when" value="String.IsEmpty(Window(Home).Property(lumen.reloads))" />
+	</include>
 	<controls>
 		<include>L_Dim</include>
 		<control type="group">
@@ -133,11 +135,12 @@
 							<icon>lumen/settings/view_wall.png</icon>
 							<property name="key">wall</property>
 							<onclick condition="[String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">Dialog.Close(1170)</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">SetProperty(lumen.reloads,1,home)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">Dialog.Close(1170,true)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">Skin.SetString(lumen_return_cat,25)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">Skin.SetString(lumen_return_row,829)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">Skin.SetString(lumen_library_view,wall)</onclick>
-							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">ReloadSkin()</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">SetFocus(9091)</onclick>
 						</item>
 						<item id="2">
 							<label>$LOCALIZE[31901]</label>
@@ -145,11 +148,12 @@
 							<icon>lumen/settings/view_shelves.png</icon>
 							<property name="key">shelves</property>
 							<onclick condition="[String.IsEqual(Skin.String(lumen_library_view),shelves)]">Dialog.Close(1170)</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">SetProperty(lumen.reloads,1,home)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">Dialog.Close(1170,true)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">Skin.SetString(lumen_return_cat,25)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">Skin.SetString(lumen_return_row,829)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">Skin.SetString(lumen_library_view,shelves)</onclick>
-							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">ReloadSkin()</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),shelves)]">SetFocus(9091)</onclick>
 						</item>
 						<item id="3">
 							<label>$LOCALIZE[31218]</label>
@@ -157,11 +161,12 @@
 							<icon>lumen/settings/view_columns.png</icon>
 							<property name="key">columns</property>
 							<onclick condition="[String.IsEqual(Skin.String(lumen_library_view),columns)]">Dialog.Close(1170)</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">SetProperty(lumen.reloads,1,home)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">Dialog.Close(1170,true)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">Skin.SetString(lumen_return_cat,25)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">Skin.SetString(lumen_return_row,829)</onclick>
 							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">Skin.SetString(lumen_library_view,columns)</onclick>
-							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">ReloadSkin()</onclick>
+							<onclick condition="![String.IsEqual(Skin.String(lumen_library_view),columns)]">SetFocus(9091)</onclick>
 						</item>
 					</content>
 				</control>
