@@ -557,18 +557,23 @@ CONTINUE_W = 900
 SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Recently added
 GO, TILE_N = HAS % 'lumen.over.go', PROP % 'lumen.over.n'
 # what OK does on each kind of tile
-DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'missing')}, 'space': 'space', 'manage': 'mine_manage'}
+DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'downloads', 'missing')}, 'space': 'space', 'manage': 'mine_manage'}
 KIND = lambda n, kind: 'String.IsEqual(%s,%s)' % (PROP % ('lumen.over.%s.kind' % n), kind)
 
 
+def in_first(n):
+	"""How many of n tiles are in the first row: four, but none is left alone below them."""
+	return 3 if n == 5 else 4
+
+
 def tile_places(n):
-	"""[(x, y, w, h)] of n tiles: four in a row, as wide as the page together."""
+	"""[(x, y, w, h)] of n tiles, in one or two rows, each as wide as the page."""
 	top, bottom = FIRST_Y + FIRST_H + GAP, 1038
 	down = 1 if n <= 4 else 2
 	high = 260 if down == 1 else (bottom - top - GAP) // 2
 	out = []
 	for r in range(down):
-		some = min(4, n - 4 * r)
+		some = n - in_first(n) if r else min(in_first(n), n)
 		wide = (1840 - GAP * (some - 1)) / some
 		out += [(round(40 + k * (wide + GAP)), top + r * (high + GAP), round(wide), high) for k in range(some)]
 	return out
@@ -594,18 +599,19 @@ def ring_ways():
 	buttons = [SLOT + k for k in range(SLOTS_)]
 	for n in range(1, SLOTS_ + 1):
 		places = tile_places(n)
-		rows = [row for row in (places[:4], places[4:]) if row]
+		first = in_first(n)
+		rows = [row for row in (places[:first], places[first:]) if row]
 		way(down, buttons, n, (rows[0][0][1] - FIRST_Y, rows[0][0][1] + rows[0][0][3] - FIRST_Y - FIRST_H))
 		way(across, buttons, n, (0, rows[0][0][2] - CONTINUE_W))
 		if len(rows) > 1:
-			way(down, buttons[4:], n, (rows[1][0][1] - rows[0][0][1],) * 2)
-			way(across, buttons[4:], n, (0, rows[1][0][2] - rows[0][0][2]))
+			way(down, buttons[first:], n, (rows[1][0][1] - rows[0][0][1],) * 2)
+			way(across, buttons[first:], n, (0, rows[1][0][2] - rows[0][0][2]))
 		steps = [[(b[0] - a[0], b[0] + b[2] - a[0] - a[2]) for a, b in zip(row, row[1:])] for row in rows]
 		for r, row in enumerate(steps):
 			for c, by in enumerate(row):
 				both = len(rows) > 1 and steps[0] == steps[1]
 				if not (both and r):
-					way(across, buttons[r * 4 + c + 1:r * 4 + 4] + (buttons[c + 5:] if both else []), n, by)
+					way(across, (buttons[first + c + 1:] if r else buttons[c + 1:first]) + (buttons[first + c + 1:] if both else []), n, by)
 	when = lambda some: '[%s]' % ' | '.join('String.IsEqual(%s,%d)' % (TILE_N, n) for n in some)
 	said = lambda where: [('%s + %s' % (ON_TILE(*ids), when(some)), *by) for (ids, by), some in where.items()]
 	return ([('%s + %s' % (ON_TILE(NEW_ONE), GO), 964 - 40, 940), ('!%s + !%s' % (GO, ON_TILE(*buttons)), 0, 940), *said(across)], said(down))
@@ -659,9 +665,10 @@ def tile_look(id, w, h):
 	        [use_if(LITE, 'L_OverRingStill', id=str(id), w=str(more(w)), h=str(more(h)))])
 
 
-# The posters on a tile lie over each other, the newest on top at the right, and are drawn apart while the tile has the focus. In px: how much of each one below shows
-STACK, GROWN, NAME_ENDS, OPEN_MS = 30, 106, 228, 240  # of a small tile at rest; its posters' size then, in %; where the longest name (Not watched) and a gap after it end; ms
-NEW_STACK, NEW_PITCH = 112, 218  # the same of Recently added, and there with a gap between them
+# The posters on a tile lie over each other, the newest on top, and are drawn apart while the tile has the focus. In px: how much of each one below shows
+STACK, GROWN, NAME_ENDS, OPEN_MS = 30, 106, 228, 240  # of the downloads' at rest, which are at the right; their size then, in %; where their name and a gap after it end; ms
+NEW_STACK, NEW_PITCH = 112, 218  # the same of Recently added, whose newest is at the left, and there with a gap between them
+TITLED, TITLED_Y, TITLED_N = ('movies', 'tv', 'unwatched', 'sets'), 70, 4  # the tiles of titles: their number is beside their name, and their posters are below it, from the left
 
 
 def opens(id, by, *what):
@@ -676,6 +683,20 @@ def opened(w):
 	return [5 - k * (pitch - STACK) for k in range(3)]
 
 
+def titled(w, h):
+	"""The posters of a tile of titles: their width and height, and how far the 2nd to 4th are from the first one at rest, and go when they are drawn apart."""
+	high = (h - TITLED_Y - 20) // 3 * 3
+	wide = high * 2 // 3
+	rest, apart = wide * 2 // 5, min(wide + 10, (w - 56 - wide) // (TITLED_N - 1))
+	return dict(pw=wide, ph=high, **{'%s%d' % (what, k + 1): k * by for k in range(TITLED_N) for what, by in (('x', rest), ('t', apart - rest))})
+
+
+def counter(w, what, *more):
+	"""A number on the line of a tile's name, at the right of so much width; more: labels after it."""
+	return control('grouplist', E('left', 28), E('top', 14), E('width', w), E('height', 56), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 14),
+	               control('label', E('width', 'auto'), E('height', 56), E('font', 'L_PageTitle'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', what)), *more)
+
+
 def tile():
 	"""L_OverTile: the n-th of the tiles below, $PARAM[w] by [h]: its name, its number, a line, a bar, and posters or its sign at the right."""
 	of = lambda what: PROP % ('lumen.over.$PARAM[n].' + what)
@@ -685,18 +706,23 @@ def tile():
 	poster_ = lambda k: opens('$PARAM[id]', '$PARAM[o%d]' % k, control('image', E('right', 20 + STACK * (k - 1)), *box(None, 0, 100, 150), E('aspectratio', 'scale', scalediffuse='false'),
 	                            E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png'), use_if('!' + LITE, 'L_OverGrows', id='$PARAM[id]'),
 	                            vis('!String.IsEmpty(%s)' % of('p%d' % k))))
-	sign = lambda kind, icon: control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), vis(KIND('$PARAM[n]', kind)))
+	a_titled = '[%s]' % ' | '.join(KIND('$PARAM[n]', kind) for kind in TITLED)
+	below = lambda k: opens('$PARAM[id]', '$PARAM[t%d]' % k, control('image', *box('$PARAM[x%d]' % k, 0, '$PARAM[pw]', '$PARAM[ph]'), E('aspectratio', 'scale', scalediffuse='false'),
+	                          E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png'), vis('!String.IsEmpty(%s)' % of('p%d' % k))))
+	sign = lambda kind, icon, more='': control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), vis(KIND('$PARAM[n]', kind) + more))
 	bar = lambda kind, step: low(26, 8, control('image', *box(28, 0, '$PARAM[bw]', 8), E('texture', 'lumen/prog/%s.png' % step), vis(KIND('$PARAM[n]', kind))))
-	text = lambda colour, what, when: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, None, vis(when))
+	text = lambda colour, what, when, align=None: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, align, vis(when))
 	moving = lambda effect_: anim('Conditional', effect_, condition='Control.HasFocus($PARAM[id])')
 	return include('L_OverOpens', moving(effect('slide', '0,0', '$PARAM[by],0', '$PARAM[time]', tween='sine', easing='inout'))), \
 	       include('L_OverGrows', moving(effect('zoom', '100', str(GROWN), str(OPEN_MS), center='auto', tween='sine', easing='inout'))), include('L_OverRingStill', image(-10, -10, '$PARAM[w]', '$PARAM[h]', 'lumen/ring_landscape_tile.png', None, '48', 'Control.HasFocus($PARAM[id])')), include('L_OverTile', *under,
-	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), *[poster_(k) for k in (3, 2, 1)]),
-	               sign('downloading', 'arrow_down'), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
+	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), vis(KIND('$PARAM[n]', 'downloads')), *[poster_(k) for k in (3, 2, 1)]),
+	               control('group', *box(28, TITLED_Y, '$PARAM[bw]', '$PARAM[ph]'), vis(a_titled), *[below(k) for k in range(TITLED_N, 0, -1)]),
+	               control('group', vis(a_titled), counter('$PARAM[bw]', says('big'))),
+	               sign('downloading', 'arrow_down'), sign('downloads', 'arrow_down', ' + String.IsEmpty(%s)' % of('p1')), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
 	               label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name')),
-	               control('label', *box(28, '$PARAM[big]', 360, 84), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', says('big'))),
+	               control('label', *box(28, '$PARAM[big]', 360, 84), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', says('big')), vis('!' + a_titled)),
 	               low(20, 36, text('B3FFFFFF', says('line'), 'String.IsEmpty(%s)' % of('warn')), text('FFF59E0B', says('line'), '!String.IsEmpty(%s)' % of('warn'))),
-	               low(42, 36, text('FF93C5FD', '$INFO[%s]' % (PROP % 'lumen.dl.active_short'), KIND('$PARAM[n]', 'downloading')),
+	               low(42, 36, text('FF93C5FD', '$INFO[%s]' % (PROP % 'lumen.dl.active_short'), KIND('$PARAM[n]', 'downloading'), 'right'),  # beside the number, which comes down to there
 	                   text('B3FFFFFF', '$INFO[%s]' % (PROP % 'lumen.dl.page.free'), KIND('$PARAM[n]', 'space'))),
 	               bar('downloading', '$INFO[%s]' % (PROP % 'lumen.dl.active_step')), bar('space', '$INFO[%s]' % (PROP % 'lumen.dl.page.step')), *ring_)
 
@@ -721,7 +747,7 @@ def overview():
 				to.setdefault(id, []).append(n)
 		return nav(kind, *[(id, any_(some)) for id, some in to.items()], otherwise)
 	middle = lambda place: place[0] + place[2] / 2
-	below_top = lambda x: ways('ondown', lambda n: SLOT + beside_which(places[n][:4], x, 0))
+	below_top = lambda x: ways('ondown', lambda n: SLOT + beside_which(places[n][:in_first(n)], x, 0))
 	def hidden(id, *more, when=None):
 		return control('button', *box(0, 0, 1, 1), E('label'), E('texturefocus'), E('texturenofocus'), E('visible', when, allowhiddenfocus='true') if when else None, *more, E('onback', 'SetFocus(%d)' % TAB), id=id)
 
@@ -740,8 +766,9 @@ def overview():
 
 	def recent(x, w, many, when):
 		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
-		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 600, 40, 'L_Header', 'E6FFFFFF', RECENT),
-		               *[opens(NEW_ONE, -k * (NEW_PITCH - NEW_STACK), control('image', *box(w - 28 - 206 - k * NEW_STACK, 84, 206, 309), E('aspectratio', 'scale', scalediffuse='false'),
+		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', RECENT),
+		               counter(w - 56, '$INFO[%s]' % (PROP % 'lumen.over.new.big'), control('label', E('width', 'auto'), E('height', 60), E('font', 'L_Meta'), E('textcolor', 'B3FFFFFF'), E('aligny', 'center'), E('label', '$INFO[%s]' % (PROP % 'lumen.over.new.line')))),
+		               *[opens(NEW_ONE, k * (NEW_PITCH - NEW_STACK), control('image', *box(28 + k * NEW_STACK, 84, 206, 309), E('aspectratio', 'scale', scalediffuse='false'),
 		                                                                      E('texture', '$INFO[%s]' % (PROP % ('lumen.over.new.%d' % (k + 1))), background='true', diffuse='lumen/mask_poster.png')))
 		                 for k in reversed(range(many))], *ring_)
 	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
@@ -751,19 +778,19 @@ def overview():
 	def slot(k):
 		"""The k-th button, from 0."""
 		there = [n for n in places if n > k]
-		first, last = k // 4 * 4, k // 4 * 4 + 3
-		up = ways('onup', lambda n: n in there and SLOT + beside_which(places[n][:4], middle(places[n][k]), 0)) if k > 3 else [
-			*[E('onup', TOP_ONE, condition='%s + %s' % (GO, is_(n))) for n in there if middle(places[n][k]) < 40 + CONTINUE_W + GAP / 2 + 10], E('onup', NEW_ONE)]
-		down = ways('ondown', lambda n: n > 4 and SLOT + 4 + beside_which(places[n][4:], middle(places[n][k]), 0)) if k < 4 else [E('ondown', 'noop')]
-		return hidden(SLOT + k, *up, *down, E('onleft', SLOT + k - 1 if k > first else 'noop'),
-		              *(ways('onright', lambda n: n > k + 1 and SLOT + k + 1) if k < last else [E('onright', 'noop')]),
+		at, below = (lambda n: middle(places[n][k])), (lambda n: n in there and k >= in_first(n))
+		up = [*ways('onup', lambda n: below(n) and SLOT + beside_which(places[n][:in_first(n)], at(n), 0))[:-1],
+		      *[E('onup', TOP_ONE, condition='%s + %s' % (GO, is_(n))) for n in there if not below(n) and at(n) < 40 + CONTINUE_W + GAP / 2 + 10], E('onup', NEW_ONE)]
+		down = ways('ondown', lambda n: n in there and not below(n) and n > in_first(n) and SLOT + in_first(n) + beside_which(places[n][in_first(n):], at(n), 0))
+		return hidden(SLOT + k, *up, *down, *ways('onleft', lambda n: n in there and k not in (0, in_first(n)) and SLOT + k - 1),
+		              *ways('onright', lambda n: n > k + 1 != in_first(n) and SLOT + k + 1),
 		              *[E('onclick', RUN % does, condition=KIND(k + 1, kind)) for kind, does in DOES.items()], when='Integer.IsGreater(%s,%d)' % (TILE_N, k))
 	drawn, seen = [], {}
 	for n in places:
 		for k, place in enumerate(places[n]):
 			seen.setdefault((k, place), []).append(n)
 	for (k, (x, y, w, h)), some in seen.items():
-		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))})))
+		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))}, **titled(w, h))))
 	body = one_below_other(0, [OVER, '!' + OVER], control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, 4, GO), recent(40, 1840, 8, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'))
 	body.attrs['id'] = 1500
 	body.children.append(E('defaultcontrol', TOP_ONE))

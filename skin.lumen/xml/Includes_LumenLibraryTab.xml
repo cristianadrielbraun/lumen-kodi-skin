@@ -766,25 +766,29 @@
 	<expression name="L_OverRingX2">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]</expression>
 	<expression name="L_OverRingX3">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]</expression>
 	<expression name="L_OverRingX4">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]</expression>
-	<expression name="L_OverRingX5">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
+	<expression name="L_OverRingX5">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
 	<expression name="L_OverRingX6">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
 	<expression name="L_OverRingX7">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]</expression>
-	<expression name="L_OverRingX8">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
-	<expression name="L_OverRingX9">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX10">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX11">[ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX12">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
-	<expression name="L_OverRingX13">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
-	<expression name="L_OverRingX14">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
-	<expression name="L_OverRingX15">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX16">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX17">[ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
-	<expression name="L_OverRingX18">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
-	<expression name="L_OverRingX19">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
-	<expression name="L_OverRingX20">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX8">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX9">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX10">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX11">[ControlGroup(1500).HasFocus(1514)] + [String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX12">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingX13">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingX14">[ControlGroup(1500).HasFocus(1513)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingX15">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingX16">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
+	<expression name="L_OverRingX17">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]</expression>
+	<expression name="L_OverRingX18">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX19">[ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX20">[ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]</expression>
+	<expression name="L_OverRingX21">[ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX22">[ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingX23">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
 	<expression name="L_OverRingY0">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),1) | String.IsEqual(Window(Home).Property(lumen.over.n),2) | String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4)]</expression>
 	<expression name="L_OverRingY1">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
-	<expression name="L_OverRingY2">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverRingY2">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
+	<expression name="L_OverRingY3">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
 	<include name="L_OverOpens">
 		<animation type="Conditional" condition="Control.HasFocus($PARAM[id])">
 			<effect type="slide" start="0,0" end="$PARAM[by],0" time="$PARAM[time]" tween="sine" easing="inout" />
@@ -828,6 +832,7 @@
 			<top>$PARAM[py]</top>
 			<width>$PARAM[w]</width>
 			<height>150</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloads)</visible>
 			<control type="group">
 				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="id" value="$PARAM[id]" />
@@ -901,6 +906,117 @@
 				</control>
 			</control>
 		</control>
+		<control type="group">
+			<left>28</left>
+			<top>70</top>
+			<width>$PARAM[bw]</width>
+			<height>$PARAM[ph]</height>
+			<visible>[String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),sets)]</visible>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t4]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t4]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<left>$PARAM[x4]</left>
+					<top>0</top>
+					<width>$PARAM[pw]</width>
+					<height>$PARAM[ph]</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p4)]</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p4))</visible>
+				</control>
+			</control>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t3]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t3]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<left>$PARAM[x3]</left>
+					<top>0</top>
+					<width>$PARAM[pw]</width>
+					<height>$PARAM[ph]</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p3)]</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p3))</visible>
+				</control>
+			</control>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t2]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t2]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<left>$PARAM[x2]</left>
+					<top>0</top>
+					<width>$PARAM[pw]</width>
+					<height>$PARAM[ph]</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p2)]</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p2))</visible>
+				</control>
+			</control>
+			<control type="group">
+				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t1]" />
+					<param name="time" value="240" />
+				</include>
+				<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
+					<param name="id" value="$PARAM[id]" />
+					<param name="by" value="$PARAM[t1]" />
+					<param name="time" value="1" />
+				</include>
+				<control type="image">
+					<left>$PARAM[x1]</left>
+					<top>0</top>
+					<width>$PARAM[pw]</width>
+					<height>$PARAM[ph]</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p1)]</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p1))</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>[String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),sets)]</visible>
+			<control type="grouplist">
+				<left>28</left>
+				<top>14</top>
+				<width>$PARAM[bw]</width>
+				<height>56</height>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<itemgap>14</itemgap>
+				<control type="label">
+					<width>auto</width>
+					<height>56</height>
+					<font>L_PageTitle</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.over.$PARAM[n].big)]</label>
+				</control>
+			</control>
+		</control>
 		<control type="image">
 			<top>28</top>
 			<width>64</width>
@@ -908,6 +1024,14 @@
 			<right>28</right>
 			<texture colordiffuse="59FFFFFF">lumen/lib_arrow_down.png</texture>
 			<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloading)</visible>
+		</control>
+		<control type="image">
+			<top>28</top>
+			<width>64</width>
+			<height>60</height>
+			<right>28</right>
+			<texture colordiffuse="59FFFFFF">lumen/lib_arrow_down.png</texture>
+			<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloads) + String.IsEmpty(Window(Home).Property(lumen.over.$PARAM[n].p1))</visible>
 		</control>
 		<control type="image">
 			<top>28</top>
@@ -953,6 +1077,7 @@
 			<textcolor>FFFFFFFF</textcolor>
 			<aligny>center</aligny>
 			<label>$INFO[Window(Home).Property(lumen.over.$PARAM[n].big)]</label>
+			<visible>![String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),sets)]</visible>
 		</control>
 		<control type="group">
 			<bottom>20</bottom>
@@ -993,6 +1118,7 @@
 				<font>L_Meta</font>
 				<textcolor>FF93C5FD</textcolor>
 				<selectedcolor>FF93C5FD</selectedcolor>
+				<align>right</align>
 				<aligny>center</aligny>
 				<label>$INFO[Window(Home).Property(lumen.dl.active_short)]</label>
 				<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloading)</visible>
@@ -1088,32 +1214,47 @@
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX14]" />
-					<param name="by" value="932,0" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX16]" />
+					<param name="at" value="$EXP[L_OverRingX13]" />
 					<param name="by" value="621,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="at" value="$EXP[L_OverRingX14]" />
 					<param name="by" value="622,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX18]" />
-					<param name="by" value="466,0" />
+					<param name="at" value="$EXP[L_OverRingX15]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="by" value="932,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX19]" />
-					<param name="by" value="466,0" />
+					<param name="by" value="621,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX20]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX21]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX22]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX23]" />
 					<param name="by" value="466,0" />
 					<param name="time" value="180" />
 				</include>
@@ -1131,6 +1272,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1159,6 +1305,11 @@
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -1181,6 +1332,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1209,6 +1365,11 @@
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -1231,6 +1392,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1307,46 +1473,61 @@
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX12]" />
-					<param name="by" value="1398,0" />
+					<param name="by" value="311,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX13]" />
-					<param name="by" value="466,0" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX14]" />
-					<param name="by" value="932,0" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX15]" />
-					<param name="by" value="155,0" />
-					<param name="time" value="180" />
-				</include>
-				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX16]" />
 					<param name="by" value="621,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="at" value="$EXP[L_OverRingX14]" />
 					<param name="by" value="622,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
-					<param name="at" value="$EXP[L_OverRingX18]" />
+					<param name="at" value="$EXP[L_OverRingX15]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX16]" />
 					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX17]" />
+					<param name="by" value="932,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX18]" />
+					<param name="by" value="155,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX19]" />
-					<param name="by" value="466,0" />
+					<param name="by" value="621,0" />
 					<param name="time" value="180" />
 				</include>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingX20]" />
+					<param name="by" value="622,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX21]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX22]" />
+					<param name="by" value="466,0" />
+					<param name="time" value="180" />
+				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingX23]" />
 					<param name="by" value="466,0" />
 					<param name="time" value="180" />
 				</include>
@@ -1364,6 +1545,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1392,6 +1578,11 @@
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -1414,6 +1605,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1442,6 +1638,11 @@
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
 					<control type="image">
 						<left>43</left>
 						<top>0</top>
@@ -1464,6 +1665,11 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingY2]" />
+						<param name="by" value="0,229" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingY3]" />
 						<param name="by" value="0,229" />
 						<param name="time" value="180" />
 					</include>
@@ -1493,6 +1699,11 @@
 					<param name="by" value="0,229" />
 					<param name="time" value="180" />
 				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY3]" />
+					<param name="by" value="0,229" />
+					<param name="time" value="180" />
+				</include>
 				<control type="group">
 					<left>48</left>
 					<include content="L_GlideStep">
@@ -1531,32 +1742,47 @@
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="at" value="$EXP[L_OverRingX13]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -1632,46 +1858,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="350,0" />
+						<param name="by" value="78,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="116,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="39,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="39,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -1747,46 +1988,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="699,0" />
+						<param name="by" value="156,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="233,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="78,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="233,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="78,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -1862,46 +2118,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="1048,0" />
+						<param name="by" value="233,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="350,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="116,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="116,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -1977,46 +2248,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="1398,0" />
+						<param name="by" value="311,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="466,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="155,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="155,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2046,6 +2332,11 @@
 					<param name="by" value="0,229" />
 					<param name="time" value="180" />
 				</include>
+				<include content="L_GlideStep">
+					<param name="at" value="$EXP[L_OverRingY3]" />
+					<param name="by" value="0,229" />
+					<param name="time" value="180" />
+				</include>
 				<control type="group">
 					<left>48</left>
 					<include content="L_GlideStep">
@@ -2084,32 +2375,47 @@
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="at" value="$EXP[L_OverRingX13]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2185,46 +2491,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="350,0" />
+						<param name="by" value="78,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="116,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="39,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="116,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="39,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2300,46 +2621,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="699,0" />
+						<param name="by" value="156,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="233,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="78,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="233,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="78,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2415,46 +2751,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="1048,0" />
+						<param name="by" value="233,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="350,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="116,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
+						<param name="by" value="350,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX18]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="116,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2530,46 +2881,61 @@
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX12]" />
-						<param name="by" value="1398,0" />
+						<param name="by" value="311,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX13]" />
-						<param name="by" value="466,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX14]" />
-						<param name="by" value="932,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX15]" />
-						<param name="by" value="155,0" />
-						<param name="time" value="180" />
-					</include>
-					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="at" value="$EXP[L_OverRingX14]" />
 						<param name="by" value="622,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
-						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="at" value="$EXP[L_OverRingX15]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX16]" />
 						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX17]" />
+						<param name="by" value="932,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX18]" />
+						<param name="by" value="155,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX19]" />
-						<param name="by" value="466,0" />
+						<param name="by" value="621,0" />
 						<param name="time" value="180" />
 					</include>
 					<include content="L_GlideStep">
 						<param name="at" value="$EXP[L_OverRingX20]" />
+						<param name="by" value="622,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX21]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX22]" />
+						<param name="by" value="466,0" />
+						<param name="time" value="180" />
+					</include>
+					<include content="L_GlideStep">
+						<param name="at" value="$EXP[L_OverRingX23]" />
 						<param name="by" value="466,0" />
 						<param name="time" value="180" />
 					</include>
@@ -2636,7 +3002,8 @@
 						<onup condition="!String.IsEmpty(Window(Home).Property(lumen.over.go)) + String.IsEqual(Window(Home).Property(lumen.over.n),7)">1501</onup>
 						<onup condition="!String.IsEmpty(Window(Home).Property(lumen.over.go)) + String.IsEqual(Window(Home).Property(lumen.over.n),8)">1501</onup>
 						<onup>1502</onup>
-						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1515</ondown>
+						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1514</ondown>
+						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1515</ondown>
 						<ondown>noop</ondown>
 						<onleft>noop</onleft>
 						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),2) | String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1512</onright>
@@ -2646,6 +3013,7 @@
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.1.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2667,10 +3035,12 @@
 						<onup condition="!String.IsEmpty(Window(Home).Property(lumen.over.go)) + String.IsEqual(Window(Home).Property(lumen.over.n),7)">1501</onup>
 						<onup condition="!String.IsEmpty(Window(Home).Property(lumen.over.go)) + String.IsEqual(Window(Home).Property(lumen.over.n),8)">1501</onup>
 						<onup>1502</onup>
-						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6)]">1515</ondown>
+						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1514</ondown>
+						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6)]">1515</ondown>
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1516</ondown>
 						<ondown>noop</ondown>
-						<onleft>1511</onleft>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),2) | String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1511</onleft>
+						<onleft>noop</onleft>
 						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1513</onright>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
@@ -2678,6 +3048,7 @@
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.2.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2697,14 +3068,16 @@
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7)]">1516</ondown>
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1517</ondown>
 						<ondown>noop</ondown>
-						<onleft>1512</onleft>
-						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1514</onright>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1512</onleft>
+						<onleft>noop</onleft>
+						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1514</onright>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),tv)">$VAR[L_Run]action=mine_go&amp;to=tv)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.3.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2719,19 +3092,22 @@
 						<texturefocus />
 						<texturenofocus />
 						<visible allowhiddenfocus="true">Integer.IsGreater(Window(Home).Property(lumen.over.n),3)</visible>
+						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1511</onup>
 						<onup>1502</onup>
-						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1515</ondown>
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6)]">1516</ondown>
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7)]">1517</ondown>
 						<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1518</ondown>
 						<ondown>noop</ondown>
-						<onleft>1513</onleft>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1513</onleft>
+						<onleft>noop</onleft>
+						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1515</onright>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),tv)">$VAR[L_Run]action=mine_go&amp;to=tv)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.4.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2746,10 +3122,11 @@
 						<texturefocus />
 						<texturenofocus />
 						<visible allowhiddenfocus="true">Integer.IsGreater(Window(Home).Property(lumen.over.n),4)</visible>
-						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1512</onup>
+						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1513</onup>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1511</onup>
-						<onup>noop</onup>
+						<onup>1502</onup>
 						<ondown>noop</ondown>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),5)]">1514</onleft>
 						<onleft>noop</onleft>
 						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1516</onright>
 						<onright>noop</onright>
@@ -2758,6 +3135,7 @@
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.5.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2774,9 +3152,10 @@
 						<visible allowhiddenfocus="true">Integer.IsGreater(Window(Home).Property(lumen.over.n),5)</visible>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6)]">1513</onup>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1512</onup>
-						<onup>noop</onup>
+						<onup>1502</onup>
 						<ondown>noop</ondown>
-						<onleft>1515</onleft>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1515</onleft>
+						<onleft>noop</onleft>
 						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1517</onright>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
@@ -2784,6 +3163,7 @@
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.6.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2800,9 +3180,10 @@
 						<visible allowhiddenfocus="true">Integer.IsGreater(Window(Home).Property(lumen.over.n),6)</visible>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7)]">1514</onup>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1513</onup>
-						<onup>noop</onup>
+						<onup>1502</onup>
 						<ondown>noop</ondown>
-						<onleft>1516</onleft>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1516</onleft>
+						<onleft>noop</onleft>
 						<onright condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1518</onright>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
@@ -2810,6 +3191,7 @@
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.7.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -2825,15 +3207,17 @@
 						<texturenofocus />
 						<visible allowhiddenfocus="true">Integer.IsGreater(Window(Home).Property(lumen.over.n),7)</visible>
 						<onup condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1514</onup>
-						<onup>noop</onup>
+						<onup>1502</onup>
 						<ondown>noop</ondown>
-						<onleft>1517</onleft>
+						<onleft condition="[String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1517</onleft>
+						<onleft>noop</onleft>
 						<onright>noop</onright>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),movies)">$VAR[L_Run]action=mine_go&amp;to=movies)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),tv)">$VAR[L_Run]action=mine_go&amp;to=tv)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),unwatched)">$VAR[L_Run]action=mine_go&amp;to=unwatched)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),sets)">$VAR[L_Run]action=mine_go&amp;to=sets)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),downloading)">$VAR[L_Run]action=mine_go&amp;to=downloading)</onclick>
+						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),downloads)">$VAR[L_Run]action=mine_go&amp;to=downloads)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),missing)">$VAR[L_Run]action=mine_go&amp;to=missing)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),space)">$VAR[L_Run]action=space)</onclick>
 						<onclick condition="String.IsEqual(Window(Home).Property(lumen.over.8.kind),manage)">$VAR[L_Run]action=mine_manage)</onclick>
@@ -3057,7 +3441,7 @@
 					<control type="label">
 						<left>28</left>
 						<top>22</top>
-						<width>600</width>
+						<width>400</width>
 						<height>40</height>
 						<font>L_Header</font>
 						<textcolor>E6FFFFFF</textcolor>
@@ -3065,19 +3449,44 @@
 						<aligny>center</aligny>
 						<label>$LOCALIZE[31278]</label>
 					</control>
+					<control type="grouplist">
+						<left>28</left>
+						<top>14</top>
+						<width>860</width>
+						<height>56</height>
+						<orientation>horizontal</orientation>
+						<align>right</align>
+						<itemgap>14</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>56</height>
+							<font>L_PageTitle</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.over.new.big)]</label>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<height>60</height>
+							<font>L_Meta</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
+						</control>
+					</control>
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-318" />
+							<param name="by" value="318" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-318" />
+							<param name="by" value="318" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>346</left>
+							<left>364</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3088,16 +3497,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-212" />
+							<param name="by" value="212" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-212" />
+							<param name="by" value="212" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>458</left>
+							<left>252</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3108,16 +3517,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-106" />
+							<param name="by" value="106" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-106" />
+							<param name="by" value="106" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>570</left>
+							<left>140</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3137,7 +3546,7 @@
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>682</left>
+							<left>28</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3177,7 +3586,7 @@
 					<control type="label">
 						<left>28</left>
 						<top>22</top>
-						<width>600</width>
+						<width>400</width>
 						<height>40</height>
 						<font>L_Header</font>
 						<textcolor>E6FFFFFF</textcolor>
@@ -3185,19 +3594,44 @@
 						<aligny>center</aligny>
 						<label>$LOCALIZE[31278]</label>
 					</control>
+					<control type="grouplist">
+						<left>28</left>
+						<top>14</top>
+						<width>1784</width>
+						<height>56</height>
+						<orientation>horizontal</orientation>
+						<align>right</align>
+						<itemgap>14</itemgap>
+						<control type="label">
+							<width>auto</width>
+							<height>56</height>
+							<font>L_PageTitle</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.over.new.big)]</label>
+						</control>
+						<control type="label">
+							<width>auto</width>
+							<height>60</height>
+							<font>L_Meta</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
+						</control>
+					</control>
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-742" />
+							<param name="by" value="742" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-742" />
+							<param name="by" value="742" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>822</left>
+							<left>812</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3208,16 +3642,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-636" />
+							<param name="by" value="636" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-636" />
+							<param name="by" value="636" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>934</left>
+							<left>700</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3228,16 +3662,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-530" />
+							<param name="by" value="530" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-530" />
+							<param name="by" value="530" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1046</left>
+							<left>588</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3248,16 +3682,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-424" />
+							<param name="by" value="424" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-424" />
+							<param name="by" value="424" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1158</left>
+							<left>476</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3268,16 +3702,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-318" />
+							<param name="by" value="318" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-318" />
+							<param name="by" value="318" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1270</left>
+							<left>364</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3288,16 +3722,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-212" />
+							<param name="by" value="212" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-212" />
+							<param name="by" value="212" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1382</left>
+							<left>252</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3308,16 +3742,16 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-106" />
+							<param name="by" value="106" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="-106" />
+							<param name="by" value="106" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1494</left>
+							<left>140</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3337,7 +3771,7 @@
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>1606</left>
+							<left>28</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3370,6 +3804,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3391,6 +3835,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3412,6 +3866,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3433,6 +3897,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3454,6 +3928,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3475,6 +3959,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="78" />
+						<param name="x3" value="88" />
+						<param name="t3" value="156" />
+						<param name="x4" value="132" />
+						<param name="t4" value="234" />
 					</include>
 				</control>
 				<control type="group">
@@ -3496,6 +3990,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="47" />
+						<param name="x3" value="88" />
+						<param name="t3" value="94" />
+						<param name="x4" value="132" />
+						<param name="t4" value="141" />
 					</include>
 				</control>
 				<control type="group">
@@ -3517,6 +4021,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="47" />
+						<param name="x3" value="88" />
+						<param name="t3" value="94" />
+						<param name="x4" value="132" />
+						<param name="t4" value="141" />
 					</include>
 				</control>
 				<control type="group">
@@ -3538,6 +4052,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="47" />
+						<param name="x3" value="88" />
+						<param name="t3" value="94" />
+						<param name="x4" value="132" />
+						<param name="t4" value="141" />
 					</include>
 				</control>
 				<control type="group">
@@ -3559,111 +4083,295 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="112" />
+						<param name="ph" value="168" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="44" />
+						<param name="t2" value="47" />
+						<param name="x3" value="88" />
+						<param name="t3" value="94" />
+						<param name="x4" value="132" />
+						<param name="t4" value="141" />
 					</include>
 				</control>
 				<control type="group">
 					<left>40</left>
 					<top>604</top>
-					<width>442</width>
+					<width>597</width>
 					<height>205</height>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
-						<param name="w" value="442" />
+						<param name="w" value="597" />
 						<param name="h" value="205" />
-						<param name="rw" value="462" />
+						<param name="rw" value="617" />
 						<param name="rh" value="225" />
-						<param name="bw" value="386" />
+						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
 						<param name="o1" value="5" />
-						<param name="o2" value="-13" />
-						<param name="o3" value="-31" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
-					<left>506</left>
+					<left>661</left>
 					<top>604</top>
-					<width>442</width>
+					<width>597</width>
 					<height>205</height>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
-						<param name="w" value="442" />
+						<param name="w" value="597" />
 						<param name="h" value="205" />
-						<param name="rw" value="462" />
+						<param name="rw" value="617" />
 						<param name="rh" value="225" />
-						<param name="bw" value="386" />
+						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
 						<param name="o1" value="5" />
-						<param name="o2" value="-13" />
-						<param name="o3" value="-31" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
-					<left>972</left>
+					<left>1283</left>
 					<top>604</top>
-					<width>442</width>
+					<width>597</width>
 					<height>205</height>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
 					<include content="L_OverTile">
 						<param name="n" value="3" />
 						<param name="id" value="1513" />
-						<param name="w" value="442" />
+						<param name="w" value="597" />
 						<param name="h" value="205" />
-						<param name="rw" value="462" />
+						<param name="rw" value="617" />
 						<param name="rh" value="225" />
-						<param name="bw" value="386" />
+						<param name="bw" value="541" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
 						<param name="o1" value="5" />
-						<param name="o2" value="-13" />
-						<param name="o3" value="-31" />
-					</include>
-				</control>
-				<control type="group">
-					<left>1438</left>
-					<top>604</top>
-					<width>442</width>
-					<height>205</height>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
-					<include content="L_OverTile">
-						<param name="n" value="4" />
-						<param name="id" value="1514" />
-						<param name="w" value="442" />
-						<param name="h" value="205" />
-						<param name="rw" value="462" />
-						<param name="rh" value="225" />
-						<param name="bw" value="386" />
-						<param name="py" value="27" />
-						<param name="big" value="60" />
-						<param name="o1" value="5" />
-						<param name="o2" value="-13" />
-						<param name="o3" value="-31" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
 					<left>40</left>
 					<top>833</top>
-					<width>1840</width>
+					<width>908</width>
+					<height>205</height>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverTile">
+						<param name="n" value="4" />
+						<param name="id" value="1514" />
+						<param name="w" value="908" />
+						<param name="h" value="205" />
+						<param name="rw" value="928" />
+						<param name="rh" value="225" />
+						<param name="bw" value="852" />
+						<param name="py" value="27" />
+						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-79" />
+						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
+					</include>
+				</control>
+				<control type="group">
+					<left>972</left>
+					<top>833</top>
+					<width>908</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
 					<include content="L_OverTile">
 						<param name="n" value="5" />
 						<param name="id" value="1515" />
-						<param name="w" value="1840" />
+						<param name="w" value="908" />
 						<param name="h" value="205" />
-						<param name="rw" value="1860" />
+						<param name="rw" value="928" />
 						<param name="rh" value="225" />
-						<param name="bw" value="1784" />
+						<param name="bw" value="852" />
 						<param name="py" value="27" />
 						<param name="big" value="60" />
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
+					</include>
+				</control>
+				<control type="group">
+					<left>40</left>
+					<top>604</top>
+					<width>442</width>
+					<height>205</height>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverTile">
+						<param name="n" value="1" />
+						<param name="id" value="1511" />
+						<param name="w" value="442" />
+						<param name="h" value="205" />
+						<param name="rw" value="462" />
+						<param name="rh" value="225" />
+						<param name="bw" value="386" />
+						<param name="py" value="27" />
+						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
+					</include>
+				</control>
+				<control type="group">
+					<left>506</left>
+					<top>604</top>
+					<width>442</width>
+					<height>205</height>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverTile">
+						<param name="n" value="2" />
+						<param name="id" value="1512" />
+						<param name="w" value="442" />
+						<param name="h" value="205" />
+						<param name="rw" value="462" />
+						<param name="rh" value="225" />
+						<param name="bw" value="386" />
+						<param name="py" value="27" />
+						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
+					</include>
+				</control>
+				<control type="group">
+					<left>972</left>
+					<top>604</top>
+					<width>442</width>
+					<height>205</height>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverTile">
+						<param name="n" value="3" />
+						<param name="id" value="1513" />
+						<param name="w" value="442" />
+						<param name="h" value="205" />
+						<param name="rw" value="462" />
+						<param name="rh" value="225" />
+						<param name="bw" value="386" />
+						<param name="py" value="27" />
+						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
+					</include>
+				</control>
+				<control type="group">
+					<left>1438</left>
+					<top>604</top>
+					<width>442</width>
+					<height>205</height>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverTile">
+						<param name="n" value="4" />
+						<param name="id" value="1514" />
+						<param name="w" value="442" />
+						<param name="h" value="205" />
+						<param name="rw" value="462" />
+						<param name="rh" value="225" />
+						<param name="bw" value="386" />
+						<param name="py" value="27" />
+						<param name="big" value="60" />
+						<param name="o1" value="5" />
+						<param name="o2" value="-13" />
+						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3685,6 +4393,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3706,6 +4424,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3727,6 +4455,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3748,6 +4486,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3769,6 +4517,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-79" />
 						<param name="o3" value="-163" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3790,6 +4548,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3811,6 +4579,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3832,6 +4610,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<control type="group">
@@ -3853,6 +4641,16 @@
 						<param name="o1" value="5" />
 						<param name="o2" value="-13" />
 						<param name="o3" value="-31" />
+						<param name="pw" value="76" />
+						<param name="ph" value="114" />
+						<param name="x1" value="0" />
+						<param name="t1" value="0" />
+						<param name="x2" value="30" />
+						<param name="t2" value="56" />
+						<param name="x3" value="60" />
+						<param name="t3" value="112" />
+						<param name="x4" value="90" />
+						<param name="t4" value="168" />
 					</include>
 				</control>
 				<include content="L_OverRing" condition="!Skin.HasSetting(lumen_lite)" />

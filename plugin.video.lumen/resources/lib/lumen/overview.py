@@ -4,12 +4,13 @@ It lists no titles. It is a page of tiles, each of which leads to its section of
 (skin.lumen, tools/build_library_tab.py): what you can go on with, what came last, and then as many of the others as have something in
 them. publish() says which those are:
   lumen.over.n             how many tiles there are below the two at the top; empty: there is no title, and no Overview
-  lumen.over.<n>.kind      what the n-th is, from 1: movies, tv, unwatched, sets, downloading, missing, space, manage
+  lumen.over.<n>.kind      what the n-th is, from 1: movies, tv, unwatched, sets, downloads (downloading while there are some to come), missing, space, manage
   lumen.over.<n>.name, .big, .line    its name, its number, and what it says under that
   lumen.over.<n>.warn      that line is in amber
   lumen.over.<n>.step      a bar this full (the picture's name: downloads._step)
-  lumen.over.<n>.p1 to p3  posters
+  lumen.over.<n>.p1 to p4  posters, the last one that came first; three for the downloads
   lumen.over.new.<n>       the posters of what came last, 1 to 8
+  lumen.over.new.big, .line    how many came lately, and since when
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
                            (action=mine_continue), so that it opens as any card does
 go() is what the tiles do, and what leads back to them.
@@ -27,7 +28,8 @@ from lumen.lang import t
 SLOTS = 8  # tiles the skin has room for, below the first two
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
-POSTERS = 3
+POSTERS, LOADED = 4, 3  # on a tile, and on the downloads'
+LATELY = (7, 30, 90)  # days: what came in the first of these that has something is counted
 WAIT = 2.5  # seconds for a section to have its titles
 _said = {'sig': None}
 
@@ -79,7 +81,39 @@ def continue_(params):
 	return [card]
 
 
-def _tiles(movies, shows, running):
+def _jobs():
+	"""The downloads: ([those done, the last first], how many are to come, how many failed)."""
+	from lumen import downloads
+	every = downloads.status().get('jobs', [])
+	return (sorted((job for job in every if job['status'] == 'done'), key=lambda job: job.get('finished') or 0, reverse=True),
+	        sum(job['status'] in downloads.ACTIVE for job in every), sum(job['status'] == 'failed' for job in every))
+
+
+def _downloads():
+	"""The tile of the downloads, there as long as they are on."""
+	from lumen import downloads, mine
+	done, coming, failed = _jobs()
+	if coming:  # how far they are is the downloads page's to say, once a second: the skin has it from there
+		return dict(kind='downloading', name=t('Downloading'), big=mine._number(coming))
+	titles = list(dict.fromkeys(('tv' if job['media'] == 'episode' else 'movie', job['tmdb_id']) for job in done))  # a show once, however many episodes
+	known = downloads._titles(titles[:3 * LOADED])
+	posters = [poster for poster in (known[title].get('poster') for title in titles[:3 * LOADED]) if poster][:LOADED]
+	return dict(kind='downloads', name=t('Downloads'), big=mine._number(len(done)), line=t('%d failed') % failed if failed else '' if done else t('Nothing downloaded yet'),
+	            warn='1' if failed else '', **{'p%d' % n: poster for n, poster in enumerate(posters, 1)})
+
+
+def _lately(titles):
+	"""(how many of the titles came lately, since when), as it is written; nothing if that is long ago."""
+	from lumen import mine
+	for days in LATELY:
+		since = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time.time() - days * 86400))
+		some = sum(title.added[0] >= since for title in titles)
+		if some:
+			return mine._number(some), t('in the last %d days') % days
+	return '', ''
+
+
+def _tiles(movies, shows):
 	"""[{kind, name...}] of what there is."""
 	from lumen import browse, downloads, identify, mine
 	last = lambda some: sorted(some, key=lambda title: title.added, reverse=True)[:POSTERS]
@@ -93,8 +127,8 @@ def _tiles(movies, shows, running):
 	if sagas:
 		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:POSTERS], 1)}))
 	on, jobs = downloads.enabled(), downloads.index().values()
-	if on and running:  # how far they are is the downloads page's to say, once a second: the skin has it from there
-		out.append(dict(kind='downloading', name=t('Downloading'), big=mine._number(running)))
+	if on:
+		out.append(_downloads())
 	missing = [len(gap.missing) for gap in browse.gaps().values() if gap.missing]
 	if missing:
 		out.append(dict(kind='missing', name=t('Missing episodes'), big=mine._number(sum(missing)), line=t('In 1 show') if len(missing) == 1 else t('In %d shows') % len(missing)))
@@ -105,14 +139,15 @@ def _tiles(movies, shows, running):
 	return out[:SLOTS]
 
 
-def publish(sig, movies, shows, running, force=False):
+def publish(sig, movies, shows, force=False):
 	"""Say what there is, when it has changed. sig: what the library's lists are made from (mine.py). force: also if not, as there are more details."""
-	sig = sig, running, [_stamp(_row(media)) for media in config.PAGES]
+	from lumen import downloads
+	sig = sig, downloads.enabled(), _jobs()[1:], time.strftime('%j'), [_stamp(_row(media)) for media in config.PAGES]
 	if sig == _said['sig'] and not force:
 		return
 	from lumen import mine
 	movies, shows = movies or mine.titles('movie'), shows or mine.titles('tv')
-	some = _tiles(movies, shows, running) if movies or shows else []
+	some = _tiles(movies, shows) if movies or shows else []
 	for n in range(SLOTS):
 		tile = some[n] if n < len(some) else {}
 		for what in ('kind', 'name', 'big', 'line', 'warn', *('p%d' % k for k in range(1, POSTERS + 1))):
@@ -120,6 +155,8 @@ def publish(sig, movies, shows, running, force=False):
 	came = [item['art'].get('poster') or '' for item in mine.shown(sorted(movies + shows, key=lambda title: title.added, reverse=True)[:8])]
 	for n in range(8):
 		mine._set('lumen.over.new.%d' % (n + 1), came[n] if n < len(came) else '')
+	for what, said in zip(('big', 'line'), _lately(movies + shows)):
+		mine._set('lumen.over.new.' + what, said)
 	item = going_on() if some else None
 	mine._set('lumen.over.go', '%x' % zlib.crc32(str((item['path'], item.get('resume'), item.get('label2'), item['art'])).encode()) if item else '')
 	if not item and _is('Control.HasFocus(1501)'):
@@ -166,7 +203,8 @@ def go(params):
 	there = lambda name: all(home.getProperty(needs) for needs in dict(LINES)[name])
 	everything = next((name for name in ('all', 'movies', 'tv') if there(name)), 'movies')
 	section, by = {'recent': (everything, {}), 'missing': ('tv', {'gaps': '1'}), 'unwatched': ('unwatched', {}) if side else (everything, {'only': 'unwatched'}),
-	               'downloading': ('downloading' if side else 'downloads', {})}.get(to, (to, {}))
+	               'downloading': ('downloading' if side else 'downloads', {}),
+	               'downloads': (('downloading' if there('downloading') else 'downloaded') if side else 'downloads', {})}.get(to, (to, {}))
 	wall = WALL.get(section)
 	if wall:
 		was = browse._chosen(wall), home.getProperty('lumen.lib.o.' + wall)

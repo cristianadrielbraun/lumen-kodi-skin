@@ -297,7 +297,7 @@ def publish(force=False):
 		_set('lumen.lib.running', _number(running))
 		flag()
 		from lumen import overview
-		overview.publish(sig, movies, shows, running, force)
+		overview.publish(sig, movies, shows, force)
 		home = xbmcgui.Window(10000)
 		if not home.getProperty(dict(WHERE).get(home.getProperty('lumen.lib.at'), 'lumen.lib.none')):  # that wall isn't there (any more): the first that is
 			_set('lumen.lib.at', next((at for at, needs in WHERE if home.getProperty(needs)), 'movies'))  # none: it says how to add a folder
