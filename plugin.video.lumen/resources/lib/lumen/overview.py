@@ -8,7 +8,7 @@ them. publish() says which those are:
   lumen.over.<n>.name, .big, .line    its name, its number, and what it says under that
   lumen.over.<n>.warn      that line is in amber
   lumen.over.<n>.step      a bar this full (the picture's name: downloads._step)
-  lumen.over.<n>.p1 to p4  posters, the last one that came first; three for the downloads
+  lumen.over.<n>.p1 to p9  posters, the last one that came first: more than most tiles have room for; three for the downloads
   lumen.over.new.<n>       the posters of what came last, 1 to 8
   lumen.over.new.big, .line    how many came lately, and since when
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
@@ -28,7 +28,7 @@ from lumen.lang import t
 SLOTS = 8  # tiles the skin has room for, below the first two
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
-POSTERS, LOADED = 4, 3  # on a tile, and on the downloads'
+POSTERS, LOADED = 9, 3  # on a tile, and on the downloads'
 LATELY = (7, 30, 90)  # days: what came in the first of these that has something is counted
 WAIT = 2.5  # seconds for a section to have its titles
 _said = {'sig': None}

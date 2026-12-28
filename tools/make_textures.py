@@ -114,6 +114,17 @@ def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0, exact=False):
 	return big.resize((w, h), Image.BOX)
 
 
+def empty_slot(w, h, r, line):
+	"""A place for a poster that isn't there: a faint plate, lighter at the top, with a thin edge."""
+	outer, inner = rounded(w, h, r).getchannel('A'), Image.new('L', (w, h), 0)
+	inner.paste(rounded(w - 2 * line, h - 2 * line, max(0, corner(r) - line), exact=True).getchannel('A'), (line, line))
+	plate = Image.new('L', (1, h))
+	plate.putdata([round(28 - 20 * y / (h - 1)) for y in range(h)])
+	img = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+	img.putalpha(ImageChops.multiply(outer, Image.composite(plate.resize((w, h)), Image.new('L', (w, h), 44), inner)))
+	return img
+
+
 def shadow(w, h, r, pad, blur, alpha):
 	img = Image.new('RGBA', (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
 	img.paste(rounded(w, h, r, (0, 0, 0, alpha)), (pad, pad))
@@ -963,6 +974,8 @@ def generate(shape):
 	save(tiles, 'ring_landscape_tile.png')
 	save(tiles.crop((0, 0, 48, 48)), 'ring_tile_corner.png')  # the ring that glides between them is put together from its corners and lines
 	save(rounded(900, 430, panel_r), 'mask_tile.png')
+	save(empty_slot(220, 330, 16, 2), 'slot_poster.png')
+	save(empty_slot(140, 210, 10, 3), 'slot_poster_small.png')  # drawn at about half of this
 	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
 	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
 	save(sep, 'separator.png')
