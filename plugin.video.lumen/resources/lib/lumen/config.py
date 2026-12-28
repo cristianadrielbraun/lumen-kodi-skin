@@ -8,6 +8,7 @@ The skin has SLOTS fixed row slots per page. rowfiles.py tells it which row each
 import json
 import os
 import re
+import zlib
 
 from lumen import paths, store
 
@@ -227,8 +228,9 @@ def shrink(url, on=None):
 	return url
 
 
-# Rows Lumen builds itself (Manage rows > Add a list > Lumen rows; those of Kodi's library under Your library). The rest come from
-# MDBList lists.
+# Rows Lumen builds itself (Manage rows > Add a list > Lumen rows; those of what you have under Your library). The rest come from
+# MDBList lists. mode filter: what you have, by some of the Library tab's filters (by) and in an order (sort), see mine.row(); more of
+# them are made by own_row().
 BUILTIN = {
 	'movie': (
 		{'key': 'movie_top10', 'source': 'top10', 'title': 'Top 10 Movies Today'},
@@ -241,6 +243,8 @@ BUILTIN = {
 		{'key': 'movie_library_recent', 'source': 'library', 'mode': 'recent', 'title': 'New in Your Library'},
 		{'key': 'movie_library_unwatched', 'source': 'library', 'mode': 'unwatched', 'title': 'Not Watched in Your Library'},
 		{'key': 'movie_library_all', 'source': 'library', 'mode': 'all', 'title': 'Your Library'},
+		{'key': 'movie_library_best', 'source': 'library', 'mode': 'filter', 'by': {}, 'sort': 'rating', 'title': 'Best Rated in Your Library'},
+		{'key': 'movie_library_short', 'source': 'library', 'mode': 'filter', 'by': {'length': 'short'}, 'sort': 'added', 'title': 'Under 90 Minutes in Your Library'},
 	),
 	'tv': (
 		{'key': 'tv_top10', 'source': 'top10', 'title': 'Top 10 Shows Today'},
@@ -253,12 +257,19 @@ BUILTIN = {
 		{'key': 'tv_library_recent', 'source': 'library', 'mode': 'recent', 'title': 'New in Your Library'},
 		{'key': 'tv_library_unwatched', 'source': 'library', 'mode': 'unwatched', 'title': 'Not Watched in Your Library'},
 		{'key': 'tv_library_all', 'source': 'library', 'mode': 'all', 'title': 'Your Library'},
+		{'key': 'tv_library_best', 'source': 'library', 'mode': 'filter', 'by': {}, 'sort': 'rating', 'title': 'Best Rated in Your Library'},
 	),
 }
 
 
 def builtin_row(page, key):
 	return dict(next(r for r in BUILTIN[page] if r['key'] == key), media=page)
+
+
+def own_row(page, by, sort, title):
+	"""Row spec for what you have, filtered: by as browse.asked() has it."""
+	key = zlib.crc32(json.dumps([sorted(by.items()), sort]).encode())
+	return {'key': '%s_library_%08x' % (page, key), 'source': 'library', 'mode': 'filter', 'by': by, 'sort': sort, 'media': page, 'title': title}
 
 
 def list_row(page, mdb_list):

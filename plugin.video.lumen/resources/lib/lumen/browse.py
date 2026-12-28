@@ -3,7 +3,7 @@
   jump        a wall that is sorted by title has letters at its side, one sorted by year its decades. page() of mine.py says here what the wall
               begins each of them with (marks()), and moving over them moves the wall (action=mine_jump)
   filter      the Filter button (action=mine_filter): only what wasn't watched, a genre, some years, a rating, a length, shows with
-              missing episodes. What is chosen is kept until Kodi closes
+              missing episodes. What is chosen is kept until Kodi closes; it can be made a row of Home, which stays (manager.add_own)
   collections the movies you have that belong together (action=mine_sets, their cards; mine_set, the movies of one, yours and the others)
   missing     episodes that have aired and you don't have, of the shows in Kodi's library (action=mine_missing)
 
@@ -28,7 +28,7 @@ from urllib.parse import parse_qsl, urlencode
 
 import xbmcgui
 
-from lumen import cards, library, net, wrap
+from lumen import cards, config, library, net, wrap
 from lumen.lang import t
 
 SLOTS = 27  # letters the skin has room for (tools/build_library_tab.py)
@@ -465,6 +465,7 @@ TESTS = {
 	'length': lambda one, value: LENGTHS[value][0] <= one.minutes < LENGTHS[value][1],
 	'gaps': lambda one, value: one.gap,
 }
+ON_HOME = {'movie': 'Show it as a row in Movies', 'tv': 'Show it as a row in TV Shows'}
 _seen = {}  # {wall: [Facts] of all that is in it}: what page() made last
 
 
@@ -480,6 +481,29 @@ def facts(title, meta, short_of):
 
 def fits(one, by, but=None):
 	return all(TESTS[k](one, v) for k, v in by.items() if k != but)
+
+
+def now_called(by):
+	"""A filter that was kept, in the language of now: a genre goes by its name."""
+	if 'genre' not in by:
+		return by
+	from lumen import lang, sources
+	names = {number: name for some in sources.GENRES.values() for number, name in some}
+	number = next((n for n in names if by['genre'] in (names[n], lang.GENRES_ES.get(n))), None)
+	return by if number is None else dict(by, genre=lang.genre(number, names[number]))
+
+
+def titled(by):
+	"""The name of a row of Home that shows what you have, filtered so."""
+	named = [t('Rated %s or more') % value if what == 'rating' else _named(what, value) for what, value in by.items()]
+	return t('%s in Your Library') % ', '.join(named)
+
+
+def choices_for(media):
+	"""[Facts] of everything of one kind that you have, for choosing what a row shows. Their genres and years are TMDb's: asked for now, where the Library tab wasn't opened yet."""
+	from lumen import mine, refresh
+	some = mine.titles(media)
+	return [facts(title, item['meta'], None) for title, item in zip(some, library.items(refresh.fetcher(), some, library.FULL))]
 
 
 def remember(wall, every):
@@ -531,7 +555,8 @@ def _count(many, media):
 def filter_(params):
 	"""action=mine_filter: wall (movie, tv, both, list). The wall changes behind the choices, which stay until you go back."""
 	wall, at = params.get('wall') or 'both', 0
-	media = dict(parse_qsl(_home().getProperty('lumen.list.query'))).get('media') if wall == 'list' else wall
+	params_now = dict(parse_qsl(_home().getProperty('lumen.list.query')))
+	media = params_now.get('media') if wall == 'list' else wall
 	while True:
 		by, every = _chosen(wall), _every(wall)
 		kinds = [] if wall == 'both' else [('only', t('Watched'), 'DefaultVideo.png')]
@@ -543,6 +568,8 @@ def filter_(params):
 		rows = [_row(name, _named(what, by[what]) if what in by else t('Everything' if what in ('only', 'gaps') else 'Any'), icon) for what, name, icon in kinds]
 		if by:
 			rows.append(_row(t('Clear the filter'), '', 'DefaultAddonsUpdates.png'))
+			if media in config.PAGES:
+				rows.append(_row(t(ON_HOME[media]), t('It follows what you have'), 'DefaultPlaylist.png'))
 		many = sum(fits(one, by) for one in every)
 		head = t('Filter') if not by else _count(many, media)
 		at = dialog.select(head, rows, useDetails=True, preselect=min(at, len(rows) - 1))
@@ -550,6 +577,12 @@ def filter_(params):
 			return
 		if at == len(kinds):
 			by, at = {}, 0
+		elif at > len(kinds):
+			from lumen import manager
+			import xbmc
+			sort = params_now.get('sort') if wall == 'list' else xbmc.getInfoLabel('Skin.String(lumen_library_sort_%s)' % wall)
+			manager.add_own(media, by, sort or 'added')
+			continue
 		else:
 			what, name, _ = kinds[at]
 			if what in ('only', 'gaps'):
@@ -562,8 +595,8 @@ def filter_(params):
 		_apply(wall, by)
 
 
-def _value(what, name, by, every):
-	"""Choose a genre, a decade... Only those that something is in, with how many. '' for all of them; None: went back."""
+def _value(what, name, by, every, whole=True):
+	"""Choose a genre, a decade... Only those that something is in, with how many. '' for all of them, when that is a choice (whole); None: went back."""
 	left = [one for one in every if fits(one, by, but=what)]
 	if what == 'genre':
 		found = collections.Counter(genre for one in left for genre in one.genres)
@@ -576,8 +609,8 @@ def _value(what, name, by, every):
 	choices = [choice for choice in choices if choice[1]]
 	if by.get(what) and by[what] not in [value for value, _ in choices]:
 		choices.insert(0, (by[what], 0))
-	values = [''] + [value for value, _ in choices]
-	at = dialog.select(name, [t('Any')] + ['%s  ·  %d' % (_named(what, value), many) for value, many in choices], preselect=values.index(by.get(what, '')))
+	values = [''] * whole + [value for value, _ in choices]
+	at = dialog.select(name, [t('Any')] * whole + ['%s  ·  %d' % (_named(what, value), many) for value, many in choices], preselect=values.index(by.get(what, '')) if whole else -1)
 	return None if at < 0 else values[at]
 
 

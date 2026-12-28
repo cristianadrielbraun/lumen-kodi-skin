@@ -172,7 +172,9 @@ def build(f, spec):
 	if source == 'genres':
 		return f.genres_widget(media)
 	if source == 'library':
-		from lumen import library
+		from lumen import library, mine
+		if spec['mode'] == 'filter':
+			return mine.row(f, spec)
 		return library.row(f, spec['key'], media, spec['mode'])
 	raise ValueError('unknown source %s' % source)
 
@@ -185,7 +187,9 @@ def more_path(spec, more):
 	if spec['source'] == 'discover':
 		return 'plugin://plugin.video.lumen/?' + urlencode(dict({'action': 'discover', 'media': spec['media'], 'title': spec['title']}, **(spec.get('params') or {})))
 	if spec['source'] == 'library':
-		from lumen import library
+		from lumen import library, mine
+		if spec['mode'] == 'filter':
+			return mine.path(spec)
 		return library.path(spec['mode'], spec['media'], spec['title'])
 	return ''
 
@@ -398,6 +402,11 @@ def _fetch(f, s, key, spec, lite):
 
 def keys_for(source):
 	return [k for k, v in widgets().items() if v['source'] == source]
+
+
+def own_keys():
+	"""The rows of what you have, filtered: they go by the titles' details, and have the downloads too (mine.row())."""
+	return [k for k, v in widgets().items() if v['source'] == 'library' and v['mode'] == 'filter']
 
 
 def account_keys():

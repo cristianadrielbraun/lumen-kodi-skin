@@ -844,6 +844,7 @@ class Keeper:
 		self.pause = pause  # wait some seconds; true when the service ends
 		self.lock, self.busy = threading.Lock(), False
 		self.whole, self.some = False, set()  # what changed
+		self.rows = False  # the filtered rows of Home have to be made again
 		self.walk = False  # Kodi went through its folders: what did it leave out? (identify.py)
 		self.looked, self.missing = None, []  # look(): what there was then; the titles to fetch, None: to be found out
 		self.at = 0  # when that was
@@ -877,8 +878,9 @@ class Keeper:
 			self.looked, self.missing, self.at = now, None, time.time()
 			self.change()
 
-	def change(self, whole=False, some=None):
+	def change(self, whole=False, some=None, rows=False):
 		with self.lock:
+			self.rows = self.rows or rows
 			self.whole = self.whole or whole
 			if some:
 				self.some.add(some)
@@ -895,11 +897,14 @@ class Keeper:
 				with self.lock:
 					whole, some = self.whole or len(self.some) > SOME, self.some
 					self.whole, self.some = False, set()
-					if not (whole or some or self.walk or self.missing or self.missing is None):
+					if not (whole or some or self.rows or self.walk or self.missing or self.missing is None):
 						self.busy = False
 						return
 				if whole or some:
 					self._follow(whole, some)
+				elif self.rows:
+					self.rows = False
+					self._rows()
 				elif self.walk:
 					self._left_out()
 				else:
@@ -908,7 +913,7 @@ class Keeper:
 			import traceback
 			log('not followed: %s' % traceback.format_exc(), xbmc.LOGERROR)
 			with self.lock:
-				self.busy, self.missing = False, []
+				self.busy, self.missing, self.rows = False, [], False
 
 	def _follow(self, whole, some):
 		"""The index, and what is made from it."""
@@ -927,6 +932,12 @@ class Keeper:
 			for media, tmdb, season, number, *_ in _as_kodi_has(some) ^ was:  # an open page of it, too
 				if not show.is_watched(tmdb, season, number, kodi=False):  # else it is Lumen's history that the page has it from
 					movie.played({'media': media, 'tmdb': tmdb, 'season': season, 'episode': number})
+
+	def _rows(self):
+		from lumen import refresh
+		keys = refresh.own_keys()
+		if keys:
+			refresh.refresh(keys)
 
 	def _left_out(self):
 		"""The files Kodi left out of its library. Not while a video plays: again after it."""
@@ -959,6 +970,7 @@ class Keeper:
 			learned = browse.learn(f)
 			if learned or not first:
 				mine.publish(force=True)  # the Library tab shows them
+				self.rows = True
 
 
 keeper = None  # the service's

@@ -9,7 +9,7 @@ from lumen.lang import t
 TITLES = {'movie': 'Movies rows  (Continue Watching is always first)', 'tv': 'TV Shows rows  (Continue Watching is always first)'}
 REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
 ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
-ALL_LIBRARY = {'movie': "Your library's rows are already on Movies", 'tv': "Your library's rows are already on TV Shows"}
+ALREADY = {'movie': 'That row is already on Movies', 'tv': 'That row is already on TV Shows'}
 NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.",
               'tv': "Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is."}
 UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.",
@@ -288,8 +288,9 @@ def page_menu(page):
 			if len(lists) >= config.SLOTS - 1:
 				notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
 			else:
+				had = {r['key'] for r in rows[page]}
 				add_list(page, rows)
-			pos = len(rows[page]) - 1
+				pos = next((n for n, r in enumerate(refresh.rows()[page][1:]) if r['key'] not in had), len(lists))
 			continue
 		pos = row_menu(page, rows, choice)
 
@@ -337,20 +338,21 @@ def _in_library(page):
 	return bool(known)
 
 
-def add_builtin(page, rows, library=False):
-	"""A row Lumen builds itself. library: one of what Kodi's library has, which are offered apart."""
-	if library and not _in_library(page):
-		return
+def add_builtin(page, rows):
+	"""A row Lumen builds itself."""
 	have = {r['key'] for r in rows[page]}
-	free = [r for r in config.BUILTIN[page] if r['key'] not in have and (r['source'] == 'library') == library]
+	free = [r for r in config.BUILTIN[page] if r['key'] not in have and r['source'] != 'library']
 	if not free:
-		notify(t((ALL_LIBRARY if library else ALL_ADDED)[page]))
+		notify(t(ALL_ADDED[page]))
 		return
-	pick = dialog.select(t('Your library') if library else t('Lumen rows'), [t(r['title']) for r in free])
-	if pick < 0:
-		return
-	row = config.builtin_row(page, free[pick]['key'])
-	rows[page].append(row)
+	pick = dialog.select(t('Lumen rows'), [t(r['title']) for r in free])
+	if pick >= 0:
+		_add(page, rows, config.builtin_row(page, free[pick]['key']))
+
+
+def _add(page, rows, row, first=False):
+	"""A row Lumen builds itself goes on a page, at its end or right after Continue Watching, and is made."""
+	rows[page].insert(1 if first else len(rows[page]), row)
 	config.save(refresh.PROFILE, rows)
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
 	try:
@@ -363,13 +365,57 @@ def add_builtin(page, rows, library=False):
 	notify(t('Added "%s"') % t(row['title']))
 
 
+def add_library(page):
+	"""A row of what you have: one of those that are ready, or a genre or some years of it."""
+	from lumen import browse
+	if not _in_library(page):
+		return
+	have = {r['key'] for r in refresh.rows()[page]}
+	free = [r for r in config.BUILTIN[page] if r['key'] not in have and r['source'] == 'library']
+	kinds = (('genre', t('Genre'), t('A genre…')), ('years', t('Years'), t('Some years…')))
+	while True:
+		pick = dialog.select(t('Your library'), [t(r['title']) for r in free] + [name for _, _, name in kinds])
+		if pick < 0:
+			return
+		if pick < len(free):
+			return _add_own(page, config.builtin_row(page, free[pick]['key']))
+		what, name, _ = kinds[pick - len(free)]
+		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+		try:
+			every = browse.choices_for(page)
+		finally:
+			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+		if not any(one.genres for one in every):
+			return notify(t('Could not reach TMDb'))
+		value = browse._value(what, name, {}, every, whole=False)
+		if value:
+			return add_own(page, {what: value}, 'added')
+
+
+def add_own(page, by, sort):
+	"""A row of what you have, by these filters of the Library tab."""
+	from lumen import browse
+	_add_own(page, config.own_row(page, by, sort, browse.titled(by)))
+
+
+def _add_own(page, row):
+	rows = refresh.rows()
+	if row['key'] in {r['key'] for r in rows[page]}:
+		return notify(t(ALREADY[page]))
+	if len(rows[page]) >= config.SLOTS:
+		return notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
+	at = dialog.select(t(row['title']), [t('Right after Continue Watching'), t('At the end of the page')])
+	if at >= 0:
+		_add(page, rows, row, first=not at)
+
+
 def add_list(page, rows):
 	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)'), t(
-		'Your library (new, not watched, everything)')] + [t(s[0]) for s in SOURCES])
+		'Your library (new, a genre...)')] + [t(s[0]) for s in SOURCES])
 	if choice < 0:
 		return
 	if choice < 2:
-		return add_builtin(page, rows, library=choice == 1)
+		return add_library(page) if choice else add_builtin(page, rows)
 	label, path, query_param = SOURCES[choice - 2]
 	if query_param:
 		query = dialog.input(t('Search MDBList lists'))

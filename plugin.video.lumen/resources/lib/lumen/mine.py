@@ -28,6 +28,9 @@ from lumen import bar, browse, cards, config, identify, library, paths
 from lumen.lang import t
 
 SORTS = ('added', 'title', 'year')  # added: also when the skin's setting is empty
+# by what is known of them, (title, item); rating: only in rows of Home, and one that few have voted for comes after the others
+ORDERS = {'title': lambda title, item: library.alphabetical(item['label']), 'year': lambda title, item: (-int(item['meta'].get('year') or 0), item['label']),
+          'rating': lambda title, item: (int(item['meta'].get('votes') or 0) < 100, -float(item['meta'].get('rating') or 0), item['label'])}
 WALLS = {'movie': (1411, 1451), 'tv': (1412, 1452), 'both': (1453,)}  # the skin's lists of each
 LIST = 11153, 1170  # the full-list page, and its list
 SOME = 20  # titles without any picture that TMDb is asked about while the user waits
@@ -74,6 +77,31 @@ def shown(titles):
 	return items
 
 
+def row(f, spec):
+	"""The titles of a row of Home that shows what you have, filtered (config.own_row): the same as that filter leaves of the Library tab's wall."""
+	from lumen.sources import LIST_LIMIT
+	media, by, sort = spec['media'], browse.now_called(spec.get('by') or {}), spec.get('sort')
+	if not library.there():  # just added, or the service hasn't come to it yet
+		library.build()
+		library._resolve(f)
+	short_of = browse.gaps() if 'gaps' in by else {}
+	found = sorted((title for title in titles(media) if 'only' not in by or not title.done), key=lambda title: title.added, reverse=True)
+	some = [(title, item) for title, item in zip(found, library.items(f, found, library.FULL)) if browse.fits(browse.facts(title, item['meta'], short_of.get(title.tmdb)), by)]
+	if sort in ORDERS:
+		some.sort(key=lambda pair: ORDERS[sort](*pair))
+	f.more[spec['key']] = len(some) > LIST_LIMIT
+	some = some[:LIST_LIMIT]
+	metas = f.details_many([(media, title.tmdb) for title, _ in some])
+	if library.keeper:
+		library.keeper.look()
+	return [library._item(meta, title) if meta else item for meta, (title, item) in zip(metas, some)]
+
+
+def path(spec):
+	"""Its See all: the full list with the same filter, which can be changed there."""
+	return cards.PLUGIN + urlencode({'action': 'mine', 'media': spec['media'], 'sort': spec.get('sort') or 'added', 'title': spec['title'], **browse.now_called(spec.get('by') or {})})
+
+
 def page(params):
 	"""action=mine: [Card]."""
 	from lumen import refresh
@@ -85,7 +113,7 @@ def page(params):
 	short_of = {tmdb: own.gap for tmdb, own in owned.items() if own.gap.missing or own.gap.whole}
 	if row:  # the rows go by no more than this, which is known before their details are
 		found = [title for title in found if ('only' not in by or not title.done) and ('gaps' not in by or getattr(short_of.get(title.tmdb), 'missing', None))]
-	named = {'title': lambda title, item: library.alphabetical(item['label']), 'year': lambda title, item: (-int(item['meta'].get('year') or 0), item['label'])}.get(sort)
+	named = ORDERS.get(sort)
 	found.sort(key=lambda title: title.added, reverse=True)
 	limit = None
 	if row:
@@ -231,6 +259,8 @@ def publish(force=False):
 			_set('lumen.lib.done', _number(len(sig[1])))
 			_set('lumen.lib.unknown', _number(len(identify.waiting())))
 			_set('lumen.lib.rev', '%d' % (time.time() * 10))
+			if library.keeper and _said['sig'] and sig[1] != _said['sig'][1]:  # a download is there, or gone: those rows have them too
+				library.keeper.change(rows=True)
 			_said['sig'] = sig
 		_set('lumen.lib.running', _number(running))
 		flag()

@@ -658,6 +658,7 @@ def manage(params):
 		choices = [('identify', _row(t('%d to identify') % wait, t("What Kodi couldn't tell by itself"), 'DefaultVideo.png'))] if wait else []
 		choices += [('scan', _row(t('Look for new files'), t('Kodi goes through your folders'), 'DefaultAddonsUpdates.png')),
 		            ('add', _row(t('Add a folder'), t('On this device or on the network'), 'DefaultAddSource.png'))]
+		choices.append(('rows', _row(t('Rows for the home page'), t('Your library in Movies and TV Shows'), 'DefaultPlaylist.png')))
 		gaps = sum(bool(gap.missing) for gap in browse.gaps().values())
 		if gaps:
 			choices.append(('missing', _row(t('Missing episodes'), t('In 1 show') if gaps == 1 else t('In %d shows') % gaps, 'DefaultTVShows.png')))
@@ -679,6 +680,12 @@ def manage(params):
 		if what == 'missing':
 			if browse.missing({}):
 				break
+			continue
+		if what == 'rows':
+			from lumen import config, manager
+			page = dialog.select(t('Rows for the home page'), [t('Movies'), t('TV Shows')])
+			if page >= 0:
+				manager.add_library(config.PAGES[page])
 			continue
 		if what == 'space':
 			space.review()
