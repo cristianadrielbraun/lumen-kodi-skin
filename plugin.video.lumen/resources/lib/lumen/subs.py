@@ -592,7 +592,7 @@ def label(e):
 	return text
 
 
-_running = {'id': None, 'video': None, 'since': 0}
+_running = {'id': None, 'video': None, 'since': 0, 'finished': None}
 _hard_failures = {}
 
 
@@ -629,6 +629,8 @@ def _tick(jobs, playing):
 	from lumen import downloads
 	if playing:
 		return
+	if _running['id'] and not any(j['id'] == _running['id'] and j.get('finished') == _running['finished'] for j in jobs):
+		_running['id'] = None  # deleted meanwhile, or replaced: there won't be a marker
 	if _running['id']:
 		marker = read_marker(_running['video'], sublang.make(_running['lang']) if _running.get('lang') else None) or {}
 		if marker.get('time', 0) >= _running['since'] - 1:
@@ -662,7 +664,7 @@ def _tick_job(job, video):
 			log('%s: re-sort failed: %s' % (job['id'], e), xbmc.LOGWARNING)
 		return False
 	if due(video):
-		_running.update(id=job['id'], video=video, since=time.time(), lang=_lang()['key'])
+		_running.update(id=job['id'], video=video, since=time.time(), lang=_lang()['key'], finished=job.get('finished'))
 		xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?action=subs&id=%s)' % job['id'])
 		return True
 	return False

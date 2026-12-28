@@ -12,8 +12,12 @@ The service moves them, one after the other (run()), as only Kodi can write to a
 Until 4 the download stays as it was: when something fails, or you stop it, nothing is lost. Nothing is moved while a video plays. When Kodi closes
 halfway, a copy starts again the next time. A file that has the name already is never replaced: the new one gets a number.
 
+Download and convert to local library, when a download starts (downloads.add): the same, asked before there is a file (ask(later=...)). It waits here
+until the download is done, however long that takes; when that fails it goes on waiting, as it can be tried again.
+
 Files, in the downloads' state folder:
-  keep/<number>.json    a download that waits: {id, root, finder, deep, to, show, placed, job}. placed: 1 is done, there is no way back
+  keep/<number>.json    a download that waits: {id, root, finder, deep, to, show, placed, job}. placed: 1 is done, there is no way back.
+                        One asked for before it was downloaded has asked too (when), and old: when the file it replaces was finished
   keep.json             {movie, tv: the folder you chose last, scan: [folders for Kodi to go through]}
 """
 import collections
@@ -33,7 +37,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import downloads, identify, library, paths
+from lumen import config, downloads, identify, library, paths
 from lumen.lang import t
 from lumen.store import save
 
@@ -43,6 +47,8 @@ PART = '.lumen-part'  # after the name of a copy that isn't whole yet: not a vid
 CHUNK = 1 << 20
 SPARE = 100 << 20  # bytes that stay free on the disk a file is copied to
 RELEASE = 15  # seconds the downloader has to forget a download; else at the next round
+GRACE = 30  # seconds until the downloader must have a download that was asked for
+SUBTITLES_WAIT = 600  # seconds at most from the end of a download until its subtitles are there
 WEB = 'dav://', 'davs://'
 SUBTITLES = ('.srt', '.ass', '.ssa', '.sub', '.idx', '.vtt', '.smi', '.sup')
 LOCAL = 'metadata.local'  # Kodi's title finder that only reads .nfo files
@@ -81,8 +87,26 @@ def _queue():
 
 
 def waiting():
-	"""The ids of the downloads that are on their way to your library."""
+	"""The ids of the downloads that are on their way to your library, those that aren't downloaded yet too."""
 	return {one['id'] for _, one in _queue()}
+
+
+def _waits(one, jobs):
+	"""Whether it isn't its turn yet: what was asked for with the download, until that is done. jobs: downloads.index()."""
+	if one.get('placed') or not one.get('asked'):
+		return False
+	job = jobs.get(one['id'])
+	if not job or job['status'] == 'done' and one.get('old') and job.get('finished') == one['old']:  # the downloader hasn't read about it yet
+		return abs(time.time() - one['asked']) < GRACE or bool(glob.glob(os.path.join(glob.escape(downloads.INBOX), '*-add*.json')))
+	return job['status'] != 'done' or _subtitles_come(job)
+
+
+def _subtitles_come(job):
+	"""Whether Lumen is still to look for the subtitles of what was just downloaded: it does for downloads (subs.py), and they move with it."""
+	from lumen import subs
+	if abs(time.time() - (job.get('finished') or 0)) > SUBTITLES_WAIT or not subs.enabled():
+		return False
+	return (subs.entry(job['id']) or {'state': 'waiting'})['state'] in ('waiting', 'searching')
 
 
 def stop(job_id):
@@ -206,12 +230,17 @@ def _pick(some, now=None):
 	return some[at] if at >= 0 else None
 
 
-def ask(jobs):
-	"""Finished downloads, of one kind, are to be kept: ask where, and have the service move them. Whether any will be."""
+def ask(jobs, later='', name=''):
+	"""Finished downloads, of one kind, are to be kept: ask where, and have the service move them. Whether any will be. later: they aren't downloaded
+	yet, 'new' when they only will be after this, 'now' when they are on their way; name: what they are together."""
 	from lumen import space
-	dialog, title = xbmcgui.Dialog(), t('Convert to local library')
-	busy = waiting()
-	jobs = [job for job in jobs if job['status'] == 'done' and job['id'] not in busy]
+	dialog, title = xbmcgui.Dialog(), t('Download and convert to local library') if later == 'new' else t('Convert to local library')
+	yes = t('Download') if later == 'new' else t('Convert')
+	if later:
+		jobs = [dict(job, root=job.get('root') or downloads.root_for(job['media'])) for job in jobs]
+	else:
+		busy = waiting()
+		jobs = [job for job in jobs if job['status'] == 'done' and job['id'] not in busy]
 	if not jobs:
 		return False
 	kind = 'movie' if jobs[0]['media'] == 'movie' else 'tv'
@@ -219,7 +248,7 @@ def ask(jobs):
 		with identify._Busy():
 			some = roots(kind)
 			theirs = _show(jobs[0]['tmdb_id'], some) if some and kind == 'tv' else None
-			have = [job for job in jobs if not _inside(job, some) and space._also(job)] if some else []
+			have = [job for job in jobs if not _inside(job, some) and space._also(job)] if some and not (later and len(jobs) > 1) else []  # of a season only the episodes you haven't are downloaded
 	except (LookupError, sqlite3.Error, OSError) as e:
 		log("no telling which folders there are: %s" % e, xbmc.LOGWARNING)
 		dialog.ok(title, t("Lumen can't tell which folders Kodi's library has. This doesn't work with a library on a MySQL server."))
@@ -242,21 +271,23 @@ def ask(jobs):
 				jobs = [job for job in jobs if job not in have]
 				if not jobs:
 					return False
-	name = downloads.short_name(jobs[0]) if len(jobs) == 1 else t('%d downloads') % len(jobs)
+	name = name or (downloads.short_name(jobs[0]) if len(jobs) == 1 else t('%d downloads') % len(jobs))
 	after = t("Part of your local library from then on, no longer a download: Lumen doesn't delete it.") if len(jobs) == 1 else \
 		t("Part of your local library from then on, no longer downloads: Lumen doesn't delete them.")
 	if all(_inside(job, some) for job in jobs):  # nothing to move
 		root = _inside(jobs[0], some)[0]
-		if not dialog.yesno(title, '%s[CR]%s[CR]%s' % (name, t("Already in your library's folder %s.") % _label(root.path), after), yeslabel=t('Convert'), nolabel=t('Cancel')):
+		if not dialog.yesno(title, '%s[CR]%s[CR]%s' % (name, (t("Downloads go right into your library's folder %s.") if later else t("Already in your library's folder %s.")) % _label(root.path), after), yeslabel=yes, nolabel=t('Cancel')):
 			return False
 	else:
 		root = theirs[0] if theirs else next((root for root in some if root.path == _load(CHOSEN).get(kind)), some[0] if len(some) == 1 else None) or _pick(some)
+		moves = (t('Once downloaded, the file moves to %s.') if len(jobs) == 1 else t('Once downloaded, the files move to %s.')) if later else \
+			t('The file moves to %s.') if len(jobs) == 1 else t('The files move to %s.')
 		while root:
-			text = '%s[CR]%s[CR]%s' % (name, (t('The file moves to %s.') if len(jobs) == 1 else t('The files move to %s.')) % _label(theirs[1] if theirs else root.path), after)
+			text = '%s[CR]%s[CR]%s' % (name, moves % _label(theirs[1] if theirs else root.path), after)
 			if len(some) > 1 and not theirs:
-				answer = dialog.yesnocustom(title, text, customlabel=t('Another folder'), yeslabel=t('Convert'), nolabel=t('Cancel'))
+				answer = dialog.yesnocustom(title, text, customlabel=t('Another folder'), yeslabel=yes, nolabel=t('Cancel'))
 			else:
-				answer = int(dialog.yesno(title, text, yeslabel=t('Convert'), nolabel=t('Cancel')))
+				answer = int(dialog.yesno(title, text, yeslabel=yes, nolabel=t('Cancel')))
 			if answer == 2:
 				root = _pick(some, root) or root
 				continue
@@ -273,9 +304,14 @@ def ask(jobs):
 		if not theirs:
 			_remember(**{kind: root.path})
 	os.makedirs(WAITING, exist_ok=True)
-	first = int(time.time() * 1000)
+	first, now = int(time.time() * 1000), downloads.index() if later else {}
 	for n, job in enumerate(jobs):
-		save(os.path.join(WAITING, '%d-%04d.json' % (first, n)), {'id': job['id'], 'root': root.path, 'finder': root.finder, 'deep': root.deep})
+		one = {'id': job['id'], 'root': root.path, 'finder': root.finder, 'deep': root.deep}
+		if later:
+			stop(job['id'])  # what was asked for with a download that failed
+			old = now.get(job['id']) or {}
+			one.update(asked=int(time.time()), old=old.get('finished') if old.get('status') == 'done' and later == 'new' else None)
+		save(os.path.join(WAITING, '%d-%04d.json' % (first, n)), one)
 	xbmc.executebuiltin('NotifyAll(plugin.video.lumen,%s)' % MOVING)
 	return True
 
@@ -615,20 +651,25 @@ def _clear(job, to):
 def tick(pause):
 	"""Begin when something waits, in a thread of its own. pause: Service.pause."""
 	with _lock:
-		if _busy['thread'] and _busy['thread'].is_alive() or not (_queue() or _load(CHOSEN).get('scan')):
+		if _busy['thread'] and _busy['thread'].is_alive():
+			return
+		some = _queue()
+		jobs = downloads.index() if some else {}
+		if all(_waits(one, jobs) for _, one in some) and not _load(CHOSEN).get('scan'):
 			return
 		_busy['thread'] = threading.Thread(target=run, args=(pause,), name='lumen-keep', daemon=True)
 		_busy['thread'].start()
 
 
 def run(pause):
-	kept, shown = [], time.monotonic()
+	kept, said, shown = [], [], time.monotonic()
 	try:
 		while not pause(0.01) and downloads.enabled():
-			path, one = next(iter(_queue()), (None, None))
+			jobs = downloads.index()
+			path, one = next(((path, one) for path, one in _queue() if not _waits(one, jobs)), (None, None))
 			if not path:
 				break
-			job = downloads.index().get(one['id'])
+			job = jobs.get(one['id'])
 			if not job or job['status'] != 'done':  # deleted meanwhile; or it was forgotten and Kodi closed before this was
 				if one.get('placed') and not job:
 					_clear(one['job'], one['to'])
@@ -650,6 +691,8 @@ def run(pause):
 				_forget(path)
 				xbmcgui.Dialog().notification(t("Couldn't convert %s") % downloads.short_name(job), getattr(e, 'strerror', None) or str(e), xbmcgui.NOTIFICATION_WARNING, 6000)
 				continue
+			if not (one.get('asked') and config.skin_bool(downloads.NOTIFY_OFF)):  # it is the notification of a finished download then
+				said.append(job)
 			kept.append(job)
 			_scan_later(one['root'])
 			_forget(path)
@@ -659,7 +702,8 @@ def run(pause):
 		if kept:
 			library.spread()
 			downloads.publish_page(force=True)
-			text = t('Now in your local library: %s') % downloads.short_name(kept[0]) if len(kept) == 1 else t('%d more in your local library') % len(kept)
+		if said:
+			text = t('Now in your local library: %s') % downloads.short_name(said[0]) if len(said) == 1 else t('%d more in your local library') % len(said)
 			xbmcgui.Dialog().notification('Lumen', text, xbmcgui.NOTIFICATION_INFO, 4000, False)
 		_scan(pause)
 	except Exception:

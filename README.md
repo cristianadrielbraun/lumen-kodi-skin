@@ -103,6 +103,7 @@ Lumen can download films and episodes, and whole seasons, to a folder on the dev
   - Kodi has to be open for it, and nothing is looked for while a video plays, while downloads are paused or outside the download hours.
   - An episode you delete isn't downloaded again.
 - **Convert to local library:** in the menu of a finished download, or of a whole season. It becomes a permanent file of your own library: it moves to one of the folders Kodi's library is made from, on this device or on the network, with its subtitles, and is no longer a download: Lumen never deletes it. An episode goes to its show's folder when you have the show.
+  - **Download and convert to local library** does it from the start: choose it when Lumen asks about the download, and the file moves by itself once it is there, with the subtitles Lumen found for it. The menu of a download on its way has it too, or takes it back with Leave it as a download.
   - Lumen asks where, and remembers the folder. On the same disk it takes no time; to another one the file is copied, checked, and only then taken out of the downloads. It waits while a video plays, and starts the copy again if Kodi was closed halfway.
   - A small `.nfo` file goes beside it so that Kodi knows which title it is. A file that is there already is never replaced.
   - It needs downloads switched on, and doesn't work with Kodi's library on a MySQL server.

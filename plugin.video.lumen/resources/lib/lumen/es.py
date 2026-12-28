@@ -962,6 +962,10 @@ ES = {
 	'%d unfinished files': '%d archivos sin terminar',
 	# ---- Convert to local library (keep.py) ----------
 	'Convert to local library': 'Convertir a biblioteca local',
+	'Download and convert to local library': 'Descargar y convertir a biblioteca local',
+	'Once downloaded, the file moves to %s.': 'Una vez descargado, el archivo pasa a %s.',
+	'Once downloaded, the files move to %s.': 'Una vez descargados, los archivos pasan a %s.',
+	"Downloads go right into your library's folder %s.": 'Las descargas van directo a la carpeta %s de tu biblioteca.',
 	'Convert %d to local library': 'Convertir %d a biblioteca local',
 	'Leave it as a download': 'Dejarla como descarga',
 	'Converting to local library': 'Convirtiendo a biblioteca local',

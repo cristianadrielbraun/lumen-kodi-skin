@@ -6,7 +6,8 @@ How a download starts:
   1. Lumen's Download button sets Window(Home).Property(lumen.dl.mode) and starts POV's search (povhost.py): picking a
      source downloads instead of playing. POV's own "Download" option works too (povpatch.py).
   2. The link is got as for playing, the job written to PENDING, and action=dl_add called.
-  3. dl_add shows size and free space, asks, and hands the job to the service.
+  3. dl_add shows size and free space, asks, and hands the job to the service. It can be asked there to become a file of your own library once it
+     is downloaded (keep.py).
 """
 import json
 import os
@@ -195,7 +196,11 @@ def notify_finished(playing):
 	if _finished['ids'] is None:  # the service just started: only what finishes from now on
 		_finished['ids'] = set(done)
 		return
+	from lumen import keep
 	new = [done[i] for i in done if i not in _finished['ids']]
+	if new:
+		kept = keep.waiting()  # keep.py says it, once they are in your library
+		new = [j for j in new if j['id'] not in kept]
 	_finished['ids'] = set(done)
 	if config.skin_bool(NOTIFY_OFF):
 		_finished['pending'] = []
@@ -236,9 +241,14 @@ def gb(n):
 	return '%.1f GB' % (n / GB) if n >= GB / 10 else '%d MB' % (n >> 20)
 
 
+def root_for(media):
+	"""Where a new download of this kind goes (episodes: the TV folder when set)."""
+	return (_config().get('root_tv') if media == 'episode' else None) or paths.download_root()
+
+
 def free_space(media=None):
-	"""Free space where a new download of this kind goes (episodes: the TV folder when set)."""
-	root = (_config().get('root_tv') if media == 'episode' else None) or paths.download_root()
+	"""Free space where a new download of this kind goes."""
+	root = root_for(media)
 	try:
 		return shutil.disk_usage(root).free
 	except OSError:
@@ -330,6 +340,22 @@ def _fits(size, media, text):
 			return None
 
 
+def _agreed(title, text, jobs, name):
+	"""Asks whether to download these, and whether they are to become files of your own library then. There is no Cancel, that is Back: with it the
+	buttons don't fit."""
+	from lumen import keep
+	while True:
+		answer = xbmcgui.Dialog().yesnocustom(title, text, customlabel='', nolabel=t('Download'), yeslabel=t('Download and convert to local library'))
+		if answer == 0:
+			for job in jobs:
+				keep.stop(job['id'])  # asked for with a download that failed
+			return True
+		if answer != 1:
+			return False
+		if keep.ask(jobs, 'new', name):
+			return True
+
+
 def add(params):
 	"""action=dl_add&pending=<file>: confirm (size, free space) and queue a job POV resolved."""
 	path = os.path.join(PENDING, os.path.basename(params.get('pending', '')))
@@ -367,11 +393,16 @@ def add(params):
 	elif existing and existing.get('status') in ('queued', 'downloading'):
 		dialog.notification('Lumen', t('Already downloading'), xbmcgui.NOTIFICATION_INFO, 2500, False)
 		return
+	from lumen import keep
+	if existing and existing['status'] == 'done' and job['id'] in keep.waiting():  # its file is being moved
+		dialog.notification('Lumen', t('Converting to local library'), xbmcgui.NOTIFICATION_INFO, 2500, False)
+		return
+	job['dest'] = destination(job, job.get('ext') or '.mkv')
 	text = t('%s[CR]Size: %s[CR]Free: %s  →  %s after') % (label, gb(size), gb(free), gb(after)) + note
 	if job.get('source_name'):
 		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % job['source_name']
 	xbmc.log('[lumen] download confirm shown: %s (%s)' % (label, gb(size)), xbmc.LOGINFO)
-	answer = dialog.yesno(t('Download'), text, nolabel=t('Cancel'), yeslabel=t('Download'))
+	answer = _agreed(t('Download'), text, [job], label)
 	xbmc.log('[lumen] download confirm answer: %s' % answer, xbmc.LOGINFO)
 	if not answer:
 		return
@@ -425,7 +456,7 @@ def add_batch(data):
 	if data.get('source_name'):
 		text += '[CR][COLOR 80FFFFFF]%s[/COLOR]' % data['source_name']
 	xbmc.log('[lumen] season confirm shown: %s, %s' % (label, count), xbmc.LOGINFO)
-	if not dialog.yesno(t('Download season'), text, nolabel=t('Cancel'), yeslabel=t('Download')):
+	if not _agreed(t('Download season'), text, new, '%s  ·  %s' % (label, count)):
 		return
 	send('add_many', jobs=new)
 	dialog.notification('Lumen', t('Downloading %s') % label, xbmcgui.NOTIFICATION_INFO, 2500, False)
@@ -563,6 +594,9 @@ def cancel(params):
 		dialog.notification('Lumen', t('Deleted'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 	else:
 		if not dialog.yesno(t('Cancel download'), t('%s[CR]Stop and discard this download?') % job['title'], nolabel=t('Keep'), yeslabel=t('Discard')):
+			return
+		from lumen import keep
+		if not keep.stop(job['id']):  # it finished meanwhile, and is in your library
 			return
 		send('cancel', id=job['id'])
 	time.sleep(TICK_WAIT)
@@ -1079,6 +1113,11 @@ def item_menu(params):
 		options.append((t('Try again'), lambda: (send('retry', id=job['id']), _after(t('Retrying'))), False))
 		options.append((t('Try again next'), lambda: (send('front', id=job['id']), _after(t('Retrying it next'))), False))
 		options.append((t('Remove'), lambda: cancel({'id': job['id']}), True))
+	if job['status'] != 'done':  # what becomes of it once it is downloaded
+		if job['id'] in keep.waiting():
+			options.append((t('Leave it as a download'), lambda: (keep.stop(job['id']), _after()), False))
+		elif job['status'] in ACTIVE and enabled():
+			options.append((t('Convert to local library'), lambda: keep.ask([job], 'now') and _after(), False))
 	if params.get('whole'):
 		key = group_key(job)
 		if sum(group_key(j) == key for j in status().get('jobs', [])) > 1:
