@@ -387,6 +387,8 @@ def build():
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
 	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
+	w('\t<onload>Skin.TimerStart(lumen_home)</onload>')  # it is built (build_pages.py builds_home)
+	w('\t<onload>SetProperty(lumen.settings.under,0,home)</onload>')
 	for lite, when in ((1, LITE), (0, '!' + LITE)):  # for the login (build_pages.py login_screen)
 		w('\t<onload condition="%s">SetProperty(lumen.lite,%d,home)</onload>' % (escape(when), lite))
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
@@ -397,7 +399,7 @@ def build():
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')
-	w('\t<onunload condition="Window.Next(settings)">SetProperty(lumen.settings.opens,1,home)</onunload>')
+	w('\t<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>')
 	# to a film's or a show's page and back (tools/build_info_moves.py)
 	w('\t<onload>ClearProperty(lumen.info.opens,home)</onload>')
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)

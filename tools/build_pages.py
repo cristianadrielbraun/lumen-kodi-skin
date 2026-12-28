@@ -296,7 +296,7 @@ def arrives(where, *controls, spread=False, after=None):
 
 def page_opens(where):
 	"""L_PageOpen, but for the pages where says: there each part moves by itself, and the drawing stays lit."""
-	return use('L_SettingsOpen', other='![%s]' % where)
+	return use('L_SettingsOpen', other='![%s] + %s' % (where, NOT_BUILDING))  # nor for one that comes back from building Home (builds_home)
 
 
 def light(places, *more, x, y):
@@ -458,9 +458,29 @@ def light_left(of, lit, wide=False, rows=None, also=None):
 	return out
 
 
+BUILDING = 'lumen.building'  # while Home is built behind a settings page, the control that had the focus there
+NOT_BUILDING = 'String.IsEmpty(Window(Home).Property(%s))' % BUILDING
+UNDER = 'lumen.settings.under'  # whether the first page of the settings is under this one: Settings says 1, Home 0; unknown (just updated from before 0.48.2): it is
+
+
+def builds_home(*windows, when=None):
+	"""Kodi forgets every page when it loads the skin again (an update, Lite, the backdrops, colours, the language) and builds only the one in front. Home is
+	by far the largest, so the first way back to it stood still for a while. The settings pages, from where all of that is done, build it at once, as
+	part of the standstill there is anyway: to Home and back here, which Kodi does without a picture in between, and no page says that it was left (OPENS),
+	so nothing moves. The timer lumen_home says that Home was
+	built; it starts before the trip, so that there is only one whatever happens. Last of the page's onloads: they keep their order, and those of the
+	pages on the way come after all of these."""
+	first = ' + '.join('[%s]' % c for c in ('!Skin.TimerIsRunning(lumen_home)', when) if c)
+	does = lambda what, *more: E('onload', what, condition=' + '.join((first, *more)))
+	return [does('SetProperty(%s,$INFO[System.CurrentControlID],home)' % BUILDING), does('Skin.TimerStart(lumen_home)'), does('ActivateWindow(home)'),
+	        *([] if windows == ('settings',) else [does('ActivateWindow(settings)', '!String.IsEqual(Window(Home).Property(%s),0)' % UNDER)]),
+	        *[does('ActivateWindow(%s)' % name, *(['Window.IsActive(%s)' % name] if len(windows) > 1 else [])) for name in windows],
+	        does('SetFocus($INFO[Window(Home).Property(%s)])' % BUILDING), does('ClearProperty(%s,home)' % BUILDING)]
+
+
 def section_page():
 	"""What every section's page does for these."""
-	return [E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS), E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT)]
+	return [E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition=NOT_BUILDING), E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT)]
 
 
 def over_rows(line):
@@ -575,7 +595,7 @@ def sunk():
 def home_moves():
 	"""What Home's parts do (tools/build_home.py), each an include of animations for a group that is always there: up and away to the settings, and down
 	again from them."""
-	there = 'Window.Next(settings)'
+	there = 'Window.Next(settings) + ' + NOT_BUILDING
 	away = lambda by, *more: anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), by and effect('slide', '0,0', '0,%d' % by, str(LEAVE), tween='cubic', easing='in'), *more, condition=there)
 	# from the login: under the face of who was chosen, until that goes
 	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
@@ -737,8 +757,8 @@ def settings_hub():
 			        E('content', *content), id=ids[n])))
 	scroll = lambda time, on: E('include', E('param', name='time', value=time), content='L_ScrollTime', condition=on)  # at once in Lite, as the fades
 	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'),
-	         E('onload', 'ClearProperty(%s,home)' % POSTER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS), page_opens('[%s] | [%s]' % (FROM_SECTION, FROM_HOME)),
-	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT],  # for L_Sunk
+	         E('onload', 'ClearProperty(%s,home)' % POSTER, condition=NOT_BUILDING), E('onload', 'SetProperty(%s,1,home)' % UNDER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition=NOT_BUILDING), page_opens('[%s] | [%s]' % (FROM_SECTION, FROM_HOME)),
+	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT], *builds_home('settings'),  # HUB_AT: for L_Sunk
 	         E('controls', *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, rises(30)),
 	           control('group', from_there('%s + !%s' % (FROM_HOME, LITE), effect('slide', '-100,4', '0,0', FLIGHT, **OUT)), CLOCK),
@@ -1077,7 +1097,7 @@ def settings_category():
 	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5), E('onright', 9001), id=5)
 	help_ = help_beside(id=6, lines=13)
 	way, was = category_turns(rows, help_)
-	return E('window', *light_left(3, IN_TABS, rows=KODI_ROWS), page_opens(FROM_HUB),
+	return E('window', *light_left(3, IN_TABS, rows=KODI_ROWS), *builds_home(*SECTIONS), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightCategory', [(art, 'Window.IsActive(%s)' % window) for window, art in SECTIONS.items()]),
 	           *art_above('$VAR[L_SectionArt]'),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
@@ -1920,7 +1940,7 @@ def addon_browser():
 	ways = folder_way('addonbrowser')
 	# Kodi's two views are beside the groups, not in them: it asks each for its own condition only, to tell which is on (GUIViewControl.cpp)
 	return E('window', E('defaultcontrol', 9599, always='true'), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onload', 'SetProperty(%s,1,home)' % ADDON_OPENS),
-	         *[E('onload', does % ADDONS_NEXT, condition='String.StartsWith(Container.FolderPath,%s)' % at) for does, at in zip(('SetProperty(%s,1,home)', 'ClearProperty(%s,home)'), ADDONS_AT)], *tells_folder('addonbrowser'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), page_opens(FROM_HUB),
+	         *[E('onload', does % ADDONS_NEXT, condition='String.StartsWith(Container.FolderPath,%s)' % at) for does, at in zip(('SetProperty(%s,1,home)', 'ClearProperty(%s,home)'), ADDONS_AT)], *tells_folder('addonbrowser'), E('views', '50,51'), *light_left(ADDON_LINE, '!' + on % 9501, also=AT_FIRST), *builds_home('addonbrowser'), page_opens(FROM_HUB),
 	         E('controls', *lit_page('L_LightAddons', [('addons', None)], *gives_way((effect('fade', '100', '0', '300'),), (effect('fade', '0', '100', '300'),)),
 	                                 under=while_away(control('group', *then_gone(), control('group', *gives_way((effect('fade', '0', '100', '120'),), (effect('fade', '100', '0', '300'),)), background())))),
 	           *ways[0], control('group', E('defaultcontrol', ADDON_LINE), under_page('addonsettings'), under_page('addoninformation', only=LITE), *then_gone(), control('group', *drifts(0, 0), *art_above('lumen/settings/addons_art.png')), head,

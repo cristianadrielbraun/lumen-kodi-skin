@@ -8,13 +8,20 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.settings))">SetFocus(9001,0,absolute)</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(90$INFO[Skin.String(lumen_return_cat)])</onload>
 	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>
-	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>
-	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat)) + Skin.TimerIsRunning(lumen_home)">Skin.Reset(lumen_return_cat)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(lumen_return_row)) + Skin.TimerIsRunning(lumen_home)">Skin.Reset(lumen_return_row)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">Skin.TimerStart(lumen_home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">ActivateWindow(home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))] + !String.IsEqual(Window(Home).Property(lumen.settings.under),0)">ActivateWindow(settings)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">ActivateWindow(skinsettings)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">SetFocus($INFO[Window(Home).Property(lumen.building)])</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + [!String.IsEmpty(Window(Home).Property(lumen.settings))]">ClearProperty(lumen.building,home)</onload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
+		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
-	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(0)]">SetProperty(lumen.settings.light,tab4.0,home)</onunload>
 	<onunload condition="[[ControlGroup(9000).HasFocus()] + Container(9000).Position(1)]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>

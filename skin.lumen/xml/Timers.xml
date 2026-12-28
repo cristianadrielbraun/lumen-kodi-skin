@@ -183,6 +183,13 @@
 		<stop>String.IsEmpty(Window(Home).Property(lumen.who)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_who),3)</stop>
 		<onstop>ClearProperty(lumen.who,home)</onstop>
 	</timer>
+	<!-- Home has been built since the skin was loaded -->
+	<timer>
+		<name>lumen_home</name>
+		<description>Runs once Home has been built</description>
+		<start>false</start>
+		<stop>false</stop>
+	</timer>
 	<timer>
 		<name>lumen_opens</name>
 		<description>Counts the seconds a page waits in the dark for a video</description>

@@ -10,7 +10,7 @@ import os
 from xml.sax.saxutils import escape
 
 from build_dialogs import E, control, box, image, ink_clocks, in_place, label, row_light, use, vis
-from build_pages import BESIDE_W, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
+from build_pages import BESIDE_W, builds_home, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 PLUGIN = '$VAR[L_Run]action=%s)'  # Includes_Lumen.xml
@@ -558,8 +558,12 @@ w('\t<onload condition="%s">SetFocus(%d,0,absolute)</onload>' % (NO_POSTER, 9001
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">SetFocus(%d$INFO[Skin.String(lumen_return_cat)])</onload>' % (LUMEN_PILLS // 100))
 w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">SetFocus($INFO[Skin.String(lumen_return_row)])</onload>')
 # only when there is something to reset: Kodi writes all of its settings to disk each time, before the page shows
-w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))">Skin.Reset(lumen_return_cat)</onload>')
-w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))">Skin.Reset(lumen_return_row)</onload>')
+# and only when Home is there: else the page opens once more (builds_home), and goes to that row then
+BUILT = ' + Skin.TimerIsRunning(lumen_home)'
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_cat))' + BUILT + '">Skin.Reset(lumen_return_cat)</onload>')
+w('\t<onload condition="!String.IsEmpty(Skin.String(lumen_return_row))' + BUILT + '">Skin.Reset(lumen_return_row)</onload>')
+for e in builds_home('skinsettings', when='!' + NO_POSTER):
+	L.extend(e.lines(1))
 L.extend(page_opens(FROM_HUB).lines(1))
 AT_UNLOAD = len(L)  # light_left()'s, below
 w('\t<controls>')

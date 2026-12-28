@@ -6,7 +6,7 @@
 	<onunload>SetProperty(lumen.addon.settings,1,home)</onunload>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.IsActive(addoninformation) + !String.IsEmpty(Window(Home).Property(lumen.addon.settings)) + !Skin.HasSetting(lumen_lite)]" />
+		<param name="other" value="![Window.IsActive(addoninformation) + !String.IsEmpty(Window(Home).Property(lumen.addon.settings)) + !Skin.HasSetting(lumen_lite)] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<controls>
 		<control type="group">

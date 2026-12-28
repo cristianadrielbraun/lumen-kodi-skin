@@ -10,7 +10,7 @@
 	<onunload>ClearProperty(lumen.folder.in,home)</onunload>
 	<views>50,51</views>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
-	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(0) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.0,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab5.1,home)</onunload>
@@ -21,8 +21,15 @@
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">Skin.TimerStart(lumen_home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.settings.under),0)">ActivateWindow(settings)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(addonbrowser)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetFocus($INFO[Window(Home).Property(lumen.building)])</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ClearProperty(lumen.building,home)</onload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
+		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>

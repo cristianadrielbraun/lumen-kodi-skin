@@ -13774,7 +13774,7 @@
 		</animation>
 	</include>
 	<include name="L_HomePicture">
-		<animation type="WindowClose" condition="Window.Next(settings)">
+		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			0
 		</animation>
@@ -13783,7 +13783,7 @@
 		</animation>
 	</include>
 	<include name="L_HomeBar">
-		<animation type="WindowClose" condition="Window.Next(settings)">
+		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-60" time="140" tween="cubic" easing="in" />
 		</animation>
@@ -13798,7 +13798,7 @@
 		</animation>
 	</include>
 	<include name="L_HomeWords">
-		<animation type="WindowClose" condition="Window.Next(settings)">
+		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-50" time="140" tween="cubic" easing="in" />
 		</animation>
@@ -13813,7 +13813,7 @@
 		</animation>
 	</include>
 	<include name="L_HomeRows">
-		<animation type="WindowClose" condition="Window.Next(settings)">
+		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-40" time="140" tween="cubic" easing="in" />
 		</animation>
@@ -13833,7 +13833,7 @@
 		</animation>
 	</include>
 	<include name="L_HomeGear">
-		<animation type="WindowClose" condition="Window.Next(settings)">
+		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="rotate" start="0" end="-60" time="140" center="1848,72" tween="cubic" easing="in" />
 		</animation>

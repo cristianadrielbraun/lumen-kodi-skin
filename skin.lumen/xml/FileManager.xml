@@ -6,10 +6,10 @@
 	<onload>SetProperty(lumen.folder.in,filemanager,home)</onload>
 	<onunload>ClearProperty(lumen.folder.in,home)</onunload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
-	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]" />
+		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>

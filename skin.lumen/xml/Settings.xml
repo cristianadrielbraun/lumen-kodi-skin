@@ -3,11 +3,12 @@
 <window>
 	<defaultcontrol>9001</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
-	<onload>ClearProperty(lumen.settings,home)</onload>
+	<onload condition="String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.settings,home)</onload>
+	<onload>SetProperty(lumen.settings.under,1,home)</onload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
-	<onunload>SetProperty(lumen.settings.opens,1,home)</onunload>
+	<onunload condition="String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<include content="L_SettingsOpen">
-		<param name="other" value="![[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] | [Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]]" />
+		<param name="other" value="![[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] | [Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))]] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
 	<onunload condition="Control.HasFocus(9001) + Container(9001).Position(0)">SetProperty(lumen.settings.light,general,home)</onunload>
@@ -28,6 +29,12 @@
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(2)">SetProperty(lumen.settings.light,profiles,home)</onunload>
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(3)">SetProperty(lumen.settings.light,sysinfo,home)</onunload>
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(4)">SetProperty(lumen.settings.light,eventlog,home)</onunload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">Skin.TimerStart(lumen_home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(home)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(settings)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetFocus($INFO[Window(Home).Property(lumen.building)])</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ClearProperty(lumen.building,home)</onload>
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HubLight</include>

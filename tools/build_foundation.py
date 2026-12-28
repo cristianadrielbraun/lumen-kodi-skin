@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *opens_timer(), *leaves_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer())
 
 
 def focus_timers():
@@ -243,6 +243,12 @@ def let_go_timers():
 	            E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1)' % name))
 	          for name, about in (('lumen_let_go', 'Counts the first second after a dialog has gone'),
 	                              ('lumen_to_video', 'Counts the first second after Home has gone while something plays'))]]
+
+
+def home_timer():
+	"""Runs from Home's first opening on, until the skin is loaded again (build_pages.py builds_home): Kodi forgets the timers with its pages."""
+	return [Comment('Home has been built since the skin was loaded'),
+	        E('timer', E('name', 'lumen_home'), E('description', 'Runs once Home has been built'), E('start', 'false'), E('stop', 'false'))]
 
 
 def stopping_timer():
