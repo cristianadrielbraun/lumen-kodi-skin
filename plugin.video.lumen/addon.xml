@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.31.0" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.31.1" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,7 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.31.0: Automatic downloads. Choose Auto-download on a show's page or in its card's menu: Lumen then downloads its new episodes as they air, or keeps the next one, three or five you haven't watched on the device, and brings another as you watch. It looks for a source by itself, in the quality and up to the size you set, looks inside it first, and tries again later when there is none yet. Kodi has to be open for it. And Free up space lists your downloads, those you watched ticked already, and deletes what you leave ticked after asking once; a download that doesn't fit offers it. Lumen settings, Downloads, has two new tabs for all this. Your own library's files are never deleted.</news>
+		<news>0.31.1: What is new in a version shows only that version's changes. Until now it had the text of every version before it too.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
