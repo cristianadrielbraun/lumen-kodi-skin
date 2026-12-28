@@ -13,8 +13,9 @@ it is from one row to the next is ROW_HEIGHT and that. A billboard and fact card
 while the focus is on them the page's rows are LIFT higher, and the hero is gone (bare). Then the window has to reach down to
 the bottom of the screen from there, so all the groups are taller (tall).
 
-A card that opens (unfold, spine) is Kodi's focusedlayout, which is wider than the itemlayout. Kodi changes them at once, so the card that opens slides in from
-where it was, and the one that closes too: which of them moves depends on the way the list goes.
+A card that opens (unfold, spine) is Kodi's focusedlayout, which is wider than the itemlayout. Kodi changes the widths at once and draws the selected card over all
+others, so nothing may be wider than its share at any moment (opens()): the edge between the card that closes and the one that opens travels, and the pictures of
+both are zoomed to end at it. Their other edges, and all the other cards, stand still.
 """
 import os
 from xml.sax.saxutils import escape, quoteattr
@@ -32,7 +33,7 @@ STYLES = {  # from one row to the next, the list's height
 	'unfold': (440, 370), 'spine': (440, 370), 'bill': (780, 680), 'logo': (340, 220), 'facts': (450, 370), 'double': (560, 482), 'num': (440, 370)}
 BARE = 'bill', 'facts'
 OPEN = 587  # as wide as a picture 330 tall is
-FULL = 615  # an open card and the space after it
+TURN = 260  # ms: one card closes and the next one opens
 
 
 def has(id, style=''):
@@ -80,7 +81,8 @@ def there_and_back(at, by, time, effect='slide', at_rest='0,0'):
 
 
 def not_lite(name):
-	return '<include condition="!%s">%s</include>' % (LITE, name)
+	"""An include doesn't know the parameters of the one it is in: it is given the row's id, which the conditions need."""
+	return use(name, '!' + LITE, id='$PARAM[id]')
 
 
 # --- What cards are made of ---------------------------------------------------------------------------------------------
@@ -189,32 +191,68 @@ a_poster = lambda: blank(*POSTER, 'mask_poster.png') + picture(*POSTER, 'poster'
 STEPPED = '%s + [Container(%s).OnNext | Container(%s).OnPrevious]' % (ON, ID, ID)  # along the row, not into it
 
 
-def opens(closed, narrow, pitch, mask):
-	"""A card that opens into its wide picture. closed: what is seen of it closed; narrow: how wide that is."""
-	by = FULL - pitch
-	slides = group(  # Focus and Unfocus in one: Kodi leaves out the one whose condition doesn't hold
-		'<include condition="!%s">L_%s</include>' % (LITE, 'Slides%d' % by),
-		shadow(OPEN, 330, 'shadow_open.png'), closed,
-		group(not_lite('L_Opens'),
-			blank(20, 20, OPEN, 330, 'mask_open.png'), image(20, 20, OPEN, 330, 'lumen/white.png', 'FF26262B', '!' + P % 'fanart', mask='mask_open.png'),
-			picture(20, 20, OPEN, 330, 'fanart', 'mask_open.png'),
-			group(picture(20, 20, 220, 330, 'poster', 'mask_poster_left.png'), when='!' + P % 'fanart'),
+def turn(kind, way, *effects):
+	return '<animation type="%s" reversible="false" condition="%s">%s</animation>' % (kind, escape('%s + Container(%s).%s' % (ON, ID, way)), ''.join(
+		'<effect type="%s" start="%s" end="%s" time="%d"%s%s />' % (effect, start, end, time, OUTWARD if start != end else '', more) for effect, start, end, time, more in effects))
+
+
+# first of a control's animations: Kodi stops the first Focus one as the focus goes on, whatever its condition says. So the ones after it go on to their
+# end: with a second key before that, the card goes on opening while it closes already, instead of being all open for a moment
+KEEPS_ON = anim('Focus', 'fade', 100, 100, 1, 'false')
+
+
+CLOSED = {}  # how wide: its include
+
+
+def turn_includes(narrow):
+	"""L_Turns<narrow>: the open picture grows out of the closed card's width, and shrinks to it. To the right (OnNext) the edge that moves is the left one of the card that
+	opens and the right one of the card that closes; to the left the other way round. L_Rides<narrow>: what keeps its size goes with the left edge.
+	By the time a card closes to the left Kodi has already put it where it will be, further right. So L_Shuts<narrow> has the open picture a second time, only for that, as much
+	further left; not the first one moved there, as Kodi cuts at the list's edge what is beyond it before it is moved."""
+	by, thin = OPEN - narrow, '%.3f,100' % (100 * narrow / OPEN)
+	center = lambda x: ' center="%d,0"' % x
+	gone = 'fade', 100, 0, 40, ' delay="%d"' % (TURN - 40)  # under the closed card by then, whose corners are rounder
+	hidden = 'fade', 0, 0, TURN, ''
+	grows = lambda x: turn('Focus', 'OnNext', ('zoom', thin, '100,100', TURN, center(x + OPEN))) + turn('Focus', 'OnPrevious', ('zoom', thin, '100,100', TURN, center(x)))
+	of = lambda name, what: '<include name="L_%s%d"><definition>%s</definition></include>' % (name, narrow, what)
+	return (of('Turns', KEEPS_ON + turn('Unfocus', 'OnNext', ('zoom', '100,100', thin, TURN, center(20)), gone) + turn('Unfocus', 'OnPrevious', hidden) + grows(20)) +
+		of('Shuts', group(anim('Focus', 'fade', 0, 0, 1), turn('Unfocus', 'OnPrevious', ('zoom', '100,100', thin, TURN, center(20 - by + OPEN)), gone), turn('Unfocus', 'OnNext', hidden), grows(20 - by),
+			group(open_card(), x=-by), when=ON)) +
+		of('Rides', KEEPS_ON + turn('Unfocus', 'OnPrevious', ('slide', '-%d,0' % by, '0,0', TURN, '')) + turn('Focus', 'OnNext', ('slide', '%d,0' % by, '0,0', TURN, ''))))
+
+
+def open_card():
+	return (shadow(OPEN, 330, 'shadow_open.png') + blank(20, 20, OPEN, 330, 'mask_open.png') + image(20, 20, OPEN, 330, 'lumen/white.png', 'FF26262B', mask='mask_open.png') +
+		picture(20, 20, OPEN, 330, 'fanart', 'mask_open.png') + group(picture(20, 20, 220, 330, 'poster', 'mask_poster_left.png'), when='!' + P % 'fanart') +
+		group(not_lite('L_OpenWords'),
 			group(logo(46, 210, 330, 110), when=P % 'fanart'), words(262, 20, 320, 330, 'L_Header', NAME, when='!' + P % 'fanart'),
-			bar(46, 328, 535), extras(tile(20, 20, OPEN, 330, 'mask_open.png'), chip(382, 290, 210, 'badge'), place(540, 30))),
-		settle(narrow, 330, mask), marks())
-	return slides
+			bar(46, 328, 535), extras(tile(20, 20, OPEN, 330, 'mask_open.png'), chip(382, 290, 210, 'badge'), place(540, 30))) +
+		settle(OPEN, 330, 'mask_open.png'))
 
 
-def slide_includes(by):
-	"""To the right: the next card opens and its left edge comes back from beyond the one that was open. To the left: that is what the one that closes does."""
-	return ('<include name="L_Slides%d">%s%s</include>' % (by, anim('Focus', 'slide', '%d,0' % by, '0,0', 200, '%s + Container(%s).OnNext' % (ON, ID), OUTWARD),
-		anim('Unfocus', 'slide', '-%d,0' % by, '0,0', 200, '%s + Container(%s).OnPrevious' % (ON, ID), OUTWARD)))
+def opens(closed, narrow, mask):
+	"""A card that opens into its wide picture. closed: what is seen of it closed, which goes with the picture's left edge and dissolves in it; narrow: how wide that is."""
+	CLOSED[narrow] = closed_include(narrow, closed, mask)
+	return (group(not_lite('L_Turns%d' % narrow), open_card()) + not_lite('L_Shuts%d' % narrow) +
+		group(not_lite('L_Rides%d' % narrow), not_lite('L_Closed%d' % narrow), marks()) + nearby())
+
+
+def closed_include(narrow, closed, mask):
+	"""Over the open picture, and only seen while it opens or closes. Reversible: closed again half way, it comes back from as far as it was gone."""
+	return ('<include name="L_Closed%d"><definition>' % narrow + group('<animation effect="fade" start="100" end="0" delay="40" time="180" condition="%s">Focus</animation>' % escape(STEPPED),
+		anim('Unfocus', 'fade', 0, 100, 160, STEPPED, ' delay="60"'),
+		group(anim('Focus', 'fade', 0, 0, 1, '![%s]' % STEPPED), closed, settle(narrow, 330, mask)), when=ON) + '</definition></include>')
+
+
+def nearby():
+	"""The wide pictures of the cards at both sides, a dot each that isn't seen: Kodi has them loaded then when one of them opens."""
+	return group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(fanart)]</texture></control>' % (box(24, 24, 1, 1), ID, n) for n in (1, -1)), when=ON)
 
 
 def unfold():
 	extra = '<include>L_PosterExtras</include>'
 	return (a_poster() + bar(36, 330, 188) + extras(extra) + dim(220, 330, 'mask_poster.png') + marks(),
-	        opens(a_poster() + extras(extra), 220, 248, 'mask_poster.png'), 248, FULL)
+	        opens(a_poster() + extras(extra), 220, 'mask_poster.png'), 248, 248 + OPEN - 220)
 
 
 def spine():
@@ -224,7 +262,7 @@ def spine():
 	name = lambda x: group('<animation effect="rotate" start="90" end="90" center="%d,185" time="1" condition="true">Conditional</animation>' % (81 + x), words(x - 69, 160, 300, 50, 'L_MenuFocus', NAME))
 	names = group(name(0), group('<animation effect="slide" start="0,0" end="-72,0" time="1" condition="true">Conditional</animation>', name(72)), when='!' + P % 'more')
 	side = blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask) + image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask=mask) + names
-	return side + dim(122, 330, mask) + marks(), opens(side, 122, 138, mask), 138, FULL
+	return side + dim(122, 330, mask) + marks(), opens(side, 122, mask), 138, 138 + OPEN - 122
 
 
 def bill():
@@ -353,9 +391,9 @@ def expressions():
 
 def build():
 	parts = [expressions(), styled_row(), '<include name="L_Gap"><definition><control type="group"><height>$PARAM[height]</height><visible>[$PARAM[shown]] + $PARAM[after]</visible></control></definition></include>',
-		*[cards_of(style) for style in STYLES], *[slide_includes(FULL - pitch) for pitch in (248, 138)],
-		'<include name="L_Opens">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, STEPPED), anim('Unfocus', 'fade', 100, 0, 180, STEPPED)),
-		'<include name="L_BillWords">%s</include>' % anim('Focus', 'fade', 0, 100, 220, STEPPED, ' delay="160"'),
+		*[cards_of(style) for style in STYLES], *[turn_includes(narrow) for narrow in (220, 122)], *CLOSED.values(),
+		'<include name="L_OpenWords"><definition>%s%s</definition></include>' % (anim('Focus', 'fade', 0, 100, 160, STEPPED, ' delay="130"'), anim('Unfocus', 'fade', 100, 0, 70, STEPPED)),
+		'<include name="L_BillWords"><definition>%s</definition></include>' % anim('Focus', 'fade', 0, 100, 220, STEPPED, ' delay="160"'),
 		'<include name="L_LogoPicture">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
 		'<include name="L_Lights">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
 		rings(), bare()]
