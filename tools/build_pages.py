@@ -896,36 +896,39 @@ def tab_includes():
 	Every place is as wide: a skin can't know how wide Kodi makes an 'auto' button, nor the pill where the next one starts. English has five; the
 	names of other languages are longer, so four; wide: four in English too. Read when a window loads: changing the language reloads the skin.
 	Container(of).Position(n), also of a grouplist: the focused one's place among those in sight; it stays when the focus goes to the rows, and
-	while the names slide (GUIControlGroupList.cpp Process)."""
+	while the names slide (GUIControlGroupList.cpp Process). But Kodi only notes it as it draws: where a tab and then a row get the focus before the first
+	picture, as after the skin was loaded again, it stays 0. So a page that does that also says which tab it is (kept1...: tab_line)."""
 	at = lambda n: 'Container($PARAM[of]).Position(%d)' % n
+	kept = lambda places: {'kept%d' % n: '$PARAM[kept%d]' % n for n in range(1, places)}
+	unsaid = {k: 'false' for k in kept(max(TAB_PLACES))}
 	count = 'Container($PARAM[of]).NumItems'
 	lands = from_there('[$PARAM[lands]] + !' + LITE, effect('fade', '0', '100', '1', delay=FLIGHT))  # after the poster's light has come (L_LightIn)
 	pill_ = lambda w, colour, *more: control('image', E('width', w), E('height', PILL_H), E('texture', 'lumen/pill.png', border='32', colordiffuse=colour), *more)
 
 	def glide(places, time):
 		return include('L_TabGlide%d%s' % (places, '' if time > 1 else 'Lite'), *[
-			E('include', *[E('param', name=k, value=v) for k, v in (('at', '[%s | [$PARAM[soon] + Integer.IsGreater(%s,%d)]] + $PARAM[held]' % (' | '.join(at(m) for m in range(n, places)), count, n)), ('by', '%d,0' % TAB_PLACES[places]), ('time', str(time)))], content='$PARAM[step]') for n in range(1, places)],
-			params={'of': None, 'held': None, 'step': 'L_GlideStep', 'soon': 'false'})  # soon: at the last place already
+			E('include', *[E('param', name=k, value=v) for k, v in (('at', '[%s | [$PARAM[kept%d]] | [$PARAM[soon] + Integer.IsGreater(%s,%d)]] + $PARAM[held]' % (' | '.join(at(m) for m in range(n, places)), n, count, n)), ('by', '%d,0' % TAB_PLACES[places]), ('time', str(time)))], content='$PARAM[step]') for n in range(1, places)],
+			params={'of': None, 'held': None, 'step': 'L_GlideStep', 'soon': 'false', **unsaid})  # soon: at the last place already
 
 	def bar(places):
 		w = TAB_PLACES[places]
 		return include('L_TabBar%d' % places,
 			*[pill_(n * w, 'FF1E1E23', vis('Integer.IsEqual(%s,%d)' % (count, n))) for n in range(1, places)],
 			pill_(places * w, 'FF1E1E23', vis('Integer.IsGreater(%s,%d)' % (count, places - 1))),
-			control('group', E('include', E('param', name='set', value='$PARAM[of]'), content='L_WrapHides', condition='!' + LITE), *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'held')], content='L_TabGlide%d%s' % (places, lite), condition=on)
+			control('group', E('include', E('param', name='set', value='$PARAM[of]'), content='L_WrapHides', condition='!' + LITE), *[E('include', *[E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'held', *kept(places))], content='L_TabGlide%d%s' % (places, lite), condition=on)
 			                   for lite, on in (('', '!' + LITE), ('Lite', LITE))],
 			        # the grey one under the light, until that has come back from the rows
 			        pill_(w, 'FF55555C', vis('![$PARAM[lit]]'), E('include', 'L_TabStays', condition='$PARAM[travels] + !' + LITE)),
 			        pill_(w, 'lumen_focus', vis('$PARAM[lit]'), E('include', E('param', name='when', value='$PARAM[lit]'), content='L_AfterTravel', condition='$PARAM[travels] + !' + LITE), lands)),
 			# around the end (Includes_Lumen.xml L_WrapFlags)
-			use_if('!' + LITE, 'L_TabAround%d' % places, of='$PARAM[of]', lit='$PARAM[lit]', held='$PARAM[held]'))
+			use_if('!' + LITE, 'L_TabAround%d' % places, of='$PARAM[of]', lit='$PARAM[lit]', held='$PARAM[held]', **kept(places)))
 
 	def around_(places):
 		light = lambda name, at: control('group', use(name, set='$PARAM[of]', shown='$PARAM[lit]', x='12', left='!Integer.IsEqual(Container($PARAM[of]).CurrentItem,%s)' % at), pill_(TAB_PLACES[places], 'lumen_focus'))
 		return include('L_TabAround%d' % places, use('L_WrapTabs', of='$PARAM[of]', has='$PARAM[lit]'), light('L_WrapStart', '1'),
-			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep', soon='Control.IsVisible(76$PARAM[of]2)'), light('L_WrapEnd', count)))
+			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]', step='L_EndStep', soon='Control.IsVisible(76$PARAM[of]2)', **kept(places)), light('L_WrapEnd', count)))
 	arrow = lambda x, way, more: image(x, (PILL_H - 40) // 2, 40, 40, 'lumen/spin_%s.png' % way, 'lumen_text_dim', None, None, vis('Container($PARAM[of]).' + more))
-	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels', 'lands')]
+	of = [E('param', name=k, value='$PARAM[%s]' % k) for k in ('of', 'lit', 'held', 'travels', 'lands', *unsaid)]
 
 	def travel_(places):
 		"""The light on its way between a tab and a row, as wide as either: its corners, which only slide, and what is between them, which
@@ -942,16 +945,16 @@ def tab_includes():
 		return include('L_TabTravel%d' % places, control('group', *box(40, PILLS_Y, ROWS_W, PILL_H), vis('$PARAM[shown]'),
 			*[anim('Conditional', effect('fade', '100', '0', '1', delay='220'), reversible='false', condition=when) for when in ('$PARAM[lit]', rows)],
 			control('group', step('0,%d' % (ROWS_Y - PILLS_Y)), *[step('0,%d' % SETTINGS_ROW, '%s + [$PARAM[at%d]]' % (rows, n)) for n in range(1, ROWS_SEEN)],
-			        control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='[$PARAM[lit]]'),
+			        control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='[$PARAM[lit]]', **kept(places)),
 			                between(31, 0, w - 62, PILL_H, ROWS_W - 62, ROW), between(0, 31, w, PILL_H - 62, ROWS_W, ROW - 62),
 			                corner(0, 0), corner(0, 0, higher), corner(w - 64, 0, wider), corner(w - 64, 0, wider, higher)))),
-			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}})
+			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}, **unsaid})
 	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES], *[around_(places) for places in TAB_PLACES],
 	        include('L_TabBar', control('group', *box(40, PILLS_Y, ROWS_W, PILL_H),
 	                                    E('include', *of, content='L_TabBar5', condition='!$PARAM[wide] + ' + ENGLISH),
 	                                    E('include', *of, content='L_TabBar4', condition='$PARAM[wide] | !' + ENGLISH),
 	                                    arrow(-40, 'left', 'HasPrevious'), arrow(ROWS_W + 2, 'right', 'HasNext')),
-	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false', 'travels': 'false', 'lands': 'false'}),
+	                params={'of': None, 'lit': 'true', 'held': 'true', 'wide': 'false', 'travels': 'false', 'lands': 'false', **unsaid}),
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
@@ -1022,23 +1025,25 @@ def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
 	               E('textoffsetx', 5), E('include', 'L_InkLeft', condition='!' + LITE), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
 
 
-def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, row=None):
+def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, row=None, kept=()):
 	"""The tabs and their bar. row: the first page's row that this page's posters are in: the light comes from there (light_goes). lit: a condition, while the focus is in them, not in the rows. held: one for the pill to leave the first tab at all.
+	kept: for a page that goes to a tab and on to a row as it opens: (a condition for 'the tab in place 1 or a later one had the focus last', 2...).
 	left: what down does, when it isn't just going to a control (down). rows: when what is under them is rows that light up, (a condition,
 	while they have the focus; a function that gives one for 'the n-th in sight, from 0, or a later one, has the light'): the light then goes from the tab
 	to the row and back, as if it were one."""
 	place = lambda which: in_place(id, '[%s]' % lit, which)
+	kept = {'kept%d' % n: when for n, when in enumerate(kept, 1)}
 	travel = [ink_clocks('8', lit, place('Odd'), place('Even'))]
 	if rows:
 		has, reached = rows
-		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)})
+		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)}, **kept)
 		travel += [far_clocks('8', lit), far_clocks('0', '![%s]' % lit)] + [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
 	if row is not None:
 		come = [use_if('!%s + %s' % (LITE, on), 'L_LightIn%d' % places, **{'at%d' % c: when for c, when in sections_of(row, 'Window.IsActive')}) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
 		for e in come:
 			e.flies = True
 		travel += come
-	return [use('L_TabBar', of=str(id), lit=lit, **({'lands': FROM_HUB} if row is not None else {}), **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {})), *travel,
+	return [use('L_TabBar', of=str(id), lit=lit, **({'lands': FROM_HUB} if row is not None else {}), **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {}), **kept), *travel,
 	        control('grouplist', *box(40, PILLS_Y, ROWS_W, PILL_H), E('orientation', 'horizontal'), E('itemgap', 0),
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
 

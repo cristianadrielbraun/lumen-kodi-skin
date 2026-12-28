@@ -33,6 +33,10 @@
 		<param name="at6" default="false" />
 		<param name="at7" default="false" />
 		<param name="at8" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<control type="group">
 				<left>40</left>
@@ -96,6 +100,10 @@
 						<include content="L_TabGlide5">
 							<param name="of" value="$PARAM[of]" />
 							<param name="held" value="[$PARAM[lit]]" />
+							<param name="kept1" value="$PARAM[kept1]" />
+							<param name="kept2" value="$PARAM[kept2]" />
+							<param name="kept3" value="$PARAM[kept3]" />
+							<param name="kept4" value="$PARAM[kept4]" />
 						</include>
 						<control type="group">
 							<left>31</left>
@@ -200,6 +208,10 @@
 		<param name="at6" default="false" />
 		<param name="at7" default="false" />
 		<param name="at8" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<control type="group">
 				<left>40</left>
@@ -263,6 +275,9 @@
 						<include content="L_TabGlide4">
 							<param name="of" value="$PARAM[of]" />
 							<param name="held" value="[$PARAM[lit]]" />
+							<param name="kept1" value="$PARAM[kept1]" />
+							<param name="kept2" value="$PARAM[kept2]" />
+							<param name="kept3" value="$PARAM[kept3]" />
 						</include>
 						<control type="group">
 							<left>31</left>
@@ -360,24 +375,28 @@
 		<param name="held" />
 		<param name="step" default="L_GlideStep" />
 		<param name="soon" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept1]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="180" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept2]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="180" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept3]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="180" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,4)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(4) | [$PARAM[kept4]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,4)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="180" />
 			</include>
@@ -388,24 +407,28 @@
 		<param name="held" />
 		<param name="step" default="L_GlideStep" />
 		<param name="soon" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept1]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="1" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept2]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="1" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(3) | Container($PARAM[of]).Position(4) | [$PARAM[kept3]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="1" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(4) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,4)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(4) | [$PARAM[kept4]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,4)]] + $PARAM[held]" />
 				<param name="by" value="248,0" />
 				<param name="time" value="1" />
 			</include>
@@ -416,19 +439,23 @@
 		<param name="held" />
 		<param name="step" default="L_GlideStep" />
 		<param name="soon" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[kept1]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="180" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[kept2]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="180" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(3) | [$PARAM[kept3]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="180" />
 			</include>
@@ -439,19 +466,23 @@
 		<param name="held" />
 		<param name="step" default="L_GlideStep" />
 		<param name="soon" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(1) | Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[kept1]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,1)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="1" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(2) | Container($PARAM[of]).Position(3) | [$PARAM[kept2]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,2)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="1" />
 			</include>
 			<include content="$PARAM[step]">
-				<param name="at" value="[Container($PARAM[of]).Position(3) | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
+				<param name="at" value="[Container($PARAM[of]).Position(3) | [$PARAM[kept3]] | [$PARAM[soon] + Integer.IsGreater(Container($PARAM[of]).NumItems,3)]] + $PARAM[held]" />
 				<param name="by" value="310,0" />
 				<param name="time" value="1" />
 			</include>
@@ -495,10 +526,18 @@
 			<include content="L_TabGlide5" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
+				<param name="kept4" value="$PARAM[kept4]" />
 			</include>
 			<include content="L_TabGlide5Lite" condition="Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
+				<param name="kept4" value="$PARAM[kept4]" />
 			</include>
 			<control type="image">
 				<width>248</width>
@@ -525,6 +564,10 @@
 			<param name="of" value="$PARAM[of]" />
 			<param name="lit" value="$PARAM[lit]" />
 			<param name="held" value="$PARAM[held]" />
+			<param name="kept1" value="$PARAM[kept1]" />
+			<param name="kept2" value="$PARAM[kept2]" />
+			<param name="kept3" value="$PARAM[kept3]" />
+			<param name="kept4" value="$PARAM[kept4]" />
 		</include>
 	</include>
 	<include name="L_TabBar4">
@@ -559,10 +602,16 @@
 			<include content="L_TabGlide4" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
 			</include>
 			<include content="L_TabGlide4Lite" condition="Skin.HasSetting(lumen_lite)">
 				<param name="of" value="$PARAM[of]" />
 				<param name="held" value="$PARAM[held]" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
 			</include>
 			<control type="image">
 				<width>310</width>
@@ -589,6 +638,9 @@
 			<param name="of" value="$PARAM[of]" />
 			<param name="lit" value="$PARAM[lit]" />
 			<param name="held" value="$PARAM[held]" />
+			<param name="kept1" value="$PARAM[kept1]" />
+			<param name="kept2" value="$PARAM[kept2]" />
+			<param name="kept3" value="$PARAM[kept3]" />
 		</include>
 	</include>
 	<include name="L_TabAround5">
@@ -615,6 +667,10 @@
 				<param name="held" value="$PARAM[held]" />
 				<param name="step" value="L_EndStep" />
 				<param name="soon" value="Control.IsVisible(76$PARAM[of]2)" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
+				<param name="kept4" value="$PARAM[kept4]" />
 			</include>
 			<control type="group">
 				<include content="L_WrapEnd">
@@ -655,6 +711,9 @@
 				<param name="held" value="$PARAM[held]" />
 				<param name="step" value="L_EndStep" />
 				<param name="soon" value="Control.IsVisible(76$PARAM[of]2)" />
+				<param name="kept1" value="$PARAM[kept1]" />
+				<param name="kept2" value="$PARAM[kept2]" />
+				<param name="kept3" value="$PARAM[kept3]" />
 			</include>
 			<control type="group">
 				<include content="L_WrapEnd">
@@ -678,6 +737,10 @@
 		<param name="wide" default="false" />
 		<param name="travels" default="false" />
 		<param name="lands" default="false" />
+		<param name="kept1" default="false" />
+		<param name="kept2" default="false" />
+		<param name="kept3" default="false" />
+		<param name="kept4" default="false" />
 		<definition>
 			<control type="group">
 				<left>40</left>
@@ -690,6 +753,10 @@
 					<param name="held" value="$PARAM[held]" />
 					<param name="travels" value="$PARAM[travels]" />
 					<param name="lands" value="$PARAM[lands]" />
+					<param name="kept1" value="$PARAM[kept1]" />
+					<param name="kept2" value="$PARAM[kept2]" />
+					<param name="kept3" value="$PARAM[kept3]" />
+					<param name="kept4" value="$PARAM[kept4]" />
 				</include>
 				<include content="L_TabBar4" condition="$PARAM[wide] | !String.StartsWith(System.Language,English)">
 					<param name="of" value="$PARAM[of]" />
@@ -697,6 +764,10 @@
 					<param name="held" value="$PARAM[held]" />
 					<param name="travels" value="$PARAM[travels]" />
 					<param name="lands" value="$PARAM[lands]" />
+					<param name="kept1" value="$PARAM[kept1]" />
+					<param name="kept2" value="$PARAM[kept2]" />
+					<param name="kept3" value="$PARAM[kept3]" />
+					<param name="kept4" value="$PARAM[kept4]" />
 				</include>
 				<control type="image">
 					<left>-40</left>

@@ -647,7 +647,9 @@ def reached(n):
 
 ROWS_LIT = 'ControlGroup(10000).HasFocus()', reached
 L[AT_UNLOAD:AT_UNLOAD] = [line for e in light_left(9000, IN_TABS, wide=True, rows=ROWS_LIT) for line in e.lines(1)]
-BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, row=0, *[
+# the tab in the n-th place of its poster, from 0, or a later one, had the focus last: true at once, where Kodi knows the place only after the first picture
+KEPT = [' | '.join(here(m) for m, key in enumerate(KEYS) if m - KEYS.index(key) >= n) for n in range(1, max(map(KEYS.count, KEYS)))]
+BAR, NAMES = over_rows(tab_line(9000, 10000, IN_TABS, wide=True, rows=ROWS_LIT, row=0, kept=KEPT, *[
     tab(LUMEN_PILLS + n, E('label', loc(name)), E('altlabel', '[COLOR lumen_text]%s[/COLOR]' % loc(name)), E('usealttexture', '%s + !ControlGroup(9000).HasFocus()' % here(n)),
         E('onclick', 'SetFocus(10000)', condition='!' + DOWNLOADS_OFF if name in GREYED else None), vis(of_poster(key)), focused='$VAR[L_InkTab]', wide=True)
     for n, (key, name, _, _) in enumerate(TABS)]))

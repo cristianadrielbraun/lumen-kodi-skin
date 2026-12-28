@@ -124,6 +124,9 @@
 				<param name="lands" value="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))" />
 				<param name="wide" value="true" />
 				<param name="travels" value="true" />
+				<param name="kept1" value="ControlGroup(9000).HasFocus(9021) | ControlGroup(9000).HasFocus(9022) | ControlGroup(9000).HasFocus(9024) | ControlGroup(9000).HasFocus(9025) | ControlGroup(9000).HasFocus(9027) | ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9032) | ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				<param name="kept2" value="ControlGroup(9000).HasFocus(9022) | ControlGroup(9000).HasFocus(9025) | ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				<param name="kept3" value="ControlGroup(9000).HasFocus(9036)" />
 			</include>
 		</control>
 		<control type="group">
@@ -174,6 +177,9 @@
 				<param name="at6" value="[Control.IsVisible(600) + Integer.IsGreater(Container(600).Position,5)] | [Control.IsVisible(630) + Integer.IsGreater(Container(630).Position,5)] | [Control.IsVisible(660) + Integer.IsGreater(Container(660).Position,5)] | [Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,5)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,5)]" />
 				<param name="at7" value="[Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,6)] | [Control.IsVisible(720) + Integer.IsGreater(Container(720).Position,6)]" />
 				<param name="at8" value="[Control.IsVisible(680) + Integer.IsGreater(Container(680).Position,7)]" />
+				<param name="kept1" value="ControlGroup(9000).HasFocus(9021) | ControlGroup(9000).HasFocus(9022) | ControlGroup(9000).HasFocus(9024) | ControlGroup(9000).HasFocus(9025) | ControlGroup(9000).HasFocus(9027) | ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9032) | ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				<param name="kept2" value="ControlGroup(9000).HasFocus(9022) | ControlGroup(9000).HasFocus(9025) | ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+				<param name="kept3" value="ControlGroup(9000).HasFocus(9036)" />
 			</include>
 		</control>
 		<include condition="String.IsEqual(Window(Home).Property(lumen.settings),general)">L_LumenBars_general</include>
