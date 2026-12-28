@@ -10,7 +10,7 @@
 What TMDb says about a title that these go by is kept in the library's index (library.py: the tables fact and saga; learn()), so that
 they cost little and work without internet.
 
-Home properties (<wall>: movie, tv, sets, both, or list, the full-list page):
+Home properties (<wall>: movie, tv, all, sets, both, which has what wasn't watched, or list, the full-list page):
   lumen.jump.<wall>          the letters, one per line; empty when the wall has none
   lumen.jump.<wall>.<n>      the n-th letter, from 1
   lumen.jump.<wall>.at       where each begins, for jump()
@@ -163,9 +163,12 @@ def sets(params):
 	from lumen import mine
 	look, out = cards.Look(), []
 	found = sagas(mine.titles('movie'))
+	sizes = mine._files('movie') if params.get('files') else {}
 	if library.keeper:
 		library.keeper.look()
-	at = publish_marks('sets', [(saga.name, 0) for saga in found], 'title') if not params.get('row') else {}
+		if params.get('files'):
+			library.keeper.measure()
+	at = publish_marks('sets', [(saga.name, 0) for saga in found], 'title')
 	for n, saga in enumerate(found):
 		parts, art = _out(saga), {'poster': saga.poster or saga.yours[0].poster, 'fanart': saga.fanart or saga.yours[0].fanart}
 		have, every = len(saga.yours), max(len(parts), len(saga.yours))
@@ -178,9 +181,19 @@ def sets(params):
 		shown = cards.art({'art': {k: v for k, v in art.items() if v}}, look.lite)
 		out.append(cards.Card(saga.name, cards.PLUGIN + urlencode({'action': 'mine_set', 'id': saga.id}), dict(
 			shown, more='true', query=urlencode({'action': 'mine_set', 'id': saga.id}), plot=wrap.lines(saga.plot), label2=tally if rating else '', genre=span if rating else '', rating=rating,
-			facts=facts, brief=facts, badge=t('%d of %d') % (have, every) if have < every else '', watched='1' if seen else '',
+			facts=facts, brief=facts, what=t('%d of %d') % (have, every), **_lines_of(saga, sizes, params), badge=t('%d of %d') % (have, every) if have < every else '', watched='1' if seen else '',
 			extra='1' if seen or have < every else '', rev=params.get('v') or '', jump=at.get(n, '')), art=shown))
 	return out
+
+
+def _lines_of(saga, sizes, params):
+	"""What a line of the views with details says of a collection (mine.py _details)."""
+	from lumen import files
+	if not params.get('files'):
+		return {}
+	size = files.size(sum(sizes.get(title.tmdb, (0, 0))[0] for title in saga.yours))
+	return {'size': size, 'file': size,
+	        'lines': wrap.lines(' '.join(saga.plot.split()), int(params['files']), most=int(params.get('most') or 6))}
 
 
 def set_(params):
@@ -402,10 +415,13 @@ def marks(names, sort):
 	return out[::-(-len(out) // SLOTS)] if out else out  # two alphabets: every second one
 
 
+FEW = 12  # titles that every view shows without moving, or nearly: they need no letters
+
+
 def publish_marks(wall, names, sort):
 	"""Give the wall its letters. {place in the wall: number of its letter, from 01}, of every title."""
 	found = marks(names, sort) if sort in ('title', 'year') else []
-	if len(found) < 2:
+	if len(found) < 2 or len(names) < FEW:
 		found = []
 	for n, (mark, _) in enumerate(found, 1):
 		_set('lumen.jump.%s.%d' % (wall, n), mark)
@@ -516,7 +532,7 @@ def _every(wall):
 		import xbmc
 		from lumen import mine
 		mine.page(dict(parse_qsl(_home().getProperty('lumen.list.query'))) if wall == 'list' else dict(
-			_chosen(wall), sort=xbmc.getInfoLabel('Skin.String(lumen_library_sort_%s)' % wall), v='', **({} if wall == 'both' else {'media': wall})))
+			_chosen(wall), sort=xbmc.getInfoLabel('Skin.String(lumen_library_sort_%s)' % wall), v='', **({} if wall == 'both' else {'wall': wall} if wall == 'all' else {'media': wall})))
 	return _seen.get(wall) or []
 
 
@@ -553,7 +569,7 @@ def _count(many, media):
 
 
 def filter_(params):
-	"""action=mine_filter: wall (movie, tv, both, list). The wall changes behind the choices, which stay until you go back."""
+	"""action=mine_filter: wall (movie, tv, all, both, list). The wall changes behind the choices, which stay until you go back."""
 	wall, at = params.get('wall') or 'both', 0
 	params_now = dict(parse_qsl(_home().getProperty('lumen.list.query')))
 	media = params_now.get('media') if wall == 'list' else wall

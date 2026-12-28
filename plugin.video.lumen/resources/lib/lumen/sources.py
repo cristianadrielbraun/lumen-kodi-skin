@@ -271,10 +271,10 @@ class Fetcher:
 					picked.append(e)
 		metas = self.details_many([(media, e[1]) for e in picked])
 		items = []
-		for (_, tmdb_id, season, episode, ep_title, progress, seconds), meta in zip(picked, metas):
+		for (when, tmdb_id, season, episode, ep_title, progress, seconds), meta in zip(picked, metas):
 			if not meta:
 				continue
-			item = _item(meta)
+			item = dict(_item(meta), when=str(when or ''))
 			if progress:
 				total = seconds or meta.get('duration') or 0
 				item['resume'] = [round(total * progress / 100), total]

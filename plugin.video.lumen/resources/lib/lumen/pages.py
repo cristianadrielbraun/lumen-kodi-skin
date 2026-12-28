@@ -80,6 +80,9 @@ def _page(action, params):
 	if action in ('mine_sets', 'mine_set'):  # the collections of what you have, and the movies of one
 		from lumen import browse
 		return Page((browse.sets if action == 'mine_sets' else browse.set_)(params), 'movies')
+	if action == 'mine_continue':  # the Overview's first tile
+		from lumen import overview
+		return Page(overview.continue_(params), 'videos')
 	if action in ('mine', 'mine_jobs'):  # Home's Library tab
 		from lumen import mine
 		return Page(mine.page(params) if action == 'mine' else mine.jobs(params), content if 'media' in params else 'videos')

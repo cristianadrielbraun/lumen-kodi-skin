@@ -651,19 +651,19 @@ msgid "Library view"
 msgstr "Vista de la biblioteca"
 
 msgctxt "#31217"
-msgid "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads: as tabs, as rows or as a list. OK shows a picture of each to choose from. Kodi reloads the skin to change it."
-msgstr "Cómo muestra la pestaña Biblioteca de la barra de arriba lo que tienes, en la biblioteca de Kodi y en tus descargas: con pestañas, en filas o como lista. OK muestra una imagen de cada una para elegir. Kodi recarga el skin al cambiarla."
+msgid "How the Library tab in the top bar shows your titles, from Kodi's library and your downloads: the sections as tabs or in a menu at the side, and the titles as posters or as a list with details. OK shows a picture of each to choose from. Kodi reloads the skin to change it."
+msgstr "Cómo muestra tus títulos la pestaña Biblioteca de la barra superior, los de la biblioteca de Kodi y tus descargas: las secciones en pestañas o en un menú al costado, y los títulos como pósteres o en una lista con detalles. OK muestra una imagen de cada una para elegir. Kodi recarga el skin para cambiarla."
 
 msgctxt "#31218"
-msgid "List"
-msgstr "Lista"
+msgid "Side menu"
+msgstr "Menú lateral"
 
 msgctxt "#31219"
 msgid "Your library"
 msgstr "Tu biblioteca"
 
 msgctxt "#31220"
-msgid "Newest first"
+msgid "Newest"
 msgstr "Recientes"
 
 msgctxt "#31221"
@@ -677,10 +677,6 @@ msgstr "Por año"
 msgctxt "#31223"
 msgid "Not watched"
 msgstr "Sin ver"
-
-msgctxt "#31224"
-msgid "New in Your Library"
-msgstr "Nuevo en tu biblioteca"
 
 msgctxt "#31225"
 msgid "You have watched everything here."
@@ -1639,7 +1635,7 @@ msgstr "Esquinas"
 
 msgctxt "#31727"
 msgid "Round, soft or square corners on every button, pill, card and poster. Kodi reloads the skin to change them."
-msgstr "Esquinas redondeadas, suaves o rectas en todos los botones, píldoras, tarjetas y pósters. Kodi recarga la apariencia para cambiarlas."
+msgstr "Esquinas redondeadas, suaves o rectas en todos los botones, píldoras, tarjetas y pósteres. Kodi recarga la apariencia para cambiarlas."
 
 msgctxt "#31728"
 msgid "Round"
@@ -1659,7 +1655,7 @@ msgstr "Esquinas por sección"
 
 msgctxt "#31732"
 msgid "Choose the corners of the top bar, the posters and cards, the buttons and the settings lists one by one. Off: Corners sets them all."
-msgstr "Elige las esquinas de la barra superior, los pósters y tarjetas, los botones y las listas de ajustes por separado. Desactivado: Esquinas las define todas."
+msgstr "Elige las esquinas de la barra superior, los pósteres y tarjetas, los botones y las listas de ajustes por separado. Desactivado: Esquinas las define todas."
 
 msgctxt "#31733"
 msgid "Tabs"
@@ -2295,20 +2291,52 @@ msgstr "Cargando tus complementos…"
 #: /xml/Custom_1170_LumenLibraryView.xml
 #. what the Library view Tabs is
 msgctxt "#31269"
-msgid "A page each for movies, TV shows, collections and downloads, as walls of posters."
-msgstr "Una página para las películas, otra para las series, las sagas y las descargas, como murales de pósteres."
+msgid "The sections as tabs, and your titles as a wall of posters."
+msgstr "Las secciones en pestañas, y tus títulos como un mural de pósteres."
 
 #: /xml/Custom_1170_LumenLibraryView.xml
-#. what the Library view Rows is
+#. what the Library view Details is
 msgctxt "#31270"
-msgid "All on one page, one row under the other, with the title's picture and plot, as on Home."
-msgstr "Todo en una página, una fila debajo de la otra, con la imagen y la sinopsis del título, como en Inicio."
+msgid "The sections as tabs, and your titles in a list, with their quality and size. The one you are on shows its picture and plot beside it."
+msgstr "Las secciones en pestañas, y tus títulos en una lista, con su calidad y tamaño. Al lado, la imagen y la sinopsis del que tienes seleccionado."
 
 #: /xml/Custom_1170_LumenLibraryView.xml
-#. what the Library view List is
+#. what the Library view Side menu is
 msgctxt "#31271"
-msgid "The sections on the left, and the posters of the one you choose beside them."
-msgstr "Las secciones a la izquierda y, al lado, los pósteres de la que elijas."
+msgid "The sections in a menu on the left, and the posters of the one you choose beside it."
+msgstr "Las secciones en un menú a la izquierda, y al lado los pósteres de la que elijas."
+
+msgctxt "#31272"
+msgid "The menu on the left, and the list with quality, size, picture and plot beside it."
+msgstr "El menú a la izquierda, y al lado la lista con calidad, tamaño, imagen y sinopsis."
+
+msgctxt "#31273"
+msgid "Details"
+msgstr "Detalles"
+
+msgctxt "#31274"
+msgid "Details, side menu"
+msgstr "Detalles y menú"
+
+msgctxt "#31275"
+msgid "Show overview"
+msgstr "Mostrar el resumen"
+
+msgctxt "#31276"
+msgid "The Library tab opens with an overview: what you were watching, what came last, and a tile for each section. OK on a tile opens its titles in the view you chose. Off: the tab opens with the titles."
+msgstr "La pestaña Biblioteca se abre con un resumen: lo que estabas viendo, lo último que llegó y un recuadro para cada sección. OK en un recuadro abre sus títulos en la vista que elegiste. Desactivado: la pestaña se abre con los títulos."
+
+msgctxt "#31277"
+msgid "All"
+msgstr "Todo"
+
+msgctxt "#31278"
+msgid "Recently added"
+msgstr "Añadidos recientemente"
+
+msgctxt "#31279"
+msgid "Continue"
+msgstr "Continuar"
 
 #: /xml/SkinSettings.xml
 #. Home shows everything, or only your own titles

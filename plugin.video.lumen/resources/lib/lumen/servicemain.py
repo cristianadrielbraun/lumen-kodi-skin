@@ -676,6 +676,11 @@ class Service(xbmc.Monitor):
 			self.folders.told(method)
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
+			if xbmc.getCondVisibility('Control.HasFocus(9004)'):  # Home's Library tab: the Overview lists no titles, whose posters it has
+				try:
+					self.library.look()
+				except Exception as e:
+					refresh.log('library: %s' % e, xbmc.LOGWARNING)
 		elif sender == 'plugin.video.lumen' and method.endswith('.keep'):
 			from lumen import keep
 			keep.tick(self.pause)

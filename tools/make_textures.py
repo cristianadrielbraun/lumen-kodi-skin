@@ -586,7 +586,7 @@ ICON_FILES = {
 	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
 	                                         'search', 'stack', 'clock', 'pencil')},
 	# the sections of Home's Library tab, as a list (32)
-	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder', 'stack')},
+	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder', 'stack', 'drive')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
@@ -957,6 +957,9 @@ def generate(shape):
 	save(rounded(88, 88, 18), 'swatch.png')
 	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
 	# Phase 3 (build_pages.py): the settings groups' separator, calibration markers
+	# the tiles of the Library tab's Overview (build_library_tab.py), on panel.png's outline: the ring, 9-slice, border 48, and the first one's picture
+	save(ring(112, 112, around(panel_r, 10), 5, exact=True), 'ring_landscape_tile.png')
+	save(rounded(900, 430, panel_r), 'mask_tile.png')
 	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
 	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
 	save(sep, 'separator.png')
@@ -968,8 +971,8 @@ def generate(shape):
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
 	# the looks of the Library tab, for the page that chooses one (SkinSettings.xml's Library view), at a third of their size on screen
-	for name, look in setting_art.looks(corner, 528, 297).items():
-		look.putalpha(rounded(528, 297, 16).getchannel('A'))
+	for name, look in setting_art.looks(corner, 412, 232).items():
+		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
 	# Manage rows (build_manage_rows.py): Home's rows drawn small, and what lies under the selected one, as tall as its style takes
 	from build_manage_rows import ROOM, SLOT

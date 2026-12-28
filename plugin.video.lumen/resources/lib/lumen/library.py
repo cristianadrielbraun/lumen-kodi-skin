@@ -34,16 +34,18 @@ from lumen.lang import t
 
 FILE = os.path.join(paths.PROFILE, 'library.db')
 TABLES = ('movie (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, added TEXT, seen INTEGER, percent REAL, poster TEXT, fanart TEXT, original TEXT, '
-          'played TEXT, length INTEGER)',
+          'played TEXT, length INTEGER, path TEXT)',
           'show (id INTEGER PRIMARY KEY, tmdb TEXT, title TEXT, year INTEGER, poster TEXT, fanart TEXT, original TEXT)',
-          'episode (id INTEGER PRIMARY KEY, show INTEGER, season INTEGER, number INTEGER, added TEXT, seen INTEGER, percent REAL, played TEXT, length INTEGER)',
+          'episode (id INTEGER PRIMARY KEY, show INTEGER, season INTEGER, number INTEGER, added TEXT, seen INTEGER, percent REAL, played TEXT, length INTEGER, path TEXT)',
           'found (ids TEXT PRIMARY KEY, tmdb TEXT)',  # the TMDb id of a title that came with IMDb's or TVDB's only
           'state (name TEXT PRIMARY KEY, value TEXT)',
           # what TMDb says that the Library tab goes by (browse.py): a movie's collection; how many episodes of a show have aired
           'fact (media TEXT, tmdb TEXT, collection INTEGER, aired TEXT, PRIMARY KEY (media, tmdb))',
-          'saga (id INTEGER PRIMARY KEY, lang TEXT, name TEXT, plot TEXT, poster TEXT, fanart TEXT, parts TEXT, at INTEGER)')  # the collections
-LAYOUT = 5  # of these tables; 1: without the pictures; 2: without fact and saga; 3: without the original titles; 4: without when Kodi played them
-ADDED = ((2, ('movie', 'show'), ('poster', 'fanart')), (4, ('movie', 'show'), ('original',)), (5, ('movie', 'episode'), ('played', 'length')))  # columns, and since which layout
+          'saga (id INTEGER PRIMARY KEY, lang TEXT, name TEXT, plot TEXT, poster TEXT, fanart TEXT, parts TEXT, at INTEGER)',  # the collections
+          'measured (path TEXT PRIMARY KEY, size INTEGER, lines INTEGER)')  # how big each file is, and how fine its picture (sizes())
+LAYOUT = 6  # of these tables; 1: without the pictures; 2: without fact and saga; 3: without the original titles; 4: without when Kodi played them;
+# 5: without the paths and what was measured
+ADDED = ((2, ('movie', 'show'), ('poster', 'fanart')), (4, ('movie', 'show'), ('original',)), (5, ('movie', 'episode'), ('played', 'length')), (6, ('movie', 'episode'), ('path',)))  # columns, and since which layout
 PAGE = 1000  # titles asked of Kodi at once
 WHOLE = 24 * 3600  # seconds after which the index is made anew, whatever Kodi said meanwhile
 SETTLE = 3  # seconds Keeper waits for more news: a scan, or a mark of a whole season, brings many
@@ -51,6 +53,7 @@ SOME = 50  # more titles than this changed: the whole index is made anew
 FULL = 200  # titles of a full list TMDb is asked about while the user waits; the others show with what Kodi has until Keeper has them
 AHEAD = 40  # titles Keeper asks TMDb about at once
 DAILY = 24 * 3600  # seconds after which Keeper looks again what TMDb says about them: a show has new episodes
+MEASURES = 15  # seconds Keeper measures files before it says what it knows by then
 REACHED = ('', 'file', 'special', 'smb', 'nfs', 'ftp', 'ftps', 'sftp', 'dav', 'davs')  # kinds of addresses that say whether a file is there
 
 
@@ -115,7 +118,7 @@ def _pictures(art):
 def _movie(m):
 	return (m['movieid'], _known(m.get('uniqueid')), m.get('title') or m.get('label') or '', m.get('year') or 0, m.get('dateadded') or '',
 	        _seen(m), _halfway(m.get('resume')), *_pictures(m.get('art')), m.get('originaltitle') or '',
-	        m.get('lastplayed') or '', int((m.get('resume') or {}).get('total') or 0))
+	        m.get('lastplayed') or '', int((m.get('resume') or {}).get('total') or 0), m.get('file') or '')
 
 
 def _extras(movies):
@@ -165,7 +168,7 @@ def _versions_seen(rows):
 
 def _episode(e):
 	return (e['episodeid'], e.get('tvshowid') or 0, e.get('season') or 0, e.get('episode') or 0, e.get('dateadded') or '',
-	        _seen(e), _halfway(e.get('resume')), e.get('lastplayed') or '', int((e.get('resume') or {}).get('total') or 0))
+	        _seen(e), _halfway(e.get('resume')), e.get('lastplayed') or '', int((e.get('resume') or {}).get('total') or 0), e.get('file') or '')
 
 
 def _show(s):
@@ -285,6 +288,7 @@ def build():
 			if rows:
 				con.executemany('INSERT OR REPLACE INTO %s VALUES (%s)' % (table, ','.join('?' * len(rows[0]))), rows)
 		_take_in(con)
+		con.execute('DELETE FROM measured WHERE path NOT IN (SELECT path FROM movie UNION SELECT path FROM episode)')
 		_remember(con)
 		con.executemany('INSERT OR REPLACE INTO state VALUES (?, ?)', [('made', json.dumps(int(began))), ('count', json.dumps(now))])
 	_run(write)
@@ -324,12 +328,12 @@ def _take_in(con):
 	from lumen import identify
 	for table in ('movie', 'show', 'episode'):
 		con.execute('DELETE FROM %s WHERE id < 0' % table)
-	for _, one in identify.own():
+	for path, one in identify.own():
 		if one['media'] == 'movie':
-			con.execute('INSERT INTO movie VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, 0)', (-one['id'], one['tmdb'], one['title'], one['year'], one['added'], '', '', '', ''))
+			con.execute('INSERT INTO movie VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, 0, ?)', (-one['id'], one['tmdb'], one['title'], one['year'], one['added'], '', '', '', '', path))
 		else:
 			con.execute('INSERT OR REPLACE INTO show VALUES (?, ?, ?, ?, ?, ?, ?)', (-int(one['tmdb']), one['tmdb'], one['title'], one['year'], '', '', ''))
-			con.execute("INSERT INTO episode VALUES (?, ?, ?, ?, ?, 0, 0, '', 0)", (-one['id'], -int(one['tmdb']), one['season'], one['episode'], one['added']))
+			con.execute("INSERT INTO episode VALUES (?, ?, ?, ?, ?, 0, 0, '', 0, ?)", (-one['id'], -int(one['tmdb']), one['season'], one['episode'], one['added'], path))
 
 
 def adopt():
@@ -715,6 +719,27 @@ def known(media):
 	return titles
 
 
+def sizes(media):
+	"""{tmdb: (how big its files are together, how fine the best picture is)} of the library's movies or shows; 0 for what isn't known yet (Keeper.measure)."""
+	joined = 'movie' if media == 'movie' else 'episode JOIN show ON show.id = episode.show'
+	return {tmdb: (size or 0, lines or 0) for tmdb, size, lines in _read(
+		"SELECT tmdb, SUM(size), MAX(lines) FROM %s JOIN measured USING (path) WHERE tmdb GLOB '[0-9]*' GROUP BY tmdb" % joined)}
+
+
+def _measure(kind, number, path):
+	"""(path, size, lines) of a file; None when it can't be reached now."""
+	from lumen import files
+	stamp = files._stamp(path)
+	if not stamp:
+		return None
+	if kind == 'episode':  # a show doesn't say it
+		return path, stamp[0], 0
+	facts = files._known([path]).get(path) or files._by_name(path)
+	if not files._lines(facts) and number > 0:  # Kodi knows it of what it has played
+		facts = files._of_streams(_about('movie', number, 'streamdetails').get('streamdetails') or {})
+	return path, stamp[0], files._lines(facts)
+
+
 def originals():
 	"""{(media, tmdb): the original title} of the library's movies and shows, where Kodi has one."""
 	return {(media, tmdb): original for media, table in (('movie', 'movie'), ('tv', 'show')) for tmdb, original in _read(
@@ -848,6 +873,7 @@ class Keeper:
 		self.walk = False  # Kodi went through its folders: what did it leave out? (identify.py)
 		self.looked, self.missing = None, []  # look(): what there was then; the titles to fetch, None: to be found out
 		self.at = 0  # when that was
+		self.sizes, self.away = False, set()  # measure(): the files' sizes are wanted; those that couldn't be reached
 
 	def told(self, method, data):
 		"""A notification of Kodi's library (servicemain.onNotification)."""
@@ -878,6 +904,24 @@ class Keeper:
 			self.looked, self.missing, self.at = now, None, time.time()
 			self.change()
 
+	def measure(self):
+		"""A list that says how big the files are was made (mine.py, files=1)."""
+		if self._unmeasured() or self._unread():
+			self.sizes = True
+			self.change()
+
+	def _unmeasured(self):
+		return [one for one in _read(
+			"SELECT 'movie', id, path FROM movie WHERE path != '' AND path NOT IN (SELECT path FROM measured) "
+			"UNION ALL SELECT 'episode', id, path FROM episode WHERE path != '' AND path NOT IN (SELECT path FROM measured)") if one[2] not in self.away]
+
+	def _unread(self):
+		"""The movies Lumen downloaded of which nobody has looked yet what is in the file. How big they are is known."""
+		from lumen import downloads, files
+		some = {downloads.local_path(job): job for job in downloads.status().get('jobs', []) if job['status'] == 'done' and job['media'] == 'movie' and job.get('dest')}
+		known = files._known(some) if some else {}
+		return [files.Version(path, 0, '', True, {}, job['id']) for path, job in some.items() if path not in known and path not in self.away]
+
 	def change(self, whole=False, some=None, rows=False):
 		with self.lock:
 			self.rows = self.rows or rows
@@ -897,7 +941,7 @@ class Keeper:
 				with self.lock:
 					whole, some = self.whole or len(self.some) > SOME, self.some
 					self.whole, self.some = False, set()
-					if not (whole or some or self.rows or self.walk or self.missing or self.missing is None):
+					if not (whole or some or self.rows or self.walk or self.missing or self.missing is None or self.sizes):
 						self.busy = False
 						return
 				if whole or some:
@@ -907,13 +951,15 @@ class Keeper:
 					self._rows()
 				elif self.walk:
 					self._left_out()
-				else:
+				elif self.missing or self.missing is None:
 					self._fetch()
+				else:
+					self._sizes()
 		except Exception:
 			import traceback
 			log('not followed: %s' % traceback.format_exc(), xbmc.LOGERROR)
 			with self.lock:
-				self.busy, self.missing, self.rows = False, [], False
+				self.busy, self.missing, self.rows, self.sizes = False, [], False, False
 
 	def _follow(self, whole, some):
 		"""The index, and what is made from it."""
@@ -922,6 +968,7 @@ class Keeper:
 		before, left, was = have(), goes_on(), _as_kodi_has(some)
 		if whole:
 			build()
+			self.away.clear()
 			self.looked = None  # details are forgotten after a month
 			self.walk = self.walk or not identify.looked()
 		else:
@@ -950,6 +997,28 @@ class Keeper:
 		changed = have() != before
 		spread(changed, changed)
 		identify.finished()
+
+	def _sizes(self):
+		"""Some of the files are measured; then the lists that say it load again."""
+		from lumen import files, mine
+		read = 0
+		for version in self._unread():
+			self.away.add(version.path)  # once is enough
+			read += bool(files.facts_of(version, 'movie'))
+		kodi, until, found = xbmc.Monitor(), time.monotonic() + MEASURES, []
+		left = self._unmeasured()
+		while left and time.monotonic() < until and not (kodi.abortRequested() or xbmc.getCondVisibility('Player.HasVideo')):
+			one = left.pop(0)
+			what = _measure(*one)
+			if what:
+				found.append(what)
+			else:
+				self.away.add(one[2])
+		self.sizes = bool(left)
+		if found:
+			_run(lambda con: con.executemany('INSERT OR REPLACE INTO measured VALUES (?, ?, ?)', found))
+		if found or read:
+			mine.publish(force=True)
 
 	def _fetch(self):
 		"""TMDb's details of a few of the titles that have none on disk, or old ones where that matters; then what the Library tab goes by."""

@@ -83,9 +83,6 @@ LOCAL = 'Skin.HasSetting(lumen_local)'  # Lumen settings > Home > Rows > Show on
 FOUND_CARDS = 'String.IsEqual(Container(1303).ListItem.Property(asked),Window(Home).Property(lumen.query_raw))'
 
 
-LIBRARY_ROWS = [{'id': id, 'include': name, 'needs': needs} for id, name, _, needs, path in library.ROWS if path]  # the last one has buttons, no cards
-
-
 def has_items(i):
 	return 'Integer.IsGreater(Container(%d).NumItems,0)' % i
 
@@ -157,8 +154,6 @@ def top_cards(ps, page):
 		else:
 			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'far' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
 			out.append(('true', str(rows[-1]['id'])))
-	if page == 'library':
-		out += [('%s + %s + %s' % (library.SHELVES, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
 	return out
 
 
@@ -169,7 +164,7 @@ def expression(name, condition):
 def hero_vars(ps):
 	"""The L_Hero_... variables, and the expressions they choose with."""
 	rows = [r for p in ps for r in p['rows']]
-	out = [expression('L_OnRow', on_rows(rows + LIBRARY_ROWS + [{'id': of} for of in SURPRISE.values()]))]
+	out = [expression('L_OnRow', on_rows(rows + [{'id': of} for of in SURPRISE.values()]))]
 	cards = []
 	for n, (cond, of) in enumerate(hero_cards(ps)):
 		if n:  # a name for each: seven variables ask them
@@ -192,7 +187,7 @@ def hero_vars(ps):
 		out += [variable('L_Hero_%s_%s' % (own, name), shows(parts, [(None, str(of))])) for name, parts in HERO if name not in ('fanart', 'bar')]
 		out.append(variable('L_Hero_%s_scrolled' % own, [('$EXP[L_HomeRest] + %s' % HERO_AT[own], '$VAR[L_Hero_%s_plot]' % own)]))
 		out.append(variable('L_Hero_%s_name' % own, [(no_logo(own), '$VAR[L_Hero_%s_title]' % own)]))
-	for page in [p for p in ORDER if p != 'surprise']:
+	for page in [p for p in HERO_IDS if p in ORDER and p != 'surprise']:
 		out.append(expression('L_Top_' + page, '%s | !%s' % (MENU, PAGE % page)))
 		cards = [('$EXP[L_OnRow] + %s' % PAGE % page, '')]
 		for n, (cond, of) in enumerate(top_cards(ps, page), 1):
@@ -216,9 +211,9 @@ def hero_vars(ps):
 TAB_IN, TAB_LAG = library.TAB_IN, library.TAB_LAG  # when the top of a page begins to show, and how much later each layer below it
 TAB_TIME, TAB_BY = 340, 60  # how long a layer is on its way in, and from how far
 TAB_AWAY, TAB_AWAY_BY = 140, 44  # the same for the page that is left: at one speed, as it is gone before it could slow down
-HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'library': 893, 'search': 894}  # the logo's id begins like this; movies: also where there is one hero
+HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'search': 894}  # the logo's id begins like this; the Library tab says no title there; movies: also where there is one hero
 PICKS_HERO = {'movie': 'surprise', 'tv': 'surprisetv'}
-HERO_AT = {**{page: PAGE % page for page in ORDER}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
+HERO_AT = {**{page: PAGE % page for page in ORDER if page in HERO_IDS}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
 
 
 def tab_step(at, by, time, effect='slide', more='', at_rest='0,0'):
@@ -245,8 +240,8 @@ def tab_moves():
 		out.append('\t<include name="L_Tab_%s"><definition><include content="L_TabPasses">%s</include></definition></include>' % (page, ''.join(
 			param(k, v) for k, v in (('here', PAGE % page), ('before', some(ORDER[:n])), ('since', some(ORDER[n + 1:])), ('delay', '$PARAM[delay]')))))
 	# a section beside a list: up from below as the list's light goes down, or down from above
-	out.append('\t<include name="L_TabDrifts"><definition>%s%s%s%s%s</definition></include>' % (
-		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="200" delay="40" reversible="false">Visible</animation>',
+	out.append('\t<include name="L_TabDrifts"><param name="wait">40</param><param name="fade">200</param><param name="tween">linear</param><definition>%s%s%s%s%s</definition></include>' % (
+		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="$PARAM[fade]" delay="$PARAM[wait]" tween="$PARAM[tween]" easing="in" reversible="false">Visible</animation>',
 		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % 320))
 	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')
 	# From Movies to TV Shows on Surprise: as from page to page. What only shows with its tab has L_TabPicks_..., its row L_TabTurns_...: a hidden group's list
@@ -454,7 +449,7 @@ def build():
 	# to a film's or a show's page and back (tools/build_info_moves.py)
 	w('\t<onload>ClearProperty(lumen.info.opens,home)</onload>')
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
-	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + !%s' % (LITE, library.SHELVES)), name)  # of the Library tab's two looks with walls
+	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + %s' % (LITE, library.POSTERS)), name)  # of the Library tab's two views with walls
 	w('\t' + inc('L_HomeLeaves'))
 	bare = lambda name: '<include condition="%s">%s</include>' % (escape(styles.IS_TALL), name)  # a row that takes the hero's place (build_row_styles.py)
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
@@ -503,8 +498,8 @@ def build():
 		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')] + more))
 	w('\t\t\t' + hero_text('', [], ' condition="%s"' % LITE))
 	w('\t\t</control>')
-	for page in ORDER:
-		on = '!' + LITE + (' + ' + library.SHELVES if page == 'library' else '')  # the other two looks of the Library tab have none
+	for page in [p for p in ORDER if p in HERO_IDS]:
+		on = '!' + LITE
 		w('\t\t<control type="group">' + layer(page, 0))
 		if page == 'surprise':
 			w('\t\t\t<top>%d</top>' % LOWER)
@@ -555,8 +550,9 @@ def build():
 	w('\t\t\t<include>L_SurpriseBody</include>')
 	w('\t\t</control>')
 
-	w('\t\t<!-- Page: library (build_library_tab.py), in the look that the settings say -->')
+	w('\t\t<!-- Page: library (build_library_tab.py): the Overview, and its sections in the view that the settings say -->')
 	w('\t\t<control type="group">')
+	w('\t\t\t<include>L_LibraryOverview</include>')
 	for on, name in library.VIEWS:
 		w('\t\t\t<include condition="%s">%s</include>' % (escape(on), name))
 	w('\t\t</control>')
@@ -567,12 +563,11 @@ def build():
 	wide = ' | '.join(['$EXP[L_OnWideRow]'] + ['[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
 	                  for p in ps for r in p['rows'] if 'n' not in r])
 	posters = '$EXP[L_OnPosterRow]'
-	shelves = {name: ' | '.join('[%s + %s]' % (on_rows([r]), has_items(r['id'])) for r in LIBRARY_ROWS if r['include'] == name) for name in ('L_PosterRow', 'L_LibraryJobRow')}
-	posters, wide = '%s | %s' % (posters, shelves['L_PosterRow']), '%s | %s' % (wide, shelves['L_LibraryJobRow'])
-	every = [r for p in ps for r in p['rows'] if 'n' not in r] + LIBRARY_ROWS
-	for name, shown, sort in (('L_GlidePosters', posters, ('L_PosterRow',)), ('L_GlideWide', wide, ('L_LandscapeRow', 'L_LibraryJobRow'))):
-		turned = around(*[r['id'] for r in every if r['include'] in sort])
-		turned = dict(turned, set={'L_GlidePosters': '1102', 'L_GlideWide': '1101'}[name], next='$EXP[L_Rows_next] | ' + turned['next'], prev='$EXP[L_Rows_prev] | ' + turned['prev'])
+	every = [r for p in ps for r in p['rows'] if 'n' not in r]
+	for name, shown, sort in (('L_GlidePosters', posters, ('L_PosterRow',)), ('L_GlideWide', wide, ('L_LandscapeRow',))):
+		others = [r['id'] for r in every if r['include'] in sort]  # posters: only in the rows of Movies and TV Shows
+		turned = around(*others) if others else {}
+		turned = dict(set={'L_GlidePosters': '1102', 'L_GlideWide': '1101'}[name], **{k: ' | '.join(filter(None, ('$EXP[L_Rows_%s]' % k, turned.get(k)))) for k in ('next', 'prev')})
 		w('\t\t<include content="%s">%s%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown), ''.join(
 			param(k, v) for k, v in turned.items())))
 	w('\t\t<include condition="%s">L_StyledRings</include>' % escape(styles.STYLED))
@@ -624,9 +619,12 @@ def image(left, top, width, height, texture, color='FFFFFFFF', extra='', border=
 
 
 def into(page, rows):
-	"""Click / Down on a top tab: into its page (Surprise: the selected Movies / TV Shows tab; Library: where the look it has begins)."""
+	"""Click / Down on a top tab: into its page (Surprise: the selected Movies / TV Shows tab; Library: where what it shows begins; OK there leads from a
+	section back to the Overview first)."""
 	if page == 'library':
-		return ''.join('<onclick condition="%s">SetFocus(%d)</onclick>' % (escape(on), id) for id, on in library.INTO) + ''.join(
+		back = '%s + !%s' % (library.HAS_OVER, library.OVER)
+		return '<onclick condition="%s">ClearProperty(lumen.lib.in,home)</onclick>' % escape(back) + ''.join(
+			'<onclick condition="%s">SetFocus(%d)</onclick>' % (escape('%s + ![%s]' % (on, back)), id) for id, on in library.INTO) + ''.join(
 			'<ondown condition="%s">%d</ondown>' % (escape(on), id) for id, on in library.INTO)
 	if page != 'surprise':
 		return '<onclick>SetFocus(%d)</onclick><ondown>%d</ondown>' % (rows, rows)
@@ -815,6 +813,8 @@ def top_bar(moves):
 				live += ('<onfocus condition="%s + [String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]]">'
 				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (on, media, media))
 		n, first = ORDER.index(page), ''
+		if page == 'library':  # from another page: to the Overview
+			first = '<onfocus condition="!%s">ClearProperty(lumen.lib.in,home)</onfocus>' % (PAGE % page)
 		if page == 'surprise':  # before lumen.page is this one
 			first = ''.join('<onfocus condition="%s">SetProperty(lumen.rnd.way,%s,home)</onfocus>' % (' | '.join(PAGE % p for p in there), way)
 			                for way, there in (('right', ORDER[:n]), ('left', ORDER[n + 1:])))

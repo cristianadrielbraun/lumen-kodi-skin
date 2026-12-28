@@ -232,7 +232,7 @@ PAINTS = (('#33475C', '#C98F6B', '#1D2A38'), ('#5B3A44', '#D9B38C', '#2E1D25'), 
 
 
 def looks(corner, w, h):
-	"""{name: picture}: the three looks of Home's Library tab, for the page that chooses one (build_settings.py library_views), drawn over the real ones
+	"""{name: picture}: the four views of Home's Library tab, for the page that chooses one (build_settings.py library_views), drawn over the real ones
 	(1920 x 1080, build_library_tab.py). Words are bars, as they would be too small to read, in any language. corner: a radius as the user's Corners have it."""
 	def poster(n, x, y, light=False):
 		sky, thing, ground = PAINTS[n % len(PAINTS)]
@@ -245,17 +245,29 @@ def looks(corner, w, h):
 	pill = lambda x, y, w_, f, h_=64: r(x, y, w_, h_, corner(h_ / 2), f)
 	top = pill(686, 30, 634, G4, 84) + pill(770, 40, 64, G1) + ''.join(c(x, 72, 11, '#8A8A92') for x in (728, 802, 878)) + bar(954, 63, 100) + bar(1136, 63, 140) + bar(1670, 63, 108) + c(1848, 72, 15, '#8A8A92')
 	wall = lambda x, y, across, step, down=3: ''.join(poster(n * 11 + k, x + k * step, y + n * 372) for n in range(down) for k in range(across))
+	pills = lambda *some: ''.join(pill(x, 144, w_, G2) + bar(x + 36, 167, w_ - 72) for x, w_ in some)
+	tabs_ = pill(40, 140, 500, G4, 72) + pill(44, 144, 246, L) + bar(98, 167, 138, f=BG) + bar(346, 167, 138) + pills((1268, 242), (1522, 144), (1678, 186))
+	menu = (bar(64, 163, 190, 22, '#D0D0D4') + pill(40, 236, 372, L, 80) + ''.join(r(70, y + 26, 28, 28, 7, f) + bar(120, y + 31, w_, f=f) + bar(340, y + 31, 40, f=f)
+		for y, w_, f in ((236, 130, BG), (324, 150, '#8A8A92'), (412, 176, '#8A8A92'), (500, 160, '#8A8A92'), (588, 140, '#8A8A92'))) + bar(472, 166, 130, 20, '#D0D0D4') + pills((1462, 242), (1720, 144)))
+	def lines(x, y, w_, year, what):
+		"""The titles one under the other, the second with the light on it."""
+		out = pill(x, y + 72, w_, L, 72)
+		for k in range(11):
+			f, at = BG if k == 1 else '#8A8A92', y + k * 72 + 27
+			out += bar(x + 30, at, 150 + k * 67 % 190, f=BG if k == 1 else '#D0D0D4') + ''.join(bar(x + left, at, wide, f=f) for left, wide in ((year, 56), (what, 60 + k % 3 * 24), (w_ - 180, 90)))
+		return out
+	def panel(x, y, w_):
+		"""What is known of that one: its picture, its name and its plot."""
+		h_ = w_ * 9 // 16
+		return ('<clipPath id="pic">%s</clipPath><g clip-path="url(#pic)">' % r(x, y, w_, h_, corner(28), '#fff') + r(x, y, w_, h_, 0, 'url(#sky)') + c(x + w_ * .7, y + h_ * .36, h_ * .19, '#C98F6B', 'opacity=".8"')
+		        + p('M%d %dL%d %d %d %d %d %d %d %dV%dH%dz' % (x, y + h_ * .8, x + w_ * .25, y + h_ * .45, x + w_ * .5, y + h_ * .7, x + w_ * .75, y + h_ * .5, x + w_, y + h_ * .75, y + h_, x), '#1D2A38') + '</g>'
+		        + bar(x, y + h_ + 36, w_ * .6, 30, '#E8E8EA') + bar(x, y + h_ + 92, w_ * .75) + ''.join(bar(x, y + h_ + 146 + k * 36, w_ * part, 14, '#5E5E66') for k, part in enumerate((.96, .9, .94, .5))))
 	drawn = {
-		'wall': pill(40, 140, 500, G4, 72) + pill(44, 144, 246, L) + bar(98, 167, 138, f=BG) + bar(346, 167, 138) + ''.join(pill(x, 144, w_, G2) + bar(x + 36, 167, w_ - 72) for x, w_ in ((1268, 242), (1522, 144), (1678, 186))) + wall(40, 302, 7, 262),
-		'shelves': p('M700 0H1920V600H700z', 'url(#sky)') + c(1500, 250, 120, '#C98F6B', 'opacity=".75"') + p('M620 520L960 300 1180 430 1400 270 1660 420 1920 290V640H620z', '#1D2A38') + r(690, 0, 1230, 650, 0, 'url(#left)') + r(0, 380, 1920, 270, 0, 'url(#down)')
-		           + bar(40, 200, 480, 74, '#E8E8EA') + bar(40, 338, 560) + ''.join(bar(40, y, w_, 14, '#5E5E66') for y, w_ in ((386, 880), (420, 830), (454, 640))) + bar(40, 532, 280, 20, '#D0D0D4') + ''.join(poster(k, 40 + k * 248, 590, k == 0) for k in range(8))
-		           + bar(40, 972, 220, 20, '#D0D0D4') + ''.join(poster(k + 3, 40 + k * 248, 1030) for k in range(8)),
-		'columns': bar(64, 163, 190, 22, '#D0D0D4') + pill(40, 236, 372, L, 80) + ''.join(r(70, y + 26, 28, 28, 7, f) + bar(120, y + 31, w_, f=f) + bar(340, y + 31, 40, f=f)
-		           for y, w_, f in ((236, 130, BG), (324, 150, '#8A8A92'), (412, 176, '#8A8A92'), (500, 160, '#8A8A92'), (588, 140, '#8A8A92'))) + bar(472, 166, 130, 20, '#D0D0D4')
-		           + ''.join(pill(x, 144, w_, G2) + bar(x + 36, 167, w_ - 72) for x, w_ in ((1462, 242), (1720, 144))) + wall(472, 236, 5, 278)}
-	fades_ = ('<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#26384C"/><stop offset="1" stop-color="#6E5A5C"/></linearGradient>'
-	          '<linearGradient id="left"><stop offset="0" stop-color="#0D0D10"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient>'
-	          '<linearGradient id="down" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10" stop-opacity="0"/><stop offset=".75" stop-color="#0D0D10"/></linearGradient></defs>')
+		'wall': tabs_ + wall(40, 302, 7, 262),
+		'columns': menu + wall(472, 236, 5, 278),
+		'details': tabs_ + lines(36, 246, 1080, 500, 660) + panel(1180, 246, 700),
+		'details_side': menu + lines(456, 236, 880, 370, 470) + panel(1396, 236, 480)}
+	fades_ = ('<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#26384C"/><stop offset="1" stop-color="#6E5A5C"/></linearGradient></defs>')
 	return {k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (
 		w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), (d + top).replace(BG, '#141418'))) for k, d in drawn.items()}
 

@@ -47,8 +47,9 @@ STRINGS = {
     'What the dice may pick for you.': 31060,
     'Show the Library tab': 31233, 'The page of the top bar with the movies and shows you have. Your files play from Lumen either way.': 31234, 'Folders and files': 31235, "Add folders, look for what is new in them, and say what the files are that Kodi couldn't identify.": 31236, 'to identify': 31228,
     'Look for new files': 31230, "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.": 31237, 'When Kodi starts': 31238, 'Every day': 31239, 'Every 6 hours': 31246,
-    'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'List': 31218,
-    "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads: as tabs, as rows or as a list. OK shows a picture of each to choose from. Kodi reloads the skin to change it.": 31217,
+    'Library': 31214, 'How the Library tab shows what you have.': 31215, 'Library view': 31216, 'Side menu': 31218, 'Details': 31273, 'Details, side menu': 31274, 'Show overview': 31275,
+    "The Library tab opens with an overview: what you were watching, what came last, and a tile for each section. OK on a tile opens its titles in the view you chose. Off: the tab opens with the titles.": 31276,
+    "How the Library tab in the top bar shows your titles, from Kodi's library and your downloads: the sections as tabs or in a menu at the side, and the titles as posters or as a list with details. OK shows a picture of each to choose from. Kodi reloads the skin to change it.": 31217,
     'The picture behind each page, the clock, and what the cards do when you reach them.': 31178,
     'Round, soft or square, for everything or for each part of the screen.': 31179,
     'Before you press Play: what Lumen looks for inside the files, and how far ahead.': 31062,
@@ -307,7 +308,7 @@ def label2(name, values, default, fmt):
 
 
 # Library view: {value of lumen_library_view: (name, what it is: a string's id)}; the first is the default. Its row opens a window with a picture of each
-VIEWS = {'wall': ('Tabs', 31269), 'shelves': ('Rows', 31270), 'columns': ('List', 31271)}
+VIEWS = {'wall': ('Tabs', 31269), 'columns': ('Side menu', 31271), 'details': ('Details', 31270), 'details_side': ('Details, side menu', 31272)}
 VIEWS_WINDOW = 1170
 
 # Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
@@ -402,8 +403,9 @@ TABS = [
   (820, 'cycle', 'Look for new files', "How often Lumen looks for new files in your folders by itself. It waits until nothing plays and you aren't using the remote. A drive's folders are looked at as soon as you connect it. Never: only when you ask for it, in Folders and files.",
      dict(name='lumen_library_scan', values=['never', 'start', '24', '6'], default='24',
           fmt=lambda v: loc({'never': 'Never', 'start': 'When Kodi starts', '24': 'Every day', '6': 'Every 6 hours'}[v]))),
-  (829, 'action', 'Library view', "How the Library tab in the top bar shows what you have, from Kodi's library and your downloads: as tabs, as rows or as a list. OK shows a picture of each to choose from. Kodi reloads the skin to change it.",
-     dict(onclick='ActivateWindow(%d)' % VIEWS_WINDOW, label2=label2('lumen_library_view', ['wall', 'shelves', 'columns'], 'wall', lambda v: loc(VIEWS[v][0])))),  # library_views()
+  (829, 'action', 'Library view', "How the Library tab in the top bar shows your titles, from Kodi's library and your downloads: the sections as tabs or in a menu at the side, and the titles as posters or as a list with details. OK shows a picture of each to choose from. Kodi reloads the skin to change it.",
+     dict(onclick='ActivateWindow(%d)' % VIEWS_WINDOW, label2=label2('lumen_library_view', list(VIEWS), 'wall', lambda v: loc(VIEWS[v][0])))),  # library_views()
+  (887, 'toggle', 'Show overview', "The Library tab opens with an overview: what you were watching, what came last, and a tile for each section. OK on a tile opens its titles in the view you chose. Off: the tab opens with the titles.", dict(name='lumen_no_overview', invert=True)),
  ]),
  ('appearance', 'Screen', 'The picture behind each page, the clock, and what the cards do when you reach them.', [
   (809, 'cycle', 'Home backdrop', 'The picture behind the title on the home page. Large: across the right of the screen. Small: on the right at about its own size, sharper. Card: the same, with rounded corners. Lite mode offers Small and Card only: its pictures are lower resolution and would look blurry larger. Kodi reloads the skin to change it.',
@@ -802,12 +804,12 @@ xml = '\n'.join(L)
 
 
 def library_views():
-    """Custom_1170_LumenLibraryView.xml: the looks of the Library tab side by side, each drawn small (setting_art.py looks), with its name and what it is. It
+    """Custom_1170_LumenLibraryView.xml: the views of the Library tab side by side, each drawn small (setting_art.py looks), with its name and what it is. It
     opens on the one in use; OK on another changes to it. Home reads which one when it loads (tools/build_library_tab.py), so Kodi loads the skin again,
     and the settings come back to the row this was opened from."""
-    w_, h, gap, pad, now = 528, 297, 28, 48, 'Skin.String(lumen_library_view)'
+    w_, h, gap, pad, now = 412, 232, 28, 48, 'Skin.String(lumen_library_view)'
     step, panel_h = w_ + gap, 640
-    panel_w = 3 * w_ + 2 * gap + 2 * pad
+    panel_w = len(VIEWS) * step - gap + 2 * pad
     pos = next(n for n, tab_ in enumerate(TABS) if any(row[0] == 829 for row in tab_[3]))
     chosen = lambda key: '[String.IsEqual(%s,%s)%s]' % (now, key, ' | String.IsEmpty(%s)' % now if key == next(iter(VIEWS)) else '')
     items = [E('item', E('label', loc(name)), E('label2', '$LOCALIZE[%d]' % about), E('icon', 'lumen/settings/view_%s.png' % key), E('property', key, name='key'),
@@ -821,13 +823,13 @@ def library_views():
     def card(on):
         words = 'lumen_text' if on else 'lumen_text_dim'
         return [image(10, 10, w_, h, '$INFO[ListItem.Icon]', None if on else 'B3FFFFFF'),
-                _label(12, 327, 300, 40, 'L_Header', words, '$INFO[ListItem.Label]'),
-                _label(300, 327, w_ + 6 - 300, 40, 'L_Meta', words, '$LOCALIZE[31120]', None, 'right', vis(used)),
-                control('textbox', *box(12, 376, w_ - 4, 140), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$INFO[ListItem.Label2]'))]
+                _label(12, h + 30, w_ - 4, 40, 'L_Header', words, '$INFO[ListItem.Label]'),
+                control('group', *box(w_ - 162, h - 42, 160, 40), vis(used), image(0, 0, 160, 40, 'lumen/chip9.png', 'E60B0B0F', '9'), _label(0, 0, 160, 40, 'L_SrcL2', 'FFFFFFFF', '$LOCALIZE[31120]', None, 'center')),
+                control('textbox', *box(12, h + 79, w_ - 4, 210), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$INFO[ListItem.Label2]'))]
     glide = [use_if(lite, 'L_GlideStep', at=' | '.join('Container(3).Position(%d)' % k for k in range(n, len(VIEWS))), by='%d,0' % step, time=time)
              for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(VIEWS))]
-    lst = control('list', *box(pad - 10, 106, 3 * step, 520), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
-                  E('itemlayout', *card(False), width=step, height=520), E('focusedlayout', *card(True), width=step, height=520), E('content', *items), id=3)
+    lst = control('list', *box(pad - 10, 106, len(VIEWS) * step, 530), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
+                  E('itemlayout', *card(False), width=step, height=530), E('focusedlayout', *card(True), width=step, height=530), E('content', *items), id=3)
     ring = image(pad - 10, 106, w_ + 20, h + 20, 'lumen/ring_landscape.png', None, '30', None, *glide)
     window = E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(VIEWS)],
              E('controls', E('include', 'L_Dim'), control('group', *box((1920 - panel_w) // 2, (1080 - panel_h) // 2, panel_w, panel_h), E('include', 'L_PanelIn'),

@@ -1,23 +1,27 @@
 """Generates skin.lumen/xml/Includes_LumenLibraryTab.xml: the body of Home's Library tab (the drive), which shows what you have, Kodi's
 library and Lumen's downloads together. Run: python3 tools/build_library_tab.py
 
-It has three looks, one of which Lumen settings > Home > Library > Library view chooses (skin string lumen_library_view). Home reads that when it
-loads (build_home.py; changing it reloads the skin), so only the chosen one is there:
-  wall      L_LibraryWall      tabs, and under them a wall of posters of the movies, one of the shows, one of the collections, or the downloads
-                               (L_DownloadsBody)
-  shelves   L_LibraryShelves   rows as Home's other pages have, under the focused title's picture and plot
-  columns   L_LibraryColumns   a list of sections on the left and the chosen one beside it
+It opens with the Overview (L_LibraryOverview; Lumen settings > Home > Library > Show overview): tiles with what is there, each of which leads to its
+section. The sections show in one of four views, which Library view in the same place chooses (skin string lumen_library_view): Home reads that when it
+loads (build_home.py; changing it reloads the skin), so only the chosen one is there. They have the sections as tabs or in a menu at the side, and the
+titles as posters or as lines with what is known of their files, beside which the title with the focus has its picture and its plot:
+  wall          L_LibraryWall         tabs, posters
+  columns       L_LibraryColumns      menu, posters
+  details       L_LibraryDetails      tabs, lines
+  details_side  L_LibraryDetailsSide  menu, lines
+The downloads are the same list in all of them (L_DownloadsBody under a tab).
 The walls have a Filter button, which opens a column of choices over them, and, sorted by title or by year, letters or decades at their right side:
 moving over them moves the wall (lumen/browse.py). The full-list page has both under its row when it shows what you have (L_ListTools).
-Each look has a Manage button, or its choices as buttons: look for new files, add a folder, and what Kodi couldn't identify (lumen/identify.py). With
+Each view has a Manage button, or its choices as buttons: look for new files, add a folder, and what Kodi couldn't identify (lumen/identify.py). With
 nothing in Kodi's library that is what the tab is for, so it is always there but when its setting says no.
 Cards and counts come from the add-on: plugin.video.lumen lumen/mine.py says how; what the downloads say while they run, from
 lumen/downloads.py publish_page.
 
-Ids: 1400 the tabs (1401 movies, 1402 shows, 1408 collections, 1403 downloads), 1404 the pills beside them (1405 the order, 1406 the filter, 1407
-Manage), 1411 to 1413 the walls, 1417 to 1419 their scroll bars; 1440 the list of sections, 1449 the disk, 1451 to 1456 what is beside it, 1461 to
-1466 their scroll bars; 1500 the page of rows, 1501 to 1508 the rows; 1490 to 1494 what Manage has, as buttons; 1600 the letters of the movies'
-wall and 1601 to 1627 each, 1800 the shows', 1900 the collections', 2100 what wasn't watched. The downloads' own: 1160 to 1169 (Includes_Lumen.xml).
+Ids: 1400 the tabs (1409 everything, 1401 movies, 1402 shows, 1408 collections, 1403 downloads), 1404 the pills beside them (1405 the order, 1406 the
+filter, 1407 Manage), 1411 to 1414 the lists of titles, 1416 to 1419 their scroll bars; 1440 the menu, 1449 the disk, 1451 to 1457 what is beside it, 1461
+to 1467 their scroll bars; 1490 to 1495 what Manage has, as buttons; 1500 the Overview, 1501 and 1502 its first tiles, 1511 to 1518 the others; 1600 the
+letters of the movies' list and 1601 to 1627 each, 1800 the shows', 1900 the collections', 2100 what wasn't watched, 2200 everything. The downloads' own:
+1160 to 1169 (Includes_Lumen.xml).
 None of them may be another control's of Home: Kodi would send the cursor to either (clashes()).
 """
 import itertools
@@ -27,12 +31,16 @@ import re
 from build_dialogs import E, LITE, Comment, box, control, image, include, label, nav, pill, pill_button, row_light, use, use_if, vis, write
 
 VIEW = 'String.IsEqual(Skin.String(lumen_library_view),%s)'
-SHELVES, COLUMNS = VIEW % 'shelves', VIEW % 'columns'
-WALL = '!%s + !%s' % (SHELVES, COLUMNS)
-VIEWS = ((WALL, 'L_LibraryWall'), (SHELVES, 'L_LibraryShelves'), (COLUMNS, 'L_LibraryColumns'))
+COLUMNS, DETAILS, DETAILS_SIDE = VIEW % 'columns', VIEW % 'details', VIEW % 'details_side'
+WALL = '!%s + !%s + !%s' % (COLUMNS, DETAILS, DETAILS_SIDE)
+VIEWS = ((WALL, 'L_LibraryWall'), (COLUMNS, 'L_LibraryColumns'), (DETAILS, 'L_LibraryDetails'), (DETAILS_SIDE, 'L_LibraryDetailsSide'))
+TABBED, SIDE = '!%s + !%s' % (COLUMNS, DETAILS_SIDE), '[%s | %s]' % (COLUMNS, DETAILS_SIDE)  # where the sections are
+POSTERS = '!%s + !%s' % (DETAILS, DETAILS_SIDE)
+OVER, HAS_OVER = '$EXP[L_LibraryOver]', '$EXP[L_LibraryHasOver]'  # the Overview shows; there is one (over_vars())
 AT = 'String.IsEqual(Window(Home).Property(lumen.lib.at),%s)'
 # where Down goes from Home's top bar: (id, when)
-INTO = (*[(id, '%s + %s' % (WALL, AT % at)) for id, at in ((1401, 'movies'), (1402, 'tv'), (1408, 'sets'), (1403, 'downloads'))], (1500, SHELVES), (1440, COLUMNS))
+INTO = ((1500, OVER), *[(id, '!%s + %s + %s' % (OVER, TABBED, AT % at)) for id, at in ((1409, 'all'), (1401, 'movies'), (1402, 'tv'), (1408, 'sets'), (1403, 'downloads'))],
+        (1440, '!%s + %s' % (OVER, SIDE)))
 TAB_OFF = 'Skin.HasSetting(lumen_no_library)'  # Lumen settings > Home > Library > Show the Library tab
 PROP = 'Window(Home).Property(%s)'
 HAS = '!String.IsEmpty(Window(Home).Property(%s))'
@@ -42,11 +50,11 @@ PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),library)'
 DL_ON = HAS % 'lumen.dl.enabled'
 QUEUE = 'String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)'
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (build_home.py)
-MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, NEW = (('$LOCALIZE[%d]' % n) for n in (31800, 31801, 31904, 31219, 31223, 31224))
+MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, ALL, RECENT, CONTINUE = (('$LOCALIZE[%d]' % n) for n in (31800, 31801, 31904, 31219, 31223, 31277, 31278, 31279))
 DOWNLOADING, DOWNLOADED, FREE_UP = '$LOCALIZE[31804]', '$LOCALIZE[31803]', '$LOCALIZE[31264]'
 DARK, DIM = 'FF141418', '99FFFFFF'
 RUN = '$VAR[L_Run]action=%s)'
-MOVIE_COUNT, SHOW_COUNT, SET_COUNT, GAP_COUNT = 'lumen.lib.movies', 'lumen.lib.shows', 'lumen.lib.sets', 'lumen.lib.gaps'
+ALL_COUNT, MOVIE_COUNT, SHOW_COUNT, SET_COUNT, GAP_COUNT = 'lumen.lib.all', 'lumen.lib.movies', 'lumen.lib.shows', 'lumen.lib.sets', 'lumen.lib.gaps'
 COLLECTIONS, FILTER, NOTHING_FITS, MISSING = (('$LOCALIZE[%d]' % n) for n in range(31240, 31244))
 UNKNOWN = 'lumen.lib.unknown'
 TO_IDENTIFY = '$INFO[%s] $LOCALIZE[31228]' % (PROP % UNKNOWN)
@@ -65,7 +73,7 @@ def fade_out(condition, time=180):
 
 
 def on(items):
-	return ' | '.join(('ControlGroup(%d).HasFocus()' if i == MANAGE_ROW else 'Control.HasFocus(%d)') % i for i in items)
+	return ' | '.join('Control.HasFocus(%d)' % i for i in items)
 
 
 def on_walls(ids, names):
@@ -93,9 +101,9 @@ def titles_path(name, id, wanted, path, wall=None):
 
 
 def wall_path(name, id, wall, wanted, **more):
-	media = {} if wall == 'both' else {'media': wall}
+	media = {} if wall == 'both' else {'wall': wall} if wall == 'all' else {'media': wall}
 	return titles_path(name, id, '%s + %s' % (PAGE, wanted), call(
-		'mine', **media, sort='$INFO[Skin.String(lumen_library_sort_%s)]' % wall, **more, v=REV) + '$INFO[%s]' % (PROP % ('lumen.lib.f.' + wall)), wall)
+		'mine', **media, sort='$INFO[Skin.String(lumen_library_sort_%s)]' % wall, **more, v=REV) + '$INFO[%s]$INFO[%s]' % (PROP % ('lumen.lib.f.' + wall), PROP % ('lumen.lib.o.' + wall)), wall)  # what comes last counts
 
 
 def sets_path(name, id, wanted, **more):
@@ -127,10 +135,10 @@ def side_by_side(n, chosen, *controls):
 	return control('group', vis(chosen[n]), use_if('!' + LITE, 'L_TabPasses', here=chosen[n], before=some(chosen[:n]), since=some(chosen[n + 1:])), *controls)
 
 
-def one_below_other(n, sections, *controls):
+def one_below_other(n, sections, *controls, **more):
 	"""The same for a list of sections: they move up and down, as the list's light does."""
 	some = lambda which: ' | '.join(which) or 'false'
-	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:])), *controls)
+	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:]), **more), *controls)
 
 
 def poster():
@@ -165,7 +173,7 @@ def wall(id, bar, path, x, y, across, pitch, name, *more):
 
 # --- Letters ----------------------------------------------------------------------------------------------------------
 
-LETTERS = {'movie': 1600, 'tv': 1800, 'sets': 1900, 'both': 2100, 'list': 1600}  # by wall; the full list's are on its own page
+LETTERS = {'movie': 1600, 'tv': 1800, 'sets': 1900, 'both': 2100, 'all': 2200, 'list': 1600}  # by wall; the full list's are on its own page
 SLOTS = 27  # as lumen/browse.py
 LETTER_HIGH = 25  # as a line of L_Small is: the letters as one text and as buttons are in the same place
 letter_of = lambda id: '!String.IsEmpty(Container(%d).ListItem.Property(jump))' % id
@@ -196,7 +204,7 @@ def letters_of(include_, id, name, **how):
 	return use(include_, base=str(LETTERS[name] // 100), wall=name, of=str(id), how='&'.join('%s=%s' % kv for kv in how.items()))
 
 
-def letters(id, name, x, y, w, h, across, shown, middle):
+def letters(id, name, x, y, w, h, across, shown, middle, lines=2):
 	"""A column of them, small, beside the wall. While the cursor isn't there they are one text, which costs next to nothing to draw; they are buttons once it
 	is, and the letter shows large over the wall."""
 	base, there = LETTERS[name], 'ControlGroup(%d).HasFocus()' % LETTERS[name]
@@ -205,7 +213,7 @@ def letters(id, name, x, y, w, h, across, shown, middle):
 	                control('label', *at, E('font', 'L_Small'), E('textcolor', '80FFFFFF'), E('align', 'center'), E('aligny', 'center'), E('wrapmultiline', 'true'),
 	                        E('label', '$INFO[%s]' % (PROP % ('lumen.jump.' + name))), vis('!' + there)),
 	                control('grouplist', *at, E('visible', there, allowhiddenfocus='true'), E('orientation', 'vertical'), E('align', 'center'), E('itemgap', 0), E('onleft', id),
-	                        E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop'), letters_of('L_LettersSmall', id, name, across=across, lines=2), id=base),
+	                        E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop'), letters_of('L_LettersSmall', id, name, across=across, lines=lines), id=base),
 	                control('group', *box(middle - 120, y + h // 2 - 150, 240, 240), vis(there), E('include', 'L_SwapIn'), image(0, 0, 240, 240, 'lumen/panel.png', 'E61C1C22', '32'),
 	                        image(0, 0, 240, 240, 'lumen/card_edge.png', 'lumen_edge', '32'), label(0, 0, 240, 240, 'L_Title', 'FFFFFFFF', '$INFO[%s]' % (PROP % 'lumen.jump.big'), None, 'center')))]
 
@@ -232,15 +240,18 @@ LIST_FILTER = 1406
 
 def filter_label(name, walls):
 	"""What the Filter button says: what the wall that shows is filtered by. walls: as order_label's."""
-	return variable(name, *[('✓  $INFO[%s]' % (PROP % ('lumen.lib.said.' + wall_)), '%s + %s' % (shown, HAS % ('lumen.lib.said.' + wall_))) for wall_, shown in walls], (FILTER, None))
+	return variable(name, *[('✓ $INFO[%s]' % (PROP % ('lumen.lib.said.' + wall_)), '%s + %s' % (shown, HAS % ('lumen.lib.said.' + wall_))) for wall_, shown in walls], (FILTER, None))
 
 
 def filter_clicks(walls):
 	return [E('onclick', RUN % ('mine_filter&wall=' + wall_), condition=shown) for wall_, shown in walls]
 
 
-def pill_wide(button, most):
-	"""A button of a text that can be long: no wider than this."""
+def pill_wide(button, most, beside=None):
+	"""A button of a text that can be long: no wider than this. beside: how much is left free at its text's sides."""
+	if beside:
+		at = next(n for n, c in enumerate(button.children) if getattr(c, 'tag', '') == 'textoffsetx')
+		button.children[at] = E('textoffsetx', beside)
 	next(c for c in button.children if getattr(c, 'tag', '') == 'width').attrs['max'] = str(most)
 	return button
 
@@ -266,7 +277,8 @@ def nothing(id, y, x, text, when):
 def order_label(name, walls):
 	"""How the wall that shows is sorted. walls: (its name in the settings, the condition that it shows)."""
 	is_ = 'String.IsEqual(Skin.String(lumen_library_sort_%s),%s)'
-	return variable(name, *[('$LOCALIZE[%d]' % text, '%s + %s' % (shown, is_ % (wall_, sort))) for wall_, shown in walls for sort, text in (('title', 31221), ('year', 31222))],
+	return variable(name, *[('$LOCALIZE[31220]', '%s + %s' % (shown, HAS % ('lumen.lib.o.' + wall_))) for wall_, shown in walls if wall_ != 'both'],
+	                *[('$LOCALIZE[%d]' % text, '%s + %s' % (shown, is_ % (wall_, sort))) for wall_, shown in walls for sort, text in (('title', 31221), ('year', 31222))],
 	                ('$LOCALIZE[31220]', None))
 
 
@@ -276,7 +288,6 @@ def order_clicks(walls):
 
 # --- Folders and files ----------------------------------------------------------------------------------------------
 
-MANAGE_ROW = 1507
 MADE = HAS % 'lumen.lib.rev'  # the service has said what there is
 
 
@@ -295,28 +306,29 @@ def about(x, y, title, text, *more, w=1100):
 	        control('textbox', *box(x, y + (68 if title else 0), w, 120), E('font', 'L_Plot'), E('textcolor', 'B3FFFFFF'), E('label', text), *more)]
 
 
-# --- 1. Tabs and walls ----------------------------------------------------------------------------------------------
+# --- 1. Tabs ----------------------------------------------------------------------------------------------
 
-PLACE, BAR = 244, (40, 140)  # a tab's width; where their bar is
+PLACE, BAR = 216, (40, 140)  # a tab's width; where their bar is
 NO_MOVIES = HAS[1:] % MOVIE_COUNT
 # id, name of the page, name, needs, how many, where Down and OK go. Movies is there without any too, when there are no shows either: it says how they get here
-TABS = ((1401, 'movies', MOVIES, '[%s | %s]' % (HAS % MOVIE_COUNT, HAS[1:] % SHOW_COUNT), MOVIE_COUNT, [(1411, HAS % MOVIE_COUNT), (1492, NO_MOVIES)]),
+TABS = ((1409, 'all', ALL, HAS % ALL_COUNT, ALL_COUNT, [(1414, None)]),
+        (1401, 'movies', MOVIES, '[%s | %s]' % (HAS % MOVIE_COUNT, HAS[1:] % SHOW_COUNT), MOVIE_COUNT, [(1411, HAS % MOVIE_COUNT), (1492, NO_MOVIES)]),
         (1402, 'tv', SHOWS, HAS % SHOW_COUNT, SHOW_COUNT, [(1412, None)]), (1408, 'sets', COLLECTIONS, HAS % SET_COUNT, SET_COUNT, [(1413, None)]),
         (1403, 'downloads', DOWNLOADS, DL_ON, None, [(1160, None)]))
 WALL_Y = 282
-WALLS = (('movie', AT % 'movies'), ('tv', AT % 'tv'))  # the walls of titles, and when each shows
+WALLS = (('all', AT % 'all'), ('movie', AT % 'movies'), ('tv', AT % 'tv'))  # the walls of titles, and when each shows
 
 
 def wall_vars():
 	return [variable('L_LibraryManage', (TO_IDENTIFY, HAS % UNKNOWN), ('$LOCALIZE[31227]', None)),
-	        wall_path('L_LibraryMovies', 1411, 'movie', AT % 'movies'), wall_path('L_LibraryShows', 1412, 'tv', AT % 'tv'),
-	        sets_path('L_LibrarySets', 1413, AT % 'sets'), order_label('L_LibraryOrder', WALLS), filter_label('L_LibraryFilter', WALLS),
+	        *[path for more, how in (('', {}), ('Lines', PANEL.how())) for path in (
+	            wall_path('L_LibraryAll' + more, 1414, 'all', AT % 'all', **how), wall_path('L_LibraryMovies' + more, 1411, 'movie', AT % 'movies', **how),
+	            wall_path('L_LibraryShows' + more, 1412, 'tv', AT % 'tv', **how), sets_path('L_LibrarySets' + more, 1413, AT % 'sets', **how))], order_label('L_LibraryOrder', WALLS), filter_label('L_LibraryFilter', WALLS),
 	        variable('L_LibraryDone', ('$INFO[Window(Home).Property(lumen.dl.active_percent)]', HAS % 'lumen.dl.active_percent'), ('$INFO[Window(Home).Property(lumen.lib.done)]', None)),
 	        variable('L_LibraryDoneLight', ('FF93C5FD', HAS % 'lumen.dl.active_percent'), (DIM, None)),
 	        variable('L_LibraryDoneDark', ('FF1D4ED8', HAS % 'lumen.dl.active_percent'), ('99141418', None)),
-	        *[variable('L_Library' + name, ('$INFO[Container(1411).ListItem.%s]' % what, AT % 'movies'), ('$INFO[Container(1413).ListItem.%s]' % what, AT % 'sets'),
-	                   ('$INFO[Container(1412).ListItem.%s]' % what, None))
-	          for name, what in (('Name', 'Label'), ('Facts', 'Property(facts)'))]]
+	        *[variable('L_Library' + name, *[('$INFO[Container(%d).ListItem.%s]' % (id, what), AT % at) for id, at in ((1414, 'all'), (1411, 'movies'), (1413, 'sets'))],
+	                   ('$INFO[Container(1412).ListItem.%s]' % what, None)) for name, what in (('Name', 'Label'), ('Facts', 'Property(facts)'), *PANEL.says)]]
 
 
 def tabs():
@@ -336,9 +348,9 @@ def tabs():
 	for n, (id, at, name, _, count_of, down) in enumerate(TABS):
 		def words(name_colour, count_colour, away):
 			count = '$VAR[L_LibraryDone]' if at == 'downloads' else '$INFO[%s]' % (PROP % count_of)
-			return control('grouplist', *box(0, 0, PLACE, 64), E('orientation', 'horizontal'), E('align', 'center'), E('itemgap', 12), *fade_out(away),
+			return control('grouplist', *box(0, 0, PLACE, 64), E('orientation', 'horizontal'), E('align', 'center'), E('itemgap', 10), *fade_out(away),
 			               *[control('label', E('width', 'auto', max=str(most)), E('height', h), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', text))
-			                 for font, colour, text, most, h in (('L_Menu', name_colour, name, 170, 64), ('L_Meta', count_colour, count, 90, 66))])
+			                 for font, colour, text, most, h in (('L_Menu', name_colour, name, 160, 64), ('L_Meta', count_colour, count, 80, 66))])
 		colours = ('$VAR[L_LibraryDoneLight]', '$VAR[L_LibraryDoneDark]') if at == 'downloads' else (DIM, '99141418')
 		here = 'Control.HasFocus(%d)' % id
 		left = nav('onleft', *[(TABS[m][0], has[m]) for m in range(n - 1, -1, -1)], 'noop')
@@ -346,138 +358,130 @@ def tabs():
 		buttons.append(control('group', E('width', PLACE), E('height', 64), vis(has[n]),
 		                       control('button', *box(0, 0, PLACE, 64), E('label'), E('texturefocus'), E('texturenofocus'), vis(has[n]),
 		                               E('onfocus', 'SetProperty(lumen.lib.at,%s,home)' % at), E('onup', TAB), *nav('ondown', *down), *left, *right,
-		                               E('onback', 'SetFocus(%d)' % TAB), *[E('onclick', 'SetFocus(%d)' % to, condition=when) for to, when in down], id=id),
+		                               *OUT, *[E('onclick', 'SetFocus(%d)' % to, condition=when) for to, when in down], id=id),
 		                       words('E6FFFFFF', colours[0], here), words(DARK, colours[1], '!' + here)))
 	return out + [control('grouplist', *box(BAR[0] + 4, BAR[1] + 4, len(TABS) * PLACE, 64), E('orientation', 'horizontal'), E('itemgap', 0), *buttons, id=1400)]
 
 
-def library_wall():
-	titled = control('grouplist', *box(40, 236, 1824, 44), E('orientation', 'horizontal'), E('itemgap', 22), vis('[%s]' % on_walls((1411, 1412, 1413), ('movie', 'tv', 'sets'))),
+OUT = E('onback', RUN % 'mine_go&to=over', condition=HAS_OVER), E('onback', 'SetFocus(%d)' % TAB, condition='!' + HAS_OVER)  # from the sections
+
+
+def section(*controls):
+	"""A view: the Overview goes up as it comes from below, and the other way around. It is hardly seen at first: the tab that was open the last time
+	gives way to the one you go to then (not with a delay: Kodi moves nothing in what waits)."""
+	return one_below_other(1, [OVER, '!' + OVER], *controls, wait=0, fade=320, tween='cubic')
+
+
+class Panel:
+	"""The lines of titles, and beside them what is known of the one with the focus."""
+	says = tuple((name, 'Property(%s)' % what) for name, what in (('Art', 'fanart'), ('Brief', 'brief'), ('File', 'file'), ('Plot', 'lines')))
+	row = 72
+
+	def __init__(self, x, y, w, year, what, at, wide, most):
+		"""x, y, w: the lines; year, what: where those columns are in one; at, wide: the panel; most: lines of the plot."""
+		self.x, self.y, self.w, self.year, self.what, self.at, self.wide, self.most = x, y, w, year, what, at, wide, most
+
+	def how(self):
+		"""What the add-on has to know (lumen/mine.py _details)."""
+		return {'files': self.wide, 'most': self.most}
+
+	def drawn(self, var, shown):
+		"""var: how the variables begin that say it of the list that shows; shown: [(that list, when it does)]."""
+		shown = '[%s]' % ' | '.join('%s + Integer.IsGreater(Container(%d).NumItems,0)' % (when, id) for id, when in shown)  # a condition can't ask a variable
+		x, y, w, high = self.at, self.y, self.wide, self.wide * 9 // 16
+		of = lambda name: '$VAR[%s%s]' % (var, name)
+		picture = lambda texture, *more, **attrs: control('image', *box(x, y, w, high), *more, E('texture', texture, diffuse='lumen/mask_landscape.png', **attrs))
+		return control('group', vis(shown), E('include', 'L_SwapIn'), picture('lumen/white.png', colordiffuse='1FFFFFFF'),
+		               picture(of('Art'), use('L_FadeTime', time='200'), E('aspectratio', 'scale', scalediffuse='false'), background='true'),
+		               label(x, y + high + 22, w, 48, 'L_Search', 'FFFFFFFF', of('Name')), label(x, y + high + 74, w, 36, 'L_Meta', 'B3FFFFFF', of('Brief')),
+		               label(x, y + high + 112, w, 36, 'L_Meta', 'FFFFFFFF', of('File')),
+		               control('label', *box(x, y + high + 164, w, 36 * self.most), E('font', 'L_Plot'), E('textcolor', 'B3FFFFFF'), E('wrapmultiline', 'true'), E('label', of('Plot'))))
+
+
+PANEL, PANEL_SIDE = Panel(36, 246, 1080, 530, 650, 1180, 700, 6), Panel(456, 236, 880, 380, 480, 1396, 480, 9)
+
+
+def lines(id, bar, path, name, p, *more):
+	"""The titles of a section one under the other: the name, the year, the picture's quality or how many episodes there are, how big its files are, and whether it was watched."""
+	of, count = 'Control.HasFocus(%d)' % id, (1080 - p.y) // p.row
+	def row(lit):
+		text, dim, amber = (DARK, 'B3141418', 'FF8A4B00') if lit else ('FFE6E6E8', DIM, 'FFF59E0B')
+		at = lambda x, w, what, colour, *more: label(x, 0, w, p.row, 'L_Meta', colour, '$INFO[ListItem.%s]' % what, None, *more)
+		return [label(30, 0, p.year - 50, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
+		        at(p.what, p.w - 250 - p.what, 'Property(what)', dim, None, vis('!ListItem.Property(lacks)')), at(p.what, p.w - 250 - p.what, 'Property(what)', amber, None, vis('ListItem.Property(lacks)')),
+		        at(p.w - 240, 160, 'Property(size)', dim, 'right'), image(p.w - 62, 21, 30, 30, 'lumen/tick.png', text, None, 'ListItem.Property(watched)')]
+	return [control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
+	                E('onright', 'noop', condition='!' + letter_of(id)), E('pagecontrol', bar), use('L_RowClick', id=str(id)), use('L_Scroll', time='200'), E('preloaditems', 1),
+	                E('itemlayout', *row(False), width=p.w, height=p.row),
+	                E('focusedlayout', pill(0, 0, p.w, p.row, 'lumen_focus', of), pill(0, 0, p.w, p.row, '26FFFFFF', '!' + of), control('group', vis(of), *row(True)),
+	                  control('group', vis('!' + of), *row(False)), width=p.w, height=p.row),
+	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id),
+	        use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(p.y), height=str(p.row * count)),
+	        *letters(id, name, p.x + p.w + 6, p.y, 44, p.row * count, 1, 'true', p.x + p.w // 2, count)]
+
+
+def library_wall(lined=False):
+	titled = control('grouplist', *box(40, 236, 1824, 44), E('orientation', 'horizontal'), E('itemgap', 22), vis('[%s]' % on_walls((1414, 1411, 1412, 1413), ('all', 'movie', 'tv', 'sets'))),
 	                 E('include', 'L_SwapIn'),
 	                 *[control('label', E('width', 'auto', max=str(most)), E('height', h), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', text))
 	                   for font, colour, text, most, h in (('L_Header', 'FFFFFFFF', '$VAR[L_LibraryName]', 800, 44), ('L_Meta', 'B3FFFFFF', '$VAR[L_LibraryFacts]', 1000, 48))])
-	some = '[%s + %s] | %s' % (AT % 'movies', HAS % MOVIE_COUNT, AT % 'tv')
-	left = BAR[0] + 8 + PLACE * len(TABS) + 8  # all of it is needed in Spanish: Recientes, a genre, 12 por identificar
-	pills = control('grouplist', *box(left, 144, 1864 - left, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 12), vis('!' + AT % 'downloads'), moves('L_TabFades'),
-	                E('onup', TAB), *nav('ondown', (1412, AT % 'tv'), (1413, AT % 'sets'), (1411, HAS % MOVIE_COUNT), 1492), *nav('onleft', (1402, AT % 'tv'), (1408, AT % 'sets'), 1401),
-	                E('onright', 'noop'),
-	                *[pill_wide(pill_button(id, '$VAR[%s]' % text, cond, *([moves('L_TabAppears')] if cond == some else []), *clicks, *[E('onback', 'SetFocus(%d)' % tab, condition=AT % at) for tab, at, *_ in TABS[:3]]), 300)
-	                  for id, text, cond, clicks in ((1405, 'L_LibraryOrder', some, order_clicks(WALLS)), (1406, 'L_LibraryFilter', some, filter_clicks(WALLS)),
-	                                                 (1407, 'L_LibraryManage', None, [E('onclick', RUN % 'mine_manage')]))], id=1404)
-	of_tab = lambda id, bar, path, tab, name: wall(id, bar, path, 20, WALL_Y, 7, 262, name, E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab))
-	return include('L_LibraryWall', comes(0, control('group', moves('L_HomeBarBack'), *tabs(), pills)), comes(1, control('group', moves('L_WallTitleBack'), titled)), comes(2,
+	some = '[%s | %s + %s | %s]' % (AT % 'all', AT % 'movies', HAS % MOVIE_COUNT, AT % 'tv')
+	left = BAR[0] + 8 + PLACE * len(TABS)  # all of it is needed in Spanish: Recientes, a genre, 12 por identificar
+	pills = control('grouplist', *box(left, 144, 1864 - left, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 8), vis('!' + AT % 'downloads'), moves('L_TabFades'),
+	                E('onup', TAB), *nav('ondown', (1414, AT % 'all'), (1412, AT % 'tv'), (1413, AT % 'sets'), (1411, HAS % MOVIE_COUNT), 1492),
+	                *nav('onleft', (1409, AT % 'all'), (1402, AT % 'tv'), (1408, AT % 'sets'), 1401), E('onright', 'noop'),
+	                *[pill_wide(pill_button(id, '$VAR[%s]' % text, cond, *([moves('L_TabAppears')] if cond == some else []), *clicks, *[E('onback', 'SetFocus(%d)' % tab, condition=AT % at) for tab, at, *_ in TABS[:4]]), most, 21)
+	                  for id, text, cond, clicks, most in ((1405, 'L_LibraryOrder', some, order_clicks(WALLS), 240), (1406, 'L_LibraryFilter', some, filter_clicks(WALLS), 278),
+	                                                       (1407, 'L_LibraryManage', None, [E('onclick', RUN % 'mine_manage')], 300))], id=1404)
+	def of_tab(id, bar, path, tab, name):
+		more = E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab)
+		return lines(id, bar, path + 'Lines', name, PANEL, *more) if lined else wall(id, bar, path, 20, WALL_Y, 7, 262, name, *more)
+	y = PANEL.y if lined else WALL_Y + 20
+	return include('L_LibraryDetails' if lined else 'L_LibraryWall', section(comes(0, control('group', moves('L_HomeBarBack'), *tabs(), pills)),
+	               None if lined else comes(1, control('group', moves('L_WallTitleBack'), titled)), comes(2,
 	               *[side_by_side(n, [AT % at for _, at, *_ in TABS], *inside) for n, inside in enumerate((
+	                 [*of_tab(1414, 1416, 'L_LibraryAll', 1409, 'all'), *nothings(1414, y, 40, 'all', 'true')],
 	                 [control('group', moves('L_WallsBack'), vis('%s + %s' % (NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
 	                          manage_pills(40, 510, 'SetFocus(1401)', E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'))),
-	                  *of_tab(1411, 1418, 'L_LibraryMovies', 1401, 'movie'), *nothings(1411, WALL_Y + 20, 40, 'movie', 'true')],
-	                 [*of_tab(1412, 1419, 'L_LibraryShows', 1402, 'tv'), *nothings(1412, WALL_Y + 20, 40, 'tv', 'true')],
+	                  *of_tab(1411, 1418, 'L_LibraryMovies', 1401, 'movie'), *nothings(1411, y, 40, 'movie', 'true')],
+	                 [*of_tab(1412, 1419, 'L_LibraryShows', 1402, 'tv'), *nothings(1412, y, 40, 'tv', 'true')],
 	                 of_tab(1413, 1417, 'L_LibrarySets', 1408, 'sets'),
-	                 [control('group', moves('L_WallsBack'), E('include', 'L_DownloadsBody'))]))]))
+	                 [control('group', moves('L_WallsBack'), E('include', 'L_DownloadsBody'))]))],
+	               PANEL.drawn('L_Library', [(id, AT % at) for id, at in ((1414, 'all'), (1411, 'movies'), (1412, 'tv'), (1413, 'sets'))]) if lined else None)))
 
 
-# --- 2. Rows --------------------------------------------------------------------------------------------------------
-
-ANY = '[%s | %s]' % (HAS % MOVIE_COUNT, HAS % SHOW_COUNT)
-ROWS = (  # id, what draws it, title, what it needs, its path
-	(1501, 'L_LibraryJobRow', DOWNLOADING, '%s + %s' % (DL_ON, HAS % 'lumen.lib.running'), 'L_LibraryRowRunning'),
-	(1502, 'L_PosterRow', NEW, ANY, 'L_LibraryRowNew'),
-	(1503, 'L_PosterRow', NOT_WATCHED, HAS % 'lumen.lib.unwatched', 'L_LibraryRowUnwatched'),
-	(1504, 'L_PosterRow', MOVIES, HAS % MOVIE_COUNT, 'L_LibraryRowMovies'),
-	(1505, 'L_PosterRow', SHOWS, HAS % SHOW_COUNT, 'L_LibraryRowShows'),
-	(1508, 'L_PosterRow', COLLECTIONS, HAS % SET_COUNT, 'L_LibraryRowSets'),
-	(1506, 'L_LibraryJobRow', DOWNLOADED, '%s + %s' % (DL_ON, HAS % 'lumen.lib.done'), 'L_LibraryRowDone'),
-	(MANAGE_ROW, 'L_LibraryManageRow', '$LOCALIZE[31235]', MADE, None))
-AT_ONCE = 3  # the rows that load with the page; the others once the focus is on it
-
-
-def shelf_vars():
-	out = [titles_path(path, id, PAGE, call('mine', **query, row='1', v=REV, title=title)) for id, path, query, title in (
-		(1502, 'L_LibraryRowNew', {'sort': 'added'}, 'New%20in%20Your%20Library'),
-		(1503, 'L_LibraryRowUnwatched', {'sort': 'added', 'only': 'unwatched'}, 'Not%20Watched%20in%20Your%20Library'),
-		(1504, 'L_LibraryRowMovies', {'media': 'movie', 'sort': 'title'}, 'Movies'), (1505, 'L_LibraryRowShows', {'media': 'tv', 'sort': 'title'}, 'TV%20Shows'))]
-	out.append(sets_path('L_LibraryRowSets', 1508, 'true', row='1'))
-	out += [jobs_path('L_LibraryRowRunning', 'true', 'active', row='1'), jobs_path('L_LibraryRowDone', 'true', 'done', row='1')]
-	name = '$INFO[ListItem.Label]  '
-	return out + [variable('L_LibraryJobCaption',
-	                       (name + '[COLOR FF93C5FD]$INFO[Window(Home).Property(lumen.dl.active_short)][/COLOR]', ACTIVE + ' + ' + HAS % 'lumen.dl.active_short'),
-	                       (name + '[COLOR FFF87171]$INFO[ListItem.Property(short)][/COLOR]', 'String.IsEqual(ListItem.Property(mark),failed)'),
-	                       (name + '[COLOR %s]$INFO[ListItem.Property(short)][/COLOR]' % DIM, None))]
-
-
-ACTIVE = 'String.IsEqual(ListItem.Property(id),Window(Home).Property(lumen.dl.active_id))'
-
-
-def job_row():
-	"""A row of downloads: wide cards, as an episode's; under a picture its name and how far it is. OK opens its menu."""
-	def card():
-		picture = lambda texture, **attrs: control('image', *box(20, 20, 400, 225), E('texture', texture, diffuse='lumen/mask_landscape.png', **attrs),
-		                                           E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None)
-		progress = lambda step, when: control('image', *box(40, 220, 360, 8), E('texture', 'lumen/prog/%s.png' % step), vis(when))
-		return [picture('lumen/white.png', colordiffuse='1FFFFFFF'), picture('$INFO[ListItem.Property(thumb)]', background='true'),
-		        image(350, 22, 68, 68, 'lumen/badge_check.png', None, None, 'ListItem.Property(watched)'),
-		        progress('$INFO[Window(Home).Property(lumen.dl.active_step)]', ACTIVE),
-		        progress('$INFO[ListItem.Property(step)]', '!%s + !String.IsEqual(ListItem.Property(mark),done) + !String.IsEqual(ListItem.Property(step),p0)' % ACTIVE),
-		        control('label', *box(22, 258, 396, 34), E('font', 'L_Card'), E('textcolor', 'FFFFFFFF'), E('label', '$VAR[L_LibraryJobCaption]'))]
-	badge = lambda: use('L_DlBadge')
-	of = '$PARAM[id]'
-	size = dict(id=of, w='400', h='225', mask='mask_landscape.png')
-	return include('L_LibraryJobRow', control('group', E('height', 550), moves('L_JobsBack'),
-		E('animation', 'Conditional', effect='fade', start='100', end='0', time='150', condition='$PARAM[passed]'), vis('$PARAM[shown]'),
-		control('label', *box(40, -10, 1200, 40), E('font', 'L_Header'), E('textcolor', 'E6FFFFFF'), E('label', '$PARAM[title]')),
-		control('list', *box(20, 40, 1900, 310), E('orientation', 'horizontal'), E('onback', '$PARAM[back]'), E('onup', '$PARAM[up]'), E('ondown', '$PARAM[down]'),
-		        E('onclick', RUN % 'dl_menu&whole=1&id=$INFO[Container($PARAM[id]).ListItem.Property(id)]'), use('L_Scroll', time='300'), E('preloaditems', 2),
-		        E('itemlayout', *card(), use('L_CardDim', **size), badge(), width=428, height=310),
-		        E('focusedlayout', control('group', use('L_CardGlide', zoom='104', center='220,132'), use('L_CardShadow', id=of, w='480', h='305', texture='shadow_landscape.png'),
-		                                   *card(), use('L_CardSettle', **size, dark='47000000'), badge()), width=428, height=310),
-		        E('content', '$PARAM[path]', target='videos', sortby='playlist'), id=of)),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
-
-
-def manage_row():
-	"""The last row: the folders, and the files to identify."""
-	return include('L_LibraryManageRow', control('group', E('height', 550), moves('L_JobsBack'), vis('$PARAM[shown]'), label(40, -10, 1200, 40, 'L_Header', 'E6FFFFFF', '$PARAM[title]'),
-		manage_pills(40, 60, '$PARAM[back]', E('onup', '$PARAM[up]'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), id='$PARAM[id]')),
-		params={'id': '0', 'title': '', 'path': '', 'shown': 'true', 'up': 'noop', 'down': 'noop', 'back': 'noop', 'passed': 'false'})
-
-
-def library_shelves(top, row_height, peek):
-	"""As a page of build_home.py, whose hero and rings know these rows too."""
-	rows = []
-	for n, (id, name, title, needs, path) in enumerate(ROWS):
-		shown = needs + ('' if n < AT_ONCE else ' + [ControlGroup(1500).HasFocus() | !%s]' % ANY)
-		rows.append(use(name, id=str(id), title=title, path='$VAR[%s]' % path if path else '', shown=shown, up=str(ROWS[n - 1][0] if n else TAB),
-		                down=str(ROWS[n + 1][0]) if n + 1 < len(ROWS) else 'noop', back='SetFocus(%d)' % TAB, passed=on([r[0] for r in ROWS[n + 1:]]) or 'false', **({'home': 'true'} if name == 'L_PosterRow' else {})))
-	return include('L_LibraryShelves', comes(2, control('grouplist', *box(0, top, 1920, row_height + peek), E('itemgap', -peek), use('L_Scroll', time='250'), E('orientation', 'vertical'), *rows, id=1500)),
-	               comes(1, control('group', vis('%s + !%s + String.IsEmpty(%s) + String.IsEmpty(%s)' % (MADE, ANY, PROP % 'lumen.lib.running', PROP % 'lumen.lib.done')), *about(40, 230, '$LOCALIZE[31231]', '$LOCALIZE[31232]'))),
-	               comes(1, control('group', vis('%s + ControlGroup(%d).HasFocus()' % (ANY, MANAGE_ROW)), E('include', 'L_SwapIn'), *about(40, 230, LIBRARY, '$LOCALIZE[31236]'))))
-
-
-# --- 3. A list of sections ------------------------------------------------------------------------------------------
+# --- 2. A menu of the sections ------------------------------------------------------------------------------------------
 
 IN = 'String.IsEqual(Container(1440).ListItem.Property(key),%s)'
+ANY = '[%s | %s]' % (HAS % MOVIE_COUNT, HAS % SHOW_COUNT)
 SECTIONS = (  # key, name, icon, needs, how many (a property), what is beside it
+	('all', ALL, 'drive', HAS % ALL_COUNT, ALL_COUNT, 1457),
 	('movies', MOVIES, 'film', HAS % MOVIE_COUNT, MOVIE_COUNT, 1451), ('tv', SHOWS, 'tv', HAS % SHOW_COUNT, SHOW_COUNT, 1452),
 	('unwatched', NOT_WATCHED, 'clock', ANY, 'lumen.lib.unwatched', 1453), ('sets', COLLECTIONS, 'stack', HAS % SET_COUNT, SET_COUNT, 1456),
 	('downloading', DOWNLOADING, 'arrow_down', '%s + %s' % (DL_ON, HAS % 'lumen.lib.running'), 'lumen.lib.running', 1454), ('downloaded', DOWNLOADED, 'download', DL_ON, 'lumen.lib.done', 1455),
 	('manage', '$LOCALIZE[31227]', 'folder', MADE, UNKNOWN, 1490))
 SIDE_W, SIDE_H, SIDE_ROW = 372, 80, 88
-OVER = 156  # the line over what is beside the list
+CAPTION = 156  # the line over what is beside the list
 
 
-SECTION_WALLS = (('movie', IN % 'movies'), ('tv', IN % 'tv'), ('both', IN % 'unwatched'))
+SECTION_WALLS = (('all', IN % 'all'), ('movie', IN % 'movies'), ('tv', IN % 'tv'), ('both', IN % 'unwatched'))
 FILTERED = '[%s]' % ' | '.join('[%s + %s]' % (when, HAS % ('lumen.lib.said.' + wall_)) for wall_, when in SECTION_WALLS)  # that button is wider then
 LINE = (500, 440, '!' + FILTERED), (380, 368, FILTERED)  # how wide the title's name and its facts can be, over the wall
 
 
 def column_vars():
-	return [wall_path('L_LibraryListMovies', 1451, 'movie', IN % 'movies'), wall_path('L_LibraryListShows', 1452, 'tv', IN % 'tv'),
-	        wall_path('L_LibraryListUnwatched', 1453, 'both', IN % 'unwatched', only='unwatched'), sets_path('L_LibraryListSets', 1456, IN % 'sets'),
+	lists = [(id, key) for key, *_, id in SECTIONS[:5]]
+	return [*[path for more, how in (('', {}), ('Lines', PANEL_SIDE.how())) for path in (
+	            wall_path('L_LibraryListAll' + more, 1457, 'all', IN % 'all', **how), wall_path('L_LibraryListMovies' + more, 1451, 'movie', IN % 'movies', **how),
+	            wall_path('L_LibraryListShows' + more, 1452, 'tv', IN % 'tv', **how), wall_path('L_LibraryListUnwatched' + more, 1453, 'both', IN % 'unwatched', only='unwatched', **how),
+	            sets_path('L_LibraryListSets' + more, 1456, IN % 'sets', **how))],
 	        jobs_path('L_LibraryListRunning', IN % 'downloading', 'active'), jobs_path('L_LibraryListDone', IN % 'downloaded', 'done'),
 	        order_label('L_LibraryListOrder', SECTION_WALLS), filter_label('L_LibraryListFilter', SECTION_WALLS),
-	        *[variable('L_LibraryList' + name, *[('$INFO[Container(%d).ListItem.%s]' % (id, what), IN % key) for key, *_, id in SECTIONS[:4]]) for name, what in (('Name', 'Label'), ('Facts', 'Property(brief)'))]]
+	        *[variable('L_LibraryList' + name, *[('$INFO[Container(%d).ListItem.%s]' % (id, what), IN % key) for id, key in lists])
+	          for name, what in (('Name', 'Label'), ('Facts', 'Property(brief)'), *PANEL.says)]]
 
 
-def library_columns():
+def library_columns(lined=False):
 	of = 'Control.HasFocus(1440)'
 
 	def row(lit):
@@ -490,7 +494,7 @@ def library_columns():
 	           E('property', '$INFO[%s]' % (PROP % count), name='count'), E('property', '$INFO[Window(Home).Property(lumen.dl.active_percent)]', name='live') if key == 'downloading' else None,
 	           vis(needs), id=n) for n, (key, name, icon, needs, count, beside) in enumerate(SECTIONS, 1)]
 	side = control('list', *box(40, 236, SIDE_W, SIDE_ROW * len(SECTIONS)), E('orientation', 'vertical'), E('onup', TAB), E('ondown', 'noop'), E('onleft', 'noop'),
-	               *[E('onright', beside, condition=IN % key) for key, *_, beside in SECTIONS], E('onback', 'SetFocus(%d)' % TAB), use('L_Scroll', time='200'),
+	               *[E('onright', beside, condition=IN % key) for key, *_, beside in SECTIONS], *OUT, use('L_Scroll', time='200'),
 	               E('itemlayout', *row(False), width=SIDE_W, height=SIDE_ROW),
 	               E('focusedlayout', pill(0, 0, SIDE_W, SIDE_H, 'lumen_focus', of), pill(0, 0, SIDE_W, SIDE_H, 'FF4A4A52', '!' + of), control('group', vis(of), *row(True)),
 	                 control('group', vis('!' + of), *row(False)), width=SIDE_W, height=SIDE_ROW),
@@ -501,17 +505,19 @@ def library_columns():
 	               E('focusedlayout', control('progress', *box(0, 8, 316, 8), bar('texturebg', '33FFFFFF'), bar('midtexture', 'FFFFFFFF'), E('info', 'ListItem.Property(full)'),
 	                                          vis('ListItem.Property(full)')), label(0, 26, 316, 32, 'L_Small', DIM, '$INFO[ListItem.Label]'), width=320, height=70),
 	               E('content', E('item', E('label', '$INFO[Window(Home).Property(lumen.dl.page.free)]'), E('onclick', 'noop'), E('property', '$INFO[Window(Home).Property(lumen.dl.page.full)]', name='full'), id=1)), id=1449)
-	walls = [(1451, 1461, 'L_LibraryListMovies', 'movies', 'movie'), (1452, 1462, 'L_LibraryListShows', 'tv', 'tv'), (1453, 1463, 'L_LibraryListUnwatched', 'unwatched', 'both'),
+	walls = [(1457, 1467, 'L_LibraryListAll', 'all', 'all'), (1451, 1461, 'L_LibraryListMovies', 'movies', 'movie'), (1452, 1462, 'L_LibraryListShows', 'tv', 'tv'), (1453, 1463, 'L_LibraryListUnwatched', 'unwatched', 'both'),
 	         (1456, 1466, 'L_LibraryListSets', 'sets', 'sets')]
 	keys = [IN % key for key, *_ in SECTIONS]
-	in_wall, a_wall = on_walls([w[0] for w in walls], [w[4] for w in walls]), '[%s]' % ' | '.join(IN % w[3] for w in walls[:3])
-	titled = [*[control('grouplist', *box(472, OVER, name + 22 + facts, 40), E('orientation', 'horizontal'), E('itemgap', 22), vis('[%s] + %s' % (in_wall, when)),
+	in_wall, a_wall = on_walls([w[0] for w in walls], [w[4] for w in walls]), '[%s]' % ' | '.join(IN % w[3] for w in walls[:4])
+	if lined:  # the title is beside the lines
+		in_wall = 'false'
+	titled = [*[control('grouplist', *box(472, CAPTION, name + 22 + facts, 40), E('orientation', 'horizontal'), E('itemgap', 22), vis('[%s] + %s' % (in_wall, when)),
 	                    *[control('label', E('width', 'auto', max=str(most)), E('height', h), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', text))
 	                      for font, colour, text, most, h in (('L_Header', 'FFFFFFFF', '$VAR[L_LibraryListName]', name, 40), ('L_Meta', 'B3FFFFFF', '$VAR[L_LibraryListFacts]', facts, 44))])
-	            for name, facts, when in LINE],
-	          control('group', vis('![%s]' % in_wall), *[one_below_other(n, keys, label(472, OVER, 1100, 40, 'L_Header', 'E6FFFFFF', name)) for n, (_, name, *_) in enumerate(SECTIONS)])]
+	            for name, facts, when in LINE if not lined],
+	          control('group', vis('![%s]' % in_wall), *[one_below_other(n, keys, label(472, CAPTION, 1100, 40, 'L_Header', 'E6FFFFFF', name)) for n, (_, name, *_) in enumerate(SECTIONS)])]
 	order = control('grouplist', *box(1032, 144, 832, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 16), vis(a_wall), moves('L_TabFades'), E('onup', TAB),
-	                *[E('ondown', id, condition=IN % key) for id, _, _, key, _ in walls[:3]], E('onleft', 1440), E('onright', 'noop'),
+	                *[E('ondown', id, condition=IN % key) for id, _, _, key, _ in walls[:4]], E('onleft', 1440), E('onright', 'noop'),
 	                pill_button(1405, '$VAR[L_LibraryListOrder]', a_wall, *order_clicks(SECTION_WALLS), E('onback', 1440)),
 	                pill_wide(pill_button(1406, '$VAR[L_LibraryListFilter]', a_wall, *filter_clicks(SECTION_WALLS), E('onback', 1440)), 340), id=1404)
 	jobs = [(1454, 1464, 'L_LibraryListRunning', 'downloading'), (1455, 1465, 'L_LibraryListDone', 'downloaded')]
@@ -524,7 +530,8 @@ def library_columns():
 	side = comes(1, control('group', moves('L_WallSideBack'), side, disk))
 	beside = {}
 	for id, bar_id, path, key, name in walls:
-		beside[key] = wall(id, bar_id, path, 452, 216, 5, 278, name, E('onup', 1405 if name != 'sets' else TAB), E('onleft', 1440), E('onback', 1440)) + (
+		ways = E('onup', 1405 if name != 'sets' else TAB), E('onleft', 1440), E('onback', 1440)
+		beside[key] = (lines(id, bar_id, path + 'Lines', name, PANEL_SIDE, *ways) if lined else wall(id, bar_id, path, 452, 216, 5, 278, name, *ways)) + (
 			nothings(id, 236, 472, name, 'true') if name != 'sets' else [])
 	for id, bar_id, path, key in jobs:
 		item = lambda: use('L_DlPageItem', text='status', wide='1130')
@@ -540,7 +547,136 @@ def library_columns():
 	beside['manage'] = [*[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],
 	                    manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), w=1400, free=False)]  # Free up space is over Downloaded there
 	out = [one_below_other(n, keys, *beside[key]) for n, (key, *_) in enumerate(SECTIONS)]
-	return include('L_LibraryColumns', top, side, comes(2, *out))
+	return include('L_LibraryDetailsSide' if lined else 'L_LibraryColumns', section(top, side, comes(2, *out, *([PANEL_SIDE.drawn('L_LibraryList', [(w[0], IN % w[3]) for w in walls])] if lined else []))))
+
+
+# --- 3. The Overview ------------------------------------------------------------------------------------------------
+
+GAP, FIRST_Y, FIRST_H, SLOTS_ = 24, 150, 430, 8
+CONTINUE_W = 900
+SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Recently added
+GO, TILE_N = HAS % 'lumen.over.go', PROP % 'lumen.over.n'
+# what OK does on each kind of tile
+DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'missing')}, 'space': 'space', 'manage': 'mine_manage'}
+KIND = lambda n, kind: 'String.IsEqual(%s,%s)' % (PROP % ('lumen.over.%s.kind' % n), kind)
+
+
+def tile_places(n):
+	"""[(x, y, w, h)] of n tiles: four in a row, as wide as the page together."""
+	top, bottom = FIRST_Y + FIRST_H + GAP, 1038
+	down = 1 if n <= 4 else 2
+	high = 260 if down == 1 else (bottom - top - GAP) // 2
+	out = []
+	for r in range(down):
+		some = min(4, n - 4 * r)
+		wide = (1840 - GAP * (some - 1)) / some
+		out += [(round(40 + k * (wide + GAP)), top + r * (high + GAP), round(wide), high) for k in range(some)]
+	return out
+
+
+def over_vars():
+	return [E('expression', '!Skin.HasSetting(lumen_no_overview) + ' + HAS % 'lumen.over.n', name='L_LibraryHasOver'),
+	        E('expression', '%s + %s' % (HAS_OVER, 'String.IsEmpty(%s)' % (PROP % 'lumen.lib.in')), name='L_LibraryOver'),
+	        titles_path('L_OverGo', TOP_ONE, PAGE, call('mine_continue', v='$INFO[%s]' % (PROP % 'lumen.over.go')))]
+
+
+def tile_look(id, w, h):
+	"""What is under a tile, and the ring around it while it has the focus."""
+	on = 'Control.HasFocus(%s)' % id
+	more = lambda size: size.replace('PARAM[', 'PARAM[r') if isinstance(size, str) else size + 20  # tile()'s: another parameter
+	quick = lambda: [E('animation', kind, effect='fade', start=a, end=b, time='120', condition='!' + LITE) for kind, a, b in (('Visible', '0', '100'), ('Hidden', '100', '0'))]
+	return ([image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32'), image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32', on, *quick())],
+	        [image(-10, -10, more(w), more(h), 'lumen/ring_landscape_tile.png', None, '48', on, *quick())])
+
+
+def tile():
+	"""L_OverTile: the n-th of the tiles below, $PARAM[w] by [h]: its name, its number, a line, a bar, and posters or its sign at the right."""
+	of = lambda what: PROP % ('lumen.over.$PARAM[n].' + what)
+	says = lambda what: '$INFO[%s]' % of(what)
+	under, ring_ = tile_look('$PARAM[id]', '$PARAM[w]', '$PARAM[h]')
+	low = lambda up, h, *what: control('group', E('bottom', up), E('height', h), *what)  # from the tile's lower side
+	poster_ = lambda k: control('image', E('right', 20 + 46 * (k - 1)), *box(None, 0, 100, 150), E('aspectratio', 'scale', scalediffuse='false'),
+	                            E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png'), vis('!String.IsEmpty(%s)' % of('p%d' % k)))
+	sign = lambda kind, icon: control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), vis(KIND('$PARAM[n]', kind)))
+	bar = lambda kind, step: low(26, 8, control('image', *box(28, 0, '$PARAM[bw]', 8), E('texture', 'lumen/prog/%s.png' % step), vis(KIND('$PARAM[n]', kind))))
+	text = lambda colour, what, when: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, None, vis(when))
+	return include('L_OverTile', *under,
+	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), *[poster_(k) for k in (3, 2, 1)]),
+	               sign('downloading', 'arrow_down'), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
+	               label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name')),
+	               control('label', *box(28, '$PARAM[big]', 360, 84), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', says('big'))),
+	               low(20, 36, text('B3FFFFFF', says('line'), 'String.IsEmpty(%s)' % of('warn')), text('FFF59E0B', says('line'), '!String.IsEmpty(%s)' % of('warn'))),
+	               low(42, 36, text('FF93C5FD', '$INFO[%s]' % (PROP % 'lumen.dl.active_short'), KIND('$PARAM[n]', 'downloading')),
+	                   text('B3FFFFFF', '$INFO[%s]' % (PROP % 'lumen.dl.page.free'), KIND('$PARAM[n]', 'space'))),
+	               bar('downloading', '$INFO[%s]' % (PROP % 'lumen.dl.active_step')), bar('space', '$INFO[%s]' % (PROP % 'lumen.dl.page.step')), *ring_)
+
+
+def beside_which(places, x, y):
+	"""The number of the place that is nearest below or above a point."""
+	return min(range(len(places)), key=lambda k: abs(places[k][0] + places[k][2] / 2 - x))
+
+
+def overview():
+	"""Two tiles at the top, and below them one to eight, as the add-on says (lumen/overview.py). How wide they are goes by how many there are: so what is drawn is there for each case,
+	and the focus is on buttons that nobody sees. Kodi lets one that is hidden keep it: a section shows before it has it (overview.py go)."""
+	is_ = lambda n: 'String.IsEqual(%s,%d)' % (TILE_N, n)
+	any_ = lambda some: '[%s]' % ' | '.join(is_(n) for n in some)
+	places = {n: tile_places(n) for n in range(1, SLOTS_ + 1)}
+	def ways(kind, target, otherwise='noop'):
+		"""target(n): where a key leads with n tiles; None: nowhere."""
+		to = {}
+		for n in places:
+			id = target(n)
+			if id:
+				to.setdefault(id, []).append(n)
+		return nav(kind, *[(id, any_(some)) for id, some in to.items()], otherwise)
+	middle = lambda place: place[0] + place[2] / 2
+	below_top = lambda x: ways('ondown', lambda n: SLOT + beside_which(places[n][:4], x, 0))
+	def hidden(id, *more, when=None):
+		return control('button', *box(0, 0, 1, 1), E('label'), E('texturefocus'), E('texturenofocus'), E('visible', when, allowhiddenfocus='true') if when else None, *more, E('onback', 'SetFocus(%d)' % TAB), id=id)
+
+	# Continue: a list of one card, which opens as any other does
+	art = lambda texture, **attrs: control('image', *box(0, 0, CONTINUE_W, FIRST_H), E('texture', texture, diffuse='lumen/mask_tile.png', **attrs), E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None)
+	card = [art('lumen/white.png', colordiffuse='1FFFFFFF'), art('$INFO[ListItem.Property(fanart)]', background='true'), art('lumen/bill_left.png'), art('lumen/grad_bottom.png'),
+	        label(28, 22, 500, 40, 'L_Header', 'FFFFFFFF', CONTINUE),
+	        control('image', *box(28, 170, 440, 150), E('aspectratio', 'keep', align='left', aligny='bottom'), E('texture', '$INFO[ListItem.Property(clearlogo)]', background='true')),
+	        label(28, 250, 840, 80, 'L_Title', 'FFFFFFFF', '$INFO[ListItem.Property(name)]'), label(28, 338, 840, 36, 'L_Meta', 'FFFFFFFF', '$INFO[ListItem.Property(line)]'),
+	        control('image', *box(28, 390, 480, 8), E('texture', 'lumen/prog/$INFO[ListItem.Property(step)].png'), vis('ListItem.Property(step)'))]
+	on_go = 'Control.HasFocus(%d)' % TOP_ONE
+	go = control('list', *box(40, FIRST_Y, CONTINUE_W, FIRST_H), E('visible', GO, allowhiddenfocus='true'), E('onfocus', 'SetFocus(%d)' % NEW_ONE, condition='!' + GO), E('orientation', 'horizontal'), E('onup', TAB), E('onleft', 'noop'), E('onright', NEW_ONE),
+	             *below_top(40 + CONTINUE_W / 2 - 60), E('onback', 'SetFocus(%d)' % TAB), use('L_RowClick', id=str(TOP_ONE)), E('itemlayout', *card, width=CONTINUE_W, height=FIRST_H),
+	             E('focusedlayout', *card, width=CONTINUE_W, height=FIRST_H), E('content', '$VAR[L_OverGo]', target='videos', sortby='playlist'), id=TOP_ONE)
+	go_ring = control('group', *box(40, FIRST_Y, CONTINUE_W, FIRST_H), vis(GO), *tile_look(TOP_ONE, CONTINUE_W, FIRST_H)[1])
+
+	def recent(x, w, many, when):
+		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
+		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 600, 40, 'L_Header', 'E6FFFFFF', RECENT),
+		               *[control('image', *box(28 + k * 218, 84, 206, 309), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$INFO[%s]' % (PROP % ('lumen.over.new.%d' % (k + 1))), background='true', diffuse='lumen/mask_poster.png'))
+		                 for k in range(many)], *ring_)
+	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
+	             *[E('ondown', id.children[0], condition='%s + %s' % (when, id.attrs['condition'])) for when, x in ((GO, 1422), ('!' + GO, 960)) for id in below_top(x) if id.attrs.get('condition')],
+	             E('onclick', RUN % 'mine_go&to=recent'))
+
+	def slot(k):
+		"""The k-th button, from 0."""
+		there = [n for n in places if n > k]
+		first, last = k // 4 * 4, k // 4 * 4 + 3
+		up = ways('onup', lambda n: n in there and SLOT + beside_which(places[n][:4], middle(places[n][k]), 0)) if k > 3 else [
+			*[E('onup', TOP_ONE, condition='%s + %s' % (GO, is_(n))) for n in there if middle(places[n][k]) < 40 + CONTINUE_W + GAP / 2 + 10], E('onup', NEW_ONE)]
+		down = ways('ondown', lambda n: n > 4 and SLOT + 4 + beside_which(places[n][4:], middle(places[n][k]), 0)) if k < 4 else [E('ondown', 'noop')]
+		return hidden(SLOT + k, *up, *down, E('onleft', SLOT + k - 1 if k > first else 'noop'),
+		              *(ways('onright', lambda n: n > k + 1 and SLOT + k + 1) if k < last else [E('onright', 'noop')]),
+		              *[E('onclick', RUN % does, condition=KIND(k + 1, kind)) for kind, does in DOES.items()], when='Integer.IsGreater(%s,%d)' % (TILE_N, k))
+	drawn, seen = [], {}
+	for n in places:
+		for k, place in enumerate(places[n]):
+			seen.setdefault((k, place), []).append(n)
+	for (k, (x, y, w, h)), some in seen.items():
+		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42)))
+	body = one_below_other(0, [OVER, '!' + OVER], control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, 4, GO), recent(40, 1840, 8, '!' + GO), *drawn)
+	body.attrs['id'] = 1500
+	body.children.append(E('defaultcontrol', TOP_ONE))
+	return include('L_LibraryOverview', comes(1, body))
 
 
 def numbers(text):
@@ -549,7 +685,7 @@ def numbers(text):
 
 
 def clashes():
-	"""Ids that Home has already, among those of the three looks and their letters. Not the downloads' own: the look that has L_DownloadsBody has no others."""
+	"""Ids that Home has already, among those of the four views and their letters. Not the downloads' own: the views that have L_DownloadsBody have no others."""
 	folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 	files = {name: open(os.path.join(folder, name)).read() for name in ('Home.xml', 'Includes_Lumen.xml', 'Includes_LumenSlots.xml', 'Includes_LumenLibraryTab.xml')}
 	own = numbers(files.pop('Includes_LumenLibraryTab.xml')) | {base + n for wall, base in LETTERS.items() for n in range(SLOTS + 1)}
@@ -557,10 +693,10 @@ def clashes():
 
 
 def main():
-	from build_home import PEEK, ROW_HEIGHT, ROWS_TOP
-	write('Includes_LumenLibraryTab.xml', E('includes', Comment('The full-list page'), *list_tools(), Comment('1. Tabs and walls'), poster(), *wall_vars(), library_wall(), Comment('2. Rows'), *shelf_vars(), job_row(), manage_row(),
-	                                        library_shelves(ROWS_TOP, ROW_HEIGHT, PEEK), Comment('3. A list of sections'), *column_vars(), library_columns()),
-	      "Home's Library tab, in its three looks")
+	write('Includes_LumenLibraryTab.xml', E('includes', Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), tile(), overview(),
+	                                        Comment('The sections as tabs'), poster(), *wall_vars(), library_wall(), library_wall(True),
+	                                        Comment('The sections in a menu'), *column_vars(), library_columns(), library_columns(True)),
+	      "Home's Library tab: the Overview, and the four views of its sections")
 
 
 if __name__ == '__main__':

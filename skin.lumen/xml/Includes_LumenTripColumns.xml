@@ -122,6 +122,11 @@
 		<value>lumen/dl_$INFO[Container.ListItemPosition(14).Property(mark)].png</value>
 	</variable>
 	<variable name="L_TripLibraryListOrder">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.all))">$LOCALIZE[31220]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.movie))">$LOCALIZE[31220]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.tv))">$LOCALIZE[31220]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),all) + String.IsEqual(Skin.String(lumen_library_sort_all),title)">$LOCALIZE[31221]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),all) + String.IsEqual(Skin.String(lumen_library_sort_all),year)">$LOCALIZE[31222]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + String.IsEqual(Skin.String(lumen_library_sort_movie),title)">$LOCALIZE[31221]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + String.IsEqual(Skin.String(lumen_library_sort_movie),year)">$LOCALIZE[31222]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + String.IsEqual(Skin.String(lumen_library_sort_tv),title)">$LOCALIZE[31221]</value>
@@ -131,9 +136,10 @@
 		<value>$LOCALIZE[31220]</value>
 	</variable>
 	<variable name="L_TripLibraryListFilter">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))">✓  $INFO[Window(Home).Property(lumen.lib.said.movie)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))">✓  $INFO[Window(Home).Property(lumen.lib.said.tv)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))">✓  $INFO[Window(Home).Property(lumen.lib.said.both)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))">✓ $INFO[Window(Home).Property(lumen.lib.said.all)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))">✓ $INFO[Window(Home).Property(lumen.lib.said.movie)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))">✓ $INFO[Window(Home).Property(lumen.lib.said.tv)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))">✓ $INFO[Window(Home).Property(lumen.lib.said.both)]</value>
 		<value>$LOCALIZE[31241]</value>
 	</variable>
 	<include name="L_WallOut">
@@ -316,7 +322,7 @@
 					<orientation>horizontal</orientation>
 					<align>right</align>
 					<itemgap>16</itemgap>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					<control type="button">
 						<width min="140">auto</width>
 						<height>64</height>
@@ -330,7 +336,7 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_TripLibraryListOrder]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					</control>
 					<control type="button">
 						<width min="140" max="340">auto</width>
@@ -345,7 +351,7 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_TripLibraryListFilter]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -355,7 +361,7 @@
 					<height>40</height>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
-					<visible>![[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
+					<visible>![[String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
 						<width max="500">auto</width>
 						<height>40</height>
@@ -380,7 +386,7 @@
 					<height>40</height>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
-					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
+					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
 						<width max="380">auto</width>
 						<height>40</height>
@@ -418,9 +424,52 @@
 					<left>40</left>
 					<top>236</top>
 					<width>372</width>
-					<height>616</height>
+					<height>704</height>
 					<orientation>vertical</orientation>
 					<itemgap>0</itemgap>
+					<control type="group">
+						<width>372</width>
+						<height>88</height>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.all))</visible>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>372</width>
+							<height>80</height>
+							<texture border="32" colordiffuse="FF4A4A52">lumen/list_pill.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
+						</control>
+						<control type="image">
+							<left>28</left>
+							<top>24</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="E6FFFFFF">lumen/lib_drive.png</texture>
+						</control>
+						<control type="label">
+							<left>78</left>
+							<top>0</top>
+							<width>210</width>
+							<height>80</height>
+							<font>L_Menu</font>
+							<textcolor>E6FFFFFF</textcolor>
+							<selectedcolor>E6FFFFFF</selectedcolor>
+							<aligny>center</aligny>
+							<label>$LOCALIZE[31277]</label>
+						</control>
+						<control type="label">
+							<left>224</left>
+							<top>0</top>
+							<width>120</width>
+							<height>80</height>
+							<font>L_Meta</font>
+							<textcolor>99FFFFFF</textcolor>
+							<selectedcolor>99FFFFFF</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
+						</control>
+					</control>
 					<control type="group">
 						<width>372</width>
 						<height>88</height>
@@ -742,6 +791,19 @@
 					<effect type="fade" start="0" end="100" time="110" delay="190" />
 					<effect type="slide" start="40,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
+				<control type="label">
+					<left>1844</left>
+					<top>228</top>
+					<width>44</width>
+					<height>840</height>
+					<font>L_Small</font>
+					<textcolor>80FFFFFF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[Window(Home).Property(lumen.jump.all)]</label>
+					<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
+				</control>
 				<control type="label">
 					<left>1844</left>
 					<top>228</top>
@@ -1203,7 +1265,7 @@
 					<orientation>horizontal</orientation>
 					<align>right</align>
 					<itemgap>16</itemgap>
-					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					<control type="button">
 						<width min="140">auto</width>
 						<height>64</height>
@@ -1217,7 +1279,7 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_TripLibraryListOrder]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					</control>
 					<control type="button">
 						<width min="140" max="340">auto</width>
@@ -1232,7 +1294,7 @@
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 						<label>$VAR[L_TripLibraryListFilter]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.section),all) | String.IsEqual(Window(Home).Property(lumen.trip.section),movies) | String.IsEqual(Window(Home).Property(lumen.trip.section),tv) | String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)]</visible>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -1242,7 +1304,7 @@
 					<height>40</height>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
-					<visible>![[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
+					<visible>![[String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
 						<width max="500">auto</width>
 						<height>40</height>
@@ -1267,7 +1329,7 @@
 					<height>40</height>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
-					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
+					<visible>[[String.IsEqual(Window(Home).Property(lumen.trip.section),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))] | [String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.both))]]</visible>
 					<control type="label">
 						<width max="380">auto</width>
 						<height>40</height>
@@ -1305,9 +1367,52 @@
 					<left>40</left>
 					<top>236</top>
 					<width>372</width>
-					<height>616</height>
+					<height>704</height>
 					<orientation>vertical</orientation>
 					<itemgap>0</itemgap>
+					<control type="group">
+						<width>372</width>
+						<height>88</height>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.all))</visible>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>372</width>
+							<height>80</height>
+							<texture border="32" colordiffuse="FF4A4A52">lumen/list_pill.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
+						</control>
+						<control type="image">
+							<left>28</left>
+							<top>24</top>
+							<width>32</width>
+							<height>32</height>
+							<texture colordiffuse="E6FFFFFF">lumen/lib_drive.png</texture>
+						</control>
+						<control type="label">
+							<left>78</left>
+							<top>0</top>
+							<width>210</width>
+							<height>80</height>
+							<font>L_Menu</font>
+							<textcolor>E6FFFFFF</textcolor>
+							<selectedcolor>E6FFFFFF</selectedcolor>
+							<aligny>center</aligny>
+							<label>$LOCALIZE[31277]</label>
+						</control>
+						<control type="label">
+							<left>224</left>
+							<top>0</top>
+							<width>120</width>
+							<height>80</height>
+							<font>L_Meta</font>
+							<textcolor>99FFFFFF</textcolor>
+							<selectedcolor>99FFFFFF</selectedcolor>
+							<align>right</align>
+							<aligny>center</aligny>
+							<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
+						</control>
+					</control>
 					<control type="group">
 						<width>372</width>
 						<height>88</height>
@@ -1629,6 +1734,19 @@
 					<effect type="fade" start="0" end="100" time="110" delay="190" />
 					<effect type="slide" start="40,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
+				<control type="label">
+					<left>1844</left>
+					<top>228</top>
+					<width>44</width>
+					<height>840</height>
+					<font>L_Small</font>
+					<textcolor>80FFFFFF</textcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[Window(Home).Property(lumen.jump.all)]</label>
+					<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
+				</control>
 				<control type="label">
 					<left>1844</left>
 					<top>228</top>
@@ -4858,6 +4976,9 @@
 	</include>
 	<include name="L_WallLeaves">
 		<onunload condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.row,wall,home)</onunload>
+		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1457)">SetProperty(lumen.trip.at,$INFO[Container(1457).Position],home)</onunload>
+		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1457)">SetProperty(lumen.trip.col,$INFO[Container(1457).Column],home)</onunload>
+		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1457)">SetProperty(lumen.trip.line,$INFO[Container(1457).Row],home)</onunload>
 		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1451)">SetProperty(lumen.trip.at,$INFO[Container(1451).Position],home)</onunload>
 		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1451)">SetProperty(lumen.trip.col,$INFO[Container(1451).Column],home)</onunload>
 		<onunload condition="$EXP[L_TripWallLeaves] + Control.HasFocus(1451)">SetProperty(lumen.trip.line,$INFO[Container(1451).Row],home)</onunload>

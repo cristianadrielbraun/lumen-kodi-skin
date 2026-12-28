@@ -65,11 +65,10 @@ To uninstall cleanly:
 ## Your own files
 
 What you have in Kodi's library plays from your disk. On a film's, a show's or an episode's page, on the cards and in Up Next, Play plays your file, and **Search online** looks for sources as usual.
-- **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. Lumen settings > Home > Library hides it, and has three looks for it, in Library view:
-  - **Tabs:** walls of posters for movies, shows and collections, and the downloads.
-  - **Rows:** new, not watched, movies, shows, collections and downloads, one under the other, like Home's other pages.
-  - **List:** the sections on the left, and the one you choose beside them.
-- **Letters:** a wall in A to Z order has its letters at the right edge. Go right from the last poster of a line: moving over the letters moves the wall, and Left or OK goes to the title. In order of year they are decades. The full lists of your library have them too, under the row.
+- **Library tab:** the drive in Home's top bar opens everything you have, Kodi's library and Lumen's downloads together. Lumen settings > Home > Library hides it.
+  - **Overview:** the tab opens with tiles: what you can go on with, what came last, your movies, shows and collections, what you haven't watched, missing episodes, downloads, space and Manage. OK on one opens its section, and Back returns to the tiles. Only what you have something of has a tile. Show overview, in the same place, turns it off; the tab then opens with the sections.
+  - **Library view** is how the sections look. **Tabs:** the sections as tabs, the titles as posters. **Side menu:** the sections on the left. **Details:** tabs, and the titles in a list with their year, quality and size; the one you are on has its picture and plot beside it. **Details, side menu:** both.
+- **Letters:** a wall in A to Z order with 12 titles or more has its letters at the right edge. Go right from the last poster of a line: moving over the letters moves the wall, and Left or OK goes to the title. In order of year they are decades. The full lists of your library have them too, under the row.
 - **Filter:** only what you haven't watched, a genre, a decade, a rating on TMDb or a length, and any of them together. For shows, also those with missing episodes. The filter stays until Kodi closes.
 - **Collections:** the movies you have that belong together, when they are two or more. A collection opens with all its movies that have come out; yours have the drive.
 - **Missing episodes:** those of your shows that have aired and aren't in Kodi's library or among Lumen's downloads. They are in the Manage button and in a show's menu. Choose an episode to open its page, or download what is missing of a season. Shows whose files are numbered in another way than TMDb's are left out.

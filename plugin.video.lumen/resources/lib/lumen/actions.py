@@ -111,6 +111,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'dl_menu': lambda p: _m('downloads').item_menu(p),
 	'dl_group_menu': lambda p: _m('downloads').group_menu(p),
 	'mine_order': lambda p: _m('mine').order(p),  # Home's Library tab
+	'mine_go': lambda p: _m('overview').go(p),  # the Overview's tiles, and back to them
 	'mine_jump': lambda p: _m('browse').jump(p),
 	'mine_filter': lambda p: _m('browse').filter_(p),
 	'mine_missing': lambda p: _m('browse').missing(p),

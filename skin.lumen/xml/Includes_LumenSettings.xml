@@ -1303,6 +1303,12 @@
 					<onclick>ActivateWindow(1170)</onclick>
 					<label2>$VAR[LumenSetting829]</label2>
 				</control>
+				<control type="radiobutton" id="887">
+					<label>$LOCALIZE[31275]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_no_overview)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_overview)</onclick>
+				</control>
 			</control>
 	</include>
 	<include name="L_LumenRows_appearance">
@@ -2117,8 +2123,9 @@
 	</variable>
 	<variable name="LumenSetting829">
 		<value condition="[String.IsEqual(Skin.String(lumen_library_view),wall) | String.IsEmpty(Skin.String(lumen_library_view))]">$LOCALIZE[31733]</value>
-		<value condition="String.IsEqual(Skin.String(lumen_library_view),shelves)">$LOCALIZE[31901]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_library_view),columns)">$LOCALIZE[31218]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_view),details)">$LOCALIZE[31273]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_library_view),details_side)">$LOCALIZE[31274]</value>
 	</variable>
 	<variable name="LumenSetting809">
 		<value condition="Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_backdrop),card)">$LOCALIZE[31781]</value>
@@ -2390,6 +2397,7 @@
 		<value condition="Control.HasFocus(830)">$LOCALIZE[31236]</value>
 		<value condition="Control.HasFocus(820)">$LOCALIZE[31237]</value>
 		<value condition="Control.HasFocus(829)">$LOCALIZE[31217]</value>
+		<value condition="Control.HasFocus(887)">$LOCALIZE[31276]</value>
 		<value condition="Control.HasFocus(809)">$LOCALIZE[31779]</value>
 		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31919]</value>
