@@ -579,6 +579,7 @@ def sym_key(kind, size=96):
 # size inside it, when the skin wants a margin around it (the player's buttons: the icon sits inside a disc).
 ICON_FILES = {
 	# Home's top bar (36) and the gear menu's (rows 36, round buttons 44, its gear 52; menu_reload also marks calibration: 64)
+	'icon_heart.png': ('heart', 72, 64), 'icon_heart_on.png': ('heart_fill', 72, 64),  # the list picker
 	'icon_search.png': ('search', 72, 64), 'icon_drive.png': ('drive', 72, 64), 'icon_dice.png': ('dice', 72, 64),
 	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sliders', 'gear', 'reload', 'exit', 'restart',
 	                                         'moon', 'power',
@@ -988,6 +989,13 @@ def generate(shape):
 		edge.paste(ring(868, tall - 4, corner(16), 4, exact=True), (0, 0))
 		save(edge, 'settings/rows_ring_%d.png' % tall)
 	save(ring(248, 142, around(12, 10), 4, exact=True), 'ring_style.png')
+	# the list picker (build_list_picker.py): the ring round a list's card, and the large picture's mask and shade
+	from build_list_picker import CARD_H, CARD_W, HERO_H, SIDE_W
+	save(ring(CARD_W + 12, CARD_H + 12, around(16, 6), 4, exact=True), 'ring_list.png')
+	save(rounded(SIDE_W, HERO_H, 22), 'mask_hero.png')
+	shade = gradient(SIDE_W, HERO_H, False, [(0, 0), (0.25, 0), (1, 235)])
+	shade.putalpha(ImageChops.multiply(shade.getchannel('A'), rounded(SIDE_W, HERO_H, 22).getchannel('A')))
+	save(shade, 'shade_hero.png')
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
 		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and

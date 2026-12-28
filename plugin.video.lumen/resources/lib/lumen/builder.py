@@ -3,7 +3,6 @@ renamed and removed, and new ones are added. The window is the skin's script-lum
 
 What is changed is kept at once (config.save), but Home gets it as the window closes: all of it then, and the skin, which is loaded again when a style
 changed, only once. The titles of a row that is added are fetched meanwhile, one row after the other, by a thread that may go on after that."""
-import contextlib
 import queue
 import threading
 import time
@@ -12,7 +11,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, manager, refresh, rowstyles
+from lumen import config, manager, refresh, rowstyles, stage
 from lumen.lang import t
 
 XML = 'script-lumen-rows.xml'
@@ -20,7 +19,6 @@ XML = 'script-lumen-rows.xml'
 FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
-COMES = .3  # seconds: the panel's movement (L_PanelIn), and a little
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'hint': 'Up and Down move the row, OK leaves it there'}
@@ -28,18 +26,18 @@ BACK = xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU
 ABOUT = {key: text for key, _, text in rowstyles.STYLES}
 
 
-class Builder(xbmcgui.WindowXMLDialog):
+class Builder(stage.Stage):
+	mark = 'b.'
 	lock = threading.RLock()  # Kodi calls onFocus, onClick and onAction from this script's thread, and also while a dialog that one of them opened is there
 	page, at, moving, trying, started = 'movie', FIRST, None, False, False
-	hold, shown, turns, off = None, (None, []), {}, 0  # together(), move(), again(), scroll()
-	gone = False
-	changed, after = False, None  # after: what to do once this is closed
+	shown, off = (None, []), 0  # move(), scroll()
+	changed, after, waits = False, None, ()  # after: what to do once this is closed
 
 	def onInit(self):
 		if self.started:
 			return
-		self.started, self.said, self.choices, self.offers, self.turns = True, {}, [], [], {}
-		self.still = config.lite()  # nothing moves
+		self.started, self.choices, self.offers = True, [], []
+		self.begin()
 		opened = time.time()
 		with self.together():
 			for key, text in WORDS.items():
@@ -51,57 +49,9 @@ class Builder(xbmcgui.WindowXMLDialog):
 		self.draw()
 		self.select(FIRST)
 		if not self.still:
-			xbmc.sleep(max(1, int(1000 * (opened + COMES - time.time()))))
+			xbmc.sleep(max(1, int(1000 * (opened + stage.COMES - time.time()))))
 		self.say('ready', '1')
-		for _ in range(50):  # the rows can have the focus once they have been drawn
-			xbmc.sleep(20)
-			if self.gone:
-				return
-			self.setFocusId(FIRST)
-			if self.focused() == FIRST:
-				break
-
-	def focused(self):
-		try:
-			return self.getFocusId()
-		except RuntimeError:  # nothing has it
-			return 0
-
-	def close(self):
-		self.gone = True
-		super().close()
-
-	def say(self, key, value):
-		value = str(value)
-		if self.said.get(key, '') != value:
-			self.said[key] = value
-			if self.hold is None:
-				self.setProperty('b.' + key, value)
-			else:
-				self.hold[key] = value
-
-	@contextlib.contextmanager
-	def together(self):
-		"""What is said meanwhile goes to the window at the end, all in a moment: what moves has to be where it starts from as soon as the rest has changed."""
-		if self.hold is not None:
-			yield
-			return
-		self.hold = {}
-		try:
-			yield
-		finally:
-			now, self.hold = self.hold, None
-			for key, value in now.items():
-				self.setProperty('b.' + key, value)
-
-	def again(self, key):
-		"""The other of a and b: the movement with this name starts."""
-		self.turns[key] = 'b' if self.turns.get(key) == 'a' else 'a'
-		return self.turns[key]
-
-	def turn(self, key):
-		if not self.still:
-			self.say(key, self.again(key))
+		self.settle(FIRST)
 
 	@property
 	def list(self):
@@ -215,8 +165,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 		if config.local_only():
 			offers = mine
 		else:
-			offers = [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine + [
-				(t(name), 'MDBList', lambda n=n: manager.of_mdblist(self.page, self.list, n)) for n, (name, _, _) in enumerate(manager.SOURCES)]
+			offers = [(t('Choose from MDBList'), 'MDBList', None)] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine
 		if [o[:2] for o in offers] != [o[:2] for o in self.offers]:
 			grid = self.getControl(MORE)
 			grid.reset()
@@ -346,6 +295,8 @@ class Builder(xbmcgui.WindowXMLDialog):
 		if len(self.list) >= config.SLOTS:
 			return manager.notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
 		_, whose, row = self.offers[n]
+		if row is None:
+			return self.browse()
 		if whose == t('Your library'):
 			ok, self.after = manager.in_library(self.page)
 			if self.after:
@@ -361,6 +312,33 @@ class Builder(xbmcgui.WindowXMLDialog):
 		self.keep()
 		self.fetch.put(row['key'])
 		self.go(FIRST + len(self.list) - 1)
+
+	def browse(self):
+		"""MDBList's lists, in a window of their own, which stays open while several are added."""
+		from lumen import picker
+		before = {r['key'] for r in self.list}
+		self.waits = picker.run(self)
+		new = [n for n, r in enumerate(self.list) if r['key'] not in before]
+		self.draw()
+		if new:
+			self.go(FIRST + new[-1])
+		else:
+			self.offer()
+
+	def put(self, row):
+		"""From that window: a row goes to the end of the page. Whether there was room."""
+		if len(self.list) >= config.SLOTS:
+			manager.notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
+			return False
+		self.list.append(row)
+		self.keep()
+		self.fetch.put(row['key'])
+		return True
+
+	def take(self, key):
+		"""From that window: a row goes from the page."""
+		self.list[:] = [r for r in self.list if r['key'] != key]
+		self.keep()
 
 	def _fetch(self):
 		"""The titles of the rows that were added."""
@@ -381,7 +359,7 @@ def run():
 	except RuntimeError:  # the add-on is updated before the skin
 		return manager.notify(t('Update the Lumen skin first'))
 	window.doModal()
-	changed, after, fetcher = window.changed, window.after, window.fetcher
+	changed, after, fetcher, waits = window.changed, window.after, window.fetcher, window.waits
 	window.fetch.put(None)
 	del window
 	if changed:
@@ -394,3 +372,5 @@ def run():
 	if changed:
 		fetcher.join()
 		refresh.publish()
+	for thread in waits:  # Kodi ends a script only once its threads have
+		thread.join()

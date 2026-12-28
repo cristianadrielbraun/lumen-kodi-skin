@@ -33,25 +33,25 @@ def __getattr__(name):
 	return value
 
 
-def ask(url, headers=None, data=None, timeout=15):
-	"""(body, headers) of the answer to a GET, or a POST of data. Raises as urllib does: error.HTTPError when the server says
+def ask(url, headers=None, data=None, timeout=15, method=None):
+	"""(body, headers) of the answer to a GET, or a POST of data, or another method. Raises as urllib does: error.HTTPError when the server says
 	no, error.URLError when it can't be reached or takes longer than timeout."""
 	from http.client import HTTPException
 	from urllib.parse import urlsplit
-	parts = urlsplit(url)
+	parts, method = urlsplit(url), method or ('GET' if data is None else 'POST')
 	if _proxy(parts.scheme, parts.hostname):
-		return _urllib(url, headers, data, timeout)
+		return _urllib(url, headers, data, timeout, method)
 	server, path = (parts.scheme, parts.netloc), parts.path + ('?' + parts.query if parts.query else '')
 	headers = dict(headers or {}, **{'Accept-Encoding': 'gzip'})
 	while True:
-		connection = _take(server) if data is None else None  # a POST isn't sent twice: always on a new one
+		connection = _take(server) if method == 'GET' else None  # a POST isn't sent twice: always on a new one
 		kept = connection is not None
 		try:
 			if kept:
 				connection.sock.settimeout(timeout)
 			else:
 				connection = _connect(server, timeout)
-			connection.request('GET' if data is None else 'POST', path, body=data, headers=headers)
+			connection.request(method, path, body=data, headers=headers)
 			answer = connection.getresponse()
 			body = answer.read()
 		except (HTTPException, OSError) as e:
@@ -65,7 +65,7 @@ def ask(url, headers=None, data=None, timeout=15):
 			with _lock:
 				_free.setdefault(server, []).append((connection, time.monotonic()))
 		if answer.status in (301, 302, 303, 307, 308):
-			return _urllib(url, headers, data, timeout)
+			return _urllib(url, headers, data, timeout, method)
 		if answer.getheader('Content-Encoding') == 'gzip':
 			import zlib
 			body = zlib.decompress(body, 31)
@@ -116,10 +116,10 @@ def _proxy(scheme, host):
 	return scheme in request.getproxies() and not request.proxy_bypass(host)
 
 
-def _urllib(url, headers, data, timeout):
+def _urllib(url, headers, data, timeout, method):
 	request = _module('request')
 	headers = {k: v for k, v in (headers or {}).items() if k != 'Accept-Encoding'}
-	with request.urlopen(request.Request(url, data=data, headers=headers), timeout=timeout) as r:
+	with request.urlopen(request.Request(url, data=data, headers=headers, method=method), timeout=timeout) as r:
 		return r.read(), r.headers
 
 

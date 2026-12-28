@@ -12,13 +12,6 @@ NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they ar
               'tv': "Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is."}
 UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.",
            'tv': "Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number."}
-NONE_FOUND = {'movie': 'No movies lists found there', 'tv': 'No tv shows lists found there'}
-SOURCES = (
-	('Top lists on MDBList', '/lists/top', None),
-	('Search MDBList', '/lists/search', 'query'),
-	('My lists', '/lists/user', None),
-	('Liked lists', '/lists/liked', None),
-)
 
 dialog = xbmcgui.Dialog()
 
@@ -419,43 +412,3 @@ def _add_own(page, row):
 		_add(page, rows, row, first=not at)
 		rowstyles.sync(refresh.rows())  # the rows after it have other places, and the skin knows their styles by those
 	return at >= 0
-
-
-def of_mdblist(page, rows, source):
-	"""A row of an MDBList list, as they choose, from one of SOURCES; None when they don't. rows: the page's."""
-	label, path, query_param = SOURCES[source]
-	if query_param:
-		query = dialog.input(t('Search MDBList lists'))
-		if not query:
-			return
-		from urllib.parse import quote_plus
-		path += '?%s=%s' % (query_param, quote_plus(query))
-	f = refresh.fetcher()
-	if not f.mdblist_token:
-		notify(t('Sign in to MDBList first, in Lumen settings > Home'))
-		return
-	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
-	try:
-		result = f.mdblist(path)
-	except Exception as e:
-		result = []
-		refresh.log('list browse failed: %s' % e, xbmc.LOGWARNING)
-	finally:
-		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-	if isinstance(result, dict):
-		result = result.get('lists') or result.get('items') or []
-	wanted = 'movie' if page == 'movie' else 'show'
-	have = {r.get('list_id') for r in rows}
-	found = [l for l in result if l.get('mediatype') in (wanted, None) and l.get('id') not in have]
-	if not found:
-		notify(t(NONE_FOUND[page]))
-		return
-	labels = ['%s   [COLOR 99FFFFFF]%s[/COLOR]' % (l['name'], t('%s items · %s') % (l.get('items', '?'), l.get('user_name') or '')) for l in found]
-	pick = dialog.select(t(label), labels)
-	if pick < 0:
-		return
-	row = config.list_row(page, found[pick])
-	title = dialog.input(t('Row title'), row['title'])
-	if title:
-		row['title'] = title
-	return row

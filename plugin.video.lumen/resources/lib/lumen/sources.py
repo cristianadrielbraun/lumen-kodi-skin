@@ -108,9 +108,9 @@ def _int(value):
 		return None
 
 
-def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
+def mdblist_call(token, path, body=None, reserve=RESERVE_USER, method=None, heads=None):
 	"""GET (or POST with body) an MDBList API path, within the quota. Raises RateLimited instead of calling
-	when fewer than `reserve` calls would be left."""
+	when fewer than `reserve` calls would be left. heads: a dict that gets the answer's headers, in small letters."""
 	if not token:
 		raise NoAccount(lang.t('Sign in to MDBList in Lumen settings > Home to see this list.'))
 	state = rate_state()
@@ -119,15 +119,17 @@ def mdblist_call(token, path, body=None, reserve=RESERVE_USER):
 	try:
 		answer, h = net.ask(MDBLIST + path, {'Authorization': 'Bearer ' + token, 'User-Agent': UA, 'Accept': 'application/json',
 		                                     'Content-Type': 'application/json'},
-		                    data=json.dumps(body).encode() if body is not None else None, timeout=20)
+		                    data=json.dumps(body).encode() if body is not None else None, timeout=20, method=method)
+		if heads is not None:
+			heads.update((k.lower(), v) for k, v in h.items())
 		_save_rate(_int(h.get('x-ratelimit-remaining')), _int(h.get('x-ratelimit-limit')),
 		           _int(h.get('x-ratelimit-reset')) or _next_utc_midnight())
-		return json.loads(answer)
+		return json.loads(answer or b'null')
 	except net.error.HTTPError as e:
 		if e.code == 401 and renew:
 			fresh = renew(token)
 			if fresh and fresh != token:
-				return mdblist_call(fresh, path, body, reserve)
+				return mdblist_call(fresh, path, body, reserve, method, heads)
 		if e.code == 429:
 			reset = _int(e.headers.get('x-ratelimit-reset')) or _next_utc_midnight()
 			_save_rate(0, _int(e.headers.get('x-ratelimit-limit')), reset)
@@ -222,7 +224,8 @@ class Fetcher:
 	# ---- widgets -------------------------------------------------------
 
 	def mdblist_widget(self, list_id, media, limit=LIST_LIMIT):
-		rows = self.mdblist('/lists/%s/items?unified=true&limit=%d' % (list_id, limit + 1))  # one extra tells us there is more
+		only = '&mediatype=%s' % ('movie' if media == 'movie' else 'show') if str(list_id).startswith('official/') else ''  # these have both in one
+		rows = self.mdblist('/lists/%s/items?unified=true&limit=%d%s' % (list_id, limit + 1, only))  # one extra tells us there is more
 		self.more[list_id] = len(rows) > limit
 		rows = rows[:limit]
 		pairs = []

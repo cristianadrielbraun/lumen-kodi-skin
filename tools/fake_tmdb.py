@@ -342,8 +342,52 @@ def _epoch(when):
 	return calendar.timegm(time.strptime(when[:19], '%Y-%m-%dT%H:%M:%S'))
 
 
+LISTS, OFFICIAL = 137, ('popular', 'trending', 'most-watched', 'most-watched-week', 'moviemeter', 'justwatch-streaming-charts', 'anticipated')
+PEOPLE = 'marlowe', 'nadia.k', 'tapehead', 'a_rather_long_user_name', 'lena.v'
+liked = {}  # list: whether it was liked, in here
+
+
+def _list(n, posters):
+	"""A public list as api.mdblist.com/schema/ has it (ListSerializerModel): without the day it was changed."""
+	kind, count = ('movie', 'show', None)[n % 7 // 5 if n % 7 < 6 else 2], 20 + n * 37 % 480
+	name = ('Heists and Cons', 'Slow Burn Thrillers', 'Under 90 Minutes', 'Great Last Shots of the Seventies and Eighties', 'Space, Mostly')[n % 5]
+	found = {'id': 5000 + n, 'user_id': n % 5, 'user_name': PEOPLE[n % 5], 'user_avatar_url': None, 'name': '%s %d' % (name, n), 'slug': 'list-%d' % n,
+	         'description': '' if n % 4 == 3 else story(n, 40, 230), 'mediatype': kind, 'items': count, 'movies': count if kind == 'movie' else count // 2 if not kind else 0,
+	         'shows': count if kind == 'show' else count // 2 if not kind else 0, 'likes': 4000 - n * 29, 'private': False, 'dynamic': n < 100, 'liked': liked.get(5000 + n, n % 11 == 0)}
+	return dict(found, poster=[{'poster': _title(FIRST + n * 13 + i, 'movie')['poster_path']} for i in range(n % 6 and 5)]) if posters else found
+
+
+def _lists(p, query):
+	"""(answer, headers) for MDBList's lists to choose from, None for what else is asked."""
+	start, size, posters = int(query.get('offset') or 0), int(query.get('limit') or 100), 'poster' in (query.get('append_to_response') or '')
+	paged = lambda found: ([_list(n, posters and p[1] != 'search') for n in found[start:start + size]], {'X-Has-More': str(start + size < len(found)).lower(), 'X-Total-Items': str(len(found))})
+	if p[1:] == ['top']:
+		return paged(range(100))
+	if p[1:] == ['curated']:
+		return paged(range(100, LISTS))
+	if p[1:] == ['search']:
+		return paged([n for n in range(LISTS) if query['query'].lower() in _list(n, False)['name'].lower()])
+	if p[1:] == ['user']:
+		return [dict(_list(n, posters), user_name='Some Person') for n in (3, 8)], {}
+	if p[1:] == ['liked']:
+		mine = [n for n in range(LISTS) if _list(n, False)['liked']]
+		return {'lists': [dict(_list(n, posters), last_updated_at='2026-12-%02dT08:00:00Z' % (1 + n % 27)) for n in mine[start:start + size]],
+		        'pagination': {'page': 1, 'limit': size, 'offset': start, 'total': len(mine), 'has_more': start + size < len(mine)}}, {}
+	if p[1:] == ['official']:
+		return [{'id': i, 'user_name': 'MDBList', 'name': '%s %s' % (slug.replace('-', ' ').title(), 'Movies' if query.get('mediatype') == 'movie' else 'Shows'), 'slug': slug, 'mediatype': query.get('mediatype'),
+		         'description': 'What people watch and vote for right now.', 'updated': '2026-12-28T0%d:00:00Z' % (i + 1), 'items': 100, 'movies': 100, 'shows': 100} for i, slug in enumerate(OFFICIAL)], {}
+	if len(p) == 3 and p[1] == 'user':
+		return [_list(n, posters) for n in range(LISTS) if PEOPLE[n % 5] == p[2]], {}
+	if len(p) == 3 and p[2] == 'changes':
+		n = int(p[1])
+		return {'id': n, 'added_ids': [], 'removed_ids': [], 'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - (n * 7919 % 9000) * 900 - 60))}, {}
+	return None
+
+
 def mdblist(path, query):
 	p = path.strip('/').split('/')
+	if p[0] == 'lists' and len(p) == 4 and p[1] == 'official':
+		p = ['lists', str(OFFICIAL.index(p[2]) + 1), 'items']
 	if p[0] == 'lists' and len(p) == 3:
 		return [{'ids': {'tmdb': FIRST + (int(p[1]) * 211 + i) % 1600}} for i in range(min(int(query.get('limit') or 40), 180))]
 	if p[0] == 'tmdb' and len(p) == 3:
@@ -373,6 +417,9 @@ class _Handler(BaseHTTPRequestHandler):
 		query = dict(parse_qsl(url.query))
 		if 'None' in self.path:
 			self.server.failed.append('asked for ' + self.path)
+		lists = _lists(url.path[5:].strip('/').split('/'), query) if url.path.startswith('/mdb/lists/') else None
+		if lists:
+			return self.answer(200, json.dumps(lists[0]).encode(), 'application/json', lists[1])
 		found = tmdb(url.path[2:], query) if url.path.startswith('/3/') else mdblist(url.path[4:], query) if url.path.startswith('/mdb/') else None
 		if found is None and self.server.account and url.path.startswith('/mdb/'):
 			status, found = self.server.account.answer('GET', url.path[4:], query, None)
@@ -389,10 +436,24 @@ class _Handler(BaseHTTPRequestHandler):
 			status, found = self.server.account.answer('POST', url.path[4:], dict(parse_qsl(url.query)), json.loads(body))
 		self.answer(status, json.dumps(found).encode(), 'application/json')
 
-	def answer(self, status, body, kind):
+	def do_PUT(self, on=True):
+		self.server.asked.append('%s %s' % (self.command, self.path))
+		p = self.path.strip('/').split('/')
+		time.sleep(self.server.delay)
+		if p[-1] != 'like' or p[-2] == '5004':  # one that can't be liked
+			return self.answer(403, b'{}', 'application/json')
+		liked[int(p[-2])] = on
+		self.answer(200, b'{"liked": %s}' % (b'true' if on else b'false'), 'application/json')
+
+	def do_DELETE(self):
+		self.do_PUT(False)
+
+	def answer(self, status, body, kind, heads=()):
 		self.send_response(status)
 		self.send_header('Content-Type', kind)
 		self.send_header('Content-Length', str(len(body)))
+		for name in heads:
+			self.send_header(name, heads[name])
 		if kind == 'application/json':
 			self.send_header('x-ratelimit-limit', '1000')
 			self.send_header('x-ratelimit-remaining', '900')

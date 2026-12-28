@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.54.3" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.55.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.39.2"/>
+		<import addon="plugin.video.lumen" version="0.40.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.54.3: Manage rows opens with the same movement as the other dialogs, also on slower devices: first the panel, then the rows and the styles fade in. Under the styles there is only what the style is; the check mark says which one the row has.</news>
+		<news>0.55.0: Choose lists from MDBList in a window of their own: Manage rows &gt; Add a row &gt; Choose from MDBList. Look through the official, popular and curated lists, search by name, or open your own and the ones you like, as far down as they go. Each shows its posters, who made it, how many titles it has and when it was last updated; beside them, its description, likes and first titles, with buttons to add it to your page, see more by the same person, or like it.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

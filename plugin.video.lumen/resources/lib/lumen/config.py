@@ -311,7 +311,7 @@ def own_row(page, by, sort, title):
 def list_row(page, mdb_list):
 	"""Row spec for an MDBList list chosen in the manager."""
 	return {
-		'key': '%s_mdbl_%s' % (page, mdb_list['id']),
+		'key': '%s_mdbl_%s' % (page, str(mdb_list['id']).replace('/', '-')),  # MDBList's own are official/popular and the like; it names files
 		'source': 'mdblist',
 		'list_id': mdb_list['id'],
 		'media': page,

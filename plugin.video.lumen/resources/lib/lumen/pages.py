@@ -263,4 +263,4 @@ def full_list(profile, list_id, media):
 		items = f.mdblist_widget(list_id, media, FULL_LIMIT)
 		f.meta.save()  # the ~160 new titles' details are reused next time
 		return items
-	return show.cached(profile, lang.key('list_%s_%s' % (list_id, media), titled=True), 1800, fetch, 6 * 3600)
+	return show.cached(profile, lang.key('list_%s_%s' % (str(list_id).replace('/', '-'), media), titled=True), 1800, fetch, 6 * 3600)
