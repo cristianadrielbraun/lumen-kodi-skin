@@ -971,6 +971,20 @@ def generate(shape):
 	for name, look in setting_art.looks(corner, 528, 297).items():
 		look.putalpha(rounded(528, 297, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
+	# Manage rows (build_manage_rows.py): Home's rows drawn small, and what lies under the selected one, as tall as its style takes
+	from build_manage_rows import ROOM, SLOT
+	for name, look in setting_art.row_looks(corner).items():
+		if name.startswith('style_'):
+			look.putalpha(rounded(228, 122, 12).getchannel('A'))
+		save(look, 'settings/rows_%s.png' % name)
+	for tall in sorted(set(ROOM.values())):
+		plate = Image.new('RGBA', (868, SLOT), (255, 255, 255, 0))
+		plate.paste(rounded(868, tall - 4, 16), (0, 0))
+		save(plate, 'settings/rows_plate_%d.png' % tall)
+		edge = Image.new('RGBA', (868, SLOT), (255, 255, 255, 0))
+		edge.paste(ring(868, tall - 4, corner(16), 4, exact=True), (0, 0))
+		save(edge, 'settings/rows_ring_%d.png' % tall)
+	save(ring(248, 142, around(12, 10), 4, exact=True), 'ring_style.png')
 	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
 		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and

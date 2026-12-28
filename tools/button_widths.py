@@ -15,7 +15,7 @@ SAID = {
 	'lumen.show.next_label': ('Play', 'Reproducir'), 'lumen.show.dl_label': ('Season 1 downloaded', 'Temporada 1 descargada', 'Paused'),
 	'lumen.movie.dl_label': ('Paused', 'Queued', 'En cola'), 'lumen.ep.dl_label': ('Paused', 'Queued', 'En cola'),
 	'lumen.movie.versions': ('2 versions', '2 versiones'), 'lumen.ep.versions': ('2 versions', '2 versiones'), 'lumen.movie.extras': ('1 extra',),
-	'lumen.lib.unknown': ('1',), 'un.play': ('Play now', 'Reproducir ahora'), 'un.cancel': ('Cancel', 'Cancelar'),
+	'lumen.lib.unknown': ('1',), 'b.move': ('Move', 'Mover'), 'b.rename': ('Rename', 'Cambiar nombre'), 'b.remove': ('Remove', 'Quitar'), 'un.play': ('Play now', 'Reproducir ahora'), 'un.cancel': ('Cancel', 'Cancelar'),
 	**{'src.chip.300%d' % n: ('4K  1', 'SD  1', 'All  1') for n in range(1, 6)}}
 SEASON = ('Season 1', 'Specials', 'Temporada 1', 'Especiales')  # show.py
 BY_KODI = {'2': 'View: List', '3': 'Sort by: Date'}  # the first two buttons over the full lists (My*.xml)

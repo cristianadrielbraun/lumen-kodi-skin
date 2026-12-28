@@ -260,6 +260,76 @@ def looks(corner, w, h):
 		w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), (d + top).replace(BG, '#141418'))) for k, d in drawn.items()}
 
 
+# The rows of Home as Manage rows draws them (build_manage_rows.py), over the real ones (build_row_styles.py): {style: how tall its cards are}
+ROWS = {'poster': 330, 'wide': 286, 'unfold': 330, 'spine': 330, 'bill': 640, 'logo': 170, 'facts': 330, 'double': 436, 'num': 330}
+ROW_SCALE = .44
+ROW_W, ROW_H = 845, 282  # a row's picture: the screen's width and the tallest row, at that scale
+
+
+def row_looks(corner):
+	"""{name: picture} for Manage rows: ROW_<style>_<0, 1>, a whole row across the screen, in two sets of colours; STYLE_<style>, a piece of it, to choose
+	it by; and TOP_<page>, what is over the rows of Home. Words are bars, in any language. corner: a radius as the user's Corners have it."""
+	drawn = []
+
+	def cut(x, y, w, h, rad, inside):
+		drawn.append(0)
+		return '<clipPath id="k%d">%s</clipPath><g clip-path="url(#k%d)">%s</g>' % (len(drawn), r(x, y, w, h, corner(rad), '#fff'), len(drawn), inside)
+	bar = lambda x, y, w, h=18, f='#8A8A92', extra='': r(x, y, w, h, h / 2, f, extra)
+
+	def upright(n, x, y, w=220, h=330, rad=16, name=True):
+		sky, thing, ground = PAINTS[n % len(PAINTS)]
+		inside = (c(110 + (n % 3 - 1) * 34, 128, 50 + n % 2 * 12, thing), r(78, 70, 64, 200, 6, thing), p('M28 240l78-130 88 130z', thing))[n % 3]
+		return cut(x, y, w, h, rad, '<g transform="translate(%s %s) scale(%.4f %.4f)">' % (x, y, w / 220, h / 330) + r(0, 0, 220, 330, 0, sky) + inside + p('M0 230q60-50 120-16t100-14v130h-220z', ground)
+			+ (bar(30, 282, 110 + n * 37 % 50, 14, '#FFFFFF', 'opacity=".55"') if name else '') + '</g>')
+
+	def across(n, x, y, w, h, rad=16, over=''):
+		sky, thing, ground = PAINTS[n % len(PAINTS)]
+		return cut(x, y, w, h, rad, '<g transform="translate(%s %s) scale(%.4f %.4f)">' % (x, y, w / 587, h / 330) + r(0, 0, 587, 330, 0, sky) + p('M150 260l130-150 120 150z', thing, 'opacity=".5"')
+			+ p('M0 230q120-60 250-20t337-30v150h-587z', ground) + '</g>' + c(x + w * .72, y + h / 3, h * .14, thing) + over)
+	bright = lambda x, y, w, h=22: bar(x, y, w, h, '#F2F2F4')
+
+	def row(style, k):
+		n = lambda i: i * 5 + k * 4
+		if style == 'poster':
+			return ''.join(upright(n(i), 40 + i * 248, 0) for i in range(8))
+		if style == 'wide':
+			return ''.join(across(n(i), 40 + i * 428, 0, 400, 225, 16, bright(66 + i * 428, 178, 130)) + bar(42 + i * 428, 250, 210 + i * 53 % 90, 20) for i in range(5))
+		if style == 'unfold':
+			return across(n(0), 40, 0, 587, 330, 16, bright(76, 262, 230, 30)) + ''.join(upright(n(i + 1), 655 + i * 248, 0) for i in range(6))
+		if style == 'spine':
+			side = lambda i, x: upright(n(i), x, 0, 122, 330, 12, False) + cut(x, 0, 122, 330, 12, r(x, 0, 122, 330, 0, '#0D0D10', 'opacity=".45"')) + r(x + 52, 140 - i * 31 % 60, 18, 160 + i * 31 % 60, 9, '#C9C9CF')
+			return side(0, 40) + across(n(1), 178, 0, 587, 330, 16, bright(214, 262, 230, 30)) + ''.join(side(i + 2, 793 + i * 138) for i in range(9))
+		if style == 'bill':
+			return (across(n(0), 40, 0, 1560, 640, 22, r(40, 0, 1560, 640, 0, 'url(#left)') + bright(96, 300, 520, 84) + bar(96, 446, 460, 22, '#D0D0D4') + ''.join(bar(96, 496 + i * 38, w, 18) for i, w in enumerate((800, 760, 520))))
+				+ across(n(1), 1628, 0, 1560, 640, 22))
+		if style == 'logo':
+			return ''.join(cut(40 + i * 328, 0, 300, 170, 14, r(40 + i * 328, 0, 300, 170, 0, PAINTS[n(i) % len(PAINTS)][0]) + r(40 + i * 328 + (300 - w) / 2, 62, w, 46, 12, PAINTS[n(i) % len(PAINTS)][1]))
+				for i, w in enumerate((190, 150, 210, 170, 140, 200)))
+		if style == 'facts':
+			return ''.join(cut(40 + i * 618, 0, 590, 330, 16, r(40 + i * 618, 0, 590, 330, 0, '#33333A' if not i else '#26262C') + upright(n(i), 40 + i * 618, 0, 220, 330, 0)) + bright(284 + i * 618, 34, 190 + i * 40, 24)
+				+ bar(284 + i * 618, 82, 230, 16) + ''.join(bar(284 + i * 618, 140 + j * 32, w, 14, '#6E6E77') for j, w in enumerate((310, 290, 316, 280, 180))) for i in range(4))
+		if style == 'double':
+			return ''.join(upright(n(i) + j * 5, 40 + i * 160, j * 226, 140, 210, 10) for i in range(12) for j in range(2))
+		return ''.join('<text x="%d" y="318" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="330" text-anchor="middle" fill="%s" stroke="#8A8A92" stroke-width="%d">%d</text>' % (
+			130 + i * 410, '#F2F2F4' if not i else '#0D0D10', 0 if not i else 5, i + 1) + upright(n(i), 210 + i * 410, 0) for i in range(5))
+	fades_ = '<defs><linearGradient id="left"><stop offset="0" stop-color="#0D0D10" stop-opacity=".85"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient></defs>'
+	svg = lambda w, h, view, body: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (w, h, view, fades_, body))
+	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in ROWS for k in (0, 1)}
+	seen = {'poster': 800, 'wide': 920, 'unfold': 1100, 'spine': 1000, 'bill': 1640, 'logo': 700, 'facts': 860, 'double': 860, 'num': 840}  # how much of the row a choice shows
+	for style, w in seen.items():
+		h = w * 122 / 228
+		out['style_' + style] = svg(228, 122, '10 %.1f %d %.1f' % ((ROWS[style] - h) / 2, w, h), r(0, -1000, 4000, 3000, 0, '#0D0D10') + row(style, 0))
+	pill = lambda x, y, w, f, h=64: r(x, y, w, h, corner(h / 2), f)
+	top = lambda tv: (r(700, 0, 1240, 500, 0, '#26384C') + c(1560, 190, 90, '#C98F6B', 'opacity=".8"') + p('M620 470L960 260 1180 370 1400 240 1660 360 1930 260V520H620z', '#1D2A38') + r(690, 0, 1240, 520, 0, 'url(#side)') + r(0, 240, 1930, 280, 0, 'url(#down)')
+		+ pill(686, 30, 634, G4, 84) + (pill(1100, 40, 212, L) if tv else pill(918, 40, 172, L)) + bar(954, 63, 100, f='#8A8A92' if tv else '#141418') + bar(1136, 63, 140, f='#141418' if tv else '#8A8A92') + ''.join(c(x, 72, 11, '#8A8A92') for x in (728, 802, 878))
+		+ bright(40, 180, 480, 74) + bar(40, 306, 560) + ''.join(bar(40, 354 + i * 34, w, 14, '#5E5E66') for i, w in enumerate((880, 830, 640))))
+	more = ('<defs><linearGradient id="side"><stop offset="0" stop-color="#0D0D10"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient>'
+	        '<linearGradient id="down" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10" stop-opacity="0"/><stop offset=".8" stop-color="#0D0D10"/></linearGradient></defs>')
+	for tv, page in enumerate(('movie', 'tv')):
+		out['top_' + page] = svg(ROW_W, 210, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, 210 / ROW_SCALE), more + top(tv))
+	return out
+
+
 def scene(w, h):
 	"""A night by the sea. The moon's light on the water ends above where the words usually are."""
 	return render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 44 560 256" preserveAspectRatio="xMidYMid slice">' % (w, h)

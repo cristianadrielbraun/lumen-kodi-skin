@@ -1,4 +1,4 @@
-"""How each row of Home looks: chosen row by row in Manage rows (manager.py), kept with the row in rows.json as style.
+"""How each row of Home looks: chosen row by row in Manage rows (builder.py), kept with the row in rows.json as style.
 
 The skin has a drawing for each style (tools/build_row_styles.py) and reads which row has which as Home loads, from one skin string, SETTING:
 1102spine.1204bill, the row's place on Home (tools/build_home.py: 1101 on for movies, 1201 on for shows) and its style, only those that
@@ -43,18 +43,11 @@ def of(row):
 	return style if style in for_row(row) else default(row)
 
 
-def choose(row):
-	"""Ask for a row's style; True when it changed."""
-	import xbmcgui
-	keys, now = for_row(row), of(row)
-	about = {key: text for key, _, text in STYLES}
-	pick = xbmcgui.Dialog().select(t('Style'), [xbmcgui.ListItem(t(NAMES[key]), t(about[key])) for key in keys], preselect=keys.index(now), useDetails=True)
-	if pick < 0 or keys[pick] == now:
-		return False
+def put(row, style):
+	"""Give a row a style."""
 	row.pop('style', None)
-	if keys[pick] != default(row):
-		row['style'] = keys[pick]
-	return True
+	if style != default(row):
+		row['style'] = style
 
 
 def told(rows):
@@ -71,5 +64,10 @@ def sync(rows):
 		return
 	xbmc.executebuiltin('Skin.SetString(%s,%s)' % (SETTING, new) if new else 'Skin.Reset(%s)' % SETTING)
 	xbmc.sleep(200)  # let it land
-	config.come_back(config.place())
-	xbmc.executebuiltin('ReloadSkin()')
+	back = config.place()
+	config.come_back(back)
+	if back:  # Kodi stands still meanwhile: Lumen settings shows its loading sign first, and then loads the skin (tools/build_settings.py reload_sign)
+		xbmc.executebuiltin('SetProperty(lumen.reloads,1,home)')
+		xbmc.executebuiltin('SetFocus(9091)')
+	else:
+		xbmc.executebuiltin('ReloadSkin()')

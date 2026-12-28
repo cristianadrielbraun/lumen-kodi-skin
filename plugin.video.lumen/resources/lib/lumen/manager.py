@@ -6,15 +6,12 @@ from lumen import config, refresh, rowstyles
 from lumen.lang import t
 
 # Whole sentences per page (Spanish word order and gender differ between "películas" and "series").
-TITLES = {'movie': 'Movies rows', 'tv': 'TV Shows rows'}
 REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
-ALL_ADDED = {'movie': 'Every Lumen row is already on Movies', 'tv': 'Every Lumen row is already on TV Shows'}
 ALREADY = {'movie': 'That row is already on Movies', 'tv': 'That row is already on TV Shows'}
 NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.",
               'tv': "Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is."}
 UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.",
            'tv': "Kodi's library has shows, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number."}
-ADD_TO = {'movie': 'Add a list to Movies', 'tv': 'Add a list to TV Shows'}
 NONE_FOUND = {'movie': 'No movies lists found there', 'tv': 'No tv shows lists found there'}
 SOURCES = (
 	('Top lists on MDBList', '/lists/top', None),
@@ -330,84 +327,17 @@ def _make(keys, max_age=0):
 		refresh.log('rows not made: %s' % e, xbmc.LOGWARNING)
 
 
-_open = False  # Manage rows is: it tells the skin the rows' styles as it closes
-
-
 def manage():
-	global _open
-	_open = True
-	while True:
-		choice = dialog.select(t('Manage rows'), [t('Movies'), t('TV Shows')])
-		if choice < 0:
-			break
-		page_menu(config.PAGES[choice])
-	rowstyles.sync(refresh.rows())  # not at each change: the skin is loaded again
+	"""Lumen settings > Home > Rows > Manage rows."""
+	from lumen import builder
+	return builder.run()
 
 
-def _save(rows):
-	config.save(refresh.PROFILE, rows)
-	refresh.prune()
-	refresh.publish()
-
-
-def page_menu(page):
-	pos = 0
-	while True:
-		rows = refresh.rows()
-		lists = rows[page]  # the first is Continue Watching, always there
-		labels = ['%d.  %s   [COLOR FF808088]%s[/COLOR]' % (i + 1, t(r['title']), t(rowstyles.NAMES[rowstyles.of(r)])) for i, r in enumerate(lists)] + ['[B]+  %s[/B]' % t('Add a list')]
-		choice = dialog.select(t(TITLES[page]), labels, preselect=pos)
-		if choice < 0:
-			return
-		if choice == len(lists):
-			if len(lists) >= config.SLOTS:
-				notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
-			else:
-				had = {r['key'] for r in rows[page]}
-				add_list(page, rows)
-				pos = next((n for n, r in enumerate(refresh.rows()[page]) if r['key'] not in had), len(lists))
-			continue
-		pos = row_menu(page, rows, choice)
-
-
-def row_menu(page, rows, index):
-	"""Edit one row; returns the position to preselect afterwards."""
-	lists = rows[page]
-	row = lists[index]
-	choices = ['%s   [COLOR FF808088]%s[/COLOR]' % (t('Style'), t(rowstyles.NAMES[rowstyles.of(row)]))]
-	if row['source'] != 'continue':  # that one is always there, and first
-		choices += [t('Move up'), t('Move down'), t('Rename'), t('Remove')]
-	choice = dialog.select(t(row['title']), choices) - 1
-	if choice == -1:
-		if not rowstyles.choose(row):
-			return index
-	elif choice == 0 and index > 1:
-		lists[index - 1], lists[index] = lists[index], lists[index - 1]
-		index -= 1
-	elif choice == 1 and index < len(lists) - 1:
-		lists[index + 1], lists[index] = lists[index], lists[index + 1]
-		index += 1
-	elif choice == 2:
-		title = dialog.input(t('Row title'), t(row['title']))
-		if not title or title == t(row['title']):  # unchanged: keep the stored (English) title
-			return index
-		row['title'] = title
-	elif choice == 3:
-		if not dialog.yesno(t('Remove row'), t(REMOVE[page]) % t(row['title'])):
-			return index
-		lists.pop(index)
-		index -= 1
-	else:
-		return index
-	_save(rows)
-	return index
-
-
-def _in_library(page):
-	"""Whether Kodi's library has movies, or shows; when it hasn't, how they get there is said."""
+def in_library(page):
+	"""(Whether Kodi's library has movies, or shows; what to do instead, if they want to: when it hasn't, how they get there is said.)"""
 	from lumen import library, mine
 	if config.local_only() and mine.titles(page):  # its rows have the downloads too
-		return True
+		return True, None
 	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')  # the first time, the whole library is read
 	try:
 		has, known = library.titles(page)
@@ -416,20 +346,8 @@ def _in_library(page):
 	if not known and dialog.yesno(t('Your library'), t((UNKNOWN if has else NO_LIBRARY)[page]), yeslabel=t('Say what they are') if has else t('Add a folder'), nolabel=t('Cancel'),
 	                                  defaultbutton=xbmcgui.DLG_YESNO_YES_BTN):
 		from lumen import identify
-		identify.manage({'do': 'identify' if has else 'add'})
-	return bool(known)
-
-
-def add_builtin(page, rows):
-	"""A row Lumen builds itself."""
-	have = {r['key'] for r in rows[page]}
-	free = [r for r in config.BUILTIN[page] if r['key'] not in have and r['source'] != 'library']
-	if not free:
-		notify(t(ALL_ADDED[page]))
-		return
-	pick = dialog.select(t('Lumen rows'), [t(r['title']) for r in free])
-	if pick >= 0:
-		_add(page, rows, config.builtin_row(page, free[pick]['key']))
+		return False, lambda: identify.manage({'do': 'identify' if has else 'add'})
+	return bool(known), None
 
 
 def _add(page, rows, row, first=False):
@@ -448,31 +366,37 @@ def _add(page, rows, row, first=False):
 
 
 def add_library(page):
-	"""A row of what you have: one of those that are ready, or a genre or some years of it. Whether it is done, as add_own()."""
-	from lumen import browse
-	if not _in_library(page):
-		return
+	"""The Library tab's Manage button: a row of what you have, one of those that are ready, or a genre or some years of it. Whether it is done, as add_own()."""
+	ok, instead = in_library(page)
+	if not ok:
+		return instead and instead()
 	have = {r['key'] for r in refresh.rows()[page]}
 	free = [r for r in config.ready(page) if r['key'] not in have]
-	kinds = (('genre', t('Genre'), t('A genre…')), ('years', t('Years'), t('Some years…')))
 	while True:
-		pick = dialog.select(t('Your library'), [t(r['title']) for r in free] + [name for _, _, name in kinds])
+		pick = dialog.select(t('Your library'), [t(r['title']) for r in free] + [t(name) for _, name in KINDS])
 		if pick < 0:
 			return
-		if pick < len(free):
-			return _add_own(page, config.builtin_row(page, free[pick]['key']))
-		what, name, _ = kinds[pick - len(free)]
-		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
-		try:
-			every = browse.choices_for(page)
-		finally:
-			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-		if not any(one.genres for one in every):
-			notify(t('Could not reach TMDb'))
-			return True
-		value = browse._value(what, name, {}, every, whole=False)
-		if value:
-			return add_own(page, {what: value}, 'added')
+		row = config.builtin_row(page, free[pick]['key']) if pick < len(free) else of_library(page, KINDS[pick - len(free)][0])
+		if row:
+			return _add_own(page, row)
+
+
+KINDS = (('genre', 'A genre…'), ('years', 'Some years…'))
+
+
+def of_library(page, what):
+	"""A row of a genre, or of some years, of what you have, as they choose; None when they don't."""
+	from lumen import browse
+	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+	try:
+		every = browse.choices_for(page)
+	finally:
+		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
+	if not any(one.genres for one in every):
+		notify(t('Could not reach TMDb'))
+		return None
+	value = browse._value(what, t({'genre': 'Genre', 'years': 'Years'}[what]), {}, every, whole=False)
+	return config.own_row(page, {what: value}, 'added', browse.titled({what: value})) if value else None
 
 
 def add_own(page, by, sort):
@@ -493,21 +417,13 @@ def _add_own(page, row):
 	at = dialog.select(t(row['title']), [t('Right after Continue Watching'), t('At the end of the page')])
 	if at >= 0:
 		_add(page, rows, row, first=not at)
-		if not _open:  # the rows after it have other places, and the skin knows their styles by those
-			rowstyles.sync(refresh.rows())
+		rowstyles.sync(refresh.rows())  # the rows after it have other places, and the skin knows their styles by those
 	return at >= 0
 
 
-def add_list(page, rows):
-	if config.local_only():
-		return add_library(page)
-	choice = dialog.select(t(ADD_TO[page]), [t('Lumen rows (Top 10, My List, Because you watched...)'), t(
-		'Your library (new, a genre...)')] + [t(s[0]) for s in SOURCES])
-	if choice < 0:
-		return
-	if choice < 2:
-		return add_library(page) if choice else add_builtin(page, rows)
-	label, path, query_param = SOURCES[choice - 2]
+def of_mdblist(page, rows, source):
+	"""A row of an MDBList list, as they choose, from one of SOURCES; None when they don't. rows: the page's."""
+	label, path, query_param = SOURCES[source]
 	if query_param:
 		query = dialog.input(t('Search MDBList lists'))
 		if not query:
@@ -529,7 +445,7 @@ def add_list(page, rows):
 	if isinstance(result, dict):
 		result = result.get('lists') or result.get('items') or []
 	wanted = 'movie' if page == 'movie' else 'show'
-	have = {r.get('list_id') for r in rows[page]}
+	have = {r.get('list_id') for r in rows}
 	found = [l for l in result if l.get('mediatype') in (wanted, None) and l.get('id') not in have]
 	if not found:
 		notify(t(NONE_FOUND[page]))
@@ -542,12 +458,4 @@ def add_list(page, rows):
 	title = dialog.input(t('Row title'), row['title'])
 	if title:
 		row['title'] = title
-	rows[page].append(row)
-	config.save(refresh.PROFILE, rows)
-	xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
-	try:
-		refresh.refresh([row['key']])  # build it now so the row appears straight away
-	finally:
-		xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-	refresh.publish()
-	notify(t('Added "%s"') % t(row['title']))
+	return row
