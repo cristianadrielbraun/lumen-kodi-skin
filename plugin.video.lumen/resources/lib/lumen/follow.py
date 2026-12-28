@@ -8,6 +8,9 @@ The service looks every now and then what is wanted (tick()) and has one episode
 runs there (fetch.py); how that went comes back in a Home property (DONE). What isn't there yet is looked for again later, less and
 less often (WAITS). An episode that was downloaded once isn't downloaded again: when you delete it, it stays deleted.
 
+Each show can have its episodes converted to local library too, once they are downloaded: asked when it is turned on, and a row of its own from then
+on (_convert(), keep.py).
+
 Only while Kodi is open, downloads are on and not paused, within the download hours, and not while something plays (Lumen settings >
 Downloads > When and how fast). Which source: fetch.py. Where the room comes from: space.py.
 """
@@ -24,7 +27,7 @@ from lumen import config, downloads, paths, povhost
 from lumen.lang import t
 from lumen.store import save
 
-FILE = os.path.join(paths.STATE, 'follow.json')  # {show's tmdb: {title, mode, since, at, got, tries}}
+FILE = os.path.join(paths.STATE, 'follow.json')  # {show's tmdb: {title, mode, since, at, got, tries, keep}}; keep: the library's folder its episodes go to
 NOW = 'lumen.follow.now'  # Home window property: the episode that is looked for now, for the list of shows
 DONE = 'lumen.follow.done'  # Home window property: {id, how, size}: how the last search went (fetch.py)
 NEW, AHEAD = 0, (1, 3, 5)  # mode: only what airs from now on, or how many of the next ones
@@ -69,6 +72,11 @@ def _change(tmdb_id, change):
 
 def on(tmdb_id):
 	return str(tmdb_id) in _load()
+
+
+def kept(tmdb_id):
+	"""The folder of your library that a show's automatic downloads go to, {path, finder, deep}; None: they stay downloads."""
+	return (_load().get(str(tmdb_id)) or {}).get('keep')
 
 
 def count():
@@ -340,6 +348,33 @@ def _told(tmdb_id):
 	publish()
 
 
+def _asked(tmdb_id, title, mode):
+	"""Whether a show that is turned on has its episodes converted too: (go on, the folder or None). Not asked without a folder for shows."""
+	from lumen import keep
+	name = '%s  ·  %s' % (title, mode_name(mode))
+	while keep.shows_folder():
+		answer = xbmcgui.Dialog().yesnocustom(t('Auto-download'), '%s[CR]%s' % (name, t('Only download the episodes, or also make them a permanent part of your local library?')),
+		                                      customlabel='', nolabel=t('Download'), yeslabel=t('Download and convert to local library'))
+		if answer not in (0, 1):
+			return False, None
+		root = keep.always(tmdb_id, title, name) if answer else None
+		if root or not answer:
+			return True, root
+	return True, None
+
+
+def _convert(tmdb_id, title, one):
+	"""The row of a show that is on: its episodes from now on are converted, or no longer. Whether that changed."""
+	from lumen import keep
+	root = None if one.get('keep') else keep.always(tmdb_id, title, '%s  ·  %s' % (title, mode_name(one['mode'])))
+	if not root and not one.get('keep'):
+		return False
+	_change(tmdb_id, lambda entry: dict(entry, keep=root) if entry else None)
+	log('%s (%s): %s' % (title, tmdb_id, 'converted to local library' if root else 'no longer converted'))
+	xbmcgui.Dialog().notification(title or 'Lumen', t('New downloads go to your local library') if root else t('New downloads stay downloads'), xbmcgui.NOTIFICATION_INFO, 3500, False)
+	return True
+
+
 def choose(params):
 	"""action=follow&tmdb_id=: what of a show is downloaded by itself. Whether anything was changed."""
 	from lumen import library, show
@@ -375,6 +410,8 @@ def choose(params):
 			waiting, state = [], ''
 		if waiting:
 			choices.append(('now', _row(t('Look for it now'), state, 'DefaultAddonsUpdates.png')))
+		choices.append(('keep', _row(('✓  ' if one.get('keep') else '') + t('Convert to local library'),
+		                             t('On: new episodes move there') if one.get('keep') else t('Off: the episodes stay downloads'), 'DefaultHardDisk.png')))
 		choices.append(('off', _row(t('Turn it off'), t('What is downloaded stays'), 'DefaultIconError.png')))
 	at = dialog.select(_short(t('Auto-download  ·  %s') % title), [row for _, row in choices], useDetails=True)
 	if at < 0:
@@ -392,18 +429,23 @@ def choose(params):
 		_change(tmdb_id, again)
 		dialog.notification(title or 'Lumen', hindered(xbmc.Player().isPlayingVideo()) or t('Looking for it…'), xbmcgui.NOTIFICATION_INFO, 3000, False)
 		return True
+	if what == 'keep':
+		return _convert(tmdb_id, title, one)
 	if one and one['mode'] == what:
+		return False
+	go_on, root = (True, one.get('keep')) if one else _asked(tmdb_id, title, what)
+	if not go_on:
 		return False
 
 	def change(entry):
-		entry.update(title=title, mode=what, since=int(time.time()))
+		entry.update(title=title, mode=what, since=int(time.time()), keep=root)
 		if what == NEW:
 			entry['at'] = last_aired(data)
 		entry.setdefault('got', {})
 		return entry
 	_change(tmdb_id, change)
 	_told(tmdb_id)
-	log('%s (%s): %s' % (title, tmdb_id, mode_name(what)))
+	log('%s (%s): %s' % (title, tmdb_id, mode_name(what) + (', converted to local library' if root else '')))
 	head, text = show.airing(data)
 	dialog.notification(title or 'Lumen', t('Auto-download: %s') % mode_name(what) if what or not data.get('next_episode_to_air') else ' '.join((head, text)),
 	                    xbmcgui.NOTIFICATION_INFO, 3500, False)
@@ -430,7 +472,7 @@ def shows(params):
 					log('%s: %r' % (tmdb_id, e), xbmc.LOGWARNING)
 					state = t('Could not reach TMDb')
 				title = _name(tmdb_id, one)
-				rows.append((library.alphabetical(title), tmdb_id, _row(title, '%s  ·  %s' % (mode_name(one['mode']), state), 'DefaultTVShows.png')))
+				rows.append((library.alphabetical(title), tmdb_id, _row(title, '  ·  '.join((mode_name(one['mode']), state, *([t('to local library')] if one.get('keep') else []))), 'DefaultTVShows.png')))
 		rows.sort(key=lambda row: row[0])
 		picked = dialog.select(t('Auto-download'), [row[2] for row in rows], useDetails=True)
 		if picked < 0:

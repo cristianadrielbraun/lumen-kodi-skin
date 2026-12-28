@@ -13,7 +13,8 @@ Until 4 the download stays as it was: when something fails, or you stop it, noth
 halfway, a copy starts again the next time. A file that has the name already is never replaced: the new one gets a number.
 
 Download and convert to local library, when a download starts (downloads.add): the same, asked before there is a file (ask(later=...)). It waits here
-until the download is done, however long that takes; when that fails it goes on waiting, as it can be tried again.
+until the download is done, however long that takes; when that fails it goes on waiting, as it can be tried again. And the automatic downloads of a
+show: asked once, when they are turned on (always()), and put here as each is queued (fetch.py).
 
 Files, in the downloads' state folder:
   keep/<number>.json    a download that waits: {id, root, finder, deep, to, show, placed, job}. placed: 1 is done, there is no way back.
@@ -233,8 +234,31 @@ def _pick(some, now=None):
 def ask(jobs, later='', name=''):
 	"""Finished downloads, of one kind, are to be kept: ask where, and have the service move them. Whether any will be. later: they aren't downloaded
 	yet, 'new' when they only will be after this, 'now' when they are on their way; name: what they are together."""
+	jobs, root = _ask(jobs, later, name)
+	if root:
+		put(jobs, root._asdict(), later)
+	return bool(root)
+
+
+def always(tmdb_id, title, name):
+	"""The episodes of a show that Lumen downloads by itself (follow.py) are to be kept: ask where. {path, finder, deep}, for put(), or None."""
+	one = {'media': 'episode', 'tmdb_id': str(tmdb_id), 'title': title, 'season': 1, 'episode': 1}  # as any of them would be
+	root = _ask([dict(one, dest=downloads.destination(one, '.mkv'))], 'always', name)[1]
+	return root and root._asdict()
+
+
+def shows_folder():
+	"""Whether Kodi's library has a folder for shows, as far as can be told."""
+	try:
+		return bool(roots('tv'))
+	except (LookupError, sqlite3.Error, OSError):
+		return False
+
+
+def _ask(jobs, later, name):
+	"""(those of them that are to be moved, the Root), or ([], None)."""
 	from lumen import space
-	dialog, title = xbmcgui.Dialog(), t('Download and convert to local library') if later == 'new' else t('Convert to local library')
+	dialog, title = xbmcgui.Dialog(), t('Download and convert to local library') if later in ('new', 'always') else t('Convert to local library')
 	yes = t('Download') if later == 'new' else t('Convert')
 	if later:
 		jobs = [dict(job, root=job.get('root') or downloads.root_for(job['media'])) for job in jobs]
@@ -242,46 +266,47 @@ def ask(jobs, later='', name=''):
 		busy = waiting()
 		jobs = [job for job in jobs if job['status'] == 'done' and job['id'] not in busy]
 	if not jobs:
-		return False
+		return [], None
 	kind = 'movie' if jobs[0]['media'] == 'movie' else 'tv'
 	try:
 		with identify._Busy():
 			some = roots(kind)
 			theirs = _show(jobs[0]['tmdb_id'], some) if some and kind == 'tv' else None
-			have = [job for job in jobs if not _inside(job, some) and space._also(job)] if some and not (later and len(jobs) > 1) else []  # of a season only the episodes you haven't are downloaded
+			have = [job for job in jobs if not _inside(job, some) and space._also(job)] if some and not (later == 'always' or later and len(jobs) > 1) else []  # of a season only the episodes you haven't are downloaded
 	except (LookupError, sqlite3.Error, OSError) as e:
 		log("no telling which folders there are: %s" % e, xbmc.LOGWARNING)
 		dialog.ok(title, t("Lumen can't tell which folders Kodi's library has. This doesn't work with a library on a MySQL server."))
-		return False
+		return [], None
 	if not some:
 		if dialog.yesno(title, t("Kodi's library has no folder for movies yet. Add one first.") if kind == 'movie' else t("Kodi's library has no folder for shows yet. Add one first."),
 		                yeslabel=t('Add a folder'), nolabel=t('Cancel')):
 			identify.add_folder()
-		return False
+		return [], None
 	if have:
 		if len(jobs) == 1:
 			if not dialog.yesno(title, t('%s[CR]Your library has another file of it. Keep both?') % downloads.short_name(jobs[0]), yeslabel=t('Keep both'), nolabel=t('Cancel')):
-				return False
+				return [], None
 		else:
 			answer = dialog.yesnocustom(title, t('Your library has another file of %d of these. Keep both?') % len(have), customlabel=t('Leave those out'),
 			                            yeslabel=t('Keep both'), nolabel=t('Cancel'))
 			if answer not in (1, 2):
-				return False
+				return [], None
 			if answer == 2:
 				jobs = [job for job in jobs if job not in have]
 				if not jobs:
-					return False
+					return [], None
+	many = later == 'always' or len(jobs) > 1
 	name = name or (downloads.short_name(jobs[0]) if len(jobs) == 1 else t('%d downloads') % len(jobs))
-	after = t("Part of your local library from then on, no longer a download: Lumen doesn't delete it.") if len(jobs) == 1 else \
+	after = t("Part of your local library from then on, no longer a download: Lumen doesn't delete it.") if not many else \
 		t("Part of your local library from then on, no longer downloads: Lumen doesn't delete them.")
 	if all(_inside(job, some) for job in jobs):  # nothing to move
 		root = _inside(jobs[0], some)[0]
 		if not dialog.yesno(title, '%s[CR]%s[CR]%s' % (name, (t("Downloads go right into your library's folder %s.") if later else t("Already in your library's folder %s.")) % _label(root.path), after), yeslabel=yes, nolabel=t('Cancel')):
-			return False
+			return [], None
 	else:
 		root = theirs[0] if theirs else next((root for root in some if root.path == _load(CHOSEN).get(kind)), some[0] if len(some) == 1 else None) or _pick(some)
-		moves = (t('Once downloaded, the file moves to %s.') if len(jobs) == 1 else t('Once downloaded, the files move to %s.')) if later else \
-			t('The file moves to %s.') if len(jobs) == 1 else t('The files move to %s.')
+		moves = (t('Once downloaded, the file moves to %s.') if not many else t('Once downloaded, the files move to %s.')) if later else \
+			t('The file moves to %s.') if not many else t('The files move to %s.')
 		while root:
 			text = '%s[CR]%s[CR]%s' % (name, moves % _label(theirs[1] if theirs else root.path), after)
 			if len(some) > 1 and not theirs:
@@ -292,28 +317,32 @@ def ask(jobs, later='', name=''):
 				root = _pick(some, root) or root
 				continue
 			if answer != 1:
-				return False
+				return [], None
 			break
 		if not root:
-			return False
+			return [], None
 		with identify._Busy():
 			fine = _writable(root.path)
 		if not fine:
 			dialog.ok(title, t("Lumen can't write to this folder:[CR]%s") % _label(root.path))
-			return False
+			return [], None
 		if not theirs:
 			_remember(**{kind: root.path})
+	return jobs, root
+
+
+def put(jobs, root, later=''):
+	"""Have the service move these, once they are downloaded. root: {path, finder, deep}; later: as in ask()."""
 	os.makedirs(WAITING, exist_ok=True)
 	first, now = int(time.time() * 1000), downloads.index() if later else {}
 	for n, job in enumerate(jobs):
-		one = {'id': job['id'], 'root': root.path, 'finder': root.finder, 'deep': root.deep}
+		one = {'id': job['id'], 'root': root['path'], 'finder': root['finder'], 'deep': root['deep']}
 		if later:
 			stop(job['id'])  # what was asked for with a download that failed
 			old = now.get(job['id']) or {}
 			one.update(asked=int(time.time()), old=old.get('finished') if old.get('status') == 'done' and later == 'new' else None)
 		save(os.path.join(WAITING, '%d-%04d.json' % (first, n)), one)
 	xbmc.executebuiltin('NotifyAll(plugin.video.lumen,%s)' % MOVING)
-	return True
 
 
 # --- Files, here and on the network -------------------------------------------------------------------------------------

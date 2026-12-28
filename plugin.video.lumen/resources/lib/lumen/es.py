@@ -966,6 +966,13 @@ ES = {
 	'Once downloaded, the file moves to %s.': 'Una vez descargado, el archivo pasa a %s.',
 	'Once downloaded, the files move to %s.': 'Una vez descargados, los archivos pasan a %s.',
 	"Downloads go right into your library's folder %s.": 'Las descargas van directo a la carpeta %s de tu biblioteca.',
+	'Only download the episodes, or also make them a permanent part of your local library?':
+		'¿Solo descargar los episodios, o también hacerlos parte permanente de tu biblioteca local?',
+	'to local library': 'a biblioteca local',
+	'On: new episodes move there': 'Activado: los nuevos pasan ahí',
+	'Off: the episodes stay downloads': 'Desactivado: los episodios quedan como descargas',
+	'New downloads go to your local library': 'Las nuevas descargas van a tu biblioteca local',
+	'New downloads stay downloads': 'Las nuevas descargas quedan como descargas',
 	'Convert %d to local library': 'Convertir %d a biblioteca local',
 	'Leave it as a download': 'Dejarla como descarga',
 	'Converting to local library': 'Convirtiendo a biblioteca local',

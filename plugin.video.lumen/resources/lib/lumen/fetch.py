@@ -109,6 +109,15 @@ def _heard(res, want):
 	return any(probe.audio_look(probe._audio_tracks(res) or [], language)['state'] == 'yes' for language in sublang.audio_langs())
 
 
+def _queue(job):
+	"""Into the download queue, and among what is to become part of your library, when that was chosen for the show."""
+	from lumen import follow, keep
+	root = follow.kept(job['tmdb_id'])
+	if root:
+		keep.put([dict(job, id=downloads.job_id('episode', job['tmdb_id'], job['season'], job['episode']))], root, 'new')
+	downloads.queue(job)
+
+
 def _choose(results, meta, aired):
 	from lumen import checkgate, sourcelist, space, sublang, tracks
 	sublang.use(meta)
@@ -163,7 +172,7 @@ def _choose(results, meta, aired):
 	ext = os.path.splitext(urlparse(address).path)[1].lower()
 	job = dict(povhost._about(meta), url=address, headers=headers, size=size, ext=ext if povhost._video(ext) else '.mkv',
 	           media='episode', season=meta.get('season'), episode=meta.get('episode'))
-	downloads.queue(job)
+	_queue(job)
 	sourcelist.store_to_cloud(row['item'])
 	log('downloading %s (%s)' % (row['item'].get('name'), downloads.gb(size)))
 	return 'added', size
