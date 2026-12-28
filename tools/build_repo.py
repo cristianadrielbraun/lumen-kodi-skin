@@ -15,6 +15,9 @@ repository.lumen points Kodi at this repository and at POV's own (kodifitzwell),
 everything it needs. Kodi reports the whole repository as unreachable when any one address fails: list only what
 Lumen requires. Versions come from each add-on's addon.xml: bump them there
 before building, or Kodi will not see an update.
+
+Kodi shows all of <news> as what is new in a version, so it holds that version's text and nothing older; the build stops
+otherwise. Every version's text, the newest first, is in the add-on's changelog.txt.
 """
 import hashlib
 import os
@@ -22,7 +25,7 @@ import re
 import shutil
 import sys
 import zipfile
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'repo')
@@ -45,6 +48,16 @@ def addon_xml(folder):
 
 def version(xml):
 	return re.search(r'<addon\b[^>]*\bversion="([^"]+)"', xml).group(1)
+
+
+def check_news(src, addon_id, xml):
+	"""Stops the build unless <news> is this version's text alone, and the first line of changelog.txt."""
+	news = unescape(re.search(r'<news>(.*?)</news>', xml, re.S).group(1)).strip()
+	if not news.startswith(version(xml) + ': ') or re.search(r'^\s*\d+\.\d+\.\d+: ', news[1:], re.M):
+		sys.exit("%s: <news> in addon.xml must be the text of %s alone; older ones go in changelog.txt" % (addon_id, version(xml)))
+	with open(os.path.join(src, 'changelog.txt'), encoding='utf-8') as f:
+		if not f.read().startswith(news + '\n'):
+			sys.exit('%s: changelog.txt must start with the <news> of addon.xml' % addon_id)
 
 
 def zip_addon(src, addon_id, dest):
@@ -115,6 +128,8 @@ def main():
 	for addon_id, src in sources:
 		xml = addon_xml(src)
 		ver = version(xml)
+		if addon_id in ADDONS:
+			check_news(src, addon_id, xml)
 		folder = os.path.join(OUT, addon_id)
 		os.makedirs(folder)
 		name = '%s-%s.zip' % (addon_id, ver)

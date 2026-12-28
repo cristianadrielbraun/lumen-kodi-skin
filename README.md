@@ -120,7 +120,7 @@ This writes `dist/repo/`. Upload that folder as it is: GitHub Pages, any web ser
 
 Every push to `main` builds it and publishes it to GitHub Pages (`.github/workflows/repository.yml`).
 
-To release an update, bump `version` in the add-on's `addon.xml` and push to `main`. Without a new version, Kodi won't offer the update.
+To release an update, bump `version` in the add-on's `addon.xml`, replace its `<news>` with what is new in that version only (Kodi shows all of it), add the same line at the top of the add-on's `changelog.txt`, and push to `main`. Without a new version, Kodi won't offer the update.
 
 ## Development
 
