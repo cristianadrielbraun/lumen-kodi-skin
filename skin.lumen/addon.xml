@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.51.4" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.51.5" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.51.4: In Surprise, going between Movies and TV Shows moves like the tabs at the top: one goes as the other comes, without the dark moment in between. In the Library's list view, the selected section keeps its name while the cursor is elsewhere; it was an empty grey box.</news>
+		<news>0.51.5: The first time you open an add-on in Settings &gt; Add-ons after Kodi starts, its icon no longer goes out for a moment once it has reached its place at the top right, and you see the whole of its way there. The same for the settings opened from an add-on's page.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

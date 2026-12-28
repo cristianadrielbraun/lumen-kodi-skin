@@ -33,10 +33,10 @@
 			<animation type="Conditional" condition="[Window.IsVisible(addonsettings)] + Skin.HasSetting(lumen_lite)" reversible="false">
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
-			<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+			<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 				<effect type="fade" start="100" end="0" time="1" delay="580" />
 			</animation>
-			<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+			<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 				<effect type="fade" start="100" end="100" time="1" />
 			</animation>
 			<control type="group">
@@ -48,17 +48,17 @@
 					<effect type="fade" start="100" end="0" time="1" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+					<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 						<effect type="slide" start="0,0" end="-278,176" time="380" tween="sine" easing="inout" />
 					</animation>
-					<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+					<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 						<effect type="slide" start="-278,176" end="0,0" time="380" tween="sine" easing="inout" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+						<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 							<effect type="zoom" start="100" end="74.67" time="380" center="1730,258" tween="sine" easing="inout" />
 						</animation>
-						<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+						<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 							<effect type="zoom" start="74.67" end="100" time="380" center="1730,258" tween="sine" easing="inout" />
 						</animation>
 						<control type="group">
@@ -160,11 +160,11 @@
 					<effect type="fade" start="100" end="0" time="110" />
 					<effect type="slide" start="0,0" end="0,14" time="110" tween="sine" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="fade" start="100" end="0" time="140" />
 					<effect type="slide" start="0,0" end="0,-16" time="300" tween="cubic" easing="out" />
 				</animation>
-				<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 					<effect type="fade" start="0" end="100" time="200" delay="80" />
 					<effect type="slide" start="0,-16" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 					<effect type="fade" start="99" end="100" time="1" delay="400" />
@@ -192,11 +192,11 @@
 					<effect type="fade" start="100" end="0" time="110" />
 					<effect type="slide" start="0,0" end="0,14" time="110" tween="sine" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="fade" start="100" end="0" time="140" />
 					<effect type="slide" start="0,0" end="0,-8" time="300" tween="cubic" easing="out" />
 				</animation>
-				<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 					<effect type="fade" start="0" end="100" time="200" delay="80" />
 					<effect type="slide" start="0,-8" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 					<effect type="fade" start="99" end="100" time="1" delay="400" />
@@ -223,11 +223,11 @@
 					<effect type="fade" start="100" end="0" time="110" />
 					<effect type="slide" start="0,0" end="0,14" time="110" tween="sine" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="fade" start="100" end="0" time="140" />
 					<effect type="slide" start="0,0" end="0,20" time="300" tween="cubic" easing="out" />
 				</animation>
-				<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 					<effect type="fade" start="0" end="100" time="200" delay="80" />
 					<effect type="slide" start="0,20" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 					<effect type="fade" start="99" end="100" time="1" delay="400" />
@@ -1055,11 +1055,11 @@
 					<effect type="fade" start="100" end="0" time="110" />
 					<effect type="slide" start="0,0" end="0,14" time="110" tween="sine" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="fade" start="100" end="0" time="140" />
 					<effect type="slide" start="0,0" end="0,28" time="300" tween="cubic" easing="out" />
 				</animation>
-				<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 					<effect type="fade" start="0" end="100" time="200" delay="80" />
 					<effect type="slide" start="0,28" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 					<effect type="fade" start="99" end="100" time="1" delay="400" />
@@ -1299,11 +1299,11 @@
 					<effect type="fade" start="100" end="0" time="110" />
 					<effect type="slide" start="0,0" end="0,14" time="110" tween="sine" easing="in" />
 				</animation>
-				<animation type="Conditional" condition="Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)" reversible="false">
+				<animation type="Conditional" condition="[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="fade" start="100" end="0" time="140" />
 					<effect type="slide" start="0,0" end="0,28" time="300" tween="cubic" easing="out" />
 				</animation>
-				<animation type="Conditional" condition="![Window.IsActive(addonsettings) + !Skin.HasSetting(lumen_lite)]" reversible="false">
+				<animation type="Conditional" condition="![[Window.IsActive(addonsettings) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 					<effect type="fade" start="0" end="100" time="200" delay="80" />
 					<effect type="slide" start="0,28" end="0,0" time="300" delay="80" tween="cubic" easing="out" />
 					<effect type="fade" start="99" end="100" time="1" delay="400" />
@@ -1370,6 +1370,14 @@
 				<height>10</height>
 				<label></label>
 			</control>
+		</control>
+		<control type="textbox" id="76020">
+			<left>-900</left>
+			<top>-100</top>
+			<width>800</width>
+			<height>40</height>
+			<font>L_Small</font>
+			<label>$INFO[Window(Home).Property(lumen.addon.settings)]</label>
 		</control>
 	</controls>
 </window>

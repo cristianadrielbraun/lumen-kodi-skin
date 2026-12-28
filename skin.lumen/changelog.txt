@@ -1,3 +1,4 @@
+0.51.5: The first time you open an add-on in Settings > Add-ons after Kodi starts, its icon no longer goes out for a moment once it has reached its place at the top right, and you see the whole of its way there. The same for the settings opened from an add-on's page.
 0.51.4: In Surprise, going between Movies and TV Shows moves like the tabs at the top: one goes as the other comes, without the dark moment in between. In the Library's list view, the selected section keeps its name while the cursor is elsewhere; it was an empty grey box.
 0.51.3: What is new in a version shows only that version's changes. Until now it had the text of every version before it too.
 0.51.2: In the settings, the first time you open Add-ons after Kodi starts, the add-ons come in one row after the other, as they do every other time. They all lit up at once after a moment of black, as Kodi has their list a little later then.

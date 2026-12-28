@@ -1764,16 +1764,25 @@ WALL_WAIT = 100  # ms from there to its movement
 # From an add-on to its page and back. That page (DialogAddonInfo.xml) is a dialog, so the browser stays under it, on the screen until the page's own
 # background is there, and moves its parts itself, as over_show() in build_info_moves.py: the add-on's icon goes from the wall, or from beside a folder's
 # rows, to its place on the page, and the wall parts around it; back, it all closes in again. The page's texts come and go by themselves. Not in Lite.
-ON_ADDON = 'Window.IsActive(addoninformation)'  # not while that closes
-ON_SETTINGS = 'Window.IsActive(addonsettings)'
-SETTINGS_OPENS = 'lumen.addon.settings'  # the same for the add-on's settings, over its page
-FROM_ADDON = '%s + !String.IsEmpty(Window(Home).Property(%s)) + !%s' % (ON_ADDON, SETTINGS_OPENS, LITE)
-SETTINGS_ICON = BESIDE_X, ROWS_Y + 4, 224  # the icon there
 ADDON_OPENS = 'lumen.addon.opens'  # as OPENS: for the page, which fills it as it closes; the browser does as it opens
+SETTINGS_OPENS = 'lumen.addon.settings'  # the same for the add-on's settings, over its page
+# Not while the page over it closes; nor before that is loaded, which Kodi does the first time it opens. The page's own part starts in the second picture after
+# that, and what goes by IsActive alone in the first, whose time is still from before the loading: it was ahead by that long, and gone before the page
+# was there, so the icon went out for a moment. The page empties its property as it opens, and a text box after everything else has that one picture later (told()).
+TOLD = 76020
+ON_ADDON, ON_SETTINGS = ('[Window.IsActive(%s) + String.IsEmpty(Control.GetLabel(%d))]' % (page, TOLD) for page in ('addoninformation', 'addonsettings'))
+OVER_ADDON = 'Window.IsActive(addoninformation)'
+FROM_ADDON = '%s + !String.IsEmpty(Window(Home).Property(%s)) + !%s' % (OVER_ADDON, SETTINGS_OPENS, LITE)
+SETTINGS_ICON = BESIDE_X, ROWS_Y + 4, 224  # the icon there
 FROM_ADDONS = 'Window.IsActive(addonbrowser) + !String.IsEmpty(Window(Home).Property(%s)) + !%s' % (ADDON_OPENS, LITE)
 ICON_AT = 1580, 108, 300  # on the page
 ICON_FLIES, WALL_CLOSES = 380, 440  # how long; the wall itself is back once it has closed in
 CARD_ICON, CARD_WIDE, CARD_HIGH, WALL_AT = 216, 256, 352, (20, ROWS_Y - 8)  # the wall: an icon, a card's cell: five to a row, as wide as the rows of the other pages
+
+
+def told(opens):
+	"""For ON_ADDON and ON_SETTINGS: the last control of the page under the other one. opens: that one's property."""
+	return control('textbox', *box(-900, -100, 800, 40), E('font', 'L_Small'), E('label', '$INFO[Window(Home).Property(%s)]' % opens), id=TOLD)
 
 
 def gives_way(goes_, comes, when=None, stays=True, under=ON_ADDON):
@@ -1961,7 +1970,7 @@ def addon_browser():
 	                                 under=while_away(control('group', *then_gone(), control('group', *gives_way((effect('fade', '0', '100', '120'),), (effect('fade', '100', '0', '300'),)), background())))),
 	           *ways[0], control('group', E('defaultcontrol', ADDON_LINE), under_page('addonsettings'), under_page('addoninformation', only=LITE), *then_gone(), control('group', *drifts(0, 0), *art_above('lumen/settings/addons_art.png')), head,
 	             *arrives(FROM_HUB, first, control('group', vis(AT_FIRST), new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), *bar), folders, there, addons, inside), use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *light_, control('group', new_folder('addonbrowser', 'L_FolderFades'), *drifts(0, -24), names)),
-	             use_if('!' + LITE, 'L_AddonsPart'), CLOCK, id=9599), *ways[1], leaves(2)))
+	             use_if('!' + LITE, 'L_AddonsPart'), CLOCK, id=9599), *ways[1], leaves(2), told(ADDON_OPENS)))
 
 
 # --- DialogAddonInfo.xml -------------------------------------------------------------------------------------------------
@@ -2015,7 +2024,7 @@ def dialog_addon_info():
 	           rises_(2, *off(-8), control('textbox', *box(40, 268, 1240, plot(4)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$VAR[L_AddonFirst]'),
 	                   E('autoscroll', '!System.IdleTime(60)', delay='8000', time='3000', repeat='8000'))),
 	           rises_(3, *off(20), buttons), rises_(4, *off(28), label(40, 568, 960, 40, 'L_Header', 'lumen_text', '$VAR[L_AddonThenTitle]'), text(plot(5), shots), text(plot(12), '![%s]' % shots), *details),
-	           rises_(5, *off(28), shots_, ring), *unseen)),
+	           rises_(5, *off(28), shots_, ring), *unseen), told(SETTINGS_OPENS)),
 	         type='dialog')
 
 
@@ -2035,7 +2044,7 @@ def dialog_addon_settings():
 	help_ = control('textbox', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, plot(8)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	                E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6)
 	way, was = category_turns(rows, help_)
-	taken, rises_ = comes_over(FROM_ADDON, '%s + !%s' % (ON_ADDON, LITE))
+	taken, rises_ = comes_over(FROM_ADDON, '%s + !%s' % (OVER_ADDON, LITE))
 	return E('window', E('onload', 'NotifyAll(plugin.video.lumen,addon_settings)'), E('onload', 'ClearProperty(%s,home)' % SETTINGS_OPENS), E('onunload', 'SetProperty(%s,1,home)' % SETTINGS_OPENS), E('onunload', 'Skin.TimerStart(lumen_let_go)'), page_opens(FROM_ADDON),
 	         E('controls', taken(background(),
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), CLOCK,
