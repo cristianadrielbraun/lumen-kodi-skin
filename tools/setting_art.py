@@ -315,10 +315,11 @@ def row_looks(corner):
 	fades_ = '<defs><linearGradient id="left"><stop offset="0" stop-color="#0D0D10" stop-opacity=".85"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient></defs>'
 	svg = lambda w, h, view, body: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (w, h, view, fades_, body))
 	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in ROWS for k in (0, 1)}
-	seen = {'poster': 800, 'wide': 920, 'unfold': 1100, 'spine': 1000, 'bill': 1640, 'logo': 700, 'facts': 860, 'double': 860, 'num': 840}  # how much of the row a choice shows
-	for style, w in seen.items():
-		h = w * 122 / 228
-		out['style_' + style] = svg(228, 122, '10 %.1f %d %.1f' % ((ROWS[style] - h) / 2, w, h), r(0, -1000, 4000, 3000, 0, '#0D0D10') + row(style, 0))
+	# how much of the row a choice shows: as much as makes them all begin 12 from the frame's side and look about as large; and how tall what is in it is
+	seen = {'poster': (800, 330), 'wide': (790, 270), 'unfold': (890, 330), 'spine': (880, 330), 'bill': (1640, 640), 'logo': (600, 170), 'facts': (860, 330), 'double': (1000, 436), 'num': (880, 330)}
+	for style, (w, tall) in seen.items():
+		h, left = w * 122 / 228, 30 if style == 'num' else 40
+		out['style_' + style] = svg(228, 122, '%.1f %.1f %d %.1f' % (left - 12 * w / 228, (tall - h) / 2, w, h), r(-1000, -1000, 6000, 3000, 0, '#0D0D10') + row(style, 0))
 	pill = lambda x, y, w, f, h=64: r(x, y, w, h, corner(h / 2), f)
 	top = lambda tv: (r(700, 0, 1240, 500, 0, '#26384C') + c(1560, 190, 90, '#C98F6B', 'opacity=".8"') + p('M620 470L960 260 1180 370 1400 240 1660 360 1930 260V520H620z', '#1D2A38') + r(690, 0, 1240, 520, 0, 'url(#side)') + r(0, 240, 1930, 280, 0, 'url(#down)')
 		+ pill(686, 30, 634, G4, 84) + (pill(1100, 40, 212, L) if tv else pill(918, 40, 172, L)) + bar(954, 63, 100, f='#8A8A92' if tv else '#141418') + bar(1136, 63, 140, f='#141418' if tv else '#8A8A92') + ''.join(c(x, 72, 11, '#8A8A92') for x in (728, 802, 878))

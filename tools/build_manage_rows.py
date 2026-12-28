@@ -7,7 +7,8 @@ At the left the page as Home has it, drawn small: what is over the rows, the row
 its name, the styles it can have, and what else can be done with it; for Add a row, what there is to add. builder.py says it all in properties of the window:
 
   b.page   movie or tv      b.at      the id of the selected row's button        b.moving  a row is being moved
-  b.name, b.from, b.about   the selected row, where its titles come from, and what the style is that the focus is on
+  b.name, b.from   the selected row, and where its titles come from
+  b.what, b.about, b.use   under the styles: the name of the one the focus is on, what it is, and whether the row has it
   b.<n>.name, .style, .label, .look, .room   row n: its name, the style, its name, which set of colours, and how much room it takes (ROOM)
 
 A page of rows that aren't all as tall, made as Home's is (build_row_styles.py): each row's group has the height of the tallest, SLOT, and the next one lies over
@@ -24,7 +25,9 @@ SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
 ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 199, 30, 31, 50, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
+CARD_W, CARD_H, STEP, TALL = 228, 122, 251, 180  # a style's drawing, and from one to the next
 SIDE, SIDE_W = PAD + PAGE_W + 40, W - 2 * PAD - PAGE_W - 40
+LEFT, WIDE = SIDE + 10, SIDE_W - 10  # what is written at the right, and all of its three columns
 
 
 def window():
@@ -84,33 +87,39 @@ def window():
 		tab(MOVIES, 0, 'movies'), tab(SHOWS, 1, 'shows')]
 
 	# the selected row
-	step, tall = SIDE_W // 3, 178
+	# three columns from LEFT to as far from the window's right side as the page is from its left: the styles, and the three buttons, each under one
+	top, name_h = 186, 42
+	chosen = 'String.IsEqual(ListItem.Property(key),%s)' % prop('chosen')
 
 	def choice(on):
-		ink = 'lumen_text' if on else 'lumen_text_dim'
-		chosen = 'String.IsEqual(ListItem.Property(key),%s)' % prop('chosen')
-		return [image(10, 10, 228, 122, 'lumen/settings/rows_style_$INFO[ListItem.Property(key)].png', None if on else 'B3FFFFFF'),
-			label(14, 142, 190, 32, 'L_Meta', ink, '$INFO[ListItem.Label]'),
-			control('group', *box(206, 142, 32, 32), vis(chosen), image(0, 0, 32, 32, 'lumen/disc.png', 'lumen_text'), image(0, 0, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
-	grid = control('panel', *box(SIDE, 196, step * 3, tall * 3), E('orientation', 'vertical'), back, E('onright', 'noop'), E('onup', 'noop'),
-		E('ondown', ACTIONS, condition='String.IsEmpty(%s)' % prop('first')), E('ondown', 'noop', condition='!String.IsEmpty(%s)' % prop('first')),
-		E('itemlayout', *choice(False), width=step, height=tall), E('focusedlayout', *choice(True), width=step, height=tall), id=STYLES)
+		look = lambda bright, when=None: [label(0, 0, CARD_W, 30, 'L_SrcL1' if bright and not on else 'L_Meta', 'lumen_text' if bright else 'lumen_text_dim', '$INFO[ListItem.Label]', None, None, vis(when)),
+			image(0, name_h, CARD_W, CARD_H, 'lumen/settings/rows_style_$INFO[ListItem.Property(key)].png', None if bright else 'B3FFFFFF', None, when)]
+		return [*(look(True) if on else [*look(True, chosen), *look(False, '!' + chosen)]),
+			control('group', *box(CARD_W - 42, name_h + 8, 34, 34), vis(chosen), image(0, 0, 34, 34, 'lumen/disc.png', 'lumen_text'), image(1, 1, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
+	column = lambda n: 'Container(%d).Column(%d)' % (STYLES, n)
+	acts = 'String.IsEmpty(%s)' % prop('first')
+	grid = control('panel', *box(LEFT, top, STEP * 3, TALL * 3), E('orientation', 'vertical'), back, E('onright', 'noop'), E('onup', 'noop'),
+		*[E('ondown', id, condition='%s + %s' % (acts, column(n))) for n, id in enumerate((MOVE, RENAME, REMOVE))], E('ondown', 'noop', condition='!' + acts),
+		E('itemlayout', *choice(False), width=STEP, height=TALL), E('focusedlayout', *choice(True), width=STEP, height=TALL), id=STYLES)
 	ways = [use_if(lite, 'L_GlideStep', at=at, by=by, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for at, by in (
-		('Container(50).Column(1) | Container(50).Column(2)', '%d,0' % step), ('Container(50).Column(2)', '%d,0' % step),
-		('Container(50).Row(1) | Container(50).Row(2)', '0,%d' % tall), ('Container(50).Row(2)', '0,%d' % tall))]
-	ring = control('group', vis('Control.HasFocus(%d)' % STYLES), *fades(120), image(SIDE, 196, 248, 142, 'lumen/ring_style.png', None, '30', None, *ways))
-	action = lambda id, key: pill_button(id, said(key), None)
-	actions = control('grouplist', *box(SIDE + 10, H - PAD - 64 + 8, SIDE_W, 64), vis('String.IsEmpty(%s)' % prop('first')), E('orientation', 'horizontal'), E('itemgap', 16), E('usecontrolcoords', 'true'),
+		('Container(50).Column(1) | Container(50).Column(2)', '%d,0' % STEP), ('Container(50).Column(2)', '%d,0' % STEP),
+		('Container(50).Row(1) | Container(50).Row(2)', '0,%d' % TALL), ('Container(50).Row(2)', '0,%d' % TALL))]
+	ring = control('group', vis('Control.HasFocus(%d)' % STYLES), *fades(120), image(LEFT - 10, top + name_h - 10, CARD_W + 20, CARD_H + 20, 'lumen/ring_style.png', None, '30', None, *ways))
+	action = lambda id, key: pill_button(id, said(key), None, width=CARD_W)
+	actions = control('grouplist', *box(LEFT, PAGE_Y + PAGE_H - 64, WIDE, 64), vis(acts), E('orientation', 'horizontal'), E('itemgap', STEP - CARD_W), E('usecontrolcoords', 'true'),
 		back, E('onright', 'noop'), E('onup', STYLES), E('ondown', 'noop'), action(MOVE, 'move'), action(RENAME, 'rename'), action(REMOVE, 'remove'), id=ACTIONS)
+	under = 738
+	about = [label(LEFT, under + 14, 480, 38, 'L_SrcL1', 'lumen_text', said('what'), None, None), label(LEFT + WIDE - 240, under + 14, 240, 38, 'L_Small', 'lumen_text_dim', said('use'), None, 'right'),
+		label(LEFT, under + 52, WIDE, 36, 'L_Meta', 'lumen_text_dim', said('about'))]
 	adding = selected(ADD)
 	side = control('group', vis('!' + adding), *fades(),
-		label(SIDE + 10, 96, SIDE_W - 20, 56, 'L_PageTitle', 'lumen_text', said('name')), label(SIDE + 10, 152, SIDE_W - 20, 34, 'L_Meta', 'lumen_text_dim', said('from')),
-		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), grid, ring,
-			label(SIDE + 10, 196 + 3 * tall + 6, SIDE_W - 20, 40, 'L_Meta', 'lumen_text_dim', said('about'), None, None, vis('!' + moving)), actions),
-		label(SIDE + 10, 196 + 3 * tall + 6, SIDE_W - 20, 40, 'L_Meta', 'lumen_text', said('hint'), None, None, vis(moving)))
+		label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('name')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('from')),
+		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), grid, ring, actions),
+		image(LEFT, under, WIDE, 2, 'lumen/white.png', '1FFFFFFF'), control('group', vis('!' + moving), *about),
+		label(LEFT, under + 14, WIDE, 38, 'L_Meta', 'lumen_text', said('hint'), None, None, vis(moving)))
 	more = control('group', vis(adding), *fades(),
-		label(SIDE + 10, 96, SIDE_W - 20, 56, 'L_PageTitle', 'lumen_text', said('add')), label(SIDE + 10, 152, SIDE_W - 20, 34, 'L_Meta', 'lumen_text_dim', said('addto')),
-		row_list(MORE, SIDE, 200, SIDE_W, 72, 10, 'plain', back, E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop')))
+		label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('add')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('addto')),
+		row_list(MORE, SIDE, 184, SIDE_W, 72, 10, 'plain', back, E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop')))
 	return dialog(control('group', *box((1920 - W) // 2, (1080 - H) // 2, W, H), use('L_Panel', width=str(W), height=str(H)), heading(PAD, 42, 400, None, said('title')),
 		*tabs, *page, side, more), default=str(FIRST))
 

@@ -3221,8 +3221,8 @@
 				<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 				<control type="label">
 					<left>982</left>
-					<top>96</top>
-					<width>720</width>
+					<top>70</top>
+					<width>730</width>
 					<height>56</height>
 					<font>L_PageTitle</font>
 					<textcolor>lumen_text</textcolor>
@@ -3232,8 +3232,8 @@
 				</control>
 				<control type="label">
 					<left>982</left>
-					<top>152</top>
-					<width>720</width>
+					<top>126</top>
+					<width>730</width>
 					<height>34</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -3244,92 +3244,116 @@
 				<control type="group">
 					<animation effect="fade" start="100" end="30" time="160" condition="!String.IsEmpty(Window.Property(b.moving))">Conditional</animation>
 					<control type="panel" id="50">
-						<left>972</left>
-						<top>196</top>
-						<width>738</width>
-						<height>534</height>
+						<left>982</left>
+						<top>186</top>
+						<width>753</width>
+						<height>540</height>
 						<orientation>vertical</orientation>
 						<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
 						<onright>noop</onright>
 						<onup>noop</onup>
-						<ondown condition="String.IsEmpty(Window.Property(b.first))">9000</ondown>
+						<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(50).Column(0)">41</ondown>
+						<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(50).Column(1)">42</ondown>
+						<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(50).Column(2)">43</ondown>
 						<ondown condition="!String.IsEmpty(Window.Property(b.first))">noop</ondown>
-						<itemlayout width="246" height="178">
+						<itemlayout width="251" height="180">
+							<control type="label">
+								<left>0</left>
+								<top>0</top>
+								<width>228</width>
+								<height>30</height>
+								<font>L_SrcL1</font>
+								<textcolor>lumen_text</textcolor>
+								<selectedcolor>lumen_text</selectedcolor>
+								<aligny>center</aligny>
+								<label>$INFO[ListItem.Label]</label>
+								<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+							</control>
 							<control type="image">
-								<left>10</left>
-								<top>10</top>
+								<left>0</left>
+								<top>42</top>
 								<width>228</width>
 								<height>122</height>
-								<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+								<texture>lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+								<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 							</control>
 							<control type="label">
-								<left>14</left>
-								<top>142</top>
-								<width>190</width>
-								<height>32</height>
+								<left>0</left>
+								<top>0</top>
+								<width>228</width>
+								<height>30</height>
 								<font>L_Meta</font>
 								<textcolor>lumen_text_dim</textcolor>
 								<selectedcolor>lumen_text_dim</selectedcolor>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
+								<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>42</top>
+								<width>228</width>
+								<height>122</height>
+								<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+								<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 							</control>
 							<control type="group">
-								<left>206</left>
-								<top>142</top>
-								<width>32</width>
-								<height>32</height>
+								<left>186</left>
+								<top>50</top>
+								<width>34</width>
+								<height>34</height>
 								<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
-									<width>32</width>
-									<height>32</height>
+									<width>34</width>
+									<height>34</height>
 									<texture colordiffuse="lumen_text">lumen/disc.png</texture>
 								</control>
 								<control type="image">
-									<left>0</left>
-									<top>0</top>
+									<left>1</left>
+									<top>1</top>
 									<width>32</width>
 									<height>32</height>
 									<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
 								</control>
 							</control>
 						</itemlayout>
-						<focusedlayout width="246" height="178">
-							<control type="image">
-								<left>10</left>
-								<top>10</top>
-								<width>228</width>
-								<height>122</height>
-								<texture>lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
-							</control>
+						<focusedlayout width="251" height="180">
 							<control type="label">
-								<left>14</left>
-								<top>142</top>
-								<width>190</width>
-								<height>32</height>
+								<left>0</left>
+								<top>0</top>
+								<width>228</width>
+								<height>30</height>
 								<font>L_Meta</font>
 								<textcolor>lumen_text</textcolor>
 								<selectedcolor>lumen_text</selectedcolor>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.Label]</label>
 							</control>
+							<control type="image">
+								<left>0</left>
+								<top>42</top>
+								<width>228</width>
+								<height>122</height>
+								<texture>lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+							</control>
 							<control type="group">
-								<left>206</left>
-								<top>142</top>
-								<width>32</width>
-								<height>32</height>
+								<left>186</left>
+								<top>50</top>
+								<width>34</width>
+								<height>34</height>
 								<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 								<control type="image">
 									<left>0</left>
 									<top>0</top>
-									<width>32</width>
-									<height>32</height>
+									<width>34</width>
+									<height>34</height>
 									<texture colordiffuse="lumen_text">lumen/disc.png</texture>
 								</control>
 								<control type="image">
-									<left>0</left>
-									<top>0</top>
+									<left>1</left>
+									<top>1</top>
 									<width>32</width>
 									<height>32</height>
 									<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
@@ -3343,72 +3367,60 @@
 						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 						<control type="image">
 							<left>972</left>
-							<top>196</top>
+							<top>218</top>
 							<width>248</width>
 							<height>142</height>
 							<texture border="30">lumen/ring_style.png</texture>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Column(1) | Container(50).Column(2)" />
-								<param name="by" value="246,0" />
+								<param name="by" value="251,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Column(2)" />
-								<param name="by" value="246,0" />
+								<param name="by" value="251,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Row(1) | Container(50).Row(2)" />
-								<param name="by" value="0,178" />
+								<param name="by" value="0,180" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Row(2)" />
-								<param name="by" value="0,178" />
+								<param name="by" value="0,180" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Column(1) | Container(50).Column(2)" />
-								<param name="by" value="246,0" />
+								<param name="by" value="251,0" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Column(2)" />
-								<param name="by" value="246,0" />
+								<param name="by" value="251,0" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Row(1) | Container(50).Row(2)" />
-								<param name="by" value="0,178" />
+								<param name="by" value="0,180" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 								<param name="at" value="Container(50).Row(2)" />
-								<param name="by" value="0,178" />
+								<param name="by" value="0,180" />
 								<param name="time" value="1" />
 							</include>
 						</control>
 					</control>
-					<control type="label">
-						<left>982</left>
-						<top>736</top>
-						<width>720</width>
-						<height>40</height>
-						<font>L_Meta</font>
-						<textcolor>lumen_text_dim</textcolor>
-						<selectedcolor>lumen_text_dim</selectedcolor>
-						<aligny>center</aligny>
-						<label>$INFO[Window.Property(b.about)]</label>
-						<visible>!!String.IsEmpty(Window.Property(b.moving))</visible>
-					</control>
 					<control type="grouplist" id="9000">
 						<left>982</left>
 						<top>856</top>
-						<width>740</width>
+						<width>730</width>
 						<height>64</height>
 						<visible>String.IsEmpty(Window.Property(b.first))</visible>
 						<orientation>horizontal</orientation>
-						<itemgap>16</itemgap>
+						<itemgap>23</itemgap>
 						<usecontrolcoords>true</usecontrolcoords>
 						<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
 						<onright>noop</onright>
@@ -3421,7 +3433,7 @@
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
 							</include>
 							<!-- /light -->
-							<width min="140">auto</width>
+							<width>228</width>
 							<height>64</height>
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_text</textcolor>
@@ -3429,7 +3441,7 @@
 							<disabledcolor>lumen_disabled</disabledcolor>
 							<align>center</align>
 							<aligny>center</aligny>
-							<textoffsetx>36</textoffsetx>
+							<textoffsetx>12</textoffsetx>
 							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 							<label>$INFO[Window.Property(b.move)]</label>
@@ -3441,7 +3453,7 @@
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
 							</include>
 							<!-- /light -->
-							<width min="140">auto</width>
+							<width>228</width>
 							<height>64</height>
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_text</textcolor>
@@ -3449,7 +3461,7 @@
 							<disabledcolor>lumen_disabled</disabledcolor>
 							<align>center</align>
 							<aligny>center</aligny>
-							<textoffsetx>36</textoffsetx>
+							<textoffsetx>12</textoffsetx>
 							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 							<label>$INFO[Window.Property(b.rename)]</label>
@@ -3461,7 +3473,7 @@
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
 							</include>
 							<!-- /light -->
-							<width min="140">auto</width>
+							<width>228</width>
 							<height>64</height>
 							<font>L_MenuFocus</font>
 							<textcolor>lumen_text</textcolor>
@@ -3469,7 +3481,7 @@
 							<disabledcolor>lumen_disabled</disabledcolor>
 							<align>center</align>
 							<aligny>center</aligny>
-							<textoffsetx>36</textoffsetx>
+							<textoffsetx>12</textoffsetx>
 							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 							<label>$INFO[Window.Property(b.remove)]</label>
@@ -3480,248 +3492,248 @@
 						<control type="grouplist">
 							<left>982</left>
 							<top>856</top>
-							<width>740</width>
+							<width>730</width>
 							<height>64</height>
 							<orientation>horizontal</orientation>
-							<itemgap>16</itemgap>
+							<itemgap>23</itemgap>
 							<usecontrolcoords>true</usecontrolcoords>
 							<visible>String.IsEmpty(Window.Property(b.first))</visible>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(41)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-								<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+								<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
+								<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 								<visible>Control.IsVisible(41)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(41)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(41)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
-								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
+								<animation effect="slide" start="96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(42)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturefocus>
-								<texturenofocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturenofocus>
+								<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
+								<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 								<visible>Control.IsVisible(42)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(42)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(42)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]">Conditional</animation>
-								<animation effect="slide" start="64,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="32,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]">Conditional</animation>
+								<animation effect="slide" start="96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(43)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-								<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+								<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
+								<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 								<visible>Control.IsVisible(43)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(43)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(43)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]">Conditional</animation>
-								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]">Conditional</animation>
+								<animation effect="slide" start="96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 							</control>
 						</control>
 						<control type="grouplist">
 							<left>982</left>
 							<top>856</top>
-							<width>740</width>
+							<width>730</width>
 							<height>64</height>
 							<orientation>horizontal</orientation>
-							<itemgap>16</itemgap>
+							<itemgap>23</itemgap>
 							<usecontrolcoords>true</usecontrolcoords>
 							<visible>String.IsEmpty(Window.Property(b.first))</visible>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(41)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-								<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
-								<visible>Control.IsVisible(41)</visible>
-								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(41)">Conditional</animation>
-								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(41)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]">Conditional</animation>
-								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
-								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
-							</control>
-							<control type="button">
-								<enable>false</enable>
-								<width min="140">auto</width>
-								<height>64</height>
-								<font>L_MenuFocus</font>
-								<align>center</align>
-								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
-								<label>$INFO[Control.GetLabel(42)]</label>
-								<textcolor>00FFFFFF</textcolor>
-								<focusedcolor>00FFFFFF</focusedcolor>
-								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturefocus>
-								<texturenofocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturenofocus>
-								<visible>Control.IsVisible(42)</visible>
-								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(42)">Conditional</animation>
-								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(42)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]">Conditional</animation>
-								<animation effect="slide" start="-32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]">Conditional</animation>
-								<animation effect="slide" start="32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]]">Conditional</animation>
-							</control>
-							<control type="button">
-								<enable>false</enable>
-								<width min="140">auto</width>
-								<height>64</height>
-								<font>L_MenuFocus</font>
-								<align>center</align>
-								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
-								<label>$INFO[Control.GetLabel(43)]</label>
-								<textcolor>00FFFFFF</textcolor>
-								<focusedcolor>00FFFFFF</focusedcolor>
-								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-								<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
-								<visible>Control.IsVisible(43)</visible>
-								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(43)">Conditional</animation>
-								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(43)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
-								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]">Conditional</animation>
-								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
-							</control>
-						</control>
-						<control type="grouplist">
-							<left>982</left>
-							<top>856</top>
-							<width>740</width>
-							<height>64</height>
-							<orientation>horizontal</orientation>
-							<itemgap>16</itemgap>
-							<usecontrolcoords>true</usecontrolcoords>
-							<visible>String.IsEmpty(Window.Property(b.first))</visible>
-							<control type="button">
-								<enable>false</enable>
-								<width min="140">auto</width>
-								<height>64</height>
-								<font>L_MenuFocus</font>
-								<align>center</align>
-								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
-								<label>$INFO[Control.GetLabel(41)]</label>
-								<textcolor>00FFFFFF</textcolor>
-								<focusedcolor>00FFFFFF</focusedcolor>
-								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-								<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+								<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
+								<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 								<visible>Control.IsVisible(41)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(41)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(41)]">Conditional</animation>
 								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]">Conditional</animation>
 								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(42)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturefocus>
-								<texturenofocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturenofocus>
+								<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
+								<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 								<visible>Control.IsVisible(42)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(42)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(42)]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]">Conditional</animation>
-								<animation effect="slide" start="-64,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="-32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]">Conditional</animation>
+								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]]">Conditional</animation>
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(43)]</label>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>00FFFFFF</focusedcolor>
 								<disabledcolor>00FFFFFF</disabledcolor>
-								<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-								<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+								<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
+								<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 								<visible>Control.IsVisible(43)</visible>
 								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(43)">Conditional</animation>
 								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(43)]">Conditional</animation>
 								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
 								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]]">Conditional</animation>
-								<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
-								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]">Conditional</animation>
+								<animation effect="slide" start="48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
 							</control>
 						</control>
 						<control type="grouplist">
 							<left>982</left>
 							<top>856</top>
-							<width>740</width>
+							<width>730</width>
 							<height>64</height>
 							<orientation>horizontal</orientation>
-							<itemgap>16</itemgap>
+							<itemgap>23</itemgap>
 							<usecontrolcoords>true</usecontrolcoords>
 							<visible>String.IsEmpty(Window.Property(b.first))</visible>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
+								<label>$INFO[Control.GetLabel(41)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
+								<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+								<visible>Control.IsVisible(41)</visible>
+								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(41)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(41)]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]">Conditional</animation>
+								<animation effect="slide" start="-96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+							</control>
+							<control type="button">
+								<enable>false</enable>
+								<width>228</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<align>center</align>
+								<aligny>center</aligny>
+								<textoffsetx>12</textoffsetx>
+								<label>$INFO[Control.GetLabel(42)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
+								<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+								<visible>Control.IsVisible(42)</visible>
+								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(42)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(42)]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]">Conditional</animation>
+								<animation effect="slide" start="-96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]] | [[Control.HasFocus(43)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+							</control>
+							<control type="button">
+								<enable>false</enable>
+								<width>228</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<align>center</align>
+								<aligny>center</aligny>
+								<textoffsetx>12</textoffsetx>
+								<label>$INFO[Control.GetLabel(43)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
+								<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+								<visible>Control.IsVisible(43)</visible>
+								<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(43)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(43)]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]">Conditional</animation>
+								<animation effect="slide" start="-96,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(41) | Control.HasFocus(42)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1)]]]">Conditional</animation>
+								<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="!ControlGroup(9000).HasFocus()">Conditional</animation>
+								<animation effect="slide" start="-48,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
+							</control>
+						</control>
+						<control type="grouplist">
+							<left>982</left>
+							<top>856</top>
+							<width>730</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<itemgap>23</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<visible>String.IsEmpty(Window.Property(b.first))</visible>
+							<control type="button">
+								<enable>false</enable>
+								<width>228</width>
+								<height>64</height>
+								<font>L_MenuFocus</font>
+								<align>center</align>
+								<aligny>center</aligny>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(41)]</label>
 								<textcolor>lumen_focus_text</textcolor>
 								<focusedcolor>lumen_focus_text</focusedcolor>
@@ -3734,12 +3746,12 @@
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(42)]</label>
 								<textcolor>lumen_focus_text</textcolor>
 								<focusedcolor>lumen_focus_text</focusedcolor>
@@ -3752,12 +3764,12 @@
 							</control>
 							<control type="button">
 								<enable>false</enable>
-								<width min="140">auto</width>
+								<width>228</width>
 								<height>64</height>
 								<font>L_MenuFocus</font>
 								<align>center</align>
 								<aligny>center</aligny>
-								<textoffsetx>36</textoffsetx>
+								<textoffsetx>12</textoffsetx>
 								<label>$INFO[Control.GetLabel(43)]</label>
 								<textcolor>lumen_focus_text</textcolor>
 								<focusedcolor>lumen_focus_text</focusedcolor>
@@ -3772,11 +3784,55 @@
 					</include>
 					<!-- /light -->
 				</control>
+				<control type="image">
+					<left>982</left>
+					<top>738</top>
+					<width>730</width>
+					<height>2</height>
+					<texture colordiffuse="1FFFFFFF">lumen/white.png</texture>
+				</control>
+				<control type="group">
+					<visible>!!String.IsEmpty(Window.Property(b.moving))</visible>
+					<control type="label">
+						<left>982</left>
+						<top>752</top>
+						<width>480</width>
+						<height>38</height>
+						<font>L_SrcL1</font>
+						<textcolor>lumen_text</textcolor>
+						<selectedcolor>lumen_text</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window.Property(b.what)]</label>
+					</control>
+					<control type="label">
+						<left>1472</left>
+						<top>752</top>
+						<width>240</width>
+						<height>38</height>
+						<font>L_Small</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<align>right</align>
+						<aligny>center</aligny>
+						<label>$INFO[Window.Property(b.use)]</label>
+					</control>
+					<control type="label">
+						<left>982</left>
+						<top>790</top>
+						<width>730</width>
+						<height>36</height>
+						<font>L_Meta</font>
+						<textcolor>lumen_text_dim</textcolor>
+						<selectedcolor>lumen_text_dim</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window.Property(b.about)]</label>
+					</control>
+				</control>
 				<control type="label">
 					<left>982</left>
-					<top>736</top>
-					<width>720</width>
-					<height>40</height>
+					<top>752</top>
+					<width>730</width>
+					<height>38</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text</textcolor>
 					<selectedcolor>lumen_text</selectedcolor>
@@ -3791,8 +3847,8 @@
 				<animation effect="fade" start="100" end="0" time="160" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 				<control type="label">
 					<left>982</left>
-					<top>96</top>
-					<width>720</width>
+					<top>70</top>
+					<width>730</width>
 					<height>56</height>
 					<font>L_PageTitle</font>
 					<textcolor>lumen_text</textcolor>
@@ -3802,8 +3858,8 @@
 				</control>
 				<control type="label">
 					<left>982</left>
-					<top>152</top>
-					<width>720</width>
+					<top>126</top>
+					<width>730</width>
 					<height>34</height>
 					<font>L_Meta</font>
 					<textcolor>lumen_text_dim</textcolor>
@@ -3817,7 +3873,7 @@
 				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="of" value="60" />
 					<param name="left" value="972" />
-					<param name="top" value="204" />
+					<param name="top" value="188" />
 					<param name="w" value="740" />
 					<param name="h" value="64" />
 					<param name="at" value="Position" />
@@ -3830,7 +3886,7 @@
 				</include>
 				<control type="list" id="60">
 					<left>972</left>
-					<top>200</top>
+					<top>184</top>
 					<width>740</width>
 					<height>720</height>
 					<orientation>vertical</orientation>

@@ -717,11 +717,11 @@ def button(id, x, y, w, h=64, text=None, *more, font='L_MenuFocus', align='cente
 	               E('label', text) if text is not None else None, *more, id=id)
 
 
-def pill_button(id, text=None, cond=None, *more):
-	"""L_PillButton written out, for when it needs a label or its own visible condition."""
-	return control('button', E('width', 'auto', min='140'), E('height', 64), E('font', 'L_MenuFocus'),
+def pill_button(id, text=None, cond=None, *more, width=None):
+	"""L_PillButton written out, for when it needs a label, its own visible condition or a width that isn't its text's."""
+	return control('button', E('width', width) if width else E('width', 'auto', min='140'), E('height', 64), E('font', 'L_MenuFocus'),
 	               E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'), E('disabledcolor', 'lumen_disabled'),
-	               E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 36),
+	               E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 12 if width else 36),
 	               E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'),
 	               E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse='lumen_button'),
 	               E('label', text) if text is not None else None, vis(cond), *more, id=id)

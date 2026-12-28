@@ -33,9 +33,8 @@ def default(row):
 
 
 def for_row(row):
-	"""The styles a row can have, the one it comes with first."""
-	keys = [key for key, _, _ in STYLES if key not in NOT_FOR.get(row['source'], ()) and (key != 'num' or row['source'] == 'top10')]
-	return sorted(keys, key=lambda key: key != default(row))
+	"""The styles a row can have, in the same order for every row."""
+	return [key for key, _, _ in STYLES if key not in NOT_FOR.get(row['source'], ()) and (key != 'num' or row['source'] == 'top10')]
 
 
 def of(row):

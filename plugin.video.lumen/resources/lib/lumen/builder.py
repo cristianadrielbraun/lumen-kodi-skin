@@ -85,7 +85,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 		self.say('first', '1' if row['source'] == 'continue' else '')
 		self.say('place', t('%d of %d') % (id - FIRST + 1, len(self.list)))
 		self.say('chosen', rowstyles.of(row))
-		self.say('about', t(ABOUT[rowstyles.of(row)]))
+		self.tell()
 		keys, grid = rowstyles.for_row(row), self.getControl(STYLES)
 		if keys != self.choices:
 			self.choices, items = keys, []
@@ -95,6 +95,13 @@ class Builder(xbmcgui.WindowXMLDialog):
 			grid.reset()
 			grid.addItems(items)
 		grid.selectItem(keys.index(rowstyles.of(row)))
+
+	def tell(self, style=None):
+		"""Under the styles: what the row's is, or the one the focus is on."""
+		now = rowstyles.of(self.row)
+		self.say('what', t(rowstyles.NAMES[style or now]))
+		self.say('about', t(ABOUT[style or now]))
+		self.say('use', t('In use') if style in (None, now) else t('OK to use it'))
 
 	def offer(self):
 		"""What can be added: (its name, whose it is, the row or how to get to one)."""
@@ -133,7 +140,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 				self.trying = False
 				self.draw()
 				if self.row:
-					self.say('about', t(ABOUT[rowstyles.of(self.row)]))
+					self.tell()
 			if id in TABS and TABS[id] != self.page:
 				self.page = TABS[id]
 				self.draw()
@@ -162,7 +169,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 		if self.row and 0 <= n < len(self.choices):
 			self.trying = self.choices[n] != rowstyles.of(self.row)
 			self.draw(self.choices[n])
-			self.say('about', t(ABOUT[self.choices[n]]))
+			self.tell(self.choices[n])
 
 	def onAction(self, action):
 		with self.lock:
@@ -202,6 +209,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 				rowstyles.put(self.row, self.choices[self.getControl(STYLES).getSelectedPosition()])
 				self.trying = False
 				self.say('chosen', rowstyles.of(self.row))
+				self.tell()
 				self.keep()
 			elif id == MORE:
 				self.add()
