@@ -216,8 +216,10 @@ def blend(of, dark, light):
 	same = [k for k in light if all(any(drawn(k) == drawn(d) for d in g) for g in ([g.children for g in groups] or [dark]))]
 	without = lambda ks: [k for k in ks if all(drawn(k) != drawn(x) for x in same)]
 	dark, light = [control('group', *without(g.children)) if g in groups else g for g in (dark if groups else without(dark))], without(light)
+	behind = [d for d in dark if d.attrs.get('type') == 'image' and drawn(d)[-2].strip() == '<visible>!Control.HasFocus(%s)</visible>' % of]  # the row's pill without the focus: under the texts
+	dark = [d for d in dark if d not in behind]
 	unlit = [d for d in dark if drawn(d)[0].strip() == '<control type="group">' and drawn(d)[1].strip().startswith('<visible>!Control.HasFocus(%s)' % of)]
-	return [*same, control('group', use('L_InkUnder', of=of), *light), *unlit, control('group', use('L_InkOver', of=of), *[d for d in dark if d not in unlit])]
+	return [*behind, *same, control('group', use('L_InkUnder', of=of), *light), *unlit, control('group', use('L_InkOver', of=of), *[d for d in dark if d not in unlit])]
 
 
 def list_clocks(of):

@@ -65,7 +65,8 @@ ROWS, FULL, SURPRISE, KNOWN_FOR, MORE_ROWS, WALLED = 'rows', 'list', 'surprise',
 ON_LIST = 'Window.IsActive(%d)' % LIST
 ON_PERSON = 'Window.IsActive(%d)' % PERSON
 ON_SURPRISE = '!%s + !%s + %s' % (ON_LIST, ON_PERSON, home.PAGE % 'surprise')
-PICKS = 'Container(%d)' % home.SURPRISE
+PICKS = {media: 'Container(%d)' % of for media, of in home.SURPRISE.items()}
+of_picks = lambda said: '[%s]' % ' | '.join('%s + %s' % (on, said(PICKS[media])) for media, on in home.ON_PICKS.items())  # a condition about the list of the tab that is chosen there
 FLIGHT = 360  # the light's
 LIFTS = dict(tween='sine', easing='inout')  # it lifts off from one and settles on the other
 GOING, COMING = 420, 470  # how long the info page draws what was on Home, and Home its cards one by one before the row takes over
@@ -123,7 +124,7 @@ def stage(name):
 def same(which, leaving=False):
 	"""The card with the focus is of the title whose page it was, or as Home closes will be; on the Surprise page the pick, wherever the focus is."""
 	is_it = lambda of: CHOSEN % (which, of) if leaving else SAME % (of, which)
-	return '[[%s + !%s | %s + !%s | %s] + [!%s | $EXP[L_PersonCards]] + %s | %s + %s]' % (ON_LIST, OTHER, PAGES, JOBS, ON_WALL, ON_PERSON, is_it('Container'), ON_SURPRISE, is_it(PICKS))
+	return '[[%s + !%s | %s + !%s | %s] + [!%s | $EXP[L_PersonCards]] + %s | %s + %s]' % (ON_LIST, OTHER, PAGES, JOBS, ON_WALL, ON_PERSON, is_it('Container'), ON_SURPRISE, of_picks(is_it))
 
 
 def loads_at(p):
@@ -160,8 +161,8 @@ def expressions():
 		('Rolls', rolls), ('Unrolls', '[[Window.Previous(home) | Window.Previous(%d) + %s] + %s + %s]' % (MOVIE, WAY('all'), OPENING, ON_LIST)),
 		('Folds', '[Window.Previous(%d) + %s + %s]' % (LIST, OPENING, WAY('row'))), ('InPlace', '[%s + [%s]]' % (FOLDS, ' | '.join('$EXP[L_MvAt%d] + $EXP[L_MvRow%d]' % (n, n) for n in (1, 2, 3)))),
 		*(('Place%d' % p, '[%s + [%s] | !%s + %s]' % (IN_PLACE, ' | '.join('$EXP[L_MvAt%d] + Container(%d).Position(%d)' % (n + 1, id, p) for n, id in enumerate(MORE)), IN_PLACE, loads_at(p))) for p in range(POSTERS.stops)), ('Comes', '[%s | %s | %s | %s]' % (film, show, ELSE, rolls)),
-		('Logo', '[Container.ListItem.Property(clearlogo) | %s + %s.ListItem.Property(clearlogo)]' % (ON_SURPRISE, PICKS)),
-		('OnWide', '[%s | %s | Control.HasFocus(%d)]' % (wide, JOBS, home.SURPRISE)), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, home.on_rows(rows_of(look)))) for look in LOOKS))]
+		('Logo', '[Container.ListItem.Property(clearlogo) | %s + %s]' % (ON_SURPRISE, of_picks('{}.ListItem.Property(clearlogo)'.format))),
+		('OnWide', '[%s | %s | %s]' % (wide, JOBS, ' | '.join('Control.HasFocus(%d)' % of for of in home.SURPRISE.values()))), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, home.on_rows(rows_of(look)))) for look in LOOKS))]
 
 
 class Look:
@@ -1541,10 +1542,10 @@ def home_leaves():
 	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL))]
 	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
-	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), put('kind', '$INFO[%s.ListItem.Property(dbtype)]' % PICKS, picks), put('why', '$ESCINFO[%s.ListItem.Property(why)]' % PICKS, picks)]
+	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
 	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(8)), ('nis', 'L_TripNextIs'))]
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
-	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + keeps('w', WIDE.places, PICKS, picks) + [E('include', 'L_WallLeaves', condition=A_WALL)]
+	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + [k for media, of in PICKS.items() for k in keeps('w', WIDE.places, of, '%s + %s' % (picks, home.ON_PICKS[media]))] + [E('include', 'L_WallLeaves', condition=A_WALL)]
 
 
 def list_leaves():

@@ -105,6 +105,14 @@
 							<param name="of" value="11" />
 						</include>
 						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>760</width>
+							<height>132</height>
+							<texture border="14" colordiffuse="lumen_soft">lumen/card14.png</texture>
+							<visible>!Control.HasFocus(11)</visible>
+						</control>
+						<control type="image">
 							<left>12</left>
 							<top>12</top>
 							<width>192</width>
@@ -168,14 +176,6 @@
 							<include content="L_InkOver">
 								<param name="of" value="11" />
 							</include>
-							<control type="image">
-								<left>0</left>
-								<top>0</top>
-								<width>760</width>
-								<height>132</height>
-								<texture border="14" colordiffuse="lumen_soft">lumen/card14.png</texture>
-								<visible>!Control.HasFocus(11)</visible>
-							</control>
 							<control type="group">
 								<visible>Control.HasFocus(11)</visible>
 								<control type="label">

@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer())
 
 
 def focus_timers():
@@ -231,6 +231,17 @@ def searched_timer():
 	          E('start', '!String.IsEmpty(%s) + !%s' % (asked, there), reset='true'),
 	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_searched),1) | %s' % there),
 	          *[E('onstop', 'ClearProperty(lumen.%s,home)' % what, condition='!' + there) for what in ('query', 'query_raw')])]
+
+
+def picks_timer():
+	"""Home's Surprise page: once the picks of the tab it opened on are there, those of its other tab load too, so that from tab to tab one goes as the other comes."""
+	roll = 'Window(Home).Property(lumen.rnd.%s)'
+	ready = {media: 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + String.IsEmpty(%s) + Integer.IsGreater(Container(%d).NumItems,0) + Control.IsVisible(%d)' % (
+		roll % media, other, built) for media, other, built in (('tv', 1710, 1714), ('movie', 1715, 1718))}  # tools/build_home.py SURPRISE, BUILT
+	return [Comment("The picks of Surprise's other tab"),
+	        E('timer', E('name', 'lumen_picks'), E('description', "Loads the picks of Surprise's other tab once the first ones are there"),
+	          E('start', ' | '.join('[%s]' % r for r in ready.values()), reset='true'), E('stop', '![%s]' % ' | '.join('[%s]' % r for r in ready.values())),
+	          *[E('onstart', 'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)' % media, condition=r) for media, r in ready.items()])]
 
 
 def let_go_timers():

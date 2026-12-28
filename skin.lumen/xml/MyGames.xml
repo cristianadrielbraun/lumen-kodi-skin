@@ -528,7 +528,7 @@
 						<top>12</top>
 						<width>52</width>
 						<height>52</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<texture>$VAR[L_MediaIcon]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -575,6 +575,14 @@
 						<param name="border" value="32" />
 						<param name="of" value="50" />
 					</include>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>1240</width>
+						<height>76</height>
+						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+						<visible>!Control.HasFocus(50)</visible>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="50" />
@@ -584,7 +592,7 @@
 							<top>12</top>
 							<width>52</width>
 							<height>52</height>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture>$VAR[L_MediaIcon]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
@@ -627,7 +635,7 @@
 							<top>12</top>
 							<width>52</width>
 							<height>52</height>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<texture>$VAR[L_MediaIcon]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
@@ -667,14 +675,6 @@
 						<include content="L_InkOver">
 							<param name="of" value="50" />
 						</include>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>1240</width>
-							<height>76</height>
-							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-							<visible>!Control.HasFocus(50)</visible>
-						</control>
 						<control type="group">
 							<visible>Control.HasFocus(50)</visible>
 							<control type="image">
@@ -682,7 +682,7 @@
 								<top>12</top>
 								<width>52</width>
 								<height>52</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
+								<texture colordiffuse="$VAR[L_RowIcon]">$VAR[L_MediaIcon]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 							<control type="label">

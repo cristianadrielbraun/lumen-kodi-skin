@@ -26,12 +26,14 @@ MOVIES, TV_SHOWS = '$LOCALIZE[31800]', '$LOCALIZE[31801]'  # skin strings (langu
 TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png label). Library (build_library_tab.py): hidden when there
         (9005, 846, 64, 'icon_dice.png', 'surprise', 1721),  # is nothing for it, the tabs after it shift left
         (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
-# Surprise page: list 1710 holds the pick (drawn by the hero below, opened by the page's Open button).
-SURPRISE = 1710
-SHOWS_TV = 1711  # nothing to be seen: there while Surprise's list is that of TV Shows, which follows lumen.rnd.media once the last picks are gone (TAB_AWAY)
-BUILT = (1712, 1713, 1714)  # nothing to be seen: each is there one frame after the one before it, the first when Surprise's picks are loaded
+# Surprise page: a list of picks for each of its two tabs, the pick first (drawn by the hero below, opened by the page's Open button). Both are kept, so that
+# from one tab to the other the one goes as the other comes: Timers.xml lumen_picks loads the second as soon as the first is there.
+SURPRISE = {'movie': 1710, 'tv': 1715}
+ON_TV = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)'  # its tab TV Shows
+ON_PICKS = {'movie': '!' + ON_TV, 'tv': ON_TV}
+BUILT = {'movie': (1712, 1713, 1714), 'tv': (1716, 1717, 1718)}  # nothing to be seen: each is there one frame after the one before it, the first when that tab's picks are loaded
 RND_WAY = 'String.IsEqual(Window(Home).Property(lumen.rnd.way),%s)'  # where Surprise's next picks come from: left or right (from a tab at that side), up (Roll again)
-PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked]'
+PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked] + %s'
 LOWER = 98  # how much further down its title, facts and plot are: under its Movies / TV Shows tabs, which a tall logo came to touch at 90
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
@@ -135,7 +137,7 @@ def hero_cards(ps):
 	the focus in the top bar the page's featured row (a Top 10 auto-scrolls, so the hero goes through it), and on the search
 	page the first of its rows with results."""
 	out = [('$EXP[L_OnRow]', '')]
-	out.append((PICKED, str(SURPRISE)))
+	out += [(PICKED % ON_PICKS[media], str(of)) for media, of in SURPRISE.items()]
 	for page in ORDER:
 		out += [('%s + %s + %s' % (MENU, PAGE % page, cond), of) for cond, of in top_cards(ps, page) if page != 'surprise']
 	return out
@@ -153,8 +155,6 @@ def top_cards(ps, page):
 		else:
 			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'shown' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
 			out.append(('true', str(rows[-1]['id'])))
-	if page == 'surprise':
-		out.append(('$EXP[L_SurprisePicked]', str(SURPRISE)))
 	if page == 'library':
 		out += [('%s + %s + %s' % (library.SHELVES, r['needs'], has_items(r['id'])), str(r['id'])) for r in LIBRARY_ROWS if r['id'] in (1501, 1502, 1506)]
 	return out
@@ -167,7 +167,7 @@ def expression(name, condition):
 def hero_vars(ps):
 	"""The L_Hero_... variables, and the expressions they choose with."""
 	rows = [r for p in ps for r in p['rows']]
-	out = [expression('L_OnRow', on_rows(rows + LIBRARY_ROWS + [{'id': SURPRISE}]))]
+	out = [expression('L_OnRow', on_rows(rows + LIBRARY_ROWS + [{'id': of} for of in SURPRISE.values()]))]
 	cards = []
 	for n, (cond, of) in enumerate(hero_cards(ps)):
 		if n:  # a name for each: seven variables ask them
@@ -182,14 +182,19 @@ def hero_vars(ps):
 	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
 	out.append(variable('L_Hero_scrolled', [('$EXP[L_HomeRest]', '$VAR[L_Hero_plot]')]))
 	no_logo = lambda page: 'String.IsEmpty(Control.GetLabel(%d1))' % HERO_IDS[page]
-	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (PAGE % p, no_logo(p)) for p in ORDER)), '$VAR[L_Hero_title]')]))  # L_HeroText says why
+	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (at, no_logo(p)) for p, at in HERO_AT.items())), '$VAR[L_Hero_title]')]))  # L_HeroText says why
 	# Each page's own, but in Lite: from tab to tab one goes as the other comes (tab_moves). So what it shows doesn't ask which page is on the screen, but for
 	# the focus: that can already be on a card of the next one.
-	for page in ORDER:
+	for media, of in SURPRISE.items():  # one for each of its tabs, whose picks stay what they are as the other's come
+		own = PICKS_HERO[media]
+		out += [variable('L_Hero_%s_%s' % (own, name), shows(parts, [(None, str(of))])) for name, parts in HERO if name not in ('fanart', 'bar')]
+		out.append(variable('L_Hero_%s_scrolled' % own, [('$EXP[L_HomeRest] + %s' % HERO_AT[own], '$VAR[L_Hero_%s_plot]' % own)]))
+		out.append(variable('L_Hero_%s_name' % own, [(no_logo(own), '$VAR[L_Hero_%s_title]' % own)]))
+	for page in [p for p in ORDER if p != 'surprise']:
 		out.append(expression('L_Top_' + page, '%s | !%s' % (MENU, PAGE % page)))
 		cards = [('$EXP[L_OnRow] + %s' % PAGE % page, '')]
 		for n, (cond, of) in enumerate(top_cards(ps, page), 1):
-			out.append(expression('L_Hero_%s%d' % (page, n), cond if page == 'surprise' else '$EXP[L_Top_%s] + %s' % (page, cond)))
+			out.append(expression('L_Hero_%s%d' % (page, n), '$EXP[L_Top_%s] + %s' % (page, cond)))
 			cards.append(('$EXP[L_Hero_%s%d]' % (page, n), of))
 		for name, parts in HERO:
 			if name not in ('fanart', 'bar'):  # those dissolve into the next one's in their place
@@ -209,7 +214,9 @@ def hero_vars(ps):
 TAB_IN, TAB_LAG = library.TAB_IN, library.TAB_LAG  # when the top of a page begins to show, and how much later each layer below it
 TAB_TIME, TAB_BY = 340, 60  # how long a layer is on its way in, and from how far
 TAB_AWAY, TAB_AWAY_BY = 140, 44  # the same for the page that is left: at one speed, as it is gone before it could slow down
-HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'library': 893, 'search': 894}  # the logo's id begins like this; movies: also where there is one hero
+HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'library': 893, 'search': 894}  # the logo's id begins like this; movies: also where there is one hero
+PICKS_HERO = {'movie': 'surprise', 'tv': 'surprisetv'}
+HERO_AT = {**{page: PAGE % page for page in ORDER}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
 
 
 def tab_step(at, by, time, effect='slide', more='', at_rest='0,0'):
@@ -240,25 +247,33 @@ def tab_moves():
 		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="200" delay="40" reversible="false">Visible</animation>',
 		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % 320))
 	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')
-	# Surprise's picks load on the first visit, from Movies to TV Shows and on Roll again. lumen.rnd.way says which (RND_WAY): from tab to tab they pass like
-	# the pages do, once the next are there; on Roll again the last ones are dim until then, and the next come up from below, one part after the other.
+	# From Movies to TV Shows on Surprise: as from page to page. What only shows with its tab has L_TabPicks_..., its row L_TabTurns_...: a hidden group's list
+	# would neither load nor have its cards built before it is needed, so that one goes on being there, faded out (L_TabLasts in Includes_Lumen.xml; in Lite, which doesn't read this file, L_TabGone)
+	for media, before, since in (('movie', 'false', ON_TV), ('tv', '!' + ON_TV, 'false')):
+		out.append('\t<include name="L_TabPicks_%s"><definition><include content="L_TabPasses">%s</include></definition></include>' % (media, ''.join(
+			param(k, v) for k, v in (('here', ON_PICKS[media]), ('before', before), ('since', since), ('delay', '$PARAM[delay]')))))
+		way = [side_ for where, to in ((before, 1), (since, -1)) if where != 'false' for side_ in [side('x', to).replace('$PARAM[x]', escape(where))]]
+		out.append('\t<include name="L_TabTurns_%s"><definition>%s%s%s</definition></include>' % (media, ''.join(way),
+			'<animation effect="fade" start="100" end="0" time="%d" reversible="false" condition="![%s]">Conditional</animation>' % (TAB_AWAY, ON_PICKS[media]),
+			'<animation effect="fade" start="0" end="100" delay="$PARAM[delay]" time="%d" reversible="false" condition="%s">Conditional</animation>' % (TAB_TIME * 2 // 3, ON_PICKS[media])))
+	# Surprise's picks load on the first visit and on Roll again. lumen.rnd.way says which (RND_WAY): on a visit they pass like
+	# the pages do, once they are there; on Roll again the last ones are dim until then, and the next come up from below, one part after the other.
 	# What comes in starts with ![rolling + way], not with !rolling + way: that would be true too as the way changes and nothing loads
-	# The last ones go first and the list gets its new path then (SHOWS_TV). The next start when their cards have been drawn (BUILT): building them holds the
+	# They start when their cards have been drawn (BUILT): building them holds the
 	# picture up on a slow device, while the clock of a movement that started with IsUpdating's end ran on, and the cards were in their place at once
-	rolling = '[%s]' % ' | '.join('!Control.IsVisible(%d)' % b for b in BUILT)
 	way = lambda which: RND_WAY % which
 	sides = '%s | %s' % (way('left'), way('right'))
 	moves = lambda cond, *effects: '<animation type="Conditional" reversible="false" condition="%s">%s</animation>' % (cond, ''.join(effects))
 	fade = lambda start, end, time, more='': '<effect type="fade" start="%d" end="%d" time="%d"%s />' % (start, end, time, more)
 	slide = lambda start, end, time, more='': '<effect type="slide" start="%s" end="%s" time="%d"%s />' % (start, end, time, more)
 	comes = ' delay="$PARAM[delay]" tween="cubic" easing="out"'
-	out.append('\t<include name="L_TabRolls"><definition>%s</definition></include>' % ''.join((
-		moves('%s + ![%s]' % (rolling, sides), fade(100, 25, 200)), moves('%s + [%s]' % (rolling, sides), fade(100, 0, TAB_AWAY)),
-		moves('!' + rolling, fade(0, 100, TAB_TIME * 2 // 3, ' delay="$PARAM[delay]"')), moves('![%s + %s]' % (rolling, way('up')), slide('0,36', '0,0', 400, comes)),
-		*[moves('%s + %s' % (rolling, way(name)), slide('0,0', '%d,0' % (-to * TAB_AWAY_BY), TAB_AWAY)) + moves('![%s + %s]' % (rolling, way(name)), slide('%d,0' % (to * TAB_BY), '0,0', TAB_TIME, comes))
-		  for name, to in (('left', -1), ('right', 1))])))
-	# Control.IsVisible says it TAB_AWAY later: a control isn't there yet while its Visible animation waits, and is until its Hidden one is over
-	out.append('\t<include name="L_TabWaits"><animation effect="fade" start="100" end="100" delay="%d" time="1">Visible</animation><animation effect="fade" start="100" end="0" time="%d">Hidden</animation></include>' % (TAB_AWAY, TAB_AWAY))
+	for media, built in BUILT.items():
+		rolling = '[%s]' % ' | '.join('!Control.IsVisible(%d)' % b for b in built)
+		out.append('\t<include name="L_TabRolls_%s"><definition>%s</definition></include>' % (media, ''.join((
+			moves('%s + ![%s]' % (rolling, sides), fade(100, 25, 200)), moves('%s + [%s]' % (rolling, sides), fade(100, 0, TAB_AWAY)),
+			moves('!' + rolling, fade(0, 100, TAB_TIME * 2 // 3, ' delay="$PARAM[delay]"')), moves('![%s + %s]' % (rolling, way('up')), slide('0,36', '0,0', 400, comes)),
+			*[moves('%s + %s' % (rolling, way(name)), slide('0,0', '%d,0' % (-to * TAB_AWAY_BY), TAB_AWAY)) + moves('![%s + %s]' % (rolling, way(name)), slide('%d,0' % (to * TAB_BY), '0,0', TAB_TIME, comes))
+			  for name, to in (('left', -1), ('right', 1))]))))
 	out.append('\t<include name="L_TabAppears"><animation effect="fade" start="0" end="100" time="250">Visible</animation></include>')  # in a row that closes up: what goes can't fade there
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
@@ -439,11 +454,10 @@ def build():
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeWords'))
-	tv, shows = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)', 'Control.IsVisible(%d)' % SHOWS_TV
 	# the last one first: each looks at how the next was on the frame before
-	for n, when in reversed(list(zip(BUILT, ['!Container(%d).IsUpdating + [%s + %s | !%s + !%s]' % (SURPRISE, tv, shows, tv, shows)] + ['Control.IsVisible(%d)' % b for b in BUILT]))):
-		w('\t\t<control type="group" id="%d"><visible>%s</visible></control>' % (n, when))
-	w('\t\t<control type="group" id="%d"><visible>%s</visible><include condition="!%s">L_TabWaits</include></control>' % (SHOWS_TV, tv, LITE))
+	for media, built in BUILT.items():
+		for n, when in reversed(list(zip(built, ['!Container(%d).IsUpdating' % SURPRISE[media]] + ['Control.IsVisible(%d)' % b for b in built]))):
+			w('\t\t<control type="group" id="%d"><visible>%s</visible></control>' % (n, when))
 	w('\t\t<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,%d" time="%d" condition="%s">Conditional</animation>' % (LOWER, INSTANT, escape(PAGE % 'surprise')))
@@ -457,8 +471,13 @@ def build():
 		w('\t\t<control type="group">' + layer(page, 0))
 		if page == 'surprise':
 			w('\t\t\t<top>%d</top>' % LOWER)
-		rolls = '<include content="L_TabRolls" condition="!%s">%s</include>' % (LITE, param('delay', '0')) if page == 'surprise' else ''
-		w('\t\t\t<control type="group">%s%s%s</control>' % (rolls, inc('L_BackHero'), hero_text(page + '_', [param('ids', str(HERO_IDS[page]))], ' condition="%s"' % escape(on))))
+		tabs_ = lambda name, media, delay: '<include content="L_Tab%s_%s" condition="!%s">%s</include>' % (name, media, LITE, param('delay', str(delay)))
+		for media, name in PICKS_HERO.items() if page == 'surprise' else ((None, page),):
+			if media:
+				w('\t\t\t<control type="group"><visible>%s</visible>%s' % (ON_PICKS[media], tabs_('Picks', media, TAB_IN)))
+			w('\t\t\t<control type="group">%s%s%s</control>' % (tabs_('Rolls', media, 0) if media else '', inc('L_BackHero'), hero_text(name + '_', [param('ids', str(HERO_IDS[name]))], ' condition="%s"' % escape(on))))
+			if media:
+				w('\t\t\t</control>')
 		w('\t\t</control>')
 	w('\t\t<control type="group">' + inc('L_HomeBarBack'))
 	x.extend(setup_panel())
@@ -750,9 +769,9 @@ def top_bar(moves):
 		if page == 'library':
 			live += '<onfocus>NotifyAll(plugin.video.lumen,dl_watch)</onfocus>'
 		if page == 'surprise':  # a fresh roll per Kodi session (nothing is picked before you come here), kept until Roll again
-			for media in ('movie', 'tv'):
-				live += ('<onfocus condition="String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]">'
-				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (media, media))
+			for media, on in ON_PICKS.items():  # those of its other tab: Timers.xml lumen_picks
+				live += ('<onfocus condition="%s + [String.IsEmpty(Window(Home).Property(lumen.rnd.%s)) | $EXP[L_SurpriseNone]]">'
+				         'SetProperty(lumen.rnd.%s,$INFO[System.Time(hh:mm:ss)],home)</onfocus>' % (on, media, media))
 		n, first = ORDER.index(page), ''
 		if page == 'surprise':  # before lumen.page is this one
 			first = ''.join('<onfocus condition="%s">SetProperty(lumen.rnd.way,%s,home)</onfocus>' % (' | '.join(PAGE % p for p in there), way)

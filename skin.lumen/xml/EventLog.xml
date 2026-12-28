@@ -822,6 +822,14 @@
 							<param name="border" value="32" />
 							<param name="of" value="50" />
 						</include>
+						<control type="image">
+							<left>194</left>
+							<top>0</top>
+							<width>1046</width>
+							<height>84</height>
+							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
+							<visible>!Control.HasFocus(50)</visible>
+						</control>
 						<control type="group">
 							<include content="L_InkUnder">
 								<param name="of" value="50" />
@@ -1040,14 +1048,6 @@
 							<include content="L_InkOver">
 								<param name="of" value="50" />
 							</include>
-							<control type="image">
-								<left>194</left>
-								<top>0</top>
-								<width>1046</width>
-								<height>84</height>
-								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
-								<visible>!Control.HasFocus(50)</visible>
-							</control>
 							<control type="group">
 								<visible>Control.HasFocus(50)</visible>
 								<control type="group">
