@@ -432,22 +432,25 @@ def build():
 	for tab, on in ((9003, start), (9002, '!' + start)):
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
-	w('\t<onload>SetProperty(lumen.started,1,home)</onload>')
-	w('\t<onload>Skin.TimerStart(lumen_home)</onload>')  # it is built (build_pages.py builds_home)
-	w('\t<onload>SetProperty(lumen.settings.under,0,home)</onload>')
+	# Each of these that runs is sent to every control of Home (tools/sparing.py), at every return to it: so only when it changes something
+	isnt = lambda name, value: escape('!String.IsEqual(Window(Home).Property(%s),%s)' % (name, value))
+	has = lambda name: escape('!String.IsEmpty(Window(Home).Property(%s))' % name)
+	w('\t<onload condition="%s">SetProperty(lumen.started,1,home)</onload>' % escape(first))
+	w('\t<onload condition="!Skin.TimerIsRunning(lumen_home)">Skin.TimerStart(lumen_home)</onload>')  # it is built (build_pages.py builds_home)
+	w('\t<onload condition="%s">SetProperty(lumen.settings.under,0,home)</onload>' % isnt('lumen.settings.under', 0))
 	for lite, when in ((1, LITE), (0, '!' + LITE)):  # for the login (build_pages.py login_screen)
-		w('\t<onload condition="%s">SetProperty(lumen.lite,%d,home)</onload>' % (escape(when), lite))
+		w('\t<onload condition="%s + %s">SetProperty(lumen.lite,%d,home)</onload>' % (escape(when), isnt('lumen.lite', lite), lite))
 	# back on Home: the info pages were left, so Lumen's page history behind them goes (plugin.video.lumen lumen/nav.py)
-	w('\t<onload>ClearProperty(lumen.nav,home)</onload>')
+	w('\t<onload condition="%s">ClearProperty(lumen.nav,home)</onload>' % has('lumen.nav'))
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
-	w('\t<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>')
+	w('\t<onload condition="%s + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>' % has('lumen.nav.focus'))
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
-	w('\t<onload>ClearProperty(lumen.settings.opens,home)</onload>')
+	w('\t<onload condition="%s">ClearProperty(lumen.settings.opens,home)</onload>' % has('lumen.settings.opens'))
 	w('\t<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>')
 	# to a film's or a show's page and back (tools/build_info_moves.py)
-	w('\t<onload>ClearProperty(lumen.info.opens,home)</onload>')
+	w('\t<onload condition="%s">ClearProperty(lumen.info.opens,home)</onload>' % has('lumen.info.opens'))
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
 	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + %s' % (LITE, library.POSTERS)), name)  # of the Library tab's two views with walls
 	w('\t' + inc('L_HomeLeaves'))

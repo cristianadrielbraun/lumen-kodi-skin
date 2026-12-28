@@ -8,18 +8,18 @@
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started)) + String.IsEqual(Skin.String(lumen_start),tv)">SetFocus(9003)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started)) + !String.IsEqual(Skin.String(lumen_start),tv)">SetFocus(9002)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),library)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
-	<onload>SetProperty(lumen.started,1,home)</onload>
-	<onload>Skin.TimerStart(lumen_home)</onload>
-	<onload>SetProperty(lumen.settings.under,0,home)</onload>
-	<onload condition="Skin.HasSetting(lumen_lite)">SetProperty(lumen.lite,1,home)</onload>
-	<onload condition="!Skin.HasSetting(lumen_lite)">SetProperty(lumen.lite,0,home)</onload>
-	<onload>ClearProperty(lumen.nav,home)</onload>
-	<onload condition="!String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
+	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started))">SetProperty(lumen.started,1,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home)">Skin.TimerStart(lumen_home)</onload>
+	<onload condition="!String.IsEqual(Window(Home).Property(lumen.settings.under),0)">SetProperty(lumen.settings.under,0,home)</onload>
+	<onload condition="Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),1)">SetProperty(lumen.lite,1,home)</onload>
+	<onload condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),0)">SetProperty(lumen.lite,0,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">ClearProperty(lumen.nav,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
-	<onload>ClearProperty(lumen.settings.opens,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.settings.opens))">ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
-	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.info.opens))">ClearProperty(lumen.info.opens,home)</onload>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeOpens</include>
 	<controls>

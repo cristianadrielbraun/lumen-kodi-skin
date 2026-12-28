@@ -18,6 +18,11 @@
 	<include file="Includes_LumenSrcPills.xml" />
 	<include file="Includes_LumenSlots.xml" />
 	<include file="Includes_LumenLibraryTab.xml" />
+	<!-- the Library tab's sections, in the view that is chosen (tools/build_library_tab.py): changing it loads the skin again -->
+	<include file="Includes_LumenLibraryWall.xml" condition="!String.IsEqual(Skin.String(lumen_library_view),columns) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)" />
+	<include file="Includes_LumenLibraryColumns.xml" condition="String.IsEqual(Skin.String(lumen_library_view),columns)" />
+	<include file="Includes_LumenLibraryDetails.xml" condition="String.IsEqual(Skin.String(lumen_library_view),details)" />
+	<include file="Includes_LumenLibraryDetailsSide.xml" condition="String.IsEqual(Skin.String(lumen_library_view),details_side)" />
 	<include file="Includes_LumenSettings.xml" />
 	<!-- its light -->
 	<include file="Includes_LumenLights.xml" />

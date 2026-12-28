@@ -24,8 +24,9 @@ import xml.etree.ElementTree as ET
 
 import build_home as home
 import build_library_tab as library
-from build_dialogs import E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, vis, write
+from build_dialogs import AHEAD, E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, vis, write
 from build_pages import OUT, settled
+from sparing import spare, written as writes
 import build_pages
 
 OPENS = 'lumen.info.opens'  # as build_pages.py's OPENS: holds only while the page opens
@@ -1397,6 +1398,16 @@ def written(*controls):
 	return [d for c in root for d in drawn(c)]
 
 
+def ahead(actions):
+	"""The conditions of a closing window's actions, each on a line that does nothing, for the startup window (build_dialogs.py startup_window):
+	Kodi works a condition out the first time it meets it after the skin is loaded, and keeps it by its text, whichever window asks. Home's would be
+	worked out as the first page opens, which is the longest wait of all, and the questions spare() adds would make it longer (tools/sparing.py);
+	so it is done as Kodi starts. After a skin reload there is no startup window: there Home is closed once inside the reload (build_pages.py
+	builds_home), or the first page pays for it. A list in one of the walls' files is named here as it is there, with Ahead after it."""
+	conds = list(dict.fromkeys(e.attrs['condition'] for e in actions if e.tag in ('onload', 'onunload') and e.attrs.get('condition')))
+	return [*[E('onload', 'Noop', condition=cond) for cond in conds], *[E('include', e.children[0] + 'Ahead', **e.attrs) for e in actions if e.tag == 'include']]
+
+
 def walls(wall):
 	"""One look's walls: Includes_LumenTrip<name>.xml, which Kodi only reads while that look is chosen (Includes.xml)."""
 	lx, ly, lw, lh = POSTERS.lit
@@ -1529,11 +1540,19 @@ def walls(wall):
 			standing('%s + %s' % (COMES, ON_WALL), COMING, *cards_of('L_WallIn', COMES, is_in, is_down, comes_back, back=True)),
 			standing('%s + %s' % (ROLLS, ON_WALL), COMING, *[control('group', *box(*wall.places[n]), vis(is_at(n)), from_there('%s + %s' % (ROLLS, is_at(n)), slides(first(n), '0,0', ROLLING)), control('group', anim('Conditional', effect('zoom', '100', str(POSTERS.zoom), '1', center='%d,%d' % POSTERS.centre), condition='!Skin.HasSetting(lumen_no_zoom)'), ring(None))) for n in stops])),
 		*lights_, *to_play, *pictures_]
+	leave = wall_leaves(wall)
+	if writes(leave) & writes(home_leaves()):  # Home's list comes first and was spared without knowing of these (sparing.py)
+		raise SystemExit("the walls write what Home's own list writes: %s" % sorted(writes(leave) & writes(home_leaves())))
+	leave = spare(leave)
+	write('Includes_LumenTrip%s.xml' % wall.name, E('includes', *places_vars(len(wall.places)), *body, include('L_WallLeaves', *leave), include('L_WallLeavesAhead', *ahead(leave))), "from Home's Library tab to a title's page or a collection, and back")
+
+
+def wall_leaves(wall):
+	"""What a wall keeps as Home closes, after Home's own (home_leaves(), which says for both walls that it was one, and where on it)."""
 	there = WALL_LEAVES
-	leave = [put('row', WALLED, there), *[put(name, '$INFO[Container(%d).%s]' % (id, what), '%s + Control.HasFocus(%d)' % (there, id)) for id in wall.ids for name, what in (('at', 'Position'), ('col', 'Column'), ('line', 'Row'))],
+	return [*[put(name, '$INFO[Container(%d).%s]' % (id, what), '%s + Control.HasFocus(%d)' % (there, id)) for id in wall.ids for name, what in (('col', 'Column'), ('line', 'Row'))],
 		put('chosen', '$ESCINFO[Container.ListItem.Label]', there), put('facts', '$ESCINFO[Container.ListItem.Property(%s)]' % wall.facts, there), *([put('section', '$INFO[Container(1440).ListItem.Property(key)]', there)] if wall.name == 'Columns' else []),
 		*keeps('g', len(wall.places), 'Container', there)]
-	write('Includes_LumenTrip%s.xml' % wall.name, E('includes', *places_vars(len(wall.places)), *body, include('L_WallLeaves', *leave)), "from Home's Library tab to a title's page or a collection, and back")
 
 
 def all_controls(e):
@@ -1547,8 +1566,10 @@ def home_leaves():
 	to_list = 'Window.Next(%d)' % LIST
 	out = [E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True))), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + %s' % (there, ON_LINES))]
 	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL))] + [put('stage', STYLED, '%s + [$EXP[L_OnStyledRow] | %s]' % (there, ON_LINES)), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
-	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks)]
+	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks), put('row', WALLED, WALL_LEAVES)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
+	# on a wall: its lists by their numbers, those of both looks, as Kodi gives a position as text without one only in its own windows of files (GUIControlsGUIInfo.cpp)
+	out += [put('at', '$INFO[Container(%d).Position]' % id, '%s + Control.HasFocus(%d)' % (WALL_LEAVES, id)) for wall in WALLS for id in wall.ids]
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
 	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(8)), ('nis', 'L_TripNextIs'))]
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
@@ -1627,8 +1648,11 @@ def twice_over():
 
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
+	home_leaves_ = spare(home_leaves())
 	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
-	        include('L_HomeLeaves', *home_leaves()), include('L_ListLeaves', *list_leaves()), include('L_FilmLeaves', *film_leaves), include('L_ShowLeaves', *show_leaves), include('L_PersonLeaves', *person_leaves)]
+	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
+	        include('L_ListLeaves', *spare(list_leaves())),
+	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]
 	write('Includes_LumenTrip.xml', E('includes', *row_vars(), *places_vars(), *body), 'from a card on Home to its page, and back')
 	for wall in WALLS:
 		walls(wall)

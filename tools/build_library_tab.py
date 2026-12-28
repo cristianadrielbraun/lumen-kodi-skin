@@ -687,16 +687,25 @@ def numbers(text):
 def clashes():
 	"""Ids that Home has already, among those of the four views and their letters. Not the downloads' own: the views that have L_DownloadsBody have no others."""
 	folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
-	files = {name: open(os.path.join(folder, name)).read() for name in ('Home.xml', 'Includes_Lumen.xml', 'Includes_LumenSlots.xml', 'Includes_LumenLibraryTab.xml')}
-	own = numbers(files.pop('Includes_LumenLibraryTab.xml')) | {base + n for wall, base in LETTERS.items() for n in range(SLOTS + 1)}
+	mine = ('Includes_LumenLibraryTab.xml', *VIEW_FILES.values())
+	files = {name: open(os.path.join(folder, name)).read() for name in ('Home.xml', 'Includes_Lumen.xml', 'Includes_LumenSlots.xml', *mine)}
+	own = {id for name in mine for id in numbers(files.pop(name))} | {base + n for wall, base in LETTERS.items() for n in range(SLOTS + 1)}
 	return sorted((id, name) for name, text in files.items() for id in own & numbers(text) if not 1160 <= id < 1170)
 
 
+# Each view in a file of its own, which Kodi reads only while that view is chosen (Includes.xml; changing the view loads the skin again): the other
+# three were 550 KB that it read and kept for nothing.
+VIEW_FILES = {name: 'Includes_Lumen%s.xml' % name[2:] for _, name in VIEWS}
+
+
 def main():
-	write('Includes_LumenLibraryTab.xml', E('includes', Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), tile(), overview(),
-	                                        Comment('The sections as tabs'), poster(), *wall_vars(), library_wall(), library_wall(True),
-	                                        Comment('The sections in a menu'), *column_vars(), library_columns(), library_columns(True)),
-	      "Home's Library tab: the Overview, and the four views of its sections")
+	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), tile(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
+	views = [library_wall(), library_wall(True)]
+	both += [Comment('The sections in a menu'), *column_vars()]
+	views += [library_columns(), library_columns(True)]
+	write('Includes_LumenLibraryTab.xml', E('includes', *both), "Home's Library tab: the Overview, and what the four views of its sections share")
+	for view in views:
+		write(VIEW_FILES[view.attrs['name']], E('includes', view), "Home's Library tab: one of the four views of its sections (tools/build_library_tab.py)", was='Includes_LumenLibraryTab.xml')
 
 
 if __name__ == '__main__':
