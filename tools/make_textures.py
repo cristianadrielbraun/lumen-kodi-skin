@@ -978,7 +978,7 @@ def generate(shape):
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
 	# Manage rows (build_manage_rows.py): Home's rows drawn small, and what lies under the selected one, as tall as its style takes
-	from build_manage_rows import ROOM, SLOT
+	from build_manage_rows import CORNER, PART, ROOM, SLOT
 	for name, look in setting_art.row_looks(corner).items():
 		if name.startswith('style_'):
 			look.putalpha(rounded(228, 122, 12).getchannel('A'))
@@ -988,8 +988,12 @@ def generate(shape):
 		plate.paste(rounded(868, tall - 4, 16), (0, 0))
 		save(plate, 'settings/rows_plate_%d.png' % tall)
 		edge = Image.new('RGBA', (868, SLOT), (255, 255, 255, 0))
-		edge.paste(ring(868, tall - 4, corner(16), 4, exact=True), (0, 0))
+		edge.paste(ring(868, tall - 4, corner(CORNER), 4, exact=True), (0, 0))
 		save(edge, 'settings/rows_ring_%d.png' % tall)
+	# that ring goes with a row that is moved; the one that goes from row to row is in parts, as it gets taller and shorter on its way: its ends, and a piece of its sides
+	edge = ring(868, 3 * PART, corner(CORNER), 4, exact=True)
+	for part, y, tall in (('top', 0, PART - CORNER), ('side', PART, PART - 2 * CORNER), ('end', 2 * PART + CORNER, PART - CORNER)):
+		save(edge.crop((0, y, 868, y + tall)), 'settings/rows_ring_%s.png' % part)
 	save(ring(248, 142, around(12, 10), 4, exact=True), 'ring_style.png')
 	# the list picker (build_list_picker.py): the ring round a list's card, and the large picture's mask and shade
 	from build_list_picker import CARD_H, CARD_W, HERO_H, SIDE_W

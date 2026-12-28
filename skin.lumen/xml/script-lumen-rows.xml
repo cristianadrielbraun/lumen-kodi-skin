@@ -300,6 +300,7 @@
 							<include content="L_Scroll">
 								<param name="time" value="220" />
 							</include>
+							<pagecontrol>21</pagecontrol>
 							<control type="group">
 								<height>414</height>
 								<width>884</width>
@@ -350,6 +351,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.0.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),100) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -358,6 +361,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.0.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),100) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -391,6 +396,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.0.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),100) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -399,6 +406,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.0.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),100) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -427,7 +436,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.0.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),100) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),100) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -490,22 +499,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.IsEqual(Window.Property(b.0.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.Contains(Window.Property(b.rooms),.0r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.IsEqual(Window.Property(b.0.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.Contains(Window.Property(b.rooms),.0r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.IsEqual(Window.Property(b.0.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.Contains(Window.Property(b.rooms),.0r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.IsEqual(Window.Property(b.0.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.0.name)) + String.Contains(Window.Property(b.rooms),.0r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -546,6 +555,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.1.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),101) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -554,6 +565,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.1.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),101) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -587,6 +600,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.1.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),101) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -595,6 +610,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.1.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),101) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -623,7 +640,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.1.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),101) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),101) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -686,22 +703,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.IsEqual(Window.Property(b.1.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.Contains(Window.Property(b.rooms),.1r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.IsEqual(Window.Property(b.1.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.Contains(Window.Property(b.rooms),.1r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.IsEqual(Window.Property(b.1.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.Contains(Window.Property(b.rooms),.1r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.IsEqual(Window.Property(b.1.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.1.name)) + String.Contains(Window.Property(b.rooms),.1r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -742,6 +759,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.2.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),102) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -750,6 +769,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.2.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),102) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -783,6 +804,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.2.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),102) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -791,6 +814,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.2.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),102) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -819,7 +844,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.2.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),102) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),102) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -881,22 +906,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.IsEqual(Window.Property(b.2.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.Contains(Window.Property(b.rooms),.2r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.IsEqual(Window.Property(b.2.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.Contains(Window.Property(b.rooms),.2r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.IsEqual(Window.Property(b.2.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.Contains(Window.Property(b.rooms),.2r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.IsEqual(Window.Property(b.2.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.2.name)) + String.Contains(Window.Property(b.rooms),.2r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -937,6 +962,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.3.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),103) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -945,6 +972,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.3.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),103) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -978,6 +1007,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.3.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),103) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -986,6 +1017,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.3.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),103) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1014,7 +1047,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.3.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),103) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),103) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -1076,22 +1109,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.IsEqual(Window.Property(b.3.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.Contains(Window.Property(b.rooms),.3r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.IsEqual(Window.Property(b.3.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.Contains(Window.Property(b.rooms),.3r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.IsEqual(Window.Property(b.3.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.Contains(Window.Property(b.rooms),.3r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.IsEqual(Window.Property(b.3.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.3.name)) + String.Contains(Window.Property(b.rooms),.3r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -1132,6 +1165,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.4.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),104) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1140,6 +1175,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.4.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),104) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1173,6 +1210,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.4.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),104) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1181,6 +1220,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.4.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),104) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1209,7 +1250,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.4.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),104) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),104) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -1271,22 +1312,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.IsEqual(Window.Property(b.4.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.Contains(Window.Property(b.rooms),.4r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.IsEqual(Window.Property(b.4.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.Contains(Window.Property(b.rooms),.4r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.IsEqual(Window.Property(b.4.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.Contains(Window.Property(b.rooms),.4r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.IsEqual(Window.Property(b.4.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.4.name)) + String.Contains(Window.Property(b.rooms),.4r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -1327,6 +1368,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.5.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),105) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1335,6 +1378,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.5.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),105) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1368,6 +1413,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.5.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),105) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1376,6 +1423,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.5.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),105) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1404,7 +1453,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.5.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),105) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),105) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -1466,22 +1515,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.IsEqual(Window.Property(b.5.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.Contains(Window.Property(b.rooms),.5r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.IsEqual(Window.Property(b.5.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.Contains(Window.Property(b.rooms),.5r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.IsEqual(Window.Property(b.5.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.Contains(Window.Property(b.rooms),.5r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.IsEqual(Window.Property(b.5.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.5.name)) + String.Contains(Window.Property(b.rooms),.5r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -1522,6 +1571,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.6.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),106) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1530,6 +1581,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.6.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),106) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1563,6 +1616,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.6.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),106) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1571,6 +1626,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.6.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),106) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1599,7 +1656,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.6.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),106) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),106) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -1661,22 +1718,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.IsEqual(Window.Property(b.6.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.Contains(Window.Property(b.rooms),.6r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.IsEqual(Window.Property(b.6.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.Contains(Window.Property(b.rooms),.6r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.IsEqual(Window.Property(b.6.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.Contains(Window.Property(b.rooms),.6r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.IsEqual(Window.Property(b.6.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.6.name)) + String.Contains(Window.Property(b.rooms),.6r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -1717,6 +1774,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.7.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),107) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1725,6 +1784,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.7.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),107) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1758,6 +1819,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.7.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),107) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1766,6 +1829,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.7.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),107) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1794,7 +1859,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.7.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),107) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),107) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -1856,22 +1921,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.IsEqual(Window.Property(b.7.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.Contains(Window.Property(b.rooms),.7r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.IsEqual(Window.Property(b.7.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.Contains(Window.Property(b.rooms),.7r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.IsEqual(Window.Property(b.7.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.Contains(Window.Property(b.rooms),.7r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.IsEqual(Window.Property(b.7.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.7.name)) + String.Contains(Window.Property(b.rooms),.7r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -1912,6 +1977,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.8.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),108) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1920,6 +1987,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.8.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),108) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1953,6 +2022,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.8.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),108) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -1961,6 +2032,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.8.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),108) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -1989,7 +2062,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.8.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),108) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),108) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -2051,22 +2124,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.IsEqual(Window.Property(b.8.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.Contains(Window.Property(b.rooms),.8r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.IsEqual(Window.Property(b.8.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.Contains(Window.Property(b.rooms),.8r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.IsEqual(Window.Property(b.8.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.Contains(Window.Property(b.rooms),.8r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.IsEqual(Window.Property(b.8.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.8.name)) + String.Contains(Window.Property(b.rooms),.8r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -2107,6 +2180,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.9.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),109) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2115,6 +2190,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.9.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),109) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2148,6 +2225,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.9.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),109) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2156,6 +2235,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.9.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),109) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2184,7 +2265,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.9.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),109) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),109) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -2246,22 +2327,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.IsEqual(Window.Property(b.9.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.Contains(Window.Property(b.rooms),.9r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.IsEqual(Window.Property(b.9.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.Contains(Window.Property(b.rooms),.9r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.IsEqual(Window.Property(b.9.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.Contains(Window.Property(b.rooms),.9r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.IsEqual(Window.Property(b.9.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.9.name)) + String.Contains(Window.Property(b.rooms),.9r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -2302,6 +2383,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.10.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),110) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2310,6 +2393,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.10.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),110) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2343,6 +2428,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.10.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),110) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2351,6 +2438,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.10.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),110) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2379,7 +2468,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.10.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),110) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),110) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -2441,22 +2530,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.IsEqual(Window.Property(b.10.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.Contains(Window.Property(b.rooms),.10r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.IsEqual(Window.Property(b.10.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.Contains(Window.Property(b.rooms),.10r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.IsEqual(Window.Property(b.10.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.Contains(Window.Property(b.rooms),.10r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.IsEqual(Window.Property(b.10.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.10.name)) + String.Contains(Window.Property(b.rooms),.10r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -2497,6 +2586,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.11.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),111) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2505,6 +2596,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.11.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),111) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2538,6 +2631,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.11.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),111) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2546,6 +2641,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.11.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),111) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2574,7 +2671,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.11.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),111) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),111) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -2636,22 +2733,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.IsEqual(Window.Property(b.11.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.Contains(Window.Property(b.rooms),.11r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.IsEqual(Window.Property(b.11.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.Contains(Window.Property(b.rooms),.11r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.IsEqual(Window.Property(b.11.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.Contains(Window.Property(b.rooms),.11r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.IsEqual(Window.Property(b.11.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.11.name)) + String.Contains(Window.Property(b.rooms),.11r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -2692,6 +2789,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.12.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),112) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2700,6 +2799,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.12.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),112) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2733,6 +2834,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.12.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),112) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2741,6 +2844,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.12.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),112) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2769,7 +2874,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.12.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),112) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),112) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -2831,22 +2936,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.IsEqual(Window.Property(b.12.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.Contains(Window.Property(b.rooms),.12r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.IsEqual(Window.Property(b.12.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.Contains(Window.Property(b.rooms),.12r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.IsEqual(Window.Property(b.12.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.Contains(Window.Property(b.rooms),.12r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.IsEqual(Window.Property(b.12.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.12.name)) + String.Contains(Window.Property(b.rooms),.12r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -2887,6 +2992,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.13.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),113) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2895,6 +3002,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.13.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),113) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2928,6 +3037,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.13.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),113) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -2936,6 +3047,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.13.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),113) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -2964,7 +3077,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.13.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),113) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),113) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -3026,22 +3139,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.IsEqual(Window.Property(b.13.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.Contains(Window.Property(b.rooms),.13r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.IsEqual(Window.Property(b.13.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.Contains(Window.Property(b.rooms),.13r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.IsEqual(Window.Property(b.13.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.Contains(Window.Property(b.rooms),.13r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.IsEqual(Window.Property(b.13.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.13.name)) + String.Contains(Window.Property(b.rooms),.13r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -3082,6 +3195,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.14.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),114) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3090,6 +3205,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.14.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),114) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3123,6 +3240,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.14.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),114) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3131,6 +3250,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.14.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),114) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3159,7 +3280,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.14.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),114) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),114) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -3221,22 +3342,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.IsEqual(Window.Property(b.14.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.Contains(Window.Property(b.rooms),.14r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.IsEqual(Window.Property(b.14.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.Contains(Window.Property(b.rooms),.14r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.IsEqual(Window.Property(b.14.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.Contains(Window.Property(b.rooms),.14r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.IsEqual(Window.Property(b.14.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.14.name)) + String.Contains(Window.Property(b.rooms),.14r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -3277,6 +3398,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.15.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),115) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3285,6 +3408,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.15.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),115) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3318,6 +3443,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.15.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),115) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3326,6 +3453,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.15.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),115) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3354,7 +3483,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.15.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),115) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),115) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -3416,22 +3545,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.IsEqual(Window.Property(b.15.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.Contains(Window.Property(b.rooms),.15r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.IsEqual(Window.Property(b.15.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.Contains(Window.Property(b.rooms),.15r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.IsEqual(Window.Property(b.15.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.Contains(Window.Property(b.rooms),.15r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.IsEqual(Window.Property(b.15.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.15.name)) + String.Contains(Window.Property(b.rooms),.15r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -3472,6 +3601,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.16.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),116) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3480,6 +3611,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.16.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),116) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3513,6 +3646,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.16.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),116) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3521,6 +3656,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.16.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),116) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3549,7 +3686,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.16.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),116) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),116) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -3611,22 +3748,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.IsEqual(Window.Property(b.16.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.Contains(Window.Property(b.rooms),.16r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.IsEqual(Window.Property(b.16.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.Contains(Window.Property(b.rooms),.16r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.IsEqual(Window.Property(b.16.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.Contains(Window.Property(b.rooms),.16r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.IsEqual(Window.Property(b.16.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.16.name)) + String.Contains(Window.Property(b.rooms),.16r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -3667,6 +3804,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.17.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),117) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3675,6 +3814,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.17.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),117) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3708,6 +3849,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.17.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),117) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3716,6 +3859,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.17.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),117) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3744,7 +3889,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.17.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),117) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),117) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -3806,22 +3951,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.IsEqual(Window.Property(b.17.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.Contains(Window.Property(b.rooms),.17r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.IsEqual(Window.Property(b.17.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.Contains(Window.Property(b.rooms),.17r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.IsEqual(Window.Property(b.17.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.Contains(Window.Property(b.rooms),.17r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.IsEqual(Window.Property(b.17.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.17.name)) + String.Contains(Window.Property(b.rooms),.17r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -3862,6 +4007,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.18.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),118) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3870,6 +4017,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.18.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),118) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3903,6 +4052,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.18.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),118) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -3911,6 +4062,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.18.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),118) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -3939,7 +4092,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.18.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),118) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),118) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4001,22 +4154,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.IsEqual(Window.Property(b.18.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.Contains(Window.Property(b.rooms),.18r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.IsEqual(Window.Property(b.18.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.Contains(Window.Property(b.rooms),.18r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.IsEqual(Window.Property(b.18.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.Contains(Window.Property(b.rooms),.18r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.IsEqual(Window.Property(b.18.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.18.name)) + String.Contains(Window.Property(b.rooms),.18r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -4057,6 +4210,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.19.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),119) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4065,6 +4220,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.19.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),119) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4098,6 +4255,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.19.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),119) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4106,6 +4265,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.19.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),119) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4134,7 +4295,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.19.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),119) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),119) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4196,22 +4357,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.IsEqual(Window.Property(b.19.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.Contains(Window.Property(b.rooms),.19r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.IsEqual(Window.Property(b.19.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.Contains(Window.Property(b.rooms),.19r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.IsEqual(Window.Property(b.19.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.Contains(Window.Property(b.rooms),.19r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.IsEqual(Window.Property(b.19.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.19.name)) + String.Contains(Window.Property(b.rooms),.19r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -4252,6 +4413,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.20.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),120) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4260,6 +4423,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.20.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),120) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4293,6 +4458,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.20.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),120) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4301,6 +4468,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.20.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),120) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4329,7 +4498,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.20.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),120) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),120) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4391,22 +4560,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.IsEqual(Window.Property(b.20.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.Contains(Window.Property(b.rooms),.20r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.IsEqual(Window.Property(b.20.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.Contains(Window.Property(b.rooms),.20r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.IsEqual(Window.Property(b.20.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.Contains(Window.Property(b.rooms),.20r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.IsEqual(Window.Property(b.20.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.20.name)) + String.Contains(Window.Property(b.rooms),.20r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -4447,6 +4616,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.21.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),121) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4455,6 +4626,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.21.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),121) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4488,6 +4661,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.21.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),121) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4496,6 +4671,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.21.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),121) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4524,7 +4701,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.21.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),121) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),121) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4586,22 +4763,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.IsEqual(Window.Property(b.21.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.Contains(Window.Property(b.rooms),.21r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.IsEqual(Window.Property(b.21.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.Contains(Window.Property(b.rooms),.21r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.IsEqual(Window.Property(b.21.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.Contains(Window.Property(b.rooms),.21r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.IsEqual(Window.Property(b.21.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.21.name)) + String.Contains(Window.Property(b.rooms),.21r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -4642,6 +4819,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.22.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),122) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4650,6 +4829,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.22.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),122) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4683,6 +4864,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.22.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),122) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4691,6 +4874,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.22.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),122) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4719,7 +4904,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.22.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),122) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),122) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4781,22 +4966,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.IsEqual(Window.Property(b.22.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.Contains(Window.Property(b.rooms),.22r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.IsEqual(Window.Property(b.22.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.Contains(Window.Property(b.rooms),.22r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.IsEqual(Window.Property(b.22.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.Contains(Window.Property(b.rooms),.22r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.IsEqual(Window.Property(b.22.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.22.name)) + String.Contains(Window.Property(b.rooms),.22r336.)</visible>
 							</control>
 							<control type="group">
 								<height>336</height>
@@ -4837,6 +5022,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.23.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),123) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4845,6 +5032,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.23.room)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),123) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4878,6 +5067,8 @@
 											<height>336</height>
 											<texture colordiffuse="FF45454F">lumen/settings/rows_plate_$INFO[Window.Property(b.23.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),123) + !String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>8</left>
@@ -4886,6 +5077,8 @@
 											<height>336</height>
 											<texture colordiffuse="1FFFFFFF">lumen/settings/rows_plate_$INFO[Window.Property(b.23.wasroom)].png</texture>
 											<visible>String.IsEqual(Window.Property(b.at),123) + !!String.IsEmpty(Window.Property(b.moving))</visible>
+											<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+											<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 										</control>
 										<control type="image">
 											<left>20</left>
@@ -4914,7 +5107,7 @@
 										<width>868</width>
 										<height>336</height>
 										<texture>lumen/settings/rows_ring_$INFO[Window.Property(b.23.room)].png</texture>
-										<visible>String.IsEqual(Window.Property(b.at),123) + ControlGroup(20).HasFocus()</visible>
+										<visible>String.IsEqual(Window.Property(b.at),123) + ControlGroup(20).HasFocus() + !String.IsEmpty(Window.Property(b.held))</visible>
 										<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
 										<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
 									</control>
@@ -4975,22 +5168,22 @@
 							<control type="group">
 								<height>260</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.IsEqual(Window.Property(b.23.room),180)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.Contains(Window.Property(b.rooms),.23r180.)</visible>
 							</control>
 							<control type="group">
 								<height>278</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.IsEqual(Window.Property(b.23.room),198)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.Contains(Window.Property(b.rooms),.23r198.)</visible>
 							</control>
 							<control type="group">
 								<height>326</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.IsEqual(Window.Property(b.23.room),246)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.Contains(Window.Property(b.rooms),.23r246.)</visible>
 							</control>
 							<control type="group">
 								<height>416</height>
 								<width>1</width>
-								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.IsEqual(Window.Property(b.23.room),336)</visible>
+								<visible>!String.IsEmpty(Window.Property(b.23.name)) + String.Contains(Window.Property(b.rooms),.23r336.)</visible>
 							</control>
 							<control type="group">
 								<height>104</height>
@@ -5100,6 +5293,335 @@
 									<onleft>noop</onleft>
 									<onright>60</onright>
 								</control>
+							</control>
+						</control>
+						<control type="scrollbar" id="21">
+							<left>0</left>
+							<top>0</top>
+							<width>1</width>
+							<height>1</height>
+							<texturesliderbackground></texturesliderbackground>
+							<texturesliderbar></texturesliderbar>
+							<texturesliderbarfocus></texturesliderbarfocus>
+							<orientation>vertical</orientation>
+							<showonepage>true</showonepage>
+						</control>
+						<control type="group">
+							<left>56</left>
+							<top>124</top>
+							<width>868</width>
+							<height>788</height>
+							<visible>ControlGroup(20).HasFocus() + !String.IsEqual(Window.Property(b.at),199)</visible>
+							<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Visible</animation>
+							<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite) + !!String.IsEmpty(Window.Property(b.moving))">Hidden</animation>
+							<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEmpty(Window.Property(b.held))">Conditional</animation>
+							<control type="image">
+								<left>0</left>
+								<top>16</top>
+								<width>868</width>
+								<height>92</height>
+								<texture>lumen/settings/rows_ring_side.png</texture>
+								<animation effect="slide" start="0,0" end="0,1" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.high),.512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.0),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.1),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.high.2),.u512.)">Conditional</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>16</top>
+								<width>868</width>
+								<height>92</height>
+								<texture>lumen/settings/rows_ring_side.png</texture>
+								<animation effect="slide" start="0,0" end="0,1" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.low),.512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.0),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.1),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.low.2),.u512.)">Conditional</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>868</width>
+								<height>108</height>
+								<texture>lumen/settings/rows_ring_top.png</texture>
+								<animation effect="slide" start="0,0" end="0,1" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.top),.512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.0),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.1),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.top.2),.u512.)">Conditional</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>16</top>
+								<width>868</width>
+								<height>108</height>
+								<texture>lumen/settings/rows_ring_end.png</texture>
+								<animation effect="slide" start="0,0" end="0,1" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="0" reversible="false" condition="String.Contains(Window.Property(b.ring.end),.512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.0),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.1),.u512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.d512.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-1" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u1.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-2" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u2.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-4" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u4.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-8" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u8.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-16" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u16.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-32" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u32.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-64" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u64.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-128" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u128.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-256" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u256.)">Conditional</animation>
+								<animation effect="slide" start="0,0" end="0,-512" time="220" tween="cubic" easing="out" reversible="false" condition="String.Contains(Window.Property(b.ring.end.2),.u512.)">Conditional</animation>
 							</control>
 						</control>
 					</control>

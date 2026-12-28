@@ -7,12 +7,15 @@ At the left the page as Home has it, drawn small: what is over the rows, the row
 its name, the styles it can have, and what else can be done with it; for Add a row, what there is to add. builder.py says it all in properties of the window:
 
   b.page   movie or tv      b.at      the id of the selected row's button        b.moving  a row is being moved
+  b.held   it takes the ring along, until builder.py knows where the page has come to rest
   b.name, b.from   the selected row, and where its titles come from
   b.open, b.ready   the window has been loaded: its panel comes in; that has come to rest: what is on it fades in
   b.what, b.about   under the styles: the name of the one the focus is on, and what it is
   b.<n>.go    how row n comes to where it is and to its look (rides()), and b.<n>.was, .wasroom   the look it had; b.199.go   the same for Add a row
   b.turn, b.tell, b.grid, b.picked   a, then b, then a: another row is selected, other words are under the styles, other styles are there, one was chosen; b.flip   the page changed: r or l
+  b.ring.<part>, b.ring.<part>.<turn>   where each part of the ring is, and how it goes on from there (glides())
   b.<n>.name, .style, .label, .look, .room   row n: its name, the style, its name, which set of colours, and how much room it takes (ROOM)
+  b.rooms   the last of all rows at once, for the length of the page: .0r180.1r198.
 
 A page of rows that aren't all as tall, made as Home's is (build_row_styles.py): each row's group has the height of the tallest, SLOT, and the next one lies over
 what it doesn't need; a style that takes more than the least has a gap after it. So a row that has the focus is always whole on the page, whatever style it gets."""
@@ -25,8 +28,11 @@ SLOTS, FIRST = 24, 100  # lumen/config.py SLOTS; the first row's button
 HEAD = 40  # a row's name, over its cards
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}  # keep in sync with lumen/builder.py
 SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
+PART = LEAST - 4  # the ring round the selected row is of four parts, two ends and two pieces of its sides, which lie over each other as far as the row is low. They are all
+CORNER = 16  # there in the lowest, as tall as this, so each leaves free the corners that aren't its own
+TURNS = 3  # keep in sync with lumen/builder.py
 TIME = 220  # ms, as long as the page takes to scroll
-WAIT, ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 9, 199, 30, 31, 50, 60, 9000, 41, 42, 43
+PLACE, WAIT, ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 21, 9, 199, 30, 31, 50, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
 CARD_W, CARD_H, STEP, TALL = 228, 122, 251, 180  # a style's drawing, and from one to the next
@@ -39,6 +45,7 @@ def window():
 	prop = lambda name: 'Window.Property(b.%s)' % name
 	said = lambda name: '$INFO[%s]' % prop(name)
 	moving = '!String.IsEmpty(%s)' % prop('moving')
+	held = '!String.IsEmpty(%s)' % prop('held')
 	there = lambda n: '!String.IsEmpty(%s)' % prop('%d.name' % n)
 	selected = lambda id: 'String.IsEqual(%s,%d)' % (prop('at'), id)
 	on_rows = 'ControlGroup(20).HasFocus()'
@@ -64,6 +71,13 @@ def window():
 		"""What a row does from where it was to where it is. How far that is has no place in a condition, so it is put together of slides of 4, 8, 16... to 128, each with a word of its own:
 		d down, u up (a + in a condition is an and)."""
 		return [starts(word(n, way + ab + str(far)), 'slide', '0,%s%d' % (sign, far), '0,0') for ab in 'ab' for way, sign in (('d', '-'), ('u', '')) for far in (2 ** k for k in range(2, 8))]
+	def glides(part):
+		"""Where a part of the ring is (0 to 1023 down the page, of 1, 2, 4...), and up to three ways it is still going, the last ones the user asked for: d down, u up. They add up, so that
+		a key pressed before the ring is there sends it on from where it is."""
+		bits = [2 ** k for k in range(10)]
+		at = lambda key, what: 'String.Contains(%s,.%s.)' % (prop('ring.' + key), what)
+		return [*[E('animation', 'Conditional', effect='slide', start='0,0', end='0,%d' % far, time='0', reversible='false', condition=at(part, far)) for far in bits],
+			*[starts(at('%s.%d' % (part, turn), way + str(far)), 'slide', '0,0', '0,%s%d' % (sign, far)) for turn in range(TURNS) for way, sign in (('d', ''), ('u', '-')) for far in bits]]
 	comes = lambda n, start, end: [starts(word(n, 'x' + ab), 'fade', start, end) for ab in 'ab']
 	lit = lambda time=120: [E('animation', kind, effect='fade', start=start, end=end, time=str(time), condition='!%s + !%s' % (LITE, moving)) for kind, start, end in (('Visible', '0', '100'), ('Hidden', '100', '0'))]
 
@@ -73,18 +87,19 @@ def window():
 
 		def look(style, room):
 			"""A row without its name: the plate under it when it is selected, and its cards, darker when it isn't."""
-			plate = lambda colour, when: image(8, 0, 868, SLOT, 'lumen/settings/rows_plate_%s.png' % said('%d.%s' % (n, room)), colour, None, when)
+			plate = lambda colour, when, *more: image(8, 0, 868, SLOT, 'lumen/settings/rows_plate_%s.png' % said('%d.%s' % (n, room)), colour, None, when, *more)
 			cards = lambda colour, *more: image(20, HEAD, 845, 282, 'lumen/settings/rows_row_%s_%s.png' % (said('%d.%s' % (n, style)), said('%d.look' % n)), colour, None, *more)
-			return [plate('FF45454F', '%s + %s' % (mine, moving)), plate('1FFFFFFF', '%s + !%s' % (mine, moving)), cards('99FFFFFF', '!' + mine, *lit()), cards(None, mine, *lit())]
+			return [plate('FF45454F', '%s + %s' % (mine, moving), *lit()), plate('1FFFFFFF', '%s + !%s' % (mine, moving), *lit()), cards('99FFFFFF', '!' + mine, *lit()), cards(None, mine, *lit())]
 		row = control('group', E('height', SLOT), E('width', PAGE_W), vis(there(n)), control('group', *rides(n),
 			control('group', *comes(n, '0', '100'), *look('style', 'room')),
 			control('group', vis('!String.IsEmpty(%s)' % prop('%d.was' % n)), *comes(n, '100', '0'), *look('was', 'wasroom')),
-			image(8, 0, 868, SLOT, 'lumen/settings/rows_ring_%s.png' % said('%d.room' % n), None, None, '%s + %s' % (mine, on_rows), *lit()),
+			# a row that is moved takes the ring along; else it goes from row to row, over all of them (glides())
+			image(8, 0, 868, SLOT, 'lumen/settings/rows_ring_%s.png' % said('%d.room' % n), None, None, '%s + %s + %s' % (mine, on_rows, held), *lit()),
 			label(28, 4, 560, 34, 'L_SrcL1', 'lumen_text', said('%d.name' % n)),
 			label(596, 4, 260, 34, 'L_Small', 'lumen_text_dim', said('%d.label' % n), None, 'right', vis('![%s + %s]' % (mine, moving)), *comes(n, '0', '100')),
 			label(596, 4, 260, 34, 'L_Small', 'lumen_text', said('place'), None, 'right', vis('%s + %s' % (mine, moving)))),
 			bare(id, PAGE_W, SLOT, *goes(n), E('onleft', 'noop'), E('onright', STYLES, condition='!' + moving)))
-		gaps = [control('group', E('height', tall - LEAST + SLOT - LEAST), E('width', 1), vis('%s + String.IsEqual(%s,%d)' % (there(n), prop('%d.room' % n), tall)))
+		gaps = [control('group', E('height', tall - LEAST + SLOT - LEAST), E('width', 1), vis('%s + String.Contains(%s,.%dr%d.)' % (there(n), prop('rooms'), n, tall)))
 		        for tall in sorted(set(ROOM.values())) if tall > LEAST]
 		return [row, *gaps]
 	add = control('group', E('height', 104), E('width', PAGE_W), control('group', *rides(ADD),
@@ -95,10 +110,15 @@ def window():
 	flips = [starts('String.IsEqual(%s,%s)' % (prop('flip'), way), effect, start, end) for way, by in (('r', 10), ('l', -10)) for effect, start, end in (('slide', '%d,0' % by, '0,0'), ('fade', '0', '100'))]
 	plate = image(PAD, PAGE_Y, PAGE_W, PAGE_H, 'lumen/card22.png', 'FF0D0D10', '22')
 	page = [
-		control('group', *flips, control('grouplist', *box(PAD, PAGE_Y + 8, PAGE_W, PAGE_H - 16), E('orientation', 'vertical'), E('itemgap', LEAST - SLOT), E('usecontrolcoords', 'true'), use('L_Scroll', time='220'),
+		control('group', *flips, control('grouplist', *box(PAD, PAGE_Y + 8, PAGE_W, PAGE_H - 16), E('orientation', 'vertical'), E('itemgap', LEAST - SLOT), E('usecontrolcoords', 'true'), use('L_Scroll', time='220'), E('pagecontrol', PLACE),
 			# what is over the rows of Home; as with the rows, the next begins over its end
 			control('group', E('height', 206 + SLOT - LEAST), E('width', PAGE_W), image(20, 0, 845, 210, 'lumen/settings/rows_top_%s.png' % said('page'), 'B3FFFFFF')),
-			*[c for n in range(SLOTS) for c in slot(n)], add, id=20))]
+			*[c for n in range(SLOTS) for c in slot(n)], add, id=20),
+			# nobody sees it: Kodi tells it how far the page is scrolled, and builder.py reads that from its label
+			control('scrollbar', *box(0, 0, 1, 1), E('texturesliderbackground', ''), E('texturesliderbar', ''), E('texturesliderbarfocus', ''), E('orientation', 'vertical'), E('showonepage', 'true'), id=PLACE),
+			control('group', *box(PAD + 8, PAGE_Y + 8, 868, PAGE_H - 16), vis('%s + !%s' % (on_rows, selected(ADD))), *lit(), E('animation', 'Conditional', effect='fade', start='100', end='0', time='0', condition=held),
+				*[image(0, y, 868, tall, 'lumen/settings/rows_ring_%s.png' % picture, None, None, None, *glides(part)) for part, picture, y, tall in (
+					('high', 'side', CORNER, PART - 2 * CORNER), ('low', 'side', CORNER, PART - 2 * CORNER), ('top', 'top', 0, PART - CORNER), ('end', 'end', CORNER, PART - CORNER))]))]
 
 	# the pages: the one that shows has a soft pill, the focus a white one
 	tab_w, tab_x = 210, PAD + PAGE_W - 2 * 210

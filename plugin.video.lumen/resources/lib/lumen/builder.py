@@ -16,9 +16,10 @@ from lumen.lang import t
 
 XML = 'script-lumen-rows.xml'
 # keep in sync with tools/build_manage_rows.py
-FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
+PLACE, FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 21, 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
+LEAST, PARTS, TURNS = min(ROOM.values()), ('top', 'high', 'low', 'end'), 3  # the ring
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'hint': 'Up and Down move the row, OK leaves it there'}
@@ -31,6 +32,7 @@ class Builder(stage.Stage):
 	lock = threading.RLock()  # Kodi calls onFocus, onClick and onAction from this script's thread, and also while a dialog that one of them opened is there
 	page, at, moving, trying, started = 'movie', FIRST, None, False, False
 	shown, off = (None, []), 0  # move(), scroll()
+	inside, ways, turned, rest = False, None, 0, None  # ring(): whether it is seen, how its parts go on, which turn is next, and rested() to come
 	changed, after, waits = False, None, ()  # after: what to do once this is closed
 
 	def onInit(self):
@@ -69,6 +71,8 @@ class Builder(stage.Stage):
 		looks = [(row, style if style and row is self.row else rowstyles.of(row)) for row in self.list[:config.SLOTS]]
 		with self.together():
 			self.move([(row['key'], now) for row, now in looks])
+			# in one word: were it one for each row, the page would get longer or shorter in between, and Kodi's scrollbar forgets where it is (rested())
+			self.say('rooms', '.%s.' % '.'.join('%dr%d' % (n, ROOM[now]) for n, (_, now) in enumerate(looks)))
 			self.say('page', self.page)
 			self.say('addto', t('It goes to the end of Movies') if self.page == 'movie' else t('It goes to the end of TV Shows'))
 			for n in range(config.SLOTS):
@@ -76,9 +80,10 @@ class Builder(stage.Stage):
 				self.say('%d.name' % n, t(row['title']) if row else '')
 				if row:
 					self.say('%d.style' % n, now)
-					self.say('%d.label' % n, t(rowstyles.NAMES[now]))
 					self.say('%d.room' % n, ROOM[now])
+					self.say('%d.label' % n, t(rowstyles.NAMES[now]))
 					self.say('%d.look' % n, sum(map(ord, row['key'])) % 2)  # a row keeps its colours as it moves
+			self.ring()
 
 	def move(self, now):
 		"""Say how the rows come from what was there to what is: slide, and fade when they look different or are new. now: [(key, style)]."""
@@ -116,6 +121,61 @@ class Builder(stage.Stage):
 		y = TOP + sum(ROOM[style] for _, style in rows[:self.at - FIRST])
 		tall = LAST if self.at == ADD else SLOT
 		self.off = 0 if self.at == FIRST else y if y < self.off else max(self.off, y + tall - PAGE)
+		self.off = max(0, min(self.off, TOP + sum(ROOM[style] for _, style in rows) + LAST - PAGE))
+
+	def ring(self):
+		"""The ring goes to the selected row; with Add a row, which has none, it stays with the last. When it isn't seen it is there at once."""
+		styles = [style for _, style in self.shown[1]]
+		n = min(self.at - FIRST, len(styles) - 1)
+		if n < 0:
+			return
+		self.soon()
+		y, more = TOP + sum(ROOM[style] for style in styles[:n]) - self.off, ROOM[styles[n]] - LEAST
+		goal = [y, y + round(more / 3), y + round(more * 2 / 3), y + more]
+		if self.ways is None or self.still or not self.inside:
+			self.base, self.ways = goal, [[0] * len(PARTS) for _ in range(TURNS)]
+		else:
+			far = [to - at - sum(way) for to, at, way in zip(goal, self.base, zip(*self.ways))]
+			if not any(far):
+				return
+			self.ways[self.turned] = far
+			# the turn after this one starts from nothing: what it did, long since done, is part of where the ring is
+			self.turned = (self.turned + 1) % TURNS
+			self.base = [at + done for at, done in zip(self.base, self.ways[self.turned])]
+			self.ways[self.turned] = [0] * len(PARTS)
+		words = lambda far, way='': '.%s.' % '.'.join('%s%d' % (way, 2 ** k) for k in range(10) if abs(far) & 2 ** k) if far else ''
+		for p, part in enumerate(PARTS):
+			self.say('ring.' + part, words(self.base[p]))
+			for turn, way in enumerate(self.ways):
+				self.say('ring.%s.%d' % (part, turn), words(way[p], 'u' if way[p] < 0 else 'd'))
+
+	def soon(self):
+		if self.rest:
+			self.rest.cancel()
+		self.rest = threading.Timer(.3, self.rested)
+		self.rest.start()
+
+	def rested(self):
+		"""The page has come to rest where scroll() said, mostly; a focus that changes while it scrolls, or while a row is moved, can take it elsewhere."""
+		place, before = '', None
+		for _ in range(15):
+			place = xbmc.getInfoLabel('Control.GetLabel(%d)' % PLACE).split('/')[0]
+			if place == before:
+				break
+			before = place
+			xbmc.sleep(50)
+		with self.lock:
+			if self.gone or threading.current_thread() is not self.rest:
+				return
+			known = place.isdigit() and (int(place) or not xbmc.getCondVisibility('Container(20).HasPrevious'))  # 0 also as the page has got longer or shorter, until it scrolls
+			with self.together():
+				if known and int(place) != self.off:
+					self.off = int(place)
+					self.inside = self.inside and not self.said.get('held')
+					self.ring()
+					self.inside = FIRST <= self.focused() < ADD
+				if known and not self.moving:
+					self.say('held', '')
 
 	def select(self, id):
 		"""What is at the right is about this one."""
@@ -127,6 +187,7 @@ class Builder(stage.Stage):
 		row = self.row
 		self.say('at', id)
 		self.scroll(self.shown[1])
+		self.ring()
 		if not row:
 			return self.offer()
 		if before != t(row['title']):
@@ -205,6 +266,7 @@ class Builder(stage.Stage):
 					self.select(id)
 			elif id == STYLES:
 				self.look()
+			self.inside = FIRST <= id < ADD
 
 	def carry(self, id):
 		"""The focus went on to another place with a row that is moved: the row goes there, and the one of that place where it was."""
@@ -213,6 +275,7 @@ class Builder(stage.Stage):
 			return
 		self.list.insert(b, self.list.pop(a))
 		self.at = id
+		self.scroll(self.shown[1])  # Kodi did so with the rows as they were, and does again in go()
 		with self.together():
 			self.draw()
 			self.select(id)
@@ -233,10 +296,10 @@ class Builder(stage.Stage):
 				return
 			if action.getId() in BACK:
 				if self.moving:
-					self.rows[self.page], at = self.moving
+					self.rows[self.page], self.at = self.moving
 					self.drop()
 					self.draw()
-					self.go(at)
+					self.go(self.at)
 				elif self.getFocusId() in (STYLES, MORE, MOVE, RENAME, REMOVE):
 					self.setFocusId(self.at)
 				else:
@@ -247,6 +310,7 @@ class Builder(stage.Stage):
 	def drop(self):
 		self.moving = None
 		self.say('moving', '')
+		self.soon()
 
 	def onClick(self, id):
 		with self.lock:
@@ -274,6 +338,7 @@ class Builder(stage.Stage):
 				self.add()
 			elif id == MOVE:
 				self.moving = list(self.list), self.at
+				self.say('held', '1')
 				self.say('moving', '1')
 				self.setFocusId(self.at)
 			elif id == RENAME:
@@ -285,8 +350,9 @@ class Builder(stage.Stage):
 			elif id == REMOVE:
 				if manager.dialog.yesno(t('Remove row'), t(manager.REMOVE[self.page]) % t(self.row['title'])):
 					self.list.pop(self.at - FIRST)
+					self.at = min(self.at, FIRST + len(self.list) - 1)
 					self.keep()
-					self.go(min(self.at, FIRST + len(self.list) - 1))
+					self.go(self.at)
 
 	def add(self):
 		n = self.getControl(MORE).getSelectedPosition()
