@@ -937,8 +937,8 @@ def generate(shape):
 
 
 # Kept out of the bundle, as a file: Lumen's add-on names it (special://skin/media/...), and Kodi reads those from disk, never
-# from a bundle.
-LOOSE = ('more_poster.png',)
+# from a bundle. And POV's icon and wide picture (make_brand.py), which are only seen on a few pages.
+LOOSE = ('more_poster.png', 'pov.png', 'pov_wide.png')
 
 
 def packed():

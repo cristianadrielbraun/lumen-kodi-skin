@@ -1,5 +1,5 @@
 """Lumen's logo: the mark (a poster lit from behind, its light showing as a rim at the poster's top and right), the
-add-on icons and fanart of skin.lumen and plugin.video.lumen (Lumen Companion), and SVG masters in tools/brand/.
+add-on icons and fanart of skin.lumen and plugin.video.lumen (Lumen Companion), the icon POV has on Lumen's pages, and SVG masters in tools/brand/.
 
 The skin: the backlit poster, a dark card in front of warm light, on the near-black of Lumen's pages. Lumen Companion:
 the same mark reversed, dark on a warm tile, so the two read as a pair and tell apart in Kodi's add-on lists.
@@ -23,6 +23,7 @@ GAP_SMALL = 16  # the small-size cut (32 px and under): a wider gap that stays o
 INK = (20, 20, 24)  # Lumen's near-black, a shade above its page colour (lumen_page 0B0B0F) so the tile shows
 WARM = (234, 219, 192)  # the light
 POSTER = (64, 64, 74)  # the poster in front of the light
+POSTER_SMALL = (82, 82, 95)  # in POV's icon, where it is small
 
 
 def mark(size, disc, card, bg=None, scale=1.0, gap=GAP, origin=(0, 0)):
@@ -73,6 +74,28 @@ def svg(name, disc, card, bg=None, gap=GAP):
 def icon(disc, card, bg):
 	"""A Kodi add-on icon: 512 square, the mark at 80 % on its tile."""
 	return mark(512, disc, card, bg, scale=0.8).convert('RGB')
+
+
+def pov_icon():
+	"""POV's icon on Lumen's pages: its name, the O a small cut of the mark, the poster standing on the letters' line. On the 256 grid."""
+	n, u = 256 * 8, 8
+	at = lambda *v: [i * u for i in v]
+	cap, middle = 78, 128
+	light, poster = Image.new('L', (n, n), 0), Image.new('L', (n, n), 0)
+	d = ImageDraw.Draw(light)
+	d.ellipse(at(83, 87, 165, 169), fill=255)
+	d.rounded_rectangle(at(91, 104, 132, 184), radius=11 * u, fill=0)
+	ImageDraw.Draw(poster).rounded_rectangle(at(96.5, 109.5, 126.5, 167), radius=5 * u, fill=255)
+	font = ImageFont.truetype(os.path.join(FONTS, 'Inter-Bold.ttf'), int(cap / 0.727 * u))  # its capitals are 0.727 of its size
+	for letter, left, right in (('P', 20, None), ('V', None, 238)):
+		ink = Image.new('L', (n, n), 0)
+		ImageDraw.Draw(ink).text((n // 4, n // 4), letter, font=font, fill=255)
+		ink = ink.crop(ink.getbbox())
+		light.paste(255, (int(left * u if left else right * u - ink.width), int(middle * u - ink.height / 2)), ink)
+	img = Image.new('RGB', (n, n), INK)
+	img.paste(WARM, (0, 0), light)
+	img.paste(POSTER_SMALL, (0, 0), poster)
+	return img.resize((512, 512), Image.LANCZOS)
 
 
 def glow(size, centre, radius, colour, strength):
@@ -137,6 +160,11 @@ if __name__ == '__main__':
 		# fanart: the skin's backlit poster; the companion's mark all in the light (its one-colour version)
 		art = fanart(words, *((WARM, POSTER) if addon == 'skin.lumen' else (WARM, WARM)))
 		art.save(os.path.join(res, 'fanart.jpg'), quality=90, optimize=True)
+	pov = pov_icon()
+	pov.save(os.path.join(ROOT, 'skin.lumen', 'media', 'lumen', 'pov.png'), optimize=True)
+	wide = Image.new('RGB', (912, 513), INK)  # 16:9, for where an add-on's fanart is shown
+	wide.paste(pov, ((912 - 512) // 2, 0))
+	wide.save(os.path.join(ROOT, 'skin.lumen', 'media', 'lumen', 'pov_wide.png'), optimize=True)
 	# lockups and small sizes, for anywhere else
 	lockup(None, (0, 0, 0), black, black).save(os.path.join(BRAND, 'lumen-lockup-black.png'))
 	lockup(None, (255, 255, 255), white, white).save(os.path.join(BRAND, 'lumen-lockup-white.png'))

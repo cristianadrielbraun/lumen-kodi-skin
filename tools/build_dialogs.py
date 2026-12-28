@@ -615,10 +615,20 @@ def beam(x, y, w, *more):
 	               image((w - inner) // 2, 12, inner, 16, 'lumen/beam.png', None, None, None, glides()))
 
 
-def item_icon(x, y, w, h, on, cond=None):
+# POV, which Lumen plays with, has an icon in Lumen's look (make_brand.py pov_icon): shown in its place, POV's own files stay as they are
+POV_PICTURE = 'lumen/pov.png'
+POV_WIDE = 'lumen/pov_wide.png'  # where its fanart would be
+
+
+def is_pov(item):
+	"""By the add-on's id; what only has its icon (an event of the log) by that."""
+	return '[String.IsEqual({0}.Property(Addon.ID),plugin.video.pov) | String.EndsWith({0}.Icon,plugin.video.pov/pov.png)]'.format(item)
+
+
+def item_icon(x, y, w, h, on, cond=None, picture='$INFO[ListItem.Icon]'):
 	"""An item's icon in a row. On the focused row (on: drawn on the white pill) Kodi's Default*.png line icons take
 	the label's dark colour (L_RowIcon); artwork (add-on icons, logos, covers) keeps its own colours."""
-	return image(x, y, w, h, '$INFO[ListItem.Icon]', '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
+	return image(x, y, w, h, picture, '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
 
 
 def fades(time=160):

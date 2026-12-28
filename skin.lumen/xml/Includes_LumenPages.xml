@@ -14136,103 +14136,107 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.folder.in),addonbrowser) + [String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]">addons://</value>
 	</variable>
 	<variable name="L_AddonPicture">
-		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(ListItem.Icon,default)">$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyph">
-		<value condition="String.StartsWith(ListItem.Icon,default) + ![String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[ListItem.Icon]</value>
+		<value condition="String.StartsWith(ListItem.Icon,default) + ![[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]]">$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonPicture1">
-		<value condition="String.StartsWith(Container(9501).ListItem.Icon,default) + String.Contains(Container(9501).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItem.Icon,default)">$INFO[Container(9501).ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyph1">
-		<value condition="String.StartsWith(Container(9501).ListItem.Icon,default) + ![String.StartsWith(Container(9501).ListItem.Icon,default) + String.Contains(Container(9501).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItem.Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItem.Icon,default) + ![[String.IsEqual(Container(9501).ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItem.Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonPicture50">
-		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + String.Contains(Container(50).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(50).ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(50).ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(50).ListItem.Icon,default)">$INFO[Container(50).ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyph50">
-		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + ![String.StartsWith(Container(50).ListItem.Icon,default) + String.Contains(Container(50).ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(50).ListItem.Icon]</value>
+		<value condition="String.StartsWith(Container(50).ListItem.Icon,default) + ![[String.IsEqual(Container(50).ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(50).ListItem.Icon,plugin.video.pov/pov.png)]]">$INFO[Container(50).ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP0">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + String.Contains(Container(9501).ListItemPosition(0).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(0).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(0).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(0).Icon,default)">$INFO[Container(9501).ListItemPosition(0).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP0">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + String.Contains(Container(9501).ListItemPosition(0).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(0).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(0).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(0).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(0).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(0).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP1">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + String.Contains(Container(9501).ListItemPosition(1).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(1).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(1).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(1).Icon,default)">$INFO[Container(9501).ListItemPosition(1).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP1">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + String.Contains(Container(9501).ListItemPosition(1).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(1).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(1).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(1).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(1).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(1).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP2">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + String.Contains(Container(9501).ListItemPosition(2).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(2).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(2).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(2).Icon,default)">$INFO[Container(9501).ListItemPosition(2).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP2">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + String.Contains(Container(9501).ListItemPosition(2).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(2).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(2).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(2).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(2).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(2).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP3">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + String.Contains(Container(9501).ListItemPosition(3).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(3).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(3).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(3).Icon,default)">$INFO[Container(9501).ListItemPosition(3).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP3">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + String.Contains(Container(9501).ListItemPosition(3).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(3).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(3).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(3).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(3).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(3).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP4">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + String.Contains(Container(9501).ListItemPosition(4).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(4).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(4).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(4).Icon,default)">$INFO[Container(9501).ListItemPosition(4).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP4">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + String.Contains(Container(9501).ListItemPosition(4).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(4).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(4).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(4).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(4).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(4).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP5">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + String.Contains(Container(9501).ListItemPosition(5).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(5).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(5).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(5).Icon,default)">$INFO[Container(9501).ListItemPosition(5).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP5">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + String.Contains(Container(9501).ListItemPosition(5).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(5).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(5).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(5).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(5).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(5).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP6">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + String.Contains(Container(9501).ListItemPosition(6).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(6).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(6).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(6).Icon,default)">$INFO[Container(9501).ListItemPosition(6).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP6">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + String.Contains(Container(9501).ListItemPosition(6).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(6).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(6).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(6).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(6).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(6).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP7">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + String.Contains(Container(9501).ListItemPosition(7).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(7).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(7).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(7).Icon,default)">$INFO[Container(9501).ListItemPosition(7).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP7">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + String.Contains(Container(9501).ListItemPosition(7).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(7).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(7).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(7).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(7).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(7).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP8">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + String.Contains(Container(9501).ListItemPosition(8).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(8).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(8).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(8).Icon,default)">$INFO[Container(9501).ListItemPosition(8).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP8">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + String.Contains(Container(9501).ListItemPosition(8).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(8).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(8).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(8).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(8).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(8).Icon]</value>
 	</variable>
 	<variable name="L_AddonPictureP9">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + String.Contains(Container(9501).ListItemPosition(9).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(Container(9501).ListItemPosition(9).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(9).Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value condition="!String.StartsWith(Container(9501).ListItemPosition(9).Icon,default)">$INFO[Container(9501).ListItemPosition(9).Icon]</value>
 	</variable>
 	<variable name="L_AddonGlyphP9">
-		<value condition="String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + ![String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + String.Contains(Container(9501).ListItemPosition(9).FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))]">$INFO[Container(9501).ListItemPosition(9).Icon]</value>
+		<value condition="String.StartsWith(Container(9501).ListItemPosition(9).Icon,default) + ![[String.IsEqual(Container(9501).ListItemPosition(9).Property(Addon.ID),plugin.video.pov) | String.EndsWith(Container(9501).ListItemPosition(9).Icon,plugin.video.pov/pov.png)]]">$INFO[Container(9501).ListItemPosition(9).Icon]</value>
 	</variable>
 	<variable name="L_AddonIcon">
-		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">$INFO[System.AddonIcon(plugin.video.pov)]</value>
+		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
 		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="L_AddonIconColor">
-		<value condition="String.StartsWith(ListItem.Icon,default) + String.Contains(ListItem.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))">FFFFFFFF</value>
+		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">FFFFFFFF</value>
 		<value>$VAR[L_RowIcon]</value>
+	</variable>
+	<variable name="L_AddonSettingsIcon">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.addon.id),plugin.video.pov)">lumen/pov.png</value>
+		<value>$INFO[Window(Home).Property(lumen.addon.icon)]</value>
 	</variable>
 	<variable name="L_AddonUnder">
 		<value condition="String.IsEqual(ListItem.Property(Addon.IsEnabled),false)">$LOCALIZE[31113]</value>

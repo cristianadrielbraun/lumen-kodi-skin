@@ -11,7 +11,7 @@ options in a line, the items under them in one of three views: a list with the f
 posters and one of wide pictures, both over the focused item's fanart. The cards are Home's (masks, ring, shadow and zoom of
 Includes_Lumen.xml).
 """
-from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, pill_button, buttons_row, text_column, column,
+from build_dialogs import (E, Comment, write, moving, tells_folder, folder_way, new_folder, control, box, use, vis, label, image, pill, item_icon, is_pov, POV_PICTURE, POV_WIDE, pill_button, buttons_row, text_column, column,
                            column_opening, column_title, veil, WIDE_X, WIDE_W, LITE, SCREEN_W)
 from build_pages import (beside, plot as text_h, pill_line, round_pill, row_look, side_toggle, dims, variable, ROWS_Y, ROWS_W, PILLS_Y, BESIDE_X, BESIDE_W,
                          CLOCK, DOT, STILL, INVALID, background, long_name, comes, tv_leaves, over_page)
@@ -119,7 +119,7 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, row_extr
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 		if row_extra:
 			return row_extra(on, ROWS_W)
-		return [item_icon(28, 12, 52, 52, on), *long_name(on, 104, 0, ROWS_W - 104 - 400, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
+		return [item_icon(28, 12, 52, 52, on, picture='$VAR[L_MediaIcon]'), *long_name(on, 104, 0, ROWS_W - 104 - 400, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
 		        label(ROWS_W - 390, 0, 310, 76, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', STILL),
 		        image(ROWS_W - 64, 24, 28, 28, 'lumen/tick.png', text, None, 'Integer.IsGreater(ListItem.PlayCount,0)')]
 	lst = list_of(id, content, E('onright', 'noop'), E('viewtype', 'list', label='535'))
@@ -460,13 +460,14 @@ def variables():
 	v.append(E('variable', E('value', '$LOCALIZE[585]', condition='Container.SortDirection(descending)'),
 	           E('value', '$LOCALIZE[584]'), name='L_SortOrder'))
 	# the focused item's wide picture (list view's details)
-	v.append(E('variable', *[E('value', '$INFO[%s.Art(%s)]' % (li, a), condition='!String.IsEmpty(%s.Art(%s))' % (li, a))
+	pov = 'String.IsEqual(%s.Property(Addon.ID),plugin.video.pov)'  # not by its icon: a film in POV's folders may have that
+	v.append(E('variable', E('value', POV_WIDE, condition=pov % li), *[E('value', '$INFO[%s.Art(%s)]' % (li, a), condition='!String.IsEmpty(%s.Art(%s))' % (li, a))
 	                         for a in ('fanart', 'landscape')],
 	           E('value', '$INFO[%s.Art(thumb)]' % li,
 	             condition='String.IsEqual(%s.DBType,episode) | String.IsEqual(%s.DBType,musicvideo)' % (li, li)),
 	           name='L_MediaWide'))
 	# a card's wide picture (wide view): episodes their still, the rest their landscape or fanart
-	v.append(E('variable',
+	v.append(E('variable', E('value', POV_WIDE, condition='%s + !String.IsEmpty(ListItem.Art(fanart))' % pov % 'ListItem'),
 	           E('value', '$INFO[ListItem.Art(thumb)]', condition='String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))'),
 	           *[E('value', '$INFO[ListItem.Art(%s)]' % a, condition='!String.IsEmpty(ListItem.Art(%s))' % a)
 	             for a in ('landscape', 'fanart')],
@@ -476,7 +477,8 @@ def variables():
 	                  ('L_IconNoThumb', '!String.IsEmpty(ListItem.Art(thumb))'),
 	                  ('L_IconNoWide', '!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | '
 	                                   '[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))]')):
-		v.append(E('variable', E('value', '$INFO[ListItem.Icon]', condition='![%s]' % art), name=name))
+		v.append(variable(name, (POV_PICTURE, '![%s] + %s' % (art, is_pov('ListItem'))), ('$INFO[ListItem.Icon]', '![%s]' % art)))
+	v.append(variable('L_MediaIcon', (POV_PICTURE, is_pov('ListItem')), ('$INFO[ListItem.Icon]', None)))  # a row's
 	# the details line under the focused item: 2021  •  1 h 40 min  •  PG-13  •  7.4
 	v.append(E('variable', E('value', '$INFO[%s.Year]$VAR[L_RunTimeFocused,  •  , min]'
 	                                  '$INFO[%s.Mpaa,  •  ]$INFO[%s.Rating,  •  ★ ]' % ((li,) * 3),

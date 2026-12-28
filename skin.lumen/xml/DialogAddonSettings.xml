@@ -78,7 +78,7 @@
 				<top>322</top>
 				<width>224</width>
 				<height>224</height>
-				<texture background="true" diffuse="lumen/mask_square.png">$INFO[Window(Home).Property(lumen.addon.icon)]</texture>
+				<texture background="true" diffuse="lumen/mask_square.png">$VAR[L_AddonSettingsIcon]</texture>
 				<visible>String.IsEqual(Window(Home).Property(lumen.addon.id),Window(addonsettings).Property(Addon.ID))</visible>
 			</control>
 		</control>

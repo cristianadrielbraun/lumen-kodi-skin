@@ -9,7 +9,7 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
-from build_dialogs import (E, write, control, child, box, include, item_icon, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
+from build_dialogs import (E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import LIT_AT, LIT_BOX, OFF_BOX
@@ -1612,8 +1612,6 @@ def event_vars():
 # --- what the add-on windows share ---------------------------------------------------------------------------------------
 
 UNKNOWN_ICON = 'String.StartsWith(%s.Icon,default)'  # Kodi's own drawing, for an add-on that brings no icon
-# POV's repository gives no icon (Kodi's box): the installed POV's own, when there is one
-POV_ICON = UNKNOWN_ICON + ' + String.Contains(%s.FolderPath,plugin.video.pov) + !String.IsEmpty(System.AddonIcon(plugin.video.pov))'
 SHOWS_NEWS = '!String.IsEmpty(ListItem.AddonNews)'
 MORE_TO_SAY = '!String.IsEmpty(ListItem.AddonSummary) + !String.IsEmpty(ListItem.AddonDescription) + !String.IsEqual(ListItem.AddonSummary,ListItem.AddonDescription)'
 CRUMBS = '$LOCALIZE[5]  /  $LOCALIZE[24001]'
@@ -1645,15 +1643,17 @@ def addons_at_vars():
 
 def addon_vars():
 	"""The add-on windows' texts and pictures. Variables, not <visible> on the controls: a list works its rows' texts and pictures out
-	when a row changes, their conditions in every frame. L_AddonPicture, L_AddonGlyph: an add-on's own icon, or else Kodi's line
+	when a row changes, their conditions in every frame. L_AddonPicture, L_AddonGlyph: an add-on's own icon (POV's: Lumen's drawing), or else Kodi's line
 	drawing; for the item itself, (…1, …50) for the one focused in those lists, and (…P0 on) for each place of the wall (addons_part)."""
 	out = []
 	for n, item in ADDON_ITEMS.items():
-		pov, unknown = POV_ICON % (item, item), UNKNOWN_ICON % item
-		out += [variable('L_AddonPicture' + n, ('$INFO[System.AddonIcon(plugin.video.pov)]', pov), ('$INFO[%s.Icon]' % item, '!' + unknown)),
+		pov, unknown = is_pov(item), UNKNOWN_ICON % item
+		out += [variable('L_AddonPicture' + n, (POV_PICTURE, pov), ('$INFO[%s.Icon]' % item, '!' + unknown)),
 		        variable('L_AddonGlyph' + n, ('$INFO[%s.Icon]' % item, '%s + ![%s]' % (unknown, pov)))]
-	out += [variable('L_AddonIcon', ('$INFO[System.AddonIcon(plugin.video.pov)]', POV_ICON % ('ListItem', 'ListItem')), ('$INFO[ListItem.Icon]', None)),
-	        variable('L_AddonIconColor', ('FFFFFFFF', POV_ICON % ('ListItem', 'ListItem')), ('$VAR[L_RowIcon]', None))]
+	out += [variable('L_AddonIcon', (POV_PICTURE, is_pov('ListItem')), ('$INFO[ListItem.Icon]', None)),
+	        variable('L_AddonIconColor', ('FFFFFFFF', is_pov('ListItem')), ('$VAR[L_RowIcon]', None)),
+	        # over an add-on's settings, which only know what they are told (lumen.addon.*)
+	        variable('L_AddonSettingsIcon', (POV_PICTURE, 'String.IsEqual(Window(Home).Property(lumen.addon.id),plugin.video.pov)'), ('$INFO[Window(Home).Property(lumen.addon.icon)]', None))]
 	# the first page: a card's second line; what is said of the focused one
 	of = lambda name, value, item='Container(9501).ListItem': 'String.IsEqual(%s.Property(Addon.%s),%s)' % (item, name, value)
 	by_itself = 'Container(9501).ListItem.IsAutoUpdateable + String.IsEqual(Window(Home).Property(lumen.kodi.addons),auto)'
@@ -2031,7 +2031,7 @@ def dialog_addon_settings():
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', CRUMBS), CLOCK,
 	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', '$INFO[%s]' % (of % 'name'), None, None, vis(known)),
 	           label(40, 114, 1500, 96, 'L_Title', 'lumen_text', None, 2, None, E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='500', time='1', condition=LITE), E('animation', 'WindowOpen', effect='fade', start='0', end='100', delay='320', time='180', condition='!' + LITE), vis('!' + known)),
-	           control('image', *box(SETTINGS_ICON[0], SETTINGS_ICON[1], SETTINGS_ICON[2], SETTINGS_ICON[2]), E('texture', '$INFO[%s]' % (of % 'icon'), background='true', diffuse='lumen/mask_square.png'), vis(known))),
+	           control('image', *box(SETTINGS_ICON[0], SETTINGS_ICON[1], SETTINGS_ICON[2], SETTINGS_ICON[2]), E('texture', '$VAR[L_AddonSettingsIcon]', background='true', diffuse='lumen/mask_square.png'), vis(known))),
 	           rises_(1, help_,
 	           control('label', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'),
 	                   E('label', '$LOCALIZE[31108]'), vis('String.IsEmpty(Control.GetLabel(6))')),
