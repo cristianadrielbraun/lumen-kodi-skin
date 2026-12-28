@@ -983,11 +983,14 @@ def turn_includes():
 	fade_out = anim('Hidden', effect('fade', '100', '0', str(LEAVES_IN)))
 	was = lambda n: 'Control.IsVisible(75$PARAM[set]%02d)' % n
 	now = 'Container($PARAM[of]).CurrentItem'
+	# while the focus is in the rows Kodi says -1 for the tab: that is no earlier one (Kodi's own sections keep the number)
+	on_tabs = 'Integer.IsGreater(%s,0)' % now
 	went = lambda how: ' | '.join('[%s + Integer.Is%s(%s,%d)]' % (was(n), how, now, n) for n in range(1, CATEGORIES + 1))
 	count, last = 'Container($PARAM[of]).NumItems', 'Integer.IsEqual(%s,Container($PARAM[of]).NumItems)' % now
 	# around the end; two tabs have none
 	on, back = '%s + Integer.IsEqual(%s,1)' % (was(0), now), '%s + %s + Integer.IsGreater(%s,2)' % (was(1), last, count)
 	on_later, earlier = '[%s] | [[%s] + ![%s]]' % (on, went('Greater'), back), '[%s] | [[%s] + ![%s]]' % (back, went('Less'), on)
+	earlier = '%s + [%s]' % (on_tabs, earlier)
 	# from one tab to any that a key goes to, one of the three begins; two wouldn't do: the first and the last can both be odd
 	thirds = [last, '!%s + Integer.IsOdd(%s)' % (last, now), '!%s + Integer.IsEven(%s)' % (last, now)]
 	return [include('L_TabTurns', *way, fade_in, fade_out, params={'set': None, 'before': 'false', 'since': 'false'}),

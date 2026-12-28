@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.51.6" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.51.7" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.31.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.51.6: The ring and the light on the selected item no longer show for a moment at another place. Going from Movies to TV Shows or back, the ring starts on the item you had there, not where it was in the other one; in Lumen settings, going back to a row you had selected no longer lights the first one first; and the menu behind the gear opens with the light on its first line. The places you had are still remembered.</news>
+		<news>0.51.7: In Lumen settings, the list no longer slides a little to the side and back when you go down into it after moving right on the tabs. It was the movement of changing tabs, played a second time.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
