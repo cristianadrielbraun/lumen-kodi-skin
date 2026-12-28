@@ -684,8 +684,8 @@ def manage(params):
 		if what == 'rows':
 			from lumen import config, manager
 			page = dialog.select(t('Rows for the home page'), [t('Movies'), t('TV Shows')])
-			if page >= 0:
-				manager.add_library(config.PAGES[page])
+			if page >= 0 and manager.add_library(config.PAGES[page]):
+				break
 			continue
 		if what == 'space':
 			space.review()

@@ -366,7 +366,7 @@ def _add(page, rows, row, first=False):
 
 
 def add_library(page):
-	"""A row of what you have: one of those that are ready, or a genre or some years of it."""
+	"""A row of what you have: one of those that are ready, or a genre or some years of it. Whether it is done, as add_own()."""
 	from lumen import browse
 	if not _in_library(page):
 		return
@@ -386,27 +386,32 @@ def add_library(page):
 		finally:
 			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
 		if not any(one.genres for one in every):
-			return notify(t('Could not reach TMDb'))
+			notify(t('Could not reach TMDb'))
+			return True
 		value = browse._value(what, name, {}, every, whole=False)
 		if value:
 			return add_own(page, {what: value}, 'added')
 
 
 def add_own(page, by, sort):
-	"""A row of what you have, by these filters of the Library tab."""
+	"""A row of what you have, by these filters of the Library tab. Whether it is done, or why not was said: the menu it was chosen in closes then,
+	as it would cover the message. False: went back."""
 	from lumen import browse
-	_add_own(page, config.own_row(page, by, sort, browse.titled(by)))
+	return _add_own(page, config.own_row(page, by, sort, browse.titled(by)))
 
 
 def _add_own(page, row):
 	rows = refresh.rows()
 	if row['key'] in {r['key'] for r in rows[page]}:
-		return notify(t(ALREADY[page]))
+		notify(t(ALREADY[page]))
+		return True
 	if len(rows[page]) >= config.SLOTS:
-		return notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
+		notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
+		return True
 	at = dialog.select(t(row['title']), [t('Right after Continue Watching'), t('At the end of the page')])
 	if at >= 0:
 		_add(page, rows, row, first=not at)
+	return at >= 0
 
 
 def add_list(page, rows):

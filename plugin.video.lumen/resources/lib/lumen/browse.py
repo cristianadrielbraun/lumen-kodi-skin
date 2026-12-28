@@ -581,7 +581,8 @@ def filter_(params):
 			from lumen import manager
 			import xbmc
 			sort = params_now.get('sort') if wall == 'list' else xbmc.getInfoLabel('Skin.String(lumen_library_sort_%s)' % wall)
-			manager.add_own(media, by, sort or 'added')
+			if manager.add_own(media, by, sort or 'added'):
+				return
 			continue
 		else:
 			what, name, _ = kinds[at]
