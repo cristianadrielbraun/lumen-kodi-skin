@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.54.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.54.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.39.0"/>
+		<import addon="plugin.video.lumen" version="0.39.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.54.0: Your library opens with an overview: tiles for what you can go on with, what came last, your movies, shows, collections, missing episodes and downloads. Each one opens its section. Library view, in Lumen settings &gt; Home &gt; Library, has two new views, Details and Details with a side menu, which list your titles with quality and size, and the picture and plot beside them. The Rows view is gone; Show overview, in the same place, turns the tiles off.</news>
+		<news>0.54.1: Manage rows moves. A row fades from one style into the next, the rows below slide or fade to their new places, also when you move, add or remove one, and the names and descriptions fade as you go. With the Lite look everything changes at once, as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -3,6 +3,7 @@ renamed and removed, and new ones are added. The window is the skin's script-lum
 
 What is changed is kept at once (config.save), but Home gets it as the window closes: all of it then, and the skin, which is loaded again when a style
 changed, only once. The titles of a row that is added are fetched meanwhile, one row after the other, by a thread that may go on after that."""
+import contextlib
 import queue
 import threading
 
@@ -17,6 +18,7 @@ XML = 'script-lumen-rows.xml'
 # keep in sync with tools/build_manage_rows.py
 FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}
+TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'hint': 'Up and Down move the row, OK leaves it there'}
@@ -27,12 +29,14 @@ ABOUT = {key: text for key, _, text in rowstyles.STYLES}
 class Builder(xbmcgui.WindowXMLDialog):
 	lock = threading.RLock()  # Kodi calls onFocus, onClick and onAction from this script's thread, and also while a dialog that one of them opened is there
 	page, at, moving, trying, started = 'movie', FIRST, None, False, False
+	hold, shown, turns, off = None, (None, []), {}, 0  # together(), move(), again(), scroll()
 	changed, after = False, None  # after: what to do once this is closed
 
 	def onInit(self):
 		if self.started:
 			return
-		self.started, self.said, self.choices, self.offers = True, {}, [], []
+		self.started, self.said, self.choices, self.offers, self.turns = True, {}, [], [], {}
+		self.still = config.lite()  # nothing moves
 		self.rows, self.fetch = refresh.rows(), queue.Queue()
 		self.fetcher = threading.Thread(target=self._fetch, name='lumen-rows', daemon=True)
 		self.fetcher.start()
@@ -46,7 +50,33 @@ class Builder(xbmcgui.WindowXMLDialog):
 		value = str(value)
 		if self.said.get(key, '') != value:
 			self.said[key] = value
-			self.setProperty('b.' + key, value)
+			if self.hold is None:
+				self.setProperty('b.' + key, value)
+			else:
+				self.hold[key] = value
+
+	@contextlib.contextmanager
+	def together(self):
+		"""What is said meanwhile goes to the window at the end, all in a moment: what moves has to be where it starts from as soon as the rest has changed."""
+		if self.hold is not None:
+			yield
+			return
+		self.hold = {}
+		try:
+			yield
+		finally:
+			now, self.hold = self.hold, None
+			for key, value in now.items():
+				self.setProperty('b.' + key, value)
+
+	def again(self, key):
+		"""The other of a and b: the movement with this name starts."""
+		self.turns[key] = 'b' if self.turns.get(key) == 'a' else 'a'
+		return self.turns[key]
+
+	def turn(self, key):
+		if not self.still:
+			self.say(key, self.again(key))
 
 	@property
 	def list(self):
@@ -61,25 +91,71 @@ class Builder(xbmcgui.WindowXMLDialog):
 	# what the window shows
 	def draw(self, style=None):
 		"""The page. style: one the selected row is only shown with."""
-		self.say('page', self.page)
-		self.say('addto', t('It goes to the end of Movies') if self.page == 'movie' else t('It goes to the end of TV Shows'))
-		for n in range(config.SLOTS):
-			row = self.list[n] if n < len(self.list) else None
-			now = row and (style if style and row is self.row else rowstyles.of(row))
-			self.say('%d.name' % n, t(row['title']) if row else '')
-			if row:
-				self.say('%d.style' % n, now)
-				self.say('%d.label' % n, t(rowstyles.NAMES[now]))
-				self.say('%d.room' % n, ROOM[now])
-				self.say('%d.look' % n, sum(map(ord, row['key'])) % 2)  # a row keeps its colours as it moves
+		looks = [(row, style if style and row is self.row else rowstyles.of(row)) for row in self.list[:config.SLOTS]]
+		with self.together():
+			self.move([(row['key'], now) for row, now in looks])
+			self.say('page', self.page)
+			self.say('addto', t('It goes to the end of Movies') if self.page == 'movie' else t('It goes to the end of TV Shows'))
+			for n in range(config.SLOTS):
+				row, now = looks[n] if n < len(looks) else (None, None)
+				self.say('%d.name' % n, t(row['title']) if row else '')
+				if row:
+					self.say('%d.style' % n, now)
+					self.say('%d.label' % n, t(rowstyles.NAMES[now]))
+					self.say('%d.room' % n, ROOM[now])
+					self.say('%d.look' % n, sum(map(ord, row['key'])) % 2)  # a row keeps its colours as it moves
+
+	def move(self, now):
+		"""Say how the rows come from what was there to what is: slide, and fade when they look different or are new. now: [(key, style)]."""
+		(page, before), self.shown = self.shown, (self.page, now)
+		if self.still or page is None or (page == self.page and before == now):
+			return
+		if page != self.page:
+			self.say('flip', 'r' if self.page == 'tv' else 'l')
+		self.scroll(now)
+		which, was, y = self.again('rows'), {}, TOP
+		for key, style in before if page == self.page else ():
+			was[key], y = (y, style), y + ROOM[style]
+		was[ADD], y = (y, None), TOP
+		for n, (key, style) in enumerate([*now, *[(None, None)] * (config.SLOTS - len(now)), (ADD, None)]):
+			n = ADD if key == ADD else n
+			words, old = [], None
+			if page == self.page and key:
+				far, old = was.get(key, (y, ''))
+				far = round((far - y) / 4) * 4  # the slides are of 4 to 128
+				top = y - self.off
+				if abs(far) >= 256 or far and not (0 <= min(top, top + far) and max(top, top + far) + (ROOM[style] if style else LAST) <= PAGE):
+					far, old = 0, ''  # Kodi cuts at the page's edge before it moves a row, which would be seen outside of it: it only fades
+				words = ['%s%s%d' % ('u' if far > 0 else 'd', which, 2 ** k) for k in range(2, 8) if abs(far) & 2 ** k]
+				if old != style or (words and self.moving and n != ADD and n != self.at - FIRST):
+					words.append('x' + which)  # also the one that a row is carried past: it can be drawn over that
+			if n != ADD:
+				old = old if old and old != style else ''
+				self.say('%d.was' % n, old)
+				self.say('%d.wasroom' % n, ROOM[old] if old else '')
+			self.say('%d.go' % n, '.%s.' % '.'.join(words) if words else '')
+			y += ROOM[style] if style else 0
+
+	def scroll(self, rows):
+		"""How far the page is scrolled, as Kodi does it: until the one that has the focus is on it."""
+		y = TOP + sum(ROOM[style] for _, style in rows[:self.at - FIRST])
+		tall = LAST if self.at == ADD else SLOT
+		self.off = 0 if self.at == FIRST else y if y < self.off else max(self.off, y + tall - PAGE)
 
 	def select(self, id):
 		"""What is at the right is about this one."""
-		self.at = id
+		with self.together():
+			self._select(id)
+
+	def _select(self, id):
+		before, self.at = self.said.get('name'), id
 		row = self.row
 		self.say('at', id)
+		self.scroll(self.shown[1])
 		if not row:
 			return self.offer()
+		if before != t(row['title']):
+			self.turn('turn')
 		self.say('name', t(row['title']))
 		self.say('from', t(FROM.get(row['source'], 'A row Lumen makes')))
 		self.say('first', '1' if row['source'] == 'continue' else '')
@@ -88,6 +164,7 @@ class Builder(xbmcgui.WindowXMLDialog):
 		self.tell()
 		keys, grid = rowstyles.for_row(row), self.getControl(STYLES)
 		if keys != self.choices:
+			self.turn('grid')
 			self.choices, items = keys, []
 			for key in keys:
 				items.append(xbmcgui.ListItem(t(rowstyles.NAMES[key]), offscreen=True))
@@ -99,6 +176,8 @@ class Builder(xbmcgui.WindowXMLDialog):
 	def tell(self, style=None):
 		"""Under the styles: what the row's is, or the one the focus is on."""
 		now = rowstyles.of(self.row)
+		if self.said.get('what') != t(rowstyles.NAMES[style or now]):
+			self.turn('tell')
 		self.say('what', t(rowstyles.NAMES[style or now]))
 		self.say('about', t(ABOUT[style or now]))
 		self.say('use', t('In use') if style in (None, now) else t('OK to use it'))
@@ -143,8 +222,9 @@ class Builder(xbmcgui.WindowXMLDialog):
 					self.tell()
 			if id in TABS and TABS[id] != self.page:
 				self.page = TABS[id]
-				self.draw()
-				self.select(FIRST)
+				with self.together():
+					self.draw()
+					self.select(FIRST)
 			elif FIRST <= id <= ADD and id != self.at:
 				if self.moving:
 					self.carry(id)
@@ -160,7 +240,9 @@ class Builder(xbmcgui.WindowXMLDialog):
 			return
 		self.list.insert(b, self.list.pop(a))
 		self.at = id
-		self.draw()
+		with self.together():
+			self.draw()
+			self.select(id)
 		self.go(id)
 
 	def look(self):
@@ -168,8 +250,9 @@ class Builder(xbmcgui.WindowXMLDialog):
 		n = self.getControl(STYLES).getSelectedPosition()
 		if self.row and 0 <= n < len(self.choices):
 			self.trying = self.choices[n] != rowstyles.of(self.row)
-			self.draw(self.choices[n])
-			self.tell(self.choices[n])
+			with self.together():
+				self.draw(self.choices[n])
+				self.tell(self.choices[n])
 
 	def onAction(self, action):
 		with self.lock:
@@ -208,6 +291,9 @@ class Builder(xbmcgui.WindowXMLDialog):
 			elif id == STYLES and self.row:
 				rowstyles.put(self.row, self.choices[self.getControl(STYLES).getSelectedPosition()])
 				self.trying = False
+				if self.said.get('chosen') != rowstyles.of(self.row):
+					self.turn('picked')
+					threading.Timer(.4, self.say, ('picked', '')).start()  # else it would start again where the list draws the card anew
 				self.say('chosen', rowstyles.of(self.row))
 				self.tell()
 				self.keep()

@@ -9,6 +9,8 @@ its name, the styles it can have, and what else can be done with it; for Add a r
   b.page   movie or tv      b.at      the id of the selected row's button        b.moving  a row is being moved
   b.name, b.from   the selected row, and where its titles come from
   b.what, b.about, b.use   under the styles: the name of the one the focus is on, what it is, and whether the row has it
+  b.<n>.go    how row n comes to where it is and to its look (rides()), and b.<n>.was, .wasroom   the look it had; b.199.go   the same for Add a row
+  b.turn, b.tell, b.grid, b.picked   a, then b, then a: another row is selected, other words are under the styles, other styles are there, one was chosen; b.flip   the page changed: r or l
   b.<n>.name, .style, .label, .look, .room   row n: its name, the style, its name, which set of colours, and how much room it takes (ROOM)
 
 A page of rows that aren't all as tall, made as Home's is (build_row_styles.py): each row's group has the height of the tallest, SLOT, and the next one lies over
@@ -22,6 +24,7 @@ SLOTS, FIRST = 24, 100  # lumen/config.py SLOTS; the first row's button
 HEAD = 40  # a row's name, over its cards
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}  # keep in sync with lumen/builder.py
 SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
+TIME = 220  # ms, as long as the page takes to scroll
 ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 199, 30, 31, 50, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
@@ -50,31 +53,50 @@ def window():
 		down = [E('ondown', FIRST + n + 1, condition=there(n + 1))] if n + 1 < SLOTS else []
 		return [*up, *down, E('ondown', ADD, condition='!' + moving + (' + !' + there(n + 1) if n + 1 < SLOTS else ''))]
 
+	def starts(when, effect, start, end, time=TIME, **more):
+		"""Once, as a property gets a word. builder.py gives no such words in Lite. Each comes in two, a and b, so that it can start again at once."""
+		return E('animation', 'Conditional', effect=effect, start=start, end=end, time=str(time), tween='cubic', easing='out', reversible='false', condition=when, **more)
+	turns = lambda key, effect, start, end, time=160: [starts('String.IsEqual(%s,%s)' % (prop(key), ab), effect, start, end, time) for ab in 'ab']
+	word = lambda n, what: 'String.Contains(%s,.%s.)' % (prop('%d.go' % n), what)
+
+	def rides(n):
+		"""What a row does from where it was to where it is. How far that is has no place in a condition, so it is put together of slides of 4, 8, 16... to 128, each with a word of its own:
+		d down, u up (a + in a condition is an and)."""
+		return [starts(word(n, way + ab + str(far)), 'slide', '0,%s%d' % (sign, far), '0,0') for ab in 'ab' for way, sign in (('d', '-'), ('u', '')) for far in (2 ** k for k in range(2, 8))]
+	comes = lambda n, start, end: [starts(word(n, 'x' + ab), 'fade', start, end) for ab in 'ab']
+	lit = lambda time=120: [E('animation', kind, effect='fade', start=start, end=end, time=str(time), condition='!%s + !%s' % (LITE, moving)) for kind, start, end in (('Visible', '0', '100'), ('Hidden', '100', '0'))]
+
 	def slot(n):
 		id = FIRST + n
 		mine = selected(id)
-		plate = lambda colour, when: image(8, 0, 868, SLOT, 'lumen/settings/rows_plate_%s.png' % said('%d.room' % n), colour, None, when)
-		row = control('group', E('height', SLOT), E('width', PAGE_W), vis(there(n)),
-			plate('FF45454F', '%s + %s' % (mine, moving)), plate('1FFFFFFF', '%s + !%s' % (mine, moving)),
-			image(8, 0, 868, SLOT, 'lumen/settings/rows_ring_%s.png' % said('%d.room' % n), None, None, '%s + %s' % (mine, on_rows), *fades(120)),
+
+		def look(style, room):
+			"""A row without its name: the plate under it when it is selected, and its cards, darker when it isn't."""
+			plate = lambda colour, when: image(8, 0, 868, SLOT, 'lumen/settings/rows_plate_%s.png' % said('%d.%s' % (n, room)), colour, None, when)
+			cards = lambda colour, *more: image(20, HEAD, 845, 282, 'lumen/settings/rows_row_%s_%s.png' % (said('%d.%s' % (n, style)), said('%d.look' % n)), colour, None, *more)
+			return [plate('FF45454F', '%s + %s' % (mine, moving)), plate('1FFFFFFF', '%s + !%s' % (mine, moving)), cards('99FFFFFF', '!' + mine, *lit()), cards(None, mine, *lit())]
+		row = control('group', E('height', SLOT), E('width', PAGE_W), vis(there(n)), control('group', *rides(n),
+			control('group', *comes(n, '0', '100'), *look('style', 'room')),
+			control('group', vis('!String.IsEmpty(%s)' % prop('%d.was' % n)), *comes(n, '100', '0'), *look('was', 'wasroom')),
+			image(8, 0, 868, SLOT, 'lumen/settings/rows_ring_%s.png' % said('%d.room' % n), None, None, '%s + %s' % (mine, on_rows), *lit()),
 			label(28, 4, 560, 34, 'L_SrcL1', 'lumen_text', said('%d.name' % n)),
-			label(596, 4, 260, 34, 'L_Small', 'lumen_text_dim', said('%d.label' % n), None, 'right', vis('![%s + %s]' % (mine, moving))),
-			label(596, 4, 260, 34, 'L_Small', 'lumen_text', said('place'), None, 'right', vis('%s + %s' % (mine, moving))),
-			image(20, HEAD, 845, 282, 'lumen/settings/rows_row_%s_%s.png' % (said('%d.style' % n), said('%d.look' % n)), None, None, mine),
-			image(20, HEAD, 845, 282, 'lumen/settings/rows_row_%s_%s.png' % (said('%d.style' % n), said('%d.look' % n)), '99FFFFFF', None, '!' + mine),
+			label(596, 4, 260, 34, 'L_Small', 'lumen_text_dim', said('%d.label' % n), None, 'right', vis('![%s + %s]' % (mine, moving)), *comes(n, '0', '100')),
+			label(596, 4, 260, 34, 'L_Small', 'lumen_text', said('place'), None, 'right', vis('%s + %s' % (mine, moving)))),
 			bare(id, PAGE_W, SLOT, *goes(n), E('onleft', 'noop'), E('onright', STYLES, condition='!' + moving)))
 		gaps = [control('group', E('height', tall - LEAST + SLOT - LEAST), E('width', 1), vis('%s + String.IsEqual(%s,%d)' % (there(n), prop('%d.room' % n), tall)))
 		        for tall in sorted(set(ROOM.values())) if tall > LEAST]
 		return [row, *gaps]
-	add = control('group', E('height', 104), E('width', PAGE_W),
+	add = control('group', E('height', 104), E('width', PAGE_W), control('group', *rides(ADD),
 		image(20, 16, 844, 64, 'lumen/pill.png', '1FFFFFFF', '32'), image(20, 16, 844, 64, 'lumen/pill.png', 'lumen_focus', '32', 'Control.HasFocus(%d)' % ADD, *fades(120)),
-		*[label(20, 16, 844, 64, 'L_MenuFocus', ink, '+  ' + said('add'), None, 'center', vis('%sControl.HasFocus(%d)' % (no, ADD))) for ink, no in (('lumen_focus_text', ''), ('lumen_text', '!'))],
+		*[label(20, 16, 844, 64, 'L_MenuFocus', ink, '+  ' + said('add'), None, 'center', vis('%sControl.HasFocus(%d)' % (no, ADD))) for ink, no in (('lumen_focus_text', ''), ('lumen_text', '!'))]),
 		bare(ADD, PAGE_W, 104, *[E('onup', FIRST + n, condition=there(n)) for n in range(SLOTS - 1, -1, -1)], E('ondown', 'noop'), E('onleft', 'noop'), E('onright', MORE)))
+	# from Movies to TV Shows and back: a small step to the side
+	flips = [starts('String.IsEqual(%s,%s)' % (prop('flip'), way), effect, start, end) for way, by in (('r', 10), ('l', -10)) for effect, start, end in (('slide', '%d,0' % by, '0,0'), ('fade', '0', '100'))]
 	page = [image(PAD, PAGE_Y, PAGE_W, PAGE_H, 'lumen/card22.png', 'FF0D0D10', '22'),
-		control('grouplist', *box(PAD, PAGE_Y + 8, PAGE_W, PAGE_H - 16), E('orientation', 'vertical'), E('itemgap', LEAST - SLOT), E('usecontrolcoords', 'true'), use('L_Scroll', time='220'),
+		control('group', *flips, control('grouplist', *box(PAD, PAGE_Y + 8, PAGE_W, PAGE_H - 16), E('orientation', 'vertical'), E('itemgap', LEAST - SLOT), E('usecontrolcoords', 'true'), use('L_Scroll', time='220'),
 			# what is over the rows of Home; as with the rows, the next begins over its end
 			control('group', E('height', 206 + SLOT - LEAST), E('width', PAGE_W), image(20, 0, 845, 210, 'lumen/settings/rows_top_%s.png' % said('page'), 'B3FFFFFF')),
-			*[c for n in range(SLOTS) for c in slot(n)], add, id=20)]
+			*[c for n in range(SLOTS) for c in slot(n)], add, id=20))]
 
 	# the pages: the one that shows has a soft pill, the focus a white one
 	tab_w, tab_x = 210, PAD + PAGE_W - 2 * 210
@@ -95,7 +117,8 @@ def window():
 		look = lambda bright, when=None: [label(0, 0, CARD_W, 30, 'L_SrcL1' if bright and not on else 'L_Meta', 'lumen_text' if bright else 'lumen_text_dim', '$INFO[ListItem.Label]', None, None, vis(when)),
 			image(0, name_h, CARD_W, CARD_H, 'lumen/settings/rows_style_$INFO[ListItem.Property(key)].png', None if bright else 'B3FFFFFF', None, when)]
 		return [*(look(True) if on else [*look(True, chosen), *look(False, '!' + chosen)]),
-			control('group', *box(CARD_W - 42, name_h + 8, 34, 34), vis(chosen), image(0, 0, 34, 34, 'lumen/disc.png', 'lumen_text'), image(1, 1, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
+			control('group', *box(CARD_W - 42, name_h + 8, 34, 34), vis(chosen), *turns('picked', 'fade', '0', '100'), *[starts('String.IsEqual(%s,%s)' % (prop('picked'), ab), 'zoom', '60', '100', 200, center='%d,%d' % (CARD_W - 25, name_h + 25)) for ab in 'ab'],
+				image(0, 0, 34, 34, 'lumen/disc.png', 'lumen_text'), image(1, 1, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
 	column = lambda n: 'Container(%d).Column(%d)' % (STYLES, n)
 	acts = 'String.IsEmpty(%s)' % prop('first')
 	grid = control('panel', *box(LEFT, top, STEP * 3, TALL * 3), E('orientation', 'vertical'), back, E('onright', 'noop'), E('onup', 'noop'),
@@ -113,9 +136,9 @@ def window():
 		label(LEFT, under + 52, WIDE, 36, 'L_Meta', 'lumen_text_dim', said('about'))]
 	adding = selected(ADD)
 	side = control('group', vis('!' + adding), *fades(),
-		label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('name')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('from')),
-		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), grid, ring, actions),
-		image(LEFT, under, WIDE, 2, 'lumen/white.png', '1FFFFFFF'), control('group', vis('!' + moving), *about),
+		control('group', *turns('turn', 'fade', '0', '100'), label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('name')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('from'))),
+		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), control('group', *turns('grid', 'fade', '0', '100'), grid), ring, actions),
+		image(LEFT, under, WIDE, 2, 'lumen/white.png', '1FFFFFFF'), control('group', vis('!' + moving), *turns('tell', 'fade', '0', '100'), *about),
 		label(LEFT, under + 14, WIDE, 38, 'L_Meta', 'lumen_text', said('hint'), None, None, vis(moving)))
 	more = control('group', vis(adding), *fades(),
 		label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('add')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('addto')),
