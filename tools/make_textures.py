@@ -181,11 +181,9 @@ def ring(w, h, r, width, exact=False):
 	return big.resize((w, h), Image.BOX)
 
 
-def card_ring(name, w, h, r, width, half=None):
-	"""A ring round a card, and with it the light on it as the card is pressed (runners()). half: the card's size, where the ring is cut in nine, which the light
-	can't be: it is drawn half as large."""
+def card_ring(name, w, h, r, width):
+	"""A ring round a card."""
 	save(ring(w, h, r, width, exact=True), name)
-	RUNS_ON[name] = (half[0] // 2, half[1] // 2, r / 2, width / 2) if half else (w, h, r, width)
 
 
 def around(card_r, gap):
@@ -195,8 +193,7 @@ def around(card_r, gap):
 	return r + gap if r else 0
 
 
-RUN_LENGTH = .35  # of the way round the ring: how long the light on it is (runner())
-RUNS_ON = {}  # name of a ring: its size, corner and line, for runners()
+RUN_LENGTH = .35  # of the way round the button: how long the light on it is (runner())
 
 
 def runner(w, h, r, width, head):
@@ -255,12 +252,6 @@ def run_pill():
 def np_alpha(img):
 	import numpy as np
 	return np.array(img.getchannel('A')).astype(float)
-
-
-def runners():
-	"""run_<name> of each ring that a card has (Includes_Lumen.xml L_RingLook): the light just past the second corner, along the whole top."""
-	for name, (w, h, r, width) in RUNS_ON.items():
-		save(runner(w, h, r, width, (w + .06 * (w + h)) / (2 * (w + h))), 'run_' + name)
 
 
 def ring34():
@@ -889,7 +880,7 @@ def row_styles():
 	save(rounded(300, 170, 14), 'mask_logo.png')
 	card_ring('ring_landscape_logo.png', 320, 190, around(14, 10), 4)
 	save(rounded(1560, 640, 22).resize((780, 320), Image.BOX), 'mask_bill.png')  # drawn at twice this
-	card_ring('ring_landscape_bill.png', 96, 96, around(22, 10), 5, half=(1580, 660))  # 9-slice, border 40
+	card_ring('ring_landscape_bill.png', 96, 96, around(22, 10), 5)  # 9-slice, border 40
 	left = rounded(240, 330, 16).crop((0, 0, 220, 330))  # a fact card's poster: its right side is the panel's
 	save(left, 'mask_poster_left.png')
 	save(rounded(240, 330, 16).crop((20, 0, 240, 330)), 'card_right.png')  # 9-slice, border 24
@@ -1140,7 +1131,6 @@ def generate(shape):
 	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
 		save(season_pill(name), name)
 	fills()
-	runners()
 	run_pill()
 	save(check_ink(), 'pill_check_ink.png')
 	return DONE

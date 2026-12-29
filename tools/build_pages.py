@@ -357,12 +357,12 @@ def visiting(where, *controls, time=None):
 
 
 def poster_as(key, title, here, ring=False):
-	"""A poster of the first page in another control than its list: here: when it is drawn as with the focus. ring: also its ring; 'pressed': as OK leaves it (Includes_Lumen.xml L_RingLook)."""
+	"""A poster of the first page in another control than its list: here: when it is drawn as with the focus. ring: also its ring."""
 	picture = lambda kind, colour=None: control('image', *box(20, 20, 220, 330), E('texture', 'lumen/settings/%s%s.png' % (key, kind), diffuse='lumen/mask_poster.png', colordiffuse=colour))
 	name = lambda colour: label(34, 280, 196, 40, 'L_SrcL1', colour, '$LOCALIZE[%d]' % title)
 	return [control('group', vis('![%s]' % here), picture('', OTHERS), name(OTHERS)),
 	        control('group', vis(here), anim('Conditional', effect('zoom', '100', '105', '1', center='130,100'), condition='!Skin.HasSetting(lumen_no_zoom)'),
-	                picture('', 'FFFFFFFF'), picture('_on'), name('FFFFFFFF'), *([] if not ring else [image(10, 10, 240, 350, 'lumen/ring_poster.png', '47FFFFFF'), image(10, 10, 240, 350, 'lumen/run_ring_poster.png')] if ring == 'pressed' else [image(10, 10, 240, 350, 'lumen/ring_poster.png')]))]
+	                picture('', 'FFFFFFFF'), picture('_on'), name('FFFFFFFF'), *([] if not ring else [image(10, 10, 240, 350, 'lumen/ring_poster.png')]))]
 
 
 def parting(n, window_is, where, lit, back=False):
@@ -383,7 +383,7 @@ def parting(n, window_is, where, lit, back=False):
 				moves_.append(from_there(when, effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how)))
 			else:
 				moves_.append(from_there(when, effect('fade', '100', '0', '140', delay=late), effect('slide', '0,0', by, '300', delay=late, **how)))
-		out.append(control('group', *box(20 + 248 * c, HUB_TOP + 40, 248, 370), vis(cond), *moves_, *poster_as(key, title, lit(c, at[c][1]), not back and 'pressed')))
+		out.append(control('group', *box(20 + 248 * c, HUB_TOP + 40, 248, 370), vis(cond), *moves_, *poster_as(key, title, lit(c, at[c][1]), not back)))
 	return out
 
 
@@ -2528,7 +2528,7 @@ if __name__ == '__main__':
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
 			*(('Custom_%d_LumenHold%s.xml' % (id, name), lambda id=id, ms=ms, lite=lite: holds(id, ms, lite), '%s: a click waits for it to close (Includes_Lumen.xml L_Press)' % what) for id, name, ms, lite, what in (
-				(1173, 'Click', 0, 0, 'a moment'), (1174, 'Card', 255, 90, 'while a card dips, comes up and the light comes'), (1175, 'Button', 255, 160, 'while a button dips and comes up'))),
+				(1173, 'Click', 0, 0, 'a moment'), (1174, 'Card', 255, 200, 'while a card dips and comes up'), (1175, 'Button', 255, 160, 'while a button dips and comes up'))),
 			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
 			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'ActivateWindow(1164)', condition='![%s]' % held_before('lumen_to_video'))),
 			 'a long Back press on the video'),

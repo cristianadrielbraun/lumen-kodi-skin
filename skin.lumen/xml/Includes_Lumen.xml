@@ -131,8 +131,9 @@
 	<expression name="L_DoInfo">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_click)) | String.IsEqual(Skin.String(lumen_click),info)]] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),info)] | String.IsEqual(Window(Home).Property(lumen.longpress),info)</expression>
 	<expression name="L_DoPlay">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),play)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),play)]</expression>
 	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEqual(Skin.String(lumen_longpress),off)]]</expression>
-	<!-- OK on a card: it dips and comes halfway up again, with its ring, then the ring goes dim and a light lies on it until the page is there (L_RingLook). Kodi loads a page in a single
-	     frame, a second long or more on a busy box, and before that does all the click says, so nothing of this would be seen, or only its end. So the
+	<!-- OK on a card: it dips and comes halfway up again, with its ring (Lite: the ring blinks, L_RingLook), and stays so until the page is there. No sign that it is loading:
+	     Kodi loads a page in a single frame, a second long or more on a busy box, in which nothing on the screen can move, and a sign that stands still looks broken.
+	     Before that it does all the click says, so nothing of the dip would be seen, or only its end. So the
 	     click waits: Custom_1173 to 1175 are empty dialogs that close by themselves (tools/build_pages.py holds()), and what comes after ActivateWindow of one is only done once it has
 	     closed, while Kodi goes on drawing and leaves out what is pressed. First 1173, for a moment, so that what it takes to get to the click doesn't
 	     count, as an animation begins at the picture before it; then 1174 (a button: 1175) for the dip. The page that opens has the card as it is then,
@@ -192,8 +193,8 @@
 			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="90" tween="cubic" easing="out" />
 		</animation>
 	</include>
-	<!-- a button that has a script do something: until that is done (plugin.video.lumen lumen/actions.py; Timers.xml lumen_works at the latest) a light runs
-	     round it (Custom_1172), from .4 s on. lumen.working.at stays, for the light to go out where it is. To leave the button puts it out too -->
+	<!-- a button that has a script do something: until what it does is done and shows (plugin.video.lumen lumen/actions.py; Timers.xml lumen_works at the
+	     latest) a light runs round it (Custom_1172), if that takes longer than .4 s. lumen.working.at stays, for the light to go out where it is. To leave the button puts it out too -->
 	<include name="L_Works">
 		<onclick>SetProperty(lumen.working.at,$PARAM[id],home)</onclick>
 		<onclick>SetProperty(lumen.working,1,home)</onclick>
@@ -812,10 +813,9 @@
 			<include content="L_RingLook"><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="texture" value="$PARAM[texture]" /><param name="zoom" value="$PARAM[zoom]" /><param name="center" value="$PARAM[center]" /><param name="mid" value="$PARAM[mid]" /></include>
 		</control>
 	</include>
-	<!-- Pressed (L_Press): it dips with its card and goes dim, and a light lies on it. The light is a still picture (media/lumen/run_ring_*.png): what
-	     follows is one long frame of Kodi's, in which it loads the page, and nothing on the screen can move until it is over -->
+	<!-- Pressed (L_Press): it dips with its card. Lite: it blinks -->
 	<include name="L_RingLook">
-		<param name="border">0</param>  <!-- a ring cut in nine; its light is a whole picture -->
+		<param name="border">0</param>  <!-- of a ring cut in nine -->
 		<definition>
 			<control type="image">
 				<left>10</left>
@@ -825,21 +825,7 @@
 				<texture border="$PARAM[border]">lumen/$PARAM[texture]</texture>
 				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
 				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="100" end="28" time="70" delay="180" condition="!Skin.HasSetting(lumen_lite) + $EXP[L_IsPressed]">Conditional</animation>
-				<animation effect="fade" start="100" end="28" time="80" condition="Skin.HasSetting(lumen_lite) + $EXP[L_IsPressed]">Conditional</animation>
-			</control>
-			<control type="image">
-				<left>10</left>
-				<top>10</top>
-				<width>$PARAM[w]</width>
-				<height>$PARAM[h]</height>
-				<texture>lumen/run_$PARAM[texture]</texture>
-				<visible>$EXP[L_IsPressed]</visible>
-				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
-				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="0" end="100" time="70" delay="180" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
-				<animation effect="fade" start="0" end="100" time="80" condition="Skin.HasSetting(lumen_lite)">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+				<animation effect="fade" start="35" end="100" time="200" reversible="false" condition="Skin.HasSetting(lumen_lite) + $EXP[L_IsPressed]">Conditional</animation>
 			</control>
 		</definition>
 	</include>
@@ -1698,11 +1684,16 @@
 		<value condition="$EXP[L_EpDownloading]">$INFO[Window(Home).Property(lumen.ep.dl_label)]</value>
 		<value>$LOCALIZE[31826]</value>
 	</variable>
+	<!-- while MDBList is told, the button says so (plugin.video.lumen lumen/actions.py Telling) -->
 	<variable name="L_MovieListLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.listing)) + String.IsEqual(Window(Home).Property(lumen.movie.listing),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.listing.to),1)">$LOCALIZE[31305]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.listing)) + String.IsEqual(Window(Home).Property(lumen.movie.listing),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.listing.to),0)">$LOCALIZE[31306]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.inlist))">✓  $LOCALIZE[31816]</value>
 		<value>+  $LOCALIZE[31817]</value>
 	</variable>
 	<variable name="L_ShowListLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.listing)) + String.IsEqual(Window(Home).Property(lumen.show.listing),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.listing.to),1)">$LOCALIZE[31305]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.listing)) + String.IsEqual(Window(Home).Property(lumen.show.listing),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.listing.to),0)">$LOCALIZE[31306]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.inlist))">✓  $LOCALIZE[31816]</value>
 		<value>+  $LOCALIZE[31817]</value>
 	</variable>
@@ -1711,10 +1702,18 @@
 		<value>+  $LOCALIZE[31250]</value>
 	</variable>
 	<variable name="L_MovieWatchedLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.marking)) + String.IsEqual(Window(Home).Property(lumen.movie.marking),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.marking.to),1) + String.IsEqual(Window(Home).Property(lumen.telling),mdblist)">$LOCALIZE[31301]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.marking)) + String.IsEqual(Window(Home).Property(lumen.movie.marking),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.marking.to),1)">$LOCALIZE[31303]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.marking)) + String.IsEqual(Window(Home).Property(lumen.movie.marking),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.marking.to),0) + String.IsEqual(Window(Home).Property(lumen.telling),mdblist)">$LOCALIZE[31302]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.marking)) + String.IsEqual(Window(Home).Property(lumen.movie.marking),Window(Home).Property(lumen.movie.id)) + String.IsEqual(Window(Home).Property(lumen.movie.marking.to),0)">$LOCALIZE[31304]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.watched))">$LOCALIZE[31818]</value>
 		<value>$LOCALIZE[31819]</value>
 	</variable>
 	<variable name="L_EpisodeWatchedLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.marking)) + String.IsEqual(Window(Home).Property(lumen.ep.marking),Window(Home).Property(lumen.ep.key)) + String.IsEqual(Window(Home).Property(lumen.ep.marking.to),1) + String.IsEqual(Window(Home).Property(lumen.telling),mdblist)">$LOCALIZE[31301]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.marking)) + String.IsEqual(Window(Home).Property(lumen.ep.marking),Window(Home).Property(lumen.ep.key)) + String.IsEqual(Window(Home).Property(lumen.ep.marking.to),1)">$LOCALIZE[31303]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.marking)) + String.IsEqual(Window(Home).Property(lumen.ep.marking),Window(Home).Property(lumen.ep.key)) + String.IsEqual(Window(Home).Property(lumen.ep.marking.to),0) + String.IsEqual(Window(Home).Property(lumen.telling),mdblist)">$LOCALIZE[31302]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.marking)) + String.IsEqual(Window(Home).Property(lumen.ep.marking),Window(Home).Property(lumen.ep.key)) + String.IsEqual(Window(Home).Property(lumen.ep.marking.to),0)">$LOCALIZE[31304]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.ep.watched))">$LOCALIZE[31818]</value>
 		<value>$LOCALIZE[31819]</value>
 	</variable>

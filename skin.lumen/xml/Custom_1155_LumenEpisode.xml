@@ -346,7 +346,7 @@ the person page, Custom_1157).
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>$VAR[L_Run]action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
+					<onclick condition="String.IsEmpty(Window(Home).Property(lumen.ep.marking)) | !String.IsEqual(Window(Home).Property(lumen.ep.marking),Window(Home).Property(lumen.ep.key))">$VAR[L_Run]action=mark&amp;page=1&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				</control>
 			<control type="button" id="1194">
 				<include content="L_TapHolds"><param name="id" value="1194" /></include>

@@ -1,3 +1,4 @@
+0.45.3: Marking a title as watched or unwatched, and changes to My List, wait until MDBList has them. If it doesn't confirm within 5 seconds, Lumen keeps the change, tells you so, and tries again in the background.
 0.45.2: Recently added in the Library tab's overview counts all your titles, no longer those of the last days.
 0.45.1: Counts how many more titles there are than a tile of the Library tab's overview shows, for version 0.60.1 of the Lumen skin.
 0.45.0: Finds and plays trailers for the Trailer button of version 0.60.0 of the Lumen skin.

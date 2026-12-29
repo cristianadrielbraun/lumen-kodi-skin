@@ -269,7 +269,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<onclick condition="String.IsEmpty(Window(Home).Property(lumen.show.listing)) | !String.IsEqual(Window(Home).Property(lumen.show.listing),Window(Home).Property(lumen.show.id))">$VAR[L_Run]action=mylist&amp;page=1&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<!-- its pictures, its details again (plugin.video.lumen lumen/artwork.py): only for what is in your library -->

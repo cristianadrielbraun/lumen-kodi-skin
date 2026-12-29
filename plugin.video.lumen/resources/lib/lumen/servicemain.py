@@ -432,6 +432,8 @@ class Service(xbmc.Monitor):
 	def run(self):
 		refresh.log('service started')
 		config.service, config.calm = True, time.monotonic() + CALM_AFTER
+		for button in ('movie.marking', 'ep.marking', 'movie.listing', 'show.listing'):  # the service before this one ended while MDBList was told (actions.py Telling)
+			xbmcgui.Window(10000).clearProperty('lumen.' + button)
 		lane.start()
 		try:
 			self.dl_flags()

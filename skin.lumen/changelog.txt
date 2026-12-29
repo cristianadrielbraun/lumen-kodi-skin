@@ -1,3 +1,4 @@
+0.60.8: Mark as watched and My List wait for MDBList, 5 seconds at most: meanwhile the button says what it is doing, with a light running round it, and only then does the page change. Posters no longer show a light on their edge while a page opens: it couldn't move, so it looked stuck.
 0.60.7: Switches move when you press OK: the knob slides across and the track fills or empties, in Lumen's settings, Kodi's and those of add-ons. They change at once in Lite mode, as before.
 0.60.6: On the Add-ons page the light stays on the tab you go to; sometimes it ended up on Search, with white text, when you went straight to Check updates.
 0.60.5: Press OK and the poster or button goes down and comes up again, quickly, before anything opens; it went down slowly and stayed there.

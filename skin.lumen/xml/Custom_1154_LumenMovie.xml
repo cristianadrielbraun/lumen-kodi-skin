@@ -307,7 +307,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>$VAR[L_Run]action=mark&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
+					<onclick condition="String.IsEmpty(Window(Home).Property(lumen.movie.marking)) | !String.IsEqual(Window(Home).Property(lumen.movie.marking),Window(Home).Property(lumen.movie.id))">$VAR[L_Run]action=mark&amp;page=1&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;year=$INFO[Window(Home).Property(lumen.movie.year)])</onclick>
 				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1188">
@@ -327,7 +327,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<aligny>center</aligny>
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
-					<onclick>$VAR[L_Run]action=mylist&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+					<onclick condition="String.IsEmpty(Window(Home).Property(lumen.movie.listing)) | !String.IsEqual(Window(Home).Property(lumen.movie.listing),Window(Home).Property(lumen.movie.id))">$VAR[L_Run]action=mylist&amp;page=1&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
 				<control type="button" id="1183">
 					<include content="L_TapHolds"><param name="id" value="1183" /></include>

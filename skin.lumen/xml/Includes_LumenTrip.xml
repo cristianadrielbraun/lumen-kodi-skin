@@ -5207,25 +5207,6 @@
 					<height>350</height>
 					<texture>lumen/ring_poster.png</texture>
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
-					<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="fade" start="100" end="28" time="200" />
-					</animation>
-				</control>
-				<control type="group">
-					<visible>[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)] + String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
-					<animation type="Hidden">
-						<effect type="fade" start="100" end="100" time="180" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/run_ring_poster.png</texture>
-						<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-							<effect type="fade" start="0" end="100" time="180" />
-						</animation>
-					</control>
 				</control>
 			</control>
 		</definition>
@@ -5439,25 +5420,6 @@
 					<height>245</height>
 					<texture>lumen/ring_landscape.png</texture>
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
-					<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="fade" start="100" end="28" time="200" />
-					</animation>
-				</control>
-				<control type="group">
-					<visible>[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)] + String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
-					<animation type="Hidden">
-						<effect type="fade" start="100" end="100" time="180" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>420</width>
-						<height>245</height>
-						<texture>lumen/run_ring_landscape.png</texture>
-						<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-							<effect type="fade" start="0" end="100" time="180" />
-						</animation>
-					</control>
 				</control>
 			</control>
 		</definition>
@@ -11997,26 +11959,7 @@
 					<width>302</width>
 					<height>442</height>
 					<texture>lumen/ring_poster.png</texture>
-					<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="fade" start="100" end="28" time="200" />
-					</animation>
 				</control>
-			</control>
-		</control>
-		<control type="group">
-			<visible>$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]</visible>
-			<animation type="Hidden">
-				<effect type="fade" start="100" end="100" time="180" />
-			</animation>
-			<control type="image">
-				<left>-11</left>
-				<top>-11</top>
-				<width>302</width>
-				<height>442</height>
-				<texture>lumen/run_ring_poster.png</texture>
-				<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-					<effect type="fade" start="0" end="100" time="180" />
-				</animation>
 			</control>
 		</control>
 	</include>

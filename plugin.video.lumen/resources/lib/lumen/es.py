@@ -302,6 +302,18 @@ ES = {
 	'Removed from My List': 'Quitado de Mi lista',
 	'POV did not confirm the change': 'POV no confirmó el cambio',
 	'Marked as watched': 'Marcado como visto',
+	'Marking as watched on MDBList': 'Marcando como visto en MDBList',
+	'Marking as unwatched on MDBList': 'Marcando como no visto en MDBList',
+	'Marking as watched': 'Marcando como visto',
+	'Marking as unwatched': 'Marcando como no visto',
+	'Adding to My List': 'Agregando a Mi lista',
+	'Removing from My List': 'Quitando de Mi lista',
+	'Marked as watched in Lumen': 'Marcado como visto en Lumen',
+	'Marked as unwatched in Lumen': 'Marcado como no visto en Lumen',
+	'Added to My List in Lumen': 'Agregado a Mi lista en Lumen',
+	'Removed from My List in Lumen': 'Quitado de Mi lista en Lumen',
+	"MDBList didn't accept it": 'MDBList no lo aceptó',
+	"MDBList didn't confirm it, will retry": 'MDBList no lo confirmó, se reintentará',
 	'Marked as unwatched': 'Marcado como no visto',
 
 	# ---- cardmenu.py: a card's click, long press and menu --------------------------------------------------------------

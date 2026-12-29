@@ -132,7 +132,7 @@ def line(row, widths):
 
 OUTSIDE = 9  # px from a button to the outer edge of the light that runs round it (make_textures.py run_pill)
 WORKING = '!String.IsEmpty(Window(Home).Property(lumen.working))'
-ASKS = ' | '.join('Window.IsActive(%s)' % w for w in ('selectdialog', 'yesnodialog', 'okdialog', 'contextmenu'))
+ASKS = ' | '.join('Window.IsActive(%s)' % w for w in ('selectdialog', 'yesnodialog', 'okdialog', 'contextmenu', 'busydialog', 'busydialognocancel'))
 
 
 def runs(row, page):
@@ -153,7 +153,8 @@ def runs(row, page):
 
 def works_window(rows):
 	"""Custom_1172_LumenWorks.xml: over the info pages, the light round a button whose script is at work. A window of its own, that Kodi only loads then: its picture
-	moves, and all its frames would be loaded with every page. No dialog that takes the keys, as it has a <visible>. Not while the script asks something."""
+	moves, and all its frames would be loaded with every page. No dialog that takes the keys, as it has a <visible>. Not while the script asks something, or Kodi's own sign is there. Only from .4 s on: what is done sooner
+	shows by itself, and a light that comes for a moment says nothing."""
 	pages = [(row, re.search(r'\d+', ROWS[int(row.get('id'))]).group(0)) for row in rows if any(works(b) for b in row.findall('control'))]
 	return ['<window type="dialog" id="1172">', '<visible>%s + [%s] + ![%s]</visible>' % (WORKING, ' | '.join('Window.IsActive(%s)' % page for _, page in pages), ASKS), '<zorder>0</zorder>',
 	        '<animation effect="fade" start="0" end="100" time="160" delay="400">WindowOpen</animation>', '<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>',

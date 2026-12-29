@@ -43,10 +43,14 @@ RENEW = 27 * 86400  # and it forgets where a title was stopped after 30: told ag
 MANY = 1000  # records a page
 SAME = 180  # seconds two times of one play may differ: Lumen's clock and MDBList's
 MARK, PAUSE = '/sync/watched', '/scrobble/pause'
+LIST = '/watchlist/items/add'
+WAIT = 5  # seconds the page waits for MDBList to have a change (_told)
 GIVE_UP = 2 * 86400  # a change MDBList's server fails on for this long is dropped: it holds up those behind it
 THIS = 'db_type = ? AND media_id = ? AND season = ? AND episode = ?'  # _row's title
 
 _net = threading.Lock()  # held while MDBList is asked or told: what is sent doesn't cross what is fetched
+_refused = set()  # the keys of changes MDBList didn't take
+_hopeless = False  # it couldn't be told, and that won't change within seconds: not signed in, or no calls left today
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -284,10 +288,10 @@ def _kept(name, fetch):
 
 # --- Changes made here --------------------------------------------------------------------------------------------
 
-def mark(plays):
-	"""{key: when} have been watched."""
+def mark(plays, wait=0):
+	"""{key: when} have been watched. wait: for MDBList to have it, and what is returned (_told)."""
 	_run(lambda con: _mark(con, plays))
-	_told()
+	return _told(plays, wait)
 
 
 def _mark(con, plays):
@@ -297,13 +301,13 @@ def _mark(con, plays):
 		_queue(con, MARK, body, keys)
 
 
-def unmark(keys):
+def unmark(keys, wait=0):
 	def work(con):
 		con.executemany('DELETE FROM watched_status WHERE ' + THIS, [_row(k) for k in keys])
 		for body, some in _bodies(dict.fromkeys(keys)):
 			_queue(con, '/sync/watched/remove', body, some)
 	_run(work)
-	_told()
+	return _told(keys, wait)
 
 
 def _bodies(plays):
@@ -359,7 +363,7 @@ def _queue_pause(con, k, percent):
 	_queue(con, PAUSE, dict(body, progress=round(float(percent), 1)), [k])
 
 
-def listed(media, tmdb, add):
+def listed(media, tmdb, add, wait=0):
 	"""Put a title in My List, or take it out."""
 	tmdb = int(tmdb)
 
@@ -369,9 +373,9 @@ def listed(media, tmdb, add):
 			ids = [i for i in kept[0][media] if i != tmdb]
 			kept[0][media] = [tmdb] + ids if add else ids
 			_set(con, watchlist=kept)
-		_queue(con, '/watchlist/items/%s' % ('add' if add else 'remove'), {'movies' if media == 'movie' else 'shows': [{'tmdb': tmdb}]}, ['watchlist'])
+		_queue(con, LIST if add else '/watchlist/items/remove', {'movies' if media == 'movie' else 'shows': [{'tmdb': tmdb}]}, ['watchlist'])
 	_run(work)
-	_told()
+	return _told(['watchlist'], wait)
 
 
 def renew():
@@ -394,6 +398,7 @@ def renew():
 # --- The outbox ---------------------------------------------------------------------------------------------------
 
 def _queue(con, path, body, keys):
+	_refused.difference_update(keys)
 	con.execute('INSERT INTO outbox (path, body, keys, at) VALUES (?, ?, ?, ?)', (
 		path, json.dumps(body, separators=(',', ':')), json.dumps(keys, separators=(',', ':')), int(time.time())))
 
@@ -412,11 +417,29 @@ def waiting():
 	return read(lambda con: con.execute('SELECT COUNT(*) FROM outbox').fetchone()[0], 0) if os.path.exists(FILE) else 0
 
 
-def _told():
-	"""After a change: POV's list, and MDBList, in the background when this is the service (else it finds it within seconds)."""
+def _told(keys=(), wait=0):
+	"""After a change: POV's list, and MDBList, in the background when this is the service (else it finds it within seconds). wait: seconds to
+	wait for MDBList to have the change to these keys: 'told', 'refused' (it answered no), or 'later' (it can't be reached, or hasn't answered yet:
+	it stays in the outbox, and what is being sent goes on). What fails sooner is tried again until then."""
 	to_pov()
-	if config.service:
-		threading.Thread(target=send, name='lumen-outbox', daemon=True).start()
+
+	def begin():
+		sends = threading.Thread(target=send, name='lumen-outbox', daemon=True)
+		sends.start()
+		return sends
+	sends = begin() if config.service else None
+	keys, end = set(keys), time.monotonic() + wait
+	while wait:
+		done = sends and not sends.is_alive()  # before the outbox is read: what it sent last is seen then
+		waits = read(_unsent, None)
+		if waits is not None and not keys & waits:
+			return 'refused' if keys & _refused else 'told'
+		if time.monotonic() >= end or done and _hopeless:
+			return 'later'
+		if done and time.monotonic() + 1 < end:
+			time.sleep(1)
+			sends = begin()
+		time.sleep(.05)
 
 
 def send():
@@ -426,6 +449,8 @@ def send():
 
 
 def _send():
+	global _hopeless
+	_hopeless = False
 	while True:
 		first = read(lambda con: con.execute('SELECT id, path, body, keys, at FROM outbox ORDER BY id LIMIT 1').fetchone(), None)
 		if not first:
@@ -436,15 +461,20 @@ def _send():
 			answer = _ask(path, json.loads(body), 0)
 			if any(((answer or {}).get('not_found') or {}).values()):
 				log('MDBList knows not all of %s: %s' % (path, answer['not_found']), xbmc.LOGWARNING)
+				if path in (MARK, LIST):  # what it is to forget it needn't know
+					_refused.update(_keys(json.loads(keys)))
 		except net.error.HTTPError as e:
 			if e.code in (401, 408, 429) or e.code >= 500 and time.time() - at < GIVE_UP:
 				log('not sent yet: %s' % e)
+				_hopeless = e.code in (401, 429)
 				return False
 			if e.code != 409:  # 409: it had that already
 				log('MDBList refused %s: %s' % (path, e), xbmc.LOGWARNING)
 				doubt = True  # what is here may not be what it has: fetched anew
+				_refused.update(_keys(json.loads(keys)))
 		except (sources.RateLimited, sources.NoAccount, OSError, ValueError) as e:
 			log('not sent yet: %s' % e)
+			_hopeless = isinstance(e, (sources.RateLimited, sources.NoAccount))
 			return False
 
 		def done(con):

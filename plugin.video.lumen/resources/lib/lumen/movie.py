@@ -269,11 +269,17 @@ def reveal(home):
 	home.clearProperty('lumen.ep.spoiler')
 
 
+def _key(media, tmdb_id, season, number):
+	"""What the open page has in lumen.movie.id or lumen.ep.key."""
+	return str(tmdb_id) if media == 'movie' else '%s_%s_%s' % (tmdb_id, season, number)
+
+
 def _page(media, tmdb_id, season, number, now):
-	"""The open pages follow a title that has just been watched, or marked, or unmarked (now: whether it is watched)."""
+	"""The open pages follow a title that has just been watched, or marked, or unmarked (now: whether it is watched). By now they can show another one."""
 	import time
 	home = xbmcgui.Window(10000)
-	home.setProperty('lumen.movie.watched' if media == 'movie' else 'lumen.ep.watched', '1' if now else '')
+	if home.getProperty('lumen.movie.id' if media == 'movie' else 'lumen.ep.key') == _key(media, tmdb_id, season, number):
+		home.setProperty('lumen.movie.watched' if media == 'movie' else 'lumen.ep.watched', '1' if now else '')
 	if media == 'episode':  # show page reloads its seasons / episodes / Play button
 		home.setProperty('lumen.show.rev', str(int(time.time())))
 		nav.peek()
@@ -314,10 +320,12 @@ def _pov_mark(params, was):
 
 def mark(params):
 	"""Toggle watched for a movie (media=movie) or an episode (media=episode, season, episode): in Lumen's history, which tells MDBList
-	(history.py). Not signed in, or with POV on Trakt, POV does it."""
+	(history.py). Not signed in, or with POV on Trakt, POV does it. MDBList is waited for, for some seconds, and the button
+	says so (actions.Telling); if it doesn't answer, Lumen has the mark, and tells it later. Nothing else on the page changes before. page=1: from a page's button. What is returned, the
+	rows that follow it, is done afterwards: the button isn't to look busy for them (actions.py done())."""
 	import time
 	import xbmc
-	from lumen import account, history, library, mine as library_tab, refresh, sources
+	from lumen import account, actions, history, library, mine as library_tab, refresh, sources
 	media, tmdb_id = params.get('media'), params.get('tmdb_id')
 	season = params.get('season') if media == 'episode' else None
 	number = params.get('episode') if media == 'episode' else None
@@ -329,24 +337,32 @@ def mark(params):
 			mine, was = True, is_watched(tmdb_id, season, number)
 		except Exception as e:
 			refresh.log('no history yet: %s' % e, xbmc.LOGWARNING)
-	# POV has nothing to take back of what only Kodi's library has as watched
-	if not history.leads() and is_watched(tmdb_id, season, number, kodi=False) == was and not _pov_mark(params, was):
-		xbmcgui.Dialog().notification('Lumen', t('POV did not confirm the change'), xbmcgui.NOTIFICATION_WARNING, 3000)
-		return
 	now = not was
-	if mine:
-		title = history.key(media, tmdb_id, season, number)
-		if now:
-			history.mark({title: time.time()})
-		else:
-			history.unmark([title])
-	library.mark(media, tmdb_id, season, number, now)  # before the page: it asks Kodi's library too
-	_page(media, tmdb_id, season, number, now)
-	xbmcgui.Dialog().notification('Lumen', t('Marked as watched') if now else t('Marked as unwatched'), xbmcgui.NOTIFICATION_INFO, 2000, False)
-	library_tab.publish()  # the Library tab, if it is what this was marked from
+	leads = history.leads()
+	text = (t('Marking as watched on MDBList') if now else t('Marking as unwatched on MDBList')) if leads else t('Marking as watched') if now else t('Marking as unwatched')
+	telling = actions.Telling('movie.marking' if media == 'movie' else 'ep.marking', _key(media, tmdb_id, season, number), now, params.get('page') == '1', text, 'mdblist' if leads else '')
 	try:
-		refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
-	except sources.RateLimited:
-		pass  # the service catches up within the hour
-	except Exception as e:
-		refresh.log('continue refresh after mark failed: %s' % e, xbmc.LOGWARNING)
+		with telling:
+			# POV has nothing to take back of what only Kodi's library has as watched
+			if not leads and is_watched(tmdb_id, season, number, kodi=False) == was and not _pov_mark(params, was):
+				xbmcgui.Dialog().notification('Lumen', t('POV did not confirm the change'), xbmcgui.NOTIFICATION_WARNING, 3000)
+				return
+			how = 'told'
+			if mine:
+				title = history.key(media, tmdb_id, season, number)
+				how = history.mark({title: time.time()}, history.WAIT) if now else history.unmark([title], history.WAIT)
+			library.mark(media, tmdb_id, season, number, now)  # before the page: it asks Kodi's library too
+		_page(media, tmdb_id, season, number, now)
+	finally:
+		telling.end()
+	actions.told(how, t('Marked as watched') if now else t('Marked as unwatched'), t('Marked as watched in Lumen') if now else t('Marked as unwatched in Lumen'))
+
+	def rows():
+		library_tab.publish()  # the Library tab, if it is what this was marked from
+		try:
+			refresh.refresh(refresh.personal_keys(), reserve=sources.RESERVE_CONTINUE)
+		except sources.RateLimited:
+			pass  # the service catches up within the hour
+		except Exception as e:
+			refresh.log('continue refresh after mark failed: %s' % e, xbmc.LOGWARNING)
+	return rows

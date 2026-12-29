@@ -173,11 +173,51 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 PLAYS = ('pov', 'dl_start', 'dl_play', 'lib_play', 'play_show', 'play_start')  # Back can come before they do
 
 
-def done():
-	"""The button that was waiting for this has its light taken away (skin.lumen Includes_Lumen.xml L_Works)."""
+def done(at):
+	"""The button that was waiting for this has its light taken away (skin.lumen Includes_Lumen.xml L_Works). at: which one it was; by now it can be another's."""
 	home = xbmcgui.Window(10000)
-	if home.getProperty('lumen.working'):
+	if home.getProperty('lumen.working') and home.getProperty('lumen.working.at') == at:
 		home.clearProperty('lumen.working')
+
+
+class Telling:
+	"""A page's button says what is being told to MDBList while that is waited for (skin.lumen Includes_Lumen.xml L_MovieWatchedLabel...):
+	lumen.<name> has the title's id, lumen.<name>.to 1 or 0, lumen.telling who is told. A card's menu has gone by then: a notification says it, if it takes a moment."""
+	SHOWN = .8  # seconds it is there at least, to be read
+
+	def __init__(self, name, title, to, on_page, text, who='mdblist'):
+		self.name, self.on_page, self.text, self.home = 'lumen.' + name, on_page, text, xbmcgui.Window(10000)
+		self.says = {'lumen.telling': who, self.name + '.to': '1' if to else '0', self.name: title}
+
+	def __enter__(self):
+		self.at, self.over = time.monotonic(), threading.Event()
+		if self.on_page:
+			for name, value in self.says.items():
+				self.home.setProperty(name, value)
+		else:
+			threading.Thread(target=self._say, name='lumen-telling', daemon=True).start()
+
+	def _say(self):
+		if not self.over.wait(self.SHOWN):
+			xbmcgui.Dialog().notification('Lumen', self.text, xbmcgui.NOTIFICATION_INFO, 2000, False)
+
+	def __exit__(self, *_):
+		self.over.set()
+		if self.on_page:
+			time.sleep(max(0, self.at + self.SHOWN - time.monotonic()))
+
+	def end(self):
+		"""Once the page shows how it is now."""
+		if self.home.getProperty(self.name) == self.says[self.name]:
+			self.home.clearProperty(self.name)
+
+
+def told(how, done_, here):
+	"""What came of it. how: history.py _told's. done_: when MDBList has it; here: when only Lumen has."""
+	if how == 'told':
+		xbmcgui.Dialog().notification('Lumen', done_, xbmcgui.NOTIFICATION_INFO, 2000, False)
+	else:
+		xbmcgui.Dialog().notification(here, t("MDBList didn't accept it") if how == 'refused' else t("MDBList didn't confirm it, will retry"), xbmcgui.NOTIFICATION_WARNING, 6000, False)
 
 
 def run(params, later=None):
@@ -185,9 +225,10 @@ def run(params, later=None):
 	fresh()
 	if params['action'] in PLAYS and params.get('background') != 'true' and _m('curtain').cancelled():
 		return
+	at = xbmcgui.Window(10000).getProperty('lumen.working.at')
 	try:
 		left = ACTIONS[params['action']](params)
 	finally:
-		done()
+		done(at)
 	if callable(left):
 		(later or (lambda f: f()))(left)

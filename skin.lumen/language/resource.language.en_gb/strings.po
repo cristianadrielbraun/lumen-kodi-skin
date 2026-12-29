@@ -2437,3 +2437,33 @@ msgstr ""
 msgctxt "#31300"
 msgid "A Trailer button on the pages of films and shows that have one. Trailers play from YouTube through Kodi's YouTube add-on, without signing in. If it isn't installed yet, Kodi asks to install it now, and it asks how you want it set up, which you can skip."
 msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31301"
+msgid "Marking as watched on MDBList"
+msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31302"
+msgid "Marking as unwatched on MDBList"
+msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31303"
+msgid "Marking as watched"
+msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31304"
+msgid "Marking as unwatched"
+msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31305"
+msgid "Adding to My List"
+msgstr ""
+
+#: /xml/Includes_Lumen.xml
+msgctxt "#31306"
+msgid "Removing from My List"
+msgstr ""
