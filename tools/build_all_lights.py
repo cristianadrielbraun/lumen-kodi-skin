@@ -226,7 +226,7 @@ def light(b, layer, focus, shift=(), place=(), there=None, way=0, page=''):
 	inks = layer in ('text', 'both')
 	# Kodi draws the text of a disabled one in one colour, the invisible room for the check mark too. One that isn't disabled: out of the mouse's way
 	inked = inks and any('[COLOR' in b.value(t) for t in ('label', 'altlabel'))
-	out = ['<control type="%s">' % kind, *place, *b.moves, *(tapped(b.id) if taps(page, b) else []), '<hitrect x="-9" y="-9" w="1" h="1" />' if inked else '<enable>false</enable>']
+	out = ['<control type="%s">' % kind, *place, *b.moves, *(tapped(b.id, held=waits(page, b.does)) if taps(page, b) else []), '<hitrect x="-9" y="-9" w="1" h="1" />' if inked else '<enable>false</enable>']
 	out += [element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('width', 'height') if t in b.has]
 	out += [element(t, escape(unescape(b.has[t].text.strip()))) for t in ('font', 'align', 'aligny', 'textoffsetx', 'textoffsety', 'radioposx', 'radioposy', 'radiowidth', 'radioheight', 'selected', 'usealttexture') if t in b.has]
 	if kind == 'togglebutton':
@@ -309,7 +309,7 @@ def main():
 	edits = {name: [] for name in skin.texts}  # (place, text)
 
 	def under_in(name, text, control, b, row):
-		look = [START, *(tapped(b.id, 'L_TapHolds' if waits(name, b.does) else 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *lines.under(b, row), CLOSE, END]
+		look = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped', held=waits(name, b.does)) if taps(name, b) else []), OPEN, *lines.under(b, row), CLOSE, END]
 		at = control.inside
 		depth = len(re.search(r'\t*$', text[:control.start]).group(0)) + 1
 		edits[name].append((at, '\n' + '\n'.join(indent(look, depth))))
@@ -422,9 +422,9 @@ def main():
 			if b.kind == 'radiobutton':  # Kodi says which of its two pictures it shows, and nobody else: the light goes under it
 				f = b.has['texturefocus']
 				lit = ['<control type="image">', *place, *[element(t, b.value(t)) for t in ('width', 'height')], element('texture', f.text.strip(), **f.attrs),
-				       '<visible>Control.IsVisible(%s)</visible>' % b.id, *(tapped(b.id) if taps(name, b) else []), *glides('fade', '100', '0', '!Control.HasFocus(%s)' % b.id), '</control>']
+				       '<visible>Control.IsVisible(%s)</visible>' % b.id, *(tapped(b.id, held=waits(name, b.does)) if taps(name, b) else []), *glides('fade', '100', '0', '!Control.HasFocus(%s)' % b.id), '</control>']
 				lay(name, text, c, lit)
-				glyph = [START, *(tapped(b.id, 'L_TapHolds' if waits(name, b.does) else 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
+				glyph = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped', held=waits(name, b.does)) if taps(name, b) else []), OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
 				# the light has to be drawn first
 				after, made = edits[name].pop()
 				depth = len(re.search(r'\t*$', text[:c.start]).group(0))

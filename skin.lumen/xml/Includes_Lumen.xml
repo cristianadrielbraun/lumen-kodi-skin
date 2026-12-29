@@ -133,33 +133,37 @@
 	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEqual(Skin.String(lumen_longpress),off)]]</expression>
 	<!-- OK on a card: it dips and comes halfway up again, with its ring (Lite: the ring blinks, L_RingLook), and stays so until the page is there. No sign that it is loading:
 	     Kodi loads a page in a single frame, a second long or more on a busy box, in which nothing on the screen can move, and a sign that stands still looks broken.
-	     Before that it does all the click says, so nothing of the dip would be seen, or only its end. So the
-	     click waits: Custom_1173 to 1175 are empty dialogs that close by themselves (tools/build_pages.py holds()), and what comes after ActivateWindow of one is only done once it has
-	     closed, while Kodi goes on drawing and leaves out what is pressed. First 1173, for a moment, so that what it takes to get to the click doesn't
-	     count, as an animation begins at the picture before it; then 1174 (a button: 1175) for the dip. The page that opens has the card as it is then,
-	     and goes on from there (tools/build_info_moves.py). lumen.press goes with the page, and after a second at the latest (Timers.xml lumen_press), as OK may have
-	     opened a menu, or nothing. L_Press is the first of a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in
+	     Before that it does all the click says, so nothing of the dip would be seen, or only its end. So the click waits: Custom_1174 (a button: 1175) is an empty dialog
+	     that closes by itself (tools/build_pages.py holds()), and what comes after ActivateWindow of it is only done once it has closed, while Kodi goes on
+	     drawing and leaves out what is pressed. On the box a card dips before its click, as OK goes down, and the click comes when it is up (Custom_1173, lumen.dipped).
+	     The page that opens has the card as it is then, and goes on from there (tools/build_info_moves.py). lumen.press goes with the page, and after a second at the latest
+	     (Timers.xml lumen_press), as OK may have opened a menu, or nothing.
+	     It has to start at once. An animation shows nothing yet in the first picture, and counts from the picture before it, by an unknown part of its time.
+	     So the first picture has the card where the dip is after one picture, and the rest is an animation of its own that begins with the second, where the dip is
+	     by then: L_PressDrawn, as in a dialog's first picture its button can still be seen by those who ask. L_Press is the first of a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in
 	     the group that has the animation -->
 	<expression name="L_IsPressed">[!String.IsEmpty(Window(Home).Property(lumen.press)) + !String.StartsWith(Window(Home).Property(lumen.press),button)]</expression>
+	<expression name="L_PressDrawn">!Control.IsVisible(1741)</expression>
 	<include name="L_Press">
 		<param name="when">true</param>
 		<param name="what" />  <!-- the number of the row the card is in, as every row has a card that is the selected one; button...: no card dips -->
 		<param name="wait">true</param>  <!-- false: it has been waited for -->
 		<definition>
-			<onclick condition="[$PARAM[when]] + $PARAM[wait]">ActivateWindow(1173)</onclick>
 			<onclick condition="$PARAM[when]">SetProperty(lumen.press,$PARAM[what],home)</onclick>
-			<onclick condition="[$PARAM[when]] + $PARAM[wait]">ActivateWindow(1174)</onclick>
+			<onclick condition="[$PARAM[when]] + $PARAM[wait] + String.IsEmpty(Window(Home).Property(lumen.dipped))">ActivateWindow(1174)</onclick>
 		</definition>
 	</include>
-	<!-- Down to 94 % in 90 ms, and in 160 ms up again to 96.4 %, where it waits, as on the page the click was chosen on. The first one is for where it waits
-	     and goes back when the card comes up; the other is what it goes further down, and is over by then -->
+	<!-- Down to 94 % in 90 ms, and in 160 ms up again to 96.4 %, where it waits, as on the page the click was chosen on. First 97.24, for a picture. Then the
+	     one that goes to where it waits, and back when the card comes up; and what goes further down, over by then, from 95.5, which is 33 ms into it -->
 	<include name="L_Pressed">
 		<param name="when">$EXP[L_IsPressed]</param>
 		<definition>
-			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when]">Conditional</animation>
-			<animation type="Conditional" reversible="false" condition="$PARAM[when]">
+			<animation effect="zoom" start="97.24" end="97.24" center="$PARAM[mid]" time="1" reversible="false" condition="$PARAM[when] + !$EXP[L_PressDrawn]">Conditional</animation>
+			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when] + $EXP[L_PressDrawn]">Conditional</animation>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_PressDrawn]">
+				<effect type="zoom" start="95.5" end="100" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
 				<effect type="zoom" start="100" end="97.51" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
-				<effect type="zoom" start="100" end="102.554" center="$PARAM[mid]" time="160" delay="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="102.554" center="$PARAM[mid]" time="160" delay="57" tween="cubic" easing="out" />
 			</animation>
 		</definition>
 	</include>
@@ -176,22 +180,35 @@
 		<onclick condition="!String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].a,home)</onclick>
 		<onclick condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].b,home)</onclick>
 	</include>
-	<include name="L_TapHolds">  <!-- in place of L_Tap, where what follows opens a page or starts a script: once it is up again (L_Press) -->
-		<onclick>ActivateWindow(1173)</onclick>
+	<include name="L_TapHolds">  <!-- in place of L_Tap, where what follows opens a page or starts a script: once it is up again (L_Press). L_TapStarts: as L_Pressed -->
 		<include content="L_Tap"><param name="id" value="$PARAM[id]" /></include>
 		<onclick>ActivateWindow(1175)</onclick>
 	</include>
-	<include name="L_Tapped">
-		<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id].a" /></include>
-		<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id].b" /></include>
-		<animation effect="fade" start="55" end="100" time="160" reversible="false" condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">Conditional</animation>
-		<animation effect="fade" start="55" end="100" time="160" reversible="false" condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].b)">Conditional</animation>
+	<include name="L_Tapped">  <!-- held: with L_TapHolds -->
+		<param name="held">false</param>
+		<definition>
+			<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite) + !$PARAM[held]"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)" /></include>
+			<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite) + !$PARAM[held]"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].b)" /></include>
+			<include content="L_TapStarts" condition="!Skin.HasSetting(lumen_lite) + $PARAM[held]"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)" /></include>
+			<include content="L_TapStarts" condition="!Skin.HasSetting(lumen_lite) + $PARAM[held]"><param name="when" value="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].b)" /></include>
+			<animation effect="fade" start="55" end="100" time="160" reversible="false" condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">Conditional</animation>
+			<animation effect="fade" start="55" end="100" time="160" reversible="false" condition="Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].b)">Conditional</animation>
+		</definition>
+	</include>
+	<include name="L_TapStarts">
+		<animation effect="zoom" start="96.78" end="96.78" center="auto" time="1" reversible="false" condition="$PARAM[when] + !$EXP[L_PressDrawn]">Conditional</animation>
+		<include content="L_TapDips"><param name="when" value="$PARAM[when] + $EXP[L_PressDrawn]" /><param name="from" value="94.75" /><param name="up" value="57" /></include>
 	</include>
 	<include name="L_TapDips">
-		<animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id])">
-			<effect type="zoom" start="100" end="93" center="auto" time="90" tween="cubic" easing="out" />
-			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="90" tween="cubic" easing="out" />
-		</animation>
+		<param name="from">96.78</param>
+		<param name="up">73</param>
+		<definition>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when]">
+				<effect type="zoom" start="$PARAM[from]" end="100" center="auto" time="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="93" center="auto" time="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="$PARAM[up]" tween="cubic" easing="out" />
+			</animation>
+		</definition>
 	</include>
 	<!-- a button that has a script do something: until what it does is done and shows (plugin.video.lumen lumen/actions.py; Timers.xml lumen_works at the
 	     latest) a light runs round it (Custom_1172), if that takes longer than .4 s. lumen.working.at stays, for the light to go out where it is. To leave the button puts it out too -->
@@ -1533,7 +1550,7 @@
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button" id="1702">
 				<include content="L_TapHolds"><param name="id" value="1702" /></include>
-				<include content="L_Tapped"><param name="id" value="1702" /></include>
+				<include content="L_Tapped"><param name="id" value="1702" /><param name="held" value="true" /></include>
 				<visible>$EXP[L_SurprisePicked]</visible>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_PicksOpenBack</include>
 				<label>$LOCALIZE[31813]</label>
@@ -2060,7 +2077,7 @@
 			<control type="button" id="1163">
 				<!-- its light -->
 				<include content="L_TapHolds"><param name="id" value="1163" /></include>
-				<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>FFFFFFFF</focusedcolor>
 					<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -2083,7 +2100,7 @@
 			<control type="button" id="1164">
 				<!-- its light -->
 				<include content="L_TapHolds"><param name="id" value="1164" /></include>
-				<include content="L_Tapped"><param name="id" value="1164" /></include>
+				<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>FFFFFFFF</focusedcolor>
 					<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -2114,7 +2131,7 @@
 				<align>right</align>
 				<itemgap>16</itemgap>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2136,7 +2153,7 @@
 					<animation effect="slide" start="80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1165).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1164" /></include>
+					<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2167,7 +2184,7 @@
 				<align>right</align>
 				<itemgap>16</itemgap>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2189,7 +2206,7 @@
 					<animation effect="slide" start="80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(1164)] + ![Integer.IsGreater(Container(1165).NumItems,2) + Integer.IsEqual(Container(1165).CurrentItem,Container(1165).NumItems)]]]">Conditional</animation>
 				</control>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1164" /></include>
+					<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2220,7 +2237,7 @@
 				<align>right</align>
 				<itemgap>16</itemgap>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2242,7 +2259,7 @@
 					<animation effect="slide" start="-80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1165).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1164" /></include>
+					<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2273,7 +2290,7 @@
 				<align>right</align>
 				<itemgap>16</itemgap>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>
@@ -2291,7 +2308,7 @@
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1163)]">Conditional</animation>
 				</control>
 				<control type="button">
-					<include content="L_Tapped"><param name="id" value="1164" /></include>
+					<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>64</height>

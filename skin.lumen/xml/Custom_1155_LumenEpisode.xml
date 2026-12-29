@@ -265,7 +265,7 @@ the person page, Custom_1157).
 			<ondown>1192</ondown>
 			<control type="button" id="1190">
 				<include content="L_TapHolds"><param name="id" value="1190" /></include>
-				<include content="L_Tapped"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlay</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1190" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -291,7 +291,7 @@ the person page, Custom_1157).
 			<control type="button" id="1184">
 				<include content="L_TapHolds"><param name="id" value="1184" /></include>
 				<include content="L_Works"><param name="id" value="1184" /></include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1184" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -310,7 +310,7 @@ the person page, Custom_1157).
 			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
 				<include content="L_TapHolds"><param name="id" value="1198" /></include>
-				<include content="L_Tapped"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1198" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -333,7 +333,7 @@ the person page, Custom_1157).
 			<control type="button" id="1193">
 				<include content="L_TapHolds"><param name="id" value="1193" /></include>
 				<include content="L_Works"><param name="id" value="1193" /></include>
-				<include content="L_Tapped"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton2</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1193" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -350,7 +350,7 @@ the person page, Custom_1157).
 				</control>
 			<control type="button" id="1194">
 				<include content="L_TapHolds"><param name="id" value="1194" /></include>
-				<include content="L_Tapped"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1194" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -371,7 +371,7 @@ the person page, Custom_1157).
 			<control type="button" id="1196">
 				<include content="L_TapHolds"><param name="id" value="1196" /></include>
 				<include content="L_Works"><param name="id" value="1196" /></include>
-				<include content="L_Tapped"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1196" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -390,7 +390,7 @@ the person page, Custom_1157).
 			<control type="button" id="1197">
 				<include content="L_TapHolds"><param name="id" value="1197" /></include>
 				<include content="L_Works"><param name="id" value="1197" /></include>
-				<include content="L_Tapped"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1197" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -409,7 +409,7 @@ the person page, Custom_1157).
 
 			<control type="button" id="1191">
 				<include content="L_TapHolds"><param name="id" value="1191" /></include>
-				<include content="L_Tapped"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1191" /></include>
 				<width>auto</width>
 				<height>64</height>

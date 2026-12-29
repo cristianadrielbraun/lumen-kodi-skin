@@ -15,7 +15,7 @@
 			<itemgap>16</itemgap>
 			<control type="button">
 				<include>L_ShPlay</include>
-				<include content="L_Tapped"><param name="id" value="1160" /></include>
+				<include content="L_Tapped"><param name="id" value="1160" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -37,7 +37,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -60,7 +60,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1161" /></include>
+				<include content="L_Tapped"><param name="id" value="1161" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -83,7 +83,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton2</include>
-				<include content="L_Tapped"><param name="id" value="1157" /></include>
+				<include content="L_Tapped"><param name="id" value="1157" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -106,7 +106,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton3</include>
-				<include content="L_Tapped"><param name="id" value="1158" /></include>
+				<include content="L_Tapped"><param name="id" value="1158" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -128,7 +128,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton4</include>
-				<include content="L_Tapped"><param name="id" value="1162" /></include>
+				<include content="L_Tapped"><param name="id" value="1162" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -159,7 +159,7 @@
 			<itemgap>16</itemgap>
 			<control type="button">
 				<include>L_ShPlay</include>
-				<include content="L_Tapped"><param name="id" value="1160" /></include>
+				<include content="L_Tapped"><param name="id" value="1160" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -181,7 +181,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -204,7 +204,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1161" /></include>
+				<include content="L_Tapped"><param name="id" value="1161" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -227,7 +227,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton2</include>
-				<include content="L_Tapped"><param name="id" value="1157" /></include>
+				<include content="L_Tapped"><param name="id" value="1157" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -250,7 +250,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton3</include>
-				<include content="L_Tapped"><param name="id" value="1158" /></include>
+				<include content="L_Tapped"><param name="id" value="1158" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -272,7 +272,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton4</include>
-				<include content="L_Tapped"><param name="id" value="1162" /></include>
+				<include content="L_Tapped"><param name="id" value="1162" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -303,7 +303,7 @@
 			<itemgap>16</itemgap>
 			<control type="button">
 				<include>L_ShPlay</include>
-				<include content="L_Tapped"><param name="id" value="1160" /></include>
+				<include content="L_Tapped"><param name="id" value="1160" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -325,7 +325,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -348,7 +348,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1161" /></include>
+				<include content="L_Tapped"><param name="id" value="1161" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -371,7 +371,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton2</include>
-				<include content="L_Tapped"><param name="id" value="1157" /></include>
+				<include content="L_Tapped"><param name="id" value="1157" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -394,7 +394,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton3</include>
-				<include content="L_Tapped"><param name="id" value="1158" /></include>
+				<include content="L_Tapped"><param name="id" value="1158" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -416,7 +416,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton4</include>
-				<include content="L_Tapped"><param name="id" value="1162" /></include>
+				<include content="L_Tapped"><param name="id" value="1162" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -447,7 +447,7 @@
 			<itemgap>16</itemgap>
 			<control type="button">
 				<include>L_ShPlay</include>
-				<include content="L_Tapped"><param name="id" value="1160" /></include>
+				<include content="L_Tapped"><param name="id" value="1160" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -465,7 +465,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -484,7 +484,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton1</include>
-				<include content="L_Tapped"><param name="id" value="1161" /></include>
+				<include content="L_Tapped"><param name="id" value="1161" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -503,7 +503,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton2</include>
-				<include content="L_Tapped"><param name="id" value="1157" /></include>
+				<include content="L_Tapped"><param name="id" value="1157" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -522,7 +522,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton3</include>
-				<include content="L_Tapped"><param name="id" value="1158" /></include>
+				<include content="L_Tapped"><param name="id" value="1158" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -540,7 +540,7 @@
 			</control>
 			<control type="button">
 				<include>L_ShButton4</include>
-				<include content="L_Tapped"><param name="id" value="1162" /></include>
+				<include content="L_Tapped"><param name="id" value="1162" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -569,7 +569,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_MvPlay</include>
-				<include content="L_Tapped"><param name="id" value="1180" /></include>
+				<include content="L_Tapped"><param name="id" value="1180" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -591,7 +591,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -614,7 +614,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1177" /></include>
+				<include content="L_Tapped"><param name="id" value="1177" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -637,7 +637,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1189" /></include>
+				<include content="L_Tapped"><param name="id" value="1189" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -660,7 +660,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1187" /></include>
+				<include content="L_Tapped"><param name="id" value="1187" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -683,7 +683,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton2</include>
-				<include content="L_Tapped"><param name="id" value="1182" /></include>
+				<include content="L_Tapped"><param name="id" value="1182" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -705,7 +705,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton3</include>
-				<include content="L_Tapped"><param name="id" value="1188" /></include>
+				<include content="L_Tapped"><param name="id" value="1188" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -727,7 +727,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1183" /></include>
+				<include content="L_Tapped"><param name="id" value="1183" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -750,7 +750,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1185" /></include>
+				<include content="L_Tapped"><param name="id" value="1185" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -773,7 +773,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1186" /></include>
+				<include content="L_Tapped"><param name="id" value="1186" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -796,7 +796,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1176" /></include>
+				<include content="L_Tapped"><param name="id" value="1176" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -827,7 +827,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_MvPlay</include>
-				<include content="L_Tapped"><param name="id" value="1180" /></include>
+				<include content="L_Tapped"><param name="id" value="1180" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -849,7 +849,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -872,7 +872,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1177" /></include>
+				<include content="L_Tapped"><param name="id" value="1177" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -895,7 +895,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1189" /></include>
+				<include content="L_Tapped"><param name="id" value="1189" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -918,7 +918,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1187" /></include>
+				<include content="L_Tapped"><param name="id" value="1187" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -941,7 +941,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton2</include>
-				<include content="L_Tapped"><param name="id" value="1182" /></include>
+				<include content="L_Tapped"><param name="id" value="1182" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -963,7 +963,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton3</include>
-				<include content="L_Tapped"><param name="id" value="1188" /></include>
+				<include content="L_Tapped"><param name="id" value="1188" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -985,7 +985,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1183" /></include>
+				<include content="L_Tapped"><param name="id" value="1183" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1008,7 +1008,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1185" /></include>
+				<include content="L_Tapped"><param name="id" value="1185" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1031,7 +1031,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1186" /></include>
+				<include content="L_Tapped"><param name="id" value="1186" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1054,7 +1054,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1176" /></include>
+				<include content="L_Tapped"><param name="id" value="1176" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1085,7 +1085,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_MvPlay</include>
-				<include content="L_Tapped"><param name="id" value="1180" /></include>
+				<include content="L_Tapped"><param name="id" value="1180" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1107,7 +1107,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1130,7 +1130,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1177" /></include>
+				<include content="L_Tapped"><param name="id" value="1177" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1153,7 +1153,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1189" /></include>
+				<include content="L_Tapped"><param name="id" value="1189" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1176,7 +1176,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1187" /></include>
+				<include content="L_Tapped"><param name="id" value="1187" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1199,7 +1199,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton2</include>
-				<include content="L_Tapped"><param name="id" value="1182" /></include>
+				<include content="L_Tapped"><param name="id" value="1182" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1221,7 +1221,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton3</include>
-				<include content="L_Tapped"><param name="id" value="1188" /></include>
+				<include content="L_Tapped"><param name="id" value="1188" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1243,7 +1243,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1183" /></include>
+				<include content="L_Tapped"><param name="id" value="1183" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1266,7 +1266,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1185" /></include>
+				<include content="L_Tapped"><param name="id" value="1185" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1289,7 +1289,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1186" /></include>
+				<include content="L_Tapped"><param name="id" value="1186" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1312,7 +1312,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1176" /></include>
+				<include content="L_Tapped"><param name="id" value="1176" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1343,7 +1343,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_MvPlay</include>
-				<include content="L_Tapped"><param name="id" value="1180" /></include>
+				<include content="L_Tapped"><param name="id" value="1180" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1361,7 +1361,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1380,7 +1380,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1177" /></include>
+				<include content="L_Tapped"><param name="id" value="1177" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1399,7 +1399,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1189" /></include>
+				<include content="L_Tapped"><param name="id" value="1189" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1418,7 +1418,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton1</include>
-				<include content="L_Tapped"><param name="id" value="1187" /></include>
+				<include content="L_Tapped"><param name="id" value="1187" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1437,7 +1437,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton2</include>
-				<include content="L_Tapped"><param name="id" value="1182" /></include>
+				<include content="L_Tapped"><param name="id" value="1182" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1455,7 +1455,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton3</include>
-				<include content="L_Tapped"><param name="id" value="1188" /></include>
+				<include content="L_Tapped"><param name="id" value="1188" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1473,7 +1473,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1183" /></include>
+				<include content="L_Tapped"><param name="id" value="1183" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1492,7 +1492,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1185" /></include>
+				<include content="L_Tapped"><param name="id" value="1185" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1511,7 +1511,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1186" /></include>
+				<include content="L_Tapped"><param name="id" value="1186" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1530,7 +1530,7 @@
 			</control>
 			<control type="button">
 				<include>L_MvButton4</include>
-				<include content="L_Tapped"><param name="id" value="1176" /></include>
+				<include content="L_Tapped"><param name="id" value="1176" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1560,7 +1560,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_EpPlay</include>
-				<include content="L_Tapped"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1582,7 +1582,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1605,7 +1605,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1628,7 +1628,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton2</include>
-				<include content="L_Tapped"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1650,7 +1650,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1673,7 +1673,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1696,7 +1696,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1719,7 +1719,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1751,7 +1751,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_EpPlay</include>
-				<include content="L_Tapped"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1773,7 +1773,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1796,7 +1796,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1819,7 +1819,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton2</include>
-				<include content="L_Tapped"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1841,7 +1841,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1864,7 +1864,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1887,7 +1887,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1910,7 +1910,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1942,7 +1942,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_EpPlay</include>
-				<include content="L_Tapped"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1964,7 +1964,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -1987,7 +1987,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2010,7 +2010,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton2</include>
-				<include content="L_Tapped"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2032,7 +2032,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2055,7 +2055,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2078,7 +2078,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2101,7 +2101,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2133,7 +2133,7 @@
 			<itemgap>20</itemgap>
 			<control type="button">
 				<include>L_EpPlay</include>
-				<include content="L_Tapped"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2151,7 +2151,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2170,7 +2170,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton1</include>
-				<include content="L_Tapped"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2189,7 +2189,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton2</include>
-				<include content="L_Tapped"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2207,7 +2207,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2226,7 +2226,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton3</include>
-				<include content="L_Tapped"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2245,7 +2245,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2264,7 +2264,7 @@
 			</control>
 			<control type="button">
 				<include>L_EpButton4</include>
-				<include content="L_Tapped"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2294,7 +2294,7 @@
 			<itemgap>20</itemgap>
 			<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 			<control type="button">
-				<include content="L_Tapped"><param name="id" value="1173" /></include>
+				<include content="L_Tapped"><param name="id" value="1173" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2323,7 +2323,7 @@
 			<itemgap>20</itemgap>
 			<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 			<control type="button">
-				<include content="L_Tapped"><param name="id" value="1173" /></include>
+				<include content="L_Tapped"><param name="id" value="1173" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2350,7 +2350,7 @@
 			<itemgap>20</itemgap>
 			<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 			<control type="button">
-				<include content="L_Tapped"><param name="id" value="1173" /></include>
+				<include content="L_Tapped"><param name="id" value="1173" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2379,7 +2379,7 @@
 			<itemgap>20</itemgap>
 			<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 			<control type="button">
-				<include content="L_Tapped"><param name="id" value="1173" /></include>
+				<include content="L_Tapped"><param name="id" value="1173" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2408,7 +2408,7 @@
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
-				<include content="L_Tapped"><param name="id" value="1702" /></include>
+				<include content="L_Tapped"><param name="id" value="1702" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2486,7 +2486,7 @@
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
-				<include content="L_Tapped"><param name="id" value="1702" /></include>
+				<include content="L_Tapped"><param name="id" value="1702" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2564,7 +2564,7 @@
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
-				<include content="L_Tapped"><param name="id" value="1702" /></include>
+				<include content="L_Tapped"><param name="id" value="1702" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>
@@ -2642,7 +2642,7 @@
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button">
 				<include>L_PicksOpenBack</include>
-				<include content="L_Tapped"><param name="id" value="1702" /></include>
+				<include content="L_Tapped"><param name="id" value="1702" /><param name="held" value="true" /></include>
 				<enable>false</enable>
 				<width>auto</width>
 				<height>64</height>

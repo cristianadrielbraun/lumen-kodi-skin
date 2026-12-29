@@ -587,7 +587,7 @@
 						<control type="button" id="1405">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1405" /></include>
-							<include content="L_Tapped"><param name="id" value="1405" /></include>
+							<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -618,7 +618,7 @@
 						<control type="button" id="1406">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1406" /></include>
-							<include content="L_Tapped"><param name="id" value="1406" /></include>
+							<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -649,7 +649,7 @@
 						<control type="button" id="1407">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1407" /></include>
-							<include content="L_Tapped"><param name="id" value="1407" /></include>
+							<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -688,7 +688,7 @@
 							<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="240">auto</width>
 								<height>64</height>
@@ -712,7 +712,7 @@
 							</control>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="278">auto</width>
 								<height>64</height>
@@ -735,7 +735,7 @@
 								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1404).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1407" /></include>
+								<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="300">auto</width>
 								<height>64</height>
@@ -770,7 +770,7 @@
 							<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="240">auto</width>
 								<height>64</height>
@@ -794,7 +794,7 @@
 							</control>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="278">auto</width>
 								<height>64</height>
@@ -817,7 +817,7 @@
 								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(1407)] + ![Integer.IsGreater(Container(1404).NumItems,2) + Integer.IsEqual(Container(1404).CurrentItem,Container(1404).NumItems) + !Control.IsVisible(1405)]] | [[Control.HasFocus(1405)] + Integer.IsGreater(Container(1404).NumItems,2) + Integer.IsEqual(Container(1404).CurrentItem,1) + !Control.IsVisible(1407)]]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1407" /></include>
+								<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="300">auto</width>
 								<height>64</height>
@@ -852,7 +852,7 @@
 							<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="240">auto</width>
 								<height>64</height>
@@ -876,7 +876,7 @@
 							</control>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="278">auto</width>
 								<height>64</height>
@@ -899,7 +899,7 @@
 								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1404).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1407" /></include>
+								<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="300">auto</width>
 								<height>64</height>
@@ -934,7 +934,7 @@
 							<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="240">auto</width>
 								<height>64</height>
@@ -954,7 +954,7 @@
 							</control>
 							<control type="button">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabAppears</include>
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="278">auto</width>
 								<height>64</height>
@@ -973,7 +973,7 @@
 								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1406)]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1407" /></include>
+								<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="300">auto</width>
 								<height>64</height>

@@ -50,7 +50,7 @@
 						<control type="button" id="1405">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1405" /></include>
-							<include content="L_Tapped"><param name="id" value="1405" /></include>
+							<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -78,7 +78,7 @@
 						<control type="button" id="1406">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1406" /></include>
-							<include content="L_Tapped"><param name="id" value="1406" /></include>
+							<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -117,7 +117,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>[String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)]</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -140,7 +140,7 @@
 								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1404).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="340">auto</width>
 								<height>64</height>
@@ -174,7 +174,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>[String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)]</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -197,7 +197,7 @@
 								<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(1406)] + ![Integer.IsGreater(Container(1404).NumItems,2) + Integer.IsEqual(Container(1404).CurrentItem,Container(1404).NumItems)]]]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="340">auto</width>
 								<height>64</height>
@@ -231,7 +231,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>[String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)]</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -254,7 +254,7 @@
 								<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(1404).HasFocus()]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="340">auto</width>
 								<height>64</height>
@@ -288,7 +288,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>[String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)]</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1405" /></include>
+								<include content="L_Tapped"><param name="id" value="1405" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -307,7 +307,7 @@
 								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1405)]">Conditional</animation>
 							</control>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1406" /></include>
+								<include content="L_Tapped"><param name="id" value="1406" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140" max="340">auto</width>
 								<height>64</height>
@@ -344,7 +344,7 @@
 						<control type="button" id="1163">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1163" /></include>
-							<include content="L_Tapped"><param name="id" value="1163" /></include>
+							<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -379,7 +379,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1163" /></include>
+								<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -410,7 +410,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1163" /></include>
+								<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -439,7 +439,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1163" /></include>
+								<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -470,7 +470,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1163" /></include>
+								<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -507,7 +507,7 @@
 						<control type="button" id="1164">
 							<!-- its light -->
 							<include content="L_TapHolds"><param name="id" value="1164" /></include>
-							<include content="L_Tapped"><param name="id" value="1164" /></include>
+							<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -542,7 +542,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1164" /></include>
+								<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -573,7 +573,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1164" /></include>
+								<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -602,7 +602,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1164" /></include>
+								<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>
@@ -633,7 +633,7 @@
 							<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 							<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 							<control type="button">
-								<include content="L_Tapped"><param name="id" value="1164" /></include>
+								<include content="L_Tapped"><param name="id" value="1164" /><param name="held" value="true" /></include>
 								<enable>false</enable>
 								<width min="140">auto</width>
 								<height>64</height>

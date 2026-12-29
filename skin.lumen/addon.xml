@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.61.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.62.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.46.0"/>
+		<import addon="plugin.video.lumen" version="0.47.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.61.1: In the settings Back goes from the rows to the tabs first, and only from the tabs back to the sections: in Kodi's settings, Lumen's, those of add-ons, System information and the Add-ons page.</news>
+		<news>0.62.0: Posters and buttons move the moment you press OK. On Home and in the full lists they waited until you let go of the key, as that could still become a long press; and everywhere a little passed before the movement began. Holding OK on a poster works as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

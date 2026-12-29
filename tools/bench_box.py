@@ -490,9 +490,10 @@ def full_list(pid):
 
 
 def long_press():
-	"""The builtin that Lumen's keymap has for OK held on a card of Home (lumen/longpress.py)."""
+	"""The builtin that Lumen's keymap has for OK held on a card of Home (lumen/longpress.py); on the box the card itself finds out, and does what this one does."""
 	with open(os.path.join(USERDATA, 'keymaps', 'lumen_longpress.xml'), encoding='utf-8') as f:
-		return html.unescape(re.search(r'<return mod="longpress">(.*?)</return>', f.read())[1])
+		held = html.unescape(re.search(r'<return mod="longpress">(.*?)</return>', f.read())[1])
+	return 'ActivateWindow(1160)' if held == 'noop' else held
 
 
 def menus(pid):

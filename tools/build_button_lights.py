@@ -37,9 +37,10 @@ def glides(effect, there, away, when, back=180, time=180, delay=0, more=''):
 	        for a, b, ms, wait, c in ((there, away, time, ' delay="%d"' % delay if delay else '', when), (away, there, back, '', '![%s]' % when))]
 
 
-def tapped(id, *names):
-	"""Its part in the press (Includes_Lumen.xml)."""
-	return ['<include content="%s"><param name="id" value="%s" /></include>' % (name, id) for name in names or ('L_Tapped',)]
+def tapped(id, *names, held=False):
+	"""Its part in the press (Includes_Lumen.xml). held: what the click does waits for it (L_TapHolds in place of L_Tap)."""
+	return ['<include content="%s"><param name="id" value="%s" />%s</include>' % (name, id, '<param name="held" value="true" />' if held and name == 'L_Tapped' else '')
+	        for name in [{'L_Tap': 'L_TapHolds'}.get(name, name) if held else name for name in names or ('L_Tapped',)]]
 
 
 def waits(page, does):
@@ -100,7 +101,7 @@ def ways(row, ids, i):
 def light(row, b, ids, i, part, way):
 	"""part: of the light (PARTS), or None for the text."""
 	look = '00FFFFFF' if part else 'FF141418'
-	out = ['<control type="button">', *moves_with(b), *tapped(ids[i]), '<enable>false</enable>']
+	out = ['<control type="button">', *moves_with(b), *tapped(ids[i], held=any(i.get('content') == 'L_TapHolds' for i in b.findall('include'))), '<enable>false</enable>']
 	out += ['<%s>%s</%s>' % (tag, escape(b.findtext(tag)), tag) for tag in ('width', 'height', 'label', 'font', 'textoffsetx', 'aligny')]
 	out += ['<%s>%s</%s>' % (tag, look, tag) for tag in ('textcolor', 'focusedcolor', 'disabledcolor')]
 	picture, border = fill_picture(part, way) if part else ('', '')
@@ -171,7 +172,7 @@ def put_in(name, id):
 	row = TAP.sub('', re.sub(r'\n\t*%s' % re.escape(UNDER), '', m.group(0)))
 	slow = {b.get('id') for b in ET.fromstring(row).findall('control') if waits(name, [o.text or '' for o in b.findall('onclick')] + [i.get('content') or '' for i in b.findall('include')])}
 	at_work = {b.get('id') for b in ET.fromstring(row).findall('control') if works(b)}
-	row = re.sub(r'(?m)^(\t*)(<control type="button" id="(\d+)">.*)$', lambda f: '\n'.join([f.group(0), *('\t%s%s' % (f.group(1), l) for l in tapped(f.group(3), 'L_TapHolds' if f.group(3) in slow else 'L_Tap', *['L_Works'] * (f.group(3) in at_work), 'L_Tapped'))]), row)
+	row = re.sub(r'(?m)^(\t*)(<control type="button" id="(\d+)">.*)$', lambda f: '\n'.join([f.group(0), *('\t%s%s' % (f.group(1), l) for l in tapped(f.group(3), 'L_Tap', *['L_Works'] * (f.group(3) in at_work), 'L_Tapped', held=f.group(3) in slow))]), row)
 	row = re.sub(r'(?m)^(\t*)(<focusedcolor>FF141418</focusedcolor>)', lambda f: '%s%s\n%s' % (f.group(1), UNDER, f.group(0)), row)  # Kodi takes the first of two
 	text = text[:m.start()] + row + '\n' + m.group(1) + lights + text[m.end():]
 	open(path, 'w', encoding='utf-8').write(text)

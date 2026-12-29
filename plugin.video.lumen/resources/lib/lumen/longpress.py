@@ -11,11 +11,14 @@ So Lumen keeps a keymap in the profile (with Kodi's menu as the setting only wha
   to 1160; tools/build_pages.py card_key), which sends the card a Select while Home property lumen.longpress is 1, or info for the
   Info key: the card's click (Includes_Lumen.xml L_RowClick) then does that instead of the click's own. On anything but a card the
   key does what it always did.
+  On the box OK works as it goes down there too (OK_CARD, while heldkeys.py runs): the card dips at once, and what it was is asked
+  when it is up again. Anything but a card has no long press there then.
 - In Kodi's video lists (VIDEOS) the Info key opens Lumen's page of what has the focus too (about.py), by the same dialog: Kodi's way there
   would first look a file up by itself that isn't in its library, and put it there. This one is kept whatever the setting says.
 - Where holding OK is of no use, it gets no long press ("noop", which Kodi takes for none) and OK works as it goes down: Lumen's
   other pages (PAGES) and menus (MENUS), Kodi's settings, questions and pickers, the player's controls (OTHERS). Holding it does
   nothing more there.
+- In the skin's empty dialogs that a click waits for (WAITS) OK does nothing: a repeat would be kept for the page that comes next.
 - So does Back on all of Lumen's pages and menus: holding it no longer goes Home, as it does in the rest of Kodi. Not in dialogs
   that can open over a video: a Back held a little too long would reach the video next, and stop it.
 
@@ -42,6 +45,7 @@ FILE = 'special://profile/keymaps/lumen_longpress.xml'
 CARD_MENU, INFO, LONG_OK, BACK_ONCE, OK_ONCE, LONG_STOP = ('ActivateWindow(%d)' % window for window in range(1158, 1164))
 CARDS = ('home', 'window1153')
 VIDEOS = 'videos'
+WAITS = ('window1174', 'window1175', 'window1177')
 MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156', 'window1171')
 PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
 # Kodi's own, and Lumen's menu over the player (1101). Not the windows where holding OK opens a menu: Kodi's libraries, its add-on
@@ -49,6 +53,7 @@ PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
 OTHERS = ('window1101', 'settings', 'systemsettings', 'servicesettings', 'playersettings', 'mediasettings', 'interfacesettings', 'pvrsettings',
           'gamesettings', 'addonsettings', 'addoninformation', 'selectdialog', 'yesnodialog', 'okdialog', 'sliderdialog',
           'textviewer', 'shutdownmenu', 'videoosd', 'musicosd', 'fullscreeninfo', 'osdvideosettings', 'osdaudiosettings', 'osdsubtitlesettings')
+OK_CARD = 'ActivateWindow(1173)'
 OK, BACK, MENU, INFO_KEYS = ('return', 'enter'), ('browser_back', 'escape'), ('menu', 'c'), ('i', 'info')  # as keyboard.xml names them
 VIDEO = ('fullscreenvideo', 'visualisation')
 
@@ -72,8 +77,9 @@ def _press(keys, action):
 	return ['<%s>%s</%s>' % (k, action, k) for k in keys]
 
 
-def keymap(setting, watched):
-	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too)."""
+def keymap(setting, watched, cards=False):
+	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too).
+	watched: on the box; cards: what a press on a card was can be asked (heldkeys.py lumen.keys)."""
 	videos = _section(VIDEOS, keyboard=_press(INFO_KEYS, INFO), remote=_press(('info',), INFO))
 	if setting == 'kodi':
 		return HEAD + '<keymap>\n%s</keymap>\n' % videos
@@ -81,12 +87,12 @@ def keymap(setting, watched):
 	def once(keys, action):
 		return _held(keys) + (_press(keys, action) if watched else [])
 	ok, back = once(OK, OK_ONCE), once(BACK, BACK_ONCE)
-	keys = (ok if setting == 'off' else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
+	keys = (ok if setting == 'off' else _held(OK) + _press(OK, OK_CARD) if cards else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
 	remote = _press(('menu', 'title'), CARD_MENU) + _press(('info',), INFO)
 	return HEAD + '<keymap>\n%s</keymap>\n' % ''.join(
 		[videos] + [_section(w, keyboard=keys, remote=remote) for w in CARDS] +
 		[_section(w, keyboard=lines) for windows, lines in (
-			(MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows])
+			(WAITS, _held(OK) + _press(OK, 'noop')), (MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows])
 
 
 def old_keymap():
@@ -106,7 +112,8 @@ def wanted():
 		return None
 	if config.old_skin():
 		return None if setting == 'kodi' else old_keymap()
-	return keymap(setting, paths.COREELEC)
+	asks = xbmc.getInfoLabel('Window(Home).Property(lumen.keys)') and not config.skin_before(0, 62)  # its windows for that
+	return keymap(setting, paths.COREELEC, paths.COREELEC and bool(asks))
 
 
 def sync():

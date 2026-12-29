@@ -164,7 +164,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<onup>noop</onup>
 				<control type="button" id="1160">
 					<include content="L_TapHolds"><param name="id" value="1160" /></include>
-					<include content="L_Tapped"><param name="id" value="1160" /></include>
+					<include content="L_Tapped"><param name="id" value="1160" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlay</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
@@ -190,7 +190,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<control type="button" id="1163">
 					<include content="L_TapHolds"><param name="id" value="1163" /></include>
 					<include content="L_Works"><param name="id" value="1163" /></include>
-					<include content="L_Tapped"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
@@ -211,7 +211,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<control type="button" id="1161">
 					<include content="L_TapHolds"><param name="id" value="1161" /></include>
 					<include content="L_Works"><param name="id" value="1161" /></include>
-					<include content="L_Tapped"><param name="id" value="1161" /></include>
+					<include content="L_Tapped"><param name="id" value="1161" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
@@ -233,7 +233,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<control type="button" id="1157">
 					<include content="L_TapHolds"><param name="id" value="1157" /></include>
 					<include content="L_Works"><param name="id" value="1157" /></include>
-					<include content="L_Tapped"><param name="id" value="1157" /></include>
+					<include content="L_Tapped"><param name="id" value="1157" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton2</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
@@ -255,7 +255,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<control type="button" id="1158">
 					<include content="L_TapHolds"><param name="id" value="1158" /></include>
 					<include content="L_Works"><param name="id" value="1158" /></include>
-					<include content="L_Tapped"><param name="id" value="1158" /></include>
+					<include content="L_Tapped"><param name="id" value="1158" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton3</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
@@ -276,7 +276,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<control type="button" id="1162">
 					<include content="L_TapHolds"><param name="id" value="1162" /></include>
 					<include content="L_Works"><param name="id" value="1162" /></include>
-					<include content="L_Tapped"><param name="id" value="1162" /></include>
+					<include content="L_Tapped"><param name="id" value="1162" /><param name="held" value="true" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton4</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
 					<width>auto</width>
