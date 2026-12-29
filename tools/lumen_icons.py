@@ -387,15 +387,16 @@ def rgb(colour):
 	return tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def picture(name, level, circle, size, fine=8):
-	"""One icon as an image. Drawn `fine` times larger, one number for each colour; then how much of a pixel each colour has."""
+def picture(name, level, circle, size, fine=8, whole=False):
+	"""One icon as an image. Drawn `fine` times larger, one number for each colour; then how much of a pixel each colour has.
+	whole: its tile keeps its corners, as something else rounds them."""
 	global K
 	K = level
 	d = D()
 	I[name](d)
 	if level == 'round' and circle:
 		into_circle(d)
-	tile = _box(0, 12, 200, 212) if level == 'square' else squircle(100, 112, 100, 34) if level == 'soft' else orb(100, 112, 100) if circle else _box(56, 68, 144, 156).buffer(56, quad_segs=24)
+	tile = _box(0, 12, 200, 212) if whole or level == 'square' else squircle(100, 112, 100, 34) if level == 'soft' else orb(100, 112, 100) if circle else _box(56, 68, 144, 156).buffer(56, quad_segs=24)
 	big = Image.new('L', (size * fine,) * 2, 0)
 	k = size * fine / 200
 	colours = []

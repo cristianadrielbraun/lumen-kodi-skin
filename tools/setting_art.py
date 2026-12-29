@@ -356,6 +356,37 @@ def record_looks(corner, w, h):
 	return {k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), d.replace(BG, '#141418'))) for k, d in looks_.items()}
 
 
+def player_looks(corner, w, h):
+	"""{name: picture}: the four looks of the player's screen (build_now_playing.py), for the settings and for the panel on the screen itself."""
+	drawn = []
+	sky, thing, ground = PAINTS[4 % len(PAINTS)]
+
+	def cut(x, y, w_, h_, rad, inside):
+		drawn.append(0)
+		return '<clipPath id="p%d">%s</clipPath><g clip-path="url(#p%d)">%s</g>' % (len(drawn), r(x, y, w_, h_, rad, '#fff'), len(drawn), inside)
+	bar = lambda x, y, w_, h_=24, f='#8A8A92': r(x, y, w_, h_, h_ / 2, f)
+	cover = lambda x, y, side, rad: cut(x, y, side, side, rad, r(x, y, side, side, 0, sky) + c(x + side * .62, y + side * .36, side * .2, thing) + p('M%d %dl%d-%d %d %dv%dh-%dz' % (x, y + side * .72, side * .4, side * .24, side * .6, side * .3, side, side), ground))
+	line = lambda x, y, w_, part=.4: bar(x, y, w_, 14, '#4A4A52') + bar(x, y, w_ * part, 14, L)
+	round_ = lambda x, y, big=False: c(x, y, 50 if big else 38, L if big else G2)
+	buttons = lambda x, y: ''.join(round_(x + 40 + k * 104, y, k == 2) for k in range(5))
+	name = lambda x, y, w_: bar(x, y, w_, 52, '#E8E8EA') + bar(x, y + 84, w_ * .55, 26)
+	middle = lambda x, w_, y: bar(x + w_ * .2, y, w_ * .6, 52, '#E8E8EA') + bar(x + w_ * .33, y + 84, w_ * .34, 26)
+
+	def song(k):
+		y, lit = 170 + k * 98, k == 1
+		ink = BG if lit else '#D0D0D4'
+		return (r(690, y - 8, 1180, 92, corner(16), L) if lit else '') + r(706, y, 76, 76, corner(10), PAINTS[k % len(PAINTS)][1]) + bar(812, y + 14, 260 + k * 97 % 220, 24, ink) + bar(812, y + 48, 150, 16, '#8A8A92') + bar(1770, y + 28, 70, 18, '#8A8A92')
+	groove = ''.join(c(460, 540, 390 - k * 34, G1 if k % 2 else '#1C1C20') for k in range(7))
+	looks_ = {
+		'side': cover(40, 90, 540, corner(16)) + name(40, 670, 420) + line(40, 830, 540) + buttons(40, 950) + bar(706, 80, 220, 40, '#E8E8EA') + ''.join(song(k) for k in range(9)),
+		'mid': cover(660, 70, 600, corner(16)) + middle(510, 900, 716) + line(510, 868, 900) + buttons(710, 970),
+		'disc': groove + cover(312, 392, 296, 148) + c(460, 540, 12, BG) + name(960, 330, 640) + line(960, 546, 860) + buttons(960, 680),
+		'photo': r(0, 0, 1920, 1080, 0, 'url(#stage)') + c(1080, 330, 150, L) + p('M750 1080a330 420 0 0 1 660 0z', '#0D0A12') + c(1080, 330, 150, '#C9A48F') + r(0, 480, 1920, 600, 0, 'url(#foot)') + cover(40, 692, 220, corner(12)) + name(300, 730, 620) + line(40, 942, 1840) + buttons(40, 1010).replace('r="38"', 'r="30"').replace('r="50"', 'r="38"')}
+	fades_ = ('<defs><linearGradient id="stage" x2=".6" y2="1"><stop stop-color="#B5563F"/><stop offset="1" stop-color="#3A1530"/></linearGradient><linearGradient id="foot" x2="0" y2="1"><stop stop-color="#0D0D10" stop-opacity="0"/>'
+		'<stop offset=".6" stop-color="#0D0D10" stop-opacity=".9"/><stop offset="1" stop-color="#0D0D10"/></linearGradient></defs>')
+	return {'np_' + k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), d.replace(BG, '#141418'))) for k, d in looks_.items()}
+
+
 # The rows of Home as Manage rows draws them (build_manage_rows.py), over the real ones (build_row_styles.py): {style: how tall its cards are}
 ROWS = {'poster': 330, 'wide': 286, 'unfold': 330, 'spine': 330, 'bill': 640, 'logo': 170, 'facts': 330, 'double': 436, 'num': 330}
 MUSIC_ROWS = 'cover', 'round', 'vinyl', 'shelf', 'stage', 'tracks', 'twin', 'rank', 'songs'  # those of the Music tab

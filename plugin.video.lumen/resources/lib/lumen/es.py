@@ -1194,4 +1194,9 @@ ES = {
 	'The trailer can\'t be played': 'No se puede reproducir el tráiler',
 	'Trailers play through Kodi\'s YouTube add-on, which is switched off. Switch it on?': 'Los tráileres se reproducen con el add-on de YouTube de Kodi, que está desactivado. ¿Activarlo?',
 	'Kodi can\'t find its YouTube add-on': 'Kodi no encuentra su add-on de YouTube',
+	# nowplaying.py
+	'1 more song': '1 canción más',
+	'%d more songs': '%d canciones más',
+	'The last song': 'La última canción',
+	'Clear what comes next': 'Vaciar lo que sigue',
 }

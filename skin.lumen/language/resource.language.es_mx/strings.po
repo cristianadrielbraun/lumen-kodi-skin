@@ -2552,3 +2552,78 @@ msgstr "Una imagen redonda junto al nombre y la biografía, con los álbumes y l
 msgctxt "#31330"
 msgid "The picture of the artist across the page. An artist without a wide one has the other page."
 msgstr "La imagen del artista a lo ancho de la página. Un artista que no tiene una ancha usa la otra página."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31331"
+msgid "Player"
+msgstr "Reproductor"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31332"
+msgid "Cover and queue"
+msgstr "Portada y cola"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31333"
+msgid "Large cover"
+msgstr "Portada grande"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31334"
+msgid "Record"
+msgstr "Disco"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31335"
+msgid "Artist's picture"
+msgstr "Imagen del artista"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31336"
+msgid "The cover on the left, and the queue always beside it. Lyrics take its place when you ask for them."
+msgstr "La portada a la izquierda y la cola siempre al lado. La letra ocupa su lugar cuando la pides."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31337"
+msgid "A cover, a name and a line, to be read from across the room. The queue and the lyrics come in from the side."
+msgstr "Una portada, un nombre y una línea, para leer desde lejos. La cola y la letra entran por el costado."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31338"
+msgid "The cover is the label of a record that turns while the music plays. In Lite mode it stands still."
+msgstr "La portada es la etiqueta de un disco que gira mientras suena la música. En el modo Lite queda quieto."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31339"
+msgid "The artist's picture across the screen, or Kodi's visualization if one is on. Without a picture, the cover blurred."
+msgstr "La imagen del artista en toda la pantalla, o la visualización de Kodi si hay una activada. Sin imagen, la portada desenfocada."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31340"
+msgid "Queue"
+msgstr "Cola"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31341"
+msgid "Lyrics"
+msgstr "Letra"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31342"
+msgid "Look up lyrics"
+msgstr "Buscar letras"
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31343"
+msgid "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it."
+msgstr "Busca la letra en lrclib.net cuando la canción no trae la suya. Ese sitio recibe el nombre, el artista, el álbum y la duración de la canción. Desactivado: solo las letras del propio archivo o de un archivo .lrc que esté al lado."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31344"
+msgid "What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it."
+msgstr "El aspecto de la pantalla de la música que suena. OK muestra una imagen de cada uno para elegir. El último botón de esa pantalla también lo cambia, a la vista."
+
+#: /xml/MusicVisualisation.xml, /xml/Includes_LumenSettings.xml
+msgctxt "#31345"
+msgid "Layout"
+msgstr "Diseño"

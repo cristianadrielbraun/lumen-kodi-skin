@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, curtain, folders, history, lane, lang, library, mine, music, net, paths, refresh, sources
+from lumen import account, config, curtain, folders, history, lane, lang, library, mine, music, net, nowplaying, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -201,6 +201,8 @@ class Player(xbmc.Player):
 			self.buffering.abort()
 			self.buffering = None
 		lumen_skin = config.lumen_skin()  # the popovers, the track choice and Up Next need Lumen's windows
+		if self.isPlayingAudio() and nowplaying.screen:
+			nowplaying.screen.tell('song')
 		if music.on():
 			try:
 				music.started(self)
@@ -379,6 +381,7 @@ class Service(xbmc.Monitor):
 		self.library = library.keeper = library.Keeper(self.pause)  # what Kodi's library has
 		self.folders = folders.Watcher()  # new files in its folders
 		self.music = music.keeper = music.Keeper(self.pause)  # Home's Music tab
+		self.screen = nowplaying.screen = nowplaying.Screen(self.pause, self.player)  # of the music that plays
 
 	def pause(self, seconds):
 		"""Wait; True when the threads should end (Kodi closing, or a restart on new code)."""
@@ -692,6 +695,10 @@ class Service(xbmc.Monitor):
 			self.folders.told(method)
 		elif method.startswith('AudioLibrary.'):
 			self.music.told(method)
+		elif method.startswith('Playlist.') or method == 'Player.OnPropertyChanged':
+			self.screen.told(method, data)
+		elif sender == 'plugin.video.lumen' and method.partition('.')[2].startswith('np.'):
+			self.screen.tell(method.partition('.np.')[2])
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
 			if xbmc.getCondVisibility('Control.HasFocus(9004)'):  # Home's Library tab: the Overview lists no titles, whose posters it has

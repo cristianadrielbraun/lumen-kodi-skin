@@ -692,7 +692,7 @@ ICON_FILES = {
 	**{'lib_%s.png' % k: (k, 64, 60) for k in ('tv', 'arrow_down', 'download', 'folder')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
-	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
+	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock', 'lyrics', 'layout')},
 	'osd_settings.png': ('gear', 128, 64), 'osd_skip.png': ('skip', 128, 80),
 	# the volume bar (36), the keyboard's keys (48), spin arrows (40), ticks (40)
 	'vol_0.png': ('vol0', 72, 62), 'vol_1.png': ('vol1', 72, 62), 'vol_2.png': ('vol2', 72, 62),
@@ -906,6 +906,10 @@ def row_styles():
 	music_styles()
 	if SHAPE == 'round':  # no corners
 		save(record(), 'record.png')
+		save(record(2.4, 2), 'record_big.png')  # the player's (build_now_playing.py)
+		import lumen_icons as art
+		save(art.picture('disc', SHAPE, False, 600, whole=True), 'cover_none.png')  # a song without a cover
+		save(rounded(296, 296, 148, exact=True), 'record_face.png')  # its label, the cover
 		save(rounded(104, 104, 52, exact=True), 'record_label.png')
 		for n in range(1, 11):
 			save(place(n, False), 'place_%d.png' % n)
@@ -934,16 +938,18 @@ def music_styles():
 	save(rounded(60, 60, 8), 'mask_song.png')
 
 
-def record():
-	"""A record, a little lighter than the page it lies on: grooves, two streaks of light, a hole for its label to show through."""
-	side, k = 320, 3
-	big, mid = side * k, side * k / 2
+def record(by=1, thin=3):
+	"""A record, a little lighter than the page it lies on: grooves, two streaks of light, a hole for its label to show through. by: how much larger; thin: how many
+	times it is drawn larger before it is made smaller."""
+	side, k = round(320 * by), by * thin
+	big = round(side * thin)
+	mid = big / 2
 	img = Image.new('RGB', (big, big), (0x26, 0x26, 0x2B))
 	draw = ImageDraw.Draw(img)
 	for n in range(26):
 		r_ = mid - (8 + n * 3.6) * k
 		tone = 0x31 if n % 5 else 0x1C
-		draw.ellipse((mid - r_, mid - r_, mid + r_, mid + r_), outline=(tone, tone, tone + 5), width=k)
+		draw.ellipse((mid - r_, mid - r_, mid + r_, mid + r_), outline=(tone, tone, tone + 5), width=round(k))
 	light = Image.new('L', (big, big))
 	lit = ImageDraw.Draw(light)
 	for at in (215, 35):
@@ -954,7 +960,7 @@ def record():
 	draw.ellipse((0, 0, big - 1, big - 1), fill=255)
 	draw.ellipse((mid - 51 * k, mid - 51 * k, mid + 51 * k, mid + 51 * k), fill=0)
 	img.putalpha(alpha)
-	return img.resize((side, side), Image.BOX)
+	return img.resize((side, side), Image.LANCZOS if by > 1 else Image.BOX)
 
 
 def place(n, on):
@@ -1143,8 +1149,8 @@ def generate(shape):
 	scene = setting_art.scene(540, 248)
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
-	# the looks of the Library tab and of the pages of albums and artists, for the windows that choose one (build_settings.py choosers()), at a third of their size on screen
-	for name, look in {**setting_art.looks(corner, 412, 232), **setting_art.record_looks(corner, 412, 232)}.items():
+	# the looks of the Library tab of the pages of albums and artists and of the player, for the windows that choose one (build_settings.py choosers()), at a third of their size on screen
+	for name, look in {**setting_art.looks(corner, 412, 232), **setting_art.record_looks(corner, 412, 232), **setting_art.player_looks(corner, 412, 232)}.items():
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
 	lumen_icons()

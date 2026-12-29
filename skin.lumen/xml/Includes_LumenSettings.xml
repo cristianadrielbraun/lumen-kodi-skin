@@ -1242,6 +1242,20 @@
 					<label2>$VAR[LumenSetting895]</label2>
 					<visible>Skin.HasSetting(lumen_music)</visible>
 				</control>
+				<control type="button" id="896">
+					<label>$LOCALIZE[31331]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>ActivateWindow(1183)</onclick>
+					<label2>$VAR[LumenSetting896]</label2>
+					<visible>Skin.HasSetting(lumen_music)</visible>
+				</control>
+				<control type="radiobutton" id="897">
+					<label>$LOCALIZE[31342]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>Skin.HasSetting(lumen_lyrics_net)</selected>
+					<onclick>Skin.ToggleSetting(lumen_lyrics_net)</onclick>
+					<visible>Skin.HasSetting(lumen_music)</visible>
+				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -2238,6 +2252,12 @@
 		<value condition="[String.IsEqual(Skin.String(lumen_artist_page),portrait) | String.IsEmpty(Skin.String(lumen_artist_page))]">$LOCALIZE[31325]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">$LOCALIZE[31326]</value>
 	</variable>
+	<variable name="LumenSetting896">
+		<value condition="[String.IsEqual(Skin.String(lumen_np),side) | String.IsEmpty(Skin.String(lumen_np))]">$LOCALIZE[31332]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_np),mid)">$LOCALIZE[31333]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_np),disc)">$LOCALIZE[31334]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_np),photo)">$LOCALIZE[31335]</value>
+	</variable>
 	<variable name="LumenSetting815">
 		<value condition="Skin.HasSetting(lumen_lite)">20</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
@@ -2573,6 +2593,8 @@
 		<value condition="Control.HasFocus(893)">$LOCALIZE[31313]</value>
 		<value condition="Control.HasFocus(894)">$LOCALIZE[31320]</value>
 		<value condition="Control.HasFocus(895)">$LOCALIZE[31322]</value>
+		<value condition="Control.HasFocus(896)">$LOCALIZE[31344]</value>
+		<value condition="Control.HasFocus(897)">$LOCALIZE[31343]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>
 		<value condition="Control.HasFocus(812)">$LOCALIZE[31931]</value>

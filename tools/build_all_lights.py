@@ -227,7 +227,8 @@ def light(b, layer, focus, shift=(), place=(), there=None, way=0, page=''):
 	# Kodi draws the text of a disabled one in one colour, the invisible room for the check mark too. One that isn't disabled: out of the mouse's way
 	inked = inks and any('[COLOR' in b.value(t) for t in ('label', 'altlabel'))
 	out = ['<control type="%s">' % kind, *place, *b.moves, *(tapped(b.id, held=waits(page, b.does)) if taps(page, b) else []), '<hitrect x="-9" y="-9" w="1" h="1" />' if inked else '<enable>false</enable>']
-	out += [element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('width', 'height') if t in b.has]
+	# in a line of buttons that aren't equally tall each says how much lower it is
+	out += [element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in (() if place else ('top',)) + ('width', 'height') if t in b.has]
 	out += [element(t, escape(unescape(b.has[t].text.strip()))) for t in ('font', 'align', 'aligny', 'textoffsetx', 'textoffsety', 'radioposx', 'radioposy', 'radiowidth', 'radioheight', 'selected', 'usealttexture') if t in b.has]
 	if kind == 'togglebutton':
 		if 'selected' not in b.has and 'usealttexture' not in b.has:  # Kodi turns it on and off, but not its lights: they see it by its text
@@ -266,7 +267,7 @@ def light(b, layer, focus, shift=(), place=(), there=None, way=0, page=''):
 
 def room(b, there):
 	"""In the lines of the light's other two pills a disc only takes its place."""
-	return ['<control type="group">', *[element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('width', 'height')], '<visible>%s</visible>' % (there or 'Control.IsVisible(%s)' % b.id), '</control>']
+	return ['<control type="group">', *[element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('top', 'width', 'height') if t in b.has], '<visible>%s</visible>' % (there or 'Control.IsVisible(%s)' % b.id), '</control>']
 
 
 def indent(lines, depth):

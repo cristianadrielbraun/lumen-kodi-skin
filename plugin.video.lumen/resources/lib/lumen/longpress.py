@@ -19,6 +19,8 @@ So Lumen keeps a keymap in the profile (with Kodi's menu as the setting only wha
   other pages (PAGES) and menus (MENUS), Kodi's settings, questions and pickers, the player's controls (OTHERS). Holding it does
   nothing more there.
 - In the skin's empty dialogs that a click waits for (WAITS) OK does nothing: a repeat would be kept for the page that comes next.
+- The screen of the music that plays (PLAYER; tools/build_now_playing.py) is Kodi's own window, where the arrows skip songs and OK opens Kodi's controls: there they are
+  the window's again, as anywhere else, and a long OK press is the queue's menu. Whatever the setting says.
 - So does Back on all of Lumen's pages and menus: holding it no longer goes Home, as it does in the rest of Kodi. Not in dialogs
   that can open over a video: a Back held a little too long would reach the video next, and stop it.
 
@@ -56,6 +58,7 @@ OTHERS = ('window1101', 'settings', 'systemsettings', 'servicesettings', 'player
 OK_CARD = 'ActivateWindow(1173)'
 OK, BACK, MENU, INFO_KEYS = ('return', 'enter'), ('browser_back', 'escape'), ('menu', 'c'), ('i', 'info')  # as keyboard.xml names them
 VIDEO = ('fullscreenvideo', 'visualisation')
+PLAYER = 'visualisation'  # the screen of the music that plays
 
 
 HEAD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -80,9 +83,10 @@ def _press(keys, action):
 def keymap(setting, watched, cards=False):
 	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too).
 	watched: on the box; cards: what a press on a card was can be asked (heldkeys.py lumen.keys)."""
+	player = _player(watched)
 	videos = _section(VIDEOS, keyboard=_press(INFO_KEYS, INFO), remote=_press(('info',), INFO))
 	if setting == 'kodi':
-		return HEAD + '<keymap>\n%s</keymap>\n' % videos
+		return HEAD + '<keymap>\n%s</keymap>\n' % (videos + player)
 
 	def once(keys, action):
 		return _held(keys) + (_press(keys, action) if watched else [])
@@ -90,9 +94,19 @@ def keymap(setting, watched, cards=False):
 	keys = (ok if setting == 'off' else _held(OK) + _press(OK, OK_CARD) if cards else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
 	remote = _press(('menu', 'title'), CARD_MENU) + _press(('info',), INFO)
 	return HEAD + '<keymap>\n%s</keymap>\n' % ''.join(
-		[videos] + [_section(w, keyboard=keys, remote=remote) for w in CARDS] +
+		[videos, player] + [_section(w, keyboard=keys, remote=remote) for w in CARDS] +
 		[_section(w, keyboard=lines) for windows, lines in (
-			(WAITS, _held(OK) + _press(OK, 'noop')), (MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows])
+			(WAITS, _held(OK) + _press(OK, 'noop')), (MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows if w != PLAYER or not player])
+
+
+def _player(watched):
+	"""The keys of the screen of the music that plays, if the skin has it."""
+	if config.skin_before(0, 67):
+		return ''
+	arrows = [line for key in ('left', 'right', 'up', 'down') for line in _press((key,), key.capitalize())]
+	return _section(PLAYER,
+		keyboard=_held(('left', 'right')) + arrows + _held(OK, LONG_OK) + _press(OK, 'Select') + _held(BACK, LONG_STOP) + _press(BACK + ('backspace',), 'Back') + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, 'noop'),
+		remote=arrows + _press(('select',), 'Select') + _press(('back',), 'Back') + _press(('menu', 'title'), CARD_MENU) + _press(('info',), 'noop'))
 
 
 def old_keymap():

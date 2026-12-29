@@ -111,6 +111,7 @@ STRINGS = {
     'Lumen start picture': 31248, "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.": 31249,
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
+    'Player': 31331, 'Cover and queue': 31332, 'Large cover': 31333, 'Record': 31334, "Artist's picture": 31335, 'Look up lyrics': 31342, "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.": 31343, 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.': 31344,  # build_now_playing.py
     'Album page': 31319, 'What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums.': 31320, 'Artist page': 31321, 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.': 31322, 'Songs beside the cover': 31323, 'Songs below': 31324, 'Portrait': 31325, 'Large picture': 31326,
     'Music': 31311, 'Show the Music tab': 31312, "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.": 31313,
     'Show the Surprise tab': 31920,
@@ -315,6 +316,7 @@ VIEWS = {'wall': ('Tabs', 31269), 'columns': ('Side menu', 31271), 'details': ('
 VIEWS_WINDOW = 1170
 # The same for the pages of an album and of an artist (build_records.py), which Kodi reads as they open: the skin isn't loaded again
 ALBUMS, ALBUMS_WINDOW = {'side': ('Songs beside the cover', 31327), 'below': ('Songs below', 31328)}, 1181
+PLAYERS, PLAYERS_WINDOW = {'side': ('Cover and queue', 31336), 'mid': ('Large cover', 31337), 'disc': ('Record', 31338), 'photo': ("Artist's picture", 31339)}, 1183  # build_now_playing.py
 ARTISTS, ARTISTS_WINDOW = {'portrait': ('Portrait', 31329), 'wide': ('Large picture', 31330)}, 1182
 
 # Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
@@ -398,6 +400,9 @@ TABS = [
      dict(onclick='ActivateWindow(%d)' % ALBUMS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_album_page', list(ALBUMS), 'side', lambda v: loc(ALBUMS[v][0])))),  # chooser()
   (895, 'action', 'Artist page', 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.',
      dict(onclick='ActivateWindow(%d)' % ARTISTS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_artist_page', list(ARTISTS), 'portrait', lambda v: loc(ARTISTS[v][0])))),
+  (896, 'action', 'Player', 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.',
+     dict(onclick='ActivateWindow(%d)' % PLAYERS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_np', list(PLAYERS), 'side', lambda v: loc(PLAYERS[v][0])))),
+  (897, 'toggle', 'Look up lyrics', "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.", dict(name='lumen_lyrics_net', visible='Skin.HasSetting(lumen_music)')),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
           also=PLUGIN % 'publish', lite=('20', 'Limited to 20 in Lite mode'))),
@@ -912,6 +917,7 @@ open(os.path.join(OUT, 'Includes_LumenSettings.xml'), 'w').write('\n'.join(var) 
 for args, file, about in (
         (('Library view', 'lumen_library_view', VIEWS, VIEWS_WINDOW, '', 829), 'LibraryView', 'the looks of the Library tab, to choose one'),
         (('Album page', 'lumen_album_page', ALBUMS, ALBUMS_WINDOW, 'album_'), 'AlbumLook', "the looks of an album's page, to choose one"),
+        (('Player', 'lumen_np', PLAYERS, PLAYERS_WINDOW, 'np_'), 'PlayerLook', 'the looks of the screen of the music that plays, to choose one'),
         (('Artist page', 'lumen_artist_page', ARTISTS, ARTISTS_WINDOW, 'artist_'), 'ArtistLook', "the looks of an artist's page, to choose one")):
     write('Custom_%d_Lumen%s.xml' % (args[3], file), chooser(*args), about)
 print('ok')

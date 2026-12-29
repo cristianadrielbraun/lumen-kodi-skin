@@ -297,7 +297,7 @@ def pill():
 		image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '<control type="group">%s%s</control>' % (home.gives_way('!' + on), image(x, 40, w, 64, 'lumen/pill.png', 'lumen_focus', border=32)) +
 		image(x + 8, 48, 48, 48, 'lumen/white.png', 'FF3A3A42', mask='mask_round.png') + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x + 8, 48, 48, 48) +
 		said(INK, DIM, on) + said(DARK, 'B3141418', '!' + on) +
-		'<control type="button" id="9011">%s<label /><texturefocus /><texturenofocus /><onclick>ActivateWindow(visualisation)</onclick><onleft>9007</onleft><onright>9010</onright><onback>9007</onback>%s</control></control></include>' % (
+		'<control type="button" id="9011">%s<label /><texturefocus /><texturenofocus /><onclick>SetProperty(lumen.np.from,pill,home)</onclick><onclick>ActivateWindow(visualisation)</onclick><onleft>9007</onleft><onright>9010</onright><onback>9007</onback>%s</control></control></include>' % (
 			box(x, 40, w, 64), ''.join('<ondown condition="%s">%s</ondown>' % (home.PAGE % page, to) for page, to in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), ('library', 9004), ('music', home.MUSIC_ROWS)))))
 
 

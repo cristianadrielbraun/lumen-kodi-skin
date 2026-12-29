@@ -24,6 +24,7 @@
 	<include file="Includes_LumenSlotsMusic.xml" condition="Skin.HasSetting(lumen_music)" />
 	<include file="Includes_LumenMusic.xml" condition="Skin.HasSetting(lumen_music)" />
 	<include file="Includes_LumenRecords.xml" condition="Skin.HasSetting(lumen_music)" />  <!-- the pages of an album and an artist (tools/build_records.py) -->
+	<include file="Includes_LumenNowPlaying.xml" />  <!-- the screen of the music that plays (tools/build_now_playing.py) -->
 	<include file="Includes_LumenLibraryTab.xml" />
 	<!-- the Library tab's sections, in the view that is chosen (tools/build_library_tab.py): changing it loads the skin again -->
 	<include file="Includes_LumenLibraryWall.xml" condition="!String.IsEqual(Skin.String(lumen_library_view),columns) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)" />

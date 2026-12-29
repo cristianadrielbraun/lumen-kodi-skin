@@ -29,8 +29,8 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- Title and details show with the controls, the plot panel or on pause; a plain seek shows only the bar -->
 	<expression name="L_OSDShowTitle">Window.IsActive(videoosd) | Window.IsActive(musicosd) | $EXP[L_OSDInfo] | [Player.Paused + !Player.Seeking + !Player.HasPerformedSeek(3) + !$EXP[L_CurtainBack]]</expression>
 
-	<!-- When the player's parts show. On the picture: video or a visualisation -->
-	<expression name="L_PlayerOnScreen">Window.IsActive(visualisation) | Window.IsActive(fullscreenvideo)</expression>
+	<!-- When the player's parts show. On the picture: video, or music with Kodi's controls over it: Lumen's screen of it has a line and times of its own (tools/build_now_playing.py) -->
+	<expression name="L_PlayerOnScreen">[Window.IsActive(visualisation) + Window.IsActive(musicosd)] | Window.IsActive(fullscreenvideo)</expression>
 	<!-- a dialog that takes the bottom of the screen for itself -->
 	<expression name="L_PlayerTakenOver">Window.IsActive(pvrguideinfo) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(sliderdialog)</expression>
 	<!-- the bottom (DialogSeekBar): with the controls, the plot, process information, a seek, a pause, a speed, a typed time or channel -->

@@ -234,4 +234,12 @@
 		<stop>String.IsEmpty(Window(Home).Property(lumen.working)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_works),15)</stop>
 		<onstop>ClearProperty(lumen.working,home)</onstop>
 	</timer>
+	<!-- Left alone, the screen of the music that plays (MusicVisualisation) has only the music's own things -->
+	<timer>
+		<name>lumen_np_rest</name>
+		<description>Takes the buttons of the music player away after 10 seconds</description>
+		<start reset="true">Window.IsActive(visualisation) + !Window.IsActive(musicosd) + !System.HasActiveModalDialog + System.IdleTime(10) + String.IsEmpty(Window(Home).Property(lumen.np.rest)) + String.IsEmpty(Window(Home).Property(lumen.np.panel)) + String.IsEmpty(Window(Home).Property(lumen.np.held))</start>
+		<stop>![String.IsEmpty(Window(Home).Property(lumen.np.rest))] | !Window.IsActive(visualisation) | !System.IdleTime(9)</stop>
+		<onstart>SetFocus(3151)</onstart>
+	</timer>
 </timers>

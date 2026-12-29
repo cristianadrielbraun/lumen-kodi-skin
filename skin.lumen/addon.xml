@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.66.3" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.67.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.50.0"/>
+		<import addon="plugin.video.lumen" version="0.51.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.66.3: The light that flies between Home and the settings is a bit faster both ways, and going back to Home it takes a curve, below the clock, instead of a straight line.</news>
+		<news>0.67.0: Now Playing, the screen of the music that plays, is new. OK on the pill beside the tabs opens it, and the cover grows out of the pill. It has four layouts: the cover with the queue beside it, a large cover, a record that turns, and the artist's picture across the screen. The last button changes the layout while you look at it, and so does Settings > Lumen > Home. In the queue, OK plays a song, and holding OK moves it, plays it next, removes it, or opens its album or artist. Lyrics come from the song's file, or from an .lrc file beside it, and follow the music when they are timed. A switch in the settings, off at first, looks up the missing ones on lrclib.net.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

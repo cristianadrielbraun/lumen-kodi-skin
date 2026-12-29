@@ -752,6 +752,11 @@ def wake(what, wait=0):
 _queued = {}  # {path: card} of what Lumen put in the queue
 
 
+def queued(path):
+	"""What Lumen knows of a song it put in the queue itself, whose file says little (an add-on's)."""
+	return _queued.get(path)
+
+
 def started(player):
 	"""The player began something. Music: it goes to Recently played."""
 	if not player.isPlayingAudio():

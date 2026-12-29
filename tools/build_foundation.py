@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
 
 
 def focus_timers():
@@ -254,6 +254,15 @@ def let_go_timers():
 	            E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),1)' % name))
 	          for name, about in (('lumen_let_go', 'Counts the first second after a dialog has gone'),
 	                              ('lumen_to_video', 'Counts the first second after Home has gone while something plays'))]]
+
+
+def playing_timer():
+	"""The screen of the music that plays (build_now_playing.py): nobody pressed a key for a while, and its buttons go. The focus goes to one that is only woken up."""
+	np = 'String.IsEmpty(Window(Home).Property(lumen.np.%s))'
+	return [Comment("Left alone, the screen of the music that plays (MusicVisualisation) has only the music's own things"),
+	        E('timer', E('name', 'lumen_np_rest'), E('description', 'Takes the buttons of the music player away after 10 seconds'),
+	          E('start', 'Window.IsActive(visualisation) + !Window.IsActive(musicosd) + !System.HasActiveModalDialog + System.IdleTime(10) + %s' % ' + '.join(np % n for n in ('rest', 'panel', 'held')), reset='true'),
+	          E('stop', '![%s] | !Window.IsActive(visualisation) | !System.IdleTime(9)' % np % 'rest'), E('onstart', 'SetFocus(3151)'))]
 
 
 def home_timer():

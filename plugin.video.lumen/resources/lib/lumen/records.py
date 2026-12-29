@@ -374,6 +374,10 @@ def to_player():
 	"""The player, with nothing over it; Back from there comes to the page again (Home.xml)."""
 	at = _get('at')
 	if open_():
+		if _is('Window.IsActive(visualisation)'):  # it was opened from there
+			return xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW)
+		if _get(at + '.kind') == 'album':  # the cover goes on from here (build_now_playing.py FROM)
+			_home().setProperty('lumen.np.from', 'below' if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else 'side')
 		_set('held', json.dumps(_focused(at)))
 		_set('again', at)
 		_set('way', '')

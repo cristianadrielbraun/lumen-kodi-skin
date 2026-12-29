@@ -602,37 +602,6 @@ def music_osd():
 	                   scrub_bar())))
 
 
-def music_visualisation():
-	"""MusicVisualisation.xml: the full-screen music player (WINDOW_VISUALISATION; GUIWindowVisualisation.cpp):
-	2 the visualisation. Without one, the artist's fanart, dimmed. The song, its artist and album and what comes next
-	at the bottom left, while DialogSeekBar (which then shows the same) is away."""
-	mp = 'MusicPlayer'
-	shown = '!$EXP[L_SeekBarShown]'
-	info = control('group', vis(shown), use('L_FadeTime', time='300'),
-	               image(0, 560, 1920, 520, 'lumen/grad_bottom.png'),
-	               control('image', *box(80, 760, 240, 240),
-	                       E('texture', 'lumen/white.png', diffuse='lumen/mask_square.png', colordiffuse='1FFFFFFF')),
-	               image(152, 832, 96, 96, 'DefaultAudio.png', None, None, 'String.IsEmpty(Player.Art(thumb))'),
-	               control('image', *box(80, 760, 240, 240), E('texture', '$INFO[Player.Art(thumb)]', background='true',
-	                                                         diffuse='lumen/mask_square.png'),
-	                       E('aspectratio', 'scale', scalediffuse='false')),
-	               label(360, 780, 1480, 80, 'L_PageTitle', 'lumen_text', '$INFO[%s.Title]' % mp),
-	               label(360, 868, 1480, 44, 'L_Menu', 'lumen_text', '$INFO[%s.Artist]' % mp),
-	               label(360, 912, 1480, 40, 'L_Meta', 'lumen_text_dim', '$INFO[%s.Album]$INFO[%s.Year,  •  ]' % (mp, mp)),
-	               label(360, 960, 1480, 40, 'L_Meta', 'lumen_text_dim',
-	                     '$LOCALIZE[19031]: $INFO[%s.offset(1).Title]$INFO[%s.offset(1).Artist,  •  ]' % (mp, mp), None, None,
-	                     vis('!String.IsEmpty(%s.offset(1).Title)' % mp)))
-	return E('window',
-	         E('controls',
-	           background(),
-	           control('group', vis('!Visualisation.Enabled'),
-	                   control('image', *box(0, 0, 1920, 1080), E('texture', '$INFO[Player.Art(fanart)]', background='true'),
-	                           E('aspectratio', 'scale'), use('L_FadeTime', time='400')),
-	                   image(0, 0, 1920, 1080, 'lumen/white.png', '99000000')),
-	           control('visualisation', *box(0, 0, 1920, 1080), id=2),
-	           info))
-
-
 def slideshow():
 	"""SlideShow.xml: the pictures (WINDOW_SLIDESHOW; GUIWindowSlideShow.cpp draws them): 13 shown while paused
 	(Kodi shows and hides it), 10 a label whose font Kodi borrows for its error message. While paused, the picture's
@@ -811,7 +780,6 @@ if __name__ == '__main__':
 			('DialogPVRChannelManager.xml', dialog_pvr_channel_manager, 'the channel manager'),
 			('DialogPVRGroupManager.xml', dialog_pvr_group_manager, 'the group manager'),
 			('MusicOSD.xml', music_osd, 'the controls while music plays'),
-			('MusicVisualisation.xml', music_visualisation, 'the full-screen music player'),
 			('SlideShow.xml', slideshow, 'the slideshow'),
 			('GameOSD.xml', game_osd, 'the menu over a game'),
 			('DialogGameControllers.xml', dialog_game_controllers, "a game controller's buttons")):
