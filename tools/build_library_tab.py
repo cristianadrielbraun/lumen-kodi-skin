@@ -50,7 +50,7 @@ PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),library)'
 DL_ON = HAS % 'lumen.dl.enabled'
 QUEUE = 'String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)'
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (build_home.py)
-MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, ALL, RECENT, CONTINUE = (('$LOCALIZE[%d]' % n) for n in (31800, 31801, 31904, 31219, 31223, 31277, 31278, 31279))
+MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, ALL, CONTINUE = (('$LOCALIZE[%d]' % n) for n in (31800, 31801, 31904, 31219, 31223, 31277, 31279))
 DOWNLOADING, DOWNLOADED, FREE_UP = '$LOCALIZE[31804]', '$LOCALIZE[31803]', '$LOCALIZE[31264]'
 DARK, DIM = 'FF141418', '99FFFFFF'
 RUN = '$VAR[L_Run]action=%s)'
@@ -559,7 +559,7 @@ def library_columns(lined=False):
 
 GAP, FIRST_Y, FIRST_H, SLOTS_ = 24, 150, 430, 8
 CONTINUE_W = 900
-SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Recently added
+SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Your library
 GO, TILE_N = HAS % 'lumen.over.go', PROP % 'lumen.over.n'
 # what OK does on each kind of tile
 DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'downloads', 'missing')}, 'space': 'space', 'manage': 'mine_manage'}
@@ -688,7 +688,7 @@ def opened(w):
 
 
 CARDS = 20  # at most on a tile (overview.py: POSTERS)
-SHOWS, OPENS = {'big': .66, 'small': .58}, {'big': .64, 'small': .78}  # how much of a card shows beside the one on it, at rest and with the focus, on Recently added and on the others
+SHOWS, OPENS = {'big': .66, 'small': .58}, {'big': .64, 'small': .78}  # how much of a card shows beside the one on it, at rest and with the focus, on Your library and on the others
 DARKER, SHADOW, MORE = .35, '59FFFFFF', '%02X000000' % 170  # the last card at rest; what a poster throws on the next one; what is over the last one that is seen with the focus
 
 
@@ -804,7 +804,7 @@ def overview():
 
 	def recent(x, w, when):
 		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
-		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', RECENT),
+		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', LIBRARY),
 		               counter(w - 56, '$INFO[%s]' % (PROP % 'lumen.over.new.big')),
 		               *posters(NEW_ONE, lambda what: PROP % ('lumen.over.new.' + what), 28, 84, w - 56, 206, 309, False), *ring_)
 	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
