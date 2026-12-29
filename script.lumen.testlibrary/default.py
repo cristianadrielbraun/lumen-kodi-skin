@@ -4,7 +4,8 @@ The files are copies of a small video (a clock; two more are in 4K and 1080p), n
 this add-on's own folder, in Movies and TV Shows. No call adds a folder to Kodi's library, and its dialogs can't get to that one on every device:
 so the two are written into Kodi's database as its dialog would. Nothing else in it is touched, and Take it all out undoes it.
 
-It also makes a music collection (records.py): albums and artists that don't exist, for Home's Music tab. Kodi takes that folder by a call.
+It also makes a music collection (records.py): albums and artists that don't exist, for Home's Music tab. Kodi takes that folder by a call. And it fetches real
+albums that may be passed on freely (real.py), into a folder of their own.
 """
 import glob
 import json
@@ -21,6 +22,7 @@ import xbmcgui
 import xbmcvfs
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import real  # noqa: E402
 import records  # noqa: E402
 import titles  # noqa: E402
 
@@ -30,7 +32,7 @@ DATA = xbmcvfs.translatePath(HERE.getAddonInfo('profile'))
 LIBRARY, UNPLUGGED = os.path.join(DATA, 'library'), os.path.join(DATA, 'unplugged')
 CLIPS = os.path.join(xbmcvfs.translatePath(HERE.getAddonInfo('path')), 'resources')
 KINDS = (('Movies', 'movies', 'metadata.themoviedb.org.python', 2147483647), ('TV Shows', 'tvshows', 'metadata.tvshows.themoviedb.org.python', 0))
-MUSIC = os.path.join(DATA, 'music')
+MUSIC, REAL = os.path.join(DATA, 'music'), os.path.join(DATA, 'real music')
 LENGTH = 1200  # seconds, of the video
 dialog = xbmcgui.Dialog()
 
@@ -73,9 +75,21 @@ ES = {
 	'Take out all the titles and files of the test library?': '¿Quitar todos los títulos y archivos de la biblioteca de prueba?',
 	'It is all out.': 'Ya no queda nada.',
 	'Taking it out': 'Quitando todo',
+	'Fetch real music': 'Descargar música real',
+	'Fetch more real music': 'Descargar más música real',
+	'%d free albums on the internet, %d MB': '%d álbumes libres en internet, %d MB',
+	'Which albums?': '¿Qué álbumes?',
+	'Fetching the music': 'Descargando la música',
+	'Take the real music out': 'Quitar la música real',
+	'Take out the real music?': '¿Quitar la música real?',
+	'None of the songs came. Is this device on the internet? The Internet Archive may also be down: try again later.':
+		'No llegó ninguna canción. ¿Este equipo tiene internet? También puede ser que Internet Archive no funcione ahora: inténtalo más tarde.',
+	'%d songs didn\'t come. Choose the same albums again to get only those.': '%d canciones no llegaron. Elige otra vez los mismos álbumes para descargar solo esas.',
 	'Something went wrong: %s': 'Algo salió mal: %s',
 	'MUSIC': 'La música ya está, y Kodi la está leyendo: tarda menos de un minuto. Después aparece la pestaña Música en el inicio de Lumen.\n\nCada canción es un acorde corto y luego silencio, con la '
 	         'duración que tendría de verdad. Reproduce algunas, para que Escuchado recientemente y Lo más escuchado tengan algo. En Administrar filas, página Música, cada fila puede tener uno de nueve estilos.',
+	'REAL': 'La música ya está, y Kodi la está leyendo: tarda menos de un minuto. Después aparece en la pestaña Música del inicio de Lumen.\n\nSon grabaciones reales que sus autores '
+	        'regalan o que son de dominio público. La licencia de cada una está en las etiquetas de su archivo. Las de Nine Inch Nails no permiten uso comercial.',
 	'ADDED': 'Ya están, y Kodi los está buscando en TMDb: tarda un minuto.\n\nBlade Runner 2049 en 4K; Interstellar en 4K y en 1080p; La comunidad del anillo en su versión de cine y la '
 	         'extendida; y cuatro extras de Matrix. En Qué probar dice qué mirar.',
 	'ARRIVED': 'Ya están: Ratatouille, The Truman Show y el último episodio de Chernobyl.\n\nEn Lumen: pestaña Biblioteca, botón Administrar, Buscar archivos nuevos. O no hagas nada: '
@@ -91,6 +105,8 @@ ES = {
 EN = {
 	'MUSIC': 'The music is there, and Kodi is reading it: that takes less than a minute. After that, the Music tab is on Lumen\'s Home.\n\nEach song is a short chime and then silence, as long as a real '
 	         'one would be. Play a few, so that Recently played and Most played have something. In Manage rows, on the page Music, each row can have one of nine styles.',
+	'REAL': 'The music is there, and Kodi is reading it: that takes less than a minute. After that it is in the Music tab on Lumen\'s Home.\n\nThese are real recordings that their makers '
+	        'give away, or in the public domain. The licence of each is in its file\'s tags. Those of Nine Inch Nails don\'t allow commercial use.',
 	'ADDED': 'They are there, and Kodi is looking them up on TMDb: it takes a minute.\n\nBlade Runner 2049 in 4K; Interstellar in 4K and in 1080p; The Fellowship of the Ring in its theatrical '
 	         'and its extended version; and four extras of The Matrix. What to try says what to look at.',
 	'ARRIVED': 'They are there: Ratatouille, The Truman Show and the last episode of Chernobyl.\n\nIn Lumen: Library tab, Manage button, Look for new files. Or do nothing: Lumen looks by '
@@ -130,7 +146,7 @@ Breaking Bad, Chernobyl, Dark and others lack some. Fleabag is complete.
 Search for "secreto", "amelie" or "matrix": yours come first. In Surprise, turn on From your library.
 
 [B]Music[/B]
-Make a music collection, in this add-on's menu, gives Lumen's Music tab 24 albums by 11 artists that don't exist.
+Make a music collection, in this add-on's menu, gives Lumen's Music tab 24 albums by 11 artists that don't exist. Fetch real music gets real ones from the internet, the albums you choose.
 
 [B]Files that come and go[/B]
 In this add-on's menu: New files arrive, Files disappear, Unplug the drive, Stop halfway in Kodi. Each one says what to look at.
@@ -166,7 +182,7 @@ A Breaking Bad, Chernobyl, Dark y otras les faltan algunos. Fleabag está comple
 Busca "secreto", "amelie" o "matrix": los tuyos salen primero. En Sorpresa, activa De tu biblioteca.
 
 [B]Música[/B]
-Crear una colección de música, en el menú de este complemento, le da a la pestaña Música de Lumen 24 álbumes de 11 artistas que no existen.
+Crear una colección de música, en el menú de este complemento, le da a la pestaña Música de Lumen 24 álbumes de 11 artistas que no existen. Descargar música real trae de internet álbumes de verdad, los que elijas.
 
 [B]Archivos que van y vienen[/B]
 En el menú de este complemento: Llegan archivos nuevos, Desaparecen archivos, Desconectar el disco, Dejar a medias en Kodi. Cada uno dice qué mirar.
@@ -340,9 +356,9 @@ def stop():
 	dialog.textviewer(t('Stop halfway in Kodi'), t('STOPPED'))
 
 
-def music():
-	"""How many of its songs Kodi has."""
-	return rpc('AudioLibrary.GetSongs', filter={'field': 'path', 'operator': 'startswith', 'value': MUSIC}, limits={'start': 0, 'end': 1}).get('limits', {}).get('total', 0)
+def music(at):
+	"""How many songs of this folder Kodi has."""
+	return rpc('AudioLibrary.GetSongs', filter={'field': 'path', 'operator': 'startswith', 'value': os.path.join(at, '')}, limits={'start': 0, 'end': 1}).get('limits', {}).get('total', 0)
 
 
 def sing():
@@ -363,23 +379,60 @@ def sing():
 	dialog.textviewer(t('Make a music collection'), t('MUSIC'))
 
 
-def hush(asked=True):
+def fetch():
+	line = lambda album: '%s · %d MB · %s' % (album[0], album[7], album[4])
+	albums = [album for album in real.ALBUMS if real.missing(REAL, album)]
+	picked = dialog.multiselect(t('Which albums?'), [xbmcgui.ListItem(album[1], line(album)) for album in albums], preselect=list(range(len(albums))), useDetails=True)
+	if not picked:
+		return
+	albums = [albums[n] for n in picked]
+	os.makedirs(REAL, exist_ok=True)
+	if not real.room(REAL, albums):
+		dialog.ok(NAME, t('There isn\'t enough space: it takes %d MB.') % sum(album[7] for album in albums))
+		return
+	bar = xbmcgui.DialogProgress()
+	bar.create(NAME, t('Fetching the music'))
+	stopped = []
+
+	def step(part):
+		bar.update(int(100 * part))
+		if bar.iscanceled() or xbmc.Monitor().abortRequested():
+			stopped.append(True)
+		return bool(stopped)
+	try:
+		came, failed = real.fetch(REAL, albums, step, lambda text: log(text, xbmc.LOGWARNING))
+	finally:
+		bar.close()
+	log('%d songs fetched, %d not' % (came, failed))
+	if came:
+		rpc('AudioLibrary.Scan', directory=os.path.join(REAL, ''))
+	elif not real.there(REAL):
+		shutil.rmtree(REAL, ignore_errors=True)
+	if stopped:
+		return  # what came whole stays, and the rest can be fetched later
+	if not came:
+		dialog.ok(NAME, t('None of the songs came. Is this device on the internet? The Internet Archive may also be down: try again later.'))
+	else:
+		dialog.textviewer(t('Fetch real music'), (t('%d songs didn\'t come. Choose the same albums again to get only those.') % failed + '\n\n' if failed else '') + t('REAL'))
+
+
+def hush(at, question=None):
 	"""Kodi forgets the songs of a folder that it finds without them. It isn't told to clean its library, as that would also lose what is on a drive that is off now."""
-	if asked and not dialog.yesno(NAME, t('Take out the made-up music?'), yeslabel=t('Take the music out'), nolabel=t('Cancel')):
+	if question and not dialog.yesno(NAME, question, yeslabel=t('Take the music out'), nolabel=t('Cancel')):
 		return
 	bar = xbmcgui.DialogProgress()
 	bar.create(NAME, t('Taking it out'))
 	try:
-		for at, _, files in os.walk(MUSIC):
+		for inside, _, files in os.walk(at):
 			for name in files:
-				os.remove(os.path.join(at, name))
-		rpc('AudioLibrary.Scan', directory=os.path.join(MUSIC, ''), showdialogs=False)
+				os.remove(os.path.join(inside, name))
+		rpc('AudioLibrary.Scan', directory=os.path.join(at, ''), showdialogs=False)
 		for n in range(60):
 			xbmc.sleep(500)
 			bar.update(min(99, n * 5))
 			if not xbmc.getCondVisibility('Library.IsScanningMusic') and n > 1:
 				break
-		shutil.rmtree(MUSIC, ignore_errors=True)
+		shutil.rmtree(at, ignore_errors=True)
 	finally:
 		bar.close()
 
@@ -403,8 +456,9 @@ def take_out():
 			shutil.rmtree(at, ignore_errors=True)
 	finally:
 		bar.close()
-	if os.path.isdir(MUSIC):
-		hush(False)
+	for at in (MUSIC, REAL):
+		if os.path.isdir(at):
+			hush(at)
 	rpc('VideoLibrary.Scan', showdialogs=False)  # Lumen looks at what is left when a scan ends
 	log('%d movies and %d shows taken out' % (len(films), len(shows)))
 	dialog.ok(NAME, t('It is all out.'))
@@ -412,8 +466,14 @@ def take_out():
 
 def menu():
 	plugged, away = os.path.isdir(LIBRARY), os.path.isdir(UNPLUGGED)
-	sounds = [(t('Take the music out'), t('%d of its songs are in Kodi') % music(), hush)] if os.path.isdir(MUSIC) else [
+	sounds = [(t('Take the music out'), t('%d of its songs are in Kodi') % music(MUSIC), lambda: hush(MUSIC, t('Take out the made-up music?')))] if os.path.isdir(MUSIC) else [
 		(t('Make a music collection'), t('%d albums by artists that don\'t exist, 7 MB') % len(records.albums()), sing)]
+	have = os.path.isdir(REAL)
+	left = [album[7] for album in real.ALBUMS if real.missing(REAL, album)]
+	if left:
+		sounds.append((t('Fetch more real music') if have else t('Fetch real music'), t('%d free albums on the internet, %d MB') % (len(left), sum(left)), fetch))
+	if have:
+		sounds.append((t('Take the real music out'), t('%d of its songs are in Kodi') % music(REAL), lambda: hush(REAL, t('Take out the real music?'))))
 	if not (plugged or away):
 		return [(t('Make the test library'), t('%d small videos, %d MB in all') % (len(titles.every()), size() // 1000000), make)] + sounds
 	there = t('%d movies · %d shows · %d episodes in Kodi') % (len(ours('Movie', 'movie')), len(ours('TVShow', 'tvshow')), len(ours('Episode', 'episode')))
