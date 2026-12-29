@@ -4,6 +4,9 @@
 	<!-- it opens and closes by its parts: L_DarkFades, L_ColumnIn, L_ColumnOut -->
 	<include content="L_Leaves_veil" />
 	<controls>
+		<include content="L_SwitchClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="front" value="![Window.IsActive(virtualkeyboard) | Window.IsActive(numericinput)]" />
+		</include>
 		<control type="image">
 			<left>0</left>
 			<top>0</top>
@@ -61,6 +64,14 @@
 					<param name="shown" value="ControlGroup(5).HasFocus()" />
 					<param name="group" value="true" />
 				</include>
+				<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="of" value="5" />
+					<param name="left" value="652" />
+					<param name="top" value="202" />
+					<param name="by" value="0,80" />
+					<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
+					<param name="shown" value="ControlGroup(5).HasFocus()" />
+				</include>
 				<control type="grouplist" id="5">
 					<left>0</left>
 					<top>184</top>
@@ -113,10 +124,10 @@
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Switch0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Switch0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>652</radioposx>

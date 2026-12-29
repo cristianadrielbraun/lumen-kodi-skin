@@ -9,6 +9,9 @@
 		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<controls>
+		<include content="L_SwitchClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="front" value="!System.HasModalDialog" />
+		</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_LightProfiles</include>
 		<control type="image">
@@ -564,6 +567,14 @@
 			<param name="shown" value="ControlGroup(9000).HasFocus()" />
 			<param name="group" value="true" />
 		</include>
+		<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="9000" />
+			<param name="left" value="1172" />
+			<param name="top" value="884" />
+			<param name="by" value="0,80" />
+			<param name="first" value="false" />
+			<param name="shown" value="ControlGroup(9000).HasFocus()" />
+		</include>
 		<control type="grouplist" id="9000">
 			<left>40</left>
 			<top>866</top>
@@ -578,6 +589,7 @@
 					<param name="width" value="1240" />
 					<param name="switchx" value="1132" />
 					<param name="ink" value="$VAR[L_Ink0]" />
+					<param name="switch" value="$VAR[L_Switch0]" />
 				</include>
 				<label>$LOCALIZE[31117]</label>
 			</control>
@@ -585,6 +597,7 @@
 				<include content="L_SettingRow">
 					<param name="width" value="1240" />
 					<param name="ink" value="$VAR[L_Ink0]" />
+					<param name="switch" value="$VAR[L_Switch0]" />
 				</include>
 				<label>$LOCALIZE[31118]</label>
 				<label2>$INFO[System.ProfileAutoLogin]</label2>

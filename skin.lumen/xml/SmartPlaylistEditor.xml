@@ -6,6 +6,9 @@
 	<onload>SetProperty(lumen.over.smartplaylist,1,home)</onload>
 	<onunload>ClearProperty(lumen.over.smartplaylist,home)</onunload>
 	<controls>
+		<include content="L_SwitchClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="front" value="![Window.IsActive(virtualkeyboard) | Window.IsActive(numericinput)]" />
+		</include>
 		<control type="group">
 			<include content="L_OverGround" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="opens" value="String.IsEmpty(Window(Home).Property(lumen.over.smartplaylist))" />
@@ -85,6 +88,14 @@
 				<param name="border" value="32" />
 				<param name="shown" value="ControlGroup(9000).HasFocus()" />
 				<param name="group" value="true" />
+			</include>
+			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="9000" />
+				<param name="left" value="820" />
+				<param name="top" value="310" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="shown" value="ControlGroup(9000).HasFocus()" />
 			</include>
 			<control type="grouplist" id="9000">
 				<left>40</left>
@@ -198,10 +209,10 @@
 					<textoffsetx>36</textoffsetx>
 					<include>L_RowFocus</include>
 					<texturenofocus />
-					<textureradioonfocus colordiffuse="$VAR[L_Ink0]">lumen/switch_on.png</textureradioonfocus>
+					<textureradioonfocus colordiffuse="$VAR[L_Switch0]">lumen/switch_on.png</textureradioonfocus>
 					<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 					<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-					<textureradioofffocus colordiffuse="$VAR[L_Ink0]">lumen/switch_off.png</textureradioofffocus>
+					<textureradioofffocus colordiffuse="$VAR[L_Switch0]">lumen/switch_off.png</textureradioofffocus>
 					<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 					<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 					<radioposx>780</radioposx>

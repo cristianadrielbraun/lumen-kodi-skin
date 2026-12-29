@@ -195,6 +195,9 @@
 				<effect type="slide" start="0,0" end="0,28" time="320" tween="cubic" easing="in" />
 				<effect type="zoom" start="100" end="100,112" time="320" center="40,318" tween="cubic" easing="in" />
 			</animation>
+			<include content="L_SwitchClocks" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="front" value="!System.HasModalDialog" />
+			</include>
 			<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="set" value="0" />
 				<param name="odd" value="[[ControlGroup(600).HasFocus() + Integer.IsOdd(Container(600).CurrentItem)] | [ControlGroup(610).HasFocus() + Integer.IsOdd(Container(610).CurrentItem)] | [ControlGroup(620).HasFocus() + Integer.IsOdd(Container(620).CurrentItem)] | [ControlGroup(630).HasFocus() + Integer.IsOdd(Container(630).CurrentItem)] | [ControlGroup(640).HasFocus() + Integer.IsOdd(Container(640).CurrentItem)] | [ControlGroup(650).HasFocus() + Integer.IsOdd(Container(650).CurrentItem)] | [ControlGroup(660).HasFocus() + Integer.IsOdd(Container(660).CurrentItem)] | [ControlGroup(670).HasFocus() + Integer.IsOdd(Container(670).CurrentItem)] | [ControlGroup(680).HasFocus() + Integer.IsOdd(Container(680).CurrentItem)] | [ControlGroup(690).HasFocus() + Integer.IsOdd(Container(690).CurrentItem)] | [ControlGroup(700).HasFocus() + Integer.IsOdd(Container(700).CurrentItem)] | [ControlGroup(710).HasFocus() + Integer.IsOdd(Container(710).CurrentItem)] | [ControlGroup(720).HasFocus() + Integer.IsOdd(Container(720).CurrentItem)] | [ControlGroup(730).HasFocus() + Integer.IsOdd(Container(730).CurrentItem)] | [ControlGroup(740).HasFocus() + Integer.IsOdd(Container(740).CurrentItem)] | [ControlGroup(750).HasFocus() + Integer.IsOdd(Container(750).CurrentItem)] | [ControlGroup(760).HasFocus() + Integer.IsOdd(Container(760).CurrentItem)]] | [![ControlGroup(10000).HasFocus()] + ![ControlGroup(9000).HasFocus()]]" />

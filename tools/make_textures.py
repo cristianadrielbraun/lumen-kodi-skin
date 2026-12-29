@@ -384,12 +384,13 @@ def season_pill(name):
 	return out
 
 
-def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110):
+def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110, part=None):
 	"""Settings switch (Includes_LumenCore.xml: L_SettingToggle), drawn at twice its 72 x 40 on screen and tinted in the
 	skin (white; dark on a focused row). The knob is the same solid shape in both states, so it looks the same size in
 	both: a light shape on dark looks bigger than the same dark shape on light, so the knob never swaps for a hole. Off:
 	an outline track, the knob on the left. On: the track filled half see-through, the knob on the right. The knob's
-	corner and the track's run parallel (Soft): the knob's a small corner of its own, the track's that plus the gap."""
+	corner and the track's run parallel (Soft): the knob's a small corner of its own, the track's that plus the gap.
+	part: 'track', 'fill' or 'knob' alone, for a switch that turns (L_SwitchMoves); one over the other they are these pictures."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	d = ImageDraw.Draw(big)
 	k = h - 2 * inset  # knob size
@@ -401,12 +402,19 @@ def switch(on, w=144, h=80, scale=2.0, border=3, inset=12, fill_alpha=110):
 	else:
 		track_r = knob_r = 0
 	track = (0, 0, w * SS - 1, h * SS - 1)
-	if on:
+	if part == 'fill':  # ends under the outline, or it would show at that one's soft edge
+		i = SS
+		rrect(d, (i, i, track[2] - i, track[3] - i), max(0, track_r * SS - i), fill=(255, 255, 255, fill_alpha))
+	elif on and not part:
 		rrect(d, track, track_r * SS, fill=(255, 255, 255, fill_alpha))
-	rrect(d, track, track_r * SS, outline=(255, 255, 255, 255), width=border * SS)
+	if part in (None, 'track'):
+		rrect(d, track, track_r * SS, outline=(255, 255, 255, 255), width=border * SS)
+	if part in ('fill', 'track'):
+		return big.resize((w, h), Image.BOX)
 	x = (w - inset - k if on else inset) * SS
 	rrect(d, (x, inset * SS, x + k * SS - 1, (inset + k) * SS - 1), knob_r * SS, fill=(255, 255, 255, 255))
-	return big.resize((w, h), Image.BOX)
+	out = big.resize((w, h), Image.BOX)
+	return out.crop((inset, inset, inset + k, inset + k)) if part == 'knob' else out
 
 
 PAGE = (11, 11, 15)  # lumen_page
@@ -1122,6 +1130,8 @@ def generate(shape):
 	# Settings rows (Includes_LumenCore.xml): the switch of an on/off row
 	save(switch(True), 'switch_on.png')
 	save(switch(False), 'switch_off.png')
+	for part in ('track', 'fill', 'knob'):
+		save(switch(False, part=part), 'switch_%s.png' % part)
 	marks()
 	# drawn by hand for Round (KEEP_ROUND): the player's control discs (88, shown at 64), loading skeleton lines,
 	# the season row's check pills

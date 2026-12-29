@@ -9,7 +9,7 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, backlight, control, box, heading, image, ink_clocks, in_place, label, row_light, use, vis, write
+from build_dialogs import E, backlight, control, box, heading, image, ink_clocks, in_place, label, row_light, switch_clocks, switch_moves, use, vis, write
 from build_dialogs import label as _label  # the rows' loops below have a label of their own
 from build_pages import BESIDE_W, builds_home, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
@@ -705,12 +705,17 @@ w('\t\t<control type="group" id="10000">')
 w('\t\t\t<left>%(left)d</left><top>%(top)d</top>' % ROWS)
 L.extend(arrives(FROM_HUB, E('control', type='group'), spread=True)[0].children[0].lines(3))
 # one set of clocks for all of them: only one is there at a time
+L.extend(switch_clocks().lines(3))
 places = [' | '.join('[%s]' % in_place(gid, 'ControlGroup(%d).HasFocus()' % gid, which) for gid in map(group_id, range(len(TABS)))) for which in ('Odd', 'Even')]
 L.extend(ink_clocks('0', 'ControlGroup(10000).HasFocus()', *places, '![%s]' % IN_TABS).lines(3))
 helps = []
 for pos, (key, name, _, items) in enumerate(TABS):
     gid, mark = group_id(pos), len(L)
     L.extend(row_light(gid, 0, 0, ROWS['width'], 76, ('Position', '0,80'), shown='ControlGroup(%d).HasFocus()' % gid, comes='![%s]' % IN_TABS, group=True).lines(3))
+    if any(kind in ('toggle', 'action_toggle') for _, kind, *_ in items):
+        # not on a greyed-out row, which only says why it can't be turned
+        greyed = [spec['held'][2] for *_, spec in items if spec.get('held')]
+        L.extend(switch_moves(gid, 0, 0, ROWS['width'], 76, 80, ' + '.join(['ControlGroup(%d).HasFocus()' % gid, *['!Control.HasFocus(%d)' % n for n in greyed]])).lines(3))
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
     w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)
@@ -723,7 +728,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
         w('\t\t\t\t<control type="%s" id="%d">' % (ctype, iid))
         w('\t\t\t\t\t<label>%s</label>' % loc(label))
         if ctype == 'radiobutton':
-            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="ink" value="$VAR[L_InkFar]" /></include>'
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>'
               % (ROWS['width'], ROWS['width'] - 36 - 72))
         else:
             w('\t\t\t\t\t<include content="L_SettingRow"><param name="width" value="%d" /><param name="ink" value="$VAR[L_InkFar]" /></include>' % ROWS['width'])
@@ -794,7 +799,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
             helps.append((hid, loc(help_)))
             w('\t\t\t\t<control type="radiobutton" id="%d">' % hid)
             w('\t\t\t\t\t<label>%s</label>' % loc(label))
-            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="textcolor" value="lumen_disabled" /><param name="ink" value="lumen_focus_disabled" /></include>'
+            w('\t\t\t\t\t<include content="L_SettingToggle"><param name="width" value="%d" /><param name="switchx" value="%d" /><param name="textcolor" value="lumen_disabled" /><param name="ink" value="lumen_focus_disabled" /><param name="switch" value="lumen_focus_disabled" /></include>'
               % (ROWS['width'], ROWS['width'] - 36 - 72))
             w('\t\t\t\t\t<selected>false</selected>')
             w('\t\t\t\t\t<onclick>Notification(Lumen,%s,4000)</onclick>' % loc(note))

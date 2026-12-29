@@ -893,6 +893,7 @@
 		<param name="switchx" default="1192" />
 		<param name="textcolor" default="lumen_text" />
 		<param name="ink" default="lumen_focus_text" />
+		<param name="switch" default="lumen_focus_text" />
 		<definition>
 			<width>$PARAM[width]</width>
 			<height>76</height>
@@ -904,10 +905,10 @@
 			<textoffsetx>36</textoffsetx>
 			<include>L_RowFocus</include>
 			<texturenofocus />
-			<textureradioonfocus colordiffuse="$PARAM[ink]">lumen/switch_on.png</textureradioonfocus>
+			<textureradioonfocus colordiffuse="$PARAM[switch]">lumen/switch_on.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_on.png</textureradioonnofocus>
 			<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-			<textureradioofffocus colordiffuse="$PARAM[ink]">lumen/switch_off.png</textureradioofffocus>
+			<textureradioofffocus colordiffuse="$PARAM[switch]">lumen/switch_off.png</textureradioofffocus>
 			<textureradiooffnofocus colordiffuse="$PARAM[textcolor]">lumen/switch_off.png</textureradiooffnofocus>
 			<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 			<radioposx>$PARAM[switchx]</radioposx>
@@ -916,6 +917,101 @@
 			<radioheight>40</radioheight>
 		</definition>
 	</include>
+	<!-- The switch of an on/off row, as it turns (switch_moves in the script) -->
+	<expression name="L_SwitchTurns">Control.IsVisible(79001) + [String.EndsWith(System.CurrentControl,(*)) + !Control.IsVisible(79002) | !String.EndsWith(System.CurrentControl,(*)) + !Control.IsVisible(79003)]</expression>
+	<include name="L_SwitchClocks">
+		<param name="front" default="true" />
+		<definition>
+			<control type="group" id="79001">
+				<visible>String.IsEqual(Control.GetLabel(79000),System.CurrentControlID) + $PARAM[front]</visible>
+				<animation effect="fade" start="100" end="100" delay="280" time="1">Visible</animation>
+			</control>
+			<control type="group" id="79002">
+				<visible>String.EndsWith(System.CurrentControl,(*))</visible>
+				<animation effect="fade" start="100" end="100" delay="220" time="1">Visible</animation>
+			</control>
+			<control type="group" id="79003">
+				<visible>!String.EndsWith(System.CurrentControl,(*))</visible>
+				<animation effect="fade" start="100" end="100" delay="220" time="1">Visible</animation>
+			</control>
+			<control type="textbox" id="79000">
+				<left>-900</left>
+				<top>-100</top>
+				<width>800</width>
+				<height>40</height>
+				<font>L_Small</font>
+				<label>$INFO[System.CurrentControlID]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SwitchMoves">
+		<param name="of" default="0" />
+		<param name="left" default="0" />
+		<param name="top" default="0" />
+		<param name="by" default="0" />
+		<param name="first" default="false" />
+		<param name="shown" default="false" />
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<visible>Control.IsVisible($PARAM[of])</visible>
+				<include content="L_RowSteps">
+					<param name="of" value="$PARAM[of]" />
+					<param name="at" value="Position" />
+					<param name="by" value="$PARAM[by]" />
+					<param name="first" value="$PARAM[first]" />
+					<param name="step" value="L_SnapStep" />
+				</include>
+				<control type="group">
+					<animation type="Conditional" condition="String.EndsWith(System.CurrentControl,(*))">
+						<effect type="fade" start="0" end="100" time="200" tween="sine" easing="inout" />
+					</animation>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>72</width>
+						<height>40</height>
+						<texture colordiffuse="lumen_focus_text">lumen/switch_fill.png</texture>
+						<visible>[$PARAM[shown]] + $EXP[L_SwitchTurns]</visible>
+					</control>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>72</width>
+					<height>40</height>
+					<texture colordiffuse="lumen_focus_text">lumen/switch_track.png</texture>
+					<visible>[$PARAM[shown]] + $EXP[L_SwitchTurns]</visible>
+				</control>
+				<control type="group">
+					<animation type="Conditional" condition="String.EndsWith(System.CurrentControl,(*))">
+						<effect type="slide" start="0,0" end="32,0" time="200" tween="sine" easing="inout" />
+					</animation>
+					<control type="image">
+						<left>6</left>
+						<top>6</top>
+						<width>28</width>
+						<height>28</height>
+						<texture colordiffuse="lumen_focus_text">lumen/switch_knob.png</texture>
+						<visible>[$PARAM[shown]] + $EXP[L_SwitchTurns]</visible>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<variable name="L_Switch0">
+		<value condition="$EXP[L_SwitchTurns]">00FFFFFF</value>
+		<value>$VAR[L_Ink0]</value>
+	</variable>
+	<variable name="L_Switch1">
+		<value condition="$EXP[L_SwitchTurns]">00FFFFFF</value>
+		<value>$VAR[L_Ink1]</value>
+	</variable>
+	<variable name="L_SwitchFar">
+		<value condition="$EXP[L_SwitchTurns]">00FFFFFF</value>
+		<value>$VAR[L_InkFar]</value>
+	</variable>
 	<include name="L_Slider">
 		<param name="id" default="0" />
 		<param name="left" default="0" />

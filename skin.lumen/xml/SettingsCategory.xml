@@ -39,6 +39,9 @@
 		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
 	<controls>
+		<include content="L_SwitchClocks" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="front" value="!System.HasModalDialog" />
+		</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_LightCategory</include>
 		<control type="image">
@@ -210,6 +213,14 @@
 			<param name="group" value="true" />
 			<param name="waits" value="true" />
 			<param name="comes" value="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()" />
+		</include>
+		<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+			<param name="of" value="5" />
+			<param name="left" value="1172" />
+			<param name="top" value="336" />
+			<param name="by" value="0,80" />
+			<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
+			<param name="shown" value="ControlGroup(5).HasFocus()" />
 		</include>
 		<control type="grouplist" id="5">
 			<left>40</left>
@@ -502,10 +513,10 @@
 			<textoffsetx>36</textoffsetx>
 			<include>L_RowFocus</include>
 			<texturenofocus />
-			<textureradioonfocus colordiffuse="$VAR[L_InkFar]">lumen/switch_on.png</textureradioonfocus>
+			<textureradioonfocus colordiffuse="$VAR[L_SwitchFar]">lumen/switch_on.png</textureradioonfocus>
 			<textureradioonnofocus colordiffuse="lumen_text">lumen/switch_on.png</textureradioonnofocus>
 			<textureradioondisabled colordiffuse="lumen_disabled">lumen/switch_on.png</textureradioondisabled>
-			<textureradioofffocus colordiffuse="$VAR[L_InkFar]">lumen/switch_off.png</textureradioofffocus>
+			<textureradioofffocus colordiffuse="$VAR[L_SwitchFar]">lumen/switch_off.png</textureradioofffocus>
 			<textureradiooffnofocus colordiffuse="lumen_text">lumen/switch_off.png</textureradiooffnofocus>
 			<textureradiooffdisabled colordiffuse="lumen_disabled">lumen/switch_off.png</textureradiooffdisabled>
 			<radioposx>1132</radioposx>
