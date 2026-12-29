@@ -1903,10 +1903,15 @@ def addon_browser():
 		if not focused:
 			return [icon, *texts]
 		return [left_at(9501, icon, *texts)]
+	def leaves_page(at):
+		"""Back leaves the first page. Kodi does that by itself only in the folder the page was opened with, and it forgets which that was when the skin is loaded
+		again (its own update): it then went to its own first folder, which looks the same and takes a while, and left with the next Back. at: the group
+		that the control is in, where the focus goes, that is nowhere: with a command alone Kodi's own Back would follow."""
+		return E('onback', 'Action(PreviousMenu)'), E('onback', at)
 	installed = control('panel', *box(20, ROWS_Y - 8, 5 * wide, 2 * high), E('orientation', 'vertical'), E('onup', ADDON_TABS), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
 	                    E('pagecontrol', 61), use('L_Scroll', time='240'), E('onclick', 'Action(Info)'),
 	                    E('itemlayout', *card_(False), width=wide, height=high), E('focusedlayout', *card_(True), width=wide, height=high),
-	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), id=9501)
+	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), *leaves_page(9500), id=9501)
 	ring = use('L_GlideRing', wall='true', of='9501', left='20', top=str(ROWS_Y - 8), pitch=str(wide), drop=str(high), w=str(size + 20), h=str(size + 20), texture='ring_square.png',
 	           zoom='105', center='128,128', mid='128,128', shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
 
@@ -1919,7 +1924,7 @@ def addon_browser():
 		# it waits until the focus is no longer on a tab after it. Once there it stays
 		after = [on % n for n in (*range(id + 1, ADDON_TABS + len(ADDON_FOLDERS) + 1), 9)]
 		waits = ' + [%s] + [Control.IsVisible(%d) | ![%s]]' % (' | '.join(there), id, ' | '.join(after)) if there else ''
-		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + waits), E('usealttexture', lit), *more)
+		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + waits), E('usealttexture', lit), *leaves_page(ADDON_LINE), *more)
 
 	def opens(path):
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)

@@ -380,6 +380,8 @@
 						<animation type="Conditional" condition="![[Window.IsActive(addoninformation) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 							<effect type="fade" start="0" end="100" time="1" delay="439" />
 						</animation>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9500</onback>
 						<animation type="Focus" reversible="false">
 							<effect type="fade" start="100" end="100" time="0" />
 						</animation>
@@ -1687,6 +1689,8 @@
 						<label>$LOCALIZE[31109]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>Control.HasFocus(9501)</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<altlabel>[COLOR lumen_text]$LOCALIZE[31109][/COLOR]</altlabel>
 						<onclick condition="!Integer.IsEqual(Container(9501).NumItems,0)">SetFocus(9501)</onclick>
 					</control>
@@ -1709,6 +1713,8 @@
 						<label>$LOCALIZE[31087]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://user/)</onclick>
 					</control>
 					<control type="togglebutton" id="9512">
@@ -1730,6 +1736,8 @@
 						<label>$LOCALIZE[31088]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://outdated)] + [Control.IsVisible(9512) | ![Control.HasFocus(9513) | Control.HasFocus(9514) | Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://outdated/)</onclick>
 					</control>
 					<control type="togglebutton" id="9513">
@@ -1751,6 +1759,8 @@
 						<label>$LOCALIZE[31089]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://downloading)] + [Control.IsVisible(9513) | ![Control.HasFocus(9514) | Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://downloading/)</onclick>
 					</control>
 					<control type="togglebutton" id="9514">
@@ -1772,6 +1782,8 @@
 						<label>$LOCALIZE[31090]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(3).FolderPath,addons://recently_updated)] + [Control.IsVisible(9514) | ![Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://recently_updated/)</onclick>
 					</control>
 					<control type="togglebutton" id="9515">
@@ -1793,6 +1805,8 @@
 						<label>$LOCALIZE[31091]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://repos/)</onclick>
 					</control>
 					<control type="togglebutton" id="9516">
@@ -1814,6 +1828,8 @@
 						<label>$LOCALIZE[31092]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>InstallFromZip</onclick>
 					</control>
 					<control type="togglebutton" id="9517">
@@ -1835,6 +1851,8 @@
 						<label>$LOCALIZE[137]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 						<onclick>Container.Update(addons://search/)</onclick>
 					</control>
 					<control type="togglebutton" id="9">
@@ -1856,6 +1874,8 @@
 						<label>$LOCALIZE[31110]</label>
 						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
 						<usealttexture>false</usealttexture>
+						<onback>Action(PreviousMenu)</onback>
+						<onback>9509</onback>
 					</control>
 				</control>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">

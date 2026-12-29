@@ -1,3 +1,4 @@
+0.60.9: One Back leaves the Add-ons page also right after the skin has updated; the first one only showed the loading sign.
 0.60.8: Mark as watched and My List wait for MDBList, 5 seconds at most: meanwhile the button says what it is doing, with a light running round it, and only then does the page change. Posters no longer show a light on their edge while a page opens: it couldn't move, so it looked stuck.
 0.60.7: Switches move when you press OK: the knob slides across and the track fills or empties, in Lumen's settings, Kodi's and those of add-ons. They change at once in Lite mode, as before.
 0.60.6: On the Add-ons page the light stays on the tab you go to; sometimes it ended up on Search, with white text, when you went straight to Check updates.
