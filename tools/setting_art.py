@@ -2,7 +2,7 @@
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
 side. The sections' also as NAME_off.png and NAME_lit.png, that drawing with its light off (General's: without it) and the lit part alone, which goes over it
-as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), and as NAME_on.png, the poster with some light behind the drawing. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
+as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), NAME_rest.png, the drawing without its lit part, for the way back to Home (setting_ways.py), and as NAME_on.png, the poster with some light behind the drawing. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
 (SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
 subtitles on.
 
@@ -21,6 +21,7 @@ import tempfile
 from PIL import Image, ImageChops, ImageDraw
 
 import setting_shapes
+import setting_ways
 
 L = '#EADBC0'  # the light in Lumen's mark
 G1, G2, G3, G4 = '#4A4A54', '#3A3A42', '#2C2C33', '#212127'
@@ -192,6 +193,9 @@ def pictures(fade, shape):
 	at = {k: middle(img) for k, img in lit.items()}
 	x, y, w, h = DISC_BOX
 	disc = Image.new('RGBA', (w, h), '#FFFFFF')
+	ways = setting_ways.pictures(fade, shape, {k: img.getchannel('A').point(lambda a: 255 * (a > 127)).getbbox() for k, img in lit.items()})
+	rest = sheet({k: d.replace(L, BG) for k, d in art.items() if k not in ('general', 'player')}, 640, 640, '0 26 200 200')  # General's _off is that already; the player has none
+	rest = {'settings/%s_rest.png' % k: faded(img, fade).crop((OFF_BOX[0], OFF_BOX[1], OFF_BOX[0] + OFF_BOX[2], OFF_BOX[1] + OFF_BOX[3])) for k, img in rest.items()}
 	disc.putalpha(lit['general'].getchannel('A').crop((x, y, x + w, y + h)))
 	for k in SECTIONS:
 		if shape == 'round' and max(abs(a - b) for a, b in zip(at[k], LIT_AT[k])) > 2:
@@ -204,12 +208,12 @@ def pictures(fade, shape):
 			raise ValueError('the drawing %s is larger than OFF_BOX' % k)
 		off[k], lit[k] = (img.crop((x, y, x + w, y + h)) for img, (x, y, w, h) in ((off[k], OFF_BOX), (lit[k], LIT_BOX[k])))
 	named = {'': posters, '_art': arts, '_off': off, '_lit': lit, '_on': posters_on(art, at)}
-	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(shape), **shades(shape), 'settings/general_disc.png': disc, 'mark.png': mark(152)}
+	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(shape), **shades(shape), **ways, **rest, 'settings/general_disc.png': disc, 'mark.png': mark(152)}
 
 
 def shades(shape):
 	"""light_1..12.png: the shadow over the disc, each covering all of the one before. Round's only: the others are empty."""
-	size, ss = 160, 4  # drawn at 240, as it is seen only on its way
+	size, ss = 192, 4  # drawn at 240 and more, but seen only on its way
 	out = {}
 	for i in range(1, SHADES + 1):
 		img = Image.new('L', (size * ss, size * ss), 0)
