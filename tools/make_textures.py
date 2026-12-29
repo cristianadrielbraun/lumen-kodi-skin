@@ -118,15 +118,25 @@ def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0, exact=False):
 	return big.resize((w, h), Image.BOX)
 
 
-def empty_slot(w, h, r, line):
-	"""An empty card, where there is no poster: solid, as they lie over each other; lighter at the top, with a thin edge that tells one from the next."""
-	inner = Image.new('L', (w, h), 0)
-	inner.paste(rounded(w - 2 * line, h - 2 * line, max(0, corner(r) - line), exact=True).getchannel('A'), (line, line))
-	plate = Image.new('L', (1, h))
-	plate.putdata([round(52 - 14 * y / (h - 1)) for y in range(h)])
-	grey = Image.composite(plate.resize((w, h)), Image.new('L', (w, h), 84), inner)
-	img = Image.merge('RGB', (grey, grey, grey.point(lambda v: v + 5))).convert('RGBA')
-	img.putalpha(rounded(w, h, r).getchannel('A'))
+def empty_slot(w, h, r, dash=0):
+	"""An empty card, where there is no poster: solid, as they lie over each other. dash: with an edge of dashes this wide."""
+	img = rounded(w, h, r, (0x2B, 0x2B, 0x30, 255))
+	if not dash:
+		return img
+	inner, dashes = Image.new('L', (w, h), 255), Image.new('L', (w, h), 0)
+	inner.paste(0, (dash, dash, w - dash, h - dash), rounded(w - 2 * dash, h - 2 * dash, max(0, corner(r) - dash), exact=True).getchannel('A'))
+	draw = ImageDraw.Draw(dashes)
+	for along, box in ((w, lambda a, b: (a, 0, b, h)), (h, lambda a, b: (0, a, w, b))):  # as many as fit, with one at each corner
+		many = round(along / (4 * dash))
+		step = along / (many + .5)
+		for k in range(many + 1):
+			a, b = round(k * step), round((k + .5) * step) - 1
+			for edge in ((0, 0, w, dash - 1), (0, h - dash, w, h - 1)) if along == w and box(0, 1)[3] == h else ((0, 0, dash - 1, h), (w - dash, 0, w - 1, h)):
+				x0, y0, x1, y1 = box(a, b)
+				draw.rectangle((max(x0, edge[0]), max(y0, edge[1]), min(x1, edge[2]), min(y1, edge[3])), fill=255)
+	alpha = img.getchannel('A')
+	img = Image.composite(Image.new('RGBA', (w, h), (0x55, 0x55, 0x5D, 255)), Image.new('RGBA', (w, h), (0x1D, 0x1D, 0x21, 255)), ImageChops.multiply(inner, dashes))
+	img.putalpha(alpha)
 	return img
 
 
@@ -1054,8 +1064,10 @@ def generate(shape):
 	save(tiles, 'ring_landscape_tile.png')
 	save(tiles.crop((0, 0, 48, 48)), 'ring_tile_corner.png')  # the ring that glides between them is put together from its corners and lines
 	save(rounded(900, 430, panel_r), 'mask_tile.png')
-	save(empty_slot(220, 330, 16, 2), 'slot_poster.png')
-	save(empty_slot(140, 210, 10, 3), 'slot_poster_small.png')  # drawn at about half of this
+	save(empty_slot(220, 330, 16), 'slot_poster.png')
+	save(empty_slot(140, 210, 10, 5), 'slot_poster_small.png')  # drawn at about half of this
+	save(shadow(206, 309, 15, 40, 13, 255), 'over_shadow.png')
+	save(shadow(140, 210, 10, 33, 11, 255), 'over_shadow_small.png')
 	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
 	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
 	save(sep, 'separator.png')

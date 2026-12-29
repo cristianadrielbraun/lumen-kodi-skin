@@ -9,7 +9,8 @@ them. publish() says which those are:
   lumen.over.<n>.warn      that line is in amber
   lumen.over.<n>.step      a bar this full (the picture's name: downloads._step)
   lumen.over.<n>.p1 to p20 posters, the last one that came first: as many as lie over each other on the widest tile; three for the downloads
-  lumen.over.new.<n>       the posters of what came last, 1 to 20
+  lumen.over.<n>.more<k>   how many titles there are besides k that are seen; empty: none. For each k that a tile of the skin has room for (SEEN)
+  lumen.over.new.p<n>, .more<k>    the same of what came last
   lumen.over.new.big, .line    how many came lately, and since when
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
                            (action=mine_continue), so that it opens as any card does
@@ -29,6 +30,8 @@ SLOTS = 8  # tiles the skin has room for, below the first two
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
 POSTERS, LOADED = 20, 3  # on a tile (tools/build_library_tab.py: CARDS), and on the downloads'
+SEEN = (4, 5, 6, 8, 9, 14, 20)  # how many posters stay in sight with the focus, on tiles of the widths there are (tools/build_library_tab.py: in_line())
+NEW_SEEN = (5, 12)  # and on Recently added
 LATELY = (7, 30, 90)  # days: what came in the first of these that has something is counted
 WAIT = 2.5  # seconds for a section to have its titles
 _said = {'sig': None}
@@ -103,14 +106,20 @@ def _downloads():
 
 
 def _lately(titles):
-	"""(how many of the titles came lately, since when), as it is written; nothing if that is long ago."""
-	from lumen import mine
+	"""(how many of the titles came lately, since when, as it is written); 0 if that is long ago."""
 	for days in LATELY:
 		since = time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time.time() - days * 86400))
 		some = sum(title.added[0] >= since for title in titles)
 		if some:
-			return mine._number(some), t('in the last %d days') % days
-	return '', ''
+			return some, t('in the last %d days') % days
+	return 0, ''
+
+
+def _more(tile, many, seen):
+	from lumen import mine
+	for k in seen:
+		left = many - k
+		mine._set('%smore%d' % (tile, k), '' if left < 1 else '%d' % left if left < 1000 else '%dk' % (left // 1000))  # there is room for three figures
 
 
 def _tiles(movies, shows):
@@ -122,10 +131,10 @@ def _tiles(movies, shows):
 	unseen = [title for title in movies + shows if not title.done]
 	for kind, name, some in (('movies', t('Movies'), movies), ('tv', t('TV Shows'), shows), ('unwatched', t('Not watched'), unseen)):
 		if some:
-			out.append(dict(kind=kind, name=name, big=mine._number(len(some)), **pictures(last(some))))
+			out.append(dict(kind=kind, name=name, big=mine._number(len(some)), many=len(some), **pictures(last(some))))
 	sagas = browse.sagas(movies)
 	if sagas:
-		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:POSTERS], 1)}))
+		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), many=len(sagas), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:POSTERS], 1)}))
 	on, jobs = downloads.enabled(), downloads.index().values()
 	if on:
 		out.append(_downloads())
@@ -152,11 +161,14 @@ def publish(sig, movies, shows, force=False):
 		tile = some[n] if n < len(some) else {}
 		for what in ('kind', 'name', 'big', 'line', 'warn', *('p%d' % k for k in range(1, POSTERS + 1))):
 			mine._set('lumen.over.%d.%s' % (n + 1, what), str(tile.get(what) or ''))
+		_more('lumen.over.%d.' % (n + 1), tile.get('many') or 0, SEEN)
 	came = [item['art'].get('poster') or '' for item in mine.shown(sorted(movies + shows, key=lambda title: title.added, reverse=True)[:POSTERS])]
 	for n in range(POSTERS):
-		mine._set('lumen.over.new.%d' % (n + 1), came[n] if n < len(came) else '')
-	for what, said in zip(('big', 'line'), _lately(movies + shows)):
-		mine._set('lumen.over.new.' + what, said)
+		mine._set('lumen.over.new.p%d' % (n + 1), came[n] if n < len(came) else '')
+	lately, since = _lately(movies + shows)
+	mine._set('lumen.over.new.big', mine._number(lately) if lately else '')
+	mine._set('lumen.over.new.line', since)
+	_more('lumen.over.new.', lately, NEW_SEEN)
 	item = going_on() if some else None
 	mine._set('lumen.over.go', '%x' % zlib.crc32(str((item['path'], item.get('resume'), item.get('label2'), item['art'])).encode()) if item else '')
 	if not item and _is('Control.HasFocus(1501)'):
@@ -187,7 +199,6 @@ def _focus(control, *more):
 
 def go(params):
 	"""action=mine_go: to a section of the library (to: a tile's kind, or recent), or back to the tiles (over)."""
-	from lumen import mine
 	to, home = params.get('to'), xbmcgui.Window(10000)
 	if to == 'over':
 		if config.skin_bool(OFF) or not home.getProperty('lumen.over.n'):
