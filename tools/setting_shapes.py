@@ -91,7 +91,7 @@ def addons(d):
 	d.cut(hole(130, 142, 52)).add(dot(172 - 42*(1 if draw.K == 'round' else .92), 184 - 42*(1 if draw.K == 'round' else .92), 42), L)
 @art
 def home(d):
-	d.add(piece(Polygon([(100, {'round': 34, 'soft': 38}.get(draw.K, 40)), (172, 100), (172, 184), (28, 184), (28, 100)]), 100, 14), G2).cut(hole(100, 128, 36)).add(dot(100, 128, 29), L)
+	d.add(piece(Polygon([(100, {'round': 34, 'soft': 38}.get(draw.K, 40)), (172, 82), (172, 184), (28, 184), (28, 82)]), 100, 14), G1).cut(hole(100, 101, 36)).add(dot(100, 101, 29), L)  # the window is high, as the drawing fades out towards the bottom on its page; G1, as the focused card's light is right behind the roof
 @art
 def appearance(d):
 	# a fan of colour samples, a lit spot on the front one (chosen by the user on 2026-12-29; it was half light, half dark, much like System information)

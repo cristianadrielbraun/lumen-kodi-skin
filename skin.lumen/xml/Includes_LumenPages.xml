@@ -1372,7 +1372,7 @@
 				<effect type="fade" start="100" end="0" time="260" />
 			</animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(1)]">
-				<effect type="slide" start="0,0" end="0,52" time="420" tween="sine" easing="inout" />
+				<effect type="slide" start="0,0" end="0,-29" time="420" tween="sine" easing="inout" />
 			</animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(2)]">
 				<effect type="slide" start="0,0" end="-134,-134" time="420" tween="sine" easing="inout" />
@@ -1646,9 +1646,9 @@
 					</control>
 					<control type="image">
 						<left>1357</left>
-						<top>319</top>
+						<top>237</top>
 						<width>192</width>
-						<height>175</height>
+						<height>186</height>
 						<texture background="true">lumen/settings/home_lit.png</texture>
 						<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
 						<animation type="Hidden">
@@ -10089,7 +10089,7 @@
 				<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,231" end="0,0" time="320" tween="sine" easing="inout" />
+						<effect type="slide" start="0,150" end="0,0" time="320" tween="sine" easing="inout" />
 					</animation>
 					<control type="image">
 						<left>1406</left>
@@ -10098,7 +10098,7 @@
 						<height>88</height>
 						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="198.9" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
+							<effect type="zoom" start="211.4" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
 							<effect type="fade" start="0" end="100" time="100" />
 						</animation>
 					</control>
@@ -10473,14 +10473,14 @@
 					</control>
 					<control type="image">
 						<left>790</left>
-						<top>991</top>
+						<top>910</top>
 						<width>1130</width>
-						<height>89</height>
+						<height>170</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
-						<top>-169</top>
+						<top>-250</top>
 						<width>1320</width>
 						<height>1160</height>
 						<texture>lumen/glow_light.png</texture>
@@ -12411,9 +12411,9 @@
 					</animation>
 					<control type="image">
 						<left>1357</left>
-						<top>319</top>
+						<top>237</top>
 						<width>192</width>
-						<height>175</height>
+						<height>186</height>
 						<texture>lumen/settings/home_lit.png</texture>
 					</control>
 				</control>
@@ -13523,7 +13523,7 @@
 					<control type="group">
 						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
 							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,339" time="320" tween="sine" easing="out" />
+							<effect type="slide" start="0,0" end="0,258" time="320" tween="sine" easing="out" />
 						</animation>
 						<control type="image">
 							<left>1804</left>
@@ -13532,7 +13532,7 @@
 							<height>88</height>
 							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="198.9" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
+								<effect type="zoom" start="72.7" end="211.4" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
 								<effect type="fade" start="100" end="0" time="30" delay="320" />
 								<effect type="fade" start="0" end="100" time="60" />
 							</animation>

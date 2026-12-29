@@ -110,7 +110,7 @@ PAGES = {
 # The middle of each section's lit part, in its drawing at 640 x 640 (NAME_art.png): where the page's light goes (build_pages.py
 # light()). pictures() checks them
 LIT_AT = {
- 'general': (320, 275), 'home': (320, 327), 'appearance': (186, 141), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
+ 'general': (320, 275), 'home': (320, 246), 'appearance': (186, 141), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
  'player': (319, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
  'addons': (416, 371), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
 # What NAME_off.png and NAME_lit.png are of that drawing: left, top, width, height. Cut to what is in them, as each move in the settings loads two
@@ -118,7 +118,7 @@ OFF_BOX = 88, 44, 464, 368
 LIT_BOX = {
  'player': (88, 44, 464, 366), 'media': (248, 44, 304, 285), 'interface': (326, 188, 176, 174), 'system': (227, 183, 192, 185), 'services': (89, 44, 144, 130), 'tv': (141, 224, 368, 186),
  'games': (392, 196, 160, 158), 'addons': (280, 236, 272, 174), 'files': (264, 44, 288, 225), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
- 'general': (205, 160, 240, 230), 'appearance': (120, 76, 144, 130), 'home': (227, 235, 192, 175), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
+ 'general': (205, 160, 240, 230), 'appearance': (120, 76, 144, 130), 'home': (227, 153, 192, 186), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
 OUT = '#35322D'  # the lit part with its light off
 SECTIONS = tuple(LIT_AT)
 

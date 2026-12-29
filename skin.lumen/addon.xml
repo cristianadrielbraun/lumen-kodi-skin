@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.65.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.65.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.49.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.65.0: Home has a Music tab, with your albums, artists, playlists and songs from Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music, and Settings > Lumen > Home can hide it. Each row takes one of nine styles in Manage rows, as in Movies and TV Shows. While music plays, a pill beside the tabs says what, and opens the player.</news>
+		<news>0.65.1: Home's drawing in the settings has its lit window higher, so that it no longer fades away on the page. Its roof is less steep and the house a little lighter.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
