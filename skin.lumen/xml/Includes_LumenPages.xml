@@ -1367,7 +1367,11 @@
 			<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="slide" start="0,0" end="120,-24" time="320" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
+			<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+				<effect type="fade" start="100" end="100" time="700" />
+				<effect type="fade" start="100" end="0" time="300" />
+			</animation>
+			<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + !String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
 				<effect type="fade" start="100" end="100" time="460" />
 				<effect type="fade" start="100" end="0" time="260" />
 			</animation>
@@ -1466,7 +1470,7 @@
 					<animation type="Conditional" condition="[[Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 						<effect type="slide" start="0,0" end="120,-24" time="320" tween="cubic" easing="in" />
 					</animation>
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
+					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + !String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
 						<effect type="fade" start="100" end="0" time="220" delay="120" />
 						<effect type="slide" start="0,0" end="0,70" time="380" tween="cubic" easing="in" />
 						<effect type="zoom" start="100" end="92" time="380" center="1450,404" tween="cubic" easing="in" />
@@ -1480,6 +1484,27 @@
 						<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
 						<animation type="Hidden">
 							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+							<effect type="fade" start="100" end="100" time="720" />
+							<effect type="zoom" start="100" end="50" time="300" center="1450,359.2" tween="back" easing="in" />
+							<effect type="fade" start="100" end="0" time="110" delay="190" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>1335</left>
+						<top>244</top>
+						<width>240</width>
+						<height>230</height>
+						<texture background="true">lumen/settings/general_lit.png</texture>
+						<colordiffuse>FF3A3A3C</colordiffuse>
+						<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+						<animation type="Hidden">
+							<effect type="fade" start="100" end="100" time="150" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+							<effect type="fade" start="100" end="100" time="830" />
+							<effect type="fade" start="100" end="0" time="200" />
 						</animation>
 					</control>
 					<control type="image">
@@ -1495,7 +1520,11 @@
 						<animation type="Visible">
 							<effect type="fade" start="0" end="100" time="220" delay="180" />
 						</animation>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
+						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+							<effect type="fade" start="100" end="100" time="460" />
+							<effect type="fade" start="100" end="0" time="1" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + !String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
 							<effect type="fade" start="100" end="100" time="330" />
 							<effect type="fade" start="100" end="0" time="120" />
 						</animation>
@@ -10064,347 +10093,196 @@
 		<control type="group">
 			<visible>Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)</visible>
 			<animation type="Hidden">
-				<effect type="fade" start="100" end="100" time="440" />
+				<effect type="fade" start="100" end="100" time="650" />
 			</animation>
 			<control type="group">
 				<visible>Control.HasFocus(9001) + Container(9001).Position(0)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="0" time="120" />
+				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,179" end="0,0" time="320" tween="sine" easing="inout" />
+						<effect type="slide" start="0,0" end="-174,-179.2" time="460" tween="sine" easing="inout" />
 					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+					<control type="group">
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="261.4" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
+							<effect type="zoom" start="100.00" end="31.30" time="460" center="1450,359.2" tween="sine" easing="inout" />
 						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,150" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="211.4" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
+							<effect type="rotate" start="0" end="360" time="460" center="1450,359.2" tween="sine" easing="inout" delay="170" />
+							<effect type="fade" start="0" end="100" time="170" />
 						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9001) + Container(9001).Position(2)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="-134,45" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="147.7" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9001) + Container(9001).Position(3)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="54,218" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,99" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9001) + Container(9001).Position(5)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="270.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(0)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="-1,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(1)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="101,61" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(2)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="92,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="197.7" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(3)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="210.2" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(4)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="-167,13" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="147.7" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,241" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9002) + Container(9002).Position(6)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="151,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="179.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="96,275" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="92,41" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9003) + Container(9003).Position(2)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="-61,77" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="226.1" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9003) + Container(9003).Position(3)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="125,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
-					</control>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Control.HasFocus(9003) + Container(9003).Position(4)</visible>
-				<control type="group">
-					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="-186,179" end="0,0" time="320" tween="sine" easing="inout" />
-					</animation>
-					<control type="image">
-						<left>1406</left>
-						<top>136</top>
-						<width>88</width>
-						<height>88</height>
-						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="102.3" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
-							<effect type="fade" start="0" end="100" time="100" />
-						</animation>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="FFEADBC0">lumen/settings/general_disc.png</texture>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="lumen_focus">lumen/settings/general_disc.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="0" end="100" time="368" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_1.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="0" time="33" delay="427" />
+								<effect type="fade" start="0" end="100" time="37" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_2.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="423" />
+								<effect type="fade" start="100" end="0" time="15" delay="375" />
+								<effect type="fade" start="0" end="100" time="17" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_3.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="406" />
+								<effect type="fade" start="100" end="0" time="12" delay="346" />
+								<effect type="fade" start="0" end="100" time="13" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_4.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="393" />
+								<effect type="fade" start="100" end="0" time="10" delay="323" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_5.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="382" />
+								<effect type="fade" start="100" end="0" time="10" delay="302" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_6.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="371" />
+								<effect type="fade" start="100" end="0" time="10" delay="281" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_7.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="360" />
+								<effect type="fade" start="100" end="0" time="9" delay="261" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_8.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="349" />
+								<effect type="fade" start="100" end="0" time="10" delay="240" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_9.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="338" />
+								<effect type="fade" start="100" end="0" time="11" delay="218" />
+								<effect type="fade" start="0" end="100" time="11" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_10.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="327" />
+								<effect type="fade" start="100" end="0" time="11" delay="196" />
+								<effect type="fade" start="0" end="100" time="14" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_11.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="313" />
+								<effect type="fade" start="100" end="0" time="15" delay="167" />
+								<effect type="fade" start="0" end="100" time="16" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_12.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="100" time="297" />
+								<effect type="fade" start="100" end="0" time="33" delay="118" />
+								<effect type="fade" start="0" end="100" time="37" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_gear.png</texture>
+							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
+								<effect type="fade" start="100" end="0" time="90" delay="370" />
+								<effect type="fade" start="0" end="100" time="156" />
+							</animation>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -12329,8 +12207,8 @@
 				<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),general)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-						<effect type="fade" start="0" end="100" time="140" delay="180" />
-						<effect type="slide" start="0,40" end="0,0" time="320" tween="cubic" easing="in" />
+						<effect type="zoom" start="50" end="100" time="150" center="1450,359.2" tween="cubic" easing="out" delay="10" />
+						<effect type="fade" start="0" end="100" time="100" />
 					</animation>
 					<control type="image">
 						<left>1218</left>
@@ -12341,6 +12219,7 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Control.HasFocus(9010)</visible>
 					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
 						<effect type="fade" start="0" end="100" time="70" />
 					</animation>
@@ -13495,382 +13374,339 @@
 					</control>
 				</control>
 			</control>
+		</control>
+		<control type="group">
+			<visible>Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="560" />
+			</animation>
 			<control type="group">
-				<visible>Control.HasFocus(9010)</visible>
+				<visible>Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(lumen.settings.light))</visible>
+				<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + !String.IsEqual(Window(Home).Property(lumen.settings.light),general)">
+					<effect type="fade" start="100" end="0" time="30" />
+				</animation>
 				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),general)</visible>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),general)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,0" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),home)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,-29.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),appearance)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="-134,-134.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),playback)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="54,38.8" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),subtitles)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,-80.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),downloads)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),player)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="-1,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),media)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="101,-118.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),interface)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="92,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),system)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),services)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="-167,-166.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),tv)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="0,61.8" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),games)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="151,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),addons)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="96,95.8" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),files)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="92,-138.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),profiles)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="-61,-102.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),sysinfo)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="125,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
+					<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),eventlog)">
+						<effect type="fade" start="100" end="100" time="510" />
+						<effect type="slide" start="398,-287.2" end="-186,-0.2" time="460" tween="sine" easing="inout" />
+					</animation>
 					<control type="group">
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),general)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="100.00" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),home)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="80.87" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),appearance)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="56.52" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),playback)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),subtitles)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),downloads)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="103.48" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),player)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),media)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),interface)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="75.65" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),system)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="80.43" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),services)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="56.52" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),tv)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),games)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="68.70" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),addons)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),files)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),profiles)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="86.52" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),sysinfo)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="65.22" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
+						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),eventlog)">
+							<effect type="fade" start="100" end="100" time="510" />
+							<effect type="zoom" start="27.83" end="39.13" time="460" center="1450,359.2" tween="sine" easing="inout" />
+						</animation>
 						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
+							<effect type="fade" start="100" end="100" time="540" />
+							<effect type="rotate" start="0" end="360" time="460" center="1450,359.2" tween="sine" easing="inout" delay="30" />
+							<effect type="fade" start="0" end="100" time="60" />
 						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="FFEADBC0">lumen/settings/general_disc.png</texture>
+						</control>
+						<control type="image">
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture colordiffuse="lumen_focus">lumen/settings/general_disc.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="261.4" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="510" />
+								<effect type="fade" start="100" end="0" time="161" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),home)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,258" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_1.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="211.4" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="510" />
+								<effect type="fade" start="100" end="0" time="33" delay="427" />
+								<effect type="fade" start="0" end="100" time="37" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),appearance)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-532,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,153" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_2.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="147.7" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="473" />
+								<effect type="fade" start="100" end="0" time="15" delay="375" />
+								<effect type="fade" start="0" end="100" time="17" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),playback)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-344,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,326" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_3.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="456" />
+								<effect type="fade" start="100" end="0" time="12" delay="346" />
+								<effect type="fade" start="0" end="100" time="13" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),subtitles)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,207" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_4.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="443" />
+								<effect type="fade" start="100" end="0" time="10" delay="323" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),downloads)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_5.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="270.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="432" />
+								<effect type="fade" start="100" end="0" time="10" delay="302" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),player)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-399,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_6.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="421" />
+								<effect type="fade" start="100" end="0" time="10" delay="281" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),media)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-297,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,169" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_7.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="410" />
+								<effect type="fade" start="100" end="0" time="9" delay="261" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),interface)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-306,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_8.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="197.7" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="399" />
+								<effect type="fade" start="100" end="0" time="10" delay="240" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),system)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_9.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="210.2" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="388" />
+								<effect type="fade" start="100" end="0" time="11" delay="218" />
+								<effect type="fade" start="0" end="100" time="11" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),services)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-565,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,121" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_10.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="147.7" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="377" />
+								<effect type="fade" start="100" end="0" time="11" delay="196" />
+								<effect type="fade" start="0" end="100" time="14" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),tv)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,349" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_11.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="363" />
+								<effect type="fade" start="100" end="0" time="15" delay="167" />
+								<effect type="fade" start="0" end="100" time="16" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),games)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-247,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_12.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="179.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="347" />
+								<effect type="fade" start="100" end="0" time="33" delay="118" />
+								<effect type="fade" start="0" end="100" time="37" />
 							</animation>
 						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),addons)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-302,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,383" time="320" tween="sine" easing="out" />
-						</animation>
 						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+							<left>1330</left>
+							<top>239</top>
+							<width>240</width>
+							<height>240</height>
+							<texture>lumen/settings/light_gear.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
-							</animation>
-						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),files)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-306,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,149" time="320" tween="sine" easing="out" />
-						</animation>
-						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
-							</animation>
-						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),profiles)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-459,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,185" time="320" tween="sine" easing="out" />
-						</animation>
-						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="226.1" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
-							</animation>
-						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),sysinfo)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-273,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
-						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
-							</animation>
-						</control>
-					</control>
-				</control>
-				<control type="group">
-					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),eventlog)</visible>
-					<control type="group">
-						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-584,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
-						</animation>
-						<control type="image">
-							<left>1804</left>
-							<top>28</top>
-							<width>88</width>
-							<height>88</height>
-							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
-							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="102.3" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
-								<effect type="fade" start="100" end="0" time="30" delay="320" />
-								<effect type="fade" start="0" end="100" time="60" />
+								<effect type="fade" start="100" end="100" time="211" />
+								<effect type="fade" start="100" end="0" time="138" />
 							</animation>
 						</control>
 					</control>
@@ -13947,7 +13783,11 @@
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="rotate" start="0" end="-60" time="140" center="1848,72" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
+		<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(lumen.settings.light))">
+			<effect type="fade" start="100" end="100" time="550" />
+			<effect type="fade" start="100" end="0" time="90" />
+		</animation>
+		<animation type="Conditional" condition="[[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + ![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(lumen.settings.light))]">
 			<effect type="fade" start="100" end="100" time="620" />
 			<effect type="fade" start="100" end="0" time="90" delay="260" />
 			<effect type="rotate" start="0" end="-120" time="440" center="1848,72" tween="cubic" easing="in" />
@@ -14088,7 +13928,7 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),menu)</visible>
 			<control type="group">
 				<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-					<effect type="fade" start="100" end="0" time="30" delay="100" />
+					<effect type="fade" start="100" end="0" time="1" delay="120" />
 				</animation>
 				<control type="image">
 					<left>1271</left>
@@ -14097,7 +13937,7 @@
 					<height>72</height>
 					<texture colordiffuse="lumen_focus">lumen/white.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="zoom" start="100" end="1.730,100" time="120" center="1448.1,144" tween="cubic" easing="inout" />
+						<effect type="zoom" start="100" end="1.730,100" time="120" center="1271.0,144" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 				<control type="image">
@@ -14107,7 +13947,7 @@
 					<height>10</height>
 					<texture colordiffuse="lumen_focus">lumen/white.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="zoom" start="100" end="11.250,100" time="120" center="1436.1,175" tween="cubic" easing="inout" />
+						<effect type="zoom" start="100" end="11.250,100" time="120" center="1240.0,175" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 				<control type="image">
@@ -14117,7 +13957,7 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,0" end="174,0" time="120" tween="cubic" easing="inout" />
+						<effect type="slide" start="0,0" end="0,0" time="120" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 				<control type="image">
@@ -14127,7 +13967,7 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,0" end="174,0" time="120" tween="cubic" easing="inout" />
+						<effect type="slide" start="0,0" end="0,0" time="120" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 				<control type="image">
@@ -14137,7 +13977,7 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,0" end="-394,0" time="120" tween="cubic" easing="inout" />
+						<effect type="slide" start="0,0" end="-568,0" time="120" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 				<control type="image">
@@ -14147,16 +13987,16 @@
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texture>
 					<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,0" end="-394,0" time="120" tween="cubic" easing="inout" />
+						<effect type="slide" start="0,0" end="-568,0" time="120" tween="cubic" easing="inout" />
 					</animation>
 				</control>
 			</control>
 			<control type="image">
-				<left>1414</left>
-				<top>144</top>
-				<width>72</width>
-				<height>72</height>
-				<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
+				<left>1238</left>
+				<top>142</top>
+				<width>75</width>
+				<height>75</height>
+				<texture colordiffuse="lumen_focus">lumen/settings/general_disc.png</texture>
 				<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
 					<effect type="fade" start="0" end="100" time="30" delay="90" />
 				</animation>

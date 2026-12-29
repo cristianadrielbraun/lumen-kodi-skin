@@ -9,10 +9,12 @@ the control ids Kodi's code fills and reads, noted in each function's docstring 
 The settings' first page is built as Home is (rows of posters, the focused one's name and text above them) and a section as a
 show's page (the name, a text, the categories in a line, the rows under them); each section has a drawing (setting_art.py).
 """
+import math
+
 from build_dialogs import (E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
-from setting_art import LIT_AT, LIT_BOX, OFF_BOX
+from setting_art import DISC_BOX, LIT_AT, LIT_BOX, OFF_BOX, SHADES
 
 ROW = 76  # a setting's row (SkinSettings: the same)
 # An on/off row's label2: blank, as wide as the switch. Kodi draws a radiobutton's label across the whole row, over the
@@ -502,39 +504,51 @@ def left_vars():
 
 
 # Home and the settings: these are under Home. Going there Home leaves upwards and they rise from below, their posters dealt one by one; the light of the
-# menu's row gathers into a disc and drops into the drawing, which it turns on. Going back they sink, Home comes down, and the light returns to the
-# gear. Not in Lite. A page can't draw Home's cards (they are its lists'), so this is the one page that closes with an animation, LEAVE long, and only
+# menu's row gathers into a disc and flies into the drawing, which it turns on. Going back they sink, Home comes down, and the light returns to the
+# gear (flies()). Not in Lite. A page can't draw Home's cards (they are its lists'), so this is the one page that closes with an animation, LEAVE long, and only
 # on its way here: the menu closes meanwhile. Back, nothing waits: Home draws what was on the first page (visiting).
 LEAVE = 140
 DEALT = 600  # how long the posters are drawn one by one, before the list takes over
 DEAL = 150  # from how far below
 GONE = 420  # how long Home draws the first page
+FLIES, SETTLES = 460, 170  # how long the light flies, and how long the disc takes to go from over the drawing's own light
+LIFTS = 50  # going back it waits for this
 FROM_HOME = 'Window.Previous(home) + ' + OPENING  # Home fills OPENS only on its way to the settings
 FROM_SETTINGS = '[Window.Previous(settings) | %s' % FROM_SECTION[1:]
 MENU_CHOSE = 'String.IsEqual(Window(Home).Property(%s),menu)' % LIGHT_AT  # from the gear menu: its light is on the way
 FROM_MENU = '%s + %s' % (FROM_HOME, MENU_CHOSE)
 GEAR_AT = 1848, 72  # the middle of Home's gear, and of the menu's
 MENU_PILL = 1240, 144, 640, 72  # the light on the menu's first row
-GATHERS = ART[0] + LIT_AT['general'][0], 180  # where it becomes a disc: right over the first drawing's light
-LAMP = 150  # how wide the disc is as it reaches a light that isn't one
+GATHERS = MENU_PILL[0] + MENU_PILL[3] // 2, MENU_PILL[1] + MENU_PILL[3] // 2  # where it becomes a disc: around the row's icon
+GENERAL_AT = ART[0] + 320, ART[1] + 275.2  # the middle of General's light, which is this wide
+GENERAL_W = 230
+LAMP = 150  # how wide the disc is as it leaves a light that isn't one
+CREAM = 'FFEADBC0'  # the light in the drawings (setting_art.py L)
 HUB_AT = [(key, 'Control.HasFocus(%d) + Container(%d).Position(%d)' % (9001 + n, 9001 + n, c)) for n, (_, items) in enumerate(HUB) for c, (key, *_) in enumerate(items)]
 OUT = dict(tween='cubic', easing='out')
 
 
-def discs(x, y, where, when, size, *fades_):
-	"""The light between Home's gear or its menu, where it is a disc of this size around x, y, and a section's drawing, where it is as large as what it
-	lights there, when that is about as wide as high. when(key, condition): the section is this one."""
-	how, out = dict(tween='sine', easing='inout'), []  # it lifts off from one and settles on the other
-	for key, on in HUB_AT:
-		(w, h), (dx, dy) = LIT_BOX[key][2:], (ART[0] + LIT_AT[key][0] - x, ART[1] + LIT_AT[key][1] - y)
-		sizes = size, h if abs(w - h) < 18 else LAMP
-		if where == FROM_HUB:  # a curve, below the clock
-			sizes, way = sizes[::-1], [effect('slide', by, '0,0', FLIGHT, tween='sine', easing=easing) for by, easing in (('%d,0' % dx, 'out'), ('0,%d' % dy, 'in'))]
-		else:
-			way = [effect('slide', '0,0', '%d,%d' % (dx, dy), FLIGHT, **how)]
-		out.append(control('group', vis(when(key, on)), control('group', from_there(where, *way), image(x - 44, y - 44, 88, 88, 'lumen/disc.png', 'lumen_focus', None, None,
-			from_there(where, effect('zoom', *('%.1f' % (100 * d / 88) for d in sizes), FLIGHT, center='%d,%d' % (x, y), **how), *fades_)))))
-	return out
+def flies(where, wait, ways, white, gear, *ends):
+	"""The light between Home's gear or its menu and a section's drawing: General's own lit part, turning once, clockwise. It is drawn where that is, and only comes
+	from elsewhere or goes there. ways: [(when, from x, y, how wide it is there, to x, y, how wide)]; white: when it is as white as the menu's light and the gear,
+	(from 100 to 0 or from 0 to 100, how long, after how long); gear: as white, the gear on it (Soft, Square); ends: more effects of the whole. In Round a shadow
+	comes over it until only a crescent is lit, or its turning couldn't be seen. Kodi can't move an edge, so that is a stack of pictures, each with more shadow:
+	they come one by one, the next over the last, and go in the opposite order. The user chose all of this, with these numbers, on 2026-12-29."""
+	x, y = GENERAL_AT
+	how, late = dict(tween='sine', easing='inout'), {'delay': str(wait)} if wait else {}
+	at, center = (ART[0] + DISC_BOX[0], ART[1] + DISC_BOX[1], *DISC_BOX[2:]), '%d,%.1f' % (x, y)
+	picture = lambda name, colour, *more: image(*at, 'lumen/settings/%s.png' % name, colour, None, None, *more)
+	fades = lambda *steps: from_there(where, *[effect('fade', str(start), str(end), str(time), **({'delay': str(delay)} if delay else {})) for start, end, time, delay in steps])
+	when = lambda k: math.acos(1 - 2 * k) / math.pi  # when an ease of a sine at both ends is at k
+	comes, goes = .39 * FLIES, .435 * FLIES
+	shadows = []
+	for i in range(SHADES):
+		(t0, t1), (t2, t3) = ([round(time * when(k / SHADES)) for k in (i, i + 1)] for time in (comes, goes))
+		shadows.append(picture('light_%d' % (i + 1), None, fades((0, 100, t1 - t0, wait + t0), (100, 0, t3 - t2, wait + FLIES - t3))))
+	return control('group', *[from_there(when, effect('slide', '%g,%g' % (x0 - x, y0 - y), '%g,%g' % (x1 - x, y1 - y), str(FLIES), **how, **late)) for when, x0, y0, _, x1, y1, _ in ways],
+		control('group', *[from_there(when, effect('zoom', '%.2f' % (100 * w0 / GENERAL_W), '%.2f' % (100 * w1 / GENERAL_W), str(FLIES), center=center, **how, **late)) for when, _, _, w0, _, _, w1 in ways],
+			from_there(where, effect('rotate', '360', '0', str(FLIES), center=center, **how, **late), *ends),
+			picture('general_disc', CREAM), picture('general_disc', 'lumen_focus', fades(white)), *shadows, picture('light_gear', None, fades(*gear))))
 
 
 def dealt():
@@ -551,7 +565,10 @@ def dealt():
 			        *poster_as(key, title, 'Container(%d).Position(%d)' % (id, c)))
 			for c, (key, title, _, _, _, cond) in enumerate(items)]))
 	return include('L_Dealt', visiting(FROM_HOME, *rows_, time=DEALT),
-	               visiting(FROM_MENU, *discs(*GATHERS, FROM_MENU, lambda key, on: on, MENU_PILL[3], effect('fade', '100', '0', '100', delay='250'))))
+	               # Home always opens this page on General. Its light goes should the focus leave meanwhile
+	               visiting(FROM_MENU, control('group', vis(HUB_AT[0][1]), anim('Hidden', effect('fade', '100', '0', '120')),
+	                   flies(FROM_MENU, 0, [(FROM_MENU, *GATHERS, MENU_PILL[3], *GENERAL_AT, GENERAL_W)], (100, 0, round(.8 * FLIES), 0), [(0, 100, 90, 0), (100, 0, round(.34 * FLIES), round(.66 * FLIES))],
+	                         effect('fade', '100', '0', str(SETTLES), delay=str(FLIES)))), time=FLIES + SETTLES + 20))
 
 
 def rises(by, delay=0, where=FROM_HOME, time=360):
@@ -574,8 +591,11 @@ def sunk():
 		for key, title, _, _, about, _ in items:
 			x, y = ART[0], ART[1]
 			picture = lambda kind, at: image(x + at[0], y + at[1], at[2], at[3], 'lumen/settings/%s_%s.png' % (key, kind))
-			looks.append(control('group', vis(had(key)),
-				control('group', sinks(140, 40), picture('off', OFF_BOX)), control('group', from_there(FROM_HUB, effect('fade', '100', '0', '70')), picture('lit', LIT_BOX[key])),
+			drawn = [control('group', sinks(140, 40), picture('off', OFF_BOX)), control('group', from_there(FROM_HUB, effect('fade', '100', '0', '70')), picture('lit', LIT_BOX[key]))]
+			if key == 'general':  # its rays go in, and the disc is there at once in place of its light
+				drawn = [control('group', from_there(FROM_HUB, effect('zoom', '100', '50', '150', center='%d,%.1f' % GENERAL_AT, tween='cubic', easing='in'), effect('fade', '100', '0', '100', delay='60')), picture('off', OFF_BOX)),
+				         control('group', vis('!Control.HasFocus(9010)'), from_there(FROM_HUB, effect('fade', '100', '0', '70')), picture('lit', LIT_BOX[key]))]  # there is no disc
+			looks.append(control('group', vis(had(key)), *drawn,
 				control('group', sinks(80),
 					control('label', *box(40, 204, 1040, 96), E('font', 'L_Title'), E('textcolor', 'lumen_text'), E('aligny', 'center'), E('label', '$LOCALIZE[%d]' % title)),
 					label(40, 314, 1080, 40, 'L_Meta', 'CCFFFFFF', '$VAR[L_HubValue_%s]' % key),
@@ -591,16 +611,22 @@ def sunk():
 		around = (0, 0, left, SCREEN_H), (right, 0, SCREEN_W - right, SCREEN_H), (left, 0, min(right, SCREEN_W) - left, top), (left, bottom, min(right, SCREEN_W) - left, SCREEN_H - bottom)
 		lights.append(control('group', vis(had(key)), *[black(*at) for at in around if at[2] > 0 and at[3] > 0], picture))
 	whole = 0, 0, SCREEN_W, SCREEN_H
+	size = lambda key: GENERAL_W if key == 'general' else LIT_BOX[key][3] if abs(LIT_BOX[key][2] - LIT_BOX[key][3]) < 18 else LAMP
+	ways = [('%s + %s' % (FROM_HUB, had(key)), *(GENERAL_AT if key == 'general' else (ART[0] + LIT_AT[key][0], ART[1] + LIT_AT[key][1])), size(key), *GEAR_AT, 64) for key, _ in HUB_AT]
+	back = control('group', vis('Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), from_there('%s + !%s' % (FROM_HUB, had('general')), effect('fade', '0', '100', '30')),
+		flies(FROM_HUB, LIFTS, ways, (0, 100, round(.35 * FLIES), LIFTS + round(.65 * FLIES)), [(0, 100, round(.3 * FLIES), LIFTS + round(.05 * FLIES))],
+		      effect('fade', '100', '0', '60', delay=str(LIFTS + FLIES - 30))))
 	return [include('L_SunkUnder', visiting(FROM_SECTION, control('group', fades_(FROM_SECTION), black(*whole)), time=300),
 	                visiting(FROM_HUB, control('group', fades_(FROM_HUB), *lights, control('group', vis('String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), black(*whole))), time=300)),
-	        include('L_Sunk', visiting(FROM_HUB, label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, sinks(100)), *rows_, *looks,
-	                control('group', vis('Control.HasFocus(9010)'), *discs(*GEAR_AT, FROM_HUB, lambda key, on: had(key), 64, effect('fade', '0', '100', '30'), effect('fade', '100', '0', '60', delay='290'))), time=GONE))]
+	        include('L_Sunk', visiting(FROM_HUB, label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, sinks(100)), *rows_, *looks, time=GONE),
+	                visiting(FROM_HUB, back, time=LIFTS + FLIES + 50))]
 
 
 def home_moves():
 	"""What Home's parts do (tools/build_home.py), each an include of animations for a group that is always there: up and away to the settings, and down
 	again from them."""
 	there = 'Window.Next(settings) + ' + NOT_BUILDING
+	lit = FROM_HUB + ' + Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT
 	away = lambda by, *more: anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), by and effect('slide', '0,0', '0,%d' % by, str(LEAVE), tween='cubic', easing='in'), *more, condition=there)
 	# from the login: under the face of who was chosen, until that goes
 	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
@@ -613,7 +639,9 @@ def home_moves():
 	        # the clock goes over to its place on the other page
 	        include('L_HomeClock', from_there(FROM_SETTINGS, effect('slide', '100,-4', '0,0', FLIGHT, **OUT))),
 	        include('L_HomeGear', anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), effect('rotate', '0', '-60', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in'), condition=there),
-	                from_there(FROM_SETTINGS, effect('fade', '0', '100', '90', delay='270'), effect('rotate', '-120', '0', '440', delay='180', center='%d,%d' % GEAR_AT, **OUT)))]
+	                # there as the light arrives (sunk()); from elsewhere, or without the focus, by itself
+	                from_there(lit, effect('fade', '0', '100', '90', delay=str(LIFTS + FLIES - 50))),
+	                from_there('[%s] + ![%s]' % (FROM_SETTINGS, lit), effect('fade', '0', '100', '90', delay='270'), effect('rotate', '-120', '0', '440', delay='180', center='%d,%d' % GEAR_AT, **OUT)))]
 
 
 def leaves(n):
@@ -666,10 +694,15 @@ def hub_heroes(ids):
 			heroes.append(control('group', *held(here, 330), *aside(before, after, x=16),
 				control('group', *shows(here, 60, 180, 150, hold=240, *[effect('zoom', '96', '100', CARRY, delay='60', center='%d,%d' % (x + size // 2, y + size // 2), tween='cubic', easing='out')]),
 				        *aside(before, after, x=24), *aside(above, below, y=24), carried(ART_X - x, ART_Y - y, FROM_SECTION),
-				        from_there(FROM_HOME, effect('fade', '0', '100', '220', delay='40'), effect('slide', '0,70', '0,0', '380', **OUT), effect('zoom', '92', '100', '380', center='%d,%d' % (x + size // 2, y + size // 2), **OUT)),
+				        from_there(FROM_HOME + (' + !' + MENU_CHOSE if key == 'general' else ''), effect('fade', '0', '100', '220', delay='40'), effect('slide', '0,70', '0,0', '380', **OUT), effect('zoom', '92', '100', '380', center='%d,%d' % (x + size // 2, y + size // 2), **OUT)),
 				        # visible by themselves too: Kodi lets go of a picture once it is hidden, not when only its group is
-				        control('image', *picture('off', OFF_BOX), *held(here, 150)),
-				        control('image', *picture('lit', LIT_BOX[key]), *held(here, 150), anim('Visible', effect('fade', '0', '100', '220', delay='180')), from_there(FROM_HOME, effect('fade', '0', '100', '120', delay='210')))),
+				        control('image', *picture('off', OFF_BOX), *held(here, 150), *([] if key != 'general' else [
+				            # from the menu its rays grow out as the light arrives, and it is drawn without its light until then
+				            from_there(FROM_MENU, effect('zoom', '50', '100', '300', delay=str(FLIES - 40), center='%d,%.1f' % GENERAL_AT, tween='back', easing='out'), effect('fade', '0', '100', '110', delay=str(FLIES - 40)))])),
+				        *([] if key != 'general' else [control('image', *picture('lit', LIT_BOX[key]), E('colordiffuse', 'FF3A3A3C'), *held(here, 150), from_there(FROM_MENU, effect('fade', '0', '100', '200', delay=str(FLIES + SETTLES))))]),  # its light, off: as setting_art.py OUT
+				        control('image', *picture('lit', LIT_BOX[key]), *held(here, 150), anim('Visible', effect('fade', '0', '100', '220', delay='180')),
+				                *([] if key != 'general' else [from_there(FROM_MENU, effect('fade', '0', '100', '1', delay=str(FLIES - 1)))]),
+				                from_there(FROM_HOME + (' + !' + MENU_CHOSE if key == 'general' else ''), effect('fade', '0', '100', '120', delay='210')))),
 				text(60, 80, *box(40, 204, 1040, 96), E('font', 'L_Title'), E('textcolor', 'lumen_text'), E('aligny', 'center'), E('label', '$LOCALIZE[%d]' % title), carried(0, TITLE_Y - 204, FROM_SECTION), rises(44, 40)),
 				text(100, 80, *box(40, 314, 1080, 40), E('font', 'L_Meta'), E('textcolor', 'CCFFFFFF'), E('aligny', 'center'), E('label', '$VAR[L_HubValue_%s]' % key), *from_poster(80)),
 				text(140, 80, *box(40, 362, 860, 76), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('wrapmultiline', 'true'), E('label', '$LOCALIZE[%d]' % about), *from_poster(120))))
@@ -701,7 +734,7 @@ def hub_includes():
 	        # as L_PageOpen_Slide and L_PageFade_Anim (Includes_LumenCore.xml)
 	        include('L_SettingsOpen_Slide', anim('WindowOpen', effect('fade', '40', '100', '200'), effect('slide', '0,40', '0,0', '300', tween='cubic', easing='out'), condition='$PARAM[other]', reversible='false')),
 	        include('L_SettingsOpen_Fade', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='$PARAM[other]')),
-	        include('L_HubLight', light(places, carried(ART_X - ART[0], ART_Y - ART[1], FROM_SECTION), from_there(FROM_HOME, effect('fade', '0', '100', '260', delay='200')), x=ART[0], y=ART[1])),
+	        include('L_HubLight', light(places, carried(ART_X - ART[0], ART_Y - ART[1], FROM_SECTION), from_there(FROM_MENU, effect('fade', '0', '100', '300', delay=str(FLIES - 60))), from_there('%s + !%s' % (FROM_HOME, MENU_CHOSE), effect('fade', '0', '100', '260', delay='200')), x=ART[0], y=ART[1])),
 	        include('L_HubHeroes', *hub_heroes(ids)), include('L_HubHeroesLite', *hub_heroes_lite(ids)),
 	        # the poster with the focus: its light turns on (setting_art.py posters_on). Reversible, unlike a ring: a poster that the focus only
 	        # passes goes dark from as bright as it got, instead of lighting up as it is left
@@ -763,7 +796,11 @@ def settings_hub():
 	scroll = lambda time, on: E('include', E('param', name='time', value=time), content='L_ScrollTime', condition=on)  # at once in Lite, as the fades
 	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onunload', 'ClearProperty(lumen.press,home)'),
 	         E('onload', 'ClearProperty(%s,home)' % POSTER, condition=NOT_BUILDING), E('onload', 'SetProperty(%s,1,home)' % UNDER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition=NOT_BUILDING), page_opens('[%s] | [%s]' % (FROM_SECTION, FROM_HOME)),
-	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT], *builds_home('settings'),  # HUB_AT: for L_Sunk
+	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT], 
+	         # to Home: next time it is on the first poster again, and every row at its start. Now, as on opening the page would draw the old section for a
+	         # frame, and fade it; on opening too, for Home straight from a section. Back from a section it is on the one it was opened from
+	         *[E(when, 'SetFocus(%d,0,absolute)' % id, condition=where + ' + ' + NOT_BUILDING) for when, where in (('onunload', 'Window.Next(home)'), ('onload', 'Window.Previous(home)')) for id in reversed(ids)],
+	         *builds_home('settings'),  # HUB_AT: for L_Sunk
 	         E('controls', *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, rises(30)),
 	           control('group', from_there('%s + !%s' % (FROM_HOME, LITE), effect('slide', '-100,4', '0,0', FLIGHT, **OUT)), CLOCK),
@@ -2206,7 +2243,7 @@ def gear_menu():
 
 
 def menu_light():
-	"""The light of the gear menu's row for the settings, as the menu closes: it draws in to a disc, over the drawing it will light (dealt()). It is its
+	"""The light of the gear menu's row for the settings, as the menu closes: it draws in to a disc around the row's icon, and flies on from there (dealt()). It is its
 	corners, which only slide, and what is between them, which shrinks."""
 	(x, y, w, h), to, own = MENU_PILL, GATHERS[0] - 36, 64
 	when, how = MENU_CHOSE, dict(tween='cubic', easing='inout')
@@ -2216,9 +2253,10 @@ def menu_light():
 		return image(x0, y0, w0, h0, 'lumen/white.png', 'lumen_focus', None, None, go('zoom', '%.3f,100' % (100 * sx), center='%.1f,%d' % ((x1 - sx * x0) / (1 - sx), y0)))
 	corner = lambda right, below: image(x + (w - own if right else 0), y + (h - own if below else 0), own, own, 'lumen/list_pill.png', 'lumen_focus', '32', None, go('slide', '%d,0' % (to + (h - own if right else 0) - x - (w - own if right else 0))))
 	return include('L_MenuLight', control('group', vis(when), *[
-		control('group', anim('Conditional', effect('fade', '100', '0', '30', delay=str(LEAVE - 40)), condition=when), between(x + 31, y, w - 62, h, to + 31, h - 62), between(x, y + 31, w, h - 62, to, h),
+		control('group', anim('Conditional', effect('fade', '100', '0', '1', delay=str(LEAVE - 20)), condition=when), between(x + 31, y, w - 62, h, to + 31, h - 62), between(x, y + 31, w, h - 62, to, h),
 		        *[corner(right, below) for right in (False, True) for below in (False, True)]),
-		image(to, y, h, h, 'lumen/disc.png', 'lumen_focus', None, None, anim('Conditional', effect('fade', '0', '100', '30', delay=str(LEAVE - 50)), condition=when))]))
+		# the disc as it flies (flies()): there it is GENERAL_W wide
+		image(*(round(m - n * h / GENERAL_W / 2) for m, n in zip(GATHERS, DISC_BOX[2:])), *(round(n * h / GENERAL_W) for n in DISC_BOX[2:]), 'lumen/settings/general_disc.png', 'lumen_focus', None, None, anim('Conditional', effect('fade', '0', '100', '30', delay=str(LEAVE - 50)), condition=when))]))
 
 
 def gear_menu_vars():

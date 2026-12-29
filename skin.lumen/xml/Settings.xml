@@ -30,6 +30,12 @@
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(2)">SetProperty(lumen.settings.light,profiles,home)</onunload>
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(3)">SetProperty(lumen.settings.light,sysinfo,home)</onunload>
 	<onunload condition="Control.HasFocus(9003) + Container(9003).Position(4)">SetProperty(lumen.settings.light,eventlog,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9003,0,absolute)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9002,0,absolute)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9001,0,absolute)</onunload>
+	<onload condition="Window.Previous(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9003,0,absolute)</onload>
+	<onload condition="Window.Previous(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9002,0,absolute)</onload>
+	<onload condition="Window.Previous(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetFocus(9001,0,absolute)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">Skin.TimerStart(lumen_home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(home)</onload>

@@ -1,7 +1,7 @@
 """The drawings of the settings (Settings.xml, SettingsCategory.xml): one per section, a few flat shapes with one of them lit
 (the light in Lumen's mark). make_textures.py saves each twice under media/lumen/settings/: NAME.png, its poster (220 x 330,
 square: mask_poster.png gives it the corners the user chose), and NAME_art.png, the drawing alone on nothing, for a page's right
-side. The sections' also as NAME_off.png and NAME_lit.png, that drawing with its light off and the lit part alone, which goes over it
+side. The sections' also as NAME_off.png and NAME_lit.png, that drawing with its light off (General's: without it) and the lit part alone, which goes over it
 as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), and as NAME_on.png, the poster with some light behind the drawing. build_pages.py uses them by these names. And moons(), how much of something is in use, as the lit part of a moon
 (SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
 subtitles on.
@@ -18,7 +18,7 @@ import re
 import subprocess
 import tempfile
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 
 import setting_shapes
 
@@ -120,6 +120,10 @@ LIT_BOX = {
  'games': (392, 196, 160, 158), 'addons': (280, 236, 272, 174), 'files': (264, 44, 288, 225), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
  'general': (205, 160, 240, 230), 'appearance': (120, 76, 144, 130), 'home': (227, 153, 192, 186), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
 OUT = '#35322D'  # the lit part with its light off
+# The light that flies between Home's gear and General's drawing (build_pages.py flies()): general_disc.png, this part of that drawing, is its lit part whole
+# and white, and over it go light_1..12.png, in Round a shadow that grows until only a crescent is lit, or light_gear.png, in the others the gear
+DISC_BOX = 200, 155, 240, 240
+SHADES, CRESCENT = 12, .28  # how much of its width stays lit
 SECTIONS = tuple(LIT_AT)
 
 
@@ -183,9 +187,12 @@ def pictures(fade, shape):
 		box, scale = arts[k].getchannel('A').point(lambda a: 255 * (a > 40)).getbbox(), 640 / 200
 		if max(abs(a - b * scale) for a, b in zip(box, (LEFT, TOP - 26, LEFT + SIDE, TOP - 26 + SIDE))) > 1.5:
 			raise ValueError('the drawing %s takes %s, not the square of the others' % (k, [round(v / scale, 1) for v in box]))
-	off = sheet({k: d.replace(L, OUT) for k, d in art.items()}, 640, 640, '0 26 200 200')
+	off = sheet({k: d.replace(L, BG if k == 'general' else OUT) for k, d in art.items()}, 640, 640, '0 26 200 200')
 	lit = sheet({k: re.sub('|'.join((G1, G2, G3, G4)), BG, d) for k, d in art.items()}, 640, 640, '0 26 200 200')
 	at = {k: middle(img) for k, img in lit.items()}
+	x, y, w, h = DISC_BOX
+	disc = Image.new('RGBA', (w, h), '#FFFFFF')
+	disc.putalpha(lit['general'].getchannel('A').crop((x, y, x + w, y + h)))
 	for k in SECTIONS:
 		if shape == 'round' and max(abs(a - b) for a, b in zip(at[k], LIT_AT[k])) > 2:
 			raise ValueError('the lit part of the drawing %s is around %s: write it in LIT_AT' % (k, at[k]))
@@ -197,7 +204,27 @@ def pictures(fade, shape):
 			raise ValueError('the drawing %s is larger than OFF_BOX' % k)
 		off[k], lit[k] = (img.crop((x, y, x + w, y + h)) for img, (x, y, w, h) in ((off[k], OFF_BOX), (lit[k], LIT_BOX[k])))
 	named = {'': posters, '_art': arts, '_off': off, '_lit': lit, '_on': posters_on(art, at)}
-	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(shape), 'mark.png': mark(152)}
+	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(shape), **shades(shape), 'settings/general_disc.png': disc, 'mark.png': mark(152)}
+
+
+def shades(shape):
+	"""light_1..12.png: the shadow over the disc, each covering all of the one before. Round's only: the others are empty."""
+	size, ss = 160, 4  # drawn at 240, as it is seen only on its way
+	out = {}
+	for i in range(1, SHADES + 1):
+		img = Image.new('L', (size * ss, size * ss), 0)
+		if shape == 'round':
+			k = size * ss / DISC_BOX[2]
+			radius, middle_ = 114.4 * k, 120 * k
+			edge = radius + .8 * k  # a little past the disc's, or that would show as a thin light line
+			low = -(1 - 2 * (1 + (CRESCENT - 1) * i / SHADES))  # where the shadow starts in the middle: 1 the bottom, -1 the top
+			xs = [middle_ - edge + 2 * edge * n / 360 for n in range(361)]
+			arc = lambda x, by: middle_ + by * math.sqrt(max(0, edge ** 2 - (x - middle_) ** 2))
+			ImageDraw.Draw(img).polygon([(x, arc(x, low)) for x in xs] + [(x, arc(x, 1)) for x in reversed(xs)], fill=255)
+		dark = Image.new('RGBA', (size, size), '#25242B')
+		dark.putalpha(img.resize((size, size), Image.BOX))
+		out['settings/light_%d.png' % i] = dark
+	return out
 
 
 def faded(img, fade):
