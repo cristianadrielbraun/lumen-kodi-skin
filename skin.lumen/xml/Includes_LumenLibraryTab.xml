@@ -549,6 +549,7 @@
 		</include>
 	</include>
 	<variable name="L_ListDown">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))">1421</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.jump.list.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.jump.list)) + !String.IsEmpty(Container(1170).ListItem.Property(jump))">16$INFO[Container(1170).ListItem.Property(jump)]</value>
 		<value condition="String.StartsWith(Window(Home).Property(lumen.list.query),action=mine&amp;)">1406</value>
 		<value>1170</value>
@@ -748,6 +749,162 @@
 						<visible>Control.IsVisible(1406)</visible>
 						<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1406)">Conditional</animation>
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1406)]">Conditional</animation>
+					</control>
+				</control>
+			</include>
+			<!-- /light -->
+			<control type="grouplist">
+				<left>1100</left>
+				<top>968</top>
+				<width>764</width>
+				<height>64</height>
+				<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
+				<include>L_SwapIn</include>
+				<orientation>horizontal</orientation>
+				<align>right</align>
+				<onup>1170</onup>
+				<ondown>noop</ondown>
+				<onright>noop</onright>
+				<onleft>noop</onleft>
+				<control type="button" id="1421">
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<focusedcolor>lumen_text</focusedcolor>
+						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
+					</include>
+					<!-- /light -->
+					<width min="140">auto</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
+					<textcolor>lumen_text</textcolor>
+					<focusedcolor>lumen_focus_text</focusedcolor>
+					<disabledcolor>lumen_disabled</disabledcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+					<textoffsetx>36</textoffsetx>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+					<label>$INFO[Window(Home).Property(lumen.set.does)]</label>
+					<onclick>$VAR[L_Run]action=set_complete&amp;id=$INFO[Window(Home).Property(lumen.set.id)])</onclick>
+					<onback>1170</onback>
+				</control>
+			</control>
+			<!-- its light -->
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="grouplist">
+					<left>1100</left>
+					<top>968</top>
+					<width>764</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<include>L_SwapIn</include>
+					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
+					<control type="button">
+						<enable>false</enable>
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(1421)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
+						<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+						<visible>Control.IsVisible(1421)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1421)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1421)]">Conditional</animation>
+						<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1421)]">Conditional</animation>
+						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(1421)]]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>1100</left>
+					<top>968</top>
+					<width>764</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<include>L_SwapIn</include>
+					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
+					<control type="button">
+						<enable>false</enable>
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(1421)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
+						<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+						<visible>Control.IsVisible(1421)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1421)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1421)]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>1100</left>
+					<top>968</top>
+					<width>764</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<include>L_SwapIn</include>
+					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
+					<control type="button">
+						<enable>false</enable>
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(1421)]</label>
+						<textcolor>00FFFFFF</textcolor>
+						<focusedcolor>00FFFFFF</focusedcolor>
+						<disabledcolor>00FFFFFF</disabledcolor>
+						<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
+						<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+						<visible>Control.IsVisible(1421)</visible>
+						<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1421)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1421)]">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="![Control.HasFocus(1421)]">Conditional</animation>
+						<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![![Control.HasFocus(1421)]]">Conditional</animation>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>1100</left>
+					<top>968</top>
+					<width>764</width>
+					<height>64</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<include>L_SwapIn</include>
+					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
+					<control type="button">
+						<enable>false</enable>
+						<width min="140">auto</width>
+						<height>64</height>
+						<font>L_MenuFocus</font>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>36</textoffsetx>
+						<label>$INFO[Control.GetLabel(1421)]</label>
+						<textcolor>lumen_focus_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<disabledcolor>lumen_focus_text</disabledcolor>
+						<texturefocus />
+						<texturenofocus />
+						<visible>Control.IsVisible(1421)</visible>
+						<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1421)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1421)]">Conditional</animation>
 					</control>
 				</control>
 			</include>
@@ -3383,47 +3540,27 @@
 							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
 						</control>
 					</control>
-					<control type="image">
-						<left>28</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="FFFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>246</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="D9FFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>464</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="B2FFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>682</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="8CFFFFFF">lumen/slot_poster.png</texture>
-					</control>
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="436" />
+							<param name="by" value="407" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="436" />
+							<param name="by" value="407" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>246</left>
+							<left>275</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.4))</visible>
+						</control>
+						<control type="image">
+							<left>275</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3435,16 +3572,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="291" />
+							<param name="by" value="271" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="291" />
+							<param name="by" value="271" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>173</left>
+							<left>193</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.3))</visible>
+						</control>
+						<control type="image">
+							<left>193</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3456,16 +3601,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="145" />
+							<param name="by" value="136" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="145" />
+							<param name="by" value="136" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>101</left>
+							<left>110</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.2))</visible>
+						</control>
+						<control type="image">
+							<left>110</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3485,6 +3638,14 @@
 							<param name="by" value="0" />
 							<param name="time" value="1" />
 						</include>
+						<control type="image">
+							<left>28</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.1))</visible>
+						</control>
 						<control type="image">
 							<left>28</left>
 							<top>84</top>
@@ -3560,75 +3721,27 @@
 							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
 						</control>
 					</control>
-					<control type="image">
-						<left>28</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="FFFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>253</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="EFFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>479</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="DEFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>704</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="CEFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>930</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="BDFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>1155</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="ADFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>1381</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="9CFFFFFF">lumen/slot_poster.png</texture>
-					</control>
-					<control type="image">
-						<left>1606</left>
-						<top>84</top>
-						<width>206</width>
-						<height>309</height>
-						<texture colordiffuse="8CFFFFFF">lumen/slot_poster.png</texture>
-					</control>
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="902" />
+							<param name="by" value="1001" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="902" />
+							<param name="by" value="1001" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>704</left>
+							<left>605</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.8))</visible>
+						</control>
+						<control type="image">
+							<left>605</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3640,16 +3753,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="774" />
+							<param name="by" value="859" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="774" />
+							<param name="by" value="859" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>607</left>
+							<left>522</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.7))</visible>
+						</control>
+						<control type="image">
+							<left>522</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3661,16 +3782,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="644" />
+							<param name="by" value="715" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="644" />
+							<param name="by" value="715" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>511</left>
+							<left>440</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.6))</visible>
+						</control>
+						<control type="image">
+							<left>440</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3682,16 +3811,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="516" />
+							<param name="by" value="572" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="516" />
+							<param name="by" value="572" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>414</left>
+							<left>358</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.5))</visible>
+						</control>
+						<control type="image">
+							<left>358</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3703,16 +3840,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="386" />
+							<param name="by" value="429" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="386" />
+							<param name="by" value="429" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>318</left>
+							<left>275</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.4))</visible>
+						</control>
+						<control type="image">
+							<left>275</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3724,16 +3869,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="258" />
+							<param name="by" value="286" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="258" />
+							<param name="by" value="286" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>221</left>
+							<left>193</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.3))</visible>
+						</control>
+						<control type="image">
+							<left>193</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3745,16 +3898,24 @@
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="128" />
+							<param name="by" value="143" />
 							<param name="time" value="240" />
 						</include>
 						<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 							<param name="id" value="1502" />
-							<param name="by" value="128" />
+							<param name="by" value="143" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
-							<left>125</left>
+							<left>110</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.2))</visible>
+						</control>
+						<control type="image">
+							<left>110</left>
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
@@ -3774,6 +3935,14 @@
 							<param name="by" value="0" />
 							<param name="time" value="1" />
 						</include>
+						<control type="image">
+							<left>28</left>
+							<top>84</top>
+							<width>206</width>
+							<height>309</height>
+							<texture>lumen/slot_poster.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.over.new.1))</visible>
+						</control>
 						<control type="image">
 							<left>28</left>
 							<top>84</top>
@@ -3812,117 +3981,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>157</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="F6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>285</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="EDFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>414</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="E4FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>542</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="DCFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>671</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D3FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>800</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="CAFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>928</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C1FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1057</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B8FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1186</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="AFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1314</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="A7FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1443</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="9EFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1571</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="95FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>1700</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="1029" />
+								<param name="by" value="1090" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="1029" />
+								<param name="by" value="1090" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>671</left>
+								<left>610</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p14))</visible>
+							</control>
+							<control type="image">
+								<left>610</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -3934,16 +4013,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="949" />
+								<param name="by" value="1005" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="949" />
+								<param name="by" value="1005" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>622</left>
+								<left>566</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p13))</visible>
+							</control>
+							<control type="image">
+								<left>566</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -3955,16 +4042,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="871" />
+								<param name="by" value="922" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="871" />
+								<param name="by" value="922" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>572</left>
+								<left>521</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p12))</visible>
+							</control>
+							<control type="image">
+								<left>521</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -3976,16 +4071,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="791" />
+								<param name="by" value="838" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="791" />
+								<param name="by" value="838" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>523</left>
+								<left>476</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p11))</visible>
+							</control>
+							<control type="image">
+								<left>476</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -3997,16 +4100,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="713" />
+								<param name="by" value="755" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="713" />
+								<param name="by" value="755" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>473</left>
+								<left>431</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p10))</visible>
+							</control>
+							<control type="image">
+								<left>431</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4018,16 +4129,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="633" />
+								<param name="by" value="671" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="633" />
+								<param name="by" value="671" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>424</left>
+								<left>386</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p9))</visible>
+							</control>
+							<control type="image">
+								<left>386</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4039,16 +4158,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="554" />
+								<param name="by" value="586" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="554" />
+								<param name="by" value="586" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>374</left>
+								<left>342</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
+							</control>
+							<control type="image">
+								<left>342</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4060,16 +4187,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="475" />
+								<param name="by" value="503" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="475" />
+								<param name="by" value="503" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>325</left>
+								<left>297</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
+							</control>
+							<control type="image">
+								<left>297</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4081,16 +4216,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="396" />
+								<param name="by" value="419" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="396" />
+								<param name="by" value="419" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>275</left>
+								<left>252</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
+							</control>
+							<control type="image">
+								<left>252</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4102,16 +4245,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="316" />
+								<param name="by" value="335" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="316" />
+								<param name="by" value="335" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>226</left>
+								<left>207</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
+							</control>
+							<control type="image">
+								<left>207</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4123,16 +4274,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="238" />
+								<param name="by" value="252" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="238" />
+								<param name="by" value="252" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>176</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4144,16 +4303,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="158" />
+								<param name="by" value="167" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="158" />
+								<param name="by" value="167" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>127</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4165,16 +4332,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="80" />
+								<param name="by" value="84" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="80" />
+								<param name="by" value="84" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>77</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4194,6 +4369,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -4228,68 +4411,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>151</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="ECFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>275</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>398</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>521</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>645</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="9FFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>768</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="493" />
+								<param name="by" value="471" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="493" />
+								<param name="by" value="471" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>275</left>
+								<left>297</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
+							</control>
+							<control type="image">
+								<left>297</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4301,16 +4443,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="411" />
+								<param name="by" value="393" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="411" />
+								<param name="by" value="393" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>234</left>
+								<left>252</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
+							</control>
+							<control type="image">
+								<left>252</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4322,16 +4472,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="328" />
+								<param name="by" value="314" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="328" />
+								<param name="by" value="314" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>193</left>
+								<left>207</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
+							</control>
+							<control type="image">
+								<left>207</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4343,16 +4501,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="246" />
+								<param name="by" value="236" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="246" />
+								<param name="by" value="236" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>152</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4364,16 +4530,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="165" />
+								<param name="by" value="157" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="165" />
+								<param name="by" value="157" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>110</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4385,16 +4559,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="82" />
+								<param name="by" value="78" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="82" />
+								<param name="by" value="78" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>69</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4414,6 +4596,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -4448,68 +4638,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>151</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="ECFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>275</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>398</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>521</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>645</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="9FFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>768</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="493" />
+								<param name="by" value="471" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="493" />
+								<param name="by" value="471" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>275</left>
+								<left>297</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p7))</visible>
+							</control>
+							<control type="image">
+								<left>297</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4521,16 +4670,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="411" />
+								<param name="by" value="393" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="411" />
+								<param name="by" value="393" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>234</left>
+								<left>252</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
+							</control>
+							<control type="image">
+								<left>252</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4542,16 +4699,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="328" />
+								<param name="by" value="314" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="328" />
+								<param name="by" value="314" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>193</left>
+								<left>207</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
+							</control>
+							<control type="image">
+								<left>207</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4563,16 +4728,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="246" />
+								<param name="by" value="236" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="246" />
+								<param name="by" value="236" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>152</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4584,16 +4757,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="165" />
+								<param name="by" value="157" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="165" />
+								<param name="by" value="157" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>110</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4605,16 +4786,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="82" />
+								<param name="by" value="78" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="82" />
+								<param name="by" value="78" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>69</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4634,6 +4823,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -4668,47 +4865,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>171</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>314</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>457</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>171</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4720,16 +4897,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>123</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4741,16 +4926,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>76</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4770,6 +4963,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -4804,47 +5005,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>171</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>314</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>457</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>171</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4856,16 +5037,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>123</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4877,16 +5066,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>76</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4906,6 +5103,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -4940,47 +5145,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.3.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>171</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>314</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>457</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="286" />
+								<param name="by" value="295" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>171</left>
+								<left>162</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
+							</control>
+							<control type="image">
+								<left>162</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -4992,16 +5177,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="191" />
+								<param name="by" value="196" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>123</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5013,16 +5206,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="95" />
+								<param name="by" value="98" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>76</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5042,6 +5243,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5076,40 +5285,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>165</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>302</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>165</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5121,16 +5317,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>96</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5150,6 +5354,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5184,40 +5396,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>165</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>302</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>165</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5229,16 +5428,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>96</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5258,6 +5465,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5292,40 +5507,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.3.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>165</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>302</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>165</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5337,16 +5539,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>96</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5366,6 +5576,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5400,40 +5618,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.4.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>165</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="C6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>302</left>
-							<top>70</top>
-							<width>112</width>
-							<height>168</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="137" />
+								<param name="by" value="184" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>165</left>
+								<left>118</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
+							</control>
+							<control type="image">
+								<left>118</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5445,16 +5650,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="69" />
+								<param name="by" value="92" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>96</left>
+								<left>73</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
+							</control>
+							<control type="image">
+								<left>73</left>
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
@@ -5474,6 +5687,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>112</width>
+								<height>168</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5508,61 +5729,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>121</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="E8FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>214</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D1FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>307</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="BAFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>400</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="A3FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>493</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>214</left>
+								<left>180</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
+							</control>
+							<control type="image">
+								<left>180</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5574,16 +5761,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>177</left>
+								<left>150</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
+							</control>
+							<control type="image">
+								<left>150</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5595,16 +5790,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>140</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5616,16 +5819,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>102</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5637,16 +5848,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>65</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5666,6 +5885,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5700,61 +5927,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>121</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="E8FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>214</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D1FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>307</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="BAFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>400</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="A3FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>493</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>214</left>
+								<left>180</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
+							</control>
+							<control type="image">
+								<left>180</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5766,16 +5959,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>177</left>
+								<left>150</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
+							</control>
+							<control type="image">
+								<left>150</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5787,16 +5988,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>140</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5808,16 +6017,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>102</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5829,16 +6046,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>65</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5858,6 +6083,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -5892,61 +6125,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.3.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>121</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="E8FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>214</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D1FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>307</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="BAFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>400</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="A3FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>493</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="279" />
+								<param name="by" value="313" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>214</left>
+								<left>180</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p6))</visible>
+							</control>
+							<control type="image">
+								<left>180</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5958,16 +6157,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="223" />
+								<param name="by" value="250" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>177</left>
+								<left>150</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p5))</visible>
+							</control>
+							<control type="image">
+								<left>150</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -5979,16 +6186,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="167" />
+								<param name="by" value="188" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>140</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6000,16 +6215,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="112" />
+								<param name="by" value="125" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>102</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6021,16 +6244,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="56" />
+								<param name="by" value="63" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>65</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6050,6 +6281,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -6084,89 +6323,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.4.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>114</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="F2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>200</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="E5FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>287</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>373</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="CCFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>459</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="BFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>545</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>632</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="A6FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>718</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="99FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>804</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="517" />
+								<param name="by" value="502" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="517" />
+								<param name="by" value="502" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>287</left>
+								<left>302</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p10))</visible>
+							</control>
+							<control type="image">
+								<left>302</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6178,16 +6355,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="460" />
+								<param name="by" value="447" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="460" />
+								<param name="by" value="447" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>258</left>
+								<left>271</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p9))</visible>
+							</control>
+							<control type="image">
+								<left>271</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6199,16 +6384,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="403" />
+								<param name="by" value="391" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="403" />
+								<param name="by" value="391" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>229</left>
+								<left>241</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p8))</visible>
+							</control>
+							<control type="image">
+								<left>241</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6220,16 +6413,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="344" />
+								<param name="by" value="335" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="344" />
+								<param name="by" value="335" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>201</left>
+								<left>210</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p7))</visible>
+							</control>
+							<control type="image">
+								<left>210</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6241,16 +6442,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="287" />
+								<param name="by" value="279" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="287" />
+								<param name="by" value="279" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>172</left>
+								<left>180</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p6))</visible>
+							</control>
+							<control type="image">
+								<left>180</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6262,16 +6471,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="230" />
+								<param name="by" value="223" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="230" />
+								<param name="by" value="223" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>143</left>
+								<left>150</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p5))</visible>
+							</control>
+							<control type="image">
+								<left>150</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6283,16 +6500,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="173" />
+								<param name="by" value="168" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="173" />
+								<param name="by" value="168" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>114</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6304,16 +6529,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="114" />
+								<param name="by" value="111" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="114" />
+								<param name="by" value="111" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>86</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6325,16 +6558,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="57" />
+								<param name="by" value="56" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="57" />
+								<param name="by" value="56" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>57</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6354,6 +6595,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -6409,47 +6658,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.1.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>131</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>235</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>338</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>131</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6461,16 +6690,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>97</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6482,16 +6719,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1511" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>62</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6511,6 +6756,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -6545,47 +6798,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.2.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>131</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>235</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>338</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>131</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6597,16 +6830,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>97</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6618,16 +6859,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1512" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>62</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6647,6 +6896,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -6681,47 +6938,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.3.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>131</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>235</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>338</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>131</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6733,16 +6970,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>97</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6754,16 +6999,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1513" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>62</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6783,6 +7036,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>
@@ -6817,47 +7078,27 @@
 					</include>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.over.4.kind),movies) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),tv) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),unwatched) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),sets)]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="FFFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>131</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="D9FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>235</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="B2FFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
-						<control type="image">
-							<left>338</left>
-							<top>70</top>
-							<width>76</width>
-							<height>114</height>
-							<texture colordiffuse="8CFFFFFF">lumen/slot_poster_small.png</texture>
-						</control>
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="207" />
+								<param name="by" value="219" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>131</left>
+								<left>119</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p4))</visible>
+							</control>
+							<control type="image">
+								<left>119</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6869,16 +7110,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="138" />
+								<param name="by" value="146" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>97</left>
+								<left>89</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
+							</control>
+							<control type="image">
+								<left>89</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6890,16 +7139,24 @@
 						<control type="group">
 							<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="240" />
 							</include>
 							<include content="L_OverOpens" condition="Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1514" />
-								<param name="by" value="69" />
+								<param name="by" value="73" />
 								<param name="time" value="1" />
 							</include>
 							<control type="image">
-								<left>62</left>
+								<left>58</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
+							</control>
+							<control type="image">
+								<left>58</left>
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
@@ -6919,6 +7176,14 @@
 								<param name="by" value="0" />
 								<param name="time" value="1" />
 							</include>
+							<control type="image">
+								<left>28</left>
+								<top>70</top>
+								<width>76</width>
+								<height>114</height>
+								<texture>lumen/slot_poster_small.png</texture>
+								<visible>String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
+							</control>
 							<control type="image">
 								<left>28</left>
 								<top>70</top>

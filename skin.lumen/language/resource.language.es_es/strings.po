@@ -2213,8 +2213,8 @@ msgstr "Espacio"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31254"
-msgid "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu."
-msgstr "Los nuevos episodios de las series que elijas, buscados y descargados sin preguntar. Una serie se activa con Descarga automática, en su página o en el menú de su tarjeta."
+msgid "New episodes of the shows you choose, and missing movies of your collections, downloaded by themselves. Turn a show on with Auto-download on its page or in its card's menu; for movies, open a collection in the Library tab."
+msgstr "Los nuevos episodios de las series que elijas y las películas que faltan en tus colecciones, descargados solos. Una serie se activa con Descarga automática, en su página o en el menú de su tarjeta; para las películas, abre una colección en la pestaña Biblioteca."
 
 #: /xml/Includes_LumenSettings.xml
 #. help
@@ -2225,14 +2225,14 @@ msgstr "Qué hacer cuando el disco se llena. Solo se borran descargas, nunca los
 #: /xml/Includes_LumenSettings.xml
 #. setting
 msgctxt "#31256"
-msgid "Shows"
-msgstr "Series"
+msgid "Shows and movies"
+msgstr "Series y películas"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31257"
-msgid "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them."
-msgstr "Las series que se descargan solas y cómo va cada una. De cada serie, los episodios nuevos o siempre los siguientes que no viste. Kodi tiene que estar abierto: es cuando los busca."
+msgid "What downloads by itself, and how it is doing: shows, with either their new episodes or always the next ones you haven't watched, and the missing movies of your collections that you asked for. Kodi has to be open: that is when it looks for them."
+msgstr "Lo que se descarga solo, y cómo va: series, con sus episodios nuevos o siempre los próximos que no viste, y las películas que faltan en tus colecciones y pediste descargar. Kodi tiene que estar abierto: es cuando las busca."
 
 #: /xml/Includes_LumenSettings.xml
 #. setting
@@ -2243,20 +2243,32 @@ msgstr "Calidad"
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31259"
-msgid "The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken."
-msgstr "La mejor calidad que se toma para una descarga automática. Si un episodio no está en esa calidad, se toma la siguiente hacia abajo."
+msgid "The best quality to take for an automatic download. What is not there in that quality is taken in the next one below."
+msgstr "La mejor calidad que se toma para una descarga automática. Lo que no está en esa calidad se toma en la siguiente hacia abajo."
 
 #: /xml/Includes_LumenSettings.xml
 #. setting
 msgctxt "#31262"
-msgid "Largest file"
-msgstr "Tamaño máximo"
+msgid "Largest episode"
+msgstr "Tamaño máximo por episodio"
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31263"
 msgid "The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
 msgstr "El archivo más grande que se toma por episodio. Los mayores no se toman, tampoco cuando todavía no hay otra cosa: Lumen vuelve a buscar más tarde."
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31280"
+msgid "Largest movie"
+msgstr "Tamaño máximo por película"
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31281"
+msgid "The largest file to take for a movie. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
+msgstr "El archivo más grande que se toma por película. Los mayores no se toman, tampoco cuando todavía no hay otra cosa: Lumen vuelve a buscar más tarde."
 
 #: /xml/Includes_LumenSettings.xml
 #. setting

@@ -2240,7 +2240,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31254"
-msgid "New episodes of the shows you choose, found and downloaded without asking. Turn a show on with Auto-download on its page or in its card's menu."
+msgid "New episodes of the shows you choose, and missing movies of your collections, downloaded by themselves. Turn a show on with Auto-download on its page or in its card's menu; for movies, open a collection in the Library tab."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -2252,13 +2252,13 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. setting
 msgctxt "#31256"
-msgid "Shows"
+msgid "Shows and movies"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31257"
-msgid "The shows that download by themselves, and how each one is doing. Each has either its new episodes, or always the next ones you haven't watched. Kodi has to be open: that is when it looks for them."
+msgid "What downloads by itself, and how it is doing: shows, with either their new episodes or always the next ones you haven't watched, and the missing movies of your collections that you asked for. Kodi has to be open: that is when it looks for them."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
@@ -2270,19 +2270,31 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31259"
-msgid "The best quality to take for an automatic download. When an episode is not there in that quality, the next one below is taken."
+msgid "The best quality to take for an automatic download. What is not there in that quality is taken in the next one below."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. setting
 msgctxt "#31262"
-msgid "Largest file"
+msgid "Largest episode"
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31263"
 msgid "The largest file to take for one episode. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. setting
+msgctxt "#31280"
+msgid "Largest movie"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+#. help
+msgctxt "#31281"
+msgid "The largest file to take for a movie. Larger ones are left out, also when nothing else is there yet: then Lumen looks again later."
 msgstr ""
 
 #: /xml/Includes_LumenSettings.xml

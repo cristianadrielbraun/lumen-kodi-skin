@@ -1630,6 +1630,7 @@
 	</variable>
 	<!-- the full-list page (Custom_1153): what the See all card, the genre or the card menu asked for -->
 	<variable name="L_ListPath">
+		<value condition="String.StartsWith(Window(Home).Property(lumen.list.query),action=mine_set&amp;)">$VAR[L_Call]$INFO[Window(Home).Property(lumen.list.query)]$INFO[Window(Home).Property(lumen.set.rev),&amp;v=]</value>  <!-- v: which movies of a collection are looked for has changed -->
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.list.query))">$VAR[L_Call]$INFO[Window(Home).Property(lumen.list.query)]</value>
 	</variable>
 	<!-- Kodi keeps a list's cards until the next one's are there, so that page would show those of the list before under its title: they are

@@ -1,4 +1,4 @@
-"""One episode for the automatic downloads (follow.py): POV searches for it out of sight, Lumen picks the source and queues the download.
+"""One episode or movie for the automatic downloads (follow.py): POV searches for it out of sight, Lumen picks the source and queues the download.
 
 It runs in a plugin call of its own (action=pov_fetch), as all of POV's code does (povhost.py), and says how it went in follow.DONE:
   added    it is in the download queue
@@ -26,12 +26,13 @@ import xbmcgui
 from lumen import config, downloads, povhost
 
 QUALITY, SIZE = 'lumen_auto_quality', 'lumen_auto_size'  # skin settings: 4K, 1080p or 720p at most; GB an episode at most, 0: any
-QUALITY_USUAL, SIZE_USUAL = '1080p', 4
+MOVIE_SIZE = 'lumen_auto_size_movie'  # the same for a movie
+QUALITY_USUAL, SIZE_USUAL, MOVIE_SIZE_USUAL = '1080p', 4, 15
 TRIES = 6
 PATIENCE = 180  # seconds to wait for a check's turn
-SMALLEST = 30 << 20  # bytes: less is no episode
+SMALLEST = {'episode': 30 << 20, 'movie': 200 << 20}  # bytes: less is none
 POOR = ('SCR', 'CAM', 'TELE')
-POOR_FOR = 2 * 86400  # after an episode has aired, one in SD isn't taken: a better one will come
+POOR_FOR = {'episode': 2 * 86400, 'movie': 120 * 86400}  # after an episode has aired or a movie came out, one in SD isn't taken: a better one will come
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -39,33 +40,36 @@ def log(msg, level=xbmc.LOGINFO):
 
 
 def fetch(params):
-	"""action=pov_fetch&tmdb_id=&season=&episode=&aired="""
+	"""action=pov_fetch&tmdb_id=&season=&episode=&aired=, or media=movie without the two in the middle."""
 	from lumen import follow
-	how, size = 'error', 0
+	how, size, media = 'error', 0, params.get('media') or 'episode'
+	title = {'mediatype': media, 'tmdb_id': params['tmdb_id']}
+	if media == 'episode':
+		title.update(season=int(params['season']), episode=int(params['episode']))
 	try:
-		how, size = _fetch(params['tmdb_id'], int(params['season']), int(params['episode']), params.get('aired') or '')
+		how, size = _fetch(title, params.get('aired') or '')
 	except Exception:
 		from traceback import format_exc
 		log(format_exc(), xbmc.LOGERROR)
 	finally:
 		xbmcgui.Window(10000).setProperty(follow.DONE, json.dumps({
-			'id': downloads.job_id('episode', params['tmdb_id'], params['season'], params['episode']), 'how': how, 'size': size, 'date': params.get('aired') or ''}))
+			'id': downloads.job_id(media, title['tmdb_id'], title.get('season'), title.get('episode')), 'how': how, 'size': size, 'date': params.get('aired') or ''}))
 
 
-def _fetch(tmdb_id, season, episode, aired):
+def _fetch(title, aired):
 	try:
 		pov = povhost.load()
 	except Exception as e:
 		log('POV can\'t be used: %s' % e, xbmc.LOGWARNING)
 		return 'nopov', 0
-	results, meta = povhost.search(pov, mediatype='episode', tmdb_id=tmdb_id, season=season, episode=episode)
+	results, meta = povhost.search(pov, **title)
 	if not results:
 		return 'none', 0
 	from lumen import sourcelist
 	out = ['error', 0]
 
 	def work():
-		out[:] = _choose(results, meta, aired)
+		out[:] = _choose(results, meta, aired, title['mediatype'])
 	sourcelist._no_store_during_checks()
 	worker = threading.Thread(target=work, name=sourcelist.CHECK_THREAD, daemon=True)  # by its name, what it looks at isn't kept in the debrid cloud
 	worker.start()
@@ -73,9 +77,9 @@ def _fetch(tmdb_id, season, episode, aired):
 	return out
 
 
-def limits():
+def limits(media='episode'):
 	best = xbmc.getInfoLabel('Skin.String(%s)' % QUALITY)
-	return best if best in ('4K', '1080p', '720p') else QUALITY_USUAL, config.skin_num(SIZE, SIZE_USUAL)
+	return best if best in ('4K', '1080p', '720p') else QUALITY_USUAL, config.skin_num(MOVIE_SIZE, MOVIE_SIZE_USUAL) if media == 'movie' else config.skin_num(SIZE, SIZE_USUAL)
 
 
 def order(rows, best, biggest, want, fresh):
@@ -110,21 +114,21 @@ def _heard(res, want):
 
 
 def _queue(job):
-	"""Into the download queue, and among what is to become part of your library, when that was chosen for the show."""
-	from lumen import follow, keep
-	root = follow.kept(job['tmdb_id'])
+	"""Into the download queue, and among what is to become part of your library, when that was chosen for the show, or the movie."""
+	from lumen import follow, keep, wanted
+	root = wanted.kept(job['tmdb_id']) if job['media'] == 'movie' else follow.kept(job['tmdb_id'])
 	if root:
-		keep.put([dict(job, id=downloads.job_id('episode', job['tmdb_id'], job['season'], job['episode']))], root, 'new')
+		keep.put([dict(job, id=downloads.job_id(job['media'], job['tmdb_id'], job.get('season'), job.get('episode')))], root, 'new')
 	downloads.queue(job)
 
 
-def _choose(results, meta, aired):
+def _choose(results, meta, aired, media):
 	from lumen import checkgate, sourcelist, space, sublang, tracks
 	sublang.use(meta)
-	best, biggest = limits()
+	best, biggest = limits(media)
 	try:
-		want = tracks.original_language('episode', meta.get('tmdb_id'))
-		fresh = time.time() - time.mktime(time.strptime(aired, '%Y-%m-%d')) < POOR_FOR
+		want = tracks.original_language(media, meta.get('tmdb_id'))
+		fresh = time.time() - time.mktime(time.strptime(aired, '%Y-%m-%d')) < POOR_FOR[media]
 	except (OSError, ValueError):
 		want, fresh = '', False
 	cache = sourcelist._load_cache()
@@ -149,7 +153,7 @@ def _choose(results, meta, aired):
 			if not address.startswith(('http://', 'https://')):
 				continue
 			size, error = povhost._probe(address, headers)
-			if error or size < SMALLEST:
+			if error or size < SMALLEST[media]:
 				log('%s: %s' % (row['item'].get('name'), error or '%d bytes' % size), xbmc.LOGWARNING)
 				continue
 			if biggest and size > biggest * 1.05 * downloads.GB:  # more than its listing said
@@ -166,12 +170,12 @@ def _choose(results, meta, aired):
 	if not spare:
 		return ('limits' if over else 'failed'), 0
 	row, address, headers, size = spare
-	if not space.make_room(size):
+	if not space.make_room(size, media):
 		log('no room for %s' % downloads.gb(size))
 		return 'space', size
 	ext = os.path.splitext(urlparse(address).path)[1].lower()
 	job = dict(povhost._about(meta), url=address, headers=headers, size=size, ext=ext if povhost._video(ext) else '.mkv',
-	           media='episode', season=meta.get('season'), episode=meta.get('episode'))
+	           media=media, **({} if media == 'movie' else {'season': meta.get('season'), 'episode': meta.get('episode')}))
 	_queue(job)
 	sourcelist.store_to_cloud(row['item'])
 	log('downloading %s (%s)' % (row['item'].get('name'), downloads.gb(size)))

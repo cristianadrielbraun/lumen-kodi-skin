@@ -26,6 +26,7 @@ import threading
 import time
 from urllib.parse import parse_qsl, urlencode
 
+import xbmc
 import xbmcgui
 
 from lumen import cards, config, library, net, wrap
@@ -205,6 +206,7 @@ def set_(params):
 	if not saga:
 		return []
 	parts, f = _out(saga), refresh.fetcher()
+	looked_for = _publish_set(saga)
 	metas = f.details_many([('movie', part[0]) for part in parts])
 	f.meta.save()
 	out, look = [], cards.Look()
@@ -217,8 +219,49 @@ def set_(params):
 		card = cards.of(library._item(meta, title) if title else sources._item(meta), look)
 		if title and title.done:
 			card.props.update(watched='1', extra='1')
+		if str(part[0]) in looked_for and not card.props.get('mark'):
+			card.props.update(mark='queued', extra='1')
 		out.append(card)
 	return out
+
+
+def _lacking(saga):
+	"""(the parts that are neither yours nor on their way, the TMDb ids of those that are looked for)."""
+	from lumen import downloads, wanted
+	jobs, yours = downloads.index(), {title.tmdb for title in saga.yours}
+	looked_for = [tmdb for tmdb in wanted.ids(jobs) if any(str(part[0]) == tmdb for part in saga.parts)]
+	return [part for part in _out(saga) if str(part[0]) not in yours and str(part[0]) not in looked_for and
+	        (jobs.get(downloads.job_id('movie', part[0])) or {}).get('status') not in (*downloads.ACTIVE, 'done')], looked_for
+
+
+def _publish_set(saga):
+	"""The button of a collection's page: lumen.set.does, what it says (empty: nothing to do), and lumen.set.of, whose. The ids of those that are looked for."""
+	from lumen import downloads
+	home, (lacking, looked_for) = xbmcgui.Window(10000), _lacking(saga)
+	many, soon = len(lacking), len(looked_for)
+	says = ('' if not downloads.enabled() else (t('Download 1 missing movie') if many == 1 else t('Download %d missing movies') % many) if many else
+	                 (t('Looking for 1 movie') if soon == 1 else t('Looking for %d movies') % soon) if soon else '')
+	if not says and xbmc.getCondVisibility('Window.IsActive(1153) + Control.HasFocus(1421)'):
+		xbmc.executebuiltin('SetFocus(1170)')  # the button goes
+	home.setProperty('lumen.set.does', says)
+	home.setProperty('lumen.set.id', str(saga.id))
+	home.setProperty('lumen.set.of', 'action=mine_set&id=%s' % saga.id)
+	return looked_for
+
+
+def complete(params):
+	"""action=set_complete&id=: download what is missing of a collection; when all of that is looked for already, how it is doing."""
+	from lumen import follow, mine, sources, wanted
+	saga = next((saga for saga in sagas(mine.titles('movie')) if str(saga.id) == params.get('id')), None)
+	if not saga:
+		return
+	lacking, looked_for = _lacking(saga)
+	if lacking:
+		if not wanted.choose(saga.name, [(part[0], part[1], part[2], sources._img(sources.POSTER, part[4])) for part in lacking]):
+			return
+	elif looked_for:
+		follow.shows({})
+	_publish_set(saga)
 
 
 # --- Missing episodes -----------------------------------------------------------------------------------------------

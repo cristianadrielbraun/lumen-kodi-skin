@@ -225,17 +225,22 @@ def list_tools():
 	return [letter_button('L_LetterSmall', E('width', 44), E('height', LETTER_HIGH), E('font', 'L_Small'), E('textcolor', 'E6FFFFFF'), E('texturefocus', 'lumen/card14.png', border='14', colordiffuse='lumen_focus')),
 	        letter_button('L_LetterLarge', E('width', 46), E('height', 46), E('font', 'L_Menu'), E('textcolor', '99FFFFFF'), E('texturefocus', 'lumen/card14.png', border='14', colordiffuse='lumen_focus')),
 	        letter_buttons('L_LettersSmall', 'L_LetterSmall'), letter_buttons('L_LettersLarge', 'L_LetterLarge', LIST_FILTER),
-	        variable('L_ListDown', ('16$INFO[Container(1170).ListItem.Property(jump)]', its + ' + ' + letter_of(1170)), (str(LIST_FILTER), mine), ('1170', None)),
+	        variable('L_ListDown', (str(SET_DOES), '%s + %s' % (SET_OF, HAS % 'lumen.set.does')), ('16$INFO[Container(1170).ListItem.Property(jump)]', its + ' + ' + letter_of(1170)), (str(LIST_FILTER), mine), ('1170', None)),
 	        filter_label('L_ListFilter', [('list', 'true')]),
 	        include('L_ListTools', control('group', E('include', 'L_ListOwn'),
 	                control('grouplist', *box(30, 977, 46 * SLOTS, 46), vis(its), E('include', 'L_SwapIn'), E('orientation', 'horizontal'), E('itemgap', 0), E('onup', 1170), E('ondown', 'noop'),
 	                        E('onleft', 'noop'), E('onright', LIST_FILTER, condition=mine), E('onright', 'noop', condition='!' + mine), letters_of('L_LettersLarge', 1170, 'list', across=1, lines=7, window=11153), id=1600),
 	                control('grouplist', *box(1300, 968, 564, 64), vis(mine), E('orientation', 'horizontal'), E('align', 'right'), E('onup', 1170), E('ondown', 'noop'), E('onright', 'noop'),
 	                        E('onleft', TO_LETTER % (16, 1170), condition=its), E('onleft', 'noop', condition='![%s]' % its),
-	                        pill_button(LIST_FILTER, '$VAR[L_ListFilter]', None, E('onclick', RUN % 'mine_filter&wall=list'), E('onback', 1170)))))]
+	                        pill_button(LIST_FILTER, '$VAR[L_ListFilter]', None, E('onclick', RUN % 'mine_filter&wall=list'), E('onback', 1170))),
+	                control('grouplist', *box(1100, 968, 764, 64), vis('%s + %s' % (SET_OF, HAS % 'lumen.set.does')), E('include', 'L_SwapIn'), E('orientation', 'horizontal'), E('align', 'right'), E('onup', 1170),
+	                        *[E(way, 'noop') for way in ('ondown', 'onright', 'onleft')],
+	                        pill_button(SET_DOES, '$INFO[%s]' % (PROP % 'lumen.set.does'), None, E('onclick', RUN % ('set_complete&id=$INFO[%s]' % (PROP % 'lumen.set.id'))), E('onback', 1170)))))]
 
 
 LIST_FILTER = 1406
+SET_DOES = 1421  # on the full-list page: download what is missing of the collection that shows
+SET_OF = 'String.IsEqual(%s,%s)' % (PROP % 'lumen.set.of', PROP % 'lumen.list.query')
 
 
 def filter_label(name, walls):
@@ -683,21 +688,19 @@ def opened(w):
 
 
 def in_line(w, wide, gap):
-	"""[(how far a poster is from the first one while they lie over each other, and drawn apart)] of as many as fill w. Where the last one lies is where another one goes, so that
-	the places behind them begin or end with it."""
+	"""[(how far a poster is from the first one while they lie over each other, and drawn apart)] of as many as fill w."""
 	many = (w + gap) // (wide + gap)
-	places = [round(k * (w - wide) / (many - 1)) for k in range(many)]
-	last = places[max(1, round(.4 * wide * (many - 1) ** 2 / (w - wide)))]
-	return [(round(k * last / (many - 1)), place) for k, place in enumerate(places)]
+	return [(round(.4 * wide * k), round(k * (w - wide) / (many - 1))) for k in range(many)]
 
 
 def posters(id, line, x, y, wide, high, small, poster):
-	"""The posters of a tile, poster(k) from 0, and a place for each: it is seen where there is none, and where the tile has room while they lie over each other."""
-	name, of = '_small' if small else '', len(line) - 1
-	return [image(x + place, y, wide, high, 'lumen/slot_poster%s.png' % name, '%02XFFFFFF' % round(255 - 115 * k / of)) for k, (_, place) in enumerate(line)] + [
-		opens(id, place - rest, control('image', *box(x + rest, y, wide, high), E('aspectratio', 'scale', scalediffuse='false'),
-		                                E('texture', '$INFO[%s]' % poster(k), background='true', diffuse='lumen/mask_poster%s.png' % name), vis('!String.IsEmpty(%s)' % poster(k))))
-		for k, (rest, place) in reversed(list(enumerate(line)))]
+	"""The posters of a tile, poster(k) from 0. Where there is none lies an empty card, which goes along with the others."""
+	name = '_small' if small else ''
+	return [opens(id, place - rest,
+	              image(x + rest, y, wide, high, 'lumen/slot_poster%s.png' % name, None, None, 'String.IsEmpty(%s)' % poster(k)),
+	              control('image', *box(x + rest, y, wide, high), E('aspectratio', 'scale', scalediffuse='false'),
+	                      E('texture', '$INFO[%s]' % poster(k), background='true', diffuse='lumen/mask_poster%s.png' % name), vis('!String.IsEmpty(%s)' % poster(k))))
+	        for k, (rest, place) in reversed(list(enumerate(line)))]
 
 
 def titled(n, id, w, h):

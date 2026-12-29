@@ -115,13 +115,14 @@ def rounded(w, h, r, fill=(255, 255, 255, 255), scale=1.0, exact=False):
 
 
 def empty_slot(w, h, r, line):
-	"""A place for a poster that isn't there: a faint plate, lighter at the top, with a thin edge."""
-	outer, inner = rounded(w, h, r).getchannel('A'), Image.new('L', (w, h), 0)
+	"""An empty card, where there is no poster: solid, as they lie over each other; lighter at the top, with a thin edge that tells one from the next."""
+	inner = Image.new('L', (w, h), 0)
 	inner.paste(rounded(w - 2 * line, h - 2 * line, max(0, corner(r) - line), exact=True).getchannel('A'), (line, line))
 	plate = Image.new('L', (1, h))
-	plate.putdata([round(28 - 20 * y / (h - 1)) for y in range(h)])
-	img = Image.new('RGBA', (w, h), (255, 255, 255, 0))
-	img.putalpha(ImageChops.multiply(outer, Image.composite(plate.resize((w, h)), Image.new('L', (w, h), 44), inner)))
+	plate.putdata([round(52 - 14 * y / (h - 1)) for y in range(h)])
+	grey = Image.composite(plate.resize((w, h)), Image.new('L', (w, h), 84), inner)
+	img = Image.merge('RGB', (grey, grey, grey.point(lambda v: v + 5))).convert('RGBA')
+	img.putalpha(rounded(w, h, r).getchannel('A'))
 	return img
 
 

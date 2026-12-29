@@ -4,6 +4,8 @@ Each show is turned on by itself (choose(): the Auto-download button of its page
   its new episodes   those that air from then on;
   its next 1, 3, 5   as many of the next ones you haven't watched are kept on the device; watching one brings the next.
 
+Movies you asked for (wanted.py) are looked for here too, in the same way.
+
 The service looks every now and then what is wanted (tick()) and has one episode at a time looked for, in a plugin call of its own, as POV's code
 runs there (fetch.py); how that went comes back in a Home property (DONE). What isn't there yet is looked for again later, less and
 less often (WAITS). An episode that was downloaded once isn't downloaded again: when you delete it, it stays deleted.
@@ -23,7 +25,7 @@ from urllib.parse import urlencode
 import xbmc
 import xbmcgui
 
-from lumen import config, downloads, paths, povhost
+from lumen import config, downloads, paths, povhost, wanted as films
 from lumen.lang import t
 from lumen.store import save
 
@@ -84,9 +86,9 @@ def count():
 
 
 def publish():
-	"""How many shows there are, for the row of Lumen settings > Downloads > Automatic."""
-	home, n = xbmcgui.Window(10000), count()
-	said = '' if not n else t('1 show') if n == 1 else t('%d shows') % n
+	"""How many shows and movies there are, for the row of Lumen settings > Downloads > Automatic."""
+	home, n, m = xbmcgui.Window(10000), count(), len(films.load())
+	said = '  ·  '.join(filter(None, ('' if not n else t('1 show') if n == 1 else t('%d shows') % n, '' if not m else t('1 movie') if m == 1 else t('%d movies') % m)))
 	if home.getProperty('lumen.follow.count') != said:
 		home.setProperty('lumen.follow.count', said)
 
@@ -188,10 +190,14 @@ def tick(now, playing):
 		xbmcgui.Window(10000).clearProperty(NOW)
 	if _now['thread'] and _now['thread'].is_alive():
 		return
-	try:
-		stamp = os.stat(FILE).st_mtime_ns
-	except OSError:
-		return  # no show was ever turned on
+	stamp = []
+	for path in (FILE, films.FILE):
+		try:
+			stamp.append(os.stat(path).st_mtime_ns)
+		except OSError:
+			stamp.append(None)
+	if stamp == [None, None]:
+		return  # no show was ever turned on, and no movie asked for
 	if time.monotonic() < config.calm or hindered(playing) or ahead.finding():
 		return
 	seen = stamp, refresh.downloads_signature(), show.watched_count()
@@ -209,22 +215,38 @@ def _look(now):
 		return log('nothing looked for: %r' % e, xbmc.LOGWARNING)
 	if not found:
 		return
-	tmdb_id, season, episode = _split(found[0])
+	if found[0].startswith('movie:'):
+		what = {'media': 'movie', 'tmdb_id': found[0].partition(':')[2]}
+	else:
+		what = dict(zip(('tmdb_id', 'season', 'episode'), _split(found[0])))
 	_now.update(id=found[0], since=now)
 	home = xbmcgui.Window(10000)
 	home.clearProperty(DONE)
 	home.setProperty(NOW, found[0])
 	log('looking for %s' % found[0])
-	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?%s)' % urlencode(
-		{'action': 'pov_fetch', 'tmdb_id': tmdb_id, 'season': season, 'episode': episode, 'aired': found[1]}))
+	xbmc.executebuiltin('RunPlugin(plugin://plugin.video.lumen/?%s)' % urlencode(dict(what, action='pov_fetch', aired=found[1])))
 
 
 def _first(now):
 	from lumen import library, show, space
 	jobs, shows = downloads.index(), _load()
-	if not shows or sum(j['status'] in downloads.ACTIVE for j in jobs.values()) >= WAITING_MOST:
+	if not shows and not films.load() or sum(j['status'] in downloads.ACTIVE for j in jobs.values()) >= WAITING_MOST:
 		return None
 	own, best, problem = library.have(), None, None
+
+	def look(key, date, tried, media):
+		nonlocal best
+		if tried.get('next', 0) > now:
+			_now['due'] = min(_now['due'], tried['next'])
+			return
+		if tried.get('how') == 'space':
+			need = space.lacking(tried.get('size') or 0, media, jobs)
+			if need and space._size(space.spare(jobs)) < need:
+				return  # looking for it would be for nothing
+		if best is None or tried.get('n', 0) < best[2]:
+			best = key, date, tried.get('n', 0)
+	for key, date, tried in films.first(jobs, own):  # asked for one by one: they come first
+		look(key, date, tried, 'movie')
 	for tmdb_id, one in shows.items():
 		try:
 			some = wanted(tmdb_id, one, show.show_data(paths.PROFILE, tmdb_id), jobs, own)
@@ -233,16 +255,7 @@ def _first(now):
 			continue
 		tries = one.get('tries') or {}
 		for key, date in some:
-			tried = tries.get(key) or {}
-			if tried.get('next', 0) > now:
-				_now['due'] = min(_now['due'], tried['next'])
-				continue
-			if tried.get('how') == 'space':
-				need = space.lacking(tried.get('size') or 0, jobs=jobs)
-				if need and space._size(space.spare(jobs)) < need:
-					continue  # looking for it would be for nothing
-			if best is None or tried.get('n', 0) < best[2]:
-				best = key, date, tried.get('n', 0)
+			look(key, date, tries.get(key) or {}, 'episode')
 	if problem and not best:
 		raise problem
 	return best
@@ -268,6 +281,8 @@ def _hear(now):
 
 
 def _noted(key, how, now, date='', size=0):
+	if key.startswith('movie:'):
+		return films.noted(key.partition(':')[2], how, now, _waits(date), size)
 	tmdb_id = _split(key)[0]
 
 	def change(one):
@@ -352,7 +367,7 @@ def _asked(tmdb_id, title, mode):
 	"""Whether a show that is turned on has its episodes converted too: (go on, the folder or None). Not asked without a folder for shows."""
 	from lumen import keep
 	name = '%s  ·  %s' % (title, mode_name(mode))
-	while keep.shows_folder():
+	while keep.has_folder('tv'):
 		answer = xbmcgui.Dialog().yesnocustom(t('Auto-download'), '%s[CR]%s' % (name, t('Only download the episodes, or also make them a permanent part of your local library?')),
 		                                      customlabel='', nolabel=t('Download'), yeslabel=t('Download and convert to local library'))
 		if answer not in (0, 1):
@@ -453,15 +468,15 @@ def choose(params):
 
 
 def shows(params):
-	"""action=follow_list: the shows that download by themselves, and how each is doing."""
+	"""action=follow_list: the shows that download by themselves and the movies that are looked for, and how each is doing."""
 	from lumen import library
 	from lumen.identify import _Busy, _row
 	dialog, again = xbmcgui.Dialog(), False
 	while True:
-		some = _load()
-		if not some:
+		some, movies = _load(), films.load()
+		if not some and not movies:
 			if not again:  # not after the last one was turned off
-				dialog.ok(t('Auto-download'), t('No show yet.[CR]Open a show and choose Auto-download, or press OK for long on its card.'))
+				dialog.ok(t('Auto-download'), t('Nothing yet.[CR]Open a show and choose Auto-download, or a collection of your library and choose to download what is missing.'))
 			return
 		with _Busy():
 			jobs, own, rows = downloads.index(), library.have(), []
@@ -472,10 +487,16 @@ def shows(params):
 					log('%s: %r' % (tmdb_id, e), xbmc.LOGWARNING)
 					state = t('Could not reach TMDb')
 				title = _name(tmdb_id, one)
-				rows.append((library.alphabetical(title), tmdb_id, _row(title, '  ·  '.join((mode_name(one['mode']), state, *([t('to local library')] if one.get('keep') else []))), 'DefaultTVShows.png')))
+				rows.append((library.alphabetical(title), ('tv', tmdb_id), _row(title, '  ·  '.join((mode_name(one['mode']), state, *([t('to local library')] if one.get('keep') else []))), 'DefaultTVShows.png')))
+			rows += [(library.alphabetical(one['title']), ('movie', tmdb_id), _row(one['title'] + ('  (%s)' % one['year'] if one.get('year') else ''), '  ·  '.join(
+				(films.line(tmdb_id, one, jobs), *([t('to local library')] if one.get('keep') else []))), 'DefaultMovies.png')) for tmdb_id, one in movies.items()]
 		rows.sort(key=lambda row: row[0])
 		picked = dialog.select(t('Auto-download'), [row[2] for row in rows], useDetails=True)
 		if picked < 0:
 			return
 		again = True
-		choose({'tmdb_id': rows[picked][1]})
+		media, tmdb_id = rows[picked][1]
+		if media == 'movie':
+			films.menu(tmdb_id)
+		else:
+			choose({'tmdb_id': tmdb_id})

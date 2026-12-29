@@ -240,17 +240,19 @@ def ask(jobs, later='', name=''):
 	return bool(root)
 
 
-def always(tmdb_id, title, name):
-	"""The episodes of a show that Lumen downloads by itself (follow.py) are to be kept: ask where. {path, finder, deep}, for put(), or None."""
-	one = {'media': 'episode', 'tmdb_id': str(tmdb_id), 'title': title, 'season': 1, 'episode': 1}  # as any of them would be
+def always(tmdb_id, title, name, media='episode', year=None):
+	"""What Lumen downloads by itself, a show's episodes (follow.py) or movies (wanted.py), is to be kept: ask where. {path, finder, deep}, for put(), or None."""
+	one = {'media': media, 'tmdb_id': str(tmdb_id), 'title': title, 'year': year}  # as any of them would be
+	if media == 'episode':
+		one.update(season=1, episode=1)
 	root = _ask([dict(one, dest=downloads.destination(one, '.mkv'))], 'always', name)[1]
 	return root and root._asdict()
 
 
-def shows_folder():
-	"""Whether Kodi's library has a folder for shows, as far as can be told."""
+def has_folder(media):
+	"""Whether Kodi's library has a folder for movies, or for shows, as far as can be told."""
 	try:
-		return bool(roots('tv'))
+		return bool(roots(media))
 	except (LookupError, sqlite3.Error, OSError):
 		return False
 

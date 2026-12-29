@@ -42,7 +42,7 @@ def page(asked):
 	if action in FULL and 'v' not in params and 'row' not in params:
 		xbmcgui.Window(10000).setProperty('lumen.jump.list.of', asked if action in ('library', 'mine') else '')  # whose the letters are (browse.py)
 	if action in FULL and made.cards:
-		made.cards[0].props['owner'] = asked  # the full-list page hides the last list's cards until these are there (the skin's L_ListOther)
+		made.cards[0].props['owner'] = asked.partition('&v=')[0] if action == 'mine_set' else asked  # the full-list page hides the last list's cards until these are there (the skin's L_ListOther)
 	if action == 'movie_more':
 		# the row's call is done, even empty or failed: the skin stops keeping its place. Only once Kodi has the cards, or
 		# the row would close for a moment

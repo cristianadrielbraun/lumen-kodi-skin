@@ -1959,6 +1959,13 @@
 					<label2>$VAR[LumenSetting884]</label2>
 					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
 				</control>
+				<control type="button" id="888">
+					<label>$LOCALIZE[31280]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_auto_size_movie,$VAR[LumenNext888])</onclick>
+					<label2>$VAR[LumenSetting888]</label2>
+					<enable>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</enable>
+				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="760" />
@@ -2335,6 +2342,22 @@
 		<value condition="String.IsEqual(Skin.String(lumen_auto_size),1)">2</value>
 		<value condition="String.IsEqual(Skin.String(lumen_auto_size),2)">4</value>
 	</variable>
+	<variable name="LumenSetting888">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_size_movie),15) | String.IsEmpty(Skin.String(lumen_auto_size_movie))]">15 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),25)">25 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),40)">40 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),0)">$LOCALIZE[31762]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),4)">4 GB</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),8)">8 GB</value>
+	</variable>
+	<variable name="LumenNext888">
+		<value condition="[String.IsEqual(Skin.String(lumen_auto_size_movie),15) | String.IsEmpty(Skin.String(lumen_auto_size_movie))]">25</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),25)">40</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),40)">0</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),0)">4</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),4)">8</value>
+		<value condition="String.IsEqual(Skin.String(lumen_auto_size_movie),8)">15</value>
+	</variable>
 	<variable name="LumenSetting873">
 		<value condition="[String.IsEqual(Skin.String(lumen_dl_autodelete),0) | String.IsEmpty(Skin.String(lumen_dl_autodelete))]">$LOCALIZE[31772]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_dl_autodelete),space)">$LOCALIZE[31266]</value>
@@ -2454,6 +2477,7 @@
 		<value condition="Control.HasFocus(882)">$LOCALIZE[31257]</value>
 		<value condition="Control.HasFocus(883)">$LOCALIZE[31259]</value>
 		<value condition="Control.HasFocus(884)">$LOCALIZE[31263]</value>
+		<value condition="Control.HasFocus(888)">$LOCALIZE[31281]</value>
 		<value condition="Control.HasFocus(885)">$LOCALIZE[31265]</value>
 		<value condition="Control.HasFocus(873)">$LOCALIZE[31771]</value>
 		<value condition="Control.HasFocus(844)">$LOCALIZE[31957]</value>
