@@ -687,10 +687,15 @@ def opened(w):
 	return [5 - k * (pitch - STACK) for k in range(3)]
 
 
+CARDS = 20  # at most on a tile (overview.py: POSTERS)
+
+
 def in_line(w, wide, gap):
-	"""[(how far a poster is from the first one while they lie over each other, and drawn apart)] of as many as fill w."""
+	"""[(how far a card is from the first one while they lie over each other, and drawn apart)]. Both go from side to side of w: there is room for fewer of them apart, and
+	the others go behind the last of those."""
 	many = (w + gap) // (wide + gap)
-	return [(round(.4 * wide * k), round(k * (w - wide) / (many - 1))) for k in range(many)]
+	cards = min(CARDS, round((w - wide) / (.4 * wide)) + 1)
+	return [(round(k * (w - wide) / (cards - 1)), round(min(k, many - 1) * (w - wide) / (many - 1))) for k in range(cards)]
 
 
 def posters(id, line, x, y, wide, high, small, poster):

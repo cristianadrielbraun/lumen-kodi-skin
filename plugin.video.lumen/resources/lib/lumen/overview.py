@@ -8,8 +8,8 @@ them. publish() says which those are:
   lumen.over.<n>.name, .big, .line    its name, its number, and what it says under that
   lumen.over.<n>.warn      that line is in amber
   lumen.over.<n>.step      a bar this full (the picture's name: downloads._step)
-  lumen.over.<n>.p1 to p9  posters, the last one that came first: more than most tiles have room for; three for the downloads
-  lumen.over.new.<n>       the posters of what came last, 1 to 8
+  lumen.over.<n>.p1 to p20 posters, the last one that came first: as many as lie over each other on the widest tile; three for the downloads
+  lumen.over.new.<n>       the posters of what came last, 1 to 20
   lumen.over.new.big, .line    how many came lately, and since when
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
                            (action=mine_continue), so that it opens as any card does
@@ -28,7 +28,7 @@ from lumen.lang import t
 SLOTS = 8  # tiles the skin has room for, below the first two
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
-POSTERS, LOADED = 9, 3  # on a tile, and on the downloads'
+POSTERS, LOADED = 20, 3  # on a tile (tools/build_library_tab.py: CARDS), and on the downloads'
 LATELY = (7, 30, 90)  # days: what came in the first of these that has something is counted
 WAIT = 2.5  # seconds for a section to have its titles
 _said = {'sig': None}
@@ -152,8 +152,8 @@ def publish(sig, movies, shows, force=False):
 		tile = some[n] if n < len(some) else {}
 		for what in ('kind', 'name', 'big', 'line', 'warn', *('p%d' % k for k in range(1, POSTERS + 1))):
 			mine._set('lumen.over.%d.%s' % (n + 1, what), str(tile.get(what) or ''))
-	came = [item['art'].get('poster') or '' for item in mine.shown(sorted(movies + shows, key=lambda title: title.added, reverse=True)[:8])]
-	for n in range(8):
+	came = [item['art'].get('poster') or '' for item in mine.shown(sorted(movies + shows, key=lambda title: title.added, reverse=True)[:POSTERS])]
+	for n in range(POSTERS):
 		mine._set('lumen.over.new.%d' % (n + 1), came[n] if n < len(came) else '')
 	for what, said in zip(('big', 'line'), _lately(movies + shows)):
 		mine._set('lumen.over.new.' + what, said)

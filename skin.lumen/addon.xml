@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.57.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.57.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.42.0"/>
+		<import addon="plugin.video.lumen" version="0.42.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.57.0: A collection's page in the Library tab has a button that downloads the movies you are missing, and says how many are being looked for; those have a clock on their card. Lumen settings &gt; Downloads &gt; Automatic lists shows and movies, and has a limit for the size of a movie. In the overview the empty cards now lie over each other with the posters, and open up with them when you get to a tile.</news>
+		<news>0.57.1: The tiles in the Library tab's overview are full from side to side: your posters lie over each other all the way, with empty cards after them only if you have fewer titles. When you get to a tile the first ones open up and the others go behind the last.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
