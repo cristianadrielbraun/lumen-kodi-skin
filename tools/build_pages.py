@@ -511,8 +511,8 @@ LEAVE = 140
 DEALT = 600  # how long the posters are drawn one by one, before the list takes over
 DEAL = 150  # from how far below
 GONE = 420  # how long Home draws the first page
-FLIES, SETTLES = 460, 170  # how long the light flies, and how long the disc takes to go from over the drawing's own light
-LIFTS = 50  # going back it waits for this
+FLIES, SETTLES = 380, 140  # how long the light flies, and how long the disc takes to go from over the drawing's own light
+LIFTS = 30  # going back it waits for this
 FROM_HOME = 'Window.Previous(home) + ' + OPENING  # Home fills OPENS only on its way to the settings
 FROM_SETTINGS = '[Window.Previous(settings) | %s' % FROM_SECTION[1:]
 MENU_CHOSE = 'String.IsEqual(Window(Home).Property(%s),menu)' % LIGHT_AT  # from the gear menu: its light is on the way
@@ -528,12 +528,13 @@ HUB_AT = [(key, 'Control.HasFocus(%d) + Container(%d).Position(%d)' % (9001 + n,
 OUT = dict(tween='cubic', easing='out')
 
 
-def flies(where, wait, ways, white, *ends):
+def flies(where, wait, ways, white, *ends, bend=0):
 	"""The light between Home's gear or its menu and a section's drawing: General's own lit part, turning half way round, clockwise. It is drawn where that is, and only comes
 	from elsewhere or goes there. ways: [(when, from x, y, how wide it is there, to x, y, how wide)]; white: when it is as white as the menu's light and the gear,
-	(from 100 to 0 or from 0 to 100, how long, after how long); ends: more effects of the whole. In Round a shadow
+	(from 100 to 0 or from 0 to 100, how long, after how long); ends: more effects of the whole; bend: how far the way
+	is from a straight line in its middle, as a part of its width and height: sideways first, then up. In Round a shadow
 	comes over it until only a crescent is lit, or its turning couldn't be seen. Kodi can't move an edge, so that is a stack of pictures, each with more shadow:
-	they come one by one, the next over the last, and go in the opposite order. The user chose all of this, with these numbers, on 2026-12-29."""
+	they come one by one, the next over the last, and go in the opposite order. The user chose all of this on 2026-12-29."""
 	x, y = GENERAL_AT
 	how, late = dict(tween='sine', easing='inout'), {'delay': str(wait)} if wait else {}
 	at, center = (ART[0] + DISC_BOX[0], ART[1] + DISC_BOX[1], *DISC_BOX[2:]), '%d,%.1f' % (x, y)
@@ -545,7 +546,11 @@ def flies(where, wait, ways, white, *ends):
 	for i in range(SHADES):
 		(t0, t1), (t2, t3) = ([round(time * when(k / SHADES)) for k in (i, i + 1)] for time in (comes, goes))
 		shadows.append(picture('light_%d' % (i + 1), None, fades((0, 100, t1 - t0, wait + t0), (100, 0, t3 - t2, wait + FLIES - t3))))
-	return control('group', *[from_there(when, effect('slide', '%g,%g' % (x0 - x, y0 - y), '%g,%g' % (x1 - x, y1 - y), str(FLIES), **how, **late)) for when, x0, y0, _, x1, y1, _ in ways],
+	def bends(dx, dy):
+		"""Out and back while it goes: with these eases the sum is a parabola, still at rest at both ends."""
+		half, by = FLIES // 2, (bend * dx, -bend * dy)
+		return [effect('slide', '0,0', '%g,%g' % (sign * by[0], sign * by[1]), str(half), delay=str(delay), **how) for sign, delay in ((1, wait), (-1, wait + half))] if bend else []
+	return control('group', *[from_there(when, effect('slide', '%g,%g' % (x0 - x, y0 - y), '%g,%g' % (x1 - x, y1 - y), str(FLIES), **how, **late), *bends(x1 - x0, y1 - y0)) for when, x0, y0, _, x1, y1, _ in ways],
 		control('group', *[from_there(when, effect('zoom', '%.2f' % (100 * w0 / GENERAL_W), '%.2f' % (100 * w1 / GENERAL_W), str(FLIES), center=center, **how, **late)) for when, _, _, w0, _, _, w1 in ways],
 			from_there(where, effect('rotate', '180', '0', str(FLIES), center=center, **how, **late), *ends),
 			picture('general_disc', CREAM), picture('general_disc', 'lumen_focus', fades(white)), *shadows))
@@ -615,7 +620,7 @@ def sunk():
 	ways = [('%s + %s' % (FROM_HUB, had(key)), *(GENERAL_AT if key == 'general' else (ART[0] + LIT_AT[key][0], ART[1] + LIT_AT[key][1])), size(key), *GEAR_AT, 64) for key, _ in HUB_AT]
 	back = control('group', vis('Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), from_there('%s + !%s' % (FROM_HUB, had('general')), effect('fade', '0', '100', '30')),
 		flies(FROM_HUB, LIFTS, ways, (0, 100, round(.35 * FLIES), LIFTS + round(.65 * FLIES)),
-		      effect('fade', '100', '0', '60', delay=str(LIFTS + FLIES - 30))))
+		      effect('fade', '100', '0', '60', delay=str(LIFTS + FLIES - 30)), bend=.2))  # below the clock
 	return [include('L_SunkUnder', visiting(FROM_SECTION, control('group', fades_(FROM_SECTION), black(*whole)), time=300),
 	                visiting(FROM_HUB, control('group', fades_(FROM_HUB), *lights, control('group', vis('String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), black(*whole))), time=300)),
 	        include('L_Sunk', visiting(FROM_HUB, label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, sinks(100)), *rows_, *looks, time=GONE),
