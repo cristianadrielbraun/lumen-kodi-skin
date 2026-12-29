@@ -85,6 +85,7 @@
 		<onstart>SetProperty(lumen.movie.versions,$ESCINFO[Window(Home).Property(lumen.next.versions)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.instead,$ESCINFO[Window(Home).Property(lumen.next.instead)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.extras,$ESCINFO[Window(Home).Property(lumen.next.extras)],home)</onstart>
+		<onstart>SetProperty(lumen.movie.trailer,$ESCINFO[Window(Home).Property(lumen.next.trailer)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.more_similar,$ESCINFO[Window(Home).Property(lumen.next.more_similar)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.more_director,$ESCINFO[Window(Home).Property(lumen.next.more_director)],home)</onstart>
 		<onstart>SetProperty(lumen.movie.more_genre,$ESCINFO[Window(Home).Property(lumen.next.more_genre)],home)</onstart>

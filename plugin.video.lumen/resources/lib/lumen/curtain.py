@@ -67,12 +67,14 @@ def of(meta, step='search'):
 
 def of_page(media, name=''):
 	"""For a file of yours that was chosen in a list (files.py): as Play raises it on the page the list was opened from, or on a card's menu.
-	name: what it is called, if it isn't the title itself."""
+	media: movie, episode, or tv (a show's own page). name: what it is called, if it isn't the title itself."""
 	home, seen = _home(), xbmc.getCondVisibility
 	of = lambda what: home.getProperty('lumen.' + what)
 	if media == 'movie':
 		return begin('file', art=of('movie.fanart'), logo=of('movie.logo'), title=of('movie.title'), translated=of('movie.translated'), name=name,
 		             at='movie' if seen('Window.IsVisible(1154)') else 'card')
+	if media == 'tv':
+		return begin('file', art=of('show.fanart'), logo=of('show.logo'), title=of('show.title'), translated=of('show.translated'), name=name, at='show')
 	page = seen('Window.IsVisible(1155)')
 	whose = begin('file', art=page and of('ep.still') or of('show.fanart'), logo=of('show.logo'), title=of('show.title'), code=of('ep.code'),
 	              name=name or of('ep.title'), at='ep' if page else 'card')

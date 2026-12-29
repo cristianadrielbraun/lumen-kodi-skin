@@ -48,7 +48,7 @@ def card(params):
 
 def _records(params):
 	"""Fetch what isn't kept yet; the addresses of the pictures the page shows."""
-	from lumen import movie, person, show
+	from lumen import movie, person, show, trailers
 	from lumen.sources import IMG
 	tmdb_id, media, season = params.get('tmdb_id'), params.get('media'), params.get('season')
 	if params.get('person'):
@@ -61,12 +61,14 @@ def _records(params):
 		return [] if hidden else [movie.still(data)]
 	if media == 'movie':
 		movie.details(PROFILE, tmdb_id)
+		trailers.warm(PROFILE, 'movie', tmdb_id)
 	else:
 		data = show.show_data(PROFILE, tmdb_id, show.OLD)
 		if not season:
 			season = (show.next_up(PROFILE, tmdb_id, data) or {}).get('season')
 		if season is not None:
 			show.season_data(PROFILE, tmdb_id, season, show.OLD)
+		trailers.warm(PROFILE, 'tv', tmdb_id)
 	return [params.get('fanart'), params.get('logo')]
 
 

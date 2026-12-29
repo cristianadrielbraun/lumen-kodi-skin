@@ -32,6 +32,23 @@
 			<control type="button">
 				<enable>false</enable>
 				<width>auto</width>
+				<label>$LOCALIZE[20410]</label>
+				<font>L_MenuFocus</font>
+				<aligny>center</aligny>
+				<height>82</height>
+				<textoffsetx>49</textoffsetx>
+				<textcolor>00FFFFFF</textcolor>
+				<focusedcolor>00FFFFFF</focusedcolor>
+				<disabledcolor>00FFFFFF</disabledcolor>
+				<texturefocus border="41">lumen/run_pill.gif</texturefocus>
+				<texturenofocus border="41">lumen/run_pill.gif</texturenofocus>
+				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+				<animation effect="fade" start="0" end="0" time="1" condition="!String.IsEqual(Window(Home).Property(lumen.working.at),1163)">Conditional</animation>
+				<animation effect="fade" start="100" end="99" time="1000" loop="true" condition="String.IsEqual(Window(Home).Property(lumen.working.at),1163)">Conditional</animation>
+			</control>
+			<control type="button">
+				<enable>false</enable>
+				<width>auto</width>
 				<label>$INFO[Window(Home).Property(lumen.show.dl_label)]</label>
 				<font>L_MenuFocus</font>
 				<aligny>center</aligny>
@@ -136,6 +153,23 @@
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
 				<animation effect="fade" start="0" end="0" time="1" condition="!String.IsEqual(Window(Home).Property(lumen.working.at),1184)">Conditional</animation>
 				<animation effect="fade" start="100" end="99" time="1000" loop="true" condition="String.IsEqual(Window(Home).Property(lumen.working.at),1184)">Conditional</animation>
+			</control>
+			<control type="button">
+				<enable>false</enable>
+				<width>auto</width>
+				<label>$LOCALIZE[20410]</label>
+				<font>L_MenuFocus</font>
+				<aligny>center</aligny>
+				<height>82</height>
+				<textoffsetx>49</textoffsetx>
+				<textcolor>00FFFFFF</textcolor>
+				<focusedcolor>00FFFFFF</focusedcolor>
+				<disabledcolor>00FFFFFF</disabledcolor>
+				<texturefocus border="41">lumen/run_pill.gif</texturefocus>
+				<texturenofocus border="41">lumen/run_pill.gif</texturenofocus>
+				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+				<animation effect="fade" start="0" end="0" time="1" condition="!String.IsEqual(Window(Home).Property(lumen.working.at),1177)">Conditional</animation>
+				<animation effect="fade" start="100" end="99" time="1000" loop="true" condition="String.IsEqual(Window(Home).Property(lumen.working.at),1177)">Conditional</animation>
 			</control>
 			<control type="button">
 				<enable>false</enable>

@@ -313,8 +313,8 @@ def seasons(profile, tmdb_id):
 	"""The show page's seasons, and the episode its Play offers when POV plays it (season, episode), else None. Also sets
 	lumen.show.next_label / next_path / next_own (Play), seasons, have, air_head / air_text, inlist, auto, season (the one selected) and season_btn
 	on the Home window; the scores as soon as they are in."""
-	from lumen import browse, follow, library, mylist, scores
-	arriving = scores.start(profile, 'tv', tmdb_id)
+	from lumen import browse, follow, library, mylist, scores, trailers
+	arriving, trailer = scores.start(profile, 'tv', tmdb_id), trailers.start(profile, 'tv', tmdb_id)
 	coming = _continue_entry(profile, tmdb_id) or _row_entry(profile, tmdb_id)  # an old record will do if it has the season of the episode to continue with
 	data = show_data(profile, tmdb_id, lambda data, at: OLD if not coming or any(
 		s.get('season_number') == coming.get('season') for s in data.get('seasons') or []) else 0)
@@ -354,6 +354,7 @@ def seasons(profile, tmdb_id):
 		values['eps_id'] = str(tmdb_id)
 	publish('lumen.show', values, ('lumen.show.id', tmdb_id))
 	scores.wait(arriving)
+	trailers.wait(trailer)
 	return items, (up['season'], up['episode']) if up and up['pov'] else None
 
 

@@ -187,6 +187,28 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<include content="L_PlayPath"><param name="when" value="!String.IsEmpty(Window(Home).Property(lumen.show.next_path)) + String.IsEmpty(Window(Home).Property(lumen.show.next_own))" /><param name="path" value="Window(Home).Property(lumen.show.next_path)" /></include>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
+				<!-- its trailer (plugin.video.lumen lumen/trailers.py) -->
+				<control type="button" id="1163">
+					<include content="L_Tap"><param name="id" value="1163" /></include>
+					<include content="L_Works"><param name="id" value="1163" /></include>
+					<include content="L_Tapped"><param name="id" value="1163" /></include>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
+					<include content="L_NavBack"><param name="sink" value="1169" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$LOCALIZE[20410]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+					<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=trailer&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+				</control>
 				<control type="button" id="1161">
 					<include content="L_Tap"><param name="id" value="1161" /></include>
 					<include content="L_Works"><param name="id" value="1161" /></include>

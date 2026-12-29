@@ -75,8 +75,8 @@ def _crew_items(crew, groups, owner, limit=3):
 def cast(profile, tmdb_id):
 	"""Cast & crew ribbon (directors, writers, then cast); also sets lumen.movie.tagline / director / writer / cert / watched /
 	inlist and the download's state on the Home window; the scores as soon as they are in, and what is in your file (files.py)."""
-	from lumen import downloads, files, library, mylist, scores
-	arriving = scores.start(profile, 'movie', tmdb_id)
+	from lumen import downloads, files, library, mylist, scores, trailers
+	arriving, trailer = scores.start(profile, 'movie', tmdb_id), trailers.start(profile, 'movie', tmdb_id)
 	data = details(profile, tmdb_id)
 	credits = data.get('credits') or {}
 	crew = credits.get('crew') or []
@@ -89,6 +89,7 @@ def cast(profile, tmdb_id):
 	publish('lumen.movie', values, ('lumen.movie.id', tmdb_id))
 	reading = files.follow('movie', tmdb_id, some=yours)
 	scores.wait(arriving)
+	trailers.wait(trailer)
 	files.wait(reading)
 	owner = {'tmdb_id': tmdb_id}
 	items = _crew_items(crew, (('Director', ('Director',)), ('Writer', ('Screenplay', 'Writer', 'Story', 'Novel'))), owner)

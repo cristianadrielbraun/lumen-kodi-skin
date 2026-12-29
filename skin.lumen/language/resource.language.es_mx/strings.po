@@ -2403,3 +2403,14 @@ msgstr "A continuación"
 msgctxt "#31298"
 msgid "Edit"
 msgstr "Editar"
+
+#: /xml/SkinSettings.xml
+#. A setting: the Trailer button of a film's or a show's page
+msgctxt "#31299"
+msgid "Enable trailers"
+msgstr "Activar tráileres"
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31300"
+msgid "A Trailer button on the pages of films and shows that have one. Trailers play from YouTube through Kodi's YouTube add-on, without signing in. If it isn't installed yet, Kodi asks to install it now, and it asks how you want it set up, which you can skip."
+msgstr "Un botón Tráiler en las páginas de las películas y series que tengan uno. Los tráileres se reproducen desde YouTube con el add-on de YouTube de Kodi, sin iniciar sesión. Si todavía no está instalado, Kodi pide instalarlo ahora, y el add-on pregunta cómo configurarlo, algo que puedes omitir."

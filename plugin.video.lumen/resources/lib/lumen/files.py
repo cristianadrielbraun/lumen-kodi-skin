@@ -384,6 +384,12 @@ def said(media, tmdb, season=None, episode=None, some=None):
 	return out
 
 
+def trailer(tmdb):
+	"""The trailer next to a movie, as last seen; '' if there is none."""
+	got = _ask('SELECT found FROM beside WHERE title = ?', (key('movie', tmdb),))
+	return next((path for path, _, kind in json.loads(got[0][0]) if kind == 'Trailer'), '') if got else ''
+
+
 def _counted(extras_):
 	return '' if not extras_ else t('1 extra') if len(extras_) == 1 else t('%d extras') % len(extras_)
 

@@ -132,6 +132,13 @@ def _images(tmdb_id):
 	return {'posters': some('poster', 2000, 3000, 21), 'backdrops': some('fanart', 3840, 2160, 17), 'logos': some('logo', 800, 310, 6, 'png')}
 
 
+def _videos(tmdb_id):
+	"""Its videos on YouTube (real ones: Blender's open movies); every fifth title has none, every fifth one's best isn't there."""
+	n = _n(tmdb_id)
+	one = lambda key, type='Trailer', language='en', published='2008-05-20', official=True: {'site': 'YouTube', 'key': key, 'type': type, 'iso_639_1': language, 'official': official, 'published_at': published + 'T10:00:00.000Z'}
+	return [] if n % 5 == 4 else [one('aqz-KE-bpKQ', 'Teaser'), *([one('xxxxxxxxxxx', published='%d-03-01' % (2000 + n % 25))] if n % 5 == 3 else []), one('eRsGyueVLvQ'), one('R6MlUcmOul8', language='es', published='2012-09-26')]
+
+
 def tmdb(path, query):
 	"""TMDb's answer to a path (without /3), or None (404)."""
 	p = path.strip('/').split('/')
@@ -139,6 +146,8 @@ def tmdb(path, query):
 	if p[0] in ('movie', 'tv') and len(p) == 2:
 		about = _show(p[1]) if p[0] == 'tv' else _title(p[1], 'movie')
 		return dict(about, images=_images(p[1])) if about and query.get('append_to_response') == 'images' else about
+	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] == 'videos':
+		return {'results': _videos(p[1])}
 	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] == 'images':
 		return _images(p[1])
 	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] in ('recommendations', 'similar'):

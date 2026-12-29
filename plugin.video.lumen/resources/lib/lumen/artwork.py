@@ -54,7 +54,7 @@ def edit(params):
 def _forget(media, tmdb):
 	"""What Lumen has kept of a title counts as old from now on: it is fetched again, and still there without a connection."""
 	folder = os.path.join(paths.PROFILE, 'tmdb')
-	about = re.compile(r'(?:%s)_%s[_.]' % ('movie|movie_ids' if media == 'movie' else 'show|season|episode', tmdb))
+	about = re.compile(r'(?:%s)_%s[_.]' % ('movie|movie_ids|videos_movie' if media == 'movie' else 'show|season|episode|videos_tv', tmdb))
 	for name in os.listdir(folder) if os.path.isdir(folder) else ():
 		if about.match(name):
 			try:

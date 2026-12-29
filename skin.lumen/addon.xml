@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.59.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.60.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.44.0"/>
+		<import addon="plugin.video.lumen" version="0.45.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.59.0: You see it when you press OK. The poster or button dips, and if the page takes a moment to open, the poster stays down with a light on its edge until it does. On the pages of movies, shows and episodes a light runs round a button while what it does takes longer. With the Lite look the edge lights up and buttons blink instead.</news>
+		<news>0.60.0: A Trailer button on the pages of films and shows, if you want it: turn on Enable trailers in Lumen settings > General. Trailers play from YouTube through Kodi's own YouTube add-on, which is installed and set up right then; you don't need to sign in to it. If there is a trailer next to your own file of a film, that one plays.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

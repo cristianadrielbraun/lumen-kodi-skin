@@ -130,6 +130,8 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'lib_play': lambda p: _m('library').play(p),  # the file Kodi's library has of a title
 	'versions': lambda p: _m('files').choose(p),  # which of your files of a title plays
 	'extras': lambda p: _m('files').extras(p),
+	'trailer': lambda p: _m('trailers').play(p),
+	'toggle_trailers': lambda p: _m('trailers').toggle(),
 	'dl_season': lambda p: _m('downloads').season(p),
 	'follow': lambda p: _m('follow').choose(p),  # a show's Auto-download
 	'follow_list': lambda p: _m('follow').shows(p),  # Lumen settings > Downloads > Automatic

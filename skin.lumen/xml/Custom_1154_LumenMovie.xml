@@ -228,6 +228,27 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
 					<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=versions&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
 				</control>
+				<!-- its trailer (plugin.video.lumen lumen/trailers.py) -->
+				<control type="button" id="1177">
+					<include content="L_Tap"><param name="id" value="1177" /></include>
+					<include content="L_Works"><param name="id" value="1177" /></include>
+					<include content="L_Tapped"><param name="id" value="1177" /></include>
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton1</include>
+					<include content="L_NavBack"><param name="sink" value="1199" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$LOCALIZE[20410]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+					<onclick condition="!$EXP[L_CurtainHolds]">$VAR[L_Run]action=trailer&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+				</control>
 				<control type="button" id="1189">
 					<include content="L_Tap"><param name="id" value="1189" /></include>
 					<include content="L_Works"><param name="id" value="1189" /></include>

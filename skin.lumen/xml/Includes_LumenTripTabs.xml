@@ -3738,13 +3738,16 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
+				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)] | [String.IsEqual(Window(Home).Property(lumen.trip.from),1177)]</visible>
 				<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
 					<effect type="fade" start="100" end="100" time="320" />
 					<effect type="fade" start="0" end="100" time="230" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1180)">
 					<effect type="slide" start="0,0" end="40,588" time="360" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1177)">
+					<effect type="slide" start="0,0" end="260,588" time="360" tween="sine" easing="inout" />
 				</animation>
 				<control type="image">
 					<left>0</left>
@@ -4039,13 +4042,16 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
+				<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)] | [String.IsEqual(Window(Home).Property(lumen.trip.from),1163)]</visible>
 				<animation type="Conditional" condition="$EXP[L_TripShowHome]">
 					<effect type="fade" start="100" end="100" time="320" />
 					<effect type="fade" start="0" end="100" time="230" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1160)">
 					<effect type="slide" start="0,0" end="40,510" time="360" tween="sine" easing="inout" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1163)">
+					<effect type="slide" start="0,0" end="320,510" time="360" tween="sine" easing="inout" />
 				</animation>
 				<control type="image">
 					<left>0</left>

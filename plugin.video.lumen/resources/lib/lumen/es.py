@@ -1119,4 +1119,10 @@ ES = {
 	'Automatic': 'Automático',
 	'%d pictures': '%d imágenes',
 	'1 picture': '1 imagen',
+	# trailers.py
+	'Trailers on': 'Tráileres activados',
+	'Trailers off': 'Tráileres desactivados',
+	'The trailer can\'t be played': 'No se puede reproducir el tráiler',
+	'Trailers play through Kodi\'s YouTube add-on, which is switched off. Switch it on?': 'Los tráileres se reproducen con el add-on de YouTube de Kodi, que está desactivado. ¿Activarlo?',
+	'Kodi can\'t find its YouTube add-on': 'Kodi no encuentra su add-on de YouTube',
 }
