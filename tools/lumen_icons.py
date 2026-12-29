@@ -1,7 +1,7 @@
 """Lumen's icons: a dark tile, shapes in two greys, one part lit (approved by the user on 2026-12-29). Each in the skin's three corners, and Round's on
 two tiles: a circle for rows that end in a half-circle, a rounded square for tall rows and cards. make_textures.py saves them; which place has which tile
 is said there. Every shape is written with sharp corners and gets the level's own: fil() for outlines, bend() for lines, disc() for what is round only
-because of the style, orb() for what is round by nature (a sun, a globe, a lens). Grid: 200 x 200, drawings fill 28..172 x 40..184 (view 0 12 200 200)."""
+because of the style, orb() for what is round by nature (a sun, a globe, a lens): in Round only, nothing is a circle in the other two. Grid: 200 x 200, drawings fill 28..172 x 40..184 (view 0 12 200 200)."""
 import math
 import numpy as np
 from PIL import Image, ImageDraw
@@ -24,7 +24,9 @@ def poly(*pts, t=40, most=22): return fil(Polygon(pts), t, most)
 def orb(x, y, r): return Point(x, y).buffer(r, quad_segs=32)
 def disc(x, y, r):
 	a = r * .93
-	return orb(x, y, r) if K == 'round' else _box(x - a, y - a, x + a, y + a) if K == 'square' else squircle(x, y, a, min(a * .62, 26))
+	return orb(x, y, r) if K == 'round' else sq(x, y, a)
+def sq(x, y, a): return box(x - a, y - a, 2 * a, 2 * a)
+def frame(x, y, a, w): return sq(x, y, a + w / 2).difference(fil(_box(x - a + w/2, y - a + w/2, x + a - w/2, y + a - w/2), a * .6, 5))
 def squircle(x, y, a, r):
 	pts = []
 	for sx, sy, a0 in ((1, -1, -90), (1, 1, 0), (-1, 1, 90), (-1, -1, 180)):
@@ -58,7 +60,7 @@ def loop(x, y, h, f0, f1, w):
 	pts = bend([(x, y-h), (x+h, y-h), (x+h, y+h), (x-h, y+h), (x-h, y-h), (x, y-h)], r / by(1, .4, 1) if r else 0) if K != 'soft' else None
 	if K == 'round': pts = [(x + h * math.sin(2*math.pi*i/160), y - h * math.cos(2*math.pi*i/160)) for i in range(161)]
 	if K == 'soft':
-		q = list(squircle(x, y, h, min(26, h * .55)).exterior.coords)[:-1]
+		q = list(squircle(x, y, h, 13).exterior.coords)[:-1]
 		pts = [(x, y - h)] + q + [(x, y - h)]
 	full = LineString(pts + pts[1:])
 	g = substring(full, f0 * full.length / 2, f1 * full.length / 2)
@@ -67,7 +69,13 @@ def ring(x, y, r, w): return orb(x, y, r + w / 2).difference(orb(x, y, r - w / 2
 def tri(x, y, k):
 	g = Polygon([(-20, -34), (36, 0), (-20, 34)])
 	g = affinity.scale(g, *[by(1.1, 1.04, 1)] * 2, origin=(-1, 0))
-	return affinity.translate(affinity.scale(fil(g, by(24, 26, 1)), k, k, origin=(0, 0)), x, y)
+	return centred(affinity.scale(fil(g, by(24, 26, 1)), k, k, origin=(0, 0)), x, y)
+def centred(g, x, y):
+	"""A play sign in the middle of what is around it. In a circle its three corners are equally far from the edge. In a square that would look too far to the
+	right: halfway between its weight and its box."""
+	if K == 'round': c_ = minimum_bounding_circle(g).centroid.x
+	else: c_ = (g.centroid.x + (g.bounds[0] + g.bounds[2]) / 2) / 2
+	return affinity.translate(g, x - c_, y)
 
 class D:
 	"""A drawing: shapes over one another. gap: how much of what is under a shape goes, around it."""
@@ -120,9 +128,9 @@ def film(d):
 @icon
 def video(d):
 	d.add(box(28, 48, 144, 128, 22).difference(_box(62, 0, 138, 200)), FAR).add(_box(62, 48, 138, 176), NEAR)
-	d.cut(unary_union([box(x, y, 14, 16) for x in (38, 148) for y in (60, 88, 120, 148)])); d.add(tri(94, 112, .95), L)
+	d.cut(unary_union([box(x, y, 14, 16) for x in (38, 148) for y in (60, 88, 120, 148)])); d.add(tri(100, 112, .95), L)
 @icon
-def tv(d): screen(d).add(box(64, 168, 72, 14), NEAR).add(orb(100, 152, 46).intersection(_box(0, 0, 200, 152)), L)
+def tv(d): screen(d).add(box(64, 168, 72, 14), NEAR).add((orb(100, 152, 46) if K == 'round' else box(58, 88, 84, 120)).intersection(_box(0, 0, 200, 152)), L)
 @icon
 def episode_new(d): screen(d).add(box(48, 64, 66, 14), NEAR).add(box(48, 92, 40, 14), NEAR).badge(plus())
 @icon
@@ -141,6 +149,9 @@ def note(d):
 	d.add(disc(144, 140, 28), NEAR).add(disc(56, 156, 28), L, by(0, 0, 0))
 @icon
 def disc_(d):
+	if K != 'round':
+		d.add(sq(100, 112, 70), FAR).cut(frame(100, 112, 55, 4)).cut(frame(100, 112, 42, 4)).add(sq(100, 112, 25), L).cut(_box(93, 105, 107, 119))
+		return
 	d.add(orb(100, 112, 72), FAR); d.cut(ring(100, 112, 54, 3)).cut(ring(100, 112, 41, 3)); d.add(orb(100, 112, 27), L).cut(disc(100, 112, 7))
 @icon
 def mic(d):
@@ -164,12 +175,16 @@ def studio(d):
 	for x in (49, 79): d.add(box(x, 92, 20, 20, 7), L)
 @icon
 def globe(d):
+	if K != 'round':
+		# a flag: a globe without its round outline is a wall of tiles
+		d.add(box(36, 40, 16, 144), NEAR).add(fil(Polygon([(60, 46), (172, 46), (146, 85), (172, 124), (60, 124)]), 34), L).add(box(28, 172, 32, 12), NEAR)
+		return
 	o = orb(100, 112, 72); el = affinity.scale(orb(100, 112, 72), 34 / 72, 1)
 	d.add(o, FAR); d.add(o.difference(el).intersection(_box(100, 0, 200, 112)), L)
 	d.cut(unary_union([affinity.scale(orb(100, 112, 72), 38.5/72, 1).difference(affinity.scale(orb(100, 112, 72), 29.5/72, 1)), _box(0, 107.5, 200, 116.5), _box(95.5, 0, 104.5, 200)]))
 	d.on = [(fil(g, 8) if K != 'square' else g, c) for g, c in d.on]
 @icon
-def playlist(d): lines(d).add(disc(137, 149, 35), L, 8).cut(tri(134, 149, .55), last=True)
+def playlist(d): lines(d).add(disc(137, 149, 35), L, 8).cut(tri(137, 149, .55), last=True)
 @icon
 def chart(d):
 	for x, y, c in ((28, 128, FAR), (67, 92, NEAR), (105, 40, L), (144, 108, FAR)): d.add(box(x, y, 28, 184 - y), c)
@@ -185,9 +200,9 @@ def file(d): paper(d).add(box(66, 112, 68, 14), L).add(box(66, 142, 44, 14), FAR
 def zip_(d): paper(d).cut(unary_union([box(66 + 14 * (i % 2), 54 + 15 * i, 14, 11, 4) for i in range(5)])).add(box(64, 134, 32, 36, 11), L)
 @icon
 def picture(d):
-	f = box(28, 48, 144, 128, 24); d.add(f, FAR).add(orb(128, 88, 20), L); hills(d, f, (12, 190), (76, 106), (114, 152), (134, 130), (196, 190))
+	f = box(28, 48, 144, 128, 24); d.add(f, FAR).add(orb(128, 88, 20) if K == 'round' else sq(130, 86, 18), L); hills(d, f, (12, 190), (76, 106), (114, 152), (134, 130), (196, 190))
 @icon
-def poster(d): d.add(box(48, 40, 104, 144, 20), FAR).add(orb(100, 92, 26), L).add(box(66, 138, 68, 14), NEAR).add(box(66, 160, 40, 11), NEAR)
+def poster(d): d.add(box(48, 40, 104, 144, 20), FAR).add(orb(100, 92, 26) if K == 'round' else sq(100, 92, 24), L).add(box(66, 138, 68, 14), NEAR).add(box(66, 160, 40, 11), NEAR)
 @icon
 def backdrop(d):
 	f = box(28, 48, 144, 128, 24); d.add(f, L); hills(d, f, (4, 196), (80, 104), (116, 148), (136, 126), (200, 196))
@@ -215,6 +230,12 @@ def look(d):
 	for x, y, r, c in ((67, 67, 19, NEAR), (129, 112, 27, L), (84, 157, 19, NEAR)): d.add(disc(x, y, r), c, 5)
 @icon
 def moon(d):
+	if K != 'round':
+		# in steps
+		u = 18; rows_ = ((2, 5), (1, 4), (0, 3), (0, 3), (0, 4), (0, 5), (1, 8), (2, 6))
+		m = unary_union([_box(28 + a*u, 40 + i*u, 28 + b*u, 58 + i*u) for i, (a, b) in enumerate(rows_)] + [_box(28 + 7*u, 40 + 5*u, 28 + 8*u, 40 + 6*u)])
+		d.add(fil(m, 22), L).add(sq(140, 66, 12), NEAR).add(sq(114, 94, 7), FAR)
+		return
 	m = orb(98, 112, 72).difference(orb(136, 86, 60)); r = by(7, 3, 0)
 	d.add(m.buffer(-r).buffer(r) if r else m, L).add(disc(140, 66, 10), NEAR).add(disc(164, 98, 7), FAR)
 @icon
@@ -223,12 +244,15 @@ def wave(d):
 @icon
 def speaker(d):
 	d.add(poly((28, 82), (62, 82), (108, 42), (108, 182), (62, 142), (28, 142), t=40, most=12), NEAR)
-	if K == 'square': d.add(line((128, 84), (144, 112), (128, 140), w=14), L).add(line((146, 62), (168, 112), (146, 162), w=14), FAR)
+	if K != 'round': d.add(line((126, 84), (142, 84), (142, 140), (126, 140), w=13, flat=True), L).add(line((126, 56), (166, 56), (166, 168), (126, 168), w=13, flat=True), FAR)
 	else: d.add(arc(108, 112, 38, -44, 44, 14), L).add(arc(100, 112, 66, -46, 46, 14), FAR)
 @icon
 def subtitles(d): d.add(box(28, 48, 144, 128, 24), FAR).add(box(48, 116, 104, 16), L).add(box(66, 144, 68, 14), NEAR)
 @icon
 def weather(d):
+	if K != 'round':
+		d.add(sq(132, 78, 38), L).add(fil(unary_union([_box(28, 128, 172, 180), _box(58, 96, 122, 180)]), 50), NEAR, 7)
+		return
 	c = unary_union([orb(62, 146, 34), orb(98, 126, 42), orb(142, 144, 36), _box(62, 140, 142, 180)]) if K == 'round' else unary_union([orb(64, 140, 30), orb(98, 126, 42), orb(142, 142, 30), box(28, 142, 144, 38)])
 	d.add(orb(128, 82, 42), L).add(c, NEAR, 7)
 @icon
@@ -261,10 +285,10 @@ def warning(d): d.add(poly((100, by(24, 32, 38)), (by(184, 178, 174), 182), (by(
 @icon
 def error(d): d.add(disc(100, 112, 72), FAR).add(cross(100, 112, 24, 18), L)
 @icon
-def play(d): d.add(disc(100, 112, 72), FAR).add(tri(94, 112, 1.15), L)
+def play(d): d.add(disc(100, 112, 72), FAR).add(tri(100, 112, 1.15), L)
 @icon
 def restart(d):
-	d.add(loop(100, 114, 62, 0, .80, 15), NEAR).add(cap(98, by(52, 55.7, 57), 21, 180), NEAR).add(tri(96, 114, .82), L)
+	d.add(loop(100, 114, 62, 0, .80, 15), NEAR).add(cap(98, by(52, 55.7, 57), 21, 180), NEAR).add(tri(100, 114, .82), L)
 @icon
 def watched(d): d.add(disc(100, 112, 72), L).cut(tick(100, 112, 1.9, 17))
 @icon
@@ -282,16 +306,16 @@ def auto(d): screen(d).add(box(64, 168, 72, 14), NEAR).add(arrow(100, 68, 126, 2
 @icon
 def stop(d): d.add(disc(100, 112, 72), FAR).add(box(74, 86, 52, 52, 14), L)
 def lens(d, c, x=90, y=102, r=51, w=17, far=NEAR):
-	k = (r + w / 2) * .707; return d.add(line((x + k + 6, y + k + 6), (166, 178), w=20), far).add(ring(x, y, r, w), c, 5)
+	k = (r + w / 2) * .707; return d.add(line((x + k + 6, y + k + 6), (166, 178), w=20), far).add(ring(x, y, r, w) if K == 'round' else frame(x, y, r * .95, w), c, 5)
 @icon
 def search(d): lens(d, L)
 @icon
 def search_off(d): lens(d, NEAR).add(cross(90, 102, 16, 15), L)
 @icon
 def sources(d):
-	lines(d, 3); d.cut(orb(126, 134, 43)); d.add(line((151, 159), (165, 174), w=16), L).add(ring(126, 134, 27, 14), L)
+	lines(d, 3); d.cut(orb(126, 134, 43) if K == 'round' else sq(126, 134, 41)); d.add(line((151, 159), (165, 174), w=16), L).add(ring(126, 134, 27, 14) if K == 'round' else frame(126, 134, 26, 14), L)
 @icon
-def scan(d): folder(d).cut(unary_union([orb(120, 134, 48), line((146, 160), (166, 180), w=34)])).add(line((145, 159), (165, 180), w=17), L).add(ring(120, 134, 31, 15), L)
+def scan(d): folder(d).cut(unary_union([orb(120, 134, 48) if K == 'round' else sq(120, 134, 45), line((146, 160), (166, 180), w=34)])).add(line((145, 159), (165, 180), w=17), L).add(ring(120, 134, 31, 15) if K == 'round' else frame(120, 134, 29, 15), L)
 @icon
 def refresh(d):
 	d.add(loop(100, 112, 60, .78, 1.17, 16), NEAR).add(loop(100, 112, 60, .28, .67, 16), L)
@@ -311,9 +335,17 @@ def trash(d):
 	for x in (78, 110): d.add(box(x, 106, 12, 56), FAR)
 @icon
 def gauge(d):
+	if K != 'round':
+		d.add(line((37, 164), (37, 98), (75, 58), (125, 58), (163, 98), (163, 164), w=18, flat=True), FAR).add(line((100, 142), (130, 100), w=16), L).add(sq(100, 144, 18), NEAR, 5)
+		return
 	d.add(arc(100, 118, 64, 140, 400, 18), FAR).add(line((100, 132), (130, 90), w=16), L).add(disc(100, 132, 17), NEAR, 5)
 @icon
 def settings(d):
+	if K != 'round':
+		d.add(sq(100, 112, 33), L)
+		for x, y in ((0, -1), (1, 0), (0, 1), (-1, 0)): d.add(box(100 + x*61 - (10 if x else 5.5), 112 + y*61 - (10 if y else 5.5), 20 if x else 11, 20 if y else 11), NEAR)
+		for x, y in ((1, -1), (1, 1), (-1, 1), (-1, -1)): d.add(affinity.rotate(box(100 + x*59 - 10, 112 + y*59 - 5.5, 20, 11), 45 * x * y, origin=(100 + x*59, 112 + y*59)), NEAR)
+		return
 	d.add(orb(100, 112, 37), L)
 	for i in range(12):
 		a = math.pi * i / 6; d.add(line((100 + 57*math.cos(a), 112 + 57*math.sin(a)), (100 + 67*math.cos(a), 112 + 67*math.sin(a)), w=9), NEAR)
@@ -338,7 +370,7 @@ def gone(d):
 	big = lambda g, w: g.intersection(fil(w, 60, 20)); d.add(big(a, _box(34, 40, 138, 200)), NEAR).add(big(b, _box(62, 60, 166, 184)), L, 7)
 @icon
 def space(d):
-	d.add(box(34, 40, 132, 144, 24), FAR); o = orb(100, 100, 48); w = Polygon([(100, 100), (100, 0), (300, 0), (300, 215)])
+	d.add(box(34, 40, 132, 144, 24), FAR); o = orb(100, 100, 48) if K == 'round' else sq(100, 100, 45); w = Polygon([(100, 100), (100, 0), (300, 0), (300, 215)])
 	d.add(o.difference(w), NEAR).add(o.intersection(w), L).cut(disc(100, 100, 13)).add(box(54, 160, 54, 10), NEAR).add(disc(144, 165, 7), L)
 
 ROOM = 74  # how far from the middle a drawing may reach in the round tile, whose radius is 100

@@ -59,7 +59,7 @@ def fit(x, y, w, h, drawing):
 # One drawing per section, in a poster's 200 x 300; the name goes under it. One thing in each is lit. Each fills the square above, to the
 # pixel: pictures() checks it.
 ART = {
- 'player': fit(36, 48, 128, 128, c(100, 112, 64, L) + p('M82 80v64a5 5 0 0 0 7.6 4.3l52-32a5 5 0 0 0 0-8.6l-52-32A5 5 0 0 0 82 80z', BG)),
+ 'player': fit(36, 48, 128, 128, c(100, 112, 64, L) + p('M78.9 80v64a5 5 0 0 0 7.6 4.3l52-32a5 5 0 0 0 0-8.6l-52-32A5 5 0 0 0 78.9 80z', BG)),
  'media': c(125, 87, 47, L) + r(24, 74, 63, 88, 9, BG) + r(28, 78, 55, 80, 7, G1) + r(54, 87, 63, 88, 9, BG) + r(58, 91, 55, 80, 7, G2)
           + r(84, 100, 63, 88, 9, BG) + r(88, 104, 55, 80, 7, G3),
  'interface': r(28, 51, 144, 16, 8, G2) + r(28, 104, 144, 16, 8, G2) + r(28, 157, 144, 16, 8, G2) + c(67, 59, 24, BG) + c(67, 59, 19, G1)
@@ -99,7 +99,7 @@ PAGES = {
  'pictures': '<g transform="translate(4.2 -1.8) rotate(-9 90 100)">' + r(30, 48, 112, 100, 9, G1) + '</g>' + r(48, 72, 130, 118, 13, BG) + r(54, 78, 118, 106, 9, G3) + c(138, 109, 15, L)
              + '<clipPath id="i"><rect x="54" y="78" width="118" height="106" rx="9"/></clipPath><g clip-path="url(#i)">' + p('M48 190l42-57 26 33 14-15 44 44z', G1) + '</g>',
  'playlist': ''.join(r(28, y, w, 14, 7, col) for y, w, col in ((40, 144, G1), (72, 119, G2), (104, 76, G3), (136, 62, G3))) + c(137, 149, 42, BG) + c(137, 149, 35, L)
-             + '<g transform="translate(137 149) scale(1.06) translate(-134 -146)">' + p('M125 130v32a3 3 0 0 0 4.600 2.500l24-16a3 3 0 0 0 0-5l-24-16A3 3 0 0 0 125 130z', BG) + '</g>',
+             + '<g transform="translate(136.4 149) scale(1.06) translate(-134 -146)">' + p('M125 130v32a3 3 0 0 0 4.600 2.500l24-16a3 3 0 0 0 0-5l-24-16A3 3 0 0 0 125 130z', BG) + '</g>',
  'favourites': fit(32, 44, 136, 136, c(100, 112, 68, G3) + '<g transform="translate(20 22.4) scale(.8)">' + p(STAR, L, 'stroke="%s" stroke-width="9" stroke-linejoin="round"' % L) + '</g>'),
 }
 
@@ -108,7 +108,7 @@ PAGES = {
 # light()). pictures() checks them
 LIT_AT = {
  'general': (320, 275), 'home': (320, 327), 'appearance': (222, 275), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
- 'player': (315, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
+ 'player': (319, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
  'addons': (416, 371), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
 # What NAME_off.png and NAME_lit.png are of that drawing: left, top, width, height. Cut to what is in them, as each move in the settings loads two
 OFF_BOX = 88, 44, 464, 368

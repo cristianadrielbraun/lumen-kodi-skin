@@ -31,7 +31,7 @@ def box(x, y, w, h): return C(_box(x, y, x + w, y + h))
 def sq(x, y, a): return box(x - a, y - a, 2 * a, 2 * a)
 def poly(*pts): return C(Polygon(pts))
 def line(*pts, w): return C(LineString(pts).buffer(w / 2, cap_style='flat', join_style='mitre'))
-def tri(x, y, k): return poly((x - 22*k, y - 34*k), (x + 34*k, y), (x - 22*k, y + 34*k))
+def tri(x, y, k): return draw.centred(poly((-22*k, -34*k), (34*k, 0), (-22*k, 34*k)), x, y)
 @art
 def general(d):
 	for i in range(8):
@@ -55,7 +55,7 @@ def downloads(d):
 	for x, y in ((94, 40), (62, 50), (126, 50)): d.add(box(x, y, 12, 22), G3)
 	d.add(sq(100, 113, 33), L).add(line((35, 142), (35, 177), (165, 177), (165, 142), w=14), G1)
 @art
-def player(d): d.add(sq(100, 112, 72).difference(tri(96, 112, 1.25)), L)
+def player(d): d.add(sq(100, 112, 72).difference(tri(100, 112, 1.25)), L)
 @art
 def media(d):
 	d.add(box(84, 40, 88, 88), L)
@@ -132,7 +132,7 @@ def pictures(d):
 @art
 def playlist(d):
 	for y, w, c in ((40, 144, G1), (72, 119, G2), (104, 76, G3), (136, 62, G3)): d.add(box(28, y, w, 14), c)
-	d.cut(sq(137, 149, 42)).add(sq(137, 149, 35), L).cut(tri(135, 149, .58), last=True)
+	d.cut(sq(137, 149, 42)).add(sq(137, 149, 35), L).cut(tri(137, 149, .58), last=True)
 @art
 def favourites(d):
 	d.add(sq(100, 112, 68), G3).add(poly(*[(100 + r*math.sin(math.pi*i/5), 115 - r*math.cos(math.pi*i/5)) for i, r in ((i, (58, 26)[i % 2]) for i in range(10))]), L)
