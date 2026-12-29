@@ -805,7 +805,7 @@ def overview():
 	def recent(x, w, when):
 		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
 		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', RECENT),
-		               counter(w - 56, '$INFO[%s]' % (PROP % 'lumen.over.new.big'), control('label', E('width', 'auto'), E('height', 60), E('font', 'L_Meta'), E('textcolor', 'B3FFFFFF'), E('aligny', 'center'), E('label', '$INFO[%s]' % (PROP % 'lumen.over.new.line')))),
+		               counter(w - 56, '$INFO[%s]' % (PROP % 'lumen.over.new.big')),
 		               *posters(NEW_ONE, lambda what: PROP % ('lumen.over.new.' + what), 28, 84, w - 56, 206, 309, False), *ring_)
 	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
 	             *[E('ondown', id.children[0], condition='%s + %s' % (when, id.attrs['condition'])) for when, x in ((GO, 1422), ('!' + GO, 960)) for id in below_top(x) if id.attrs.get('condition')],

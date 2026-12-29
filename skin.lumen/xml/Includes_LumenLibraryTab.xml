@@ -3557,14 +3557,6 @@
 							<aligny>center</aligny>
 							<label>$INFO[Window(Home).Property(lumen.over.new.big)]</label>
 						</control>
-						<control type="label">
-							<width>auto</width>
-							<height>60</height>
-							<font>L_Meta</font>
-							<textcolor>B3FFFFFF</textcolor>
-							<aligny>center</aligny>
-							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
-						</control>
 					</control>
 					<control type="group">
 						<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
@@ -3952,14 +3944,6 @@
 							<textcolor>FFFFFFFF</textcolor>
 							<aligny>center</aligny>
 							<label>$INFO[Window(Home).Property(lumen.over.new.big)]</label>
-						</control>
-						<control type="label">
-							<width>auto</width>
-							<height>60</height>
-							<font>L_Meta</font>
-							<textcolor>B3FFFFFF</textcolor>
-							<aligny>center</aligny>
-							<label>$INFO[Window(Home).Property(lumen.over.new.line)]</label>
 						</control>
 					</control>
 					<control type="group">

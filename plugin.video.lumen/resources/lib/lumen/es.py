@@ -447,7 +447,6 @@ ES = {
 	'Downloading %d%%': 'Descargando %d%%',
 	'Downloading': 'Descargando',
 	'Downloads': 'Descargas',
-	'in the last %d days': 'en los últimos %d días',
 	'Nothing downloaded yet': 'Todavía no hay descargas',
 	'Waiting': 'En espera',
 	'The whole season…': 'Toda la temporada…',
