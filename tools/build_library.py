@@ -576,6 +576,8 @@ def music_osd():
 	rx = 80 + 5 * (64 + 18)
 	focused = 'Control.HasFocus(618)'
 	repeat_icon = control('group', *box(rx, 960, 64, 64),
+	                      # what can't be paused has no play / pause button: the row is one place shorter
+	                      E('animation', 'Conditional', effect='slide', end='%d,0' % -(64 + 18), time=0, condition='!Player.PauseEnabled'),
 	                      image(1, 1, 62, 62, 'lumen/osd_repeat.png', 'FF141418', None, focused + ' + !Playlist.IsRepeatOne'),
 	                      image(1, 1, 62, 62, 'lumen/osd_repeat.png', None, None, '!%s + Playlist.IsRepeat' % focused),
 	                      image(1, 1, 62, 62, 'lumen/osd_repeat.png', '66FFFFFF', None,
