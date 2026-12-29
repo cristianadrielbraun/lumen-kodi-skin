@@ -834,6 +834,14 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1186)">FF141418</value>
 		<value>FFFFFFFF</value>
 	</variable>
+	<variable name="L_TripPill1176">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">lumen_focus</value>
+		<value>40FFFFFF</value>
+	</variable>
+	<variable name="L_TripInk1176">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">FF141418</value>
+		<value>FFFFFFFF</value>
+	</variable>
 	<variable name="L_TripFacts">
 		<value>$INFO[Window(Home).Property(lumen.movie.year),,  •  ]$INFO[Window(Home).Property(lumen.movie.genre),,  •  ]$INFO[Window(Home).Property(lumen.movie.runtime),, $LOCALIZE[31810]  •  ]$INFO[Window(Home).Property(lumen.movie.cert),,  •  ]$VAR[L_MovieScore]</value>
 	</variable>
@@ -1043,6 +1051,14 @@
 	</variable>
 	<variable name="L_TripInk1158">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1158)">FF141418</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="L_TripPill1162">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">lumen_focus</value>
+		<value>40FFFFFF</value>
+	</variable>
+	<variable name="L_TripInk1162">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">FF141418</value>
 		<value>FFFFFFFF</value>
 	</variable>
 	<variable name="L_TripPill1173">
@@ -6495,6 +6511,19 @@
 							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1186]">lumen/pill.png</texturenofocus>
 							<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
 						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$LOCALIZE[31298]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1176]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1176]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1176]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1176]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -6709,6 +6738,38 @@
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + Container.Position(6)">
 							<effect type="slide" start="1522.5,586" end="0,0" time="360" tween="sine" easing="inout" />
 						</animation>
+						<control type="group">
+							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1176)]</visible>
+							<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+								<effect type="fade" start="100" end="100" time="320" />
+								<effect type="fade" start="0" end="100" time="230" />
+							</animation>
+							<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">
+								<effect type="slide" start="0,0" end="920,588" time="360" tween="sine" easing="inout" />
+							</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>231.0</width>
+								<height>346.5</height>
+								<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+									<effect type="zoom" start="100.00,100.00" end="56.28,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="100" end="0" time="50" delay="200" />
+								</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>130</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+									<effect type="zoom" start="177.69,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="0" end="100" time="50" delay="160" />
+								</animation>
+							</control>
+						</control>
 						<control type="group">
 							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
 							<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
@@ -6952,6 +7013,38 @@
 							<effect type="slide" start="1316,585.52" end="0,0" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="group">
+							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1176)]</visible>
+							<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+								<effect type="fade" start="100" end="100" time="320" />
+								<effect type="fade" start="0" end="100" time="230" />
+							</animation>
+							<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">
+								<effect type="slide" start="0,0" end="920,588" time="360" tween="sine" easing="inout" />
+							</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>416.0</width>
+								<height>234.0</height>
+								<texture colordiffuse="lumen_focus">lumen/mask_landscape.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+									<effect type="zoom" start="100.00,100.00" end="31.25,27.35" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="100" end="0" time="50" delay="200" />
+								</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>130</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+									<effect type="zoom" start="320.00,365.62" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="0" end="100" time="50" delay="160" />
+								</animation>
+							</control>
+						</control>
+						<control type="group">
 							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
 							<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
 								<effect type="fade" start="100" end="100" time="320" />
@@ -7179,6 +7272,26 @@
 					<left>40</left>
 					<top>632</top>
 					<visible>Control.HasFocus(1702)</visible>
+					<control type="group">
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1176)]</visible>
+						<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+							<effect type="fade" start="100" end="100" time="410" />
+							<effect type="fade" start="0" end="100" time="80" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripFilmHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">
+							<effect type="slide" start="0,0" end="880,-44" time="360" tween="sine" easing="inout" />
+						</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>150</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
+								<effect type="zoom" start="100.00,100.00" end="86.67,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+							</animation>
+						</control>
+					</control>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
 						<animation type="Conditional" condition="$EXP[L_TripFilmHome]">
@@ -7411,6 +7524,38 @@
 					<animation type="Conditional" condition="$EXP[L_TripFilm] + Container.Position(6)">
 						<effect type="slide" start="1522.5,656" end="0,0" time="360" tween="sine" easing="inout" />
 					</animation>
+					<control type="group">
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1176)]</visible>
+						<animation type="Conditional" condition="$EXP[L_TripFilm]">
+							<effect type="fade" start="100" end="100" time="320" />
+							<effect type="fade" start="0" end="100" time="230" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripFilm] + String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">
+							<effect type="slide" start="0,0" end="920,588" time="360" tween="sine" easing="inout" />
+						</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>231.0</width>
+							<height>346.5</height>
+							<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripFilm]">
+								<effect type="zoom" start="100.00,100.00" end="56.28,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+								<effect type="fade" start="100" end="0" time="50" delay="200" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>130</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripFilm]">
+								<effect type="zoom" start="177.69,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+								<effect type="fade" start="0" end="100" time="50" delay="160" />
+							</animation>
+						</control>
+					</control>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
 						<animation type="Conditional" condition="$EXP[L_TripFilm]">
@@ -8456,6 +8601,19 @@
 							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1186]">lumen/pill.png</texturenofocus>
 							<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
 						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$LOCALIZE[31298]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1176]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1176]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1176]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1176]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+						</control>
 					</control>
 				</control>
 				<include content="L_FilmPeople">
@@ -8490,6 +8648,38 @@
 				<animation type="Conditional" condition="$EXP[L_TripLess] + Integer.IsGreaterOrEqual(Window(Home).Property(lumen.nav.pos),6)">
 					<effect type="slide" start="1522.5,196" end="0,0" time="360" tween="sine" easing="inout" />
 				</animation>
+				<control type="group">
+					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1176)]</visible>
+					<animation type="Conditional" condition="$EXP[L_TripLess]">
+						<effect type="fade" start="100" end="100" time="320" />
+						<effect type="fade" start="0" end="100" time="230" />
+					</animation>
+					<animation type="Conditional" condition="$EXP[L_TripLess] + String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">
+						<effect type="slide" start="0,0" end="920,588" time="360" tween="sine" easing="inout" />
+					</animation>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>231.0</width>
+						<height>346.5</height>
+						<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripLess]">
+							<effect type="zoom" start="100.00,100.00" end="56.28,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+							<effect type="fade" start="100" end="0" time="50" delay="200" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>130</width>
+						<height>64</height>
+						<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripLess]">
+							<effect type="zoom" start="177.69,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+							<effect type="fade" start="0" end="100" time="50" delay="160" />
+						</animation>
+					</control>
+				</control>
 				<control type="group">
 					<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1180)]</visible>
 					<animation type="Conditional" condition="$EXP[L_TripLess]">
@@ -9196,6 +9386,19 @@
 							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1158]">lumen/pill.png</texturefocus>
 							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1158]">lumen/pill.png</texturenofocus>
 						</control>
+						<control type="button">
+							<width>auto</width>
+							<height>64</height>
+							<label>$LOCALIZE[31298]</label>
+							<font>L_MenuFocus</font>
+							<textcolor>$VAR[L_TripInk1162]</textcolor>
+							<focusedcolor>$VAR[L_TripInk1162]</focusedcolor>
+							<textoffsetx>40</textoffsetx>
+							<aligny>center</aligny>
+							<texturefocus border="32" colordiffuse="$VAR[L_TripPill1162]">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_TripPill1162]">lumen/pill.png</texturenofocus>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+						</control>
 					</control>
 				</control>
 				<control type="group">
@@ -9414,6 +9617,38 @@
 						<animation type="Conditional" condition="$EXP[L_TripShowHome] + Container.Position(6)">
 							<effect type="slide" start="1522.5,586" end="0,0" time="360" tween="sine" easing="inout" />
 						</animation>
+						<control type="group">
+							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1162)]</visible>
+							<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+								<effect type="fade" start="100" end="100" time="320" />
+								<effect type="fade" start="0" end="100" time="230" />
+							</animation>
+							<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">
+								<effect type="slide" start="0,0" end="900,510" time="360" tween="sine" easing="inout" />
+							</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>231.0</width>
+								<height>346.5</height>
+								<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+									<effect type="zoom" start="100.00,100.00" end="56.28,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="100" end="0" time="50" delay="200" />
+								</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>130</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+									<effect type="zoom" start="177.69,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="0" end="100" time="50" delay="160" />
+								</animation>
+							</control>
+						</control>
 						<control type="group">
 							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
 							<animation type="Conditional" condition="$EXP[L_TripShowHome]">
@@ -9669,6 +9904,38 @@
 							<effect type="slide" start="1316,585.52" end="0,0" time="360" tween="sine" easing="inout" />
 						</animation>
 						<control type="group">
+							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1162)]</visible>
+							<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+								<effect type="fade" start="100" end="100" time="320" />
+								<effect type="fade" start="0" end="100" time="230" />
+							</animation>
+							<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">
+								<effect type="slide" start="0,0" end="900,510" time="360" tween="sine" easing="inout" />
+							</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>416.0</width>
+								<height>234.0</height>
+								<texture colordiffuse="lumen_focus">lumen/mask_landscape.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+									<effect type="zoom" start="100.00,100.00" end="31.25,27.35" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="100" end="0" time="50" delay="200" />
+								</animation>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>130</width>
+								<height>64</height>
+								<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+								<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+									<effect type="zoom" start="320.00,365.62" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+									<effect type="fade" start="0" end="100" time="50" delay="160" />
+								</animation>
+							</control>
+						</control>
+						<control type="group">
 							<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
 							<animation type="Conditional" condition="$EXP[L_TripShowHome]">
 								<effect type="fade" start="100" end="100" time="320" />
@@ -9909,6 +10176,26 @@
 					<top>632</top>
 					<visible>Control.HasFocus(1702)</visible>
 					<control type="group">
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1162)]</visible>
+						<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+							<effect type="fade" start="100" end="100" time="410" />
+							<effect type="fade" start="0" end="100" time="80" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripShowHome] + String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">
+							<effect type="slide" start="0,0" end="860,-122" time="360" tween="sine" easing="inout" />
+						</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>150</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripShowHome]">
+								<effect type="zoom" start="100.00,100.00" end="86.67,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
 						<animation type="Conditional" condition="$EXP[L_TripShowHome]">
 							<effect type="fade" start="100" end="100" time="410" />
@@ -10128,6 +10415,38 @@
 					<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(6)">
 						<effect type="slide" start="1522.5,656" end="0,0" time="360" tween="sine" easing="inout" />
 					</animation>
+					<control type="group">
+						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1162)]</visible>
+						<animation type="Conditional" condition="$EXP[L_TripShow]">
+							<effect type="fade" start="100" end="100" time="320" />
+							<effect type="fade" start="0" end="100" time="230" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">
+							<effect type="slide" start="0,0" end="900,510" time="360" tween="sine" easing="inout" />
+						</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>231.0</width>
+							<height>346.5</height>
+							<texture colordiffuse="lumen_focus">lumen/mask_poster.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripShow]">
+								<effect type="zoom" start="100.00,100.00" end="56.28,18.47" time="360" center="0,0" tween="sine" easing="inout" />
+								<effect type="fade" start="100" end="0" time="50" delay="200" />
+							</animation>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>130</width>
+							<height>64</height>
+							<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripShow]">
+								<effect type="zoom" start="177.69,541.41" end="100.00,100.00" time="360" center="0,0" tween="sine" easing="inout" />
+								<effect type="fade" start="0" end="100" time="50" delay="160" />
+							</animation>
+						</control>
+					</control>
 					<control type="group">
 						<visible>[String.IsEqual(Window(Home).Property(lumen.trip.from),1160)]</visible>
 						<animation type="Conditional" condition="$EXP[L_TripShow]">
@@ -18958,6 +19277,7 @@
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1183) + !String.IsEqual(Window(Home).Property(lumen.trip.from),1183)">SetProperty(lumen.trip.from,1183,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1185) + !String.IsEqual(Window(Home).Property(lumen.trip.from),1185)">SetProperty(lumen.trip.from,1185,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1186) + !String.IsEqual(Window(Home).Property(lumen.trip.from),1186)">SetProperty(lumen.trip.from,1186,home)</onunload>
+		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1176) + !String.IsEqual(Window(Home).Property(lumen.trip.from),1176)">SetProperty(lumen.trip.from,1176,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1181) + Container(1181).Position(0) + !String.IsEqual(Window(Home).Property(lumen.trip.from),c0)">SetProperty(lumen.trip.from,c0,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1181) + Container(1181).Position(1) + !String.IsEqual(Window(Home).Property(lumen.trip.from),c1)">SetProperty(lumen.trip.from,c1,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + ![Control.HasFocus(1191) | Control.HasFocus(1193) | Control.HasFocus(1195)] + Control.HasFocus(1181) + Container(1181).Position(2) + !String.IsEqual(Window(Home).Property(lumen.trip.from),c2)">SetProperty(lumen.trip.from,c2,home)</onunload>
@@ -19010,6 +19330,7 @@
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1161) + ![[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + ControlGroup(1170).HasFocus()] + !String.IsEqual(Window(Home).Property(lumen.trip.from),1161)">SetProperty(lumen.trip.from,1161,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1157) + ![[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + ControlGroup(1170).HasFocus()] + !String.IsEqual(Window(Home).Property(lumen.trip.from),1157)">SetProperty(lumen.trip.from,1157,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1158) + ![[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + ControlGroup(1170).HasFocus()] + !String.IsEqual(Window(Home).Property(lumen.trip.from),1158)">SetProperty(lumen.trip.from,1158,home)</onunload>
+		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1162) + ![[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + ControlGroup(1170).HasFocus()] + !String.IsEqual(Window(Home).Property(lumen.trip.from),1162)">SetProperty(lumen.trip.from,1162,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + ControlGroup(1170).HasFocus() + ![[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1152) + [Container(1152).Position(0) | Container(1152).Position(1) | Container(1152).Position(2) | Container(1152).Position(3)]] + !String.IsEqual(Window(Home).Property(lumen.trip.from),season)">SetProperty(lumen.trip.from,season,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1152) + Container(1152).Position(0) + !String.IsEqual(Window(Home).Property(lumen.trip.from),e0)">SetProperty(lumen.trip.from,e0,home)</onunload>
 		<onunload condition="[Window.Next(home) | Window.Next(1153) | Window.Next(1157) | Window.Next(1149)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + Control.HasFocus(1152) + Container(1152).Position(1) + !String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">SetProperty(lumen.trip.from,e1,home)</onunload>

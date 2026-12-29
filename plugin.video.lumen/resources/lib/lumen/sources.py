@@ -4,7 +4,7 @@ import os
 import time
 import urllib.parse
 
-from lumen import lang, net, povhost
+from lumen import chosen, lang, net, povhost
 from lumen.store import save
 
 MDBLIST = 'https://api.mdblist.com'
@@ -586,12 +586,13 @@ def _item(m):
 	logo = m['clearlogo']
 	if logo.endswith('.svg'):
 		logo = logo[:-4] + '.png'  # Kodi can't draw SVG; TMDb rasterises on request
+	art = {'poster': m['poster'], 'fanart': m['fanart'], 'landscape': m['fanart'], 'thumb': m['fanart'] or m['poster'], 'clearlogo': logo}
 	return {
 		'label': m['title'],
 		'label2': str(m['year'] or ''),
 		'mediatype': 'movie' if movie else 'tvshow',
 		'meta': m,
-		'art': {'poster': m['poster'], 'fanart': m['fanart'], 'landscape': m['fanart'], 'thumb': m['fanart'] or m['poster'], 'clearlogo': logo},
+		'art': chosen.over({'meta': m}, art),
 		'path': _pov(mode='play_media', mediatype='movie', tmdb_id=m['tmdb_id']) if movie else povhost.pov_url(mode='build_season_list', tmdb_id=m['tmdb_id']),
 		'folder': not movie,
 	}

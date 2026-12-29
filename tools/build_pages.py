@@ -2356,6 +2356,11 @@ CARD = ('ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),
         'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)]')
 
 
+# an item of Kodi's video lists that Lumen has a page for: not an add-on, nor a music video (Kodi shows its album), an actor...
+VIDEO_ITEM = ('Window.IsActive(videos) + !ListItem.IsParentFolder + !String.StartsWith(Container.FolderPath,addons://) + !String.IsEmpty(ListItem.Label) + '
+              '[String.IsEmpty(ListItem.DBType) | %s]' % ' | '.join('String.IsEqual(ListItem.DBType,%s)' % kind for kind in ('movie', 'tvshow', 'season', 'episode', 'set', 'video')))
+
+
 def held_before(timer='lumen_let_go'):
 	"""A long press that began before what is in front now was there: tools/build_foundation.py let_go_timers."""
 	return 'Skin.TimerIsRunning(%s) + Integer.IsEqual(Skin.TimerElapsedSecs(%s),0)' % (timer, timer)
@@ -2432,10 +2437,21 @@ def card_key(id, means, action, unless=None):
 	click (Includes_Lumen.xml L_RowClick) does what Window(Home).Property(lumen.longpress) says, 1 or info. On anything else, what
 	the key does in Kodi."""
 	when = lambda what: '%s + ![%s]' % (what, unless) if unless else what
-	return key_window(id, E('onload', 'SetProperty(lumen.longpress,%s,home)' % means, condition=when(CARD)),
-	                  E('onload', 'Action(Select)', condition=when(CARD)),
-	                  E('onload', 'Action(%s)' % action, condition=when('![%s]' % CARD)),
-	                  E('onload', 'ClearProperty(lumen.longpress,home)'))
+	if id == 1159:  # in Kodi's lists of videos too, Lumen's page (build_about.py), and not after Kodi has looked it up itself
+		from build_about import noted, run
+		about = '![%s] + %s' % (CARD, VIDEO_ITEM)
+		facts = noted()
+		for fact in facts:
+			fact.attrs['condition'] = '%s + %s' % (about, fact.attrs['condition']) if fact.attrs.get('condition') else about
+		return key_window(id, *card_key_loads(means, action, when, '![%s] + ![%s]' % (CARD, VIDEO_ITEM)), *facts, E('onload', run('action=about'), condition=about))
+	return key_window(id, *card_key_loads(means, action, when, '![%s]' % CARD))
+
+
+def card_key_loads(means, action, when, others):
+	return (E('onload', 'SetProperty(lumen.longpress,%s,home)' % means, condition=when(CARD)),
+	        E('onload', 'Action(Select)', condition=when(CARD)),
+	        E('onload', 'Action(%s)' % action, condition=when(others)),
+	        E('onload', 'ClearProperty(lumen.longpress,home)'))
 
 
 def once_key(id, name, action):

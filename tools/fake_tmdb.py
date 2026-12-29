@@ -125,12 +125,22 @@ def _page(seed, media, page):
 	return {'page': page, 'total_pages': 9, 'results': [_credit(FIRST + (seed * 31 + (page - 1) * 20 + i) * 7 % 1601, media) for i in range(20)]}
 
 
+def _images(tmdb_id):
+	"""Pictures to choose from: the title's own first."""
+	n = _n(tmdb_id)
+	some = lambda kind, w, h, many, ext='jpg': [{'file_path': _pic(kind, n + 7 * i, ext), 'width': w, 'height': h, 'iso_639_1': ('en', 'es', None)[i % 3]} for i in range(many)]
+	return {'posters': some('poster', 2000, 3000, 21), 'backdrops': some('fanart', 3840, 2160, 17), 'logos': some('logo', 800, 310, 6, 'png')}
+
+
 def tmdb(path, query):
 	"""TMDb's answer to a path (without /3), or None (404)."""
 	p = path.strip('/').split('/')
 	page = int(query.get('page') or 1)
 	if p[0] in ('movie', 'tv') and len(p) == 2:
-		return _show(p[1]) if p[0] == 'tv' else _title(p[1], 'movie')
+		about = _show(p[1]) if p[0] == 'tv' else _title(p[1], 'movie')
+		return dict(about, images=_images(p[1])) if about and query.get('append_to_response') == 'images' else about
+	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] == 'images':
+		return _images(p[1])
 	if p[0] in ('movie', 'tv') and len(p) == 3 and p[2] in ('recommendations', 'similar'):
 		return _page(_n(p[1]) + (500 if p[2] == 'similar' else 0), p[0], page)
 	if p[0] == 'tv' and len(p) in (4, 6) and p[2] == 'season':

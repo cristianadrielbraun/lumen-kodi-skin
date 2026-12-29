@@ -325,7 +325,7 @@ def seasons(profile, tmdb_id):
 	watched = up['watched'] if up else _history(tmdb_id)[0]
 	head, text = airing(data)
 	values = {'seasons': t('1 Season') if len(numbered) == 1 else t('%d Seasons') % len(numbered), 'air_head': head, 'air_text': text,
-	          'inlist': '1' if mylist.contains('tv', tmdb_id) else '', 'auto': '1' if follow.on(tmdb_id) else '', 'have': browse.yours_of(tmdb_id, data), **library.late('tv', tmdb_id)}
+	          'inlist': '1' if mylist.contains('tv', tmdb_id) else '', 'auto': '1' if follow.on(tmdb_id) else '', 'have': browse.yours_of(tmdb_id, data), 'local': '1' if library.has_show(tmdb_id) else '', **library.late('tv', tmdb_id)}
 	if up:
 		values.update(next_label=up['label'], next_path=up['path'], next_own=up['own'])
 

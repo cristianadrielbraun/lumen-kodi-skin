@@ -93,6 +93,24 @@
 		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S, · ]$INFO[ListItem.Episode,E,  •  ]$INFO[ListItem.Premiered]$VAR[L_RunTime,  •  , min]$INFO[ListItem.Rating,  •  ★ ]</value>
 		<value>$INFO[ListItem.Year]$VAR[L_RunTime,  •  , min]$INFO[ListItem.Mpaa,  •  ]$INFO[ListItem.Rating,  •  ★ ]</value>
 	</variable>
+	<!-- The plain page (build_about.py), and POV's questions -->
+	<variable name="L_AboutTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.about.title))">$INFO[Window(Home).Property(lumen.about.title)]</value>
+		<value>$INFO[Window(Home).Property(lumen.about.label)]</value>
+	</variable>
+	<variable name="L_AboutPlay">
+		<value condition="Integer.IsGreater(Window(Home).Property(lumen.about.percent),0)">$LOCALIZE[31880]</value>
+		<value>$LOCALIZE[208]</value>
+	</variable>
+	<variable name="L_PovAsks">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),confirm)">$LOCALIZE[31295]</value>
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),skip_intro)">$LOCALIZE[31296]</value>
+		<value>$LOCALIZE[31297]</value>
+	</variable>
+	<variable name="L_PovYes">
+		<value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[208]</value>
+		<value>$LOCALIZE[107]</value>
+	</variable>
 	<variable name="L_CardPicture">
 		<value condition="!String.StartsWith(ListItem.Icon,default)">$INFO[ListItem.Icon]</value>
 	</variable>

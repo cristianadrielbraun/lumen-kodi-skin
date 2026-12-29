@@ -519,9 +519,9 @@ class Service(xbmc.Monitor):
 			if not self.player.isPlaying():
 				try:
 					from lumen import upnext
-					upnext.pov_skip_sync()
+					upnext.pov_sync()
 				except Exception as e:
-					refresh.log("POV's Skip Intro not synced: %s" % e, xbmc.LOGWARNING)
+					refresh.log("POV's Skip Intro and next episode not synced: %s" % e, xbmc.LOGWARNING)
 				try:
 					history.pov_provider()
 				except Exception as e:

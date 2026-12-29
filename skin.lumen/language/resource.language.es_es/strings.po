@@ -2379,3 +2379,27 @@ msgstr "Todo: las filas que has elegido, y Buscar y Sorpresa miran en todas part
 msgctxt "#31294"
 msgid "You have none of these yet."
 msgstr "Todavía no tienes nada de esto."
+
+#: /xml/episodes.xml
+#. Asks whether to go on with the next episode
+msgctxt "#31295"
+msgid "Still watching?"
+msgstr "¿Sigues ahí?"
+
+#: /xml/episodes.xml
+#. Over a video that is at its intro
+msgctxt "#31296"
+msgid "Skip the intro?"
+msgstr "¿Saltar la intro?"
+
+#: /xml/episodes.xml
+#. The next episode, as one ends
+msgctxt "#31297"
+msgid "Up next"
+msgstr "A continuación"
+
+#: /xml/Custom_1154_LumenMovie.xml
+#. A button of a film's or a show's page: its pictures, its details fetched again
+msgctxt "#31298"
+msgid "Edit"
+msgstr "Editar"

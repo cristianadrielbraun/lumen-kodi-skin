@@ -187,6 +187,43 @@ def _above(path):
 	return '/'.join(parts[:-1] if len(parts) > 1 and identify.SEASON.search(parts[-1]) else parts)
 
 
+# --- The same title again (artwork.py) --------------------------------------------------------------------------------------
+
+def renew(kind, name, number, values, was=None):
+	"""Put a title's newer details in Kodi's library. Nothing goes that TMDb doesn't have, nor a picture that is there."""
+	have = (was or library._rpc('VideoLibrary.Get%sDetails' % kind, properties=['art'], **{name: number}).get(kind.lower() + 'details') or {}).get('art') or {}
+	values = {k: v for k, v in values.items() if v and k != 'episodeguide'}
+	if 'art' in values:
+		values['art'] = {k: v for k, v in values['art'].items() if not have.get(k)}
+	for one in (values.get('ratings') or {}).values():
+		one.pop('default', None)
+	_set(kind, name, number, values, {})
+
+
+def renew_show(about, number, tmdb):
+	"""A show's, with its episodes'."""
+	episodes = library._rpc('VideoLibrary.GetEpisodes', tvshowid=number, properties=['season', 'episode', 'art']).get('episodes') or []
+	renew('TVShow', 'tvshowid', number, _of_show(about))
+	bar = xbmcgui.DialogProgressBG() if len(episodes) > MANY else None
+	if bar:
+		bar.create('Lumen', _called(about))
+	every = {}
+	try:
+		for n, e in enumerate(episodes):
+			if e['season'] not in every:
+				every[e['season']] = _season(tmdb, e['season'])
+			known = every[e['season']].get(e['episode'])
+			if known:
+				renew('Episode', 'episodeid', e['episodeid'], _of_episode(known, e['episode']), e)
+			if bar:
+				bar.update(100 * (n + 1) // len(episodes))
+	except Exception as e:  # it went meanwhile, or the connection did: the others keep what they have
+		log('not all episodes: %s' % e, xbmc.LOGWARNING)
+	finally:
+		if bar:
+			bar.close()
+
+
 # --- What TMDb has, as Kodi's library has it ------------------------------------------------------------------------------
 
 def record(f, media, tmdb):

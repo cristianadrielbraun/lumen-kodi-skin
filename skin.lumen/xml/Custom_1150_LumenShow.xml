@@ -236,6 +236,25 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<onclick>$VAR[L_Run]action=mylist&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
+				<!-- its pictures, its details again (plugin.video.lumen lumen/artwork.py): only for what is in your library -->
+				<control type="button" id="1162">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton4</include>
+					<include content="L_NavBack"><param name="sink" value="1169" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$LOCALIZE[31298]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+					<onclick>$VAR[L_Run]action=mine_edit&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onclick>
+					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
+				</control>
 			</control>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1159</include>
 

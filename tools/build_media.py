@@ -1,5 +1,5 @@
 """Generates the video library and media windows (rewrite phase 5) from Lumen's components: Kodi's video browser with
-three views, programs, playlists, the smart playlist editor and its rule, video information, the
+three views, programs, playlists, the smart playlist editor and its rule, the
 versions / extras manager, and Lumen's full-plot and fanart windows. Run: python3 tools/build_media.py
 
 Like build_dialogs.py (whose helpers it uses), every window is written from Kodi's interface: its XML file name and
@@ -328,65 +328,6 @@ def smart_playlist_rule():
 	         type='dialog')
 
 
-def dialog_video_info():
-	"""DialogVideoInfo.xml: a film's, show's or episode's page (WINDOW_DIALOG_VIDEO_INFO; GUIDialogVideoInfo.cpp):
-	3 the thumbnail (Kodi sets it), 4 the plot (Kodi fills it), 50 the cast, or a set's films, or a show's
-	episodes; buttons 8 play, 9 resume (Kodi disables it unless part-watched), 11 trailer, 14 versions, 15 extras,
-	7 my rating, 13 director, 6 refresh, 10 choose art, 12 fanart. Without button 5 (cast / plot) Kodi leaves the
-	plot and the list both shown, as here. Laid out like Lumen's film page: the picture across the top right, title
-	and facts on the left, the plot, the buttons, then the people."""
-	li = 'ListItem'
-	logo = '!String.IsEmpty(ListItem.Art(clearlogo))'
-	# Lumen's film page background and backdrop (Custom_1154)
-	back = [E('include', 'L_ShadedPage'), use('L_InfoBackdrop', art='$INFO[ListItem.Art(fanart)]')]
-	head = [control('image', *box(40, 80, 640, 200), E('texture', '$INFO[ListItem.Art(clearlogo)]', background='true'),
-	                E('aspectratio', 'keep', align='left', aligny='bottom'), vis(logo)),
-	        control('textbox', *box(40, 120, 1000, 160), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'),
-	                E('aligny', 'bottom'), E('label', '$INFO[ListItem.Title]'), vis('!' + logo)),
-	        label(40, 296, 1100, 40, 'L_Meta', 'lumen_text', '$VAR[L_InfoFacts]'),
-	        label(40, 336, 1100, 40, 'L_Meta', 'lumen_text_dim', '$INFO[ListItem.Genre]$INFO[ListItem.Director,  •  ]'),
-	        control('textbox', *box(40, 392, 1000, 172), E('font', 'L_Plot'), E('textcolor', 'lumen_text'),
-	                E('autoscroll', '!System.IdleTime(60)', delay='10000', time='3000', repeat='10000'), id=4)]
-	# hidden from sight: Kodi sets the thumbnail here (3) and reads it back when the art changes
-	thumb = control('image', *box(0, 0, 1, 1), E('texture', ''), vis('false'), id=3)
-
-	def b(id, text, cond=None):
-		return pill_button(id, text, cond, E('ondown', 50))
-	buttons = control('grouplist', *box(40, 596, 1840, 64), E('orientation', 'horizontal'), E('itemgap', 16),
-	                  E('usecontrolcoords', 'true'), E('ondown', 50),
-	                  b(9, '$LOCALIZE[13404]', ENABLED % 9), b(8, '$LOCALIZE[208]'),
-	                  b(11, '$LOCALIZE[20410]', '!String.IsEmpty(ListItem.Trailer)'),
-	                  b(14, '$LOCALIZE[40000]', 'String.IsEqual(ListItem.DBType,movie)'),
-	                  b(15, '$LOCALIZE[40211]', 'String.IsEqual(ListItem.DBType,movie)'),
-	                  b(7, '$LOCALIZE[38023]', ENABLED % 7),
-	                  b(13, '$LOCALIZE[20339]', '!String.IsEmpty(ListItem.Director)'),
-	                  b(6, '$LOCALIZE[184]', ENABLED % 6),
-	                  b(10, '$LOCALIZE[13511]', ENABLED % 10),
-	                  b(12, '$LOCALIZE[20413]', ENABLED % 12), id=9000)
-	CW, CH = 168, 252
-	has = 'Control.HasFocus(50)'
-
-	def person(on):
-		return [control('image', *box(16, 16, CW, CH),
-		                E('texture', 'lumen/white.png', diffuse='lumen/mask_poster.png', colordiffuse='1FFFFFFF')),
-		        control('image', *box(16, 16, CW, CH), E('texture', '$INFO[ListItem.Art(thumb)]', background='true',
-		                                                diffuse='lumen/mask_poster.png'),
-		                E('aspectratio', 'scale', scalediffuse='false')),
-		        label(16, CH + 22, CW, 32, 'L_Meta', 'lumen_text' if on else 'lumen_text', '$INFO[ListItem.Label]',
-		              None, 'center', E('scroll', 'true') if on else None),
-		        label(16, CH + 52, CW, 30, 'L_SrcTag', 'lumen_text_dim', '$INFO[ListItem.Label2]', None, 'center')]
-	people = control('list', *box(24, 700, 1896, CH + 100), E('orientation', 'horizontal'), E('onup', 9000),
-	                 E('scrolltime', 200, tween='cubic', easing='out'), E('preloaditems', 2),
-	                 E('itemlayout', *person(False), height=CH + 100, width=CW + 24),
-	                 E('focusedlayout', *person(True),
-	                   control('image', *box(6, 6, CW + 20, CH + 20), E('texture', 'lumen/ring_poster.png'), vis(has)),
-	                   height=CH + 100, width=CW + 24), id=50)
-	return E('window', E('defaultcontrol', 8, always='true'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         *over_page('info', back, *head, thumb, buttons, people,
-	           CLOCK),
-	         type='dialog')
-
-
 def dialog_video_manager():
 	"""DialogVideoManager.xml: a film's versions or extras (WINDOW_DIALOG_MANAGE_VIDEO_VERSIONS and _EXTRAS;
 	GUIDialogVideoManager*.cpp): 2 the title (Kodi sets it), 50 the versions or extras, 21 play, 26 remove, 27 choose
@@ -495,6 +436,13 @@ def variables():
 	                         condition='String.IsEqual(ListItem.DBType,episode)'),
 	           E('value', '$INFO[ListItem.Year]$VAR[L_RunTime,  •  , min]'
 	                      '$INFO[ListItem.Mpaa,  •  ]$INFO[ListItem.Rating,  •  ★ ]'), name='L_InfoFacts'))
+	v.append(Comment("The plain page (build_about.py), and POV's questions"))
+	about = 'Window(Home).Property(lumen.about.%s)'
+	v.append(variable('L_AboutTitle', ('$INFO[%s]' % about % 'title', '!String.IsEmpty(%s)' % about % 'title'), ('$INFO[%s]' % about % 'label', None)))
+	v.append(variable('L_AboutPlay', ('$LOCALIZE[31880]', 'Integer.IsGreater(%s,0)' % about % 'percent'), ('$LOCALIZE[208]', None)))
+	asks = 'String.IsEqual(Window.Property(tikiskins.nextep_function),%s)'
+	v.append(variable('L_PovAsks', ('$LOCALIZE[31295]', asks % 'confirm'), ('$LOCALIZE[31296]', asks % 'skip_intro'), ('$LOCALIZE[31297]', None)))
+	v.append(variable('L_PovYes', ('$LOCALIZE[208]', asks % 'next_ep'), ('$LOCALIZE[107]', None)))
 	# a square card: its picture, or Kodi's own drawing in the middle; the line under its name
 	v.append(variable('L_CardPicture', ('$INFO[ListItem.Icon]', '!String.StartsWith(ListItem.Icon,default)')))
 	v.append(variable('L_CardIcon', ('$INFO[ListItem.Icon]', 'String.StartsWith(ListItem.Icon,default)')))
@@ -521,7 +469,6 @@ if __name__ == '__main__':
 			('MyFavourites.xml', my_favourites, 'the favourites'),
 			('SmartPlaylistEditor.xml', smart_playlist_editor, 'the smart playlist editor'),
 			('SmartPlaylistRule.xml', smart_playlist_rule, "a smart playlist's rule"),
-			('DialogVideoInfo.xml', dialog_video_info, 'video information'),
 			('DialogVideoManager.xml', dialog_video_manager, 'video versions and extras'),
 			('Custom_1102_TextViewer.xml', text_window, 'the full text of a plot'),
 			('Custom_1104_Fanart.xml', fanart_window, 'a picture full screen')):

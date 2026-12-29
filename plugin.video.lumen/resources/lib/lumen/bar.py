@@ -10,7 +10,7 @@ import io
 import os
 import threading
 
-from lumen import blur, jpegthumb, net, softpng
+from lumen import blur, chosen, jpegthumb, net, softpng
 from lumen.store import save
 
 BACKDROP = (480, 0, 1440, 810)  # x, y, w, h of the Home backdrop on screen; keep in sync with L_Backdrop
@@ -83,7 +83,7 @@ def attach(items, folder, log=print, wait=True):
 				pass
 	todo = []
 	for item in items:
-		meta, fanart = item['meta'], item['art'].get('fanart')
+		meta, fanart = item['meta'], chosen.over(item, item['art']).get('fanart')
 		if not fanart:
 			continue
 		dest = _path(folder, meta, pil)

@@ -29,7 +29,7 @@ from urllib.parse import urlencode
 
 import xbmcgui
 
-from lumen import browse, cards, config, identify, library, wrap
+from lumen import browse, cards, chosen, config, identify, library, wrap
 from lumen.lang import t
 
 SORTS = ('added', 'title', 'year')  # added: also when the skin's setting is empty
@@ -252,7 +252,7 @@ def _signature():
 	"""What the lists are made from: the library, the finished downloads, the watched marks, and how cards look."""
 	from lumen import lang, show
 	index = []
-	for path in (library.FILE, identify.LEFT, identify.SAID):
+	for path in (library.FILE, identify.LEFT, identify.SAID, chosen.FILE):
 		try:
 			st = os.stat(path)
 			index.append((st.st_mtime_ns, st.st_size))

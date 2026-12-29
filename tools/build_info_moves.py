@@ -744,7 +744,7 @@ def film_left():
 	where = '$PARAM[where]'
 	sinks = lambda time, by=60: goes(where, time, slides('0,0', '0,%d' % by, 320))
 	people = [control('group', *box(20 + 176 * k, 740), use('L_TripPerson', c=k)) for k in range(PEOPLE)]
-	starts = [*FILM.lit_buttons({1180: (40, PLAY), 1187: (260, 220), 1182: (230, 240), 1188: (520, 180), 1183: (720, 180), 1185: (520, 180), 1186: (760, 220)}),
+	starts = [*FILM.lit_buttons({1180: (40, PLAY), 1187: (260, 220), 1182: (230, 240), 1188: (520, 180), 1183: (720, 180), 1185: (520, 180), 1186: (760, 220), 1176: (920, 130)}),
 	          *[(had('c%d' % k), 40 + 176 * k, 740, 150, 225, True) for k in range(PEOPLE - 1)], *[(had('m%d' % p), 20 + POSTERS.pitch * p + POSTERS.lit[0], MORE_TOP + POSTERS.lit[1], *POSTERS.lit[2:], True) for p in range(POSTERS.stops)]]
 	left = [person_card('L_TripPerson', from_kept('c')),
 		include('L_FilmGoes', standing(where, 360, lower_there(where, *words(FILM.facts(), 290, '$INFO[Window(Home).Property(lumen.movie.plot)]', 378, 124, where, 330, 374)),
@@ -897,7 +897,7 @@ def show_left():
 	episode = card('L_TripEpisode', WIDE, from_kept('e'), had('e' + NTH), True, 'episode', 'String.IsEqual(%s,%s)' % (kept('episode'), NTH))
 	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.fanart' % c))
 	x, y, w, h = WIDE.lit
-	starts = [*SERIES.lit_buttons({1160: (40, PLAY), 1161: (320, 260), 1157: (600, 300), 1158: (420, 180)}),
+	starts = [*SERIES.lit_buttons({1160: (40, PLAY), 1161: (320, 260), 1157: (600, 300), 1158: (420, 180), 1162: (900, 130)}),
 	          *[('%s + String.IsEqual(Window(Home).Property(lumen.show.season_btn),%d)' % (had('season'), FIRST + 3 * i + k), 40 + 211 * i, 624, 195, 64, False) for i in range(SEASONS) for k in (0, 2)],
 	          *[(lit(c), 20 + WIDE.pitch * c + x, 710 + y, w, h, True) for c in range(WIDE.stops)]]
 	on_episode = '[%s]' % ' | '.join(lit(c) for c in range(WIDE.stops))

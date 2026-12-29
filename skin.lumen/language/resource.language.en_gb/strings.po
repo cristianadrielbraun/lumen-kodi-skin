@@ -2406,3 +2406,27 @@ msgstr ""
 msgctxt "#31294"
 msgid "You have none of these yet."
 msgstr ""
+
+#: /xml/episodes.xml
+#. Asks whether to go on with the next episode
+msgctxt "#31295"
+msgid "Still watching?"
+msgstr ""
+
+#: /xml/episodes.xml
+#. Over a video that is at its intro
+msgctxt "#31296"
+msgid "Skip the intro?"
+msgstr ""
+
+#: /xml/episodes.xml
+#. The next episode, as one ends
+msgctxt "#31297"
+msgid "Up next"
+msgstr ""
+
+#: /xml/Custom_1154_LumenMovie.xml
+#. A button of a film's or a show's page: its pictures, its details fetched again
+msgctxt "#31298"
+msgid "Edit"
+msgstr ""

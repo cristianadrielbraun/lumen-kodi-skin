@@ -21,7 +21,7 @@ import json
 import os
 from urllib.parse import urlencode
 
-from lumen import config, paths, wrap
+from lumen import chosen, config, paths, wrap
 from lumen.lang import t
 
 PICTURES = ('poster', 'fanart', 'clearlogo', 'bar')  # of a title's art, what the cards and the page behind them show
@@ -142,7 +142,7 @@ def art(it, lite):
 	if it.get('kind') == 'tile':
 		pictures = {k: it[k] for k in ('poster', 'fanart')}
 	else:  # no blurred glass behind the top bar in Lite
-		pictures = {k: v for k, v in it['art'].items() if not (lite and k == 'bar')}
+		pictures = {k: v for k, v in chosen.over(it, it['art']).items() if not (lite and k == 'bar')}
 	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
 
 

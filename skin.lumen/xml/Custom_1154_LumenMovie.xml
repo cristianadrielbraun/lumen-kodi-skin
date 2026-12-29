@@ -342,6 +342,24 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 					<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
 					<onclick>$VAR[L_Run]action=subs_retry&amp;id=$INFO[Window(Home).Property(lumen.movie.dl_id)])</onclick>
 				</control>
+				<!-- its pictures, its details again (plugin.video.lumen lumen/artwork.py): only for what is in your library -->
+				<control type="button" id="1176">
+				<include condition="!Skin.HasSetting(lumen_lite)">L_MvButton4</include>
+					<include content="L_NavBack"><param name="sink" value="1199" /></include>
+					<width>auto</width>
+					<height>64</height>
+					<label>$LOCALIZE[31298]</label>
+					<font>L_MenuFocus</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_ButtonUnder</include>
+					<focusedcolor>FF141418</focusedcolor>
+					<textoffsetx>40</textoffsetx>
+					<aligny>center</aligny>
+					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+					<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+					<onclick>$VAR[L_Run]action=mine_edit&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onclick>
+				</control>
 
 			</control>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_Lights1179</include>

@@ -118,6 +118,8 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'set_complete': lambda p: _m('browse').complete(p),  # what is missing of a collection
 	'mine_manage': lambda p: _m('identify').manage(p),
 	'mine_fix': lambda p: _m('correct').fix(p),
+	'mine_edit': lambda p: _m('artwork').edit(p),  # a page's Edit
+	'about': lambda p: _m('about').show(p),  # Kodi's information window, or one of POV's, was to open
 	'dl_pause': lambda p: _m('downloads').pause_toggle(p),
 	'dl_folder': lambda p: _m('downloads').pick_folder(tv=p.get('kind') == 'tv'),  # Lumen settings > Downloads > Download folder
 	'dl_add': lambda p: _m('downloads').add(p),

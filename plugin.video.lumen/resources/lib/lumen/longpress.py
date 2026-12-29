@@ -3,7 +3,7 @@ how soon a short press works.
 
 Kodi does what a key says as it goes down, except for a key that also has a long press: that one waits until it is let go, 0.1
 seconds later with most remotes, 0.3 with infrared ones. In Kodi's own keymap OK, Back and the menu key have one on every screen.
-So while the setting is anything but Kodi's menu, Lumen keeps a keymap in the profile:
+So Lumen keeps a keymap in the profile (with Kodi's menu as the setting only what VIDEOS says is in it):
 
 - Home and the full-list page (CARDS) have Lumen's card rows: there a long OK press and the menu key do what the setting says, and
   the Info key opens the title's page. Kodi gives them to its context menu, which has little to offer on these cards (they have no
@@ -11,6 +11,8 @@ So while the setting is anything but Kodi's menu, Lumen keeps a keymap in the pr
   to 1160; tools/build_pages.py card_key), which sends the card a Select while Home property lumen.longpress is 1, or info for the
   Info key: the card's click (Includes_Lumen.xml L_RowClick) then does that instead of the click's own. On anything but a card the
   key does what it always did.
+- In Kodi's video lists (VIDEOS) the Info key opens Lumen's page of what has the focus too (about.py), by the same dialog: Kodi's way there
+  would first look a file up by itself that isn't in its library, and put it there. This one is kept whatever the setting says.
 - Where holding OK is of no use, it gets no long press ("noop", which Kodi takes for none) and OK works as it goes down: Lumen's
   other pages (PAGES) and menus (MENUS), Kodi's settings, questions and pickers, the player's controls (OTHERS). Holding it does
   nothing more there.
@@ -39,15 +41,22 @@ from lumen import config, paths
 FILE = 'special://profile/keymaps/lumen_longpress.xml'
 CARD_MENU, INFO, LONG_OK, BACK_ONCE, OK_ONCE, LONG_STOP = ('ActivateWindow(%d)' % window for window in range(1158, 1164))
 CARDS = ('home', 'window1153')
-MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156')
+VIDEOS = 'videos'
+MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156', 'window1171')
 PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
 # Kodi's own, and Lumen's menu over the player (1101). Not the windows where holding OK opens a menu: Kodi's libraries, its add-on
 # and file lists, profiles, subtitles, bookmarks, TV. Nor that menu: it closes on such a list, where nothing looks out for a held key.
 OTHERS = ('window1101', 'settings', 'systemsettings', 'servicesettings', 'playersettings', 'mediasettings', 'interfacesettings', 'pvrsettings',
-          'gamesettings', 'addonsettings', 'addoninformation', 'movieinformation', 'selectdialog', 'yesnodialog', 'okdialog', 'sliderdialog',
+          'gamesettings', 'addonsettings', 'addoninformation', 'selectdialog', 'yesnodialog', 'okdialog', 'sliderdialog',
           'textviewer', 'shutdownmenu', 'videoosd', 'musicosd', 'fullscreeninfo', 'osdvideosettings', 'osdaudiosettings', 'osdsubtitlesettings')
 OK, BACK, MENU, INFO_KEYS = ('return', 'enter'), ('browser_back', 'escape'), ('menu', 'c'), ('i', 'info')  # as keyboard.xml names them
 VIDEO = ('fullscreenvideo', 'visualisation')
+
+
+HEAD = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!-- Written by Lumen (plugin.video.lumen lumen/longpress.py): a long OK press or the menu key on a card does what\n'
+        '     Lumen\'s settings > General > Long press a title says, Info opens Lumen\'s page, and OK and Back work as soon as they are\n'
+        '     pressed where holding them has no use. It goes when another skin is in use. -->\n')
 
 
 def _section(window, **devices):
@@ -65,16 +74,17 @@ def _press(keys, action):
 
 def keymap(setting, watched):
 	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too)."""
+	videos = _section(VIDEOS, keyboard=_press(INFO_KEYS, INFO), remote=_press(('info',), INFO))
+	if setting == 'kodi':
+		return HEAD + '<keymap>\n%s</keymap>\n' % videos
+
 	def once(keys, action):
 		return _held(keys) + (_press(keys, action) if watched else [])
 	ok, back = once(OK, OK_ONCE), once(BACK, BACK_ONCE)
 	keys = (ok if setting == 'off' else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
 	remote = _press(('menu', 'title'), CARD_MENU) + _press(('info',), INFO)
-	return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-	        '<!-- Written by Lumen (plugin.video.lumen lumen/longpress.py): a long OK press or the menu key on a card does what\n'
-	        '     Lumen\'s settings > General > Long press a title says, Info opens its page, and OK and Back work as soon as they are\n'
-	        '     pressed where holding them has no use. Set it to Kodi\'s menu there to remove this file. -->\n<keymap>\n%s</keymap>\n') % ''.join(
-		[_section(w, keyboard=keys, remote=remote) for w in CARDS] +
+	return HEAD + '<keymap>\n%s</keymap>\n' % ''.join(
+		[videos] + [_section(w, keyboard=keys, remote=remote) for w in CARDS] +
 		[_section(w, keyboard=lines) for windows, lines in (
 			(MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows])
 
@@ -92,9 +102,11 @@ def log(msg, level=xbmc.LOGINFO):
 def wanted():
 	"""The keymap as it should be, None for none."""
 	setting = xbmc.getInfoLabel('Skin.String(lumen_longpress)')
-	if not config.lumen_skin() or setting == 'kodi':
+	if not config.lumen_skin():
 		return None
-	return old_keymap() if config.old_skin() else keymap(setting, paths.COREELEC)
+	if config.old_skin():
+		return None if setting == 'kodi' else old_keymap()
+	return keymap(setting, paths.COREELEC)
 
 
 def sync():
