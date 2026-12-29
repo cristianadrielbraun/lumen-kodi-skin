@@ -121,7 +121,7 @@ LIT_BOX = {
  'general': (205, 160, 240, 230), 'appearance': (120, 76, 144, 130), 'home': (227, 153, 192, 186), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
 OUT = '#35322D'  # the lit part with its light off
 # The light that flies between Home's gear and General's drawing (build_pages.py flies()): general_disc.png, this part of that drawing, is its lit part whole
-# and white, and over it go light_1..12.png, in Round a shadow that grows until only a crescent is lit, or light_gear.png, in the others the gear
+# and white, and over it go light_1..12.png, in Round a shadow that grows until only a crescent is lit (empty in the others)
 DISC_BOX = 200, 155, 240, 240
 SHADES, CRESCENT = 12, .28  # how much of its width stays lit
 SECTIONS = tuple(LIT_AT)

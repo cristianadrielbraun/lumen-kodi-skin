@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.66.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.66.2" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.50.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.66.1: Going from Home to the settings, the menu's light flies straight into General's drawing, turning once and warming up on the way, and its rays grow out as it arrives; going back it returns to the gear. With Round corners it is a moon, with Soft and Square it carries the gear. From Home, the settings always open on General.</news>
+		<news>0.66.2: The light that flies between Home and the settings turns half way round instead of a full turn, and with Soft and Square corners it no longer carries the gear.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -10109,7 +10109,7 @@
 							<effect type="zoom" start="100.00" end="31.30" time="460" center="1450,359.2" tween="sine" easing="inout" />
 						</animation>
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="rotate" start="0" end="360" time="460" center="1450,359.2" tween="sine" easing="inout" delay="170" />
+							<effect type="rotate" start="0" end="180" time="460" center="1450,359.2" tween="sine" easing="inout" delay="170" />
 							<effect type="fade" start="0" end="100" time="170" />
 						</animation>
 						<control type="image">
@@ -10270,17 +10270,6 @@
 								<effect type="fade" start="100" end="100" time="297" />
 								<effect type="fade" start="100" end="0" time="33" delay="118" />
 								<effect type="fade" start="0" end="100" time="37" />
-							</animation>
-						</control>
-						<control type="image">
-							<left>1330</left>
-							<top>239</top>
-							<width>240</width>
-							<height>240</height>
-							<texture>lumen/settings/light_gear.png</texture>
-							<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-								<effect type="fade" start="100" end="0" time="90" delay="370" />
-								<effect type="fade" start="0" end="100" time="156" />
 							</animation>
 						</control>
 					</control>
@@ -13533,7 +13522,7 @@
 						</animation>
 						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
 							<effect type="fade" start="100" end="100" time="540" />
-							<effect type="rotate" start="0" end="360" time="460" center="1450,359.2" tween="sine" easing="inout" delay="30" />
+							<effect type="rotate" start="0" end="180" time="460" center="1450,359.2" tween="sine" easing="inout" delay="30" />
 							<effect type="fade" start="0" end="100" time="60" />
 						</animation>
 						<control type="image">
@@ -13696,17 +13685,6 @@
 								<effect type="fade" start="100" end="100" time="347" />
 								<effect type="fade" start="100" end="0" time="33" delay="118" />
 								<effect type="fade" start="0" end="100" time="37" />
-							</animation>
-						</control>
-						<control type="image">
-							<left>1330</left>
-							<top>239</top>
-							<width>240</width>
-							<height>240</height>
-							<texture>lumen/settings/light_gear.png</texture>
-							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="fade" start="100" end="100" time="211" />
-								<effect type="fade" start="100" end="0" time="138" />
 							</animation>
 						</control>
 					</control>

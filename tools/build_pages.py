@@ -528,10 +528,10 @@ HUB_AT = [(key, 'Control.HasFocus(%d) + Container(%d).Position(%d)' % (9001 + n,
 OUT = dict(tween='cubic', easing='out')
 
 
-def flies(where, wait, ways, white, gear, *ends):
-	"""The light between Home's gear or its menu and a section's drawing: General's own lit part, turning once, clockwise. It is drawn where that is, and only comes
+def flies(where, wait, ways, white, *ends):
+	"""The light between Home's gear or its menu and a section's drawing: General's own lit part, turning half way round, clockwise. It is drawn where that is, and only comes
 	from elsewhere or goes there. ways: [(when, from x, y, how wide it is there, to x, y, how wide)]; white: when it is as white as the menu's light and the gear,
-	(from 100 to 0 or from 0 to 100, how long, after how long); gear: as white, the gear on it (Soft, Square); ends: more effects of the whole. In Round a shadow
+	(from 100 to 0 or from 0 to 100, how long, after how long); ends: more effects of the whole. In Round a shadow
 	comes over it until only a crescent is lit, or its turning couldn't be seen. Kodi can't move an edge, so that is a stack of pictures, each with more shadow:
 	they come one by one, the next over the last, and go in the opposite order. The user chose all of this, with these numbers, on 2026-12-29."""
 	x, y = GENERAL_AT
@@ -547,8 +547,8 @@ def flies(where, wait, ways, white, gear, *ends):
 		shadows.append(picture('light_%d' % (i + 1), None, fades((0, 100, t1 - t0, wait + t0), (100, 0, t3 - t2, wait + FLIES - t3))))
 	return control('group', *[from_there(when, effect('slide', '%g,%g' % (x0 - x, y0 - y), '%g,%g' % (x1 - x, y1 - y), str(FLIES), **how, **late)) for when, x0, y0, _, x1, y1, _ in ways],
 		control('group', *[from_there(when, effect('zoom', '%.2f' % (100 * w0 / GENERAL_W), '%.2f' % (100 * w1 / GENERAL_W), str(FLIES), center=center, **how, **late)) for when, _, _, w0, _, _, w1 in ways],
-			from_there(where, effect('rotate', '360', '0', str(FLIES), center=center, **how, **late), *ends),
-			picture('general_disc', CREAM), picture('general_disc', 'lumen_focus', fades(white)), *shadows, picture('light_gear', None, fades(*gear))))
+			from_there(where, effect('rotate', '180', '0', str(FLIES), center=center, **how, **late), *ends),
+			picture('general_disc', CREAM), picture('general_disc', 'lumen_focus', fades(white)), *shadows))
 
 
 def dealt():
@@ -567,7 +567,7 @@ def dealt():
 	return include('L_Dealt', visiting(FROM_HOME, *rows_, time=DEALT),
 	               # Home always opens this page on General. Its light goes should the focus leave meanwhile
 	               visiting(FROM_MENU, control('group', vis(HUB_AT[0][1]), anim('Hidden', effect('fade', '100', '0', '120')),
-	                   flies(FROM_MENU, 0, [(FROM_MENU, *GATHERS, MENU_PILL[3], *GENERAL_AT, GENERAL_W)], (100, 0, round(.8 * FLIES), 0), [(0, 100, 90, 0), (100, 0, round(.34 * FLIES), round(.66 * FLIES))],
+	                   flies(FROM_MENU, 0, [(FROM_MENU, *GATHERS, MENU_PILL[3], *GENERAL_AT, GENERAL_W)], (100, 0, round(.8 * FLIES), 0),
 	                         effect('fade', '100', '0', str(SETTLES), delay=str(FLIES)))), time=FLIES + SETTLES + 20))
 
 
@@ -614,7 +614,7 @@ def sunk():
 	size = lambda key: GENERAL_W if key == 'general' else LIT_BOX[key][3] if abs(LIT_BOX[key][2] - LIT_BOX[key][3]) < 18 else LAMP
 	ways = [('%s + %s' % (FROM_HUB, had(key)), *(GENERAL_AT if key == 'general' else (ART[0] + LIT_AT[key][0], ART[1] + LIT_AT[key][1])), size(key), *GEAR_AT, 64) for key, _ in HUB_AT]
 	back = control('group', vis('Control.HasFocus(9010) + !String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), from_there('%s + !%s' % (FROM_HUB, had('general')), effect('fade', '0', '100', '30')),
-		flies(FROM_HUB, LIFTS, ways, (0, 100, round(.35 * FLIES), LIFTS + round(.65 * FLIES)), [(0, 100, round(.3 * FLIES), LIFTS + round(.05 * FLIES))],
+		flies(FROM_HUB, LIFTS, ways, (0, 100, round(.35 * FLIES), LIFTS + round(.65 * FLIES)),
 		      effect('fade', '100', '0', '60', delay=str(LIFTS + FLIES - 30))))
 	return [include('L_SunkUnder', visiting(FROM_SECTION, control('group', fades_(FROM_SECTION), black(*whole)), time=300),
 	                visiting(FROM_HUB, control('group', fades_(FROM_HUB), *lights, control('group', vis('String.IsEmpty(Window(Home).Property(%s))' % LIGHT_AT), black(*whole))), time=300)),

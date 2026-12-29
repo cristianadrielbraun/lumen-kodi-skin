@@ -1178,8 +1178,6 @@ def generate(shape):
 	under.putalpha(gradient(16, 128, False, [(0, 0), (0.35, 110), (1, 255)]).getchannel('A'))
 	save(under, 'fade_under.png')
 	DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420), SHAPE))  # the settings' posters and drawings
-	# the gear on the light that flies there and back (setting_art.py DISC_BOX): as large on it as on Home's gear (gear_fo.png); not in Round, where its turning can't be seen
-	save(Image.new('RGBA', (240, 240), (0, 0, 0, 0)) if SHAPE == 'round' else icon('gear', 240, (20, 20, 24, 255), box=153), 'settings/light_gear.png')
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and
 	# nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')
