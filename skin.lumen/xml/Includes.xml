@@ -16,7 +16,13 @@
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenCurtain.xml" />
 	<include file="Includes_LumenSrcPills.xml" />
-	<include file="Includes_LumenSlots.xml" />
+	<!-- Home's top bar, and what shows and fills its rows: with the Music tab, or without (tools/build_home.py, tools/build_music.py). The add-on loads the skin
+	     again when the tab comes or goes -->
+	<include file="Includes_LumenTopBar.xml" condition="!Skin.HasSetting(lumen_music)" />
+	<include file="Includes_LumenSlots.xml" condition="!Skin.HasSetting(lumen_music)" />
+	<include file="Includes_LumenTopBarMusic.xml" condition="Skin.HasSetting(lumen_music)" />
+	<include file="Includes_LumenSlotsMusic.xml" condition="Skin.HasSetting(lumen_music)" />
+	<include file="Includes_LumenMusic.xml" condition="Skin.HasSetting(lumen_music)" />
 	<include file="Includes_LumenLibraryTab.xml" />
 	<!-- the Library tab's sections, in the view that is chosen (tools/build_library_tab.py): changing it loads the skin again -->
 	<include file="Includes_LumenLibraryWall.xml" condition="!String.IsEqual(Skin.String(lumen_library_view),columns) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)" />

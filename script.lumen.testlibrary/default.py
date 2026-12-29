@@ -3,6 +3,8 @@
 The files are copies of a small video (a clock; two more are in 4K and 1080p), named like real movies and shows; Kodi finds them on TMDb with its own title finders. They are in
 this add-on's own folder, in Movies and TV Shows. No call adds a folder to Kodi's library, and its dialogs can't get to that one on every device:
 so the two are written into Kodi's database as its dialog would. Nothing else in it is touched, and Take it all out undoes it.
+
+It also makes a music collection (records.py): albums and artists that don't exist, for Home's Music tab. Kodi takes that folder by a call.
 """
 import glob
 import json
@@ -19,6 +21,7 @@ import xbmcgui
 import xbmcvfs
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import records  # noqa: E402
 import titles  # noqa: E402
 
 HERE = xbmcaddon.Addon()
@@ -27,6 +30,7 @@ DATA = xbmcvfs.translatePath(HERE.getAddonInfo('profile'))
 LIBRARY, UNPLUGGED = os.path.join(DATA, 'library'), os.path.join(DATA, 'unplugged')
 CLIPS = os.path.join(xbmcvfs.translatePath(HERE.getAddonInfo('path')), 'resources')
 KINDS = (('Movies', 'movies', 'metadata.themoviedb.org.python', 2147483647), ('TV Shows', 'tvshows', 'metadata.tvshows.themoviedb.org.python', 0))
+MUSIC = os.path.join(DATA, 'music')
 LENGTH = 1200  # seconds, of the video
 dialog = xbmcgui.Dialog()
 
@@ -34,6 +38,12 @@ ES = {
 	'Make the test library': 'Crear la biblioteca de prueba',
 	'%d small videos, %d MB in all': '%d videos pequeños, %d MB en total',
 	'Add 4K, versions and extras': 'Agregar 4K, versiones y extras',
+	'Make a music collection': 'Crear una colección de música',
+	'%d albums by artists that don\'t exist, 7 MB': '%d álbumes de artistas que no existen, 7 MB',
+	'Take the music out': 'Quitar la música',
+	'%d of its songs are in Kodi': 'Hay %d de sus canciones en Kodi',
+	'Writing the songs': 'Creando las canciones',
+	'Take out the made-up music?': '¿Quitar la música inventada?',
 	'Your library was made before these were in it': 'Tu biblioteca es de antes de que los tuviera',
 	'New files arrive': 'Llegan archivos nuevos',
 	'Two movies and an episode': 'Dos películas y un episodio',
@@ -64,6 +74,8 @@ ES = {
 	'It is all out.': 'Ya no queda nada.',
 	'Taking it out': 'Quitando todo',
 	'Something went wrong: %s': 'Algo salió mal: %s',
+	'MUSIC': 'La música ya está, y Kodi la está leyendo: tarda menos de un minuto. Después aparece la pestaña Música en el inicio de Lumen.\n\nCada canción es un acorde corto y luego silencio, con la '
+	         'duración que tendría de verdad. Reproduce algunas, para que Escuchado recientemente y Lo más escuchado tengan algo. En Administrar filas, página Música, cada fila puede tener uno de nueve estilos.',
 	'ADDED': 'Ya están, y Kodi los está buscando en TMDb: tarda un minuto.\n\nBlade Runner 2049 en 4K; Interstellar en 4K y en 1080p; La comunidad del anillo en su versión de cine y la '
 	         'extendida; y cuatro extras de Matrix. En Qué probar dice qué mirar.',
 	'ARRIVED': 'Ya están: Ratatouille, The Truman Show y el último episodio de Chernobyl.\n\nEn Lumen: pestaña Biblioteca, botón Administrar, Buscar archivos nuevos. O no hagas nada: '
@@ -77,6 +89,8 @@ ES = {
 	           'episodio 3 de Breaking Bad, en Series. Esto solo cambia la biblioteca de Kodi, no tu historial de MDBList.',
 }
 EN = {
+	'MUSIC': 'The music is there, and Kodi is reading it: that takes less than a minute. After that, the Music tab is on Lumen\'s Home.\n\nEach song is a short chime and then silence, as long as a real '
+	         'one would be. Play a few, so that Recently played and Most played have something. In Manage rows, on the page Music, each row can have one of nine styles.',
 	'ADDED': 'They are there, and Kodi is looking them up on TMDb: it takes a minute.\n\nBlade Runner 2049 in 4K; Interstellar in 4K and in 1080p; The Fellowship of the Ring in its theatrical '
 	         'and its extended version; and four extras of The Matrix. What to try says what to look at.',
 	'ARRIVED': 'They are there: Ratatouille, The Truman Show and the last episode of Chernobyl.\n\nIn Lumen: Library tab, Manage button, Look for new files. Or do nothing: Lumen looks by '
@@ -115,6 +129,9 @@ Breaking Bad, Chernobyl, Dark and others lack some. Fleabag is complete.
 [B]Search and Surprise[/B]
 Search for "secreto", "amelie" or "matrix": yours come first. In Surprise, turn on From your library.
 
+[B]Music[/B]
+Make a music collection, in this add-on's menu, gives Lumen's Music tab 24 albums by 11 artists that don't exist.
+
 [B]Files that come and go[/B]
 In this add-on's menu: New files arrive, Files disappear, Unplug the drive, Stop halfway in Kodi. Each one says what to look at.
 
@@ -147,6 +164,9 @@ A Breaking Bad, Chernobyl, Dark y otras les faltan algunos. Fleabag está comple
 
 [B]Búsqueda y Sorpresa[/B]
 Busca "secreto", "amelie" o "matrix": los tuyos salen primero. En Sorpresa, activa De tu biblioteca.
+
+[B]Música[/B]
+Crear una colección de música, en el menú de este complemento, le da a la pestaña Música de Lumen 24 álbumes de 11 artistas que no existen.
 
 [B]Archivos que van y vienen[/B]
 En el menú de este complemento: Llegan archivos nuevos, Desaparecen archivos, Desconectar el disco, Dejar a medias en Kodi. Cada uno dice qué mirar.
@@ -320,6 +340,50 @@ def stop():
 	dialog.textviewer(t('Stop halfway in Kodi'), t('STOPPED'))
 
 
+def music():
+	"""How many of its songs Kodi has."""
+	return rpc('AudioLibrary.GetSongs', filter={'field': 'path', 'operator': 'startswith', 'value': MUSIC}, limits={'start': 0, 'end': 1}).get('limits', {}).get('total', 0)
+
+
+def sing():
+	bar = xbmcgui.DialogProgress()
+	bar.create(NAME, t('Writing the songs'))
+
+	def step(part):
+		bar.update(int(100 * part))
+		return bar.iscanceled()
+	try:
+		whole = records.write(MUSIC, step)
+	finally:
+		bar.close()
+	if not whole:
+		shutil.rmtree(MUSIC, ignore_errors=True)
+		return
+	rpc('AudioLibrary.Scan', directory=os.path.join(MUSIC, ''))
+	dialog.textviewer(t('Make a music collection'), t('MUSIC'))
+
+
+def hush(asked=True):
+	"""Kodi forgets the songs of a folder that it finds without them. It isn't told to clean its library, as that would also lose what is on a drive that is off now."""
+	if asked and not dialog.yesno(NAME, t('Take out the made-up music?'), yeslabel=t('Take the music out'), nolabel=t('Cancel')):
+		return
+	bar = xbmcgui.DialogProgress()
+	bar.create(NAME, t('Taking it out'))
+	try:
+		for at, _, files in os.walk(MUSIC):
+			for name in files:
+				os.remove(os.path.join(at, name))
+		rpc('AudioLibrary.Scan', directory=os.path.join(MUSIC, ''), showdialogs=False)
+		for n in range(60):
+			xbmc.sleep(500)
+			bar.update(min(99, n * 5))
+			if not xbmc.getCondVisibility('Library.IsScanningMusic') and n > 1:
+				break
+		shutil.rmtree(MUSIC, ignore_errors=True)
+	finally:
+		bar.close()
+
+
 def what():
 	dialog.textviewer(t('What to try'), t('TRY'))
 
@@ -339,6 +403,8 @@ def take_out():
 			shutil.rmtree(at, ignore_errors=True)
 	finally:
 		bar.close()
+	if os.path.isdir(MUSIC):
+		hush(False)
 	rpc('VideoLibrary.Scan', showdialogs=False)  # Lumen looks at what is left when a scan ends
 	log('%d movies and %d shows taken out' % (len(films), len(shows)))
 	dialog.ok(NAME, t('It is all out.'))
@@ -346,8 +412,10 @@ def take_out():
 
 def menu():
 	plugged, away = os.path.isdir(LIBRARY), os.path.isdir(UNPLUGGED)
+	sounds = [(t('Take the music out'), t('%d of its songs are in Kodi') % music(), hush)] if os.path.isdir(MUSIC) else [
+		(t('Make a music collection'), t('%d albums by artists that don\'t exist, 7 MB') % len(records.albums()), sing)]
 	if not (plugged or away):
-		return [(t('Make the test library'), t('%d small videos, %d MB in all') % (len(titles.every()), size() // 1000000), make)]
+		return [(t('Make the test library'), t('%d small videos, %d MB in all') % (len(titles.every()), size() // 1000000), make)] + sounds
 	there = t('%d movies · %d shows · %d episodes in Kodi') % (len(ours('Movie', 'movie')), len(ours('TVShow', 'tvshow')), len(ours('Episode', 'episode')))
 	older = plugged and not any(os.path.exists(path(name)) for name in titles.SPECIAL)
 	return [(t('What to try'), there, what)] + ([(t('Add 4K, versions and extras'), t('Your library was made before these were in it'), add)] if older else []) + ([
@@ -355,7 +423,7 @@ def menu():
 		(t('Files disappear'), t('Two movies and an episode are deleted'), disappear),
 		(t('Stop halfway in Kodi'), t('Two movies and a show, outside Lumen'), stop),
 		(t('Unplug the drive'), t('All the files go away'), unplug)] if plugged else [
-		(t('Plug the drive back in'), t('All the files come back'), plug)]) + [
+		(t('Plug the drive back in'), t('All the files come back'), plug)]) + sounds + [
 		(t('Take it all out'), t('The files, and their titles in Kodi\'s library'), take_out)]
 
 
@@ -365,7 +433,7 @@ def main():
 		picked = dialog.select(NAME, [xbmcgui.ListItem(label, line) for label, line, _ in rows], useDetails=True)
 		if picked < 0:
 			return
-		if rows[picked][2] is not what and scanning():
+		if rows[picked][2] is not what and (scanning() or xbmc.getCondVisibility('Library.IsScanningMusic')):
 			dialog.ok(NAME, t('Kodi is still going through its folders. Try again when it is done.'))
 			continue
 		rows[picked][2]()

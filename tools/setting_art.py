@@ -9,10 +9,14 @@ subtitles on.
 Those here are Round's; Soft and Square have their own (setting_shapes.py), and Home, Add-ons and Appearance are drawn there for all three.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
+import contextlib
+import fcntl
 import io
 import math
+import os
 import re
 import subprocess
+import tempfile
 
 from PIL import Image, ImageChops
 
@@ -129,8 +133,17 @@ GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offs
             '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
 
+@contextlib.contextmanager
+def one():
+	"""ImageMagick may draw with Inkscape, of which there can't be two at a time: nor from another copy of this repository."""
+	with open(os.path.join(tempfile.gettempdir(), 'lumen-svg-%d.lock' % os.getuid()), 'w') as lock:
+		fcntl.flock(lock, fcntl.LOCK_EX)
+		yield
+
+
 def render(svg):
-	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'PNG32:-'], input=svg.encode(), capture_output=True, check=True).stdout
+	with one():
+		png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'PNG32:-'], input=svg.encode(), capture_output=True, check=True).stdout
 	return Image.open(io.BytesIO(png)).convert('RGBA')
 
 
@@ -283,6 +296,7 @@ def looks(corner, w, h):
 
 # The rows of Home as Manage rows draws them (build_manage_rows.py), over the real ones (build_row_styles.py): {style: how tall its cards are}
 ROWS = {'poster': 330, 'wide': 286, 'unfold': 330, 'spine': 330, 'bill': 640, 'logo': 170, 'facts': 330, 'double': 436, 'num': 330}
+MUSIC_ROWS = 'cover', 'round', 'vinyl', 'shelf', 'stage', 'tracks', 'twin', 'rank', 'songs'  # those of the Music tab
 ROW_SCALE = .44
 ROW_W, ROW_H = 845, 282  # a row's picture: the screen's width and the tallest row, at that scale
 
@@ -309,6 +323,36 @@ def row_looks(corner):
 			+ p('M0 230q120-60 250-20t337-30v150h-587z', ground) + '</g>' + c(x + w * .72, y + h / 3, h * .14, thing) + over)
 	bright = lambda x, y, w, h=22: bar(x, y, w, h, '#F2F2F4')
 
+	def record_row(style, n):
+		def sleeve(i, x, y, side, rad=14):
+			sky, thing, ground = PAINTS[n(i) % len(PAINTS)]
+			inside = (c(150, 130, 78, thing) + c(196, 176, 50, ground), ''.join(r(34 + j * 38, 270 - tall, 24, tall, 4, thing) for j, tall in enumerate((90, 150, 120, 200, 140, 170))), p('M-10 300L110 110l80 110 50-60 110 140z', thing), c(150, 150, 96, thing) + c(150, 150, 60, sky) + c(150, 150, 26, thing))[n(i) % 4]
+			return cut(x, y, side, side, rad, '<g transform="translate(%s %s) scale(%.4f)">' % (x, y, side / 300) + r(0, 0, 300, 300, 0, sky) + inside + '</g>')
+		disc = lambda x, y, rad: c(x, y, rad, '#1D1D21') + ''.join(c(x, y, rad * part, 'none', 'stroke="#3A3A42" stroke-width="3"') for part in (.9, .74, .58)) + c(x, y, rad * .33, PAINTS[n(0) % len(PAINTS)][1]) + c(x, y, rad * .05, '#0D0D10')
+		two = lambda i, x, y: bar(x, y, 130 + i * 53 % 90, 18) + bar(x, y + 30, 90 + i * 37 % 60, 14, '#5E5E66')
+		if style == 'cover':
+			return ''.join(sleeve(i, 40 + i * 298, 0, 270) + two(i, 40 + i * 298, 288) for i in range(7))
+		if style == 'round':
+			return ''.join('<clipPath id="o%d">%s</clipPath><g clip-path="url(#o%d)">%s</g>' % (i, c(170 + i * 296, 130, 130, '#fff'), i, sleeve(i + 1, 40 + i * 296, 0, 260, 0)) + bar(100 + i * 296, 282, 140, 18) for i in range(7))
+		if style == 'vinyl':
+			return disc(365, 165, 158) + ''.join(sleeve(i, 40 + i * 358 + (160 if i else 0), 0, 330) for i in range(5))
+		if style == 'shelf':
+			side = lambda i, x: r(x, 0, 62, 330, 5, PAINTS[n(i) % len(PAINTS)][i % 3 and 0 or 2]) + r(x, 0, 62, 330, 5, '#FFFFFF', 'opacity=".07"') + r(x + 23, 120 - i * 31 % 60, 16, 186 + i * 31 % 60, 8, '#C9C9CF')
+			return side(0, 40) + sleeve(1, 110, 0, 330) + ''.join(side(i + 2, 448 + i * 70) for i in range(22))
+		if style == 'stage':
+			return (across(n(0), 40, 0, 1560, 640, 22, r(40, 0, 1560, 640, 0, 'url(#left)') + sleeve(1, 96, 284, 300) + bright(436, 330, 520, 84) + bar(436, 456, 460, 22, '#D0D0D4') + bar(436, 506, 640, 18))
+				+ across(n(1), 1628, 0, 1560, 640, 22))
+		if style == 'tracks':
+			return ''.join(cut(40 + i * 768, 0, 740, 330, 16, r(40 + i * 768, 0, 740, 330, 0, '#33333A' if not i else '#26262C') + sleeve(i, 40 + i * 768, 0, 330, 0)) + bright(396 + i * 768, 30, 220, 24)
+				+ ''.join(bar(396 + i * 768, 88 + j * 32, 200 + j * 47 % 90, 14, '#6E6E77') + bar(716 + i * 768, 88 + j * 32, 40, 14, '#55555E') for j in range(7)) for i in range(3))
+		if style == 'twin':
+			return ''.join(sleeve(i + j * 3, 40 + i * 195, j * 211, 175, 12) for i in range(10) for j in range(2))
+		if style == 'rank':
+			return ''.join('<text x="%d" y="262" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="280" text-anchor="middle" fill="%s" stroke="#8A8A92" stroke-width="%d">%d</text>' % (
+				130 + i * 460, '#F2F2F4' if not i else '#0D0D10', 0 if not i else 5, i + 1) + sleeve(i, 210 + i * 460, 0, 270) + two(i, 210 + i * 460, 288) for i in range(5))
+		return r(28, -4, 590, 80, corner(16), '#F2F2F4') + ''.join(sleeve(i * 4 + j, 40 + i * 614, 6 + j * 86, 60, 8) + bar(120 + i * 614, 14 + j * 86, 170 + (i + j) * 53 % 110, 18, '#141418' if not i + j else '#8A8A92')
+			+ bar(120 + i * 614, 44 + j * 86, 120 + (i + j) * 37 % 60, 14, '#5E5E66') + bar(548 + i * 614, 28 + j * 86, 44, 14, '#5E5E66') for i in range(4) for j in range(4))
+
 	def row(style, k):
 		n = lambda i: i * 5 + k * 4
 		if style == 'poster':
@@ -331,15 +375,18 @@ def row_looks(corner):
 				+ bar(284 + i * 618, 82, 230, 16) + ''.join(bar(284 + i * 618, 140 + j * 32, w, 14, '#6E6E77') for j, w in enumerate((310, 290, 316, 280, 180))) for i in range(4))
 		if style == 'double':
 			return ''.join(upright(n(i) + j * 5, 40 + i * 160, j * 226, 140, 210, 10) for i in range(12) for j in range(2))
+		if style in MUSIC_ROWS:
+			return record_row(style, n)
 		return ''.join('<text x="%d" y="318" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="330" text-anchor="middle" fill="%s" stroke="#8A8A92" stroke-width="%d">%d</text>' % (
 			130 + i * 410, '#F2F2F4' if not i else '#0D0D10', 0 if not i else 5, i + 1) + upright(n(i), 210 + i * 410, 0) for i in range(5))
 	fades_ = '<defs><linearGradient id="left"><stop offset="0" stop-color="#0D0D10" stop-opacity=".85"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient></defs>'
 	svg = lambda w, h, view, body: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (w, h, view, fades_, body))
-	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in ROWS for k in (0, 1)}
+	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in (*ROWS, *MUSIC_ROWS) for k in (0, 1)}
 	# how much of the row a choice shows: as much as makes them all begin 12 from the frame's side and look about as large; and how tall what is in it is
-	seen = {'poster': (800, 330), 'wide': (790, 270), 'unfold': (890, 330), 'spine': (880, 330), 'bill': (1640, 640), 'logo': (600, 170), 'facts': (860, 330), 'double': (1000, 436), 'num': (880, 330)}
+	seen = {'poster': (800, 330), 'wide': (790, 270), 'unfold': (890, 330), 'spine': (880, 330), 'bill': (1640, 640), 'logo': (600, 170), 'facts': (860, 330), 'double': (1000, 436), 'num': (880, 330),
+		'cover': (800, 330), 'round': (800, 310), 'vinyl': (880, 330), 'shelf': (880, 330), 'stage': (1640, 640), 'tracks': (860, 330), 'twin': (900, 386), 'rank': (880, 330), 'songs': (640, 330)}
 	for style, (w, tall) in seen.items():
-		h, left = w * 122 / 228, 30 if style == 'num' else 40
+		h, left = w * 122 / 228, 30 if style in ('num', 'rank') else 24 if style == 'songs' else 40
 		out['style_' + style] = svg(228, 122, '%.1f %.1f %d %.1f' % (left - 12 * w / 228, (tall - h) / 2, w, h), r(-1000, -1000, 6000, 3000, 0, '#0D0D10') + row(style, 0))
 	pill = lambda x, y, w, f, h=64: r(x, y, w, h, corner(h / 2), f)
 	top = lambda tv: (r(700, 0, 1240, 500, 0, '#26384C') + c(1560, 190, 90, '#C98F6B', 'opacity=".8"') + p('M620 470L960 260 1180 370 1400 240 1660 360 1930 260V520H620z', '#1D2A38') + r(690, 0, 1240, 520, 0, 'url(#side)') + r(0, 240, 1930, 280, 0, 'url(#down)')
@@ -349,6 +396,10 @@ def row_looks(corner):
 	        '<linearGradient id="down" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10" stop-opacity="0"/><stop offset=".8" stop-color="#0D0D10"/></linearGradient></defs>')
 	for tv, page in enumerate(('movie', 'tv')):
 		out['top_' + page] = svg(ROW_W, 210, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, 210 / ROW_SCALE), more + top(tv))
+	bars = ''.join(bar(x, 63, wide, f='#141418' if x == 1236 else '#8A8A92') for x, wide in ((834, 100), (1016, 140), (1236, 72))) + ''.join(c(x, 72, 11, '#8A8A92') for x in (608, 682, 758))
+	record = ('<g transform="translate(1490 150) scale(1.1333)">' + cut(0, 0, 300, 300, 14, r(0, 0, 300, 300, 0, '#5B3A44') + c(150, 130, 78, '#D9B38C') + c(196, 176, 50, '#2E1D25')) + '</g>')
+	out['top_music'] = svg(ROW_W, 210, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, 210 / ROW_SCALE), more + r(700, 0, 1240, 500, 0, '#3A2730') + c(1300, 200, 190, '#5B3A44') + r(690, 0, 1240, 520, 0, 'url(#side)') + r(0, 240, 1930, 280, 0, 'url(#down)')
+		+ pill(566, 30, 786, G4, 84) + pill(1202, 40, 140, L) + bars + bright(40, 180, 480, 74) + bar(40, 306, 560) + ''.join(bar(40, 354 + i * 34, w, 14, '#5E5E66') for i, w in enumerate((880, 640))) + record)
 	return out
 
 

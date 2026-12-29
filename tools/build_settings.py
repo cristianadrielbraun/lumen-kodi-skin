@@ -111,6 +111,7 @@ STRINGS = {
     'Lumen start picture': 31248, "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.": 31249,
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
+    'Music': 31311, 'Show the Music tab': 31312, "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.": 31313,
     'Show the Surprise tab': 31920,
     'The dice tab in the top bar, which picks a movie or show for you.': 31921,
     'Zoom on focus': 31922,
@@ -120,7 +121,7 @@ STRINGS = {
     'Slide animations': 31926,
     'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.': 31927,
     'Manage rows': 31928,
-    'The rows of the Movies and TV Shows pages: put them in order, give each a style, and add or remove some.': 31929,
+    'The rows of the Movies, TV Shows and Music pages: put them in order, give each a style, and add or remove some.': 31929,
     'Refresh lists now': 31930,
     'Fetch every row from MDBList right away.': 31931,
     'Titles per row': 31932,
@@ -336,7 +337,7 @@ TABS = [
   (800, 'action', 'Language', "Lumen's menus and Kodi's. Titles and plots follow Metadata language.",
      dict(onclick=PLUGIN % 'language', label2='$VAR[LumenLanguageName]')),
   (801, 'cycle', 'Start on', 'The page Lumen opens on when Kodi starts.',
-     dict(name='lumen_start', values=['movies', 'tv'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows'}[v]))),
+     dict(name='lumen_start', values=['movies', 'tv', 'music'], default='movies', fmt=lambda v: loc({'movies': 'Movies', 'tv': 'TV Shows', 'music': 'Music'}[v]), without=('music', 'Skin.HasSetting(lumen_music)'))),
   (802, 'action', 'Performance', 'Standard: sharp artwork, frosted glass top bar, 40 titles per row. Lite, for weak devices: lighter artwork, no animations, quicker scrolling, and Zoom on focus, Slide animations and Find sources ahead off.',
      dict(onclick=PLUGIN % 'display_mode', label2=[('Skin.HasSetting(lumen_lite)', loc('Lite')), ('!Skin.HasSetting(lumen_lite)', loc('Standard'))])),
   # a card's OK and long OK (Includes_Lumen.xml: L_RowClick; plugin.video.lumen lumen/cardmenu.py, lumen/longpress.py)
@@ -385,7 +386,10 @@ TABS = [
           help_more=' $INFO[Window(Home).Property(lumen.mdblist.reset)]', visible='String.IsEqual(Window(Home).Property(lumen.mdblist),in)')),
   (886, 'action', 'Show on Home', "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back.",
      dict(onclick=PLUGIN % 'local_only', label2=[('Skin.HasSetting(lumen_local)', loc('Only what you have')), ('!Skin.HasSetting(lumen_local)', loc('Everything'))])),
-  (811, 'action', 'Manage rows', 'The rows of the Movies and TV Shows pages: put them in order, give each a style, and add or remove some.', dict(onclick=PLUGIN % 'manage')),
+  (811, 'action', 'Manage rows', 'The rows of the Movies, TV Shows and Music pages: put them in order, give each a style, and add or remove some.', dict(onclick=PLUGIN % 'manage')),
+  # plugin.video.lumen lumen/music.py
+  (893, 'action_toggle', 'Show the Music tab', "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.",
+     dict(onclick=PLUGIN % 'music&amp;do=tab', selected='Skin.HasSetting(lumen_music)')),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
           also=PLUGIN % 'publish', lite=('20', 'Limited to 20 in Lite mode'))),
@@ -778,6 +782,11 @@ for pos, (key, name, _, items) in enumerate(TABS):
                     w('\t\t\t\t\t<onclick condition="%s">Notification(Lumen,%s,10000)</onclick>' % (escape(when), loc("This can use up your debrid service's limits sooner. Check your plan.")))
                 spec['next'] = cycle_next(spec['name'], spec['values'], spec['default'])
                 spec['label2'] = label2(spec['name'], spec['values'], spec['default'], spec['fmt'])
+                if spec.get('without'):  # a value that is only there under a condition: else it is left out, and shows (and counts) as the default
+                    gone, there = spec['without']
+                    left = [v for v in spec['values'] if v != gone]
+                    spec['next'] = [('!%s + %s' % (there, cond), v) for cond, v in cycle_next(spec['name'], left, spec['default'])] + [('!%s' % there, left[1])] + spec['next']
+                    spec['label2'] = [('!%s + String.IsEqual(Skin.String(%s),%s)' % (there, spec['name'], gone), spec['fmt'](spec['default']))] + spec['label2']
                 if spec.get('lite_values'):  # Lite steps through these only; another value shows (and counts) as the first
                     lv, n = spec['lite_values'], spec['name']
                     others = ' + '.join('!String.IsEqual(Skin.String(%s),%s)' % (n, v) for v in lv[1:])

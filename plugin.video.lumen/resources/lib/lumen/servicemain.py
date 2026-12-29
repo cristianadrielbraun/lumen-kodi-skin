@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, curtain, folders, history, lane, lang, library, mine, net, paths, refresh, sources
+from lumen import account, config, curtain, folders, history, lane, lang, library, mine, music, net, paths, refresh, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -201,6 +201,11 @@ class Player(xbmc.Player):
 			self.buffering.abort()
 			self.buffering = None
 		lumen_skin = config.lumen_skin()  # the popovers, the track choice and Up Next need Lumen's windows
+		if music.on():
+			try:
+				music.started(self)
+			except Exception as e:
+				refresh.log('music played not kept: %s' % e, xbmc.LOGWARNING)
 		try:
 			if lumen_skin and self.isPlayingVideo():
 				from lumen import osdtracks
@@ -373,6 +378,7 @@ class Service(xbmc.Monitor):
 		self.stopped = threading.Event()  # restarting on new code: the threads end
 		self.library = library.keeper = library.Keeper(self.pause)  # what Kodi's library has
 		self.folders = folders.Watcher()  # new files in its folders
+		self.music = music.keeper = music.Keeper(self.pause)  # Home's Music tab
 
 	def pause(self, seconds):
 		"""Wait; True when the threads should end (Kodi closing, or a restart on new code)."""
@@ -446,6 +452,7 @@ class Service(xbmc.Monitor):
 		except Exception as e:
 			refresh.log('row styles not told: %s' % e, xbmc.LOGWARNING)
 		self.library_tab()
+		self.music.begin()
 		if paths.COREELEC:
 			try:
 				from lumen import heldkeys
@@ -493,6 +500,11 @@ class Service(xbmc.Monitor):
 			except Exception as e:
 				refresh.log('long press keymap: %s' % e, xbmc.LOGWARNING)
 			self.start_picture()
+			try:  # Home's Music tab, once there is music
+				if not self.player.isPlayingVideo() and not music.keep_tab():
+					self.music.begin()
+			except Exception as e:
+				refresh.log('music: %s' % e, xbmc.LOGWARNING)
 			config._gui.clear()
 			font = config.gui_font()
 			if self.font not in (None, font):
@@ -575,6 +587,8 @@ class Service(xbmc.Monitor):
 					sweep_due = now + 24 * 3600
 					try:
 						refresh.sweep()
+						if music.on():
+							music.sweep()
 					except Exception as e:
 						refresh.log('old files: %s' % e, xbmc.LOGWARNING)
 				else:
@@ -676,6 +690,8 @@ class Service(xbmc.Monitor):
 		if method.startswith('VideoLibrary.'):
 			self.library.told(method, data)
 			self.folders.told(method)
+		elif method.startswith('AudioLibrary.'):
+			self.music.told(method)
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
 			if xbmc.getCondVisibility('Control.HasFocus(9004)'):  # Home's Library tab: the Overview lists no titles, whose posters it has

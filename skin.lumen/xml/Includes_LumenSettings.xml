@@ -1182,6 +1182,14 @@
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
+			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="630" />
+				<param name="left" value="1132" />
+				<param name="top" value="18" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="shown" value="ControlGroup(630).HasFocus()" />
+			</include>
 			<control type="grouplist" id="630">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>639</pagecontrol>
 				<onup>9000</onup><ondown>630</ondown><onback>9000</onback>
@@ -1213,6 +1221,12 @@
 					<label>$LOCALIZE[31928]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
 					<onclick>$VAR[L_Run]action=manage)</onclick>
+				</control>
+				<control type="radiobutton" id="893">
+					<label>$LOCALIZE[31312]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>Skin.HasSetting(lumen_music)</selected>
+					<onclick>$VAR[L_Run]action=music&amp;do=tab)</onclick>
 				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
@@ -2134,12 +2148,18 @@
 			</control>
 	</include>
 	<variable name="LumenSetting801">
+		<value condition="!Skin.HasSetting(lumen_music) + String.IsEqual(Skin.String(lumen_start),music)">$LOCALIZE[31800]</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_start),movies) | String.IsEmpty(Skin.String(lumen_start))]">$LOCALIZE[31800]</value>
 		<value condition="String.IsEqual(Skin.String(lumen_start),tv)">$LOCALIZE[31801]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_start),music)">$LOCALIZE[31311]</value>
 	</variable>
 	<variable name="LumenNext801">
+		<value condition="!Skin.HasSetting(lumen_music) + [String.IsEqual(Skin.String(lumen_start),movies) | String.IsEmpty(Skin.String(lumen_start))]">tv</value>
+		<value condition="!Skin.HasSetting(lumen_music) + String.IsEqual(Skin.String(lumen_start),tv)">movies</value>
+		<value condition="!Skin.HasSetting(lumen_music)">tv</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_start),movies) | String.IsEmpty(Skin.String(lumen_start))]">tv</value>
-		<value condition="String.IsEqual(Skin.String(lumen_start),tv)">movies</value>
+		<value condition="String.IsEqual(Skin.String(lumen_start),tv)">music</value>
+		<value condition="String.IsEqual(Skin.String(lumen_start),music)">movies</value>
 	</variable>
 	<variable name="LumenSetting802">
 		<value condition="Skin.HasSetting(lumen_lite)">$LOCALIZE[31916]</value>
@@ -2528,6 +2548,7 @@
 		<value condition="Control.HasFocus(817)">$LOCALIZE[31852] $INFO[Window(Home).Property(lumen.mdblist.reset)]</value>
 		<value condition="Control.HasFocus(886)">$LOCALIZE[31293]</value>
 		<value condition="Control.HasFocus(811)">$LOCALIZE[31929]</value>
+		<value condition="Control.HasFocus(893)">$LOCALIZE[31313]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>
 		<value condition="Control.HasFocus(812)">$LOCALIZE[31931]</value>

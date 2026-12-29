@@ -27,6 +27,22 @@ MOVIES, TV_SHOWS = '$LOCALIZE[31800]', '$LOCALIZE[31801]'  # skin strings (langu
 TABS = ((9004, 770, 64, 'icon_drive.png', 'library', 0),  # icon tabs (a .png label). Library (build_library_tab.py): hidden when there
         (9005, 846, 64, 'icon_dice.png', 'surprise', 1721),  # is nothing for it, the tabs after it shift left
         (9002, 922, 168, MOVIES, 'movies', 1100), (9003, 1102, 208, TV_SHOWS, 'tv', 1200))
+# The Music tab (build_music.py), which most don't have: with it the bar is wider and starts further left, for what plays to have room beside it. Kodi reads
+# one of two files as the skin loads (Includes.xml): each has the bar, and the variables that know which row and which page there are, its own way.
+MUSIC = 'Skin.HasSetting(lumen_music)'  # lumen/music.py ON
+MUSIC_ROWS, MUSIC_INDEX = 2600, 9901
+MUSIC_NONE = 'Container(%d).ListItemAbsolute(0).Property(none)' % MUSIC_INDEX  # none of its rows has anything
+MUSIC_EMPTY = 2681  # what is there then
+
+
+class Bar:
+	def __init__(self, tabs, glass, name=''):
+		self.tabs, self.glass, self.name = tabs, glass, name
+		self.search = tabs[0][1] - 74  # the search field's x while it is closed
+
+
+PLAIN = Bar(TABS, GLASS)
+WITH_MUSIC = Bar(tuple((id, x - 120, *more) for id, x, *more in TABS) + ((9007, 1202, 140, '$LOCALIZE[2]', 'music', MUSIC_ROWS),), (566, 30, 786, 84), '_music')  # keep in sync with make_textures.py and lumen/bar.py PILL_MUSIC
 # Surprise page: a list of picks for each of its two tabs, the pick first (drawn by the hero below, opened by the page's Open button). Both are kept, so that
 # from one tab to the other the one goes as the other comes: Timers.xml lumen_picks loads the second as soon as the first is there.
 SURPRISE = {'movie': 1710, 'tv': 1715}
@@ -39,7 +55,7 @@ LOWER = 98  # how much further down its title, facts and plot are: under its Mov
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
-ORDER = ('search', 'library', 'surprise', 'movies', 'tv')  # as their tabs are in the top bar, from the left
+ORDER = ('search', 'library', 'surprise', 'movies', 'tv', 'music')  # as their tabs are in the top bar, from the left
 PAGE = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
 # Set by the Lumen service when Kodi's library has something or downloads are on; else no Library tab.
 LIB_ON = library.TAB_ON
@@ -72,6 +88,7 @@ GAP = 2
 KEEP = 2
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLOT_VARS = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenSlots.xml')
+TOP_BAR = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenTopBar.xml')
 TAB_MOVES = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenHomeTabs.xml')
 EMPTY_DIR = 'special://profile/addon_data/plugin.video.lumen/rows/none/'  # nothing in it (rowfiles.py): takes the cards off a list
 SEARCH_PATH = '$VAR[L_Call]action=%s&query=$INFO[Window(Home).Property(lumen.query)]'
@@ -89,11 +106,19 @@ def has_items(i):
 
 def slot(conf_page, n, what):
 	"""A slot's entry in the index: Movies 1, TV 1, Movies 2, TV 2..."""
+	if conf_page == 'music':  # an index of its own
+		return 'Container(%d).ListItemAbsolute(%d).%s' % (MUSIC_INDEX, n - 1, what)
 	return 'Container(%d).ListItemAbsolute(%d).%s' % (INDEX, 2 * (n - 1) + ('movie', 'tv').index(conf_page), what)
 
 
-def pages():
-	out = []
+def music_page():
+	return {'page': 'music', 'group': MUSIC_ROWS, 'tab': 9007, 'rows': [
+		{'id': MUSIC_ROWS + n, 'n': n, 'page': 'music', 'conf_page': 'music', 'include': 'L_MusicRow', 'title': '$INFO[%s]$INFO[%s,$LBRACKETCOLOR 80FFFFFF$RBRACKET    ,$LBRACKET/COLOR$RBRACKET]' % (
+			slot('music', n, 'Label'), slot('music', n, 'Property(by)')), 'path': '$VAR[L_Slot_music_%d]' % n} for n in range(1, SLOTS + 1)]}
+
+
+def pages(music=False):
+	out = [music_page()] if music else []
 	for page, conf_page, base, tab in (('movies', 'movie', 1100, 9002), ('tv', 'tv', 1200, 9003)):
 		rows = [{'id': base + n, 'n': n, 'page': page, 'conf_page': conf_page, 'include': 'L_LandscapeRow' if n == 1 else 'L_PosterRow',
 		         'title': '$INFO[%s]' % slot(conf_page, n, 'Label'),
@@ -137,7 +162,7 @@ def hero_cards(ps):
 	page the first of its rows with results."""
 	out = [('$EXP[L_OnRow]', '')]
 	out += [(PICKED % ON_PICKS[media], str(of)) for media, of in SURPRISE.items()]
-	for page in ORDER:
+	for page in ORDER:  # those that ps has
 		out += [('%s + %s + %s' % (MENU, PAGE % page, cond), of) for cond, of in top_cards(ps, page) if page != 'surprise']
 	return out
 
@@ -163,6 +188,11 @@ def expression(name, condition):
 
 def hero_vars(ps):
 	"""The L_Hero_... variables, and the expressions they choose with."""
+	there = [page for page in ORDER if page != 'music' or any(p['page'] == page for p in ps)]
+	facts = lambda name, parts: (*parts, 'ListItem.Property(facts)') if name == 'meta' and 'music' in there else parts  # a music card's, all in one
+	HERO = [(name, facts(name, parts)) for name, parts in globals()['HERO']]
+	if 'music' in there:
+		HERO.append(('crisp', ('ListItem.Property(crisp)',)))
 	rows = [r for p in ps for r in p['rows']]
 	out = [expression('L_OnRow', on_rows(rows + [{'id': of} for of in SURPRISE.values()]))]
 	cards = []
@@ -179,7 +209,7 @@ def hero_vars(ps):
 	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
 	out.append(variable('L_Hero_scrolled', [('$EXP[L_HomeRest]', '$VAR[L_Hero_plot]')]))
 	no_logo = lambda page: 'String.IsEmpty(Control.GetLabel(%d1))' % HERO_IDS[page]
-	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (at, no_logo(p)) for p, at in HERO_AT.items())), '$VAR[L_Hero_title]')]))  # L_HeroText says why
+	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (at, no_logo(p)) for p, at in HERO_AT.items() if p != 'music' or p in there)), '$VAR[L_Hero_title]')]))  # L_HeroText says why
 	# Each page's own, but in Lite: from tab to tab one goes as the other comes (tab_moves). So what it shows doesn't ask which page is on the screen, but for
 	# the focus: that can already be on a card of the next one.
 	for media, of in SURPRISE.items():  # one for each of its tabs, whose picks stay what they are as the other's come
@@ -187,7 +217,7 @@ def hero_vars(ps):
 		out += [variable('L_Hero_%s_%s' % (own, name), shows(parts, [(None, str(of))])) for name, parts in HERO if name not in ('fanart', 'bar')]
 		out.append(variable('L_Hero_%s_scrolled' % own, [('$EXP[L_HomeRest] + %s' % HERO_AT[own], '$VAR[L_Hero_%s_plot]' % own)]))
 		out.append(variable('L_Hero_%s_name' % own, [(no_logo(own), '$VAR[L_Hero_%s_title]' % own)]))
-	for page in [p for p in HERO_IDS if p in ORDER and p != 'surprise']:
+	for page in [p for p in HERO_IDS if p in there and p != 'surprise']:
 		out.append(expression('L_Top_' + page, '%s | !%s' % (MENU, PAGE % page)))
 		cards = [('$EXP[L_OnRow] + %s' % PAGE % page, '')]
 		for n, (cond, of) in enumerate(top_cards(ps, page), 1):
@@ -211,7 +241,7 @@ def hero_vars(ps):
 TAB_IN, TAB_LAG = library.TAB_IN, library.TAB_LAG  # when the top of a page begins to show, and how much later each layer below it
 TAB_TIME, TAB_BY = 340, 60  # how long a layer is on its way in, and from how far
 TAB_AWAY, TAB_AWAY_BY = 140, 44  # the same for the page that is left: at one speed, as it is gone before it could slow down
-HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'search': 894}  # the logo's id begins like this; the Library tab says no title there; movies: also where there is one hero
+HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'search': 894, 'music': 896}  # the logo's id begins like this; the Library tab says no title there; movies: also where there is one hero
 PICKS_HERO = {'movie': 'surprise', 'tv': 'surprisetv'}
 HERO_AT = {**{page: PAGE % page for page in ORDER if page in HERO_IDS}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
 
@@ -290,7 +320,7 @@ def on_rows(rows):
 def start_picture():
 	"""The picture Kodi started with (Startup.xml, tools/make_splash.py) lies over Home until a first row has its cards, then fades. lumen.splash is only
 	there as Kodi starts, not in Lite, and for three seconds at most (Timers.xml lumen_splash). The keys go to Home all the while."""
-	cards = ' | '.join('Integer.IsGreater(Container(%d).NumItems,0)' % row for row in (1101, 1102, 1103, 1201, 1202, 1203))
+	cards = ' | '.join('Integer.IsGreater(Container(%d).NumItems,0)' % row for row in (1101, 1102, 1103, 1201, 1202, 1203, 2601, 2602))
 	return ['\t\t<control type="image">  <!-- the start picture, until there are cards -->',
 	        '\t\t\t<width>1920</width><height>1080</height><texture>lumen/splash.jpg</texture>',
 	        '\t\t\t<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![%s]</visible>' % cards,
@@ -424,12 +454,14 @@ def build():
 	first = 'String.IsEmpty(Window(Home).Property(lumen.started))'
 	w('\t<defaultcontrol always="false">%d</defaultcontrol>' % LOST)
 	start = 'String.IsEqual(Skin.String(lumen_start),tv)'  # Lumen settings > General > Start on
-	w('\t<onload condition="%s">SetProperty(lumen.page,movies,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + !' + start))
-	w('\t<onload condition="%s">SetProperty(lumen.page,tv,home)</onload>' % escape('String.IsEmpty(Window(Home).Property(lumen.page)) + ' + start))
+	music = 'String.IsEqual(Skin.String(lumen_start),music) + ' + MUSIC
+	starts = ((9002, 'movies', '!%s + ![%s]' % (start, music)), (9003, 'tv', start), (9007, 'music', music))
+	for _, page, on in starts:
+		w('\t<onload condition="%s">SetProperty(lumen.page,%s,home)</onload>' % (escape('String.IsEmpty(Window(Home).Property(lumen.page)) + ' + on), page))
 	# the Surprise tab was hidden (Lumen settings), or there is no Library tab any more, while it was the current page
-	gone = '[%s + %s] | [%s + %s] | %s' % (PAGE % 'surprise', SP_ON[1:], PAGE % 'library', LIB_ON[1:], PAGE % 'downloads')  # downloads: its name before 0.25.0
+	gone = '[%s + %s] | [%s + %s] | [%s + !%s] | %s' % (PAGE % 'surprise', SP_ON[1:], PAGE % 'library', LIB_ON[1:], PAGE % 'music', MUSIC, PAGE % 'downloads')  # downloads: its name before 0.25.0
 	w('\t<onload condition="%s">SetFocus(9002)</onload>' % escape(gone))  # Movies' onfocus sets the page
-	for tab, on in ((9003, start), (9002, '!' + start)):
+	for tab, _, on in reversed(starts):
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
 	# Each of these that runs is sent to every control of Home (tools/sparing.py), at every return to it: so only when it changes something
@@ -459,6 +491,7 @@ def build():
 	bare = lambda name: '<include condition="%s">%s</include>' % (escape(styles.IS_TALL), name)  # a row that takes the hero's place (build_row_styles.py)
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
 	w('\t' + inc('L_HomeOpens'))
+	with_music = lambda name: '<include condition="%s">%s</include>' % (MUSIC, name)  # what build_music.py has of the page
 	w('\t<controls>')
 	w('\t\t<control type="group">  <!-- the whole page -->')
 	w('\t\t%s' % inc('L_HomeOpensElse'))
@@ -467,7 +500,7 @@ def build():
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
 	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack') + wall_inc('L_WallPictureBack'))
-	w('\t\t<control type="group">%s%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), bare('L_BareFades'), param('art', '$VAR[L_Hero_fanart]')))
+	w('\t\t<control type="group">%s%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), bare('L_BareFades') + with_music('L_MusicBareFades'), param('art', '$VAR[L_Hero_fanart]')))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible>%s</control>' % (escape(PAGE % 'search'), inc('L_TabFades')))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_SunkUnder'))
@@ -476,18 +509,19 @@ def build():
 	w('\t\t<control type="list" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><orientation>horizontal</orientation>'
 	  '<itemlayout width="10" height="10" /><focusedlayout width="10" height="10" />'
 	  '<content sortby="playlist">$VAR[L_Rows_index]</content></control>' % INDEX)
+	w('\t\t' + with_music('L_MusicIndex'))
 
 	w('\t\t<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->')
 	w('\t\t<control type="button" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus />'
 	  '<animation effect="fade" start="100" end="100" time="0">Focus</animation>' % LOST)
-	tabs = [(9001, PAGE % 'search'), (9003, PAGE % 'tv'), (9004, PAGE % 'library' + ' + ' + LIB_ON), (9005, PAGE % 'surprise' + ' + ' + SP_ON)]
+	tabs = [(9001, PAGE % 'search'), (9003, PAGE % 'tv'), (9004, PAGE % 'library' + ' + ' + LIB_ON), (9005, PAGE % 'surprise' + ' + ' + SP_ON), (9007, PAGE % 'music' + ' + ' + MUSIC)]
 	tabs.append((9002, ' + '.join('![%s]' % on for _, on in tabs)))
 	for tab, on in tabs:
 		w('\t\t\t<onfocus condition="%s">SetFocus(%d)</onfocus>' % (escape(on), tab))
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeBar'))
-	x.extend(lite_snap(top_bar_background()))
+	w('\t\t<include>L_HomeBarGlass</include>')
 	w('\t\t</control>')
 
 	w('\t\t<control type="group">' + moves('L_HomeWords') + bare('L_BareFades'))
@@ -503,7 +537,7 @@ def build():
 		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')] + more))
 	w('\t\t\t' + hero_text('', [], ' condition="%s"' % LITE))
 	w('\t\t</control>')
-	for page in [p for p in ORDER if p in HERO_IDS]:
+	for page in [p for p in ORDER if p in HERO_IDS and p != 'music']:
 		on = '!' + LITE
 		w('\t\t<control type="group">' + layer(page, 0))
 		if page == 'surprise':
@@ -516,6 +550,7 @@ def build():
 			if media:
 				w('\t\t\t</control>')
 		w('\t\t</control>')
+	w('\t\t' + with_music('L_MusicHero'))
 	w('\t\t<control type="group">' + inc('L_HomeBarBack'))
 	x.extend(setup_panel())
 	w('\t\t</control>')
@@ -550,6 +585,7 @@ def build():
 		w('\t\t\t</control>')
 		w('\t\t</control>')
 
+	w('\t\t' + with_music('L_MusicPage'))
 	w('\t\t<!-- Page: surprise -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<include>L_SurpriseBody</include>')
@@ -576,11 +612,12 @@ def build():
 		w('\t\t<include content="%s">%s%s%s</include>' % (name, param('top', str(ROWS_TOP + 40)), param('shown', shown), ''.join(
 			param(k, v) for k, v in turned.items())))
 	w('\t\t<include condition="%s">L_StyledRings</include>' % escape(styles.STYLED))
+	w('\t\t' + with_music('L_MusicRings'))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
 
-	x.extend(lite_snap(top_bar(moves)))
+	w('\t\t<include>L_HomeTopBar</include>')
 	w('\t\t' + inc('L_Sunk'))
 	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft') + inc('L_SomeoneLeft'))
 	w('\t\t</control>')
@@ -631,6 +668,8 @@ def into(page, rows):
 		return '<onclick condition="%s">ClearProperty(lumen.lib.in,home)</onclick>' % escape(back) + ''.join(
 			'<onclick condition="%s">SetFocus(%d)</onclick>' % (escape('%s + ![%s]' % (on, back)), id) for id, on in library.INTO) + ''.join(
 			'<ondown condition="%s">%d</ondown>' % (escape(on), id) for id, on in library.INTO)
+	if page == 'music':
+		return ''.join('<onclick condition="%s">SetFocus(%d)</onclick><ondown condition="%s">%d</ondown>' % (on, id, on, id) for id, on in ((MUSIC_EMPTY, MUSIC_NONE), (rows, '!' + MUSIC_NONE)))
 	if page != 'surprise':
 		return '<onclick>SetFocus(%d)</onclick><ondown>%d</ondown>' % (rows, rows)
 	tv = escape('String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)')
@@ -655,10 +694,10 @@ def lite_snap(lines):
 	return [anim.sub(both, line) for line in lines]
 
 
-def top_bar_background():
+def top_bar_background(bar=PLAIN):
 	"""Pill behind search + tabs: pre-blurred backdrop slice normally; solid grey that grows left with the
 	search field while search is focused (no blur is drawn during the animation)."""
-	gx, gy, gw, gh = GLASS
+	gx, gy, gw, gh = bar.glass
 	r = gh // 2
 	wx = GLASS_WIDE[0]
 	travel = gx - wx
@@ -667,12 +706,12 @@ def top_bar_background():
 	for k, shown in hidden_count():
 		# k hidden tabs: the bar starts k tab widths further right (mask cut from the left, so the blurred slice
 		# keeps its place over the backdrop); only one of the three groups is ever visible
-		cut, mask = DL_GAP * k, 'bar_mask%s.png' % (k or '')
+		cut, mask = DL_GAP * k, 'bar_mask%s%s.png' % (bar.name, k or '')
 		out.append('\t\t<!-- Top bar pill (%d hidden tabs) -->' % k)
 		out.append('\t\t<control type="group"><left>%d</left><top>%d</top><visible>%s</visible>%s' % (gx, gy, escape(shown), fade_out(SEARCH)))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
 		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include></control>' % (gw, gh, mask, escape(styles.IS_TALL)))
+		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include>%s</control>' % (gw, gh, mask, escape(styles.IS_TALL), '<include>L_MusicBareFades</include>' if bar is WITH_MUSIC else ''))
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
@@ -709,7 +748,7 @@ def hidden_count():
 
 def hidden_after(page):
 	"""Conditions (shown) of the hideable tabs right of `page` ('search' is left of every tab)."""
-	names = ['search'] + [t[4] for t in TABS]
+	names = ['search'] + [t[4] for t in WITH_MUSIC.tabs]
 	return [on for name, on in HIDEABLE if names.index(page) < names.index(name)]
 
 
@@ -720,7 +759,7 @@ def shift_right(page, time=INSTANT):
 		DL_GAP, time, escape(on[1:])) for on in hidden_after(page))
 
 
-def tab_highlight():
+def tab_highlight(bar=PLAIN):
 	"""One highlight sliding between the tabs, made of three pieces that never overlap (overlapping
 	translucent pieces look darker/brighter than the rest while fading): left cap and right cap slide with
 	the tabs' edges; the middle bar slides with the left cap and stretches between them.
@@ -728,7 +767,7 @@ def tab_highlight():
 	from i on, so going to a neighbouring tab runs exactly one step (two zooms running at once, one reversing,
 	multiply and throw the middle bar off). Kodi applies the last listed animation first, so the steps are
 	listed last-to-first."""
-	r = 32
+	r, TABS = 32, bar.tabs
 	anim = lambda effect, to, cond, more='', rest='0,0': tab_step(cond, to, 220, effect, more, rest)
 	steps = []
 	for i in range(1, len(TABS)):
@@ -773,30 +812,32 @@ def tab_highlight():
 	return out
 
 
-def top_bar(moves):
+def top_bar(moves, bar=PLAIN):
+	TABS, sx = bar.tabs, bar.search
 	out = ['\t\t<!-- Top bar: search field that expands left, tabs, clock + settings -->',
 	       '\t\t<control type="group" id="8999">']
 	w = lambda line: out.append('\t\t\t' + line)
 	w('<control type="group">' + moves('L_HomeBar'))
 	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
-	w(image(696, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
-	w(image(710, 54, 36, 36, 'icon_search.png', 'D9FFFFFF', fade_out(SEARCH, 120)))
+	w(image(sx, 40, 64, 64, 'tab_pill.png', '2EFFFFFF', '<visible>%s + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>' % NOT_SEARCH, border=32))
+	w(image(sx + 14, 54, 36, 36, 'icon_search.png', 'D9FFFFFF', fade_out(SEARCH, 120)))
 	# expanded field: right cap stays, middle stretches left, left cap (with icon) slides out
-	travel = 576
+	end = sx + 32  # of its middle, which is 152 to there
+	travel = end - 152
 	# all three pieces fade with identical timing, otherwise one of them shows up before the others
 	collapse = lambda: fade_out(NOT_SEARCH, 200)
-	w(image(728, 40, 32, 64, 'pill_r.png', 'FFFFFFFF', collapse()))
-	w(image(152, 40, 576, 64, 'white.png', 'FFFFFFFF',
-	        tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="728,72"', '100,100') + collapse()))
+	w(image(end, 40, 32, 64, 'pill_r.png', 'FFFFFFFF', collapse()))
+	w(image(152, 40, travel, 64, 'white.png', 'FFFFFFFF',
+	        tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="%d,72"' % end, '100,100') + collapse()))
 	w('<control type="group">')
 	w('\t' + tab_step(NOT_SEARCH, '%d,0' % travel, 280) + collapse())
 	w('\t' + image(120, 40, 32, 64, 'pill_l.png'))
 	w('\t' + image(140, 54, 36, 36, 'icon_search.png', DARK))
 	w('</control>')
-	w('<control type="label"><left>190</left><top>40</top><width>520</width><height>64</height><aligny>center</aligny>'
-	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label>%s</control>' % (DARK, fade_out(NOT_SEARCH, 120)))
-	w('<control type="button" id="9001"><left>696</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />')
+	w('<control type="label"><left>190</left><top>40</top><width>%d</width><height>64</height><aligny>center</aligny>'
+	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label>%s</control>' % (sx - 176, DARK, fade_out(NOT_SEARCH, 120)))
+	w('<control type="button" id="9001"><left>%d</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />' % sx)
 	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
 	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
@@ -804,11 +845,11 @@ def top_bar(moves):
 	  escape('%s + %s' % (LIB_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
 	w('</control>')
 	w('</control>')  # search group
-	out.extend(tab_highlight())
+	out.extend(tab_highlight(bar))
 	# tabs: invisible buttons for focus; labels drawn separately so white/dark text can crossfade
 	(_, x1, w1, _, _, _), (_, x2, _, _, _, _) = TABS[:2]
-	w('<control type="grouplist" id="9000"><left>%d</left><top>40</top><width>800</width><height>64</height>'
-	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft><onright>9010</onright>' % (x1, x2 - x1 - w1))
+	w('<control type="grouplist" id="9000"><left>%d</left><top>40</top><width>%d</width><height>64</height>'
+	  '<orientation>horizontal</orientation><itemgap>%d</itemgap><onleft>9001</onleft>%s' % (x1, TABS[-1][1] + TABS[-1][2] - x1 + 260, x2 - x1 - w1, '<onright condition="%s">9011</onright><onright condition="!%s">9010</onright>' % (PLAYS, PLAYS) if bar is WITH_MUSIC else '<onright>9010</onright>'))
 	for tid, _, width, label, page, rows in TABS:
 		live = ('<visible>%s</visible>' % tab_on(page)) if tab_on(page) else ''
 		if page == 'library':
@@ -843,8 +884,8 @@ def top_bar(moves):
 	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > Appearance > Show clock
 	w('<control type="button" id="9010">' + moves('L_HomeGear') + '<left>1816</left><top>40</top><width>64</width><height>64</height><label />'
 	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
-	  '<onclick>ActivateWindow(1103)</onclick><onleft>%d</onleft>' % TABS[-1][0])
-	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300)):
+	  '<onclick>ActivateWindow(1103)</onclick>%s<onleft>%d</onleft>' % ('<onleft condition="%s">9011</onleft>' % PLAYS if bar is WITH_MUSIC else '', TABS[-1][0]))
+	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), *([('music', MUSIC_ROWS)] if bar is WITH_MUSIC else [])):
 		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
 		if page == 'surprise':  # land on the selected Movies / TV Shows tab
 			tv = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)'
@@ -854,24 +895,42 @@ def top_bar(moves):
 	for id, on in library.INTO:
 		w('\t<ondown condition="%s">%d</ondown>' % (escape('%s + %s' % (PAGE % 'library', on)), id))
 	w('</control>')
+	if bar is WITH_MUSIC:
+		w('<include>L_MusicPill</include>')
 	out.append('\t\t</control>')
 	return out
 
 
-def slot_vars():
+PLAYS = 'Player.HasAudio'
+
+
+def bars(bar):
+	"""Includes_LumenTopBar.xml, or ...Music.xml: the bar at the top of Home."""
+	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
+	moves = lambda name: inc(name) + inc(name + 'Back')  # to and from the settings, and from an info page
+	return '\n'.join(['<?xml version="1.0" encoding="UTF-8"?>', '<!-- GENERATED by tools/build_home.py: the bar at the top of Home -->', '<includes>', '\t<include name="L_HomeBarGlass">',
+		*lite_snap(top_bar_background(bar)), '\t</include>', '\t<include name="L_HomeTopBar">', *lite_snap(top_bar(moves, bar)), '\t</include>', '</includes>']) + '\n'
+
+
+
+
+def slot_vars(music=False):
+	ps = pages(music)
 	"""Includes_LumenSlots.xml: what the rows' lists load, and what the hero shows (a window can't define variables)."""
 	out = ['<?xml version="1.0" encoding="UTF-8"?>', '<!-- GENERATED by tools/build_home.py -->', '<includes>']
 	out.append(variable('L_Rows_index', (
 		('!String.IsEmpty(Window(Home).Property(lumen.rows))', '$INFO[Window(Home).Property(lumen.rows)]'), (None, INDEX_FILE))))
-	for p in pages():
-		if p['page'] in ('movies', 'tv'):
+	if music:
+		out.append(variable('L_Rows_index_music', (('!String.IsEmpty(Window(Home).Property(lumen.rows.music))', '$INFO[Window(Home).Property(lumen.rows.music)]'), (None, INDEX_FILE.replace('/rows/', '/rows_music/')))))
+	for p in ps:
+		if p['page'] in ('movies', 'tv', 'music'):
 			out.extend(slot_var(p, i) for i in range(len(p['rows'])))
 	for name, action in SEARCHES:  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
 		out.append(variable('L_Search_' + name, (*(((LOCAL, EMPTY_DIR),) if name != 'mine' else ()),
 			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % action), (None, EMPTY_DIR))))
 	out.append(variable('L_HomeSetup', [(at, '$INFO[Window(Home).Property(lumen.none.%s)]' % media) for media, at in NONE.items()] + [(None, '$INFO[Window(Home).Property(lumen.setup)]')]))
 	out.extend(home_rows())
-	out.extend(hero_vars(pages()))
+	out.extend(hero_vars(ps))
 	out.append('</includes>')
 	return '\n'.join(out) + '\n'
 
@@ -879,8 +938,11 @@ def slot_vars():
 if __name__ == '__main__':
 	with open(OUT, 'w') as f:
 		f.write(build())
-	with open(SLOT_VARS, 'w') as f:
-		f.write(slot_vars())
+	for bar, name in ((PLAIN, ''), (WITH_MUSIC, 'Music')):
+		with open(SLOT_VARS.replace('.xml', name + '.xml'), 'w') as f:
+			f.write(slot_vars(bar is WITH_MUSIC))
+		with open(TOP_BAR.replace('.xml', name + '.xml'), 'w') as f:
+			f.write(bars(bar))
 	with open(TAB_MOVES, 'w') as f:
 		f.write(tab_moves())
 	print('wrote', os.path.abspath(OUT))

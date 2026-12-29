@@ -628,7 +628,9 @@ ICONS = os.path.join(os.path.dirname(__file__), 'icons')
 
 @functools.lru_cache(maxsize=None)  # some are drawn at one size for several files, and each takes ImageMagick a moment
 def rendered(svg):
-	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'png:-'], input=svg.encode(), capture_output=True, check=True).stdout
+	import setting_art
+	with setting_art.one():
+		png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'png:-'], input=svg.encode(), capture_output=True, check=True).stdout
 	return Image.open(io.BytesIO(png)).convert('RGBA')
 
 
@@ -901,12 +903,57 @@ def row_styles():
 	card_ring('ring_landscape_facts.png', 610, 350, around(16, 10), 4)
 	save(rounded(140, 210, 10), 'mask_poster_small.png')
 	card_ring('ring_poster_small.png', 160, 230, around(10, 10), 4)
+	music_styles()
 	if SHAPE == 'round':  # no corners
+		save(record(), 'record.png')
+		save(rounded(104, 104, 52, exact=True), 'record_label.png')
 		for n in range(1, 11):
 			save(place(n, False), 'place_%d.png' % n)
 			save(place(n, True), 'place_%d_on.png' % n)
 		# over a billboard's picture, for the words on it
 		save(gradient(256, 16, True, [(0, 215), (0.5, 95), (0.75, 0), (1, 0)]), 'bill_left.png')
+
+
+def music_styles():
+	"""The same for the rows of the Music tab (build_music.py), whose cards are square. Their names say to corners.py that they go with the cards."""
+	save(rounded(270, 270, 16), 'mask_cover.png')
+	card_ring('ring_square_cover.png', 290, 290, around(16, 10), 4)
+	save(shadow(270, 270, 16, 40, 18, 170), 'shadow_cover.png')
+	save(rounded(260, 260, face_r(260), exact=True), 'mask_round.png')
+	save(ring(280, 280, face_r(260) + 10 if face_r(260) else 0, 4, exact=True), 'ring_face_big.png')
+	save(rounded(330, 330, 10), 'mask_sleeve.png')
+	card_ring('ring_square_sleeve.png', 350, 350, around(10, 10), 4)
+	save(shadow(330, 330, 10, 40, 18, 170), 'shadow_sleeve.png')
+	save(rounded(62, 330, 6), 'mask_cd.png')
+	save(rounded(740, 330, 16), 'mask_tracks.png')
+	save(rounded(350, 330, 16).crop((0, 0, 330, 330)), 'mask_cover_left.png')
+	card_ring('ring_landscape_tracks.png', 760, 350, around(16, 10), 4)
+	save(rounded(175, 175, 12), 'mask_cover_small.png')
+	card_ring('ring_square_small.png', 195, 195, around(12, 10), 4)
+	save(rounded(60, 60, 8), 'mask_song.png')
+
+
+def record():
+	"""A record, a little lighter than the page it lies on: grooves, two streaks of light, a hole for its label to show through."""
+	side, k = 320, 3
+	big, mid = side * k, side * k / 2
+	img = Image.new('RGB', (big, big), (0x26, 0x26, 0x2B))
+	draw = ImageDraw.Draw(img)
+	for n in range(26):
+		r_ = mid - (8 + n * 3.6) * k
+		tone = 0x31 if n % 5 else 0x1C
+		draw.ellipse((mid - r_, mid - r_, mid + r_, mid + r_), outline=(tone, tone, tone + 5), width=k)
+	light = Image.new('L', (big, big))
+	lit = ImageDraw.Draw(light)
+	for at in (215, 35):
+		lit.pieslice((0, 0, big, big), at, at + 34, fill=62)
+	img = Image.composite(Image.new('RGB', (big, big), (0xC8, 0xC8, 0xD2)), img, light.filter(ImageFilter.GaussianBlur(16 * k)))
+	alpha = Image.new('L', (big, big))
+	draw = ImageDraw.Draw(alpha)
+	draw.ellipse((0, 0, big - 1, big - 1), fill=255)
+	draw.ellipse((mid - 51 * k, mid - 51 * k, mid + 51 * k, mid + 51 * k), fill=0)
+	img.putalpha(alpha)
+	return img.resize((side, side), Image.BOX)
 
 
 def place(n, on):
@@ -1049,6 +1096,11 @@ def generate(shape):
 		cut = Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
 		cut.alpha_composite(rounded(gw - 76 * k, gh, bar_r, exact=True), (76 * k, 0))
 		save(cut, 'bar_mask%d.png' % k)
+	wide = 786  # the same with the Music tab in it (build_home.py WITH_MUSIC)
+	for k in range(3):
+		cut = Image.new('RGBA', (wide, gh), (0, 0, 0, 0))
+		cut.alpha_composite(rounded(wide - 76 * k, gh, bar_r, exact=True), (76 * k, 0))
+		save(cut, 'bar_mask_music%s.png' % (k or ''))
 	save(rounded(gh, gh, bar_r, exact=True), 'bar_pill.png')  # 9-slice, border = gh/2
 	save(rounded(gh, gh, bar_r, exact=True).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
 	save(rounded(gh, gh, bar_r, exact=True).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
@@ -1149,6 +1201,10 @@ def generate(shape):
 	return DONE
 
 
+def drawn(shape):
+	return generate(shape), RUN_PILL[shape]
+
+
 # Kept out of the bundle, as a file: Lumen's add-on names it (special://skin/media/...), and Kodi reads those from disk, never
 # from a bundle. And POV's icon and wide picture (make_brand.py), which are only seen on a few pages.
 LOOSE = ('more_poster.png', 'pov.png', 'pov_wide.png')
@@ -1177,7 +1233,12 @@ def same(a, b):
 
 
 if __name__ == '__main__':
-	sets = {shape: generate(shape) for shape in SHAPES}
+	from multiprocessing import get_context
+	import setting_art  # noqa: F401: its lock is there before there is more than one process
+	with get_context('fork').Pool(len(SHAPES)) as pool:  # each shape has a process
+		done = pool.map(drawn, SHAPES)
+	sets = {shape: images for shape, (images, _) in zip(SHAPES, done)}
+	RUN_PILL.update((shape, pill) for shape, (_, pill) in zip(SHAPES, done))
 	for path, img in sets['round'].items():
 		dest = os.path.join(OUT, path)
 		if path in KEEP_ROUND or path.startswith('/') or (os.path.exists(dest) and same(img, Image.open(dest))):

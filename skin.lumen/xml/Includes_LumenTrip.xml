@@ -5434,210 +5434,7 @@
 				</animation>
 				<control type="group">
 					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),list) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),person)</visible>
-					<control type="group">
-						<left>686</left>
-						<top>30</top>
-						<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>634</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
-						</control>
-						<control type="image">
-							<width>634</width>
-							<height>84</height>
-							<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>634</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
-						</control>
-					</control>
-					<control type="group">
-						<left>686</left>
-						<top>30</top>
-						<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
-						<control type="image">
-							<left>76</left>
-							<top>0</top>
-							<width>558</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
-						</control>
-						<control type="image">
-							<width>634</width>
-							<height>84</height>
-							<texture background="true" diffuse="lumen/bar_mask1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
-						</control>
-						<control type="image">
-							<left>76</left>
-							<top>0</top>
-							<width>558</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
-						</control>
-					</control>
-					<control type="group">
-						<left>686</left>
-						<top>30</top>
-						<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
-						<control type="image">
-							<left>152</left>
-							<top>0</top>
-							<width>482</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
-						</control>
-						<control type="image">
-							<width>634</width>
-							<height>84</height>
-							<texture background="true" diffuse="lumen/bar_mask2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
-						</control>
-						<control type="image">
-							<left>152</left>
-							<top>0</top>
-							<width>482</width>
-							<height>84</height>
-							<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
-						</control>
-					</control>
-					<control type="group">
-						<control type="group">
-							<control type="group">
-								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_library)">Conditional</animation>
-								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
-								<control type="image">
-									<left>696</left>
-									<top>40</top>
-									<width>64</width>
-									<height>64</height>
-									<texture border="32" colordiffuse="2EFFFFFF">lumen/tab_pill.png</texture>
-									<visible>!Control.HasFocus(9001) + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>
-								</control>
-								<control type="image">
-									<left>710</left>
-									<top>54</top>
-									<width>36</width>
-									<height>36</height>
-									<texture colordiffuse="D9FFFFFF">lumen/icon_search.png</texture>
-								</control>
-							</control>
-							<control type="group">
-								<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
-								<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
-								<control type="group">
-									<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
-									<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>
-									<control type="image">
-										<left>770</left>
-										<top>40</top>
-										<width>32</width>
-										<height>64</height>
-										<texture colordiffuse="FF4A4A52">lumen/pill_l.png</texture>
-										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-									</control>
-									<control type="image">
-										<left>802</left>
-										<top>40</top>
-										<width>1</width>
-										<height>64</height>
-										<texture colordiffuse="FF4A4A52">lumen/white.png</texture>
-										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="zoom" start="100,100" end="10400,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="zoom" start="10400,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="zoom" start="100,100" end="138.462,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-									</control>
-									<control type="image">
-										<left>802</left>
-										<top>40</top>
-										<width>32</width>
-										<height>64</height>
-										<texture colordiffuse="FF4A4A52">lumen/pill_r.png</texture>
-										<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-										<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
-										<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
-									</control>
-								</control>
-							</control>
-							<control type="image">
-								<left>784</left>
-								<top>54</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="E6FFFFFF">lumen/icon_drive.png</texture>
-								<visible>!Skin.HasSetting(lumen_no_library)</visible>
-								<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
-							</control>
-							<control type="image">
-								<left>860</left>
-								<top>54</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="E6FFFFFF">lumen/icon_dice.png</texture>
-								<visible>!Skin.HasSetting(lumen_no_surprise)</visible>
-							</control>
-							<control type="label">
-								<left>922</left>
-								<top>40</top>
-								<width>168</width>
-								<height>64</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_Menu</font>
-								<textcolor>E6FFFFFF</textcolor>
-								<label>$LOCALIZE[31800]</label>
-							</control>
-							<control type="label">
-								<left>1102</left>
-								<top>40</top>
-								<width>208</width>
-								<height>64</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_Menu</font>
-								<textcolor>E6FFFFFF</textcolor>
-								<label>$LOCALIZE[31801]</label>
-							</control>
-						</control>
-						<control type="label">
-							<left>1430</left>
-							<top>40</top>
-							<width>350</width>
-							<height>64</height>
-							<align>right</align>
-							<aligny>center</aligny>
-							<font>L_Clock</font>
-							<textcolor>B3FFFFFF</textcolor>
-							<label>$INFO[System.Time]</label>
-							<visible>!Skin.HasSetting(lumen_no_clock)</visible>
-						</control>
-					</control>
-					<control type="image">
-						<left>1816</left>
-						<top>40</top>
-						<width>64</width>
-						<height>64</height>
-						<texture>lumen/gear_nf.png</texture>
-					</control>
+					<include>L_TripBar</include>
 					<control type="group">
 						<left>1160</left>
 						<top>130</top>
@@ -5919,6 +5716,441 @@
 					</control>
 				</control>
 			</control>
+		</control>
+	</include>
+	<include name="L_TripBar">
+		<include content="L_TripBarPlain" condition="!Skin.HasSetting(lumen_music)" />
+		<include content="L_TripBarMusic" condition="Skin.HasSetting(lumen_music)" />
+	</include>
+	<include name="L_TripBarPlain">
+		<control type="group">
+			<left>686</left>
+			<top>30</top>
+			<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>634</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>634</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>634</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>686</left>
+			<top>30</top>
+			<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+			<control type="image">
+				<left>76</left>
+				<top>0</top>
+				<width>558</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>634</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>76</left>
+				<top>0</top>
+				<width>558</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>686</left>
+			<top>30</top>
+			<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
+			<control type="image">
+				<left>152</left>
+				<top>0</top>
+				<width>482</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>634</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>152</left>
+				<top>0</top>
+				<width>482</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<control type="group">
+				<control type="group">
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_library)">Conditional</animation>
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
+					<control type="image">
+						<left>696</left>
+						<top>40</top>
+						<width>64</width>
+						<height>64</height>
+						<texture border="32" colordiffuse="2EFFFFFF">lumen/tab_pill.png</texture>
+						<visible>!Control.HasFocus(9001) + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>
+					</control>
+					<control type="image">
+						<left>710</left>
+						<top>54</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="D9FFFFFF">lumen/icon_search.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
+					<control type="group">
+						<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
+						<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>
+						<control type="image">
+							<left>770</left>
+							<top>40</top>
+							<width>32</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/pill_l.png</texture>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>802</left>
+							<top>40</top>
+							<width>1</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/white.png</texture>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="zoom" start="100,100" end="10400,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="zoom" start="10400,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="zoom" start="100,100" end="138.462,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>802</left>
+							<top>40</top>
+							<width>32</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/pill_r.png</texture>
+							<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+						</control>
+					</control>
+				</control>
+				<control type="image">
+					<left>784</left>
+					<top>54</top>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="E6FFFFFF">lumen/icon_drive.png</texture>
+					<visible>!Skin.HasSetting(lumen_no_library)</visible>
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
+				</control>
+				<control type="image">
+					<left>860</left>
+					<top>54</top>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="E6FFFFFF">lumen/icon_dice.png</texture>
+					<visible>!Skin.HasSetting(lumen_no_surprise)</visible>
+				</control>
+				<control type="label">
+					<left>922</left>
+					<top>40</top>
+					<width>168</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[31800]</label>
+				</control>
+				<control type="label">
+					<left>1102</left>
+					<top>40</top>
+					<width>208</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[31801]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>1430</left>
+				<top>40</top>
+				<width>350</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>L_Clock</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Skin.HasSetting(lumen_no_clock)</visible>
+			</control>
+		</control>
+		<control type="image">
+			<left>1816</left>
+			<top>40</top>
+			<width>64</width>
+			<height>64</height>
+			<texture>lumen/gear_nf.png</texture>
+		</control>
+	</include>
+	<include name="L_TripBarMusic">
+		<control type="group">
+			<left>566</left>
+			<top>30</top>
+			<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>786</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>786</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask_music.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>786</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>566</left>
+			<top>30</top>
+			<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+			<control type="image">
+				<left>76</left>
+				<top>0</top>
+				<width>710</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>786</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask_music1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>76</left>
+				<top>0</top>
+				<width>710</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>566</left>
+			<top>30</top>
+			<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
+			<control type="image">
+				<left>152</left>
+				<top>0</top>
+				<width>634</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
+			</control>
+			<control type="image">
+				<width>786</width>
+				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask_music2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>152</left>
+				<top>0</top>
+				<width>634</width>
+				<height>84</height>
+				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<control type="group">
+				<control type="group">
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_library)">Conditional</animation>
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
+					<control type="image">
+						<left>576</left>
+						<top>40</top>
+						<width>64</width>
+						<height>64</height>
+						<texture border="32" colordiffuse="2EFFFFFF">lumen/tab_pill.png</texture>
+						<visible>!Control.HasFocus(9001) + !Control.HasFocus(9010) + String.IsEqual(Window(Home).Property(lumen.page),search)</visible>
+					</control>
+					<control type="image">
+						<left>590</left>
+						<top>54</top>
+						<width>36</width>
+						<height>36</height>
+						<texture colordiffuse="D9FFFFFF">lumen/icon_search.png</texture>
+					</control>
+				</control>
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="220" tween="cubic" easing="out" reversible="false" condition="ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)">Conditional</animation>
+					<animation effect="fade" start="0" end="100" time="220" tween="cubic" easing="out" reversible="false" condition="![ControlGroup(9000).HasFocus() | Control.HasFocus(9001) | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)]">Conditional</animation>
+					<control type="group">
+						<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]">Conditional</animation>
+						<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![Skin.HasSetting(lumen_no_surprise) + [String.IsEqual(Window(Home).Property(lumen.page),library)]]">Conditional</animation>
+						<control type="image">
+							<left>650</left>
+							<top>40</top>
+							<width>32</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/pill_l.png</texture>
+							<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>682</left>
+							<top>40</top>
+							<width>1</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/white.png</texture>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="zoom" start="100,100" end="10400,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="zoom" start="10400,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="zoom" start="100,100" end="138.462,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="zoom" start="100,100" end="52.778,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="zoom" start="52.778,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+						</control>
+						<control type="image">
+							<left>682</left>
+							<top>40</top>
+							<width>32</width>
+							<height>64</height>
+							<texture colordiffuse="FF4A4A52">lumen/pill_r.png</texture>
+							<animation effect="slide" start="0,0" end="152,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="152,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="220,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="220,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="180,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="180,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="76,0" time="220" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
+							<animation effect="slide" start="76,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),surprise) | String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+						</control>
+					</control>
+				</control>
+				<control type="image">
+					<left>664</left>
+					<top>54</top>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="E6FFFFFF">lumen/icon_drive.png</texture>
+					<visible>!Skin.HasSetting(lumen_no_library)</visible>
+					<animation effect="slide" end="76,0" time="1" tween="cubic" easing="out" condition="Skin.HasSetting(lumen_no_surprise)">Conditional</animation>
+				</control>
+				<control type="image">
+					<left>740</left>
+					<top>54</top>
+					<width>36</width>
+					<height>36</height>
+					<texture colordiffuse="E6FFFFFF">lumen/icon_dice.png</texture>
+					<visible>!Skin.HasSetting(lumen_no_surprise)</visible>
+				</control>
+				<control type="label">
+					<left>802</left>
+					<top>40</top>
+					<width>168</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[31800]</label>
+				</control>
+				<control type="label">
+					<left>982</left>
+					<top>40</top>
+					<width>208</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[31801]</label>
+				</control>
+				<control type="label">
+					<left>1202</left>
+					<top>40</top>
+					<width>140</width>
+					<height>64</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Menu</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[2]</label>
+				</control>
+			</control>
+			<control type="label">
+				<left>1430</left>
+				<top>40</top>
+				<width>350</width>
+				<height>64</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>L_Clock</font>
+				<textcolor>B3FFFFFF</textcolor>
+				<label>$INFO[System.Time]</label>
+				<visible>!Skin.HasSetting(lumen_no_clock)</visible>
+			</control>
+		</control>
+		<control type="image">
+			<left>1816</left>
+			<top>40</top>
+			<width>64</width>
+			<height>64</height>
+			<texture>lumen/gear_nf.png</texture>
 		</control>
 	</include>
 	<include name="L_HomeLeft">

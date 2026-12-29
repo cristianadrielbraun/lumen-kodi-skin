@@ -2366,8 +2366,8 @@ def card_menu():
 	         type='dialog', id='1156')
 
 
-CARD = ('ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | '
-        'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)]')
+CARD = ('[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | '
+        'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]')
 
 
 # an item of Kodi's video lists that Lumen has a page for: not an add-on, nor a music video (Kodi shows its album), an actor...

@@ -58,10 +58,12 @@ def sync(rows):
 	"""Give the skin the rows' styles if they aren't what it has: it is loaded again, and comes back where it was."""
 	if not config.lumen_skin() or config.skin_before(*SINCE):
 		return
-	new = told(rows)
-	if new == xbmc.getInfoLabel('Skin.String(%s)' % SETTING):
+	from lumen import music
+	new, changed = told(rows), music.sync()  # the Music tab's have a string of their own
+	if new != xbmc.getInfoLabel('Skin.String(%s)' % SETTING):
+		xbmc.executebuiltin('Skin.SetString(%s,%s)' % (SETTING, new) if new else 'Skin.Reset(%s)' % SETTING)
+	elif not changed:
 		return
-	xbmc.executebuiltin('Skin.SetString(%s,%s)' % (SETTING, new) if new else 'Skin.Reset(%s)' % SETTING)
 	xbmc.sleep(200)  # let it land
 	back = config.place()
 	config.come_back(back)

@@ -66,6 +66,9 @@ def publish():
 	from lumen import rowfiles
 	rowfiles.publish(rows(), store())
 	publish_none()
+	from lumen import music
+	if music.on():
+		music.publish()
 
 
 NONE_YET = {'movie': 'You have no movies yet. Add their folder in Lumen settings > Home > Library, or set Show on Home to Everything.',

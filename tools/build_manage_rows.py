@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generates skin.lumen/xml/script-lumen-rows.xml: Manage rows, where the rows of Movies and TV Shows are put together (plugin.video.lumen lumen/builder.py).
+"""Generates skin.lumen/xml/script-lumen-rows.xml: Manage rows, where the rows of Movies, TV Shows and Music are put together (plugin.video.lumen lumen/builder.py).
 
 Run: python3 tools/build_manage_rows.py, then build_all_lights.py. The drawings are setting_art.row_looks(), saved by make_textures.py.
 
 At the left the page as Home has it, drawn small: what is over the rows, the rows, each in its style, and Add a row at the end. At the right the selected row:
 its name, the styles it can have, and what else can be done with it; for Add a row, what there is to add. builder.py says it all in properties of the window:
 
-  b.page   movie or tv      b.at      the id of the selected row's button        b.moving  a row is being moved
+  b.page   movie, tv or music      b.at      the id of the selected row's button        b.moving  a row is being moved
   b.held   it takes the ring along, until builder.py knows where the page has come to rest
   b.name, b.from   the selected row, and where its titles come from
   b.open, b.ready   the window has been loaded: its panel comes in; that has come to rest: what is on it fades in
@@ -27,12 +27,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SLOTS, FIRST = 24, 100  # lumen/config.py SLOTS; the first row's button
 HEAD = 40  # a row's name, over its cards
 ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}  # keep in sync with lumen/builder.py
+ROOM.update({'cover': 198, 'round': 198, 'vinyl': 198, 'shelf': 198, 'stage': 336, 'tracks': 198, 'twin': 246, 'rank': 198, 'songs': 198})  # Music's
 SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
 PART = LEAST - 4  # the ring round the selected row is of four parts, two ends and two pieces of its sides, which lie over each other as far as the row is low. They are all
 CORNER = 16  # there in the lowest, as tall as this, so each leaves free the corners that aren't its own
 TURNS = 3  # keep in sync with lumen/builder.py
 TIME = 220  # ms, as long as the page takes to scroll
-PLACE, WAIT, ADD, MOVIES, SHOWS, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 21, 9, 199, 30, 31, 50, 60, 9000, 41, 42, 43
+PLACE, WAIT, ADD, MOVIES, SHOWS, MUSIC, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 21, 9, 199, 30, 31, 32, 50, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
 CARD_W, CARD_H, STEP, TALL = 228, 122, 251, 180  # a style's drawing, and from one to the next
@@ -54,7 +55,7 @@ def window():
 
 	def goes(n):
 		"""From row n up and down. A row that is moved stays among those that can be."""
-		up = [E('onup', MOVIES, condition='String.IsEqual(%s,movie)' % prop('page')), E('onup', SHOWS, condition='String.IsEqual(%s,tv)' % prop('page'))] if n == 0 else [
+		up = [E('onup', MOVIES, condition='String.IsEqual(%s,movie)' % prop('page')), E('onup', SHOWS, condition='String.IsEqual(%s,tv)' % prop('page')), E('onup', MUSIC, condition='String.IsEqual(%s,music)' % prop('page'))] if n == 0 else [
 			E('onup', FIRST + n - 1, condition='!' + moving if n == 1 else None)]
 		if n == 1:
 			up.append(E('onup', 'noop', condition=moving))
@@ -120,15 +121,18 @@ def window():
 				*[image(0, y, 868, tall, 'lumen/settings/rows_ring_%s.png' % picture, None, None, None, *glides(part)) for part, picture, y, tall in (
 					('high', 'side', CORNER, PART - 2 * CORNER), ('low', 'side', CORNER, PART - 2 * CORNER), ('top', 'top', 0, PART - CORNER), ('end', 'end', CORNER, PART - CORNER))]))]
 
-	# the pages: the one that shows has a soft pill, the focus a white one
-	tab_w, tab_x = 210, PAD + PAGE_W - 2 * 210
-	tab = lambda id, n, key: control('button', *box(tab_x + n * tab_w, 32, tab_w, 64), E('font', 'L_MenuFocus'), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'),
-		E('align', 'center'), E('aligny', 'center'), E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'), E('texturenofocus', ''), E('label', said(key)),
-		E('onleft', MOVIES if n else 'noop'), E('onright', 'noop' if n else SHOWS), E('onup', 'noop'), E('ondown', FIRST), id=id)
-	tabs = [image(tab_x, 32, 2 * tab_w, 64, 'lumen/pill.png', 'lumen_button', '32'),
-		control('group', use_if('!' + LITE, 'L_GlideStep', at='String.IsEqual(%s,tv)' % prop('page'), by='%d,0' % tab_w, time=180), use_if(LITE, 'L_GlideStep', at='String.IsEqual(%s,tv)' % prop('page'), by='%d,0' % tab_w, time=1),
+	# the pages: the one that shows has a soft pill, the focus a white one. With Music, while Home has it, the others are one further to the left
+	tab_w, tab_x, has_music = 190, PAD + PAGE_W - 2 * 190, 'Skin.HasSetting(lumen_music)'
+	tab = lambda id, n, key, right, when=None: control('button', *box(tab_x + n * tab_w, 32, tab_w, 64), vis(when), E('font', 'L_MenuFocus'), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'),
+		E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 12), E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'), E('texturenofocus', ''), E('label', said(key)),
+		E('onleft', (MOVIES, SHOWS)[n - 1] if n else 'noop'), *right, E('onup', 'noop'), E('ondown', FIRST), id=id)
+	on_page = lambda *pages: ' | '.join('String.IsEqual(%s,%s)' % (prop('page'), page) for page in pages)
+	tabs = [control('group', E('animation', 'Conditional', effect='slide', start='0,0', end='-%d,0' % tab_w, time='1', condition=has_music),
+		image(tab_x, 32, 2 * tab_w, 64, 'lumen/pill.png', 'lumen_button', '32', '!' + has_music), image(tab_x, 32, 3 * tab_w, 64, 'lumen/pill.png', 'lumen_button', '32', has_music),
+		control('group', *[use_if(lite, 'L_GlideStep', at=at, by='%d,0' % tab_w, time=time) for at in (on_page('tv', 'music'), on_page('music')) for lite, time in (('!' + LITE, 180), (LITE, 1))],
 			image(tab_x, 32, tab_w, 64, 'lumen/pill.png', 'lumen_soft', '32')),
-		tab(MOVIES, 0, 'movies'), tab(SHOWS, 1, 'shows')]
+		tab(MOVIES, 0, 'movies', [E('onright', SHOWS)]), tab(SHOWS, 1, 'shows', [E('onright', MUSIC, condition=has_music), E('onright', 'noop', condition='!' + has_music)]),
+		tab(MUSIC, 2, 'music', [E('onright', 'noop')], has_music))]
 
 	# the selected row
 	# three columns from LEFT to as far from the window's right side as the page is from its left: the styles, and the three buttons, each under one

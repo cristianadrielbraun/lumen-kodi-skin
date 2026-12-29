@@ -207,11 +207,12 @@ KEEPS_ON = anim('Focus', 'fade', 100, 100, 1, 'false')
 CLOSED = {}  # how wide: its include
 
 
-def turn_includes(narrow):
+def turn_includes(narrow, OPEN=OPEN, card=None):
 	"""L_Turns<narrow>: the open picture grows out of the closed card's width, and shrinks to it. To the right (OnNext) the edge that moves is the left one of the card that
 	opens and the right one of the card that closes; to the left the other way round. L_Rides<narrow>: what keeps its size goes with the left edge.
 	By the time a card closes to the left Kodi has already put it where it will be, further right. So L_Shuts<narrow> has the open picture a second time, only for that, as much
 	further left; not the first one moved there, as Kodi cuts at the list's edge what is beyond it before it is moved."""
+	card = card or open_card()
 	by, thin = OPEN - narrow, '%.3f,100' % (100 * narrow / OPEN)
 	center = lambda x: ' center="%d,0"' % x
 	gone = 'fade', 100, 0, 40, ' delay="%d"' % (TURN - 40)  # under the closed card by then, whose corners are rounder
@@ -220,7 +221,7 @@ def turn_includes(narrow):
 	of = lambda name, what: '<include name="L_%s%d"><definition>%s</definition></include>' % (name, narrow, what)
 	return (of('Turns', KEEPS_ON + turn('Unfocus', 'OnNext', ('zoom', '100,100', thin, TURN, center(20)), gone) + turn('Unfocus', 'OnPrevious', hidden) + grows(20)) +
 		of('Shuts', group(anim('Focus', 'fade', 0, 0, 1), turn('Unfocus', 'OnPrevious', ('zoom', '100,100', thin, TURN, center(20 - by + OPEN)), gone), turn('Unfocus', 'OnNext', hidden), grows(20 - by),
-			group(open_card(), x=-by), when=ON)) +
+			group(card, x=-by), when=ON)) +
 		of('Rides', KEEPS_ON + turn('Unfocus', 'OnPrevious', ('slide', '-%d,0' % by, '0,0', TURN, '')) + turn('Focus', 'OnNext', ('slide', '%d,0' % by, '0,0', TURN, ''))))
 
 
@@ -233,11 +234,11 @@ def open_card():
 		settle(OPEN, 330, 'mask_open.png'))
 
 
-def opens(closed, narrow, mask):
-	"""A card that opens into its wide picture. closed: what is seen of it closed, which goes with the picture's left edge and dissolves in it; narrow: how wide that is."""
-	CLOSED[narrow] = closed_include(narrow, closed, mask)
-	return (group(not_lite('L_Turns%d' % narrow), open_card()) + not_lite('L_Shuts%d' % narrow) +
-		group(not_lite('L_Rides%d' % narrow), not_lite('L_Closed%d' % narrow), marks()) + nearby())
+def opens(closed, narrow, mask, card=None, wide=OPEN, marked=None, near=None, keep=CLOSED):
+	"""A card that opens into its wide picture, or another (card, wide; the Music tab's: build_music.py, which keeps what is written once itself). closed: what is seen of it closed, which goes with the picture's left edge and dissolves in it; narrow: how wide that is."""
+	keep[narrow] = closed_include(narrow, closed, mask)
+	return (group(not_lite('L_Turns%d' % narrow), card or open_card()) + not_lite('L_Shuts%d' % narrow) +
+		group(not_lite('L_Rides%d' % narrow), not_lite('L_Closed%d' % narrow), marks() if marked is None else marked) + (nearby() if near is None else near))
 
 
 def closed_include(narrow, closed, mask):

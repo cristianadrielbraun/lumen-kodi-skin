@@ -1218,7 +1218,7 @@ msgstr ""
 #: /xml/Includes_LumenSettings.xml
 #. help
 msgctxt "#31929"
-msgid "The rows of the Movies and TV Shows pages: put them in order, give each a style, and add or remove some."
+msgid "The rows of the Movies, TV Shows and Music pages: put them in order, give each a style, and add or remove some."
 msgstr ""
 
 #: /xml/SkinSettings.xml
@@ -2458,4 +2458,39 @@ msgstr ""
 #: /xml/Includes_Lumen.xml
 msgctxt "#31306"
 msgid "Removing from My List"
+msgstr ""
+
+#: /xml/Includes_LumenMusic.xml
+msgctxt "#31307"
+msgid "Your music goes here"
+msgstr ""
+
+#: /xml/Includes_LumenMusic.xml
+msgctxt "#31308"
+msgid "Choose the folder with your music, or fill a row from a music or radio add-on."
+msgstr ""
+
+#: /xml/Includes_LumenMusic.xml
+msgctxt "#31309"
+msgid "Choose a music folder"
+msgstr ""
+
+#: /xml/Includes_LumenMusic.xml
+msgctxt "#31310"
+msgid "Add a row from an add-on"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31311"
+msgid "Music"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31312"
+msgid "Show the Music tab"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31313"
+msgid "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it."
 msgstr ""

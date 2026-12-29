@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 
 import build_home as home
 import build_library_tab as library
-from build_dialogs import AHEAD, E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, vis, write
+from build_dialogs import AHEAD, E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, use_if, vis, write
 from build_pages import OUT, settled
 from sparing import spare, written as writes
 import build_pages
@@ -224,7 +224,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name in ('L_FadeTime', 'L_BareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
+		if name in ('L_FadeTime', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}
@@ -411,9 +411,9 @@ def comes_back(e, cond):
 	return e.tag == 'animation' and e.get('effect') == 'fade' and e.get('end') == '100' and re.fullmatch(r'!\[(Control\.HasFocus\(\d+\)|ControlGroup\(\d+\)\.HasFocus\(\))\]', cond)
 
 
-def bar():
+def bar(look):
 	"""Home's top bar, as it looks with the focus on a row."""
-	root = ET.fromstring('<r>%s</r>' % '\n'.join(home.top_bar_background() + home.top_bar(lambda name: '')))
+	root = ET.fromstring('<r>%s</r>' % '\n'.join(home.top_bar_background(look) + unplayed(home.top_bar(lambda name: '', look))))
 	never = re.compile(r'Control\.HasFocus\(\d+\)|ControlGroup\(\d+\)\.HasFocus\(\)')
 	lasting = lambda cond: re.fullmatch(r'!Control\.HasFocus\(\d+\)|!ControlGroup\(\d+\)\.HasFocus\(\)', cond)  # always true on the other page
 	def kept_ones(e):
@@ -431,10 +431,20 @@ def bar():
 			if c.get('type') == 'group' and not c.findall('control'):
 				e.remove(c)
 	kept_ones(root)
-	gear = home.top_bar(lambda name: '')
+	gear = home.top_bar(lambda name: '', look)
 	out = [d for c in root for d in drawn(c)]
 	x, y, w, h = (int(re.search(r'id="9010">.*?<%s>(\d+)' % side, '\n'.join(gear), re.S).group(1)) for side in ('left', 'top', 'width', 'height'))
 	return [of_bar(e) for e in out] + [image(x, y, w, h, 'lumen/gear_nf.png')]
+
+
+def unplayed(lines):
+	"""Without what plays, the pill beside the tabs: that isn't there while Home comes and goes (build_music.py pill)."""
+	return [line for line in lines if 'L_MusicPill' not in line]
+
+
+def bars():
+	"""L_TripBar: with the Music tab, or without."""
+	return [include('L_TripBar', use_if('!' + home.MUSIC, 'L_TripBarPlain'), use_if(home.MUSIC, 'L_TripBarMusic')), include('L_TripBarPlain', *bar(home.PLAIN)), include('L_TripBarMusic', *bar(home.WITH_MUSIC))]
 
 
 def of_bar(e):
@@ -498,7 +508,7 @@ def surprise_buttons():
 def tops(where):
 	"""What goes up as Home closes: its bar, and what it says next to its rows; the list's count."""
 	panel = [d for c in ET.fromstring('<r>%s</r>' % '\n'.join(home.setup_panel())) for d in drawn(c)]
-	return control('group', goes(where, 130, slides('0,0', '0,-50', 300)), control('group', vis('!%s + !%s' % (stage(FULL), stage(KNOWN_FOR))), *bar(), *panel), control('group', vis(stage(FULL)), titles(kept('count'))))
+	return control('group', goes(where, 130, slides('0,0', '0,-50', 300)), control('group', vis('!%s + !%s' % (stage(FULL), stage(KNOWN_FOR))), E('include', 'L_TripBar'), *panel), control('group', vis(stage(FULL)), titles(kept('count'))))
 
 
 def sinking(where):
@@ -529,7 +539,7 @@ def home_left():
 	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
 	opened = '%s + %s + String.IsEmpty(%s)' % (FROM_HOME, stage(SURPRISE), kept('at'))  # by its button Open
 	return [peek, *parts('L_PartOut', OPENED, at), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
-	        *[include(name, made_of('$PARAM[where]'), params={'where': 'false'}) for name, made_of in (('L_HomeTops', tops), ('L_HomeSinks', sinking))], *other_sinks(),
+	        *[include(name, made_of('$PARAM[where]'), params={'where': 'false'}) for name, made_of in (('L_HomeTops', tops), ('L_HomeSinks', sinking))], *other_sinks(), *bars(),
 	        include('L_HomeLeft', standing(OPENED, GOING, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME)), use('L_HomeSinks', where=FROM_HOME),
 		control('group', goes(FROM_HOME, 130), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title'), vis(stage(ROWS))), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]', vis(stage(FULL)))),
 		control('group', vis(stage(KNOWN_FOR)), use('L_PersonLeft', where=FROM_PERSON)),
@@ -1641,10 +1651,11 @@ def row_vars():
 
 
 def twice():
-	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one."""
+	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one, as of those with
+	the Music tab and without."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml'):  # the latter is read before those it takes the place of
+		if name.startswith('Includes') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)

@@ -159,6 +159,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'corners_section': lambda p: _m('corners').pick_section(p.get('section')),
 	'local_only': lambda p: _m('manager').local_only(),
 	'manage': lambda p: _m('manager').manage(),
+	'music': lambda p: _m('music').press(p),  # Home's Music tab: a card, and what else there is to press
 	'send_history': lambda p: _m('manager').send_history(),
 	'mdblist': lambda p: _m('manager').mdblist_signin(),
 	'tmdb_key': lambda p: _m('manager').tmdb_key(),

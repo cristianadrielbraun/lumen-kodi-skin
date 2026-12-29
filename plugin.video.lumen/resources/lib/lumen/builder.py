@@ -1,4 +1,4 @@
-"""Manage rows (Lumen settings > Home > Rows): the rows of Movies and TV Shows on a small drawing of their page, where they get their style, are moved,
+"""Manage rows (Lumen settings > Home > Rows): the rows of Movies, TV Shows and Music (music.py), while Home has that tab, on a small drawing of their page, where they get their style, are moved,
 renamed and removed, and new ones are added. The window is the skin's script-lumen-rows.xml (tools/build_manage_rows.py), which says what the properties are.
 
 What is changed is kept at once (config.save), but Home gets it as the window closes: all of it then, and the skin, which is loaded again when a style
@@ -11,20 +11,38 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, manager, refresh, rowstyles, stage
+from lumen import config, manager, music, refresh, rowstyles, stage
 from lumen.lang import t
 
 XML = 'script-lumen-rows.xml'
 # keep in sync with tools/build_manage_rows.py
-PLACE, FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 21, 100, 199, {30: 'movie', 31: 'tv'}, 50, 60, 41, 42, 43
-ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}
+PLACE, FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 21, 100, 199, {30: 'movie', 31: 'tv', 32: 'music'}, 50, 60, 41, 42, 43
+ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198,
+	'cover': 198, 'round': 198, 'vinyl': 198, 'shelf': 198, 'stage': 336, 'tracks': 198, 'twin': 246, 'rank': 198, 'songs': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
 LEAST, PARTS, TURNS = min(ROOM.values()), ('top', 'high', 'low', 'end'), 3  # the ring
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
-WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
+WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'music': 'Music', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'hint': 'Up and Down move the row, OK leaves it there'}
 BACK = xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU
-ABOUT = {key: text for key, _, text in rowstyles.STYLES}
+ENDS = {'movie': 'It goes to the end of Movies', 'tv': 'It goes to the end of TV Shows', 'music': 'It goes to the end of Music'}
+NAMES = {key: name for key, name, _ in (*rowstyles.STYLES, *music.STYLES)}
+ABOUT = {key: text for key, _, text in (*rowstyles.STYLES, *music.STYLES)}
+
+
+def looks(row):
+	"""What knows about a row's styles."""
+	return music if 'kind' in row else rowstyles
+
+
+def style_of(row):
+	return looks(row).of(row)
+
+
+def origin(row):
+	if 'kind' not in row:
+		return t(FROM.get(row['source'], 'A row Lumen makes'))
+	return t('From %s') % row['by'] if row['kind'] == 'addon' else t(FROM['continue'] if row['kind'] == 'recent' else FROM['library'])
 
 
 class Builder(stage.Stage):
@@ -46,6 +64,8 @@ class Builder(stage.Stage):
 				self.say(key, t(text))
 			self.say('open', '1')  # the panel comes in now that the window has been loaded; what is on it is kept until that has come to rest
 		self.rows, self.fetch = refresh.rows(), queue.Queue()
+		if music.on():
+			self.rows['music'] = music.rows()
 		self.fetcher = threading.Thread(target=self._fetch, name='lumen-rows', daemon=True)
 		self.fetcher.start()
 		self.draw()
@@ -68,20 +88,20 @@ class Builder(stage.Stage):
 	# what the window shows
 	def draw(self, style=None):
 		"""The page. style: one the selected row is only shown with."""
-		looks = [(row, style if style and row is self.row else rowstyles.of(row)) for row in self.list[:config.SLOTS]]
+		looks = [(row, style if style and row is self.row else style_of(row)) for row in self.list[:config.SLOTS]]
 		with self.together():
 			self.move([(row['key'], now) for row, now in looks])
 			# in one word: were it one for each row, the page would get longer or shorter in between, and Kodi's scrollbar forgets where it is (rested())
 			self.say('rooms', '.%s.' % '.'.join('%dr%d' % (n, ROOM[now]) for n, (_, now) in enumerate(looks)))
 			self.say('page', self.page)
-			self.say('addto', t('It goes to the end of Movies') if self.page == 'movie' else t('It goes to the end of TV Shows'))
+			self.say('addto', t(ENDS[self.page]))
 			for n in range(config.SLOTS):
 				row, now = looks[n] if n < len(looks) else (None, None)
 				self.say('%d.name' % n, t(row['title']) if row else '')
 				if row:
 					self.say('%d.style' % n, now)
 					self.say('%d.room' % n, ROOM[now])
-					self.say('%d.label' % n, t(rowstyles.NAMES[now]))
+					self.say('%d.label' % n, t(NAMES[now]))
 					self.say('%d.look' % n, sum(map(ord, row['key'])) % 2)  # a row keeps its colours as it moves
 			self.ring()
 
@@ -91,7 +111,7 @@ class Builder(stage.Stage):
 		if self.still or page is None or (page == self.page and before == now):
 			return
 		if page != self.page:
-			self.say('flip', 'r' if self.page == 'tv' else 'l')
+			self.say('flip', 'r' if list(ENDS).index(self.page) > list(ENDS).index(page) else 'l')
 		self.scroll(now)
 		which, was, y = self.again('rows'), {}, TOP
 		for key, style in before if page == self.page else ():
@@ -193,32 +213,34 @@ class Builder(stage.Stage):
 		if before != t(row['title']):
 			self.turn('turn')
 		self.say('name', t(row['title']))
-		self.say('from', t(FROM.get(row['source'], 'A row Lumen makes')))
-		self.say('first', '1' if row['source'] == 'continue' else '')
+		self.say('from', origin(row))
+		self.say('first', '1' if row.get('source') == 'continue' or row.get('kind') == 'recent' else '')
 		self.say('place', t('%d of %d') % (id - FIRST + 1, len(self.list)))
-		self.say('chosen', rowstyles.of(row))
+		self.say('chosen', style_of(row))
 		self.tell()
-		keys, grid = rowstyles.for_row(row), self.getControl(STYLES)
+		keys, grid = looks(row).for_row(row), self.getControl(STYLES)
 		if keys != self.choices:
 			self.turn('grid')
 			self.choices, items = keys, []
 			for key in keys:
-				items.append(xbmcgui.ListItem(t(rowstyles.NAMES[key]), offscreen=True))
+				items.append(xbmcgui.ListItem(t(NAMES[key]), offscreen=True))
 				items[-1].setProperty('key', key)
 			grid.reset()
 			grid.addItems(items)
-		grid.selectItem(keys.index(rowstyles.of(row)))
+		grid.selectItem(keys.index(style_of(row)))
 
 	def tell(self, style=None):
 		"""Under the styles: what the row's is, or the one the focus is on."""
-		now = rowstyles.of(self.row)
-		if self.said.get('what') != t(rowstyles.NAMES[style or now]):
+		now = style_of(self.row)
+		if self.said.get('what') != t(NAMES[style or now]):
 			self.turn('tell')
-		self.say('what', t(rowstyles.NAMES[style or now]))
+		self.say('what', t(NAMES[style or now]))
 		self.say('about', t(ABOUT[style or now]))
 
 	def offer(self):
 		"""What can be added: (its name, whose it is, the row or how to get to one)."""
+		if self.page == 'music':
+			return self.offered(music.offers())
 		have = {r['key'] for r in self.list}
 		of_library = lambda row: row['source'] == 'library'
 		mine = [(t(r['title']), t('Your library'), r) for r in config.ready(self.page) if r['key'] not in have] + [
@@ -227,6 +249,9 @@ class Builder(stage.Stage):
 			offers = mine
 		else:
 			offers = [(t('Choose from MDBList'), 'MDBList', None)] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine
+		self.offered(offers)
+
+	def offered(self, offers):
 		if [o[:2] for o in offers] != [o[:2] for o in self.offers]:
 			grid = self.getControl(MORE)
 			grid.reset()
@@ -235,7 +260,10 @@ class Builder(stage.Stage):
 
 	def keep(self):
 		self.changed = True
-		config.save(refresh.PROFILE, self.rows)
+		if self.page == 'music':
+			music.save_rows(self.list)
+		else:
+			config.save(refresh.PROFILE, {page: rows for page, rows in self.rows.items() if page != 'music'})
 		self.draw()
 
 	def go(self, id):
@@ -285,7 +313,7 @@ class Builder(stage.Stage):
 		"""Show the row with the style the focus is on."""
 		n = self.getControl(STYLES).getSelectedPosition()
 		if self.row and 0 <= n < len(self.choices):
-			self.trying = self.choices[n] != rowstyles.of(self.row)
+			self.trying = self.choices[n] != style_of(self.row)
 			with self.together():
 				self.draw(self.choices[n])
 				self.tell(self.choices[n])
@@ -326,12 +354,12 @@ class Builder(stage.Stage):
 			elif id in TABS:
 				self.setFocusId(FIRST)
 			elif id == STYLES and self.row:
-				rowstyles.put(self.row, self.choices[self.getControl(STYLES).getSelectedPosition()])
+				looks(self.row).put(self.row, self.choices[self.getControl(STYLES).getSelectedPosition()])
 				self.trying = False
-				if self.said.get('chosen') != rowstyles.of(self.row):
+				if self.said.get('chosen') != style_of(self.row):
 					self.turn('picked')
 					threading.Timer(.4, self.say, ('picked', '')).start()  # else it would start again where the list draws the card anew
-				self.say('chosen', rowstyles.of(self.row))
+				self.say('chosen', style_of(self.row))
 				self.tell()
 				self.keep()
 			elif id == MORE:
@@ -363,13 +391,19 @@ class Builder(stage.Stage):
 		_, whose, row = self.offers[n]
 		if row is None:
 			return self.browse()
-		if whose == t('Your library'):
+		if self.page == 'music':
+			row = row() if callable(row) else row
+			if callable(row):  # there is nothing to choose from yet, and Kodi's own window for that can't open over this one
+				self.after = row
+				return self.close()
+		elif whose == t('Your library'):
 			ok, self.after = manager.in_library(self.page)
 			if self.after:
 				self.close()
 			if not ok:
 				return
-		row = row() if callable(row) else config.builtin_row(self.page, row['key'])
+		if self.page != 'music':
+			row = row() if callable(row) else config.builtin_row(self.page, row['key'])
 		if not row:
 			return
 		if row['key'] in {r['key'] for r in self.list}:
@@ -413,7 +447,7 @@ class Builder(stage.Stage):
 			if not key:
 				return
 			try:
-				refresh.refresh([key])
+				music.wake(key) if key.startswith('music_') else refresh.refresh([key])
 			except Exception as e:  # the service goes on with it
 				refresh.log('building %s failed: %s' % (key, e), xbmc.LOGWARNING)
 

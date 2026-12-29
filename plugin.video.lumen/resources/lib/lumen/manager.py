@@ -6,8 +6,8 @@ from lumen import config, refresh, rowstyles
 from lumen.lang import t
 
 # Whole sentences per page (Spanish word order and gender differ between "películas" and "series").
-REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?'}
-ALREADY = {'movie': 'That row is already on Movies', 'tv': 'That row is already on TV Shows'}
+REMOVE = {'movie': 'Remove "%s" from Movies?', 'tv': 'Remove "%s" from TV Shows?', 'music': 'Remove "%s" from Music?'}
+ALREADY = {'movie': 'That row is already on Movies', 'tv': 'That row is already on TV Shows', 'music': 'That row is already on Music'}
 NO_LIBRARY = {'movie': "Kodi's library has no movies yet. Add the folder they are in, and Kodi finds out what each one is.",
               'tv': "Kodi's library has no shows yet. Add the folder they are in, and Kodi finds out what each one is."}
 UNKNOWN = {'movie': "Kodi's library has movies, but Lumen can't tell which ones they are: they have no TMDb, IMDb or TVDB number.",
