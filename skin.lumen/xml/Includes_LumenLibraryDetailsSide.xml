@@ -1206,7 +1206,7 @@
 						<left>456</left>
 						<top>236</top>
 						<width>880</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1405</onup>
 						<onleft>1440</onleft>
@@ -1539,7 +1539,7 @@
 						<param name="of" value="1457" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.all))</visible>
@@ -1689,7 +1689,7 @@
 						<left>456</left>
 						<top>236</top>
 						<width>880</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1405</onup>
 						<onleft>1440</onleft>
@@ -2022,7 +2022,7 @@
 						<param name="of" value="1451" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.movie))</visible>
@@ -2172,7 +2172,7 @@
 						<left>456</left>
 						<top>236</top>
 						<width>880</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1405</onup>
 						<onleft>1440</onleft>
@@ -2505,7 +2505,7 @@
 						<param name="of" value="1452" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.tv))</visible>
@@ -2655,7 +2655,7 @@
 						<left>456</left>
 						<top>236</top>
 						<width>880</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1405</onup>
 						<onleft>1440</onleft>
@@ -2988,7 +2988,7 @@
 						<param name="of" value="1453" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.both))</visible>
@@ -3138,7 +3138,7 @@
 						<left>456</left>
 						<top>236</top>
 						<width>880</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>9004</onup>
 						<onleft>1440</onleft>
@@ -3471,7 +3471,7 @@
 						<param name="of" value="1456" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.sets))</visible>
@@ -3577,7 +3577,7 @@
 						<param name="of" value="1454" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="794" />
+						<param name="height" value="S_high794" />
 					</include>
 					<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="of" value="1454" />
@@ -3597,7 +3597,7 @@
 						<left>452</left>
 						<top>226</top>
 						<width>1400</width>
-						<height>854</height>
+						<height>S_high854</height>
 						<orientation>vertical</orientation>
 						<onup condition="String.IsEqual(Window(Home).Property(lumen.dl.page.queue),true)">1165</onup>
 						<onup>9004</onup>
@@ -3655,7 +3655,7 @@
 						<param name="of" value="1455" />
 						<param name="left" value="1890" />
 						<param name="top" value="236" />
-						<param name="height" value="794" />
+						<param name="height" value="S_high794" />
 					</include>
 					<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="of" value="1455" />
@@ -3675,7 +3675,7 @@
 						<left>452</left>
 						<top>226</top>
 						<width>1400</width>
-						<height>854</height>
+						<height>S_high854</height>
 						<orientation>vertical</orientation>
 						<onup condition="!String.IsEmpty(Window(Home).Property(lumen.lib.done))">1166</onup>
 						<onup>9004</onup>
@@ -3777,7 +3777,7 @@
 							<left>456</left>
 							<top>232</top>
 							<width>1000</width>
-							<height>832</height>
+							<height>S_by104n832</height>
 							<orientation>vertical</orientation>
 							<scrolltime tween="cubic" easing="out">200</scrolltime>
 							<onup>9004</onup>

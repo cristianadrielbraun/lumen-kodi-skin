@@ -1029,7 +1029,7 @@
 						<left>36</left>
 						<top>246</top>
 						<width>1080</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1409</onup>
 						<onleft>noop</onleft>
@@ -1362,7 +1362,7 @@
 						<param name="of" value="1414" />
 						<param name="left" value="1890" />
 						<param name="top" value="246" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.all))</visible>
@@ -2053,7 +2053,7 @@
 						<left>36</left>
 						<top>246</top>
 						<width>1080</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1401</onup>
 						<onleft>noop</onleft>
@@ -2386,7 +2386,7 @@
 						<param name="of" value="1411" />
 						<param name="left" value="1890" />
 						<param name="top" value="246" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.movie))</visible>
@@ -2536,7 +2536,7 @@
 						<left>36</left>
 						<top>246</top>
 						<width>1080</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1402</onup>
 						<onleft>noop</onleft>
@@ -2869,7 +2869,7 @@
 						<param name="of" value="1412" />
 						<param name="left" value="1890" />
 						<param name="top" value="246" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.tv))</visible>
@@ -3019,7 +3019,7 @@
 						<left>36</left>
 						<top>246</top>
 						<width>1080</width>
-						<height>792</height>
+						<height>S_by72n792</height>
 						<orientation>vertical</orientation>
 						<onup>1408</onup>
 						<onleft>noop</onleft>
@@ -3352,7 +3352,7 @@
 						<param name="of" value="1413" />
 						<param name="left" value="1890" />
 						<param name="top" value="246" />
-						<param name="height" value="792" />
+						<param name="height" value="S_by72n792" />
 					</include>
 					<control type="group">
 						<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.sets))</visible>

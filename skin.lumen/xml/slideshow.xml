@@ -14,7 +14,7 @@
 		</control>
 		<control type="image">
 			<left>876</left>
-			<top>456</top>
+			<top>S_midtop456</top>
 			<width>168</width>
 			<height>168</height>
 			<texture>lumen/backlight.gif</texture>
@@ -22,7 +22,7 @@
 		</control>
 		<control type="list" id="5000">
 			<left>0</left>
-			<top>0</top>
+			<top>S_midtop0</top>
 			<width>1920</width>
 			<height>1080</height>
 			<orientation>horizontal</orientation>

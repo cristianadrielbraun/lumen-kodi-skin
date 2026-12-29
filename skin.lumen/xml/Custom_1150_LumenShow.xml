@@ -6,7 +6,7 @@ Seasons / episodes / Play button data come from plugin.video.lumen (action=seaso
 Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 My List), 1151 season data (hidden), 1170 season buttons (1400+, tools/build_season_row.py), 1152 episodes (select opens the episode page, Custom_1155).
 -->
 <window type="window" id="1150">
-	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
+	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1160</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->

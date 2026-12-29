@@ -2,14 +2,16 @@
 """Screens that aren't 16:9: Lumen is drawn for 1920x1080, and Kodi pulls a skin's drawing over the whole screen, whatever its shape. So the skin names
 a canvas for each usual shape in addon.xml (Kodi takes the nearest), and this script, the last of all, makes the finished pages fit them:
 
-- every window is moved: to the middle of a wider canvas, to the bottom of a taller one (rows run out over the bottom edge, so there they still do; a panel
-  that stands in the middle stays in the middle);
-- what reaches an edge of 1920x1080 (backgrounds, backdrops, their dark edges, rows that run out to the right) reaches the edge of the canvas.
+- every window goes to the middle of a wider canvas. On a taller one everything keeps its distance from the top, and what is added is below: more of the
+  next row, more rows of a wall or a list. Only what is at the bottom because of a video stays there (AT_THE_BOTTOM), and a panel in the middle, in the middle;
+- what reaches an edge of 1920x1080 (backgrounds, backdrops, their dark edges, rows that run out to the right, walls that run out below) reaches the edge of
+  the canvas.
 
 The numbers that depend on the canvas are constants, one file of them for each (Includes_LumenScreen*.xml, picked by Skin.AspectRatio as the skin loads).
 Their names say what they are on a 16:9 screen, where nothing changes: S_left0 is 0 there, S_wide1920 is 1920. On wider ones the rows hold more cards, and
 Includes_LumenScreenWide.xml, before Includes_Lumen.xml, gives the ring that glides over them more places, and Includes_LumenTrip*Wide.xml
-(build_info_moves.py), in place of those without Wide, the movements between the pages.
+(build_info_moves.py), in place of those without Wide, the movements between the pages, on taller ones too: they know a third row of a wall.
+Includes_LumenScreenTall.xml has more places for the light in longer lists.
 
 python3 tools/fit_screens.py          makes them fit (again: it takes its own work out first)
 python3 tools/fit_screens.py --off    only takes it out, for the other scripts, which read the plain numbers: they do it themselves as they start (plain_pages).
@@ -29,6 +31,11 @@ SHAPES = [(1920, 1536), (1920, 1440), (1920, 1350), (1920, 1280), (1920, 1200), 
 NOT = ('Pointer.xml', 'SettingsScreenCalibration.xml')  # Kodi puts these where they belong itself
 START, END = '<!-- its screen -->', '<!-- /screen -->'
 OVER_VIDEO = ('Includes_LumenPlayer.xml', 'Includes_LumenTracks.xml')  # what they hold goes straight into a window
+AT_THE_BOTTOM = ('VideoOSD.xml', 'DialogSeekBar.xml', 'MusicOSD.xml', 'GameOSD.xml', 'PlayerControls.xml', 'DialogPVRGuideControls.xml', 'DialogKeyboard.xml', 'SlideShow.xml')
+SHEETS = ('L_SelectGameVideo', 'L_SelectInGame', 'L_SelectGameSaves')  # the same, in a window that is at the top (DialogSelect.xml)
+IN_THE_MIDDLE = ('VideoFullScreen.xml', 'videoplayer.xml', 'DialogBusy.xml')  # of these, what is half way down stays there: a loading sign, a picture
+WHOLE_PAGES = ('DialogAddonSettings.xml', 'DialogPVRChannelManager.xml', 'DialogPVRGroupManager.xml')  # dialogs that fill the screen
+ROWS = 20  # of a list, for the light
 ADDED = '<!-- not said -->'
 PLACES = 20  # of the ring in a row, on the widest one (people, 176 apart)
 SIZES = {'left': 'width', 'top': 'height'}
@@ -37,7 +44,9 @@ SIZES = {'left': 'width', 'top': 'height'}
 def value(name, shape):
 	"""What a constant is on a canvas."""
 	x, y = (shape[0] - W) / 2, shape[1] - H
-	kind, n = re.fullmatch(r'S_([a-z]+)(-?[\d.]+)', name).groups()
+	kind, whole, n = re.fullmatch(r'S_([a-z]+)(?:(\d+)n)?(-?[\d.]+)', name).groups()
+	if whole:  # as many more rows as there is room for
+		return '%g' % (float(n) + y // int(whole) * int(whole))
 	n = float(n) + {'x': x, 'y': y, 'mid': y / 2, 'left': -x, 'top': -y, 'midtop': -y / 2, 'right': x, 'wide': 2 * x, 'far': -3 * x, 'back': -2 * x, 'high': y, 'tall': 2 * y}[kind]
 	return '%g' % n
 
@@ -80,18 +89,28 @@ def parse(text):
 	return root
 
 
-def fit(node, text, x, y, middle, edits):
-	"""x, y: where node's children are counted from, None where that isn't known."""
+def fit(node, text, x, y, at, edits):
+	"""x, y: where node's children are counted from, None where that isn't known. at: where the window stands on a taller canvas, top, bottom or middle,
+	and after a space what it is."""
 	for k in node.kids:
 		if k.tag in ('include', 'definition', 'controls', 'window', 'includes'):
-			fit(k, text, x, y, middle, edits)
+			fit(k, text, x, y, 'sheet' if k.attrs.get('name') in SHEETS else 'bottom' if k.attrs.get('name') == 'L_ChannelNumber' else at, edits)
 		if k.tag != 'control':
 			continue
 		left, top, w, h = (k.number(tag, text) for tag in ('left', 'top', 'width', 'height'))
 		X = None if x is None or left is None else x + left
 		Y = None if y is None or top is None else y + top
 		kind = k.attrs.get('type')
-		new = edges(k, kind, X, Y, w, h, text, middle)
+		new = edges(k, kind, X, Y, w, h, text, at)
+		inside = at
+		if at == 'sheet':
+			new, inside = {'top': 'y', **{t: n for t, n in new.items() if t not in SIZES['top'] and t != 'top'}}, 'moved'
+		elif at.startswith('bottom') and Y is not None and h and Y < 200 and Y + h < 420 and (top or kind == 'image'):  # the clock, a title: they are at the top
+			new.update(top='top')
+			inside = 'moved'
+		elif at.endswith('signs') and Y is not None and h and abs(Y + h / 2 - H / 2) < 10 and h < 300:
+			new.update(top='midtop' if at.startswith('bottom') else 'mid')
+			inside = 'moved'
 		for tag, name in new.items():
 			own = k.child(tag)
 			n = '%g' % k.number(tag, text)
@@ -102,17 +121,37 @@ def fit(node, text, x, y, middle, edits):
 		if kind in ('group', 'grouplist'):
 			line = kind == 'grouplist'
 			down = k.said('orientation', text) == 'vertical'
-			fit(k, text, None if line and not down else X, None if line and down else Y, middle, edits)
+			fit(k, text, None if line and not down else X, None if line and down else Y, inside, edits)
 
 
-def edges(k, kind, X, Y, w, h, text, middle):
+def longer(k, kind, X, Y, w, h, text, at):
+	"""What a list or a column of rows gets on a taller canvas: all there is if it runs out below, else as many more whole rows as fit."""
+	if Y is None or not h or kind == 'grouplist' and not k.child('orientation') and not at.startswith('top page') or k.said('orientation', text) == 'horizontal':
+		return None
+	if Y + h == H and kind != 'fixedlist':
+		return 'high'
+	row = k.child('itemlayout')
+	pitch = int(row.attrs['height']) if row and 'height' in row.attrs else 80 if kind == 'grouplist' and h == 716 else 0
+	return 'by%dn' % pitch if pitch and at.startswith('top page') and X is not None and w >= 560 and h >= 560 and 1000 <= Y + h < H else None
+
+
+def edges(k, kind, X, Y, w, h, text, at):
+	middle, out = at == 'middle', {}
+	if kind in ('list', 'panel', 'grouplist') and at.startswith('top'):
+		more = longer(k, kind, X, Y, w, h, text, at)
+		if more:
+			out['height'] = more
+			if k.child('itemgap') and (k.number('itemgap', text) or 0) < -100:  # its rows are as high as it is, so that the one with the focus is at its top (rows())
+				out['itemgap'] = 'top'
 	if X is None or not w:
-		return {}
-	right, out = X + w == W, {}
+		return out
+	right = X + w == W
 	if kind in ('list', 'panel', 'grouplist'):
 		row = k.said('orientation', text) == 'horizontal'
 		if right and (kind == 'grouplist' and not row and (h or 0) > 300 or kind != 'grouplist' and row and X):
 			out['width'] = 'right'
+		if at.endswith('signs') and Y == 0 and h == H:
+			out['top'] = 'midtop' if at.startswith('bottom') else 'mid'
 		return out
 	if kind not in ('image', 'videowindow', 'visualisation', 'button') or kind == 'button' and w < W:
 		return out
@@ -126,12 +165,25 @@ def edges(k, kind, X, Y, w, h, text, middle):
 		out.update(left='left', width='right')
 	elif right and (h or 0) >= 40 and w > 100:
 		out['width'] = 'right'
-	if Y == 0 and h and (h >= 800 or w >= 900) and (out or h >= 800):
-		plain = k.said('texture', text) == 'lumen/white.png'  # in both kinds of windows, through an include: it goes on below
-		out.update(top='top', height='tall') if h == H and plain else out.update(top='midtop' if middle else 'top', height='high')
-	elif middle and Y is not None and h and Y + h == H and out:
+	if Y is None or not h or at == 'moved':
+		return out
+	if at == 'top page' and w <= 4 and h >= 500 and 1000 <= Y + h < H:  # the line between two lists
+		return {'height': 'by72n'}
+	if Y == 0 and h == H:
+		if k.said('texture', text) == 'lumen/white.png':  # wherever the window stands, as it may be in an include: it goes on above and below
+			out.update(top='top', height='tall')
+		else:
+			out.update({'middle': {'top': 'midtop'}, 'bottom': {'top': 'top'}}.get(at.split()[0], {}), height='high')
+	elif Y + h == H and not at.startswith('bottom') and (out or not middle):
 		out['height'] = 'high'
 	return out
+
+
+def rows(text):
+	"""The rows of a page of rows: they grow with it (edges)."""
+	text = re.sub(r'(<include name="L_(?:TallRow|TallPage|MusicTall|MusicTallPage)"><height>)(\d+)(</height>(?:<itemgap>)?)(-\d+)?', lambda m: m[1] + 'S_high' + m[2] + m[3] + ('S_top' + m[4] if m[4] else ''), text)
+	text = re.sub(r'(<include content="L_(?:Music)?Gap"[^>]*>(?:\s*<param [^>]*/>)*?\s*<param name="height" value=")(\d)', r'\1S_high\2', text)  # room between two of them, a row as well
+	return re.sub(r'(<control type="group">(?:\s*<include condition="[^"]*">\w+</include>)?\s*<height>)(5[56]0</height>)', r'\1S_high\2', text)
 
 
 def from_the_left(node, text, x, edits):
@@ -155,8 +207,8 @@ def backdrop(m):
 	new = {}
 	if at('left') + at('width') == W:
 		new = {'width': 'right'} if at('left') else {'left': 'left', 'width': 'wide'}
-		if at('top') == 0:
-			new.update(top='top', height='high')
+	if at('top') == 0 and at('height') == H:
+		new['height'] = 'high'
 	out = m[0]
 	for n, name in new.items():
 		out = re.sub(r'(name="%s" value=")([^"]*)' % n, lambda f: '%sS_%s%s' % (f[1], name, f[2]), out)
@@ -175,37 +227,45 @@ def in_the_middle(window, text):
 def fitted(name, text):
 	root = parse(text)
 	window = root.child('window')
-	edits, middle = [], bool(window) and in_the_middle(window, text)
-	fit(root, text, 0, 0, middle, edits)
+	page = window and (window.attrs.get('type') != 'dialog' or name in WHOLE_PAGES) or name.startswith('Includes_LumenLibrary')
+	at = ('middle' if window and in_the_middle(window, text) else 'bottom signs' if name == 'slideshow.xml' else 'bottom' if name in AT_THE_BOTTOM or name == 'Includes_LumenTracks.xml'
+	      else 'top signs' if name in IN_THE_MIDDLE else 'top page' if page else 'top')
+	edits = []
+	fit(root, text, 0, 0, at, edits)
 	if window and window.child('controls') and name != 'DialogContextMenu.xml':  # Kodi puts that one in the middle of the canvas itself
-		edits.append((window.start, window.start, '\n\t%s<coordinates><left>S_x0</left><top>S_%s0</top></coordinates>%s' % (START, 'mid' if middle else 'y', END)))
+		edits.append((window.start, window.start, '\n\t%s<coordinates><left>S_x0</left>%s</coordinates>%s' % (START, {'middle': '<top>S_mid0</top>', 'bottom': '<top>S_y0</top>'}.get(at.split()[0], ''), END)))
 	if window or name in OVER_VIDEO:
 		from_the_left(root, text, 0, edits)
 	for a, b, new in sorted(edits, key=lambda e: e[:2], reverse=True):
 		text = text[:a] + new + text[b:]
+	text = rows(text)
+	for of, whole, h in re.findall(r'<control type="(?:list|panel|grouplist)" id="(\d+)">(?:(?!<control ).)*?<height>S_(high|by\d+n)([\d.]+)</height>', text, re.S):  # their scroll bars
+		text = re.sub(r'(<include content="L_ScrollBar"[^>]*>(?:\s*<param [^>]*/>)*?\s*<param name="of" value="%s" />(?:\s*<param [^>]*/>)*?\s*<param name="height" value=")(\d)' % of, lambda m: '%sS_%s%s' % (m[1], whole, m[2]), text)
 	text = re.sub(r'<include content="L_BackdropPicture"[^>]*>(?:\s*<param [^>]*/>)+', backdrop, text)
 	# and comes in from there: by the whole width
 	text = re.sub(r'(type="slide" start=")(-?)1920,0" end="-?1920,0"', lambda m: m[1] + '{0},0" end="{0},0"'.format('S_back-1920' if m[2] else 'S_wide1920'), text)
 	return re.sub(r'center="(1920(?:\.0+)?),', r'center="S_right\1,', text)
 
 
+TALLER = ' | '.join('String.IsEqual(Skin.AspectRatio,%d:%d)' % s for s in SHAPES if s[1] > H)
+OTHER = '!String.IsEqual(Skin.AspectRatio,16:9)'
 WIDER = ' | '.join('String.IsEqual(Skin.AspectRatio,%d:%d)' % s for s in SHAPES if s[0] > W)
 
 
 def trips(text):
-	"""Includes.xml: the movements for this width."""
+	"""Includes.xml: the movements for this shape."""
 	def both(m):
-		return ('<include file="%s.xml" condition="![%s] + %s" />' % (m[1], WIDER, m[2])
-		        + '\n\t%s<include file="%sWide.xml" condition="[%s] + %s" />%s' % (START, m[1], WIDER, m[2], END))
+		return ('<include file="%s.xml" condition="![%s] + %s" />' % (m[1], OTHER, m[2])
+		        + '\n\t%s<include file="%sWide.xml" condition="[%s] + %s" />%s' % (START, m[1], OTHER, m[2], END))
 	return re.sub(r'<include file="(Includes_LumenTrip\w*)\.xml" condition="([^"]*)" />', both, text)
 
 
 def plain(text):
-	text = text.replace('![%s] + ' % WIDER, '')
+	text = re.sub(r'!\[(?:%s|%s)\] \+ ' % (re.escape(WIDER), re.escape(OTHER)), '', text)
 	text = re.sub(r'\n\t%s.*?%s' % (START, END), '', text)
 	text = re.sub(r'<left>[-\d.]+</left><!-- right (\d+) -->', r'<right>\1</right>', text)
 	text = re.sub(r'<(left|top)>S_[a-z]+0</\1>' + ADDED, '', text)
-	return re.sub(r'S_[a-z]+(-?[\d.]+)', r'\1', text)
+	return re.sub(r'S_[a-z]+(?:\d+n)?(-?[\d.]+)', r'\1', text)
 
 
 # --- What goes with them -------------------------------------------------------------------------------------------------------------------------
@@ -250,6 +310,17 @@ def ring():
 	return '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generated by tools/fit_screens.py: the ring, for rows on a screen wider than 16:9 -->\n<includes>\n%s</includes>\n' % out
 
 
+def light():
+	"""L_RowSteps (Includes_LumenCore.xml) for longer lists."""
+	text = open(os.path.join(XML, 'Includes_LumenCore.xml'), encoding='utf-8').read()
+	steps = re.search(r'\t<include name="L_RowSteps">.*?\n\t</include>\n', text, re.S)[0]
+	each = re.findall(r'\t\t\t<include content="\$PARAM\[step\]">.*?</include>\n', steps, re.S)
+	last = len(each) - 1
+	assert '],%d)' % last in each[-1]
+	new = ''.join(each[-1].replace('],%d)' % last, '],%d)' % n) for n in range(last + 1, ROWS))
+	return '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generated by tools/fit_screens.py: the light, for lists on a screen taller than 16:9 -->\n<includes>\n%s</includes>\n' % steps.replace(each[-1], each[-1] + new)
+
+
 def shape_name(shape):
 	return '16:9' if shape == (W, H) else '%d:%d' % shape
 
@@ -283,12 +354,13 @@ def work(off=False):
 				lines = ['<!-- the canvas for the shape of this screen (tools/fit_screens.py) -->']
 				lines += ['<include file="%s" condition="%s" />' % (of(s), is_(s)) for s in SHAPES if s != (W, H)]
 				lines += ['<include file="%s" />  <!-- the first one with a name counts: only what none of the others said -->' % of((W, H)),
-				          '<include file="Includes_LumenScreenWide.xml" condition="%s" />' % WIDER]
+				          '<include file="Includes_LumenScreenWide.xml" condition="%s" />' % WIDER,
+				          '<include file="Includes_LumenScreenTall.xml" condition="%s" />' % TALLER]
 				text = trips(text)
 				text = text.replace('<includes>', '<includes>\n\t%s\n\t%s\n\t%s' % (START, '\n\t'.join(lines), END), 1)
 		elif not off and name not in NOT:
 			text = fitted(name, text)
-			names.update(re.findall(r'S_[a-z]+-?[\d.]+', text))
+			names.update(re.findall(r'S_[a-z]+(?:\d+n)?-?[\d.]+', text))
 		if text != was:
 			open(path, 'w', encoding='utf-8').write(text)
 			changed += 1
@@ -302,6 +374,7 @@ def work(off=False):
 		for s in SHAPES:
 			open(os.path.join(XML, of(s)), 'w', encoding='utf-8').write(constants(names, s))
 		open(os.path.join(XML, 'Includes_LumenScreenWide.xml'), 'w', encoding='utf-8').write(ring())
+		open(os.path.join(XML, 'Includes_LumenScreenTall.xml'), 'w', encoding='utf-8').write(light())
 	print('%d files, %d numbers that depend on the screen' % (changed, len(names)), file=sys.stderr)
 
 

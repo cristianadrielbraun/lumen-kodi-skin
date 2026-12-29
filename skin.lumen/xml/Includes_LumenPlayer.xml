@@ -116,7 +116,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<include name="L_ChannelNumber">
 		<control type="group">
 			<left>1580</left><!-- right 80 -->
-			<top>48</top>
+			<top>S_top48</top>
 			<width>260</width>
 			<height>132</height>
 			<visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>

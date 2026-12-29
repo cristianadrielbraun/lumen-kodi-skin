@@ -10,7 +10,7 @@ Over the curtain (Includes_LumenCurtain.xml), which has the picture, the title a
 the question. While a source opens it shows nothing: the curtain says so, or the question, which is another window over that one.
 -->
 <window>
-	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
+	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol>10</defaultcontrol>
 	<include content="L_WinFade"><param name="open" value="250" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>

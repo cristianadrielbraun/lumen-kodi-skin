@@ -1329,7 +1329,7 @@
 	<include name="L_PageGlow">
 		<control type="image">
 			<left>S_left0</left>
-			<top>S_top0</top>
+			<top>0</top>
 			<width>S_wide1920</width>
 			<height>S_high1080</height>
 			<texture>lumen/glow_page.png</texture>
@@ -6540,7 +6540,7 @@
 					<left>0</left>
 					<top>300</top>
 					<width>1296</width>
-					<height>372</height>
+					<height>S_high372</height>
 					<texture colordiffuse="FF000000">lumen/white.png</texture>
 				</control>
 			</control>
@@ -6570,7 +6570,7 @@
 					<left>0</left>
 					<top>300</top>
 					<width>1296</width>
-					<height>372</height>
+					<height>S_high372</height>
 					<texture colordiffuse="FF000000">lumen/white.png</texture>
 				</control>
 			</control>
@@ -10331,7 +10331,7 @@
 						<left>790</left>
 						<top>939</top>
 						<width>S_right1130</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10362,7 +10362,7 @@
 						<left>790</left>
 						<top>910</top>
 						<width>S_right1130</width>
-						<height>170</height>
+						<height>S_high170</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10393,7 +10393,7 @@
 						<left>656</left>
 						<top>805</top>
 						<width>S_right1264</width>
-						<height>275</height>
+						<height>S_high275</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10424,7 +10424,7 @@
 						<left>844</left>
 						<top>978</top>
 						<width>S_right1076</width>
-						<height>102</height>
+						<height>S_high102</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10455,7 +10455,7 @@
 						<left>790</left>
 						<top>859</top>
 						<width>S_right1130</width>
-						<height>221</height>
+						<height>S_high221</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10486,7 +10486,7 @@
 						<left>790</left>
 						<top>939</top>
 						<width>S_right1130</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10517,7 +10517,7 @@
 						<left>789</left>
 						<top>939</top>
 						<width>S_right1131</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10548,7 +10548,7 @@
 						<left>891</left>
 						<top>821</top>
 						<width>S_right1029</width>
-						<height>259</height>
+						<height>S_high259</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10579,7 +10579,7 @@
 						<left>882</left>
 						<top>939</top>
 						<width>S_right1038</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10610,7 +10610,7 @@
 						<left>790</left>
 						<top>939</top>
 						<width>S_right1130</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10641,7 +10641,7 @@
 						<left>623</left>
 						<top>773</top>
 						<width>S_right1297</width>
-						<height>307</height>
+						<height>S_high307</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10672,7 +10672,7 @@
 						<left>790</left>
 						<top>1001</top>
 						<width>S_right1130</width>
-						<height>79</height>
+						<height>S_high79</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10703,7 +10703,7 @@
 						<left>941</left>
 						<top>939</top>
 						<width>S_right979</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10734,7 +10734,7 @@
 						<left>886</left>
 						<top>1035</top>
 						<width>S_right1034</width>
-						<height>45</height>
+						<height>S_high45</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10765,7 +10765,7 @@
 						<left>882</left>
 						<top>801</top>
 						<width>S_right1038</width>
-						<height>279</height>
+						<height>S_high279</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10796,7 +10796,7 @@
 						<left>729</left>
 						<top>837</top>
 						<width>S_right1191</width>
-						<height>243</height>
+						<height>S_high243</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10827,7 +10827,7 @@
 						<left>915</left>
 						<top>939</top>
 						<width>S_right1005</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -10858,7 +10858,7 @@
 						<left>604</left>
 						<top>939</top>
 						<width>S_right1316</width>
-						<height>141</height>
+						<height>S_high141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
@@ -14707,7 +14707,7 @@
 					</animation>
 					<control type="image">
 						<left>S_left0</left>
-						<top>S_top0</top>
+						<top>0</top>
 						<width>S_wide1920</width>
 						<height>S_high1080</height>
 						<texture>lumen/glow_page.png</texture>

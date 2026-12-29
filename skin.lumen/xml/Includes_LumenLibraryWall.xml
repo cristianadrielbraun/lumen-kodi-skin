@@ -1047,7 +1047,7 @@
 						<left>20</left>
 						<top>282</top>
 						<width>1838</width>
-						<height>798</height>
+						<height>S_high798</height>
 						<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 						<orientation>vertical</orientation>
 						<onup>1409</onup>
@@ -1112,7 +1112,7 @@
 							<param name="of" value="1414" />
 							<param name="left" value="1890" />
 							<param name="top" value="302" />
-							<param name="height" value="748" />
+							<param name="height" value="S_high748" />
 						</include>
 						<control type="group">
 							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.all))</visible>
@@ -1787,7 +1787,7 @@
 						<left>20</left>
 						<top>282</top>
 						<width>1838</width>
-						<height>798</height>
+						<height>S_high798</height>
 						<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 						<orientation>vertical</orientation>
 						<onup>1401</onup>
@@ -1852,7 +1852,7 @@
 							<param name="of" value="1411" />
 							<param name="left" value="1890" />
 							<param name="top" value="302" />
-							<param name="height" value="748" />
+							<param name="height" value="S_high748" />
 						</include>
 						<control type="group">
 							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.movie))</visible>
@@ -1986,7 +1986,7 @@
 						<left>20</left>
 						<top>282</top>
 						<width>1838</width>
-						<height>798</height>
+						<height>S_high798</height>
 						<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 						<orientation>vertical</orientation>
 						<onup>1402</onup>
@@ -2051,7 +2051,7 @@
 							<param name="of" value="1412" />
 							<param name="left" value="1890" />
 							<param name="top" value="302" />
-							<param name="height" value="748" />
+							<param name="height" value="S_high748" />
 						</include>
 						<control type="group">
 							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.tv))</visible>
@@ -2185,7 +2185,7 @@
 						<left>20</left>
 						<top>282</top>
 						<width>1838</width>
-						<height>798</height>
+						<height>S_high798</height>
 						<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 						<orientation>vertical</orientation>
 						<onup>1408</onup>
@@ -2250,7 +2250,7 @@
 							<param name="of" value="1413" />
 							<param name="left" value="1890" />
 							<param name="top" value="302" />
-							<param name="height" value="748" />
+							<param name="height" value="S_high748" />
 						</include>
 						<control type="group">
 							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.sets))</visible>

@@ -9,7 +9,7 @@ through Lumen's page history (lumen/nav.py).
 Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around them (L_NavBack's sink).
 -->
 <window type="window" id="1157">
-	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
+	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1171</defaultcontrol>
 	<!-- from a cast card or a title's page, and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>

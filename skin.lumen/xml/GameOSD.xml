@@ -12,7 +12,7 @@
 				<left>S_left0</left>
 				<top>S_top0</top>
 				<width>S_wide1920</width>
-				<height>S_high300</height>
+				<height>300</height>
 				<texture>lumen/grad_top.png</texture>
 			</control>
 			<control type="image">
@@ -24,7 +24,7 @@
 			</control>
 			<control type="label">
 				<left>80</left>
-				<top>64</top>
+				<top>S_top64</top>
 				<width>1100</width>
 				<height>64</height>
 				<font>L_PageTitle</font>
@@ -44,7 +44,7 @@
 			</control>
 			<control type="list" id="1200">
 				<left>1240</left>
-				<top>64</top>
+				<top>S_top64</top>
 				<width>600</width>
 				<height>72</height>
 				<orientation>horizontal</orientation>

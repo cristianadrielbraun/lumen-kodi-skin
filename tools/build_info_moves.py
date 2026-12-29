@@ -3,7 +3,7 @@ from Home to that list and back, each as one movement. And Includes_LumenTripTab
 Home's Library tab in those two views (walls()). From its views with lines, and from the Overview, a page opens without a card (STYLED).
 
 On a screen wider than 16:9 the rows hold more cards (fit_screens.py): the same three files once more, Includes_LumenTrip*Wide.xml, for as many as the
-widest one shows. This script runs itself again with --wide for them.
+widest one shows, and for the third row of the Library's walls that a taller one has. This script runs itself again with --wide for them.
 
 Run: python3 tools/build_info_moves.py (after a change to Home's rows, its top bar, the Library tab or a card's look)
 
@@ -197,7 +197,7 @@ LOOKS = POSTERS, WIDE
 class Wall:
 	"""The posters of Home's Library tab, in the look that has tabs and in the one with a list of sections: when it is chosen, the lists, where the first of them
 	is, how many are in a row and from one to the next. Two rows and the top of a third; the focus is in the first two. A card is as POSTERS', but not dimmed."""
-	high, rows, stops = 372, 3, 2
+	high, rows, stops = 372, *((4, 3) if '--wide' in sys.argv else (3, 2))  # a taller screen shows one more
 
 	def __init__(self, name, when, ids, x, y, across, pitch, facts):
 		self.name, self.when, self.ids, self.x, self.y, self.across, self.pitch, self.facts = name, when, ids, x, y, across, pitch, facts

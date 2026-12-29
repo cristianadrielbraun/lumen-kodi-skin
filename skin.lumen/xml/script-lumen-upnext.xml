@@ -6,7 +6,7 @@ un.code ("S2 · E6"), un.title, un.meta ("45 min" / "Downloaded"), un.play (Play
 Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent).
 -->
 <window>
-	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
+	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol always="true">3301</defaultcontrol>
 	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>

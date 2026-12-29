@@ -4,7 +4,7 @@ Lumen's Skip Intro pill (plugin.video.lumen lumen/upnext.py), shown while an epi
 Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK skips; left and right still seek).
 -->
 <window>
-	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
+	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol always="true">3401</defaultcontrol>
 	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>

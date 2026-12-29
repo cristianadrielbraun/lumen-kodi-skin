@@ -387,7 +387,7 @@
 	<!-- The page under a backdrop: lumen_page, darkened to the left, the bottom and the top, dithered so that the darkening
 	     leaves no bands (tools/make_textures.py shade_base) -->
 	<include name="L_ShadedPage">
-		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said -->
+		<control type="image"><left>S_left0</left><!-- not said -->
 			<width>S_wide1920</width>
 			<height>S_high1080</height>
 			<texture>lumen/shade_base.png</texture>
@@ -415,7 +415,7 @@
 	     the page. Keep in sync with lumen/bar.py BACKDROP -->
 	<include name="L_BackdropLarge">
 		<definition>
-			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="480" /><param name="top" value="S_top0" /><param name="width" value="S_right1440" /><param name="height" value="S_high810" /><param name="mask" value="bd_large.png" /></include>
+			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="480" /><param name="top" value="0" /><param name="width" value="S_right1440" /><param name="height" value="810" /><param name="mask" value="bd_large.png" /></include>
 		</definition>
 	</include>
 	<!-- Card: 800 x 450 inside the margins, with the cards' corners -->
@@ -460,7 +460,7 @@
 	<include name="L_InfoBackdrop">
 		<definition>
 			<include content="L_BackdropPicture" condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
-				<param name="art" value="$PARAM[art]" /><param name="left" value="S_left0" /><param name="top" value="S_top0" /><param name="width" value="S_wide1920" /><param name="height" value="S_high1080" /><param name="mask" value="bd_full.png" />
+				<param name="art" value="$PARAM[art]" /><param name="left" value="S_left0" /><param name="top" value="0" /><param name="width" value="S_wide1920" /><param name="height" value="S_high1080" /><param name="mask" value="bd_full.png" />
 			</include>
 			<include content="L_BackdropLarge" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
 				<param name="art" value="$PARAM[art]" />
@@ -481,12 +481,12 @@
 	     darker to the left (make_textures.py dim_backdrop) -->
 	<include name="L_DimBackdrop">
 		<definition>
-			<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said -->
+			<control type="image"><left>S_left0</left><!-- not said -->
 				<width>S_wide1920</width>
 				<height>S_high1080</height>
 				<texture>lumen/page_left.png</texture>
 			</control>
-			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="S_left0" /><param name="top" value="S_top0" /><param name="width" value="S_wide1920" /><param name="height" value="S_high1080" /><param name="mask" value="bd_dim.png" /></include>
+			<include content="L_BackdropPicture"><param name="art" value="$PARAM[art]" /><param name="left" value="S_left0" /><param name="top" value="0" /><param name="width" value="S_wide1920" /><param name="height" value="S_high1080" /><param name="mask" value="bd_dim.png" /></include>
 		</definition>
 	</include>
 
@@ -1160,7 +1160,7 @@
 		<definition>
 			<control type="group">
 				<include condition="$PARAM[tall]">L_TallRow</include>
-				<height>550</height>
+				<height>S_high550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<visible>$PARAM[shown]</visible>
 				<include condition="$PARAM[home]">L_RowGoes</include>
@@ -1216,7 +1216,7 @@
 		<definition>
 			<control type="group">
 				<include condition="$PARAM[tall]">L_TallRow</include>
-				<height>550</height>
+				<height>S_high550</height>
 				<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation>
 				<visible>$PARAM[shown]</visible>
 				<include condition="$PARAM[home]">L_RowGoes</include>
