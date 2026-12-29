@@ -473,6 +473,8 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 				<ondown>noop</ondown>
 				<control type="button" id="3602">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="3602" /></include>
+					<include content="L_Tapped"><param name="id" value="3602" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
 						<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -491,6 +493,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3602" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -516,6 +519,7 @@ Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settin
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3602" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>

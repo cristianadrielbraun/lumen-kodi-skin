@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer())
 
 
 def focus_timers():
@@ -301,6 +301,22 @@ def opens_timer():
 	waits = 'Window.IsVisible(1168) + Player.HasVideo'
 	return [E('timer', E('name', 'lumen_opens'), E('description', 'Counts the seconds a page waits in the dark for a video'),
 	          E('start', waits, reset='true'), E('stop', '![%s]' % waits))]
+
+
+def press_timer():
+	"""A card that was pressed and is still there, as OK opened a menu or nothing: it comes up again (Includes_Lumen.xml L_Press)."""
+	of = 'Window(Home).Property(lumen.press)'
+	return [E('timer', E('name', 'lumen_press'), E('description', 'Counts the second a card stays pressed'),
+	          E('start', '!String.IsEmpty(%s)' % of, reset='true'), E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_press),1)' % of),
+	          E('onstop', 'ClearProperty(lumen.press,home)'))]
+
+
+def works_timer():
+	"""A script that a button waits for, and that never said it is done (Includes_Lumen.xml L_Works)."""
+	of = 'Window(Home).Property(lumen.working)'
+	return [E('timer', E('name', 'lumen_works'), E('description', 'Counts the seconds a button has been waiting for what it does'),
+	          E('start', '!String.IsEmpty(%s)' % of, reset='true'), E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_works),15)' % of),
+	          E('onstop', 'ClearProperty(lumen.working,home)'))]
 
 
 def leaves_timer():

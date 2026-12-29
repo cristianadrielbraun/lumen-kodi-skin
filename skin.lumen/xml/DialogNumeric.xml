@@ -47,6 +47,8 @@
 			</control>
 			<control type="button" id="11">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="11" /></include>
+				<include content="L_Tapped"><param name="id" value="11" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -76,6 +78,7 @@
 				<control type="button">
 					<left>48</left>
 					<top>236</top>
+					<include content="L_Tapped"><param name="id" value="11" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -97,6 +100,8 @@
 			<!-- /light -->
 			<control type="button" id="12">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="12" /></include>
+				<include content="L_Tapped"><param name="id" value="12" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -126,6 +131,7 @@
 				<control type="button">
 					<left>188</left>
 					<top>236</top>
+					<include content="L_Tapped"><param name="id" value="12" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -147,6 +153,8 @@
 			<!-- /light -->
 			<control type="button" id="13">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="13" /></include>
+				<include content="L_Tapped"><param name="id" value="13" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -176,6 +184,7 @@
 				<control type="button">
 					<left>328</left>
 					<top>236</top>
+					<include content="L_Tapped"><param name="id" value="13" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -197,6 +206,8 @@
 			<!-- /light -->
 			<control type="button" id="14">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="14" /></include>
+				<include content="L_Tapped"><param name="id" value="14" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -226,6 +237,7 @@
 				<control type="button">
 					<left>48</left>
 					<top>336</top>
+					<include content="L_Tapped"><param name="id" value="14" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -247,6 +259,8 @@
 			<!-- /light -->
 			<control type="button" id="15">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="15" /></include>
+				<include content="L_Tapped"><param name="id" value="15" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -276,6 +290,7 @@
 				<control type="button">
 					<left>188</left>
 					<top>336</top>
+					<include content="L_Tapped"><param name="id" value="15" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -297,6 +312,8 @@
 			<!-- /light -->
 			<control type="button" id="16">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="16" /></include>
+				<include content="L_Tapped"><param name="id" value="16" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -326,6 +343,7 @@
 				<control type="button">
 					<left>328</left>
 					<top>336</top>
+					<include content="L_Tapped"><param name="id" value="16" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -347,6 +365,8 @@
 			<!-- /light -->
 			<control type="button" id="17">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="17" /></include>
+				<include content="L_Tapped"><param name="id" value="17" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -376,6 +396,7 @@
 				<control type="button">
 					<left>48</left>
 					<top>436</top>
+					<include content="L_Tapped"><param name="id" value="17" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -397,6 +418,8 @@
 			<!-- /light -->
 			<control type="button" id="18">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="18" /></include>
+				<include content="L_Tapped"><param name="id" value="18" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -426,6 +449,7 @@
 				<control type="button">
 					<left>188</left>
 					<top>436</top>
+					<include content="L_Tapped"><param name="id" value="18" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -447,6 +471,8 @@
 			<!-- /light -->
 			<control type="button" id="19">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="19" /></include>
+				<include content="L_Tapped"><param name="id" value="19" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -480,6 +506,7 @@
 					<height>88</height>
 					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
 					<visible>Control.IsVisible(20)</visible>
+					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(20)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(20)]">Conditional</animation>
 				</control>
@@ -490,6 +517,7 @@
 				<control type="button">
 					<left>328</left>
 					<top>436</top>
+					<include content="L_Tapped"><param name="id" value="19" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -511,6 +539,8 @@
 			<!-- /light -->
 			<control type="radiobutton" id="20">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="20" /></include>
+				<include content="L_Tapped"><param name="id" value="20" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
 				</include>
@@ -537,6 +567,8 @@
 			</control>
 			<control type="button" id="10">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="10" /></include>
+				<include content="L_Tapped"><param name="id" value="10" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
@@ -570,6 +602,7 @@
 					<height>88</height>
 					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
 					<visible>Control.IsVisible(22)</visible>
+					<include content="L_Tapped"><param name="id" value="22" /></include>
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(22)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(22)]">Conditional</animation>
 				</control>
@@ -580,6 +613,7 @@
 				<control type="button">
 					<left>188</left>
 					<top>536</top>
+					<include content="L_Tapped"><param name="id" value="10" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>88</height>
@@ -601,6 +635,8 @@
 			<!-- /light -->
 			<control type="radiobutton" id="22">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="22" /></include>
+				<include content="L_Tapped"><param name="id" value="22" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
 				</include>
@@ -634,6 +670,7 @@
 					<height>88</height>
 					<texture border="14" colordiffuse="lumen_focus">lumen/card14.png</texture>
 					<visible>Control.IsVisible(23)</visible>
+					<include content="L_Tapped"><param name="id" value="23" /></include>
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(23)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(23)]">Conditional</animation>
 				</control>
@@ -641,6 +678,8 @@
 			<!-- /light -->
 			<control type="radiobutton" id="23">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="23" /></include>
+				<include content="L_Tapped"><param name="id" value="23" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<texturefocus border="14" colordiffuse="lumen_soft">lumen/card14.png</texturefocus>
 				</include>
@@ -667,6 +706,8 @@
 			</control>
 			<control type="button" id="21">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="21" /></include>
+				<include content="L_Tapped"><param name="id" value="21" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_focus_text</focusedcolor>
 					<texturefocus border="14" colordiffuse="DDFFFFFF">lumen/card14.png</texturefocus>
@@ -695,6 +736,7 @@
 				<control type="button">
 					<left>468</left>
 					<top>336</top>
+					<include content="L_Tapped"><param name="id" value="21" /></include>
 					<enable>false</enable>
 					<width>128</width>
 					<height>288</height>

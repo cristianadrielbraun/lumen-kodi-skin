@@ -296,6 +296,8 @@
 			<onup>3</onup>
 			<control type="button" id="20">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="20" /></include>
+				<include content="L_Tapped"><param name="id" value="20" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>lumen_text</focusedcolor>
 					<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -335,6 +337,7 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 				<control type="button">
+					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
 					<width min="140">auto</width>
 					<height>64</height>
@@ -369,6 +372,7 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 				<control type="button">
+					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
 					<width min="140">auto</width>
 					<height>64</height>
@@ -401,6 +405,7 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 				<control type="button">
+					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
 					<width min="140">auto</width>
 					<height>64</height>
@@ -435,6 +440,7 @@
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
 				<control type="button">
+					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
 					<width min="140">auto</width>
 					<height>64</height>

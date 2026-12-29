@@ -131,6 +131,7 @@
 						<include content="L_CardGlide">
 							<param name="zoom" value="105" />
 							<param name="center" value="118,167" />
+							<param name="mid" value="118,167" />
 						</include>
 						<include content="L_CardShadow">
 							<param name="id" value="51" />
@@ -232,6 +233,7 @@
 				<param name="texture" value="ring_poster.png" />
 				<param name="zoom" value="105" />
 				<param name="center" value="118,167" />
+				<param name="mid" value="118,167" />
 				<param name="shown" value="Control.HasFocus(51) + Integer.IsGreater(Container(51).NumAllItems,0)" />
 			</include>
 		</control>
@@ -308,6 +310,7 @@
 						<include content="L_CardGlide">
 							<param name="zoom" value="105" />
 							<param name="center" value="188,114" />
+							<param name="mid" value="188,114" />
 						</include>
 						<include content="L_CardShadow">
 							<param name="id" value="52" />
@@ -409,6 +412,7 @@
 				<param name="texture" value="ring_landscape.png" />
 				<param name="zoom" value="105" />
 				<param name="center" value="188,114" />
+				<param name="mid" value="188,114" />
 				<param name="shown" value="Control.HasFocus(52) + Integer.IsGreater(Container(52).NumAllItems,0)" />
 			</include>
 		</control>
@@ -477,6 +481,7 @@
 						<include content="L_CardGlide">
 							<param name="zoom" value="105" />
 							<param name="center" value="188,114" />
+							<param name="mid" value="188,114" />
 						</include>
 						<include content="L_CardShadow">
 							<param name="id" value="53" />
@@ -570,6 +575,7 @@
 				<param name="texture" value="ring_landscape.png" />
 				<param name="zoom" value="105" />
 				<param name="center" value="188,114" />
+				<param name="mid" value="188,114" />
 				<param name="shown" value="Control.HasFocus(53) + Integer.IsGreater(Container(53).NumAllItems,0)" />
 			</include>
 		</control>

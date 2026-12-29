@@ -150,6 +150,8 @@
 				<usecontrolcoords>true</usecontrolcoords>
 				<control type="button" id="10">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="10" /></include>
+					<include content="L_Tapped"><param name="id" value="10" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -181,6 +183,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="10" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -211,6 +214,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="10" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -239,6 +243,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="10" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -269,6 +274,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="10" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>

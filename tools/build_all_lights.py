@@ -16,7 +16,7 @@ import re
 import sys
 from xml.sax.saxutils import escape, unescape
 
-from build_button_lights import LITE, PARTS, ROWS, XML, fill_of, fill_picture, fills, glides, seen, ways
+from build_button_lights import LITE, PARTS, ROWS, XML, fill_of, fill_picture, fills, glides, seen, tapped, ways
 from button_widths import Widths
 
 START, END = '<!-- its light -->', '<!-- /light -->'
@@ -27,6 +27,12 @@ DARK = 'lumen_focus_text'
 ROOM = '___'  # for the check mark, in the text of a button that is on (build_pages.round_pill)
 SEASONS, SLOTS = '1170', 14  # more seasons than these don't fit without scrolling
 CHECKED = {'lumen/pill_check_nf.png': 'FF2B2B30', 'lumen/pill_check_sel.png': 'FF4A4A52'}  # the colour of their pill
+
+
+def taps(page, b):
+	"""It dips as OK is pressed. Kodi does what a button of its own is for before its onclicks, and some open a dialog there: those would dip once it has gone.
+	So: the ones with onclicks, those of Lumen's own windows, which hear of it later, the keyboards', and the sorting ones over a list."""
+	return 'onclick' in b.has or page.startswith(('script-lumen', 'DialogKeyboard', 'DialogNumeric')) or page.startswith('My') and b.id in ('2', '3', '4')
 
 
 class Node:
@@ -212,13 +218,13 @@ def lit(b, on, part, way):
 	return name, dict(k.attrs, border=border)
 
 
-def light(b, layer, focus, shift=(), place=(), there=None, way=0):
+def light(b, layer, focus, shift=(), place=(), there=None, way=0, page=''):
 	"""One light. layer: a part of the pill (PARTS), 'disc', 'text' (or the picture on it), or 'both' for a key."""
 	kind = b.kind if b.kind != 'radiobutton' or 'textureradioofffocus' in b.has else 'button'
 	inks = layer in ('text', 'both')
 	# Kodi draws the text of a disabled one in one colour, the invisible room for the check mark too. One that isn't disabled: out of the mouse's way
 	inked = inks and any('[COLOR' in b.value(t) for t in ('label', 'altlabel'))
-	out = ['<control type="%s">' % kind, *place, *b.moves, '<hitrect x="-9" y="-9" w="1" h="1" />' if inked else '<enable>false</enable>']
+	out = ['<control type="%s">' % kind, *place, *b.moves, *(tapped(b.id) if taps(page, b) else []), '<hitrect x="-9" y="-9" w="1" h="1" />' if inked else '<enable>false</enable>']
 	out += [element(t, b.has[t].text.strip(), **b.has[t].attrs) for t in ('width', 'height') if t in b.has]
 	out += [element(t, escape(unescape(b.has[t].text.strip()))) for t in ('font', 'align', 'aligny', 'textoffsetx', 'textoffsety', 'radioposx', 'radioposy', 'radiowidth', 'radioheight', 'selected', 'usealttexture') if t in b.has]
 	if kind == 'togglebutton':
@@ -301,7 +307,7 @@ def main():
 	edits = {name: [] for name in skin.texts}  # (place, text)
 
 	def under_in(name, text, control, b, row):
-		look = [START, OPEN, *lines.under(b, row), CLOSE, END]
+		look = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *lines.under(b, row), CLOSE, END]
 		at = control.inside
 		depth = len(re.search(r'\t*$', text[:control.start]).group(0)) + 1
 		edits[name].append((at, '\n' + '\n'.join(indent(look, depth))))
@@ -383,7 +389,7 @@ def main():
 							focus = 'Control.HasFocus(%s) | Control.HasFocus(%s)' % (ids[i], ids[i + 1])
 							there = 'Control.IsVisible(%s) | Control.IsVisible(%s)' % (ids[i], ids[i + 1])
 					if layer in PARTS and pill_or_disc(b) == 'disc':
-						made += light(b, 'disc', focus, there=there) if layer == 'l' else room(b, there)
+						made += light(b, 'disc', focus, there=there, page=name) if layer == 'l' else room(b, there)
 						continue
 					shift = ()
 					if layer in PARTS:
@@ -396,7 +402,7 @@ def main():
 						else:
 							where = (*simple_ways(ids, i), ' + '.join('!Control.HasFocus(%s)' % k for k in ids))
 						shift = fills(layer, grow[i], *where)
-					made += light(b, layer, focus, shift, there=there, way=grow[i])
+					made += light(b, layer, focus, shift, there=there, way=grow[i], page=name)
 				made.append('</control>')
 			for b in kids:
 				dress(name, text, b, scrolls)
@@ -414,9 +420,9 @@ def main():
 			if b.kind == 'radiobutton':  # Kodi says which of its two pictures it shows, and nobody else: the light goes under it
 				f = b.has['texturefocus']
 				lit = ['<control type="image">', *place, *[element(t, b.value(t)) for t in ('width', 'height')], element('texture', f.text.strip(), **f.attrs),
-				       '<visible>Control.IsVisible(%s)</visible>' % b.id, *glides('fade', '100', '0', '!Control.HasFocus(%s)' % b.id), '</control>']
+				       '<visible>Control.IsVisible(%s)</visible>' % b.id, *(tapped(b.id) if taps(name, b) else []), *glides('fade', '100', '0', '!Control.HasFocus(%s)' % b.id), '</control>']
 				lay(name, text, c, lit)
-				glyph = [START, OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
+				glyph = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
 				# the light has to be drawn first
 				after, made = edits[name].pop()
 				depth = len(re.search(r'\t*$', text[:c.start]).group(0))
@@ -427,7 +433,7 @@ def main():
 				way = grows(name, b)
 				if shown:
 					print('   ', way)
-				lay(name, text, c, sum([light(b, part, focus, fills(part, way, '', '', '!' + focus), place, way=way) for part in PARTS], []) + light(b, 'text', focus, place=place) if way else light(b, 'both', focus, place=place))
+				lay(name, text, c, sum([light(b, part, focus, fills(part, way, '', '', '!' + focus), place, way=way, page=name) for part in PARTS], []) + light(b, 'text', focus, place=place, page=name) if way else light(b, 'both', focus, place=place, page=name))
 				under_in(name, text, c, b, None)
 			count += 1
 	if shown:

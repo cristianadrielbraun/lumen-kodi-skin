@@ -12,9 +12,12 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 	<defaultcontrol always="true">1171</defaultcontrol>
 	<!-- from a cast card or a title's page, and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
+	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_PersonLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_PnOpens</include>
 	<controls>
+		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
@@ -100,6 +103,8 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<ondown>1171</ondown>
 				<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 				<control type="button" id="1173">
+					<include content="L_Tap"><param name="id" value="1173" /></include>
+					<include content="L_Tapped"><param name="id" value="1173" /></include>
 					<include content="L_NavBack"><param name="sink" value="1170" /></include>
 					<width>auto</width>
 					<height>64</height>

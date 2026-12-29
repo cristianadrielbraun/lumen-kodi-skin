@@ -177,9 +177,12 @@ def shadow(w, h, texture):
 	return use('L_CardShadow', id=ID, w=w + 80, h=h + 80, texture=texture)
 
 
-def grows(zoom, x, y):
-	return use('L_CardGlide', zoom=zoom, center='%d,%d' % (x, y))
+def grows(zoom, x, y, mid):
+	return use('L_CardGlide', zoom=zoom, center='%d,%d' % (x, y), mid=mid, id=ID)
 
+
+# the middle of the selected card, which dips around it as OK is pressed (Includes_Lumen.xml L_CardPressed)
+MIDDLE = {'unfold': '313,185', 'spine': '313,185', 'bill': '800,340', 'logo': '170,105', 'facts': '315,185', 'double': '90,125', 'num': '130,185'}
 
 POSTER = 20, 20, 220, 330
 a_poster = lambda: blank(*POSTER, 'mask_poster.png') + picture(*POSTER, 'poster', 'mask_poster.png')
@@ -283,7 +286,7 @@ def logos():
 	on_it = lambda: group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + words(30, 20, 280, h, 'L_Header', NAME, align='center', when=P % 'more')
 	extra = lambda: bar(40, 172, 260) + extras(tile(20, 20, w, h, mask), chip(65, 142, 210, 'badge'), place(258, 30))
 	return (ground() + on_it() + extra() + dim(w, h, mask) + marks(),
-	        group(grows(105, 170, 100), shadow(w, h, 'shadow_landscape.png'), ground(),
+	        group(grows(105, 170, 100, MIDDLE['logo']), shadow(w, h, 'shadow_landscape.png'), ground(),
 	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks()), 328, 328)
 
 
@@ -301,7 +304,7 @@ def double():
 	w, h, mask = 140, 210, 'mask_poster_small.png'
 	card = lambda: (blank(20, 20, w, h, mask) + picture(20, 20, w, h, 'poster', mask) + extras(tile(20, 20, w, h, mask, 'L_SrcL1'), place(100, 182)))
 	mark = marks(left=17, top=17, size=52, es_left=62, es_top=22, es_h=44, es_w=68, es_wide=94, es_font='L_SrcL2')
-	return card() + dim(w, h, mask) + mark, group(grows(106, 90, 110), card(), settle(w, h, mask), mark), 160, 160
+	return card() + dim(w, h, mask) + mark, group(grows(106, 90, 110, MIDDLE['double']), card(), settle(w, h, mask), mark), 160, 160
 
 
 def num():
@@ -309,7 +312,7 @@ def num():
 	poster = lambda *more: group(*more, a_poster())
 	mark = marks()
 	return (number(False) + group(a_poster(), dim(220, 330, 'mask_poster.png'), mark, x=170),
-	        number(False) + number(True) + group(group(grows(105, 130, 100), shadow(220, 330, 'shadow_poster.png'), poster(), settle(220, 330, 'mask_poster.png'), mark), x=170), 410, 410)
+	        number(False) + number(True) + group(group(grows(105, 130, 100, MIDDLE['num']), shadow(220, 330, 'shadow_poster.png'), poster(), settle(220, 330, 'mask_poster.png'), mark), x=170), 410, 410)
 
 
 CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts': facts, 'double': double, 'num': num}
@@ -324,6 +327,8 @@ TAKEN = 'id', 'path', 'up', 'down', 'back', 'far', 'cards', 'autoscroll'
 def cards_of(style):
 	"""L_Cards_<style>: the row's list."""
 	one, selected, pitch, wide = CARDS[style]()
+	if 'L_CardGlide' not in selected:  # it doesn't grow, but dips as the others do
+		selected = group(use('L_CardPressed', '!' + LITE, mid=MIDDLE[style], id=ID), selected)
 	height = STYLES[style][1]
 	each = 226 if style == 'double' else height
 	return ('<include name="L_Cards_%s"><definition><control type="%s" id="%s">%s' % (style, 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
@@ -349,7 +354,7 @@ def styled_row():
 def rings():
 	"""L_StyledRings: one for each style in use, over the rows (Includes_Lumen.xml L_GlideRing)."""
 	top = 570
-	ring = lambda style, set, **more: use('L_GlideRing', 'String.Contains(%s,%s)' % (SETTING, style), **{**dict(set=set, next='$EXP[L_Rows_next]', prev='$EXP[L_Rows_prev]', left=20, top=top - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0'), **more})
+	ring = lambda style, set, **more: use('L_GlideRing', 'String.Contains(%s,%s)' % (SETTING, style), **{**dict(set=set, next='$EXP[L_Rows_next]', prev='$EXP[L_Rows_prev]', left=20, top=top - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0', mid=MIDDLE[style]), **more})
 	return '<include name="L_StyledRings">' + ''.join((
 		ring('unfold', 81, pitch=248, w=607, h=350, texture='ring_landscape_open.png'),
 		ring('spine', 82, pitch=138, ten='true', w=607, h=350, texture='ring_landscape_open.png'),
@@ -359,13 +364,13 @@ def rings():
 		use('L_BillRing', 'String.Contains(%s,bill)' % SETTING), use('L_DoubleRing', 'String.Contains(%s,double)' % SETTING))) + '</include>' + (
 		# one card at a time: it stays where it is
 		'<include name="L_BillRing"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_bill]</visible>%s%s</control></include>' % (
-			top - LIFT, '<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE, image(10, 10, 1580, 660, 'lumen/ring_landscape_bill.png', border=40))) + double_ring(top)
+			top - LIFT, '<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE, use('L_RingLook', w=1580, h=660, texture='ring_landscape_bill.png', border=40, zoom=100, center='0,0', mid=MIDDLE['bill']))) + double_ring(top)
 
 
 def double_ring(top):
 	"""Over a panel of two lines. As the focus comes to such a row it waits until it is at the place (it starts from where it last was), and around the ends too."""
 	steps = lambda time: ''.join(there_and_back(' | '.join('Container.Column(%d)' % c for c in range(k, 11)), '160,0', time) for k in range(1, 11)) + there_and_back('Container.Row(1)', '0,226', time)
-	look = use('L_RingLook', w=160, h=230, texture='ring_poster_small.png', zoom=106, center='90,110')
+	look = use('L_RingLook', w=160, h=230, texture='ring_poster_small.png', zoom=106, center='90,110', mid=MIDDLE['double'])
 	return ('<include name="L_DoubleRing"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_double]</visible>' % top +
 		'<animation effect="fade" start="0" end="100" delay="180" time="80" reversible="false" condition="!%s">Visible</animation>' % LITE +
 		use('L_WrapList', '!' + LITE, set=86, next='$EXP[L_Rows_next]', prev='$EXP[L_Rows_prev]', first='Container.Column(0)') +

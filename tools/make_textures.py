@@ -84,6 +84,10 @@ def rrect(d, box, radius=0, fill=None, outline=None, width=1):
 
 
 def save(img, name):
+	if name.startswith(('fill/', 'pill.', 'pill52', 'pill_')):  # zoomed as they are pressed, what is clear beside an edge is mixed into it: white, not black
+		clear = Image.new('RGBA', img.size, (255, 255, 255, 0))
+		clear.paste(img, mask=img.getchannel('A').point(lambda a: 255 if a else 0))
+		img = clear
 	DONE[name] = img
 
 
@@ -163,8 +167,15 @@ def ring(w, h, r, width, exact=False):
 	shape's radius (around())."""
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	r = r if exact else corner(r)
-	rrect(ImageDraw.Draw(big), (0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=width * SS)
+	rrect(ImageDraw.Draw(big), (0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=round(width * SS))
 	return big.resize((w, h), Image.BOX)
+
+
+def card_ring(name, w, h, r, width, half=None):
+	"""A ring round a card, and with it the light on it as the card is pressed (runners()). half: the card's size, where the ring is cut in nine, which the light
+	can't be: it is drawn half as large."""
+	save(ring(w, h, r, width, exact=True), name)
+	RUNS_ON[name] = (half[0] // 2, half[1] // 2, r / 2, width / 2) if half else (w, h, r, width)
 
 
 def around(card_r, gap):
@@ -172,6 +183,74 @@ def around(card_r, gap):
 	tabs, a panel round its rows): the inner corner plus the gap, so the two curves run parallel. Square: square."""
 	r = corner(card_r)
 	return r + gap if r else 0
+
+
+RUN_LENGTH = .35  # of the way round the ring: how long the light on it is (runner())
+RUNS_ON = {}  # name of a ring: its size, corner and line, for runners()
+
+
+def runner(w, h, r, width, head):
+	"""The light that runs round a ring while something is awaited: ring()'s, but for its light all clear. head: how far round its head is, 0 to 1, clockwise
+	from where the top line begins; white there, and a warmer and warmer tail."""
+	import numpy as np
+	bits, r = [], max(0, r - width / 2)
+	x0, y0, x1, y1 = width / 2, width / 2, w - width / 2, h - width / 2
+	n = SQUIRCLE if SHAPE == 'soft' else 2
+	for cx, cy, a0 in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):  # as rrect()'s
+		for i in range(25):
+			t = math.radians(a0 + 90 * i / 24)
+			c, s = math.cos(t), math.sin(t)
+			bits.append((cx + r * math.copysign(abs(c) ** (2 / n), c), cy + r * math.copysign(abs(s) ** (2 / n), s)))
+	points, at, far = [], [], 0
+	for (ax, ay), (bx, by) in zip(bits[-1:] + bits[:-1], bits):
+		long = math.hypot(bx - ax, by - ay)
+		for i in range(int(long) + 1 if long > .01 else 0):
+			f = i / (int(long) + 1)
+			points.append((ax + (bx - ax) * f, ay + (by - ay) * f)); at.append(far + long * f)
+		far += long
+	points, at = np.array(points), np.array(at) / far
+	line = np.array(ring(w, h, r + width / 2, width, exact=True))
+	ys, xs = np.nonzero(line[..., 3])
+	place = np.concatenate([at[np.argmin(np.hypot(xs[i:i + 2000, None] + .5 - points[:, 0], ys[i:i + 2000, None] + .5 - points[:, 1]), axis=1)] for i in range(0, len(xs), 2000)])
+	left = 1 - ((head - place) % 1) / RUN_LENGTH  # 1 at its head, 0 where its tail ends
+	left = np.clip(left, 0, 1)
+	out = np.zeros_like(line)
+	white, warm = np.array((255, 255, 255)), np.array((255, 236, 196))
+	out[ys, xs, :3] = (warm + (white - warm) * (left ** 2)[:, None]).round()
+	out[ys, xs, 3] = (line[ys, xs, 3] * left ** 1.3).round()
+	out[..., :3][out[..., 3] == 0] = 255
+	return Image.fromarray(out, 'RGBA')
+
+
+RUN_PILL, RUN_TIME = {}, 30  # shape: the frames of run_pill.gif; Kodi shows one for that many ms, and 50 of them are 1.5 s, once round
+
+
+def run_pill():
+	"""The light that runs round a button (build_button_lights.py runs()): a dim line 5 px outside the pill, and the light on it. Cut in nine (border 41), as buttons are of
+	any width: drawn for one of 260 and its middle squeezed, so that the light is as fast there as at the ends."""
+	w, h, r, line = 278, 82, around(32, 9), 4
+	track = np_alpha(ring(w, h, r, line, exact=True)) * .26
+	out = []
+	for i in range(50):
+		img = runner(w, h, r, line, i / 50)
+		img.putalpha(Image.fromarray(np_alpha(img).clip(track, None).round().astype('uint8')))
+		small = Image.new('RGBA', (142, h))
+		small.paste(img.crop((0, 0, 41, h)), (0, 0))
+		small.paste(img.crop((41, 0, w - 41, h)).resize((60, h), Image.BOX), (41, 0))
+		small.paste(img.crop((w - 41, 0, w, h)), (101, 0))
+		out.append(small)
+	RUN_PILL[SHAPE] = out
+
+
+def np_alpha(img):
+	import numpy as np
+	return np.array(img.getchannel('A')).astype(float)
+
+
+def runners():
+	"""run_<name> of each ring that a card has (Includes_Lumen.xml L_RingLook): the light just past the second corner, along the whole top."""
+	for name, (w, h, r, width) in RUNS_ON.items():
+		save(runner(w, h, r, width, (w + .06 * (w + h)) / (2 * (w + h))), 'run_' + name)
 
 
 def ring34():
@@ -786,20 +865,20 @@ def fills():
 def row_styles():
 	"""What the rows' other styles need (build_row_styles.py): masks and rings of their cards, and the places of a Top 10."""
 	save(rounded(587, 330, 16), 'mask_open.png')
-	save(ring(607, 350, around(16, 10), 4, exact=True), 'ring_landscape_open.png')
+	card_ring('ring_landscape_open.png', 607, 350, around(16, 10), 4)
 	save(shadow(587, 330, 16, 40, 18, 170), 'shadow_open.png')
 	save(rounded(122, 330, 12), 'mask_spine.png')
 	save(rounded(300, 170, 14), 'mask_logo.png')
-	save(ring(320, 190, around(14, 10), 4, exact=True), 'ring_landscape_logo.png')
+	card_ring('ring_landscape_logo.png', 320, 190, around(14, 10), 4)
 	save(rounded(1560, 640, 22).resize((780, 320), Image.BOX), 'mask_bill.png')  # drawn at twice this
-	save(ring(96, 96, around(22, 10), 5, exact=True), 'ring_landscape_bill.png')  # 9-slice, border 40
+	card_ring('ring_landscape_bill.png', 96, 96, around(22, 10), 5, half=(1580, 660))  # 9-slice, border 40
 	left = rounded(240, 330, 16).crop((0, 0, 220, 330))  # a fact card's poster: its right side is the panel's
 	save(left, 'mask_poster_left.png')
 	save(rounded(240, 330, 16).crop((20, 0, 240, 330)), 'card_right.png')  # 9-slice, border 24
 	save(rounded(590, 330, 16), 'mask_facts.png')
-	save(ring(610, 350, around(16, 10), 4, exact=True), 'ring_landscape_facts.png')
+	card_ring('ring_landscape_facts.png', 610, 350, around(16, 10), 4)
 	save(rounded(140, 210, 10), 'mask_poster_small.png')
-	save(ring(160, 230, around(10, 10), 4, exact=True), 'ring_poster_small.png')
+	card_ring('ring_poster_small.png', 160, 230, around(10, 10), 4)
 	if SHAPE == 'round':  # no corners
 		for n in range(1, 11):
 			save(place(n, False), 'place_%d.png' % n)
@@ -868,9 +947,9 @@ def generate(shape):
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
 	progress_steps(640, 10, 'prog')
-	save(ring(240, 350, around(16, 10), 4, exact=True), 'ring_poster.png')
-	save(ring(420, 245, around(16, 10), 4, exact=True), 'ring_landscape.png')
-	save(ring(260, 260, around(16, 10), 4, exact=True), 'ring_square.png')
+	card_ring('ring_poster.png', 240, 350, around(16, 10), 4)
+	card_ring('ring_landscape.png', 420, 245, around(16, 10), 4)
+	card_ring('ring_square.png', 260, 260, around(16, 10), 4)
 	row_styles()
 	# the guide's progress indicator (epggrid progresstexture, border="0,0,8,0"): drawn from the grid's left edge to
 	# now; a faint tint over what has passed and a line at now
@@ -935,7 +1014,7 @@ def generate(shape):
 	# a profile's face (LoginScreen, SettingsProfile): Corners' shapes at their fullest, a circle, a squircle or a square; its ring, and
 	# the outline of the one that isn't there yet
 	save(rounded(360, 360, face_r(360), exact=True), 'mask_face.png')
-	save(ring(260, 260, face_r(240) and face_r(240) + 10, 4, exact=True), 'ring_face.png')
+	card_ring('ring_face.png', 260, 260, face_r(240) and face_r(240) + 10, 4)
 	save(ring(240, 240, face_r(240), 2, exact=True), 'ring_face_new.png')
 	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
 	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
@@ -1039,6 +1118,8 @@ def generate(shape):
 	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
 		save(season_pill(name), name)
 	fills()
+	runners()
+	run_pill()
 	save(check_ink(), 'pill_check_ink.png')
 	return DONE
 
@@ -1081,9 +1162,9 @@ if __name__ == '__main__':
 	print('textures written to', os.path.abspath(OUT))
 	for shape, name in THEMES.items():
 		changed = {p: img for p, img in sets[shape].items() if not same(img, sets['round'][p])}
-		pack(changed, name)
+		pack({**changed, 'run_pill.gif': (RUN_PILL[shape], RUN_TIME)}, name)
 		print('%s.xbt: %d textures' % (name, len(changed)))
 	defaults = default_icons()
 	skin = packed()
-	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME)}, 'Textures')
+	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME), 'run_pill.gif': (RUN_PILL['round'], RUN_TIME)}, 'Textures')
 	print('Textures.xbt: %d textures and %d Default*.png icons' % (len(skin), len(defaults)))

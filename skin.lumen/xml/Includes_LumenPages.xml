@@ -4658,7 +4658,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)">
-					<effect type="zoom" start="112" end="100" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)">
@@ -4741,7 +4741,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -4755,7 +4762,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)">
-					<effect type="zoom" start="112" end="100" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)">
@@ -4833,7 +4840,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -4852,7 +4866,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)">
-					<effect type="zoom" start="112" end="100" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)">
@@ -4925,7 +4939,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -4949,7 +4970,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)">
-					<effect type="zoom" start="112" end="100" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">
@@ -5017,7 +5038,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5046,7 +5074,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">
-					<effect type="zoom" start="112" end="100" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)">
@@ -5109,7 +5137,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5144,7 +5179,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)">
-					<effect type="zoom" start="112" end="100" time="300" center="1390,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1390,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">
@@ -5203,7 +5238,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5319,7 +5361,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(playersettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(mediasettings)">
@@ -5407,7 +5449,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5421,7 +5470,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(mediasettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(interfacesettings)">
@@ -5504,7 +5553,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5523,7 +5579,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(interfacesettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systemsettings)">
@@ -5601,7 +5657,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5625,7 +5688,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systemsettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(servicesettings)">
@@ -5698,7 +5761,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5727,7 +5797,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(servicesettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(pvrsettings)">
@@ -5795,7 +5865,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5829,7 +5906,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(pvrsettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="1390,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1390,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(gamesettings)">
@@ -5892,7 +5969,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -5931,7 +6015,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(gamesettings)">
-					<effect type="zoom" start="112" end="100" time="300" center="1638,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1638,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">
@@ -5990,7 +6074,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -6051,7 +6142,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(addonbrowser)">
-					<effect type="zoom" start="112" end="100" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(filemanager)">
@@ -6129,7 +6220,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -6143,7 +6241,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(filemanager)">
-					<effect type="zoom" start="112" end="100" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(profiles)">
@@ -6216,7 +6314,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -6235,7 +6340,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(profiles)">
-					<effect type="zoom" start="112" end="100" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systeminfo)">
@@ -6303,7 +6408,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -6327,7 +6439,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systeminfo)">
-					<effect type="zoom" start="112" end="100" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(eventlog)">
@@ -6390,7 +6502,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>
@@ -6420,7 +6539,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(eventlog)">
-					<effect type="zoom" start="112" end="100" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">
@@ -6479,7 +6598,14 @@
 						<top>10</top>
 						<width>240</width>
 						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+						<texture colordiffuse="47FFFFFF">lumen/ring_poster.png</texture>
+					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
 					</control>
 				</control>
 			</control>

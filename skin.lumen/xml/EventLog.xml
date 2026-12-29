@@ -175,6 +175,8 @@
 				</control>
 				<control type="togglebutton" id="9602">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="9602" /></include>
+					<include content="L_Tapped"><param name="id" value="9602" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>$VAR[L_Lit9000_0]</focusedcolor>
 						<texturefocus border="32" colordiffuse="$VAR[L_Lit9000_1]">lumen/pill.png</texturefocus>
@@ -202,6 +204,8 @@
 				</control>
 				<control type="button" id="9603">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="9603" /></include>
+					<include content="L_Tapped"><param name="id" value="9603" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>$VAR[L_Lit9000_0]</focusedcolor>
 						<texturefocus border="32" colordiffuse="$VAR[L_Lit9000_1]">lumen/pill.png</texturefocus>
@@ -286,6 +290,7 @@
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="togglebutton">
+						<include content="L_Tapped"><param name="id" value="9602" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -312,6 +317,7 @@
 						<animation effect="slide" start="56,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="9603" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -394,6 +400,7 @@
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(9602) | Control.HasFocus(9603) | Control.HasFocus(20)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
 					</control>
 					<control type="togglebutton">
+						<include content="L_Tapped"><param name="id" value="9602" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -420,6 +427,7 @@
 						<animation effect="slide" start="56,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(9603) | Control.HasFocus(20)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(21)]] | [[Control.HasFocus(21)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(9603) + !Control.IsVisible(20)]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="9603" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -502,6 +510,7 @@
 						<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="togglebutton">
+						<include content="L_Tapped"><param name="id" value="9602" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -528,6 +537,7 @@
 						<animation effect="slide" start="-56,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="9603" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -606,6 +616,7 @@
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(21)]">Conditional</animation>
 					</control>
 					<control type="togglebutton">
+						<include content="L_Tapped"><param name="id" value="9602" /></include>
 						<hitrect x="-9" y="-9" w="1" h="1" />
 						<width min="140">auto</width>
 						<height>64</height>
@@ -628,6 +639,7 @@
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9602)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="9603" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>

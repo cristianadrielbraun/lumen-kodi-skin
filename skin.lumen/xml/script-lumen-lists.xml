@@ -134,6 +134,8 @@
 					</control>
 					<control type="button" id="31">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="31" /></include>
+						<include content="L_Tapped"><param name="id" value="31" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -163,6 +165,7 @@
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -185,6 +188,7 @@
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -205,6 +209,7 @@
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -227,6 +232,7 @@
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -248,6 +254,8 @@
 					<!-- /light -->
 					<control type="button" id="32">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="32" /></include>
+						<include content="L_Tapped"><param name="id" value="32" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -277,6 +285,7 @@
 						<control type="button">
 							<left>195</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -299,6 +308,7 @@
 						<control type="button">
 							<left>195</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -319,6 +329,7 @@
 						<control type="button">
 							<left>195</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -341,6 +352,7 @@
 						<control type="button">
 							<left>195</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -362,6 +374,8 @@
 					<!-- /light -->
 					<control type="button" id="33">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="33" /></include>
+						<include content="L_Tapped"><param name="id" value="33" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -391,6 +405,7 @@
 						<control type="button">
 							<left>342</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -413,6 +428,7 @@
 						<control type="button">
 							<left>342</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -433,6 +449,7 @@
 						<control type="button">
 							<left>342</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -455,6 +472,7 @@
 						<control type="button">
 							<left>342</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -476,6 +494,8 @@
 					<!-- /light -->
 					<control type="button" id="34">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="34" /></include>
+						<include content="L_Tapped"><param name="id" value="34" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -504,6 +524,7 @@
 						<control type="button">
 							<left>489</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -526,6 +547,7 @@
 						<control type="button">
 							<left>489</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -546,6 +568,7 @@
 						<control type="button">
 							<left>489</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -568,6 +591,7 @@
 						<control type="button">
 							<left>489</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -589,6 +613,8 @@
 					<!-- /light -->
 					<control type="button" id="35">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="35" /></include>
+						<include content="L_Tapped"><param name="id" value="35" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -618,6 +644,7 @@
 						<control type="button">
 							<left>636</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -640,6 +667,7 @@
 						<control type="button">
 							<left>636</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -660,6 +688,7 @@
 						<control type="button">
 							<left>636</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -682,6 +711,7 @@
 						<control type="button">
 							<left>636</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -703,6 +733,8 @@
 					<!-- /light -->
 					<control type="button" id="36">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="36" /></include>
+						<include content="L_Tapped"><param name="id" value="36" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>lumen_text</focusedcolor>
 							<texturefocus />
@@ -732,6 +764,7 @@
 						<control type="button">
 							<left>783</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -754,6 +787,7 @@
 						<control type="button">
 							<left>783</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -774,6 +808,7 @@
 						<control type="button">
 							<left>783</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -796,6 +831,7 @@
 						<control type="button">
 							<left>783</left>
 							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
 							<width>147</width>
 							<height>64</height>
@@ -870,6 +906,8 @@
 						<animation effect="fade" start="0" end="100" time="160" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 						<control type="button" id="40">
 							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="40" /></include>
+							<include content="L_Tapped"><param name="id" value="40" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
 								<texturefocus border="32" colordiffuse="lumen_soft">lumen/pill.png</texturefocus>
@@ -899,6 +937,7 @@
 							<control type="button">
 								<left>48</left>
 								<top>180</top>
+								<include content="L_Tapped"><param name="id" value="40" /></include>
 								<enable>false</enable>
 								<width>882</width>
 								<height>64</height>
@@ -921,6 +960,7 @@
 							<control type="button">
 								<left>48</left>
 								<top>180</top>
+								<include content="L_Tapped"><param name="id" value="40" /></include>
 								<enable>false</enable>
 								<width>882</width>
 								<height>64</height>
@@ -941,6 +981,7 @@
 							<control type="button">
 								<left>48</left>
 								<top>180</top>
+								<include content="L_Tapped"><param name="id" value="40" /></include>
 								<enable>false</enable>
 								<width>882</width>
 								<height>64</height>
@@ -963,6 +1004,7 @@
 							<control type="button">
 								<left>48</left>
 								<top>180</top>
+								<include content="L_Tapped"><param name="id" value="40" /></include>
 								<enable>false</enable>
 								<width>882</width>
 								<height>64</height>
@@ -2240,6 +2282,8 @@
 							<ondown>noop</ondown>
 							<control type="button" id="41">
 								<!-- its light -->
+								<include content="L_Tap"><param name="id" value="41" /></include>
+								<include content="L_Tapped"><param name="id" value="41" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
 									<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -2260,6 +2304,8 @@
 							</control>
 							<control type="button" id="42">
 								<!-- its light -->
+								<include content="L_Tap"><param name="id" value="42" /></include>
+								<include content="L_Tapped"><param name="id" value="42" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
 									<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -2281,6 +2327,8 @@
 							</control>
 							<control type="button" id="43">
 								<!-- its light -->
+								<include content="L_Tap"><param name="id" value="43" /></include>
+								<include content="L_Tapped"><param name="id" value="43" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
 									<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -2312,6 +2360,7 @@
 								<itemgap>16</itemgap>
 								<usecontrolcoords>true</usecontrolcoords>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="41" /></include>
 									<enable>false</enable>
 									<width>320</width>
 									<height>64</height>
@@ -2334,6 +2383,7 @@
 									<animation effect="slide" start="80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="42" /></include>
 									<enable>false</enable>
 									<width>296</width>
 									<height>64</height>
@@ -2356,6 +2406,7 @@
 									<animation effect="slide" start="72,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="43" /></include>
 									<enable>false</enable>
 									<width>84</width>
 									<height>64</height>
@@ -2383,6 +2434,7 @@
 								<itemgap>16</itemgap>
 								<usecontrolcoords>true</usecontrolcoords>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="41" /></include>
 									<enable>false</enable>
 									<width>320</width>
 									<height>64</height>
@@ -2405,6 +2457,7 @@
 									<animation effect="slide" start="80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(42) | Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="42" /></include>
 									<enable>false</enable>
 									<width>296</width>
 									<height>64</height>
@@ -2427,6 +2480,7 @@
 									<animation effect="slide" start="72,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(43)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(41)]] | [[Control.HasFocus(41)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(43)]]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="43" /></include>
 									<enable>false</enable>
 									<width>84</width>
 									<height>64</height>
@@ -2454,6 +2508,7 @@
 								<itemgap>16</itemgap>
 								<usecontrolcoords>true</usecontrolcoords>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="41" /></include>
 									<enable>false</enable>
 									<width>320</width>
 									<height>64</height>
@@ -2476,6 +2531,7 @@
 									<animation effect="slide" start="-80,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="42" /></include>
 									<enable>false</enable>
 									<width>296</width>
 									<height>64</height>
@@ -2498,6 +2554,7 @@
 									<animation effect="slide" start="-72,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="43" /></include>
 									<enable>false</enable>
 									<width>84</width>
 									<height>64</height>
@@ -2525,6 +2582,7 @@
 								<itemgap>16</itemgap>
 								<usecontrolcoords>true</usecontrolcoords>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="41" /></include>
 									<enable>false</enable>
 									<width>320</width>
 									<height>64</height>
@@ -2543,6 +2601,7 @@
 									<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(41)]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="42" /></include>
 									<enable>false</enable>
 									<width>296</width>
 									<height>64</height>
@@ -2561,6 +2620,7 @@
 									<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(42)]">Conditional</animation>
 								</control>
 								<control type="button">
+									<include content="L_Tapped"><param name="id" value="43" /></include>
 									<enable>false</enable>
 									<width>84</width>
 									<height>64</height>

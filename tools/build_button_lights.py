@@ -27,6 +27,7 @@ FILLS = (16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 192, 224, 256, 320)  # the 
 PARTS = ('l', 'm', 'r')
 IN, OUT = 220, 100  # ms
 ROWS = {1159: 'Custom_1150_LumenShow.xml', 1179: 'Custom_1154_LumenMovie.xml', 1189: 'Custom_1155_LumenEpisode.xml', 1172: 'Custom_1157_LumenPerson.xml', 1700: 'Includes_Lumen.xml'}
+TAP = re.compile(r'\n\t*<include content="L_(?:Tap|Tapped|Works)">.*?</include>')
 UNDER = '<include condition="!%s">L_ButtonUnder</include>' % LITE
 
 
@@ -34,6 +35,16 @@ def glides(effect, there, away, when, back=180, time=180, delay=0, more=''):
 	"""To `away` while the condition holds, and back; two animations, as Kodi plays one backwards on the way back, slow at first."""
 	return ['<animation effect="%s" start="%s" end="%s"%s time="%d"%s tween="cubic" easing="out" reversible="false" condition="%s">Conditional</animation>' % (effect, a, b, more, ms, wait, c)
 	        for a, b, ms, wait, c in ((there, away, time, ' delay="%d"' % delay if delay else '', when), (away, there, back, '', '![%s]' % when))]
+
+
+def tapped(id, *names):
+	"""Its part in the press (Includes_Lumen.xml)."""
+	return ['<include content="%s"><param name="id" value="%s" /></include>' % (name, id) for name in names or ('L_Tapped',)]
+
+
+def works(b):
+	"""It has a script do something, and stays as it is meanwhile: not what the curtain comes down for."""
+	return any('action=' in (o.text or '') for o in b.findall('onclick')) and 'L_CurtainUp' not in [i.get('content') or i.text for i in b.findall('include')]
 
 
 def fill_of(width, height=64):
@@ -84,7 +95,7 @@ def ways(row, ids, i):
 def light(row, b, ids, i, part, way):
 	"""part: of the light (PARTS), or None for the text."""
 	look = '00FFFFFF' if part else 'FF141418'
-	out = ['<control type="button">', *moves_with(b), '<enable>false</enable>']
+	out = ['<control type="button">', *moves_with(b), *tapped(ids[i]), '<enable>false</enable>']
 	out += ['<%s>%s</%s>' % (tag, escape(b.findtext(tag)), tag) for tag in ('width', 'height', 'label', 'font', 'textoffsetx', 'aligny')]
 	out += ['<%s>%s</%s>' % (tag, look, tag) for tag in ('textcolor', 'focusedcolor', 'disabledcolor')]
 	picture, border = fill_picture(part, way) if part else ('', '')
@@ -114,6 +125,36 @@ def line(row, widths):
 	return out + ['</include>']
 
 
+OUTSIDE = 9  # px from a button to the outer edge of the light that runs round it (make_textures.py run_pill)
+WORKING = '!String.IsEmpty(Window(Home).Property(lumen.working))'
+ASKS = ' | '.join('Window.IsActive(%s)' % w for w in ('selectdialog', 'yesnodialog', 'okdialog', 'contextmenu'))
+
+
+def runs(row, page):
+	"""A page's line of buttons once more, each OUTSIDE larger on every side, for the light that runs round the one whose script is at work (L_Works)."""
+	number = lambda e, tag, more: '<%s>%d</%s>' % (tag, int(e.findtext(tag)) + more, tag)
+	out = ['<control type="grouplist">', number(row, 'left', -OUTSIDE), number(row, 'top', -OUTSIDE), number(row, 'width', 2 * OUTSIDE), number(row, 'height', 2 * OUTSIDE), '<orientation>%s</orientation>' % row.findtext('orientation'),
+	       number(row, 'itemgap', -2 * OUTSIDE), '<visible>Window.IsActive(%s)</visible>' % page, *['<visible>%s</visible>' % escape(v.text) for v in row.findall('visible')]]
+	for b in row.findall('control'):
+		picture = '<%s border="41">lumen/run_pill.gif</%s>' if works(b) else '<%s />'
+		out += ['<control type="button">', '<enable>false</enable>', *['<%s>%s</%s>' % (tag, escape(b.findtext(tag)), tag) for tag in ('width', 'label', 'font', 'aligny')], number(b, 'height', 2 * OUTSIDE), number(b, 'textoffsetx', OUTSIDE),
+		        *['<%s>00FFFFFF</%s>' % (tag, tag) for tag in ('textcolor', 'focusedcolor', 'disabledcolor')], *[picture % ((tag, tag) if works(b) else tag) for tag in ('texturefocus', 'texturenofocus')],
+		        *['<visible>%s</visible>' % escape(v.text) for v in b.findall('visible')],
+		        '<animation effect="fade" start="0" end="0" time="1" condition="!String.IsEqual(Window(Home).Property(lumen.working.at),%s)">Conditional</animation>' % b.get('id'),
+		        # Kodi doesn't draw a button again because its picture has moved on: this one, which nobody sees, makes it
+		        *['<animation effect="fade" start="100" end="99" time="1000" loop="true" condition="String.IsEqual(Window(Home).Property(lumen.working.at),%s)">Conditional</animation>' % b.get('id')] * works(b), '</control>']
+	return out + ['</control>']
+
+
+def works_window(rows):
+	"""Custom_1172_LumenWorks.xml: over the info pages, the light round a button whose script is at work. A window of its own, that Kodi only loads then: its picture
+	moves, and all its frames would be loaded with every page. No dialog that takes the keys, as it has a <visible>. Not while the script asks something."""
+	pages = [(row, re.search(r'\d+', ROWS[int(row.get('id'))]).group(0)) for row in rows if any(works(b) for b in row.findall('control'))]
+	return ['<window type="dialog" id="1172">', '<visible>%s + [%s] + ![%s]</visible>' % (WORKING, ' | '.join('Window.IsActive(%s)' % page for _, page in pages), ASKS), '<zorder>0</zorder>',
+	        '<animation effect="fade" start="0" end="100" time="160" delay="400">WindowOpen</animation>', '<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>',
+	        '<controls>', *[l for row, page in pages for l in runs(row, page)], '</controls>', '</window>']
+
+
 def put_in(name, id):
 	"""The page itself: the lights after its line of buttons, and each button's look under them."""
 	path = os.path.join(XML, name)
@@ -121,29 +162,38 @@ def put_in(name, id):
 	lights = '<include condition="!%s">L_Lights%d</include>' % (LITE, id)
 	text = re.sub(r'\n\t*%s' % re.escape(lights), '', text)
 	m = re.search(r'(?m)^(\t*)<control type="grouplist" id="%d">.*?^\1</control>' % id, text, re.S)
-	row = re.sub(r'\n\t*%s' % re.escape(UNDER), '', m.group(0))
+	row = TAP.sub('', re.sub(r'\n\t*%s' % re.escape(UNDER), '', m.group(0)))
+	at_work = {b.get('id') for b in ET.fromstring(row).findall('control') if works(b)}
+	row = re.sub(r'(?m)^(\t*)(<control type="button" id="(\d+)">.*)$', lambda f: '\n'.join([f.group(0), *('\t%s%s' % (f.group(1), l) for l in tapped(f.group(3), 'L_Tap', *['L_Works'] * (f.group(3) in at_work), 'L_Tapped'))]), row)
 	row = re.sub(r'(?m)^(\t*)(<focusedcolor>FF141418</focusedcolor>)', lambda f: '%s%s\n%s' % (f.group(1), UNDER, f.group(0)), row)  # Kodi takes the first of two
 	text = text[:m.start()] + row + '\n' + m.group(1) + lights + text[m.end():]
 	open(path, 'w', encoding='utf-8').write(text)
 	return next(e for e in ET.fromstring(text).iter('control') if e.get('id') == str(id) and e.get('type') == 'grouplist')
 
 
+def laid_out(lines):
+	depth, out = 0, []
+	for l in lines:
+		if l.startswith('</'):
+			depth -= 1
+		out.append('\t' * depth + l)
+		if re.match(r'<(control|controls|includes|include name|window)\b[^>]*(?<!/)>$', l):
+			depth += 1
+	return out
+
+
 def main():
 	widths = Widths(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(XML, '*.xml')))
 	out = ['<include name="L_ButtonUnder">', '<focusedcolor>FFFFFFFF</focusedcolor>', '<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>', '</include>']
+	rows = []
 	for id, name in ROWS.items():
 		row = put_in(name, id)
+		rows.append(row)
 		assert all((b.find('texturenofocus').get('colordiffuse'), b.findtext('textcolor')) == ('40FFFFFF', 'FFFFFFFF') for b in row.findall('control')), id
 		out += line(row, widths)
-	depth, lines = 1, []
-	for l in out:
-		if l.startswith('</'):
-			depth -= 1
-		lines.append('\t' * depth + l)
-		if re.match(r'<(control|include name)\b[^>]*>$', l):
-			depth += 1
-	with open(os.path.join(XML, 'Includes_LumenButtons.xml'), 'w', encoding='utf-8') as f:
-		f.write('\n'.join(['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by tools/build_button_lights.py -->', '<includes>', *lines, '</includes>']) + '\n')
+	for name, what, all_ in (('Includes_LumenButtons.xml', '', ['<includes>', *out, '</includes>']), ('Custom_1172_LumenWorks.xml', ': the light that runs round a button while its script is at work', works_window(rows))):
+		with open(os.path.join(XML, name), 'w', encoding='utf-8') as f:
+			f.write('\n'.join(['<?xml version="1.0" encoding="UTF-8"?>', '<!-- Generated by tools/build_button_lights.py%s -->' % what, *laid_out(all_)]) + '\n')
 	print('ok')
 
 

@@ -357,12 +357,12 @@ def visiting(where, *controls, time=None):
 
 
 def poster_as(key, title, here, ring=False):
-	"""A poster of the first page in another control than its list: here: when it is drawn as with the focus."""
+	"""A poster of the first page in another control than its list: here: when it is drawn as with the focus. ring: also its ring; 'pressed': as OK leaves it (Includes_Lumen.xml L_RingLook)."""
 	picture = lambda kind, colour=None: control('image', *box(20, 20, 220, 330), E('texture', 'lumen/settings/%s%s.png' % (key, kind), diffuse='lumen/mask_poster.png', colordiffuse=colour))
 	name = lambda colour: label(34, 280, 196, 40, 'L_SrcL1', colour, '$LOCALIZE[%d]' % title)
 	return [control('group', vis('![%s]' % here), picture('', OTHERS), name(OTHERS)),
 	        control('group', vis(here), anim('Conditional', effect('zoom', '100', '105', '1', center='130,100'), condition='!Skin.HasSetting(lumen_no_zoom)'),
-	                picture('', 'FFFFFFFF'), picture('_on'), name('FFFFFFFF'), image(10, 10, 240, 350, 'lumen/ring_poster.png') if ring else None)]
+	                picture('', 'FFFFFFFF'), picture('_on'), name('FFFFFFFF'), *([] if not ring else [image(10, 10, 240, 350, 'lumen/ring_poster.png', '47FFFFFF'), image(10, 10, 240, 350, 'lumen/run_ring_poster.png')] if ring == 'pressed' else [image(10, 10, 240, 350, 'lumen/ring_poster.png')]))]
 
 
 def parting(n, window_is, where, lit, back=False):
@@ -378,12 +378,12 @@ def parting(n, window_is, where, lit, back=False):
 			if not far:
 				big = dict(center='%d,%d' % (20 + 248 * c + 130, HUB_TOP + 40 + 185), **how)
 				moves_.append(from_there(when, effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140')) if back else
-				              from_there(when, effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180')))
+				              from_there(when, effect('zoom', '94', '112', '300', **big), effect('fade', '100', '0', '180')))  # it was pressed (Includes_Lumen.xml L_Pressed)
 			elif back:
 				moves_.append(from_there(when, effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how)))
 			else:
 				moves_.append(from_there(when, effect('fade', '100', '0', '140', delay=late), effect('slide', '0,0', by, '300', delay=late, **how)))
-		out.append(control('group', *box(20 + 248 * c, HUB_TOP + 40, 248, 370), vis(cond), *moves_, *poster_as(key, title, lit(c, at[c][1]), not back)))
+		out.append(control('group', *box(20 + 248 * c, HUB_TOP + 40, 248, 370), vis(cond), *moves_, *poster_as(key, title, lit(c, at[c][1]), not back and 'pressed')))
 	return out
 
 
@@ -732,7 +732,7 @@ def settings_hub():
 		for key, title, window, at, about, cond in items:
 			content.append(E('item', E('label', '$LOCALIZE[%d]' % title), E('icon', 'lumen/settings/%s.png' % key), E('property', key, name='key'),
 			                 E('property', 'lumen/settings/%s_art.png' % key, name='art'), E('property', 'lumen/settings/%s_on.png' % key, name='on'), E('property', '$LOCALIZE[%d]' % about, name='about'),
-			                 None if at is None else E('onclick', 'SetProperty(%s,%s,home)' % (POSTER, key)),
+			                 use('L_Press', what=str(ids[n])), None if at is None else E('onclick', 'SetProperty(%s,%s,home)' % (POSTER, key)),
 			                 E('onclick', 'ActivateWindow(%s)' % window),
 			                 # Lumen's, and the add-ons: always on the first tab. Kodi's own sections do that by themselves
 			                 E('onclick', 'SetFocus(%d)' % ADDON_TABS) if key == 'addons' else None if at is None else E('onclick', 'SetFocus(%d)' % (LUMEN_PILLS + at)),
@@ -757,14 +757,14 @@ def settings_hub():
 			label(40, 0, 900, 40, 'L_Header', 'lumen_text', name, None, None, from_there('[%s] + !%s' % (FROM_SECTION, LITE), effect('fade', '0', '100', '200')), *[rises(by, late, '%s + %sControl.HasFocus(%d)' % (FROM_HOME, no, ids[n]), time) for no, by, late, time in (('', 70, 20, 360), ('!', 130, 180, 400))]),
 			control('list', *box(20, 40, 1900, 370), *back, E('orientation', 'horizontal'), use('L_Scroll', time='200'),
 			        E('onup', up), E('ondown', down), E('itemlayout', *poster(False), width=248, height=370),
-			        E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'), *poster(True),
+			        E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100', mid='130,185', id=str(ids[n])), *poster(True),
 			                                   use('L_CardSettle', id=str(ids[n]), w='220', h='330', mask='mask_poster.png', dark=DARKER)), width=248, height=370),
 			        E('content', *content), id=ids[n])))
 	scroll = lambda time, on: E('include', E('param', name='time', value=time), content='L_ScrollTime', condition=on)  # at once in Lite, as the fades
-	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'),
+	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onunload', 'ClearProperty(lumen.press,home)'),
 	         E('onload', 'ClearProperty(%s,home)' % POSTER, condition=NOT_BUILDING), E('onload', 'SetProperty(%s,1,home)' % UNDER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition=NOT_BUILDING), page_opens('[%s] | [%s]' % (FROM_SECTION, FROM_HOME)),
 	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT], *builds_home('settings'),  # HUB_AT: for L_Sunk
-	         E('controls', *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
+	         E('controls', E('include', 'L_PressHolds'), *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, rises(30)),
 	           control('group', from_there('%s + !%s' % (FROM_HOME, LITE), effect('slide', '-100,4', '0,0', FLIGHT, **OUT)), CLOCK),
 	           # as Home's pages (tools/build_home.py): exactly one row and the peek high, and each row the peek higher than its place, so
@@ -1210,14 +1210,14 @@ def settings_profile():
 		if lit:
 			# over it, as it is left: the one without the light
 			unlit = control('group', vis('!' + LITE), anim('Focus', effect('fade', '0', '0', '1'), reversible='false'), anim('Unfocus', effect('fade', '0', '100', '180'), reversible='false'), face(20, 20, size, False, 'L_Initial'))
-			picture = [control('group', use('L_CardGlide', zoom='103', center='140,140'), *picture, unlit)]
+			picture = [control('group', use('L_CardGlide', zoom='103', center='140,140', mid='140,140'), *picture, unlit)]
 		name = label(0, 286, size + 40, 40, 'L_MenuFocus', 'lumen_text' if lit else 'C8FFFFFF', '$VAR[L_ProfileName]', None, 'center', STILL)
 		return [*picture, dims(78, name) if lit else name,
 		        label(0, 326, size + 40, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_ProfileUnder]', None, 'center')]
 	people = control('list', *box(30, 472, SCREEN_W - 30, 372), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 2), E('ondown', 9000),
 	                 E('itemlayout', *card_(False), width=cell, height=372),
 	                 E('focusedlayout', control('group', vis(on % 2), *card_(True)), control('group', vis('!' + on % 2), *card_(False)), width=cell, height=372), id=2)
-	ring = use('L_GlideRing', **around(2), left='30', top='472', pitch=str(cell), w='260', h='260', texture='ring_face.png', zoom='103', center='140,140', shown=on % 2 + ' + Integer.IsGreater(Container(2).NumItems,0)')
+	ring = use('L_GlideRing', **around(2), left='30', top='472', pitch=str(cell), w='260', h='260', texture='ring_face.png', zoom='103', center='140,140', mid='140,140', shown=on % 2 + ' + Integer.IsGreater(Container(2).NumItems,0)')
 	starts = control('grouplist', *box(40, 866, ROWS_W, 2 * SETTINGS_ROW), E('itemgap', 4), E('usecontrolcoords', 'true'), E('onup', 2), E('ondown', 9000),
 	                 control('radiobutton', use('L_SettingToggle', width=str(ROWS_W), switchx=str(ROWS_W - 36 - 72)), E('label', '$LOCALIZE[31117]'), id=4),
 	                 control('button', use('L_SettingRow', width=str(ROWS_W)), E('label', '$LOCALIZE[31118]'), E('label2', '$INFO[System.ProfileAutoLogin]'),
@@ -1897,7 +1897,7 @@ def addon_browser():
 		colour = 'FFFFFFFF' if focused else OTHERS
 		icon = addon_icon(20, 20, size, '', colour)
 		if focused:
-			icon = control('group', use('L_CardGlide', zoom='105', center='128,128'), icon, use('L_CardSettle', id='9501', w=str(size), h=str(size), mask='mask_square.png', dark=DARKER))
+			icon = control('group', use('L_CardGlide', zoom='105', center='128,128', mid='128,128'), icon, use('L_CardSettle', id='9501', w=str(size), h=str(size), mask='mask_square.png', dark=DARKER))
 		name = label(20, 252, size, 36, 'L_Meta', colour, '$INFO[ListItem.Label]', None, None, STILL)
 		texts = [dims(82, name) if focused else name, label(20, 284, size, 32, 'L_Small', 'lumen_text_dim', '$VAR[L_AddonUnder]')]
 		if not focused:
@@ -1908,7 +1908,7 @@ def addon_browser():
 	                    E('itemlayout', *card_(False), width=wide, height=high), E('focusedlayout', *card_(True), width=wide, height=high),
 	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), id=9501)
 	ring = use('L_GlideRing', wall='true', of='9501', left='20', top=str(ROWS_Y - 8), pitch=str(wide), drop=str(high), w=str(size + 20), h=str(size + 20), texture='ring_square.png',
-	           zoom='105', center='128,128', shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
+	           zoom='105', center='128,128', mid='128,128', shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
 
 	def folder(id, name, *more, there=(), lit='false'):
 		"""A tab. Each has the page's condition itself, and their line is in no group that hides: when a folder opens Kodi then sees that
@@ -2010,7 +2010,7 @@ def dialog_addon_info():
 	shot = lambda: [control('image', *box(20, 20, 320, 180), E('texture', '$INFO[ListItem.Thumb]', background='true', diffuse='lumen/mask_landscape.png'), E('aspectratio', 'scale', scalediffuse='false'))]
 	shots_ = control('list', *box(20, 820, 1032, 220), E('orientation', 'horizontal'), use('L_Scroll', time='200'), E('onup', 9000), E('ondown', 50), vis(shots),
 	                 E('itemlayout', *shot(), width=340, height=220), E('focusedlayout', *shot(), width=340, height=220), id=50)
-	ring = use('L_GlideRing', **around(50), left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', shown='Control.HasFocus(50) + ' + shots)
+	ring = use('L_GlideRing', **around(50), left='20', top='820', pitch='340', w='340', h='200', texture='ring_landscape.png', zoom='100', center='0,0', mid='180,110', shown='Control.HasFocus(50) + ' + shots)
 	taken, rises_ = comes_over(FROM_ADDONS, 'Window.IsActive(addonbrowser) + !' + LITE)
 	# under its settings: the icon goes to its place there; the name is the same in both
 	x, y, size = ICON_AT

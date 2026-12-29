@@ -23,6 +23,8 @@
 					<onright>640</onright>
 					<control type="radiobutton" id="611">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="611" /></include>
+						<include content="L_Tapped"><param name="id" value="611" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -37,6 +39,8 @@
 					</control>
 					<control type="radiobutton" id="613">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="613" /></include>
+						<include content="L_Tapped"><param name="id" value="613" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -64,6 +68,8 @@
 					</control>
 					<control type="radiobutton" id="615">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="615" /></include>
+						<include content="L_Tapped"><param name="id" value="615" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -78,6 +84,8 @@
 					</control>
 					<control type="radiobutton" id="616">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="616" /></include>
+						<include content="L_Tapped"><param name="id" value="616" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -92,6 +100,8 @@
 					</control>
 					<control type="radiobutton" id="617">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="617" /></include>
+						<include content="L_Tapped"><param name="id" value="617" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -118,6 +128,8 @@
 					</control>
 					<control type="button" id="618">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="618" /></include>
+						<include content="L_Tapped"><param name="id" value="618" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -142,6 +154,7 @@
 						<orientation>horizontal</orientation>
 						<itemgap>18</itemgap>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="611" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -169,6 +182,7 @@
 							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(611)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="613" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -197,6 +211,7 @@
 							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(613)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="615" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -224,6 +239,7 @@
 							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(615)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="616" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -251,6 +267,7 @@
 							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(616)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="617" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -279,6 +296,7 @@
 							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(617)]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="618" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -304,6 +322,7 @@
 						<orientation>horizontal</orientation>
 						<itemgap>18</itemgap>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="611" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -329,6 +348,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(611)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="613" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -355,6 +375,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(613)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="615" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -380,6 +401,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(615)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="616" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -405,6 +427,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(616)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="617" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -431,6 +454,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(617)]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="618" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -508,6 +532,8 @@
 					<onright>610</onright>
 					<control type="button" id="641">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="641" /></include>
+						<include content="L_Tapped"><param name="id" value="641" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -521,6 +547,8 @@
 					</control>
 					<control type="button" id="642">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="642" /></include>
+						<include content="L_Tapped"><param name="id" value="642" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -543,6 +571,8 @@
 					</control>
 					<control type="radiobutton" id="501">
 						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="501" /></include>
+						<include content="L_Tapped"><param name="id" value="501" /></include>
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
@@ -580,6 +610,7 @@
 						<align>right</align>
 						<itemgap>18</itemgap>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="641" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -601,6 +632,7 @@
 							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(640).HasFocus()]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="642" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -643,6 +675,7 @@
 							<animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(640).HasFocus()]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="501" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>
@@ -680,6 +713,7 @@
 						<align>right</align>
 						<itemgap>18</itemgap>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="641" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -701,6 +735,7 @@
 							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(642) | Control.HasFocus(500) | Control.HasFocus(501)] + ![Integer.IsGreater(Container(640).NumItems,2) + Integer.IsEqual(Container(640).CurrentItem,Container(640).NumItems)]]]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="642" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -757,6 +792,7 @@
 						<align>right</align>
 						<itemgap>18</itemgap>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="641" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -778,6 +814,7 @@
 							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(640).HasFocus()]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="642" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -834,6 +871,7 @@
 						<align>right</align>
 						<itemgap>18</itemgap>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="641" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -851,6 +889,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(641)]">Conditional</animation>
 						</control>
 						<control type="button">
+							<include content="L_Tapped"><param name="id" value="642" /></include>
 							<enable>false</enable>
 							<width>auto</width>
 							<height>64</height>
@@ -885,6 +924,7 @@
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(500)]">Conditional</animation>
 						</control>
 						<control type="radiobutton">
+							<include content="L_Tapped"><param name="id" value="501" /></include>
 							<enable>false</enable>
 							<width>64</width>
 							<height>64</height>

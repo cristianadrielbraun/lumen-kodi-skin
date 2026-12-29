@@ -171,11 +171,21 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 PLAYS = ('pov', 'dl_start', 'dl_play', 'lib_play', 'play_show', 'play_start')  # Back can come before they do
 
 
+def done():
+	"""The button that was waiting for this has its light taken away (skin.lumen Includes_Lumen.xml L_Works)."""
+	home = xbmcgui.Window(10000)
+	if home.getProperty('lumen.working'):
+		home.clearProperty('lumen.working')
+
+
 def run(params, later=None):
 	"""Do an action. later: who runs what it leaves for afterwards (the service, in a thread of its own); else it runs here."""
 	fresh()
 	if params['action'] in PLAYS and params.get('background') != 'true' and _m('curtain').cancelled():
 		return
-	left = ACTIONS[params['action']](params)
+	try:
+		left = ACTIONS[params['action']](params)
+	finally:
+		done()
 	if callable(left):
 		(later or (lambda f: f()))(left)

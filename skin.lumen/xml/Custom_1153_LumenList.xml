@@ -15,9 +15,12 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 	<onload>Skin.TimerStart(lumen_let_go)</onload>  <!-- the OK that opened this page, still held, is not a long press on its first card -->
 	<!-- from Home and the info pages, and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
+	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ListLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ListOpens</include>
 	<controls>
+		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>

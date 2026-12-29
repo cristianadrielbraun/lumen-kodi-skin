@@ -5,6 +5,8 @@
 	<include name="L_LetterSmall">
 		<control type="button" id="$PARAM[id]">
 			<!-- its light -->
+			<include content="L_Tap"><param name="id" value="$PARAM[id]" /></include>
+			<include content="L_Tapped"><param name="id" value="$PARAM[id]" /></include>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<focusedcolor>E6FFFFFF</focusedcolor>
 				<texturefocus />
@@ -33,6 +35,8 @@
 	<include name="L_LetterLarge">
 		<control type="button" id="$PARAM[id]">
 			<!-- its light -->
+			<include content="L_Tap"><param name="id" value="$PARAM[id]" /></include>
+			<include content="L_Tapped"><param name="id" value="$PARAM[id]" /></include>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<focusedcolor>99FFFFFF</focusedcolor>
 				<texturefocus />
@@ -616,6 +620,8 @@
 				<onleft condition="![String.IsEqual(Window(Home).Property(lumen.jump.list.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.jump.list))]">noop</onleft>
 				<control type="button" id="1406">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="1406" /></include>
+					<include content="L_Tapped"><param name="id" value="1406" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -648,6 +654,7 @@
 					<align>right</align>
 					<visible>String.StartsWith(Window(Home).Property(lumen.list.query),action=mine&amp;)</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1406" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -677,6 +684,7 @@
 					<align>right</align>
 					<visible>String.StartsWith(Window(Home).Property(lumen.list.query),action=mine&amp;)</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1406" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -704,6 +712,7 @@
 					<align>right</align>
 					<visible>String.StartsWith(Window(Home).Property(lumen.list.query),action=mine&amp;)</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1406" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -733,6 +742,7 @@
 					<align>right</align>
 					<visible>String.StartsWith(Window(Home).Property(lumen.list.query),action=mine&amp;)</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1406" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -768,6 +778,8 @@
 				<onleft>noop</onleft>
 				<control type="button" id="1421">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="1421" /></include>
+					<include content="L_Tapped"><param name="id" value="1421" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -801,6 +813,7 @@
 					<include>L_SwapIn</include>
 					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1421" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -831,6 +844,7 @@
 					<include>L_SwapIn</include>
 					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1421" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -859,6 +873,7 @@
 					<include>L_SwapIn</include>
 					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1421" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -889,6 +904,7 @@
 					<include>L_SwapIn</include>
 					<visible>String.IsEqual(Window(Home).Property(lumen.set.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.set.does))</visible>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1421" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>

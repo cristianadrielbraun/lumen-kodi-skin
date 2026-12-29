@@ -332,6 +332,24 @@ def is_a(look):
 	return 'String.IsEqual(%s,%s)' % (kept('row'), look.name)
 
 
+PRESSED = '[!String.IsEmpty({0}) + !String.StartsWith({0},button)]'.format(kept('pressed'))  # OK had just been pressed on that card, and it was still down (Includes_Lumen.xml L_Press), when the page began to open
+DOWN_TO, DIMMED = '94', '28'  # as large as the card is then, and as bright as its ring, in % (L_Pressed, L_RingLook)
+
+
+def chosen_leaves(where, big):
+	"""The card that was chosen, which the page comes out of: from as large as it was."""
+	return [from_there('%s + %s' % (where, how), effect('zoom', start, '112', '300', **big), effect('fade', '100', '0', '180')) for how, start in ((PRESSED, DOWN_TO), ('!' + PRESSED, '100'))]
+
+
+def pressed_ring(look, where, here, at_=None):
+	"""Its ring: the light on it goes out, and it is bright again."""
+	texture, rw, rh = look.ring
+	x, y = at_ or (10, 10)
+	when = '%s + %s' % (where, PRESSED)
+	return [image(x, y, rw, rh, 'lumen/' + texture, None, None, here, from_there(when, effect('fade', DIMMED, '100', '200'))),
+	        standing(when + (' + ' + here if here else ''), 180, image(x, y, rw, rh, 'lumen/run_' + texture, None, None, None, from_there(when, effect('fade', '100', '0', '180'))))]
+
+
 def parts(name, where, here, back=False):
 	"""How the c-th card on the screen leaves as the row parts around the one that was chosen, or comes as it closes around it (as build_pages.py's
 	parting()): name0..7. here(p): the chosen one was, or is, in place p. $PARAM[centre]: a card's."""
@@ -343,8 +361,8 @@ def parts(name, where, here, back=False):
 			by = '%d,0' % ((40 + 26 * far) * (1 if c > p else -1))
 			if not far:
 				big = dict(center='$PARAM[centre]', **OUT)
-				moves_.append(from_there(when, effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140')) if back else
-				              from_there(when, effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180')))
+				moves_ += ([from_there(when, effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140'))] if back else
+				           chosen_leaves(when, big))
 			elif back:
 				after = str(20 + 24 * far)
 				moves_.append(from_there(when, effect('fade', '0', '100', '160', delay=after), effect('slide', by, '0,0', '270', delay=after, **OUT)))
@@ -361,8 +379,8 @@ def there_is_one(told):
 	return ' | '.join((poster, told('extra', True), poster.replace(NTH, NEXT)))
 
 
-def card(name, look, told, here, ring, place, bright=None):
-	"""An include: the $PARAM[c]-th card on the screen; here: it is the one with the focus; bright: it isn't dimmed."""
+def card(name, look, told, here, ring, place, bright=None, pressed=None):
+	"""An include: the $PARAM[c]-th card on the screen; here: it is the one with the focus; bright: it isn't dimmed. pressed: when it is still down (pressed_ring())."""
 	body, extras, badge = pieces(look)
 	if not place.startswith('list'):  # on the other page
 		body = [progress(look, told) if e.attrs.get('type') == 'progress' else e for e in body]
@@ -379,7 +397,7 @@ def card(name, look, told, here, ring, place, bright=None):
 		image(-20, 6, sw, sh, 'lumen/' + shadow, None, None, here),
 		*body, control('group', vis(told('extra', True)), *extras) if extras else None,
 		masked(look, 'lumen/white.png', '47000000', '![%s]' % (bright or here)), control('group', vis(told('extra', True)), *badge),
-		image(10, 10, rw, rh, 'lumen/' + texture, None, None, here) if ring else None), params={'c': '0', 'd': '1'})
+		*([] if not ring else pressed_ring(look, pressed, here) if pressed else [image(10, 10, rw, rh, 'lumen/' + texture, None, None, here)])), params={'c': '0', 'd': '1'})
 
 
 def middle(look, c, top):
@@ -519,7 +537,7 @@ def home_left():
 	"""L_HomeLeft: over the info page, what was on Home or in the list, on its way out."""
 	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
 	opened = '%s + %s + String.IsEmpty(%s)' % (FROM_HOME, stage(SURPRISE), kept('at'))  # by its button Open
-	return [peek, *parts('L_PartOut', OPENED, at), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
+	return [peek, *parts('L_PartOut', OPENED, at), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept', pressed='[%s | %s]' % (OPENED, UNROLLS)) for look in LOOKS],
 	        *[include(name, made_of('$PARAM[where]'), params={'where': 'false'}) for name, made_of in (('L_HomeTops', tops), ('L_HomeSinks', sinking))], *other_sinks(),
 	        include('L_HomeLeft', standing(OPENED, GOING, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME)), use('L_HomeSinks', where=FROM_HOME),
 		control('group', goes(FROM_HOME, 130), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title'), vis(stage(ROWS))), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]', vis(stage(FULL)))),
@@ -560,6 +578,7 @@ def light_goes(look, x, y):
 def light_from_open(x, y):
 	"""From the Surprise page's button Open, a pill as Play is."""
 	return control('group', *box(x, y), vis('%s + String.IsEmpty(%s)' % (stage(SURPRISE), kept('at'))), image(0, 0, PLAY, 64, 'lumen/pill.png', 'lumen_focus', '32', None,
+		from_there('%s + String.StartsWith(%s,button)' % (FROM_HOME, kept('pressed')), effect('zoom', '93', '100', '200', center='%d,%d' % (PLAY / 2, 32), tween='cubic', easing='out')),  # it had just dipped (L_Tapped)
 		from_there(FROM_HOME, effect('slide', '0,%d' % (OPEN_TOP - y), '0,0', '300', **LIFTS), effect('fade', '100', '0', '80', delay='300'))))
 
 
@@ -931,10 +950,10 @@ def photo(*more):
 	return [blank(0, 0, w, h), *[poster(0, 0, w, h, '$INFO[Window(Home).Property(lumen.person.%s)]' % which) for which in ('thumb', 'photo')], *more]
 
 
-def photo_ring(*moves_):
-	"""The light around the cast card, as large as it is around the photo."""
+def photo_ring(*moves_, kind=''):
+	"""The light around the cast card, as large as it is around the photo. kind: 'run_': the light on it (pressed_ring())."""
 	s = PHOTO[2] / 150
-	return image(*(round(v * s) for v in (-6, -6, 162, 237)), 'lumen/ring_poster.png', None, None, None, *moves_)
+	return image(*(round(v * s) for v in (-6, -6, 162, 237)), 'lumen/%sring_poster.png' % kind, None, None, None, *moves_)
 
 
 def person_left():
@@ -985,11 +1004,12 @@ def person_moves():
 	size = '%.2f' % (100 * CARD[2] / PHOTO[2])
 	film, episode = '[%s | %s + %s]' % (FILM_OFF, TO_PERSON, WAY('cast')), '%s + %s' % (TO_PERSON, WAY('episode'))
 	part = lambda name, *moves_: include('L_Pn' + name, *moves_)
+	pressed = '%s + %s' % (TO_PERSON, PRESSED)
 	return [
 		part('Opens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s | %s]' % (TO_PERSON, RETURNS))),
 		part('Photo', *[from_there('%s + %s' % (TO_PERSON, had('c%d' % k)), effect('slide', '%g,%g' % tuple(b - a for a, b in zip(PHOTO, AT_CARD(k))), '0,0', str(FLIGHT), **LIFTS)) for k in range(PEOPLE)], down()),
-		part('Grows', comes(effect('zoom', size, '100', str(FLIGHT), center='0,0', **LIFTS))),
-		part('Ring', standing(TO_PERSON, GOING, photo_ring(goes(TO_PERSON, 160, late=200)))),
+		part('Grows', comes(effect('zoom', size, '100', str(FLIGHT), center='0,0', **LIFTS)), from_there(pressed, effect('zoom', DOWN_TO, '100', '240', center='%d,%d' % (PHOTO[2] // 2, PHOTO[3] // 2), **OUT))),
+		part('Ring', standing(TO_PERSON, GOING, control('group', goes(TO_PERSON, 160, late=200), photo_ring(from_there(pressed, effect('fade', DIMMED, '100', '200'))))), standing(pressed, 180, photo_ring(goes(pressed, 180), kind='run_'))),
 		part('Name', comes(effect('fade', '0', '100', '220', delay='100'), slides('-70,0', '0,0', 340, 60), settled(400)), down()),
 		part('Text', comes(effect('fade', '0', '100', '220', delay='160'), slides('0,40', '0,0', 320, 120), settled(440)), down(30)),
 		part('Button', comes(effect('fade', '0', '100', '200', delay='220'), slides('0,40', '0,0', 300, 180), settled(480)), again(effect('fade', '0', '100', '200', delay='120'))),
@@ -1268,7 +1288,8 @@ def list_moves():
 	for c in range(max(look.places for look in LOOKS)):
 		stops = range(max(look.stops for look in LOOKS))
 		one = lambda places, time, wait: from_there('%s + [%s]' % (UNROLLS, ' | '.join(at(p) for p in places)), effect('fade', '100', '0', time, delay=wait)) if places else None
-		away.append(include('L_PartAway%d' % c, one([p for p in stops if p > c], '160', '120'), one([p for p in stops if p < c], '200', '40'), params={'centre': '0,0'}))
+		away.append(include('L_PartAway%d' % c, one([p for p in stops if p > c], '160', '120'), one([p for p in stops if p < c], '200', '40'),
+			from_there('%s + %s + %s' % (UNROLLS, at(c), PRESSED), effect('zoom', DOWN_TO, '100', '240', center='$PARAM[centre]', **OUT)), params={'centre': '0,0'}))
 	of_film, of_home = stage(MORE_ROWS), '!' + stage(MORE_ROWS)
 	down = from_there('%s + %s' % (UNROLLS, of_film), slides('0,-%d' % DOWN, '0,0', ROLLING))  # a film's rows are higher up
 	old = [control('group', vis(is_a(look)), down if look is POSTERS else None, *rolls(UNROLLS, look, at), *cards(OUT_OF[look], look, 'L_PartAway')) for look in LOOKS]
@@ -1450,7 +1471,7 @@ def walls(wall):
 			*[control('group', *box(0, wall.high * r), *aside(where, r, range(wall.stops), line, '0,%d', back),
 				control('group', *((own(n)) if n in stops else []), vis(shown(n)) if shown and n in stops else None, use(name, c=n, d=n + 1))) for r in range(wall.rows) for n in [r * wall.across + c]]) for c in range(wall.across)]
 	big = dict(center=middle_, **OUT)
-	closer = lambda where: lambda n: [from_there('%s + %s' % (where, at(n)), effect('zoom', '100', '112', '300', **big), effect('fade', '100', '0', '180'))]
+	closer = lambda where: lambda n: chosen_leaves('%s + %s' % (where, at(n)), big)
 	first = lambda n: '%d,%d' % (20 - wall.places[n][0], CARDS - wall.places[n][1])  # to the first place of the full list, from its own
 	comes_back = lambda n: [from_there('%s + %s' % (CLOSING, is_at(n)), effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140')), from_there('%s + %s' % (ROLLS, is_at(n)), slides(first(n), '0,0', ROLLING))]
 
@@ -1530,7 +1551,7 @@ def walls(wall):
 	pictures_.append(include('L_WallPictureBack', *[E('include', 'L_WallShrinks%d' % i, condition=info_is) for i, (info_is, _) in enumerate(pictures('L_InfoBackdrop'))]))
 
 	from_wall = lambda what, asked: 'Container.ListItemPosition(%s).%s' % (NTH, 'Label' if what == 'label' else 'Property(%s)' % what)
-	body = [wall_card('L_WallOut', from_kept('g'), was_at, 'kept', ring(was_at(NTH))), wall_card('L_WallIn', from_wall, is_at, 'list'),
+	body = [wall_card('L_WallOut', from_kept('g'), was_at, 'kept', *pressed_ring(POSTERS, '[%s | %s]' % (FROM_WALL, UNROLLS), was_at(NTH))), wall_card('L_WallIn', from_wall, is_at, 'list'),
 		include('L_WallLeft', standing(FROM_WALL, GOING, use('L_HomeTops', where=FROM_WALL), *around(FROM_WALL), *cards_of('L_WallOut', FROM_WALL, was_in, was_down, closer(FROM_WALL)))),
 		# to a full list, a collection's: the card that was chosen flies to its first place and waits there for the first film
 		include('L_WallLeftToList', standing('%s + %s' % (UNROLLS, stage(WALLED)), ROLLING, *around(UNROLLS), *cards_of('L_WallOut', UNROLLS, was_in, was_down, lambda n: [], shown=lambda n: '!' + at(n)))),
@@ -1646,10 +1667,38 @@ def twice_over():
 		e.get('tween') == 'quadratic' and e.get('easing') == 'inout' for e in ET.parse(os.path.join(XML, name)).iter())]
 
 
+def turn_click():
+	"""L_TurnClick: a film pressed in the rows of a film's page. The card's click (Includes_Lumen.xml L_RowClick) puts that film's texts in the place of the page's own, and the page
+	stays for a moment to show the press: so what the card says is noted first, then the page gives way to TURN (it holds until then), and then the texts change."""
+	click = next(e for e in ET.parse(os.path.join(XML, 'Includes_Lumen.xml')).getroot().iter('include') if e.get('name') == 'L_RowClick')
+	about = lambda e: e.get('condition', '').replace('$PARAM[only]', '')
+	first, then, notes = [], [], {}
+
+	def noted(m):
+		if m.group(0) not in notes:
+			notes[m.group(0)] = 'lumen.turn.%d' % len(notes)
+			first.append(E('onclick', 'SetProperty(%s,%s,home)' % (notes[m.group(0)], m.group(0)), condition=MOVES_ON))
+		return '%sWindow(Home).Property(%s)]' % (m.group(1), notes[m.group(0)])
+	for e in click.iter('onclick'):
+		does = e.text
+		if re.match(r'(Set|Clear)Property\(lumen\.movie\.', does):
+			does = re.sub(r'(\$(?:ESC)?INFO\[)Container\(\$PARAM\[id\]\)[\w.]+(?:\(\w+\))?\]', noted, does)
+			assert 'Container' not in does, does
+			then.append(E('onclick', does, condition=about(e)))
+		elif re.match(r'(Set|Clear)Property\(lumen\.card\.', does) and 'L_Do' not in about(e):
+			first.append(E('onclick', does, condition=about(e)))
+	assert len(then) > 25 and len(first) > 15
+	go = lambda window: E('onclick', 'ReplaceWindow(%d)' % window, condition=MOVES_ON)
+	return include('L_TurnClick', use('L_Press', when=MOVES_ON, what='$PARAM[id]'), *first, go(TURN), *then, go(MOVIE), params={'id': ''})
+
+
+MOVES_ON = 'String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)'
+
+
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
 	home_leaves_ = spare(home_leaves())
-	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
+	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), turn_click(), *FILM.moves(), *SERIES.moves(),
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
 	        include('L_ListLeaves', *spare(list_leaves())),
 	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]

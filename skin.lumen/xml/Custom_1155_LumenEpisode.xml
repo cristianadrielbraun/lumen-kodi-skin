@@ -16,6 +16,7 @@ the person page, Custom_1157).
 	<!-- back from a person's page (lumen/nav.py): on their card at once when the cast is still there, else once it is (Timers.xml) -->
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1192) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(episode),Window(Home).Property(lumen.ep.number)) + Integer.IsGreater(Container(1192).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1192,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<onload>ClearProperty(lumen.trip.ep,home)</onload>  <!-- to a person's page and back: tools/build_info_moves.py -->
+	<onunload>ClearProperty(lumen.working,home)</onunload>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>  <!-- an OK still held is not meant for the card under this -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_EpOpens</include>
 	<controls>
@@ -115,6 +116,8 @@ the person page, Custom_1157).
 			<!-- Show anyway: this time only (movie.py keeps the hidden plot and still in lumen.ep.plot_full / still_full) -->
 			<control type="button" id="1188">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="1188" /></include>
+				<include content="L_Tapped"><param name="id" value="1188" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>DDFFFFFF</focusedcolor>
 					<texturefocus border="26" colordiffuse="26FFFFFF">lumen/pill.png</texturefocus>
@@ -144,6 +147,7 @@ the person page, Custom_1157).
 				<control type="button">
 					<top>428</top>
 					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<include content="L_Tapped"><param name="id" value="1188" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -165,6 +169,7 @@ the person page, Custom_1157).
 				<control type="button">
 					<top>428</top>
 					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<include content="L_Tapped"><param name="id" value="1188" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -184,6 +189,7 @@ the person page, Custom_1157).
 				<control type="button">
 					<top>428</top>
 					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<include content="L_Tapped"><param name="id" value="1188" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -205,6 +211,7 @@ the person page, Custom_1157).
 				<control type="button">
 					<top>428</top>
 					<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlot</include>
+					<include content="L_Tapped"><param name="id" value="1188" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -257,6 +264,8 @@ the person page, Custom_1157).
 			<onup>1188</onup>  <!-- Show anyway, when Hide episode spoilers hid this episode -->
 			<ondown>1192</ondown>
 			<control type="button" id="1190">
+				<include content="L_Tap"><param name="id" value="1190" /></include>
+				<include content="L_Tapped"><param name="id" value="1190" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpPlay</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1190" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -280,6 +289,9 @@ the person page, Custom_1157).
 			</control>
 			<!-- your files of it (lumen/files.py): which one plays, when there are several -->
 			<control type="button" id="1184">
+				<include content="L_Tap"><param name="id" value="1184" /></include>
+				<include content="L_Works"><param name="id" value="1184" /></include>
+				<include content="L_Tapped"><param name="id" value="1184" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1184" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -297,6 +309,8 @@ the person page, Custom_1157).
 			</control>
 			<!-- a title you have as a file (downloaded, or in Kodi's library): POV's search and source list anyway -->
 			<control type="button" id="1198">
+				<include content="L_Tap"><param name="id" value="1198" /></include>
+				<include content="L_Tapped"><param name="id" value="1198" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton1</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1198" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -317,6 +331,9 @@ the person page, Custom_1157).
 				<include content="L_PlayPath"><param name="path" value="Window(Home).Property(lumen.ep.path)" /></include>
 			</control>
 			<control type="button" id="1193">
+				<include content="L_Tap"><param name="id" value="1193" /></include>
+				<include content="L_Works"><param name="id" value="1193" /></include>
+				<include content="L_Tapped"><param name="id" value="1193" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton2</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1193" /></include>
 					<width>auto</width>
 					<height>64</height>
@@ -332,6 +349,8 @@ the person page, Custom_1157).
 					<onclick>$VAR[L_Run]action=mark&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 				</control>
 			<control type="button" id="1194">
+				<include content="L_Tap"><param name="id" value="1194" /></include>
+				<include content="L_Tapped"><param name="id" value="1194" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1194" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -350,6 +369,9 @@ the person page, Custom_1157).
 				<onclick condition="!$EXP[L_CurtainHolds] + !$EXP[L_EpDownloading]">$VAR[L_Run]action=dl_start&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onclick>
 			</control>
 			<control type="button" id="1196">
+				<include content="L_Tap"><param name="id" value="1196" /></include>
+				<include content="L_Works"><param name="id" value="1196" /></include>
+				<include content="L_Tapped"><param name="id" value="1196" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton3</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1196" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -366,6 +388,9 @@ the person page, Custom_1157).
 				<onclick>$VAR[L_Run]action=dl_cancel&amp;id=$INFO[Window(Home).Property(lumen.ep.dl_id)])</onclick>
 			</control>
 			<control type="button" id="1197">
+				<include content="L_Tap"><param name="id" value="1197" /></include>
+				<include content="L_Works"><param name="id" value="1197" /></include>
+				<include content="L_Tapped"><param name="id" value="1197" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1197" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -383,6 +408,8 @@ the person page, Custom_1157).
 			</control>
 
 			<control type="button" id="1191">
+				<include content="L_Tap"><param name="id" value="1191" /></include>
+				<include content="L_Tapped"><param name="id" value="1191" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_EpButton4</include><include content="L_EpFocus" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1191" /></include>
 				<width>auto</width>
 				<height>64</height>
@@ -471,7 +498,7 @@ the person page, Custom_1157).
 			<onclick condition="Container(1192).ListItem.Property(person) + !Skin.HasSetting(lumen_lite)">SetFocus(1187)</onclick>  <!-- which does what L_PersonOpen does -->
 			<include content="L_PersonOpen" condition="Skin.HasSetting(lumen_lite)"><param name="id" value="1192" /><param name="dialog" value="true" /></include>
 			<onclick condition="!Container(1192).ListItem.Property(person)">SetFocus(1190)</onclick>
-			<include content="L_PeopleLayouts"><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include>
+			<include content="L_PeopleLayouts"><param name="id" value="1192" /><param name="mine" value="String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include>
 			<content target="videos">$VAR[L_Call]action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.ep.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 		</control>
 		<control type="button" id="1187"><width>1</width><height>1</height><texturefocus /><texturenofocus /><include condition="!Skin.HasSetting(lumen_lite)">L_EpLeaves</include></control>  <!-- no looks: it keeps what is on this page for a person's, and opens theirs -->

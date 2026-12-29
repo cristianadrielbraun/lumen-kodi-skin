@@ -102,6 +102,8 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 				<ondown>noop</ondown>
 				<control type="button" id="3301">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="3301" /></include>
+					<include content="L_Tapped"><param name="id" value="3301" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
 						<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -113,6 +115,8 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 				</control>
 				<control type="button" id="3302">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="3302" /></include>
+					<include content="L_Tapped"><param name="id" value="3302" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
 						<texturefocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturefocus>
@@ -132,6 +136,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3301" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -153,6 +158,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 						<animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3300).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3302" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -182,6 +188,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3301" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -203,6 +210,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 						<animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3302)] + ![Integer.IsGreater(Container(3300).NumItems,2) + Integer.IsEqual(Container(3300).CurrentItem,Container(3300).NumItems)]]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3302" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -232,6 +240,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3301" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -253,6 +262,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 						<animation effect="slide" start="-40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3300).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3302" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -282,6 +292,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 					<orientation>horizontal</orientation>
 					<itemgap>16</itemgap>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3301" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -299,6 +310,7 @@ Ids: 3301 Play now, 3302 Cancel, 3310 countdown bar (upnext.py sets its percent)
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3301)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3302" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>

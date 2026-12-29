@@ -3,6 +3,7 @@
 <window>
 	<defaultcontrol>9001</defaultcontrol>
 	<onload>NotifyAll(plugin.video.lumen,kodi_values)</onload>
+	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.settings,home)</onload>
 	<onload>SetProperty(lumen.settings.under,1,home)</onload>
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
@@ -36,6 +37,7 @@
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetFocus($INFO[Window(Home).Property(lumen.building)])</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ClearProperty(lumen.building,home)</onload>
 	<controls>
+		<include>L_PressHolds</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HubLight</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_HubHeroesLite</include>
@@ -176,6 +178,8 @@
 							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
+								<param name="mid" value="130,185" />
+								<param name="id" value="9001" />
 							</include>
 							<control type="image">
 								<left>20</left>
@@ -215,6 +219,9 @@
 							<property name="art">lumen/settings/general_art.png</property>
 							<property name="on">lumen/settings/general_on.png</property>
 							<property name="about">$LOCALIZE[31169]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,general,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9020)</onclick>
@@ -226,6 +233,9 @@
 							<property name="art">lumen/settings/home_art.png</property>
 							<property name="on">lumen/settings/home_on.png</property>
 							<property name="about">$LOCALIZE[31170]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,home,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9023)</onclick>
@@ -237,6 +247,9 @@
 							<property name="art">lumen/settings/appearance_art.png</property>
 							<property name="on">lumen/settings/appearance_on.png</property>
 							<property name="about">$LOCALIZE[31058]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,appearance,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9026)</onclick>
@@ -248,6 +261,9 @@
 							<property name="art">lumen/settings/playback_art.png</property>
 							<property name="on">lumen/settings/playback_on.png</property>
 							<property name="about">$LOCALIZE[31061]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,playback,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9028)</onclick>
@@ -259,6 +275,9 @@
 							<property name="art">lumen/settings/subtitles_art.png</property>
 							<property name="on">lumen/settings/subtitles_on.png</property>
 							<property name="about">$LOCALIZE[31063]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,subtitles,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9031)</onclick>
@@ -270,6 +289,9 @@
 							<property name="art">lumen/settings/downloads_art.png</property>
 							<property name="on">lumen/settings/downloads_on.png</property>
 							<property name="about">$LOCALIZE[31064]</property>
+							<include content="L_Press">
+								<param name="what" value="9001" />
+							</include>
 							<onclick>SetProperty(lumen.settings,downloads,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
 							<onclick>SetFocus(9033)</onclick>
@@ -367,6 +389,8 @@
 							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
+								<param name="mid" value="130,185" />
+								<param name="id" value="9002" />
 							</include>
 							<control type="image">
 								<left>20</left>
@@ -406,6 +430,9 @@
 							<property name="art">lumen/settings/player_art.png</property>
 							<property name="on">lumen/settings/player_on.png</property>
 							<property name="about">$LOCALIZE[31066]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(playersettings)</onclick>
 						</item>
 						<item>
@@ -415,6 +442,9 @@
 							<property name="art">lumen/settings/media_art.png</property>
 							<property name="on">lumen/settings/media_on.png</property>
 							<property name="about">$LOCALIZE[31067]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(mediasettings)</onclick>
 						</item>
 						<item>
@@ -424,6 +454,9 @@
 							<property name="art">lumen/settings/interface_art.png</property>
 							<property name="on">lumen/settings/interface_on.png</property>
 							<property name="about">$LOCALIZE[31068]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(interfacesettings)</onclick>
 						</item>
 						<item>
@@ -433,6 +466,9 @@
 							<property name="art">lumen/settings/system_art.png</property>
 							<property name="on">lumen/settings/system_on.png</property>
 							<property name="about">$LOCALIZE[31069]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(systemsettings)</onclick>
 						</item>
 						<item>
@@ -442,6 +478,9 @@
 							<property name="art">lumen/settings/services_art.png</property>
 							<property name="on">lumen/settings/services_on.png</property>
 							<property name="about">$LOCALIZE[31070]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(servicesettings)</onclick>
 						</item>
 						<item>
@@ -451,6 +490,9 @@
 							<property name="art">lumen/settings/tv_art.png</property>
 							<property name="on">lumen/settings/tv_on.png</property>
 							<property name="about">$LOCALIZE[31071]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(pvrsettings)</onclick>
 						</item>
 						<item>
@@ -460,6 +502,9 @@
 							<property name="art">lumen/settings/games_art.png</property>
 							<property name="on">lumen/settings/games_on.png</property>
 							<property name="about">$LOCALIZE[31072]</property>
+							<include content="L_Press">
+								<param name="what" value="9002" />
+							</include>
 							<onclick>ActivateWindow(gamesettings)</onclick>
 						</item>
 					</content>
@@ -548,6 +593,8 @@
 							<include content="L_CardGlide">
 								<param name="zoom" value="105" />
 								<param name="center" value="130,100" />
+								<param name="mid" value="130,185" />
+								<param name="id" value="9003" />
 							</include>
 							<control type="image">
 								<left>20</left>
@@ -587,6 +634,9 @@
 							<property name="art">lumen/settings/addons_art.png</property>
 							<property name="on">lumen/settings/addons_on.png</property>
 							<property name="about">$LOCALIZE[31073]</property>
+							<include content="L_Press">
+								<param name="what" value="9003" />
+							</include>
 							<onclick>ActivateWindow(addonbrowser,$VAR[L_AddonsAt],return)</onclick>
 							<onclick>SetFocus(9510)</onclick>
 						</item>
@@ -597,6 +647,9 @@
 							<property name="art">lumen/settings/files_art.png</property>
 							<property name="on">lumen/settings/files_on.png</property>
 							<property name="about">$LOCALIZE[31074]</property>
+							<include content="L_Press">
+								<param name="what" value="9003" />
+							</include>
 							<onclick>ActivateWindow(filemanager)</onclick>
 						</item>
 						<item>
@@ -606,6 +659,9 @@
 							<property name="art">lumen/settings/profiles_art.png</property>
 							<property name="on">lumen/settings/profiles_on.png</property>
 							<property name="about">$LOCALIZE[31075]</property>
+							<include content="L_Press">
+								<param name="what" value="9003" />
+							</include>
 							<onclick>ActivateWindow(profiles)</onclick>
 						</item>
 						<item>
@@ -615,6 +671,9 @@
 							<property name="art">lumen/settings/sysinfo_art.png</property>
 							<property name="on">lumen/settings/sysinfo_on.png</property>
 							<property name="about">$LOCALIZE[31076]</property>
+							<include content="L_Press">
+								<param name="what" value="9003" />
+							</include>
 							<onclick>ActivateWindow(systeminfo)</onclick>
 						</item>
 						<item>
@@ -624,6 +683,9 @@
 							<property name="art">lumen/settings/eventlog_art.png</property>
 							<property name="on">lumen/settings/eventlog_on.png</property>
 							<property name="about">$LOCALIZE[31077]</property>
+							<include content="L_Press">
+								<param name="what" value="9003" />
+							</include>
 							<onclick>ActivateWindow(eventlog)</onclick>
 							<visible>System.GetBool(eventlog.enabled)</visible>
 						</item>

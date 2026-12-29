@@ -123,6 +123,8 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 			<include content="L_SrcChip"><param name="id" value="3005" /></include>
 			<control type="togglebutton" id="3006">
 				<!-- its light -->
+				<include content="L_Tap"><param name="id" value="3006" /></include>
+				<include content="L_Tapped"><param name="id" value="3006" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>D9FFFFFF</focusedcolor>
 					<texturefocus border="26" colordiffuse="14FFFFFF">lumen/pill52.png</texturefocus>
@@ -156,6 +158,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<orientation>horizontal</orientation>
 				<itemgap>14</itemgap>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3001" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -181,6 +184,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3002" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -206,6 +210,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3003" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -231,6 +236,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3004" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -256,6 +262,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3005" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -281,6 +288,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3006" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -314,6 +322,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<orientation>horizontal</orientation>
 				<itemgap>14</itemgap>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3001" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -339,6 +348,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3002) | Control.HasFocus(3003) | Control.HasFocus(3004) | Control.HasFocus(3005) | Control.HasFocus(3006)] + ![Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,Container(3000).NumItems)]]]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3002" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -364,6 +374,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3003) | Control.HasFocus(3004) | Control.HasFocus(3005) | Control.HasFocus(3006)] + ![Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,Container(3000).NumItems) + !Control.IsVisible(3001)]] | [[Control.HasFocus(3001)] + Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,1) + !Control.IsVisible(3003) + !Control.IsVisible(3004) + !Control.IsVisible(3005) + !Control.IsVisible(3006)]]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3003" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -389,6 +400,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3004) | Control.HasFocus(3005) | Control.HasFocus(3006)] + ![Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,Container(3000).NumItems) + !Control.IsVisible(3001) + !Control.IsVisible(3002)]] | [[Control.HasFocus(3001) | Control.HasFocus(3002)] + Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,1) + !Control.IsVisible(3004) + !Control.IsVisible(3005) + !Control.IsVisible(3006)]]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3004" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -414,6 +426,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3005) | Control.HasFocus(3006)] + ![Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,Container(3000).NumItems) + !Control.IsVisible(3001) + !Control.IsVisible(3002) + !Control.IsVisible(3003)]] | [[Control.HasFocus(3001) | Control.HasFocus(3002) | Control.HasFocus(3003)] + Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,1) + !Control.IsVisible(3005) + !Control.IsVisible(3006)]]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3005" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -439,6 +452,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3006)] + ![Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,Container(3000).NumItems) + !Control.IsVisible(3001) + !Control.IsVisible(3002) + !Control.IsVisible(3003) + !Control.IsVisible(3004)]] | [[Control.HasFocus(3001) | Control.HasFocus(3002) | Control.HasFocus(3003) | Control.HasFocus(3004)] + Integer.IsGreater(Container(3000).NumItems,2) + Integer.IsEqual(Container(3000).CurrentItem,1) + !Control.IsVisible(3006)]]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3006" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -472,6 +486,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<orientation>horizontal</orientation>
 				<itemgap>14</itemgap>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3001" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -497,6 +512,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3002" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -522,6 +538,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3003" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -547,6 +564,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3004" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -572,6 +590,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3005" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -597,6 +616,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="slide" start="-8,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3000).HasFocus()]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3006" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -630,6 +650,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<orientation>horizontal</orientation>
 				<itemgap>14</itemgap>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3001" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -651,6 +672,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3001)]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3002" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -672,6 +694,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3002)]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3003" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -693,6 +716,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3003)]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3004" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -714,6 +738,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3004)]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3005" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -735,6 +760,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3005)]">Conditional</animation>
 				</control>
 				<control type="togglebutton">
+					<include content="L_Tapped"><param name="id" value="3006" /></include>
 					<enable>false</enable>
 					<width>auto</width>
 					<height>52</height>
@@ -1036,6 +1062,8 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				<onup>3000</onup>
 				<control type="button" id="3201">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="3201" /></include>
+					<include content="L_Tapped"><param name="id" value="3201" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
 						<texturefocus border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texturefocus>
@@ -1050,6 +1078,8 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 				</control>
 				<control type="button" id="3202">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="3202" /></include>
+					<include content="L_Tapped"><param name="id" value="3202" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
 						<texturefocus border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texturefocus>
@@ -1073,6 +1103,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<control type="button">
 						<animation effect="zoom" start="100" end="104" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 						<animation effect="zoom" start="104" end="100" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+						<include content="L_Tapped"><param name="id" value="3201" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1094,6 +1125,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3200).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3202" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1115,6 +1147,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3200).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3203" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1146,6 +1179,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<control type="button">
 						<animation effect="zoom" start="100" end="104" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 						<animation effect="zoom" start="104" end="100" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+						<include content="L_Tapped"><param name="id" value="3201" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1167,6 +1201,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3202) | Control.HasFocus(3203)] + ![Integer.IsGreater(Container(3200).NumItems,2) + Integer.IsEqual(Container(3200).CurrentItem,Container(3200).NumItems)]]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3202" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1188,6 +1223,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(3203)] + ![Integer.IsGreater(Container(3200).NumItems,2) + Integer.IsEqual(Container(3200).CurrentItem,Container(3200).NumItems) + !Control.IsVisible(3201)]] | [[Control.HasFocus(3201)] + Integer.IsGreater(Container(3200).NumItems,2) + Integer.IsEqual(Container(3200).CurrentItem,1) + !Control.IsVisible(3203)]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3203" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1219,6 +1255,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<control type="button">
 						<animation effect="zoom" start="100" end="104" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 						<animation effect="zoom" start="104" end="100" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+						<include content="L_Tapped"><param name="id" value="3201" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1240,6 +1277,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3200).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3202" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1261,6 +1299,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="slide" start="-40,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(3200).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3203" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1292,6 +1331,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 					<control type="button">
 						<animation effect="zoom" start="100" end="104" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Focus</animation>
 						<animation effect="zoom" start="104" end="100" center="auto" time="120" condition="!Skin.HasSetting(lumen_lite)">Unfocus</animation>
+						<include content="L_Tapped"><param name="id" value="3201" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1309,6 +1349,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3201)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3202" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>
@@ -1326,6 +1367,7 @@ Ids: 3001-3005 quality chips, 3006 cached toggle, 3100 list, 3201 Play (or Downl
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(3202)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="3203" /></include>
 						<enable>false</enable>
 						<width>auto</width>
 						<height>64</height>

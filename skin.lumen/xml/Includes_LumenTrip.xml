@@ -4710,7 +4710,11 @@
 	<include name="L_PartOut0">
 		<param name="centre" default="0,0" />
 		<definition>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4752,7 +4756,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4794,7 +4802,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4836,7 +4848,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4878,7 +4894,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),4)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4920,7 +4940,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),5)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -4962,7 +4986,11 @@
 				<effect type="fade" start="0" end="100" time="140" delay="160" />
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),6)">
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="fade" start="0" end="100" time="180" delay="120" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 				<effect type="zoom" start="112" end="100" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
@@ -5163,6 +5191,25 @@
 					<height>350</height>
 					<texture>lumen/ring_poster.png</texture>
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+						<effect type="fade" start="100" end="28" time="200" />
+					</animation>
+				</control>
+				<control type="group">
+					<visible>[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)] + String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="100" time="180" />
+					</animation>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
+						<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="fade" start="0" end="100" time="180" />
+						</animation>
+					</control>
 				</control>
 			</control>
 		</definition>
@@ -5376,6 +5423,25 @@
 					<height>245</height>
 					<texture>lumen/ring_landscape.png</texture>
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+						<effect type="fade" start="100" end="28" time="200" />
+					</animation>
+				</control>
+				<control type="group">
+					<visible>[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)] + String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="100" time="180" />
+					</animation>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>420</width>
+						<height>245</height>
+						<texture>lumen/run_ring_landscape.png</texture>
+						<animation type="Conditional" condition="[$EXP[L_TripOpened] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="fade" start="0" end="100" time="180" />
+						</animation>
+					</control>
 				</control>
 			</control>
 		</definition>
@@ -11828,6 +11894,9 @@
 		<animation type="Conditional" condition="$EXP[L_TripPerson]">
 			<effect type="zoom" start="100" end="56.79" time="360" center="0,0" tween="sine" easing="inout" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+			<effect type="zoom" start="100" end="94" time="240" center="140,210" tween="cubic" easing="in" />
+		</animation>
 	</include>
 	<include name="L_PnRing">
 		<control type="group">
@@ -11835,15 +11904,36 @@
 			<animation type="Hidden">
 				<effect type="fade" start="100" end="100" time="420" />
 			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripPerson]">
+					<effect type="fade" start="100" end="100" time="360" />
+					<effect type="fade" start="0" end="100" time="160" />
+				</animation>
+				<control type="image">
+					<left>-11</left>
+					<top>-11</top>
+					<width>302</width>
+					<height>442</height>
+					<texture>lumen/ring_poster.png</texture>
+					<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+						<effect type="fade" start="100" end="28" time="200" />
+					</animation>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="180" />
+			</animation>
 			<control type="image">
 				<left>-11</left>
 				<top>-11</top>
 				<width>302</width>
 				<height>442</height>
-				<texture>lumen/ring_poster.png</texture>
-				<animation type="Conditional" condition="$EXP[L_TripPerson]">
-					<effect type="fade" start="100" end="100" time="360" />
-					<effect type="fade" start="0" end="100" time="160" />
+				<texture>lumen/run_ring_poster.png</texture>
+				<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+					<effect type="fade" start="0" end="100" time="180" />
 				</animation>
 			</control>
 		</control>
@@ -15996,6 +16086,9 @@
 				<effect type="fade" start="100" end="100" time="280" />
 				<effect type="fade" start="0" end="100" time="160" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_PartAway1">
@@ -16008,6 +16101,9 @@
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + [String.IsEqual(Window(Home).Property(lumen.trip.at),0)]">
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16022,6 +16118,9 @@
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_PartAway3">
@@ -16034,6 +16133,9 @@
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + [String.IsEqual(Window(Home).Property(lumen.trip.at),0) | String.IsEqual(Window(Home).Property(lumen.trip.at),1) | String.IsEqual(Window(Home).Property(lumen.trip.at),2)]">
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16048,6 +16150,9 @@
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_PartAway5">
@@ -16061,6 +16166,9 @@
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_PartAway6">
@@ -16070,6 +16178,9 @@
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_PartAway7">
@@ -16078,6 +16189,9 @@
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + [String.IsEqual(Window(Home).Property(lumen.trip.at),0) | String.IsEqual(Window(Home).Property(lumen.trip.at),1) | String.IsEqual(Window(Home).Property(lumen.trip.at),2) | String.IsEqual(Window(Home).Property(lumen.trip.at),3) | String.IsEqual(Window(Home).Property(lumen.trip.at),4) | String.IsEqual(Window(Home).Property(lumen.trip.at),5) | String.IsEqual(Window(Home).Property(lumen.trip.at),6)]">
 				<effect type="fade" start="100" end="100" time="240" />
 				<effect type="fade" start="0" end="100" time="200" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),7) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -17633,6 +17747,68 @@
 			</animation>
 		</definition>
 	</include>
+	<include name="L_TurnClick">
+		<param name="id" default="" />
+		<definition>
+			<include content="L_Press">
+				<param name="when" value="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)" />
+				<param name="what" value="$PARAM[id]" />
+			</include>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.0,$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.1,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.2,$ESCINFO[Container($PARAM[id]).ListItem.Property(clearlogo)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.3,$ESCINFO[Container($PARAM[id]).ListItem.Property(translated)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.4,$ESCINFO[Container($PARAM[id]).ListItem.Property(fanart)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.5,$ESCINFO[Container($PARAM[id]).ListItem.Property(plot)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.6,$ESCINFO[Container($PARAM[id]).ListItem.Property(year)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.7,$ESCINFO[Container($PARAM[id]).ListItem.Property(genre)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.8,$ESCINFO[Container($PARAM[id]).ListItem.Property(rating)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.9,$ESCINFO[Container($PARAM[id]).ListItem.Property(mins)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.10,$ESCINFO[Container($PARAM[id]).ListItem.FileNameAndPath],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.11,$INFO[Container($PARAM[id]).ListItem.Property(local)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.turn.12,$INFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.key,$INFO[Container($PARAM[id]).ListItem.Property(dbtype)]_$INFO[Container($PARAM[id]).ListItem.Property(tmdb_id)]_$INFO[Container($PARAM[id]).ListItem.Property(season)]_$INFO[Container($PARAM[id]).ListItem.Property(episode)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.media,$INFO[Container($PARAM[id]).ListItem.Property(dbtype)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.cw,$INFO[Container($PARAM[id]).ListItem.Property(continue)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.dl,$INFO[Container($PARAM[id]).ListItem.Property(download)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)]">SetProperty(lumen.card.local,$INFO[Container($PARAM[id]).ListItem.Property(local)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.card.percent,$INFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + [String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !Container($PARAM[id]).ListItem.Property(percent)">ClearProperty(lumen.card.percent,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ReplaceWindow(1149)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.tagline,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.scores,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_state,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_label,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_label,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.subs_state,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_path,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.dl_id,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.director,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.writer,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.cert,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.watched,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.inlist,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">ClearProperty(lumen.movie.loaded,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))">SetProperty(lumen.movie.rev,$INFO[System.Time(hh)]$INFO[System.Time(mm)]$INFO[System.Time(ss)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.id,$INFO[Window(Home).Property(lumen.turn.0)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.title,$ESCINFO[Window(Home).Property(lumen.turn.1)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.logo,$ESCINFO[Window(Home).Property(lumen.turn.2)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.translated,$ESCINFO[Window(Home).Property(lumen.turn.3)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.fanart,$ESCINFO[Window(Home).Property(lumen.turn.4)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.plot,$ESCINFO[Window(Home).Property(lumen.turn.5)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.year,$ESCINFO[Window(Home).Property(lumen.turn.6)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.genre,$ESCINFO[Window(Home).Property(lumen.turn.7)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.rating,$ESCINFO[Window(Home).Property(lumen.turn.8)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.runtime,$ESCINFO[Window(Home).Property(lumen.turn.9)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.path,$ESCINFO[Window(Home).Property(lumen.turn.10)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.movie.local,$INFO[Window(Home).Property(lumen.turn.11)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.percent,$INFO[Window(Home).Property(lumen.turn.12)],home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(percent)">ClearProperty(lumen.movie.percent,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.verb,Resume,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Container($PARAM[id]).ListItem.Property(percent)">SetProperty(lumen.movie.verb,Play,home)</onclick>
+			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ReplaceWindow(1154)</onclick>
+		</definition>
+	</include>
 	<include name="L_MvLogo">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
@@ -17983,6 +18159,9 @@
 					<width>150</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+					<animation type="Conditional" condition="$EXP[L_TripOut] + String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)">
+						<effect type="zoom" start="100" end="93" time="200" center="75,32" tween="cubic" easing="in" />
+					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
 						<effect type="slide" start="0,0" end="0,44" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />
@@ -18373,6 +18552,9 @@
 					<width>150</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+					<animation type="Conditional" condition="$EXP[L_TripOut] + String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)">
+						<effect type="zoom" start="100" end="93" time="200" center="75,32" tween="cubic" easing="in" />
+					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
 						<effect type="slide" start="0,0" end="0,122" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />

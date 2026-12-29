@@ -212,4 +212,18 @@
 		<stop>String.IsEmpty(Window(Home).Property(lumen.over.stop)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_leaves),3)</stop>
 		<onstop>ClearProperty(lumen.over.stop,home)</onstop>
 	</timer>
+	<timer>
+		<name>lumen_press</name>
+		<description>Counts the second a card stays pressed</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.press))</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.press)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_press),1)</stop>
+		<onstop>ClearProperty(lumen.press,home)</onstop>
+	</timer>
+	<timer>
+		<name>lumen_works</name>
+		<description>Counts the seconds a button has been waiting for what it does</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.working))</start>
+		<stop>String.IsEmpty(Window(Home).Property(lumen.working)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_works),15)</stop>
+		<onstop>ClearProperty(lumen.working,home)</onstop>
+	</timer>
 </timers>

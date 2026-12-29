@@ -221,6 +221,25 @@
 					<height>350</height>
 					<texture>lumen/ring_poster.png</texture>
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Conditional" condition="[$EXP[L_TripWall] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+						<effect type="fade" start="100" end="28" time="200" />
+					</animation>
+				</control>
+				<control type="group">
+					<visible>[$EXP[L_TripWall] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)] + String.IsEqual(Window(Home).Property(lumen.trip.at),$PARAM[c])</visible>
+					<animation type="Hidden">
+						<effect type="fade" start="100" end="100" time="180" />
+					</animation>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>240</width>
+						<height>350</height>
+						<texture>lumen/run_ring_poster.png</texture>
+						<animation type="Conditional" condition="[$EXP[L_TripWall] | $EXP[L_TripUnrolls]] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="fade" start="0" end="100" time="180" />
+						</animation>
+					</control>
 				</control>
 			</control>
 		</definition>
@@ -887,7 +906,11 @@
 						<effect type="slide" start="0,-66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -905,7 +928,11 @@
 						<effect type="slide" start="0,66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),5)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -964,7 +991,11 @@
 						<effect type="slide" start="0,-66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -982,7 +1013,11 @@
 						<effect type="slide" start="0,66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),6)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1041,7 +1076,11 @@
 						<effect type="slide" start="0,-66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1059,7 +1098,11 @@
 						<effect type="slide" start="0,66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),7)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),7) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),7) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1118,7 +1161,11 @@
 						<effect type="slide" start="0,-66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1136,7 +1183,11 @@
 						<effect type="slide" start="0,66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),8)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),8) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),8) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1196,7 +1247,11 @@
 						<effect type="slide" start="0,-66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),4)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>
@@ -1214,7 +1269,11 @@
 						<effect type="slide" start="0,66" end="0,0" time="300" tween="cubic" easing="in" />
 					</animation>
 					<control type="group">
-						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),9)">
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),9) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
+							<effect type="zoom" start="112" end="94" time="300" center="130,185" tween="cubic" easing="in" />
+							<effect type="fade" start="0" end="100" time="180" delay="120" />
+						</animation>
+						<animation type="Conditional" condition="$EXP[L_TripWall] + String.IsEqual(Window(Home).Property(lumen.trip.at),9) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
 							<effect type="zoom" start="112" end="100" time="300" center="130,185" tween="cubic" easing="in" />
 							<effect type="fade" start="0" end="100" time="180" delay="120" />
 						</animation>

@@ -138,6 +138,8 @@
 				<usecontrolcoords>true</usecontrolcoords>
 				<control type="button" id="1191">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="1191" /></include>
+					<include content="L_Tapped"><param name="id" value="1191" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -161,6 +163,8 @@
 				</control>
 				<control type="button" id="1192">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="1192" /></include>
+					<include content="L_Tapped"><param name="id" value="1192" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -184,6 +188,8 @@
 				</control>
 				<control type="button" id="1193">
 					<!-- its light -->
+					<include content="L_Tap"><param name="id" value="1193" /></include>
+					<include content="L_Tapped"><param name="id" value="1193" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
 						<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
@@ -217,6 +223,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1191" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -239,6 +246,7 @@
 						<animation effect="slide" start="32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1192" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -261,6 +269,7 @@
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1193" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -293,6 +302,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1191" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -315,6 +325,7 @@
 						<animation effect="slide" start="32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(1192) | Control.HasFocus(1193)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems)]]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1192" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -337,6 +348,7 @@
 						<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![[[Control.HasFocus(1193)] + ![Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,Container(9000).NumItems) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1191)] + Integer.IsGreater(Container(9000).NumItems,2) + Integer.IsEqual(Container(9000).CurrentItem,1) + !Control.IsVisible(1193)]]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1193" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -369,6 +381,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1191" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -391,6 +404,7 @@
 						<animation effect="slide" start="-32,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1192" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -413,6 +427,7 @@
 						<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!ControlGroup(9000).HasFocus()]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1193" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -445,6 +460,7 @@
 					<itemgap>16</itemgap>
 					<usecontrolcoords>true</usecontrolcoords>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1191" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -463,6 +479,7 @@
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1191)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1192" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>
@@ -481,6 +498,7 @@
 						<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1192)]">Conditional</animation>
 					</control>
 					<control type="button">
+						<include content="L_Tapped"><param name="id" value="1193" /></include>
 						<enable>false</enable>
 						<width min="140">auto</width>
 						<height>64</height>

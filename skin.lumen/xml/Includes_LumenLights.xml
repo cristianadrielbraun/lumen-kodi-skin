@@ -200,6 +200,7 @@
 	</variable>
 	<include name="L_LetterSmallLit">
 		<control type="button">
+			<include content="L_Tapped"><param name="id" value="$PARAM[id]" /></include>
 			<enable>false</enable>
 			<width>44</width>
 			<height>25</height>
@@ -249,6 +250,7 @@
 	</include>
 	<include name="L_LetterLargeLit">
 		<control type="button">
+			<include content="L_Tapped"><param name="id" value="$PARAM[id]" /></include>
 			<enable>false</enable>
 			<width>46</width>
 			<height>46</height>

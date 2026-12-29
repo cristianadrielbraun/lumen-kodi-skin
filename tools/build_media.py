@@ -165,8 +165,8 @@ def wall(id, across, down, w, h, card, ring_, shadow, zoom_at, view, iw, ih, *mo
 	                E('pagecontrol', 60), E('scrolltime', 240, tween='cubic', easing='out'), E('preloaditems', 2),
 	                E('viewtype', view[0], label=str(view[1])), *more,
 	                E('itemlayout', *card(False), height=ih, width=iw),
-	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center=zoom_at), use('L_CardShadow', id=str(id), w=str(w + 80), h=str(h + 80), texture=shadow), *card(True)), height=ih, width=iw), id=id),
-	        use('L_GlideRing', wall='true', of=str(id), left='20', top=str(WALL_Y), pitch=str(iw), drop=str(ih), w=str(w + 20), h=str(h + 20), texture=ring_, zoom='105', center=zoom_at,
+	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center=zoom_at, mid=zoom_at), use('L_CardShadow', id=str(id), w=str(w + 80), h=str(h + 80), texture=shadow), *card(True)), height=ih, width=iw), id=id),
+	        use('L_GlideRing', wall='true', of=str(id), left='20', top=str(WALL_Y), pitch=str(iw), drop=str(ih), w=str(w + 20), h=str(h + 20), texture=ring_, zoom='105', center=zoom_at, mid=zoom_at,
 	            shown='Control.HasFocus(%d) + %s' % (id, shown % id))]
 
 

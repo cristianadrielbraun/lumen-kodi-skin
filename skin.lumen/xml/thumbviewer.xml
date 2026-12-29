@@ -109,6 +109,7 @@
 					<include content="L_CardGlide">
 						<param name="zoom" value="105" />
 						<param name="center" value="118,167" />
+						<param name="mid" value="118,167" />
 					</include>
 					<include content="L_CardShadow">
 						<param name="id" value="2000" />
@@ -187,6 +188,7 @@
 			<param name="texture" value="ring_poster.png" />
 			<param name="zoom" value="105" />
 			<param name="center" value="118,167" />
+			<param name="mid" value="118,167" />
 			<param name="shown" value="Control.HasFocus(2000) + Integer.IsGreater(Container(2000).NumAllItems,0)" />
 		</include>
 		<include content="L_ScrollBar">

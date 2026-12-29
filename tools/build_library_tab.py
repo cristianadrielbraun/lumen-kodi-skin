@@ -162,11 +162,11 @@ def wall(id, bar, path, x, y, across, pitch, name, *more):
 	                E('onright', TO_LETTER % (base // 100, id), condition=letter_of(id)), E('onright', 'noop', condition='!' + letter_of(id)),
 	                E('pagecontrol', bar), use('L_RowClick', id=str(id), place='Column'), use('L_Scroll', time='240'), E('preloaditems', 1),
 	                E('itemlayout', E('include', 'L_WallPoster'), width=pitch, height=372),
-	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100'),
+	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100', mid='130,185', id=str(id)),
 	                                           use('L_CardShadow', id=str(id), w='300', h='410', texture='shadow_poster.png'), E('include', 'L_WallPoster')), width=pitch, height=372),
 	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id),
 	        control('group', moves('L_RingBack'), use('L_GlideRing', wall='true', of=str(id), left=str(x), top=str(y), pitch=str(pitch), drop='372', w='240', h='350', texture='ring_poster.png', zoom='105',
-	            center='130,100', shown='%s + Integer.IsGreater(Container(%d).NumAllItems,0)' % (on_it, id))),
+	            center='130,100', mid='130,185', shown='%s + Integer.IsGreater(Container(%d).NumAllItems,0)' % (on_it, id))),
 	        control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(y + 20), height=str(height - 50)),
 	                *letters(id, name, 1844, y, 44, height, across, 'true', x + pitch * across // 2))]
 
