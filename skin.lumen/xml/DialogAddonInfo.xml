@@ -86,7 +86,7 @@
 								<top>75</top>
 								<width>150</width>
 								<height>150</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
+								<texture>$VAR[L_AddonGlyph]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>

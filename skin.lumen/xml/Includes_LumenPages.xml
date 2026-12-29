@@ -14264,11 +14264,7 @@
 	</variable>
 	<variable name="L_AddonIcon">
 		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
-		<value>$INFO[ListItem.Icon]</value>
-	</variable>
-	<variable name="L_AddonIconColor">
-		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">FFFFFFFF</value>
-		<value>$VAR[L_RowIcon]</value>
+		<value>$VAR[L_RowPicture]</value>
 	</variable>
 	<variable name="L_AddonSettingsIcon">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.addon.id),plugin.video.pov)">lumen/pov.png</value>
@@ -14471,7 +14467,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP0]</texture>
+								<texture>$VAR[L_AddonGlyphP0]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -14574,7 +14570,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP5]</texture>
+								<texture>$VAR[L_AddonGlyphP5]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -14713,7 +14709,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP1]</texture>
+								<texture>$VAR[L_AddonGlyphP1]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -14816,7 +14812,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP6]</texture>
+								<texture>$VAR[L_AddonGlyphP6]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -14955,7 +14951,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP2]</texture>
+								<texture>$VAR[L_AddonGlyphP2]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15058,7 +15054,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP7]</texture>
+								<texture>$VAR[L_AddonGlyphP7]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15197,7 +15193,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP3]</texture>
+								<texture>$VAR[L_AddonGlyphP3]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15300,7 +15296,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP8]</texture>
+								<texture>$VAR[L_AddonGlyphP8]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15439,7 +15435,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP4]</texture>
+								<texture>$VAR[L_AddonGlyphP4]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15542,7 +15538,7 @@
 								<top>54</top>
 								<width>108</width>
 								<height>108</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyphP9]</texture>
+								<texture>$VAR[L_AddonGlyphP9]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>
@@ -15691,7 +15687,7 @@
 							<top>75</top>
 							<width>150</width>
 							<height>150</height>
-							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph1]</texture>
+							<texture>$VAR[L_AddonGlyph1]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 					</control>
@@ -15737,7 +15733,7 @@
 							<top>75</top>
 							<width>150</width>
 							<height>150</height>
-							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
+							<texture>$VAR[L_AddonGlyph50]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 					</control>
@@ -16097,15 +16093,11 @@
 		<value>$LOCALIZE[31883]</value>
 	</variable>
 	<variable name="L_CardListIcon">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [[String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.movie.inlist))] | [!String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))]]">lumen/menu_check.png</value>
-		<value>lumen/menu_plus.png</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + [[String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.movie.inlist))] | [!String.IsEqual(Window(Home).Property(lumen.card.media),movie) + !String.IsEmpty(Window(Home).Property(lumen.show.inlist))]]">lumen/circle/list_in.png</value>
+		<value>lumen/circle/list_add.png</value>
 	</variable>
 	<variable name="L_CardAutoLabel">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))">$LOCALIZE[31251]</value>
 		<value>$LOCALIZE[31250]</value>
-	</variable>
-	<variable name="L_CardAutoIcon">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.card.loaded),Window(Home).Property(lumen.card.key)) + !String.IsEmpty(Window(Home).Property(lumen.show.auto))">lumen/menu_check.png</value>
-		<value>lumen/menu_download.png</value>
 	</variable>
 </includes>

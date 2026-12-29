@@ -464,8 +464,8 @@ ANY = '[%s | %s]' % (HAS % MOVIE_COUNT, HAS % SHOW_COUNT)
 SECTIONS = (  # key, name, icon, needs, how many (a property), what is beside it
 	('all', ALL, 'drive', HAS % ALL_COUNT, ALL_COUNT, 1457),
 	('movies', MOVIES, 'film', HAS % MOVIE_COUNT, MOVIE_COUNT, 1451), ('tv', SHOWS, 'tv', HAS % SHOW_COUNT, SHOW_COUNT, 1452),
-	('unwatched', NOT_WATCHED, 'clock', ANY, 'lumen.lib.unwatched', 1453), ('sets', COLLECTIONS, 'stack', HAS % SET_COUNT, SET_COUNT, 1456),
-	('downloading', DOWNLOADING, 'arrow_down', '%s + %s' % (DL_ON, HAS % 'lumen.lib.running'), 'lumen.lib.running', 1454), ('downloaded', DOWNLOADED, 'download', DL_ON, 'lumen.lib.done', 1455),
+	('unwatched', NOT_WATCHED, 'clock', ANY, 'lumen.lib.unwatched', 1453), ('sets', COLLECTIONS, 'collection', HAS % SET_COUNT, SET_COUNT, 1456),
+	('downloading', DOWNLOADING, 'downloading', '%s + %s' % (DL_ON, HAS % 'lumen.lib.running'), 'lumen.lib.running', 1454), ('downloaded', DOWNLOADED, 'download', DL_ON, 'lumen.lib.done', 1455),
 	('manage', '$LOCALIZE[31227]', 'folder', MADE, UNKNOWN, 1490))
 SIDE_W, SIDE_H, SIDE_ROW = 372, 80, 88
 CAPTION = 156  # the line over what is beside the list
@@ -493,11 +493,11 @@ def library_columns(lined=False):
 
 	def row(lit):
 		text, dim, live = (DARK, 'B3141418', 'FF1D4ED8') if lit else ('E6FFFFFF', DIM, 'FF93C5FD')
-		return [image(28, 24, 32, 32, '$INFO[ListItem.Property(icon)]', text),
+		return [image(16, 16, 48, 48, '$INFO[ListItem.Property(icon)]'),
 		        label(78, 0, 210, SIDE_H, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(224, 0, 120, SIDE_H, 'L_Meta', dim, '$INFO[ListItem.Property(count)]', None, 'right', vis('!ListItem.Property(live)')),
 		        label(224, 0, 120, SIDE_H, 'L_Meta', live, '$INFO[ListItem.Property(live)]', None, 'right')]
-	items = [E('item', E('label', name), E('onclick', 'SetFocus(%d)' % beside), E('property', key, name='key'), E('property', 'lumen/lib_%s.png' % icon, name='icon'),
+	items = [E('item', E('label', name), E('onclick', 'SetFocus(%d)' % beside), E('property', key, name='key'), E('property', 'lumen/circle/%s.png' % icon, name='icon'),
 	           E('property', '$INFO[%s]' % (PROP % count), name='count'), E('property', '$INFO[Window(Home).Property(lumen.dl.active_percent)]', name='live') if key == 'downloading' else None,
 	           vis(needs), id=n) for n, (key, name, icon, needs, count, beside) in enumerate(SECTIONS, 1)]
 	side = control('list', *box(40, 236, SIDE_W, SIDE_ROW * len(SECTIONS)), E('orientation', 'vertical'), E('onup', TAB), E('ondown', 'noop'), E('onleft', 'noop'),

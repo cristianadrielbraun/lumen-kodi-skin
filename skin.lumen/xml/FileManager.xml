@@ -269,17 +269,17 @@
 				<pagecontrol>60</pagecontrol>
 				<itemlayout height="72" width="848">
 					<control type="image">
-						<left>26</left>
-						<top>14</top>
-						<width>40</width>
-						<height>40</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<left>10</left>
+						<top>10</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<left>88</left>
+						<left>80</left>
 						<top>0</top>
-						<width>500</width>
+						<width>508</width>
 						<height>68</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -340,22 +340,22 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.20))]]</visible>
 					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="20" />
 						</include>
-						<control type="image">
-							<left>26</left>
-							<top>14</top>
-							<width>40</width>
-							<height>40</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>88</left>
+							<left>80</left>
 							<top>0</top>
-							<width>500</width>
+							<width>508</width>
 							<height>68</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -399,18 +399,10 @@
 					</control>
 					<control type="group">
 						<visible>![Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.20))]]</visible>
-						<control type="image">
-							<left>26</left>
-							<top>14</top>
-							<width>40</width>
-							<height>40</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>88</left>
+							<left>80</left>
 							<top>0</top>
-							<width>500</width>
+							<width>508</width>
 							<height>68</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -458,18 +450,10 @@
 						</include>
 						<control type="group">
 							<visible>[Control.HasFocus(20) | [!Control.IsVisible(20) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.20))]]</visible>
-							<control type="image">
-								<left>26</left>
-								<top>14</top>
-								<width>40</width>
-								<height>40</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
-								<left>88</left>
+								<left>80</left>
 								<top>0</top>
-								<width>500</width>
+								<width>508</width>
 								<height>68</height>
 								<font>L_MenuFocus</font>
 								<textcolor>lumen_focus_text</textcolor>
@@ -741,17 +725,17 @@
 				<pagecontrol>61</pagecontrol>
 				<itemlayout height="72" width="848">
 					<control type="image">
-						<left>26</left>
-						<top>14</top>
-						<width>40</width>
-						<height>40</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<left>10</left>
+						<top>10</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<left>88</left>
+						<left>80</left>
 						<top>0</top>
-						<width>500</width>
+						<width>508</width>
 						<height>68</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -812,22 +796,22 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(21) | [!Control.IsVisible(21) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.21))]]</visible>
 					</control>
+					<control type="image">
+						<left>10</left>
+						<top>10</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="21" />
 						</include>
-						<control type="image">
-							<left>26</left>
-							<top>14</top>
-							<width>40</width>
-							<height>40</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>88</left>
+							<left>80</left>
 							<top>0</top>
-							<width>500</width>
+							<width>508</width>
 							<height>68</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -871,18 +855,10 @@
 					</control>
 					<control type="group">
 						<visible>![Control.HasFocus(21) | [!Control.IsVisible(21) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.21))]]</visible>
-						<control type="image">
-							<left>26</left>
-							<top>14</top>
-							<width>40</width>
-							<height>40</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>88</left>
+							<left>80</left>
 							<top>0</top>
-							<width>500</width>
+							<width>508</width>
 							<height>68</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -930,18 +906,10 @@
 						</include>
 						<control type="group">
 							<visible>[Control.HasFocus(21) | [!Control.IsVisible(21) + !String.IsEmpty(Window(Home).Property(lumen.on.FileManager.21))]]</visible>
-							<control type="image">
-								<left>26</left>
-								<top>14</top>
-								<width>40</width>
-								<height>40</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
-								<left>88</left>
+								<left>80</left>
 								<top>0</top>
-								<width>500</width>
+								<width>508</width>
 								<height>68</height>
 								<font>L_MenuFocus</font>
 								<textcolor>lumen_focus_text</textcolor>

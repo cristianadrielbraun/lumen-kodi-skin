@@ -1094,10 +1094,10 @@
 					</control>
 					<control type="image">
 						<left>84</left>
-						<top>16</top>
-						<width>44</width>
-						<height>44</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<top>14</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -1131,6 +1131,14 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(12) | [!Control.IsVisible(12) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRGroupManager.12))]]</visible>
 					</control>
+					<control type="image">
+						<left>84</left>
+						<top>14</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="12" />
@@ -1146,14 +1154,6 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
 							<left>148</left>
@@ -1180,14 +1180,6 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
 							<left>148</left>
@@ -1218,14 +1210,6 @@
 								<align>right</align>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.ChannelNumberLabel]</label>
-							</control>
-							<control type="image">
-								<left>84</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
 							</control>
 							<control type="label">
 								<left>148</left>
@@ -1323,10 +1307,10 @@
 					</control>
 					<control type="image">
 						<left>84</left>
-						<top>16</top>
-						<width>44</width>
-						<height>44</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<top>14</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
@@ -1360,6 +1344,14 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRGroupManager.11))]]</visible>
 					</control>
+					<control type="image">
+						<left>84</left>
+						<top>14</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>$VAR[L_RowPicture]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="11" />
@@ -1375,14 +1367,6 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
 							<left>148</left>
@@ -1409,14 +1393,6 @@
 							<align>right</align>
 							<aligny>center</aligny>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
-						</control>
-						<control type="image">
-							<left>84</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="label">
 							<left>148</left>
@@ -1447,14 +1423,6 @@
 								<align>right</align>
 								<aligny>center</aligny>
 								<label>$INFO[ListItem.ChannelNumberLabel]</label>
-							</control>
-							<control type="image">
-								<left>84</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
 							</control>
 							<control type="label">
 								<left>148</left>

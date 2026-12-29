@@ -1050,9 +1050,9 @@
 			</control>
 		</definition>
 	</include>
-	<variable name="L_RowIcon">
-		<value condition="String.StartsWith(ListItem.Icon,default)">lumen_focus_text</value>
-		<value>FFFFFFFF</value>
+	<variable name="L_RowPicture">
+		<value condition="String.StartsWith(ListItem.Icon,default)">$INFO[ListItem.Icon,circle/]</value>
+		<value>$INFO[ListItem.Icon]</value>
 	</variable>
 	<include name="L_ProgressBar">
 		<param name="id" default="0" />

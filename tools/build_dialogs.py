@@ -627,9 +627,9 @@ def components():
 	                                        vis('Control.IsVisible($PARAM[of]) + [Integer.IsGreater(Container($PARAM[of]).NumPages,1) | '
 	                                            'Container($PARAM[of]).HasNext | Container($PARAM[of]).HasPrevious]'),
 	                                        id='$PARAM[id]'), params={'id': '60', 'of': '0', 'left': '0', 'top': '0', 'height': '600'}))
-	# Row icons on the focused (white) row: Kodi's Default*.png are Lumen's white line icons, drawn dark like the label
-	c.append(E('variable', E('value', 'lumen_focus_text', condition='String.StartsWith(ListItem.Icon,default)'),
-	           E('value', 'FFFFFFFF'), name='L_RowIcon'))
+	# a row of one line ends in a half-circle: Kodi's Default*.png are there on circles (make_textures.py lumen_icons())
+	c.append(E('variable', E('value', '$INFO[ListItem.Icon,circle/]', condition='String.StartsWith(ListItem.Icon,default)'),
+	           E('value', '$INFO[ListItem.Icon]'), name='L_RowPicture'))
 	# Progress
 	c.append(include('L_ProgressBar', control('progress', *box('$PARAM[left]', '$PARAM[top]', '$PARAM[width]', 10),
 	                                          E('texturebg', 'lumen/bar.png', border='5', colordiffuse='lumen_soft'),
@@ -722,10 +722,9 @@ def is_pov(item):
 	return '[String.IsEqual({0}.Property(Addon.ID),plugin.video.pov) | String.EndsWith({0}.Icon,plugin.video.pov/pov.png)]'.format(item)
 
 
-def item_icon(x, y, w, h, on, cond=None, picture='$INFO[ListItem.Icon]'):
-	"""An item's icon in a row. On the focused row (on: drawn on the white pill) Kodi's Default*.png line icons take
-	the label's dark colour (L_RowIcon); artwork (add-on icons, logos, covers) keeps its own colours."""
-	return image(x, y, w, h, picture, '$VAR[L_RowIcon]' if on else None, None, cond, E('aspectratio', 'keep'))
+def item_icon(x, y, w, h, cond=None, picture='$VAR[L_RowPicture]'):
+	"""An item's icon in a row, the same on the focused one: Lumen's drawings have a dark tile of their own. In a row of one line, $VAR[L_RowPicture]."""
+	return image(x, y, w, h, picture, None, None, cond, E('aspectratio', 'keep'))
 
 
 def fades(time=160):
@@ -952,26 +951,26 @@ def rows(list_id, width, row, kind, soft=True):
 		font = 'L_MenuFocus' if on else 'L_Menu'
 		out = []
 		if kind == 'menu':
-			out.append(image(22, 4 + (ph - 36) // 2, 36, 36, '$INFO[ListItem.Property(lumen.icon)]', 'lumen_focus_text' if on else 'DDFFFFFF'))
+			out.append(image((ph - 48) // 2, 4 + (ph - 48) // 2, 48, 48, '$INFO[ListItem.Property(lumen.icon)]'))
 			for undim, colour in ((True, text), (False, 'lumen_disabled')):
 				d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')
 				out.append(label(80, 4, width - 108, ph, font, colour, '$INFO[ListItem.Label]', None, None, vis(d)))
 		elif kind == 'entry':
-			out.append(image(26, 4 + (ph - 36) // 2, 36, 36, '$INFO[ListItem.Property(lumen.icon)]', 'lumen_focus_text' if on else 'DDFFFFFF'))
-			out.append(label(88, 4, width - 116, ph, font, text, '$INFO[ListItem.Label]'))
+			out.append(image((ph - 48) // 2, 4 + (ph - 48) // 2, 48, 48, '$INFO[ListItem.Property(lumen.icon)]'))
+			out.append(label(80, 4, width - 108, ph, font, text, '$INFO[ListItem.Label]'))
 			out.append(label(width - 228, 4, 200, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
 		elif kind in ('file', 'place'):
-			out.append(item_icon(20, 4 + (ph - 44) // 2, 44, 44, on))
+			out.append(item_icon((ph - 48) // 2, 4 + (ph - 48) // 2, 48, 48))
 			if kind == 'file':
 				out.append(label(84, 4, width - 380, ph, font, text, '$VAR[L_FileName]'))
 				out.append(label(width - 296, 4, 228, ph, 'L_Meta', dimmed, '$INFO[ListItem.Label2]', None, 'right'))
 			else:
-				out.append(image(20, 4 + (ph - 44) // 2, 44, 44, 'DefaultAddSource.png', text, None, 'String.IsEmpty(ListItem.Icon)', E('aspectratio', 'keep')))  # 'Add network location...'
+				out.append(image((ph - 48) // 2, 4 + (ph - 48) // 2, 48, 48, 'circle/DefaultAddSource.png', None, None, 'String.IsEmpty(ListItem.Icon)', E('aspectratio', 'keep')))  # 'Add network location...'
 				out.append(label(84, 4, width - 164, ph, font, text, '$VAR[L_FileName]'))
 		elif kind == 'detailed':
 			icon = '!String.IsEmpty(ListItem.Icon)'
 			dy = max(0, (ph - 104) // 2)  # the two lines sit in the middle of rows taller than 112
-			out.append(item_icon(16, 4 + (ph - 72) // 2, 72, 72, on, icon))
+			out.append(item_icon(12, 4 + (ph - 72) // 2, 72, 72, icon, '$INFO[ListItem.Icon]'))
 			for x, cond in ((112, icon), (28, '!' + icon)):
 				for undim, colour in ((True, text), (False, 'lumen_disabled')):
 					d = '%sListItem.Property(lumen.dim)' % ('!' if undim else '')

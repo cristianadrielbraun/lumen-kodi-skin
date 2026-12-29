@@ -60,7 +60,7 @@
 				<top>832</top>
 				<width>96</width>
 				<height>96</height>
-				<texture colordiffuse="B0FFFFFF">DefaultAudio.png</texture>
+				<texture>DefaultAudio.png</texture>
 				<visible>String.IsEmpty(Player.Art(thumb))</visible>
 			</control>
 			<control type="image">

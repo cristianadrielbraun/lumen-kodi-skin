@@ -33,12 +33,12 @@ SECTIONS = (('tabs', 'Tabs'), ('cards', 'Posters, cards and panels'), ('buttons'
 # shared by two sections needs a copy under its own name for one of them (make_textures.py: panel.png, list_pill.png).
 # A new picture of a card, or a ring around one, has to be named here, or it follows the buttons
 SECTION_OF = (
-	('tabs', ('lumen/bar_', 'lumen/pill_l.png', 'lumen/pill_r.png', 'lumen/gear_fo.png', 'lumen/tab_pill.png')),
+	('tabs', ('lumen/bar_', 'lumen/pill_l.png', 'lumen/pill_r.png', 'lumen/gear_', 'lumen/icon_search', 'lumen/icon_drive', 'lumen/icon_dice', 'lumen/tab_pill.png')),
 	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/ring_face', 'lumen/shadow_', 'lumen/chip9',
 	           'lumen/grad_rank', 'lumen/skel_line', 'lumen/prog/', 'lumen/subs_chip', 'lumen/badge_', 'lumen/dl_', 'lumen/card', 'lumen/panel.png',
 	           'lumen/disc132', 'lumen/over_', 'lumen/slot_', 'lumen/ring_tile', 'lumen/ring_list', 'lumen/ring_style', 'lumen/shade_hero',
-	           'lumen/settings/')),
-	('lists', ('lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),
+	           'lumen/settings/', 'lumen/lib_', 'default')),
+	('lists', ('lumen/circle/', 'circle/', 'lumen/tile/', 'lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),
 )
 
 
@@ -115,12 +115,14 @@ def _frames(path):
 def _write(path, picks):
 	names = sorted(picks)
 	at = 9 + len(names) * (256 + 8 + 40)
-	entries, blobs = [], []
+	entries, blobs, there = [], [], {}
 	for name in names:
 		head, blob = picks[name]
-		entries.append(name.encode('utf-8').ljust(256, b'\0') + struct.pack('<II', 0, 1) + head + struct.pack('<Q', at))
-		blobs.append(blob)
-		at += len(blob)
+		if blob not in there:  # many of Kodi's names have the same icon: one copy of it
+			there[blob] = at
+			blobs.append(blob)
+			at += len(blob)
+		entries.append(name.encode('utf-8').ljust(256, b'\0') + struct.pack('<II', 0, 1) + head + struct.pack('<Q', there[blob]))
 	tmp = path + '.tmp'
 	with open(tmp, 'wb') as f:
 		f.write(b'XBTF2' + struct.pack('<I', len(names)) + b''.join(entries) + b''.join(blobs))

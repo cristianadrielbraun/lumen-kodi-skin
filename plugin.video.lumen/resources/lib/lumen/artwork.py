@@ -39,9 +39,9 @@ def edit(params):
 	media, tmdb = params.get('media'), str(params.get('tmdb_id'))
 	if media not in ('movie', 'tv') or not tmdb.isdigit():
 		return None
-	rows = [identify._row(t('Refresh details'), t('Ask TMDb about it again') if media == 'movie' else t('Ask TMDb about it again, and about its episodes'), 'DefaultAddonsUpdates.png'),
-	        identify._row(t('Choose poster'), t('On its card'), 'DefaultPicture.png'), identify._row(t('Choose background'), t('Behind its page'), 'DefaultPicture.png'),
-	        identify._row(t('Choose logo'), t('Its name over the page'), 'DefaultPicture.png')]
+	rows = [identify._row(t('Refresh details'), t('Ask TMDb about it again') if media == 'movie' else t('Ask TMDb about it again, and about its episodes'), 'lumen/tile/refresh.png'),
+	        identify._row(t('Choose poster'), t('On its card'), 'lumen/tile/poster.png'), identify._row(t('Choose background'), t('Behind its page'), 'lumen/tile/backdrop.png'),
+	        identify._row(t('Choose logo'), t('Its name over the page'), 'lumen/tile/logo.png')]
 	at = dialog.select(t('Edit'), rows, useDetails=True)
 	if at < 0:
 		return None

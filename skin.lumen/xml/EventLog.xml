@@ -54,7 +54,7 @@
 						<top>22</top>
 						<width>44</width>
 						<height>44</height>
-						<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
+						<texture>$VAR[L_AddonGlyph50]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 				</control>

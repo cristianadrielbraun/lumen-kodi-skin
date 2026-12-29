@@ -86,7 +86,7 @@
 				<onleft>9000</onleft>
 				<itemlayout height="112" width="1240">
 					<control type="image">
-						<left>28</left>
+						<left>16</left>
 						<top>12</top>
 						<width>84</width>
 						<height>84</height>
@@ -149,18 +149,18 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogVideoManager.50))]]</visible>
 					</control>
+					<control type="image">
+						<left>16</left>
+						<top>12</top>
+						<width>84</width>
+						<height>84</height>
+						<texture>$INFO[ListItem.Icon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="50" />
 						</include>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>84</width>
-							<height>84</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
 							<left>136</left>
 							<top>10</top>
@@ -200,14 +200,6 @@
 					</control>
 					<control type="group">
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogVideoManager.50))]]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>84</width>
-							<height>84</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
 							<left>136</left>
 							<top>10</top>
@@ -251,14 +243,6 @@
 						</include>
 						<control type="group">
 							<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogVideoManager.50))]]</visible>
-							<control type="image">
-								<left>28</left>
-								<top>12</top>
-								<width>84</width>
-								<height>84</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
 								<left>136</left>
 								<top>10</top>

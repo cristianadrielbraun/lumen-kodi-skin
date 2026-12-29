@@ -44,7 +44,7 @@ def my_music_playlist_editor():
 
 		def row(on):
 			text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
-			return [item_icon(28, 16, 44, 44, on), *long_name(on, 96, 0, W - 96 - 230, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
+			return [item_icon(14, 14, 48, 48), *long_name(on, 84, 0, W - 84 - 230, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
 			        label(W - 220, 0, 184, 76, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', STILL)]
 		cols += [label(x, 322, W - 310, 40, 'L_Header', 'lumen_text', head, None, None, vis(has)), label(x, 322, W - 310, 40, 'L_Header', 'lumen_text_dim', head, None, None, vis('!' + has)),
 		         label(x + W - 300, 322, 300, 40, 'L_Meta', 'lumen_text_dim', '', count, 'right'),
@@ -91,7 +91,7 @@ def channel_row(on, w):
 	"""A channel: number, logo, name, what is on now with how far it is, and what follows."""
 	text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 	return [label(12, 0, 60, 76, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'),
-	        item_icon(92, 12, 52, 52, on),
+	        item_icon(92, 12, 52, 52),
 	        label(168, 0, 340, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.ChannelName]'),
 	        label(532, 8, 340, 40, 'L_Meta', text, '$INFO[ListItem.Title]', None, None, STILL), progress_line(532, 54, 340, 6, on, '!String.IsEmpty(ListItem.Title)'),
 	        label(908, 0, w - 908 - 36, 76, 'L_Meta', dim, '$INFO[ListItem.NextTitle]', None, None, STILL)]
@@ -121,7 +121,7 @@ def my_pvr_timers():
 	GUIWindowPVRTimersBase.cpp): 2, 3, 4, 8 hide disabled ones (Kodi marks it), 29."""
 	def timer_row(on, w):
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
-		return [item_icon(28, 12, 52, 52, on), *long_name(on, 104, 0, 560, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
+		return [item_icon(12, 12, 52, 52), *long_name(on, 88, 0, 576, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]'),
 		        label(684, 0, w - 684 - 36, 76, 'L_Meta', dim, '$VAR[L_TimerRow]', None, 'right')]
 	return pvr_page('timers', [*sort_options(), opt_toggle(8, '$LOCALIZE[19077]')],
 	                view_list(50, facts='$INFO[Container(50).ListItem.TimerType]', plot='$VAR[L_TimerSays]', row_extra=timer_row, drawn='lumen/settings/tv_art.png', name='$VAR[L_TimerName]'), '50')
@@ -362,7 +362,7 @@ def dialog_pvr_channels_osd():
 	def row(on):
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 		return [label(8, 0, 60, h - 4, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'),
-		        item_icon(88, 18, 64, 64, on),
+		        item_icon(88, 18, 64, 64, picture='$INFO[ListItem.Icon]'),
 		        label(176, 10, w - 176 - 72, 44, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.ChannelName]'),
 		        label(176, 48, w - 176 - 72, 32, 'L_Meta', dim, '$INFO[ListItem.Title]'),
 		        progress_line(176, 84, w - 176 - 72, 4, on, '!String.IsEmpty(ListItem.Title)'),
@@ -526,7 +526,7 @@ def dialog_pvr_group_manager():
 
 	def row(on):
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
-		return [label(8, 0, 56, 76, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'), item_icon(84, 16, 44, 44, on),
+		return [label(8, 0, 56, 76, 'L_Meta', dim, '$INFO[ListItem.ChannelNumberLabel]', None, 'right'), item_icon(84, 14, 48, 48),
 		        label(148, 0, w - 172, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]')]
 
 	def group_row(on):
@@ -610,7 +610,7 @@ def music_visualisation():
 	               image(0, 560, 1920, 520, 'lumen/grad_bottom.png'),
 	               control('image', *box(80, 760, 240, 240),
 	                       E('texture', 'lumen/white.png', diffuse='lumen/mask_square.png', colordiffuse='1FFFFFFF')),
-	               image(152, 832, 96, 96, 'DefaultAudio.png', 'B0FFFFFF', None, 'String.IsEmpty(Player.Art(thumb))'),
+	               image(152, 832, 96, 96, 'DefaultAudio.png', None, None, 'String.IsEmpty(Player.Art(thumb))'),
 	               control('image', *box(80, 760, 240, 240), E('texture', '$INFO[Player.Art(thumb)]', background='true',
 	                                                         diffuse='lumen/mask_square.png'),
 	                       E('aspectratio', 'scale', scalediffuse='false')),

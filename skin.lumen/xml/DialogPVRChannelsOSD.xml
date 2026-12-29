@@ -147,6 +147,14 @@
 								<visible>![Control.HasFocus(11) | [!Control.IsVisible(11) + !String.IsEmpty(Window(Home).Property(lumen.on.DialogPVRChannelsOSD.11))]]</visible>
 							</control>
 							<control type="image">
+								<left>88</left>
+								<top>18</top>
+								<width>64</width>
+								<height>64</height>
+								<texture>$INFO[ListItem.Icon]</texture>
+								<aspectratio>keep</aspectratio>
+							</control>
+							<control type="image">
 								<left>712</left>
 								<top>42</top>
 								<width>16</width>
@@ -169,14 +177,6 @@
 									<align>right</align>
 									<aligny>center</aligny>
 									<label>$INFO[ListItem.ChannelNumberLabel]</label>
-								</control>
-								<control type="image">
-									<left>88</left>
-									<top>18</top>
-									<width>64</width>
-									<height>64</height>
-									<texture>$INFO[ListItem.Icon]</texture>
-									<aspectratio>keep</aspectratio>
 								</control>
 								<control type="label">
 									<left>176</left>
@@ -224,14 +224,6 @@
 									<align>right</align>
 									<aligny>center</aligny>
 									<label>$INFO[ListItem.ChannelNumberLabel]</label>
-								</control>
-								<control type="image">
-									<left>88</left>
-									<top>18</top>
-									<width>64</width>
-									<height>64</height>
-									<texture>$INFO[ListItem.Icon]</texture>
-									<aspectratio>keep</aspectratio>
 								</control>
 								<control type="label">
 									<left>176</left>
@@ -283,14 +275,6 @@
 										<align>right</align>
 										<aligny>center</aligny>
 										<label>$INFO[ListItem.ChannelNumberLabel]</label>
-									</control>
-									<control type="image">
-										<left>88</left>
-										<top>18</top>
-										<width>64</width>
-										<height>64</height>
-										<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-										<aspectratio>keep</aspectratio>
 									</control>
 									<control type="label">
 										<left>176</left>

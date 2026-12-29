@@ -862,11 +862,11 @@
 						</include>
 						<itemlayout width="372" height="88">
 							<control type="image">
-								<left>28</left>
-								<top>24</top>
-								<width>32</width>
-								<height>32</height>
-								<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Property(icon)]</texture>
+								<left>16</left>
+								<top>16</top>
+								<width>48</width>
+								<height>48</height>
+								<texture>$INFO[ListItem.Property(icon)]</texture>
 							</control>
 							<control type="label">
 								<left>78</left>
@@ -924,17 +924,17 @@
 								<texture border="32" colordiffuse="FF4A4A52">lumen/list_pill.png</texture>
 								<visible>![Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
 							</control>
+							<control type="image">
+								<left>16</left>
+								<top>16</top>
+								<width>48</width>
+								<height>48</height>
+								<texture>$INFO[ListItem.Property(icon)]</texture>
+							</control>
 							<control type="group">
 								<include content="L_InkUnder">
 									<param name="of" value="1440" />
 								</include>
-								<control type="image">
-									<left>28</left>
-									<top>24</top>
-									<width>32</width>
-									<height>32</height>
-									<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Property(icon)]</texture>
-								</control>
 								<control type="label">
 									<left>78</left>
 									<top>0</top>
@@ -974,13 +974,6 @@
 							</control>
 							<control type="group">
 								<visible>![Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
-								<control type="image">
-									<left>28</left>
-									<top>24</top>
-									<width>32</width>
-									<height>32</height>
-									<texture colordiffuse="E6FFFFFF">$INFO[ListItem.Property(icon)]</texture>
-								</control>
 								<control type="label">
 									<left>78</left>
 									<top>0</top>
@@ -1024,13 +1017,6 @@
 								</include>
 								<control type="group">
 									<visible>[Control.HasFocus(1440) | [!Control.IsVisible(1440) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1440))]]</visible>
-									<control type="image">
-										<left>28</left>
-										<top>24</top>
-										<width>32</width>
-										<height>32</height>
-										<texture colordiffuse="FF141418">$INFO[ListItem.Property(icon)]</texture>
-									</control>
 									<control type="label">
 										<left>78</left>
 										<top>0</top>
@@ -1075,7 +1061,7 @@
 								<label>$LOCALIZE[31277]</label>
 								<onclick>SetFocus(1457)</onclick>
 								<property name="key">all</property>
-								<property name="icon">lumen/lib_drive.png</property>
+								<property name="icon">lumen/circle/drive.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.all)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.all))</visible>
 							</item>
@@ -1083,7 +1069,7 @@
 								<label>$LOCALIZE[31800]</label>
 								<onclick>SetFocus(1451)</onclick>
 								<property name="key">movies</property>
-								<property name="icon">lumen/lib_film.png</property>
+								<property name="icon">lumen/circle/film.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.movies)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.movies))</visible>
 							</item>
@@ -1091,7 +1077,7 @@
 								<label>$LOCALIZE[31801]</label>
 								<onclick>SetFocus(1452)</onclick>
 								<property name="key">tv</property>
-								<property name="icon">lumen/lib_tv.png</property>
+								<property name="icon">lumen/circle/tv.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.shows)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.shows))</visible>
 							</item>
@@ -1099,7 +1085,7 @@
 								<label>$LOCALIZE[31223]</label>
 								<onclick>SetFocus(1453)</onclick>
 								<property name="key">unwatched</property>
-								<property name="icon">lumen/lib_clock.png</property>
+								<property name="icon">lumen/circle/clock.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.unwatched)]</property>
 								<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]</visible>
 							</item>
@@ -1107,7 +1093,7 @@
 								<label>$LOCALIZE[31240]</label>
 								<onclick>SetFocus(1456)</onclick>
 								<property name="key">sets</property>
-								<property name="icon">lumen/lib_stack.png</property>
+								<property name="icon">lumen/circle/collection.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.sets)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.sets))</visible>
 							</item>
@@ -1115,7 +1101,7 @@
 								<label>$LOCALIZE[31804]</label>
 								<onclick>SetFocus(1454)</onclick>
 								<property name="key">downloading</property>
-								<property name="icon">lumen/lib_arrow_down.png</property>
+								<property name="icon">lumen/circle/downloading.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.running)]</property>
 								<property name="live">$INFO[Window(Home).Property(lumen.dl.active_percent)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.lib.running))</visible>
@@ -1124,7 +1110,7 @@
 								<label>$LOCALIZE[31803]</label>
 								<onclick>SetFocus(1455)</onclick>
 								<property name="key">downloaded</property>
-								<property name="icon">lumen/lib_download.png</property>
+								<property name="icon">lumen/circle/download.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.done)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
 							</item>
@@ -1132,7 +1118,7 @@
 								<label>$LOCALIZE[31227]</label>
 								<onclick>SetFocus(1490)</onclick>
 								<property name="key">manage</property>
-								<property name="icon">lumen/lib_folder.png</property>
+								<property name="icon">lumen/circle/folder.png</property>
 								<property name="count">$INFO[Window(Home).Property(lumen.lib.unknown)]</property>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.rev))</visible>
 							</item>
@@ -3859,7 +3845,7 @@
 							</content>
 							<itemlayout height="104" width="1000">
 								<control type="image">
-									<left>16</left>
+									<left>12</left>
 									<top>16</top>
 									<width>72</width>
 									<height>72</height>
@@ -3972,19 +3958,19 @@
 									<param name="border" value="32" />
 									<param name="on" value="[Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]" />
 								</include>
+								<control type="image">
+									<left>12</left>
+									<top>16</top>
+									<width>72</width>
+									<height>72</height>
+									<texture>$INFO[ListItem.Icon]</texture>
+									<visible>!String.IsEmpty(ListItem.Icon)</visible>
+									<aspectratio>keep</aspectratio>
+								</control>
 								<control type="group">
 									<include content="L_InkUnder">
 										<param name="of" value="1490" />
 									</include>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -4081,15 +4067,6 @@
 								</control>
 								<control type="group">
 									<visible>![Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]</visible>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -4190,15 +4167,6 @@
 									</include>
 									<control type="group">
 										<visible>[Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]</visible>
-										<control type="image">
-											<left>16</left>
-											<top>16</top>
-											<width>72</width>
-											<height>72</height>
-											<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-											<visible>!String.IsEmpty(ListItem.Icon)</visible>
-											<aspectratio>keep</aspectratio>
-										</control>
 										<control type="label">
 											<left>112</left>
 											<top>12</top>

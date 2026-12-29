@@ -440,11 +440,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_drive.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/drive.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -483,11 +483,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),movies)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_film.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/film.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -526,11 +526,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),tv)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_tv.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/tv.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -569,11 +569,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_clock.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/clock.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -612,11 +612,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),sets)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_stack.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/collection.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -655,11 +655,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),downloading)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_arrow_down.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/downloading.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -711,11 +711,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),downloaded)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_download.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/download.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -754,11 +754,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),manage)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_folder.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/folder.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1423,11 +1423,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),all)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_drive.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/drive.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1466,11 +1466,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),movies)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_film.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/film.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1509,11 +1509,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),tv)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_tv.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/tv.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1552,11 +1552,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),unwatched)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_clock.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/clock.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1595,11 +1595,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),sets)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_stack.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/collection.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1638,11 +1638,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),downloading)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_arrow_down.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/downloading.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1694,11 +1694,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),downloaded)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_download.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/download.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>
@@ -1737,11 +1737,11 @@
 							<visible>String.IsEqual(Window(Home).Property(lumen.trip.section),manage)</visible>
 						</control>
 						<control type="image">
-							<left>28</left>
-							<top>24</top>
-							<width>32</width>
-							<height>32</height>
-							<texture colordiffuse="E6FFFFFF">lumen/lib_folder.png</texture>
+							<left>16</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>lumen/circle/folder.png</texture>
 						</control>
 						<control type="label">
 							<left>78</left>

@@ -70,7 +70,7 @@
 	</variable>
 	<variable name="L_MediaIcon">
 		<value condition="[String.IsEqual(ListItem.Property(Addon.ID),plugin.video.pov) | String.EndsWith(ListItem.Icon,plugin.video.pov/pov.png)]">lumen/pov.png</value>
-		<value>$INFO[ListItem.Icon]</value>
+		<value>$VAR[L_RowPicture]</value>
 	</variable>
 	<variable name="L_MediaFacts">
 		<value condition="!String.IsEmpty(Container.ListItem.Year)">$INFO[Container.ListItem.Year]$VAR[L_RunTimeFocused,  •  , min]$INFO[Container.ListItem.Mpaa,  •  ]$INFO[Container.ListItem.Rating,  •  ★ ]</value>

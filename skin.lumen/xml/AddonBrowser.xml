@@ -182,7 +182,7 @@
 							<top>22</top>
 							<width>44</width>
 							<height>44</height>
-							<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph1]</texture>
+							<texture>$VAR[L_AddonGlyph1]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 					</control>
@@ -267,7 +267,7 @@
 									<top>54</top>
 									<width>108</width>
 									<height>108</height>
-									<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
+									<texture>$VAR[L_AddonGlyph]</texture>
 									<aspectratio>keep</aspectratio>
 								</control>
 							</control>
@@ -331,7 +331,7 @@
 											<top>54</top>
 											<width>108</width>
 											<height>108</height>
-											<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph]</texture>
+											<texture>$VAR[L_AddonGlyph]</texture>
 											<aspectratio>keep</aspectratio>
 										</control>
 									</control>
@@ -618,7 +618,7 @@
 				</include>
 				<itemlayout height="80" width="1240">
 					<control type="image">
-						<left>28</left>
+						<left>12</left>
 						<top>12</top>
 						<width>52</width>
 						<height>52</height>
@@ -626,9 +626,9 @@
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<left>104</left>
+						<left>88</left>
 						<top>0</top>
-						<width>676</width>
+						<width>692</width>
 						<height>76</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -668,22 +668,22 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
 					</control>
+					<control type="image">
+						<left>12</left>
+						<top>12</top>
+						<width>52</width>
+						<height>52</height>
+						<texture>$VAR[L_AddonIcon]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="50" />
 						</include>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>52</width>
-							<height>52</height>
-							<texture>$VAR[L_AddonIcon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>104</left>
+							<left>88</left>
 							<top>0</top>
-							<width>676</width>
+							<width>692</width>
 							<height>76</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -706,18 +706,10 @@
 					</control>
 					<control type="group">
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>52</width>
-							<height>52</height>
-							<texture>$VAR[L_AddonIcon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>104</left>
+							<left>88</left>
 							<top>0</top>
-							<width>676</width>
+							<width>692</width>
 							<height>76</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -744,18 +736,10 @@
 						</include>
 						<control type="group">
 							<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.AddonBrowser.50))]]</visible>
-							<control type="image">
-								<left>28</left>
-								<top>12</top>
-								<width>52</width>
-								<height>52</height>
-								<texture colordiffuse="$VAR[L_AddonIconColor]">$VAR[L_AddonIcon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
-								<left>104</left>
+								<left>88</left>
 								<top>0</top>
-								<width>676</width>
+								<width>692</width>
 								<height>76</height>
 								<font>L_MenuFocus</font>
 								<textcolor>lumen_focus_text</textcolor>
@@ -897,7 +881,7 @@
 								<top>22</top>
 								<width>44</width>
 								<height>44</height>
-								<texture colordiffuse="B0FFFFFF">$VAR[L_AddonGlyph50]</texture>
+								<texture>$VAR[L_AddonGlyph50]</texture>
 								<aspectratio>keep</aspectratio>
 							</control>
 						</control>

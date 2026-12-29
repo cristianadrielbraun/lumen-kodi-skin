@@ -103,37 +103,6 @@ PAGES = {
 }
 
 
-# What Manage has in the Library tab (lumen/identify.py: choices()), as icons: the same shapes, larger and fewer, as they are seen at 72 x 72,
-# and in lighter greys
-NEAR, FAR = '#5E5E6A', '#43434D'
-
-
-def badge(sign):
-	"""The lit disc at the lower right of a drawing, with a sign cut out of it."""
-	return c(136, 148, 44, BG) + c(136, 148, 36, L) + p(sign, 'none', 'stroke="%s" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"' % BG)
-
-
-SHEET = r(34, 40, 104, 144, 16, FAR) + r(54, 64, 64, 13, 6.5, NEAR) + r(54, 91, 44, 13, 6.5, NEAR)
-FOLDER = p('M28 66a14 14 0 0 1 14-14h34a14 14 0 0 1 10 4l12 12h60a14 14 0 0 1 14 14v76a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z', FAR) + p('M28 96h144v62a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z', NEAR)
-MANAGE = {
- 'identify': SHEET + badge('M125 139a11.500 11.500 0 1 1 16 10.500q-5 2.500-5 7') + c(136, 170, 6.5, BG),
- 'gone': p('M50 40h72a16 16 0 0 1 16 16v44l-26 20-26-20-26 20-26-20V56a16 16 0 0 1 16-16z', NEAR) + p('M62 122l26 20 26-20 26 20 26-20v46a16 16 0 0 1-16 16H78a16 16 0 0 1-16-16z', L),
- 'scan': FOLDER + p('M142 158l24 24', 'none', 'stroke="%s" stroke-width="34" stroke-linecap="round"' % BG) + c(120, 134, 47, BG) + p('M142 156l24 26', 'none', 'stroke="%s" stroke-width="17" stroke-linecap="round"' % L)
-         + c(120, 134, 31, 'none', 'stroke="%s" stroke-width="15"' % L),
- 'add': FOLDER + badge('M136 131v34M119 148h34'),
- 'rows': ''.join(r(28 + 51 * i, y, 42, h, 9, col) for y, h, col in ((40, 32, FAR), (81, 62, L), (152, 32, FAR)) for i in range(3)),
- 'missing': r(28, 40, 66, 66, 13, NEAR) + r(106, 40, 66, 66, 13, NEAR) + r(28, 118, 66, 66, 13, NEAR)
-            + r(112, 124, 54, 54, 8, 'none', 'stroke="%s" stroke-width="12"' % L),
- 'again': SHEET + badge('M120 149l11 11 21-23'),
- 'space': r(34, 40, 132, 144, 18, FAR) + c(100, 100, 48, NEAR) + p('M100 100V52A48 48 0 0 1 141.600 124z', L) + c(100, 100, 13, FAR) + r(54, 160, 54, 10, 5, NEAR) + c(144, 165, 6, L),
-}
-
-
-def manage_icons(size):
-	"""{name: picture}: each on a tile of its own, dark as the settings' posters, so that it looks the same on the light of the focused row."""
-	return sheet(MANAGE, size, size, '0 12 200 200', '#1B1B20', '<rect y="12" width="200" height="200" fill="url(#t)"/>')
-
-
 # The middle of each section's lit part, in its drawing at 640 x 640 (NAME_art.png): where the page's light goes (build_pages.py
 # light()). pictures() checks them
 LIT_AT = {
@@ -150,8 +119,7 @@ OUT = '#35322D'  # the lit part with its light off
 
 
 GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222229"/>'
-            '<stop offset=".64" stop-color="#131317"/></linearGradient>'
-            '<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26262D"/><stop offset="1" stop-color="#151519"/></linearGradient></defs>')
+            '<stop offset=".64" stop-color="#131317"/></linearGradient></defs>')
 
 
 def render(svg):

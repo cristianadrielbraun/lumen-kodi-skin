@@ -424,10 +424,10 @@ def choose(params):
 		except Exception:
 			waiting, state = [], ''
 		if waiting:
-			choices.append(('now', _row(t('Look for it now'), state, 'DefaultAddonsUpdates.png')))
+			choices.append(('now', _row(t('Look for it now'), state, 'lumen/tile/search.png')))
 		choices.append(('keep', _row(('✓  ' if one.get('keep') else '') + t('Convert to local library'),
-		                             t('On: new episodes move there') if one.get('keep') else t('Off: the episodes stay downloads'), 'DefaultHardDisk.png')))
-		choices.append(('off', _row(t('Turn it off'), t('What is downloaded stays'), 'DefaultIconError.png')))
+		                             t('On: new episodes move there') if one.get('keep') else t('Off: the episodes stay downloads'), 'lumen/tile/drive.png')))
+		choices.append(('off', _row(t('Turn it off'), t('What is downloaded stays'), 'lumen/tile/search_off.png')))
 	at = dialog.select(_short(t('Auto-download  ·  %s') % title), [row for _, row in choices], useDetails=True)
 	if at < 0:
 		return False

@@ -94,19 +94,19 @@
 					<pagecontrol>60</pagecontrol>
 					<itemlayout height="76" width="760">
 						<control type="image">
-							<left>20</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture>$INFO[ListItem.Icon]</texture>
+							<left>10</left>
+							<top>14</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>$VAR[L_RowPicture]</texture>
 							<aspectratio>keep</aspectratio>
 						</control>
 						<control type="image">
-							<left>20</left>
-							<top>16</top>
-							<width>44</width>
-							<height>44</height>
-							<texture colordiffuse="lumen_text">DefaultAddSource.png</texture>
+							<left>10</left>
+							<top>14</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>circle/DefaultAddSource.png</texture>
 							<visible>String.IsEmpty(ListItem.Icon)</visible>
 							<aspectratio>keep</aspectratio>
 						</control>
@@ -162,27 +162,27 @@
 							<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 							<visible>![Control.HasFocus(450) | [!Control.IsVisible(450) + !String.IsEmpty(Window(Home).Property(lumen.on.FileBrowser.450))]]</visible>
 						</control>
+						<control type="image">
+							<left>10</left>
+							<top>14</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>$VAR[L_RowPicture]</texture>
+							<aspectratio>keep</aspectratio>
+						</control>
+						<control type="image">
+							<left>10</left>
+							<top>14</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>circle/DefaultAddSource.png</texture>
+							<visible>String.IsEmpty(ListItem.Icon)</visible>
+							<aspectratio>keep</aspectratio>
+						</control>
 						<control type="group">
 							<include content="L_InkUnder">
 								<param name="of" value="450" />
 							</include>
-							<control type="image">
-								<left>20</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture>$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
-							<control type="image">
-								<left>20</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture colordiffuse="lumen_text">DefaultAddSource.png</texture>
-								<visible>String.IsEmpty(ListItem.Icon)</visible>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
 								<left>84</left>
 								<top>4</top>
@@ -218,23 +218,6 @@
 						</control>
 						<control type="group">
 							<visible>![Control.HasFocus(450) | [!Control.IsVisible(450) + !String.IsEmpty(Window(Home).Property(lumen.on.FileBrowser.450))]]</visible>
-							<control type="image">
-								<left>20</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture>$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
-							<control type="image">
-								<left>20</left>
-								<top>16</top>
-								<width>44</width>
-								<height>44</height>
-								<texture colordiffuse="lumen_text">DefaultAddSource.png</texture>
-								<visible>String.IsEmpty(ListItem.Icon)</visible>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
 								<left>84</left>
 								<top>4</top>
@@ -274,23 +257,6 @@
 							</include>
 							<control type="group">
 								<visible>[Control.HasFocus(450) | [!Control.IsVisible(450) + !String.IsEmpty(Window(Home).Property(lumen.on.FileBrowser.450))]]</visible>
-								<control type="image">
-									<left>20</left>
-									<top>16</top>
-									<width>44</width>
-									<height>44</height>
-									<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-									<aspectratio>keep</aspectratio>
-								</control>
-								<control type="image">
-									<left>20</left>
-									<top>16</top>
-									<width>44</width>
-									<height>44</height>
-									<texture colordiffuse="lumen_focus_text">DefaultAddSource.png</texture>
-									<visible>String.IsEmpty(ListItem.Icon)</visible>
-									<aspectratio>keep</aspectratio>
-								</control>
 								<control type="label">
 									<left>84</left>
 									<top>4</top>

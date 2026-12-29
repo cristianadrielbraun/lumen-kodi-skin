@@ -1355,7 +1355,7 @@
 							</content>
 							<itemlayout height="104" width="1000">
 								<control type="image">
-									<left>16</left>
+									<left>12</left>
 									<top>16</top>
 									<width>72</width>
 									<height>72</height>
@@ -1468,19 +1468,19 @@
 									<param name="border" value="32" />
 									<param name="on" value="[Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]" />
 								</include>
+								<control type="image">
+									<left>12</left>
+									<top>16</top>
+									<width>72</width>
+									<height>72</height>
+									<texture>$INFO[ListItem.Icon]</texture>
+									<visible>!String.IsEmpty(ListItem.Icon)</visible>
+									<aspectratio>keep</aspectratio>
+								</control>
 								<control type="group">
 									<include content="L_InkUnder">
 										<param name="of" value="1490" />
 									</include>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -1577,15 +1577,6 @@
 								</control>
 								<control type="group">
 									<visible>![Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]</visible>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -1686,15 +1677,6 @@
 									</include>
 									<control type="group">
 										<visible>[Control.HasFocus(1490) | [!Control.IsVisible(1490) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1490))]]</visible>
-										<control type="image">
-											<left>16</left>
-											<top>16</top>
-											<width>72</width>
-											<height>72</height>
-											<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-											<visible>!String.IsEmpty(ListItem.Icon)</visible>
-											<aspectratio>keep</aspectratio>
-										</control>
 										<control type="label">
 											<left>112</left>
 											<top>12</top>

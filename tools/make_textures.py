@@ -626,7 +626,7 @@ def beam_light(w, h, thick, strength=255):
 ICONS = os.path.join(os.path.dirname(__file__), 'icons')
 
 
-@functools.lru_cache(maxsize=None)  # the three shapes draw the same icons, and each takes ImageMagick a moment
+@functools.lru_cache(maxsize=None)  # some are drawn at one size for several files, and each takes ImageMagick a moment
 def rendered(svg):
 	png = subprocess.run(['magick', '-background', 'none', 'svg:-', 'png:-'], input=svg.encode(), capture_output=True, check=True).stdout
 	return Image.open(io.BytesIO(png)).convert('RGBA')
@@ -634,17 +634,21 @@ def rendered(svg):
 
 def icon(name, size, color=(255, 255, 255, 255), stroke=None, box=None):
 	"""tools/icons/<name>.svg as a size x size image (box: the drawing's size inside it, centred; default: all of it),
-	in color. stroke: another line width, in grid units."""
-	svg = open(os.path.join(ICONS, name + '.svg')).read()
-	if stroke:
-		svg = svg.replace('stroke-width="1.75"', 'stroke-width="%s"' % stroke, 1)
+	in color. stroke: another line width, in grid units. Soft and Square: its outline with their bends and ends (line_icons.py)."""
 	px = box or size
-	svg = svg.replace('<svg ', '<svg width="%d" height="%d" ' % (px, px), 1)
-	art = rendered(svg)
-	if art.size != (px, px):
-		raise ValueError('%s.svg rendered at %s, not %d px' % (name, art.size, px))
+	if SHAPE == 'round':
+		svg = open(os.path.join(ICONS, name + '.svg')).read()
+		if stroke:
+			svg = svg.replace('stroke-width="1.75"', 'stroke-width="%s"' % stroke, 1)
+		art = rendered(svg.replace('<svg ', '<svg width="%d" height="%d" ' % (px, px), 1))
+		if art.size != (px, px):
+			raise ValueError('%s.svg rendered at %s, not %d px' % (name, art.size, px))
+		cover = art.getchannel('A')
+	else:
+		import line_icons
+		cover = line_icons.alpha(name, SHAPE, px, stroke)
 	out = Image.new('RGBA', (size, size), color[:3] + (0,))
-	alpha = art.getchannel('A').point(lambda a: a * color[3] // 255)
+	alpha = cover.point(lambda a: a * color[3] // 255)
 	tinted = Image.new('RGBA', (px, px), color[:3] + (255,))
 	tinted.putalpha(alpha)
 	out.alpha_composite(tinted, ((size - px) // 2, (size - px) // 2))
@@ -678,16 +682,12 @@ def sym_key(kind, size=96):
 # Lumen's icon textures: file -> (drawing, size[, box]). size: twice the largest the skin shows it at; box: the drawing's
 # size inside it, when the skin wants a margin around it (the player's buttons: the icon sits inside a disc).
 ICON_FILES = {
-	# Home's top bar (36) and the gear menu's (rows 36, round buttons 44, its gear 52; menu_reload also marks calibration: 64)
+	# Home's top bar (36) and the gear menu's round buttons (44) and gear (52); menu_reload also marks calibration (64), menu_plus a new profile
 	'icon_down.png': ('chevron_down', 64, 60), 'icon_heart.png': ('heart', 72, 64), 'icon_heart_on.png': ('heart_fill', 72, 64),  # the list picker
 	'icon_search.png': ('search', 72, 64), 'icon_drive.png': ('drive', 72, 64), 'icon_dice.png': ('dice', 72, 64),
-	**{'menu_%s.png' % k: (k, 128, 112) for k in ('refresh', 'upload', 'gauge', 'sliders', 'gear', 'reload', 'exit', 'restart',
-	                                         'moon', 'power',
-	                                         # the card menu (Custom_1156)
-	                                         'play', 'info', 'tv', 'plus', 'check', 'download', 'trash', 'stop', 'subs',
-	                                         'search', 'stack', 'clock', 'pencil')},
-	# the sections of Home's Library tab, as a list (32)
-	**{'lib_%s.png' % k: (k, 64, 60) for k in ('film', 'tv', 'clock', 'arrow_down', 'download', 'folder', 'stack', 'drive')},
+	**{'menu_%s.png' % k: (k, 128, 112) for k in ('gear', 'reload', 'exit', 'restart', 'moon', 'power', 'plus')},
+	# the overview's tiles without a poster (Home's Library tab)
+	**{'lib_%s.png' % k: (k, 64, 60) for k in ('tv', 'arrow_down', 'download', 'folder')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
 	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock')},
@@ -714,24 +714,25 @@ def icons():
 	save(on_disc('gear', 128, (221, 221, 226, 255), (20, 20, 24, 255), 90), 'gear_fo.png')
 
 # Kodi's Default*.png: the icon Kodi gives an item without art (the names are Kodi's: xbmc/ in its source, and its
-# library nodes in system/library). Lumen draws them all as line icons: drawing (tools/icons) -> names.
+# library nodes in system/library). Lumen has a drawing of its own for each kind: drawing (lumen_icons.py) -> names.
 DEFAULT_ICONS = {
-	'film': 'Movies MovieTitle Video VideoCover VideoExtras RecentlyAddedMovies MusicVideos MusicVideoTitle '
-	        'RecentlyAddedMusicVideos AddonVideo',
-	'tv': 'TVShows TVShowTitle RecentlyAddedEpisodes InProgressShows PVRChannels PVRProvider PVRProviders AddonPVRClient',
+	'film': 'Movies MovieTitle RecentlyAddedMovies',
+	'video': 'Video VideoCover VideoExtras MusicVideos MusicVideoTitle RecentlyAddedMusicVideos AddonVideo',
+	'tv': 'TVShows TVShowTitle InProgressShows PVRChannels PVRProvider PVRProviders AddonPVRClient',
+	'episode_new': 'RecentlyAddedEpisodes',
 	'note': 'Audio MusicSongs MusicTop100Songs MusicRecentlyAdded MusicRecentlyPlayed PartyMode AddonMusic AddonLyrics',
 	'disc': 'AlbumCover MusicAlbums MusicTop100Albums MusicCompilations DVDEmpty DVDFull DVDRom Bluray CDDA VCD',
 	'mic': 'Artist MusicArtists',
-	'user': 'Actor Director User MusicRoles',
+	'person': 'Actor Director User MusicRoles',
 	'tag': 'Genre MusicGenres Tags',
 	'calendar': 'Year MusicYears',
-	'building': 'Studios',
+	'studio': 'Studios',
 	'globe': 'Country AddonLanguage',
-	'stack': 'Sets VideoVersions',
+	'collection': 'Sets VideoVersions',
 	'playlist': 'Playlist MusicPlaylists VideoPlaylists',
 	'chart': 'MusicTop100',
 	'folder': 'Folder MusicSources',
-	'back': 'FolderBack',
+	'folder_up': 'FolderBack',
 	'file': 'File MimetypeInfo',
 	'picture': 'Picture AddonPicture AddonImages AddonImageDecoder',
 	'apps': 'Program AddonProgram',
@@ -740,20 +741,20 @@ DEFAULT_ICONS = {
 	        'AddonArtistInfo',
 	'warning': 'IconWarning',
 	'error': 'IconError',
-	'box': 'Addon AddonNone AddonsInstalled',
+	'addon': 'Addon AddonNone AddonsInstalled',
 	'gamepad': 'AddonGame AddonPeripheral',
 	'repo': 'AddonRepository AddonsRepo',
 	'search': 'AddonsSearch PVRSearch',
 	'refresh': 'AddonsUpdates AddonsRecentlyUpdated',
 	'zip': 'AddonsZip',
 	'font': 'AddonFont',
-	'sliders': 'AddonSkin AddonLookAndFeel AddonWebSkin',
+	'look': 'AddonSkin AddonLookAndFeel AddonWebSkin',
 	'moon': 'AddonScreensaver',
 	'wave': 'AddonVisualization',
 	'speaker': 'AddonUISounds AddonAudioDecoder AddonAudioEncoder',
-	'subs': 'AddonSubtitles',
-	'sun': 'AddonWeather',
-	'plus': 'AddSource',
+	'subtitles': 'AddonSubtitles',
+	'weather': 'AddonWeather',
+	'add': 'AddSource',
 	'star': 'Favourites',
 	'drive': 'HardDisk',
 	'usb': 'RemovableDisk',
@@ -765,15 +766,27 @@ DEFAULT_ICONS = {
 }
 
 
-def default_icons(size=384):
-	"""{'/DefaultFolder.png': image, ...}: one drawing per kind, shared by its names. 384: the info panels show them
-	at up to 383 px."""
-	out = {}
-	for kind, names in DEFAULT_ICONS.items():
-		img = icon(kind, size)
-		for name in names.split():
-			out['/Default%s.png' % name] = img
-	return out
+# Lumen's own icons (lumen_icons.py) that its rows name: in rows of one line, whose light ends in a half-circle, on a circle (lumen/circle/, seen at 48);
+# in rows of two lines on a rounded square (lumen/tile/, seen at 72). That is Round; Soft and Square have one tile for both
+CIRCLES = ('play restart info tv episodes list_add list_in auto collection watched download stop sources subs_get trash similar pencil unwatch '  # a card's menu
+           'settings refresh upload gauge '  # the gear menu
+           'drive film clock downloading folder').split()  # the Library tab's sections
+TILES = ('identify gone scan add rows missing again space '  # Manage (lumen/identify.py: choices())
+         'filter_off watched star length episodes season download drive search search_off refresh poster backdrop logo').split()  # the lists it opens
+
+
+def lumen_icons():
+	"""Those, and Kodi's Default*.png: rounded squares (384: the info panels show them at up to 383 px), and circle/Default*.png for rows of
+	one line (up to 64), which the skin asks for by that path (build_dialogs.py: L_RowPicture)."""
+	import lumen_icons as art
+	for folder, names, circle in (('circle', CIRCLES, True), ('tile', TILES, False)):
+		for name in names:
+			save(art.picture(name, SHAPE, circle, 128 if circle else 144), '%s/%s.png' % (folder, name))
+	for name, kinds in DEFAULT_ICONS.items():
+		tile, small = art.picture(name, SHAPE, False, 384), art.picture(name, SHAPE, True, 128)
+		for kind in kinds.split():
+			save(tile, '/Default%s.png' % kind)
+			save(small, '/circle/Default%s.png' % kind)
 
 
 def calibration(kind, size=120):
@@ -1081,10 +1094,7 @@ def generate(shape):
 	for name, look in setting_art.looks(corner, 412, 232).items():
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
-	# what Manage has in the Library tab, twice as large as it is seen (lumen/identify.py: choices())
-	for name, look in setting_art.manage_icons(144).items():
-		look.putalpha(rounded(144, 144, 28, scale=2).getchannel('A'))
-		save(look, 'manage/%s.png' % name)
+	lumen_icons()
 	# Manage rows (build_manage_rows.py): Home's rows drawn small, and what lies under the selected one, as tall as its style takes
 	from build_manage_rows import CORNER, PART, ROOM, SLOT
 	for name, look in setting_art.row_looks(corner).items():
@@ -1180,7 +1190,7 @@ if __name__ == '__main__':
 		changed = {p: img for p, img in sets[shape].items() if not same(img, sets['round'][p])}
 		pack({**changed, 'run_pill.gif': (RUN_PILL[shape], RUN_TIME)}, name)
 		print('%s.xbt: %d textures' % (name, len(changed)))
-	defaults = default_icons()
+	defaults = {p: img for p, img in sets['round'].items() if p.startswith('/Default') or p.startswith('/circle/')}
 	skin = packed()
 	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME), 'run_pill.gif': (RUN_PILL['round'], RUN_TIME)}, 'Textures')
 	print('Textures.xbt: %d textures and %d Default*.png icons' % (len(skin), len(defaults)))

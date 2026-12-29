@@ -160,11 +160,11 @@
 						<scrolltime tween="cubic" easing="out">200</scrolltime>
 						<itemlayout height="76" width="704">
 							<control type="image">
-								<left>22</left>
-								<top>20</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
+								<left>10</left>
+								<top>14</top>
+								<width>48</width>
+								<height>48</height>
+								<texture>$INFO[ListItem.Property(lumen.icon)]</texture>
 							</control>
 							<control type="label">
 								<left>80</left>
@@ -231,17 +231,17 @@
 								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 								<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1156_LumenCardMenu.3))]]</visible>
 							</control>
+							<control type="image">
+								<left>10</left>
+								<top>14</top>
+								<width>48</width>
+								<height>48</height>
+								<texture>$INFO[ListItem.Property(lumen.icon)]</texture>
+							</control>
 							<control type="group">
 								<include content="L_InkUnder">
 									<param name="of" value="3" />
 								</include>
-								<control type="image">
-									<left>22</left>
-									<top>20</top>
-									<width>36</width>
-									<height>36</height>
-									<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-								</control>
 								<control type="label">
 									<left>80</left>
 									<top>4</top>
@@ -290,13 +290,6 @@
 							</control>
 							<control type="group">
 								<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1156_LumenCardMenu.3))]]</visible>
-								<control type="image">
-									<left>22</left>
-									<top>20</top>
-									<width>36</width>
-									<height>36</height>
-									<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-								</control>
 								<control type="label">
 									<left>80</left>
 									<top>4</top>
@@ -349,13 +342,6 @@
 								</include>
 								<control type="group">
 									<visible>[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1156_LumenCardMenu.3))]]</visible>
-									<control type="image">
-										<left>22</left>
-										<top>20</top>
-										<width>36</width>
-										<height>36</height>
-										<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Property(lumen.icon)]</texture>
-									</control>
 									<control type="label">
 										<left>80</left>
 										<top>4</top>
@@ -407,7 +393,7 @@
 						<content>
 							<item>
 								<label>$VAR[L_MovieVerb]$INFO[Window(Home).Property(lumen.movie.percent),  ·  ,% $LOCALIZE[31808]]</label>
-								<property name="lumen.icon">lumen/menu_play.png</property>
+								<property name="lumen.icon">lumen/circle/play.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 								<include content="L_CurtainUp">
@@ -432,7 +418,7 @@
 							</item>
 							<item>
 								<label>$VAR[L_EpVerb] $INFO[Window(Home).Property(lumen.ep.code)]</label>
-								<property name="lumen.icon">lumen/menu_play.png</property>
+								<property name="lumen.icon">lumen/circle/play.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 								<include content="L_CurtainUp">
@@ -457,7 +443,7 @@
 							</item>
 							<item>
 								<label>$VAR[L_ShowPlayLabel]</label>
-								<property name="lumen.icon">lumen/menu_play.png</property>
+								<property name="lumen.icon">lumen/circle/play.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 								<include content="L_CurtainUp">
@@ -474,7 +460,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31880]</label>
-								<property name="lumen.icon">lumen/menu_reload.png</property>
+								<property name="lumen.icon">lumen/circle/restart.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<include content="L_CurtainUp">
 									<param name="of" value="movie" />
@@ -486,7 +472,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31880]</label>
-								<property name="lumen.icon">lumen/menu_reload.png</property>
+								<property name="lumen.icon">lumen/circle/restart.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<include content="L_CurtainUp">
 									<param name="of" value="episode" />
@@ -498,7 +484,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31881]</label>
-								<property name="lumen.icon">lumen/menu_info.png</property>
+								<property name="lumen.icon">lumen/circle/info.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1154,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -507,7 +493,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31881]</label>
-								<property name="lumen.icon">lumen/menu_info.png</property>
+								<property name="lumen.icon">lumen/circle/info.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1150,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -516,7 +502,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31882]</label>
-								<property name="lumen.icon">lumen/menu_info.png</property>
+								<property name="lumen.icon">lumen/circle/info.png</property>
 								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.at,$INFO[Window(Home).Property(lumen.card.place)],home)</onclick>
 								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.way,menu,home)</onclick>
 								<onclick condition="!Skin.HasSetting(lumen_lite) + Window.IsActive(home)">SetProperty(lumen.trip.ep,1,home)</onclick>
@@ -528,7 +514,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31830]</label>
-								<property name="lumen.icon">lumen/menu_tv.png</property>
+								<property name="lumen.icon">lumen/circle/tv.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1150,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -537,7 +523,7 @@
 							</item>
 							<item>
 								<label>$INFO[Window(Home).Property(lumen.show.missing)]</label>
-								<property name="lumen.icon">lumen/menu_tv.png</property>
+								<property name="lumen.icon">lumen/circle/episodes.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_missing,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -564,7 +550,7 @@
 							</item>
 							<item>
 								<label>$VAR[L_CardAutoLabel]</label>
-								<property name="lumen.icon">$VAR[L_CardAutoIcon]</property>
+								<property name="lumen.icon">lumen/circle/auto.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,follow,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -573,7 +559,7 @@
 							</item>
 							<item>
 								<label>$INFO[Window(Home).Property(lumen.movie.versions)]</label>
-								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<property name="lumen.icon">lumen/circle/collection.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,versions,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -582,7 +568,7 @@
 							</item>
 							<item>
 								<label>$INFO[Window(Home).Property(lumen.ep.versions)]</label>
-								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<property name="lumen.icon">lumen/circle/collection.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,versions2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -591,7 +577,7 @@
 							</item>
 							<item>
 								<label>$VAR[L_MovieWatchedLabel]</label>
-								<property name="lumen.icon">lumen/menu_check.png</property>
+								<property name="lumen.icon">lumen/circle/watched.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mark,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -600,7 +586,7 @@
 							</item>
 							<item>
 								<label>$VAR[L_EpisodeWatchedLabel]</label>
-								<property name="lumen.icon">lumen/menu_check.png</property>
+								<property name="lumen.icon">lumen/circle/watched.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mark2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -609,7 +595,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31826]</label>
-								<property name="lumen.icon">lumen/menu_download.png</property>
+								<property name="lumen.icon">lumen/circle/download.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<include content="L_CurtainUp">
 									<param name="of" value="movie" />
@@ -621,7 +607,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31885]</label>
-								<property name="lumen.icon">lumen/menu_stop.png</property>
+								<property name="lumen.icon">lumen/circle/stop.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -630,7 +616,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31825]</label>
-								<property name="lumen.icon">lumen/menu_search.png</property>
+								<property name="lumen.icon">lumen/circle/sources.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 								<include content="L_CurtainUp">
@@ -645,7 +631,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31828]</label>
-								<property name="lumen.icon">lumen/menu_subs.png</property>
+								<property name="lumen.icon">lumen/circle/subs_get.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,subs_retry,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -654,7 +640,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31827]</label>
-								<property name="lumen.icon">lumen/menu_trash.png</property>
+								<property name="lumen.icon">lumen/circle/trash.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -663,7 +649,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31826]</label>
-								<property name="lumen.icon">lumen/menu_download.png</property>
+								<property name="lumen.icon">lumen/circle/download.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<include content="L_CurtainUp">
 									<param name="of" value="episode" />
@@ -675,7 +661,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31885]</label>
-								<property name="lumen.icon">lumen/menu_stop.png</property>
+								<property name="lumen.icon">lumen/circle/stop.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -684,7 +670,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31825]</label>
-								<property name="lumen.icon">lumen/menu_search.png</property>
+								<property name="lumen.icon">lumen/circle/sources.png</property>
 								<onclick>Dialog.Close(1156)</onclick>
 								<onclick>ClearProperty(lumen.dl.mode,home)</onclick>
 								<include content="L_CurtainUp">
@@ -699,7 +685,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31828]</label>
-								<property name="lumen.icon">lumen/menu_subs.png</property>
+								<property name="lumen.icon">lumen/circle/subs_get.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,subs_retry2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -708,7 +694,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31827]</label>
-								<property name="lumen.icon">lumen/menu_trash.png</property>
+								<property name="lumen.icon">lumen/circle/trash.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,dl_cancel2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -717,7 +703,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31886]</label>
-								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
 								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
 								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)],home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
@@ -728,7 +714,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31886]</label>
-								<property name="lumen.icon">lumen/menu_stack.png</property>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
 								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
 								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)],home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
@@ -739,7 +725,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31247]</label>
-								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<property name="lumen.icon">lumen/circle/pencil.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -748,7 +734,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31247]</label>
-								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<property name="lumen.icon">lumen/circle/pencil.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -757,7 +743,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31247]</label>
-								<property name="lumen.icon">lumen/menu_pencil.png</property>
+								<property name="lumen.icon">lumen/circle/pencil.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,mine_fix3,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -766,7 +752,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31887]</label>
-								<property name="lumen.icon">lumen/menu_clock.png</property>
+								<property name="lumen.icon">lumen/circle/unwatch.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,cw_hide,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
@@ -775,7 +761,7 @@
 							</item>
 							<item>
 								<label>$LOCALIZE[31887]</label>
-								<property name="lumen.icon">lumen/menu_clock.png</property>
+								<property name="lumen.icon">lumen/circle/unwatch.png</property>
 								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,cw_hide2,home)</onclick>
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>

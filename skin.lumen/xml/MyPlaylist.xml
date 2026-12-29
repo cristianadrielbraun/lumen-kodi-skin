@@ -1240,7 +1240,7 @@
 							<top>120</top>
 							<width>160</width>
 							<height>160</height>
-							<texture colordiffuse="B0FFFFFF">DefaultAudio.png</texture>
+							<texture>DefaultAudio.png</texture>
 							<visible>Window.IsActive(musicplaylist)</visible>
 						</control>
 						<control type="image">
@@ -1248,7 +1248,7 @@
 							<top>120</top>
 							<width>160</width>
 							<height>160</height>
-							<texture colordiffuse="B0FFFFFF">DefaultVideo.png</texture>
+							<texture>DefaultVideo.png</texture>
 							<visible>!Window.IsActive(musicplaylist)</visible>
 						</control>
 					</control>

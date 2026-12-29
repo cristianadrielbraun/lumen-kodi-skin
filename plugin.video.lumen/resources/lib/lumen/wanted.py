@@ -129,8 +129,8 @@ def menu(tmdb_id):
 	if not one:
 		return
 	at = xbmcgui.Dialog().select(_short(one['title']), [
-		_row(t('Look for it now'), line(tmdb_id, one, downloads.index()), 'DefaultAddonsUpdates.png'),
-		_row(t('Stop looking for it'), t('What is downloaded stays'), 'DefaultIconError.png')], useDetails=True)
+		_row(t('Look for it now'), line(tmdb_id, one, downloads.index()), 'lumen/tile/search.png'),
+		_row(t('Stop looking for it'), t('What is downloaded stays'), 'lumen/tile/search_off.png')], useDetails=True)
 	if at == 0:
 		_change(lambda data: data[tmdb_id].pop('tried', None) if tmdb_id in data else None)
 		xbmcgui.Dialog().notification(one['title'], follow.hindered(xbmc.Player().isPlayingVideo()) or t('Looking for it…'), xbmcgui.NOTIFICATION_INFO, 3000, False)

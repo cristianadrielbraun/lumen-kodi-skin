@@ -484,7 +484,7 @@
 							<pagecontrol>61</pagecontrol>
 							<itemlayout height="104" width="680">
 								<control type="image">
-									<left>16</left>
+									<left>12</left>
 									<top>16</top>
 									<width>72</width>
 									<height>72</height>
@@ -605,19 +605,19 @@
 									<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 									<visible>![Control.HasFocus(6) | [!Control.IsVisible(6) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.6))]]</visible>
 								</control>
+								<control type="image">
+									<left>12</left>
+									<top>16</top>
+									<width>72</width>
+									<height>72</height>
+									<texture>$INFO[ListItem.Icon]</texture>
+									<visible>!String.IsEmpty(ListItem.Icon)</visible>
+									<aspectratio>keep</aspectratio>
+								</control>
 								<control type="group">
 									<include content="L_InkUnder">
 										<param name="of" value="6" />
 									</include>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -714,15 +714,6 @@
 								</control>
 								<control type="group">
 									<visible>![Control.HasFocus(6) | [!Control.IsVisible(6) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.6))]]</visible>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>
@@ -823,15 +814,6 @@
 									</include>
 									<control type="group">
 										<visible>[Control.HasFocus(6) | [!Control.IsVisible(6) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.6))]]</visible>
-										<control type="image">
-											<left>16</left>
-											<top>16</top>
-											<width>72</width>
-											<height>72</height>
-											<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-											<visible>!String.IsEmpty(ListItem.Icon)</visible>
-											<aspectratio>keep</aspectratio>
-										</control>
 										<control type="label">
 											<left>112</left>
 											<top>12</top>
@@ -1668,7 +1650,7 @@
 						<pagecontrol>60</pagecontrol>
 						<itemlayout height="104" width="760">
 							<control type="image">
-								<left>16</left>
+								<left>12</left>
 								<top>16</top>
 								<width>72</width>
 								<height>72</height>
@@ -1789,19 +1771,19 @@
 								<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 								<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.3))]]</visible>
 							</control>
+							<control type="image">
+								<left>12</left>
+								<top>16</top>
+								<width>72</width>
+								<height>72</height>
+								<texture>$INFO[ListItem.Icon]</texture>
+								<visible>!String.IsEmpty(ListItem.Icon)</visible>
+								<aspectratio>keep</aspectratio>
+							</control>
 							<control type="group">
 								<include content="L_InkUnder">
 									<param name="of" value="3" />
 								</include>
-								<control type="image">
-									<left>16</left>
-									<top>16</top>
-									<width>72</width>
-									<height>72</height>
-									<texture>$INFO[ListItem.Icon]</texture>
-									<visible>!String.IsEmpty(ListItem.Icon)</visible>
-									<aspectratio>keep</aspectratio>
-								</control>
 								<control type="label">
 									<left>112</left>
 									<top>12</top>
@@ -1898,15 +1880,6 @@
 							</control>
 							<control type="group">
 								<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.3))]]</visible>
-								<control type="image">
-									<left>16</left>
-									<top>16</top>
-									<width>72</width>
-									<height>72</height>
-									<texture>$INFO[ListItem.Icon]</texture>
-									<visible>!String.IsEmpty(ListItem.Icon)</visible>
-									<aspectratio>keep</aspectratio>
-								</control>
 								<control type="label">
 									<left>112</left>
 									<top>12</top>
@@ -2007,15 +1980,6 @@
 								</include>
 								<control type="group">
 									<visible>[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenDialogs.3))]]</visible>
-									<control type="image">
-										<left>16</left>
-										<top>16</top>
-										<width>72</width>
-										<height>72</height>
-										<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
-										<aspectratio>keep</aspectratio>
-									</control>
 									<control type="label">
 										<left>112</left>
 										<top>12</top>

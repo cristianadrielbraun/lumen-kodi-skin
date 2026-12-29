@@ -123,16 +123,16 @@
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
 					<itemlayout height="80" width="640">
 						<control type="image">
-							<left>26</left>
-							<top>22</top>
-							<width>36</width>
-							<height>36</height>
-							<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
+							<left>12</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>$INFO[ListItem.Property(lumen.icon)]</texture>
 						</control>
 						<control type="label">
-							<left>88</left>
+							<left>80</left>
 							<top>4</top>
-							<width>524</width>
+							<width>532</width>
 							<height>72</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -185,21 +185,21 @@
 							<param name="border" value="32" />
 							<param name="on" value="[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]" />
 						</include>
+						<control type="image">
+							<left>12</left>
+							<top>16</top>
+							<width>48</width>
+							<height>48</height>
+							<texture>$INFO[ListItem.Property(lumen.icon)]</texture>
+						</control>
 						<control type="group">
 							<include content="L_InkUnder">
 								<param name="of" value="3" />
 							</include>
-							<control type="image">
-								<left>26</left>
-								<top>22</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-							</control>
 							<control type="label">
-								<left>88</left>
+								<left>80</left>
 								<top>4</top>
-								<width>524</width>
+								<width>532</width>
 								<height>72</height>
 								<font>L_Menu</font>
 								<textcolor>lumen_text</textcolor>
@@ -243,17 +243,10 @@
 						</control>
 						<control type="group">
 							<visible>![Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]</visible>
-							<control type="image">
-								<left>26</left>
-								<top>22</top>
-								<width>36</width>
-								<height>36</height>
-								<texture colordiffuse="DDFFFFFF">$INFO[ListItem.Property(lumen.icon)]</texture>
-							</control>
 							<control type="label">
-								<left>88</left>
+								<left>80</left>
 								<top>4</top>
-								<width>524</width>
+								<width>532</width>
 								<height>72</height>
 								<font>L_Menu</font>
 								<textcolor>lumen_text</textcolor>
@@ -301,17 +294,10 @@
 							</include>
 							<control type="group">
 								<visible>[Control.HasFocus(3) | [!Control.IsVisible(3) + !String.IsEmpty(Window(Home).Property(lumen.on.Custom_1103_LumenMenu.3))]]</visible>
-								<control type="image">
-									<left>26</left>
-									<top>22</top>
-									<width>36</width>
-									<height>36</height>
-									<texture colordiffuse="lumen_focus_text">$INFO[ListItem.Property(lumen.icon)]</texture>
-								</control>
 								<control type="label">
-									<left>88</left>
+									<left>80</left>
 									<top>4</top>
-									<width>524</width>
+									<width>532</width>
 									<height>72</height>
 									<font>L_MenuFocus</font>
 									<textcolor>lumen_focus_text</textcolor>
@@ -358,7 +344,7 @@
 					<content>
 						<item>
 							<label>$LOCALIZE[5]</label>
-							<property name="lumen.icon">lumen/menu_sliders.png</property>
+							<property name="lumen.icon">lumen/circle/settings.png</property>
 							<onclick>SetProperty(lumen.settings.light,menu,home)</onclick>
 							<onclick>Dialog.Close(1103)</onclick>
 							<onclick>ActivateWindow(Settings)</onclick>
@@ -366,7 +352,7 @@
 						<item>
 							<label>$LOCALIZE[31690]</label>
 							<label2>$INFO[Window(Home).Property(lumen.refreshed)]</label2>
-							<property name="lumen.icon">lumen/menu_refresh.png</property>
+							<property name="lumen.icon">lumen/circle/refresh.png</property>
 							<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,refresh_now,home)</onclick>
 							<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1103)</onclick>
 							<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1103,true)</onclick>
@@ -374,7 +360,7 @@
 						</item>
 						<item>
 							<label>$LOCALIZE[31691]</label>
-							<property name="lumen.icon">lumen/menu_upload.png</property>
+							<property name="lumen.icon">lumen/circle/upload.png</property>
 							<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,send_history,home)</onclick>
 							<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1103)</onclick>
 							<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1103,true)</onclick>
@@ -383,7 +369,7 @@
 						<item>
 							<label>$LOCALIZE[31914]</label>
 							<label2>$VAR[L_PerformanceNow]</label2>
-							<property name="lumen.icon">lumen/menu_gauge.png</property>
+							<property name="lumen.icon">lumen/circle/gauge.png</property>
 							<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,display_mode,home)</onclick>
 							<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1103)</onclick>
 							<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1103,true)</onclick>

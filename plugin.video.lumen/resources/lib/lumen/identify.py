@@ -415,7 +415,7 @@ def _choose(f, group):
 			               'about': one.get('overview') or '', 'poster': IMG + 'w185' + one['poster_path'] if one.get('poster_path') else ''})
 		rows = [_row('%s (%d)' % (one['title'], one['year']) if one['year'] else one['title'], one['about'], one['poster'] or 'DefaultVideo.png') for one in titles]
 		rows += [_row(t('Search by another name'), t('Nothing found for "%s"') % name if not titles else t('If it is none of these'), 'DefaultAddonsSearch.png'),
-		         _row(t('Leave it out'), t("It isn't a movie or a show, or you don't want it here"), 'DefaultVideoDeleted.png')]
+		         _row(t('Leave it out'), t("It isn't a movie or a show, or you don't want it here"), 'lumen/tile/gone.png')]
 		pick = dialog.select(_short('%s (%s)' % (group.name, group.year) if group.year else group.name), rows, useDetails=True)
 		if pick < 0:
 			return None
@@ -662,8 +662,8 @@ def choices():
 
 
 def icon(what):
-	"""Lumen's drawing of one of them (the skin's, tools/setting_art.py)."""
-	return 'lumen/manage/%s.png' % what
+	"""Lumen's drawing of one of them (the skin's, tools/lumen_icons.py)."""
+	return 'lumen/tile/%s.png' % what
 
 
 def _do(what, f):

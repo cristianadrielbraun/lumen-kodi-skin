@@ -119,7 +119,7 @@ def view_list(id=50, art='wide', facts='$VAR[L_MediaFacts]', plot=None, row_extr
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
 		if row_extra:
 			return row_extra(on, ROWS_W)
-		return [item_icon(28, 12, 52, 52, on, picture='$VAR[L_MediaIcon]'), *long_name(on, 104, 0, ROWS_W - 104 - 400, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
+		return [item_icon(12, 12, 52, 52, picture='$VAR[L_MediaIcon]'), *long_name(on, 88, 0, ROWS_W - 88 - 400, 76, 'L_MenuFocus' if on else 'L_Menu', text, '$VAR[L_FileName]'),
 		        label(ROWS_W - 390, 0, 310, 76, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, 'right', STILL),
 		        image(ROWS_W - 64, 24, 28, 28, 'lumen/tick.png', text, None, 'Integer.IsGreater(ListItem.PlayCount,0)')]
 	lst = list_of(id, content, E('onright', 'noop'), E('viewtype', 'list', label='535'))
@@ -256,7 +256,7 @@ def my_playlist():
 	              art('poster', 267, 400, 'mask_poster', poster), art('thumb', 400, 400, 'mask_square', '!' + poster),
 	              # without a picture, a card with what it is
 	              control('group', vis('String.IsEmpty(Player.Art(thumb)) + !%s' % poster), control('image', *box(0, 0, 400, 400), E('texture', 'lumen/white.png', diffuse='lumen/mask_square.png', colordiffuse=CARD_BACK)),
-	                      *[image(120, 120, 160, 160, 'Default%s.png' % name, 'B0FFFFFF', None, cond) for name, cond in (('Audio', 'Window.IsActive(musicplaylist)'), ('Video', '!Window.IsActive(musicplaylist)'))]),
+	                      *[image(120, 120, 160, 160, 'Default%s.png' % name, None, None, cond) for name, cond in (('Audio', 'Window.IsActive(musicplaylist)'), ('Video', '!Window.IsActive(musicplaylist)'))]),
 	              label(0, 414, BESIDE_W, 36, 'L_Meta', 'CCFFFFFF', '$LOCALIZE[13350]'),
 	              control('label', *box(0, 450, BESIDE_W, 76), E('font', 'L_MenuFocus'), E('textcolor', 'lumen_text'), E('wrapmultiline', 'true'), E('label', '$INFO[Player.Title]')),
 	              label(0, 530, BESIDE_W, 36, 'L_Meta', 'lumen_text_dim', '$INFO[MusicPlayer.Artist]'),
@@ -338,7 +338,7 @@ def dialog_video_manager():
 
 	def content(on):
 		text, dim = ('lumen_focus_text',) * 2 if on else ('lumen_text', 'lumen_text_dim')
-		return [item_icon(28, 12, 84, 84, on), *[label(136, 10, ROWS_W - 172, h, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(cond))
+		return [item_icon(16, 12, 84, 84, picture='$INFO[ListItem.Icon]'), *[label(136, 10, ROWS_W - 172, h, 'L_MenuFocus' if on else 'L_Menu', text, '$INFO[ListItem.Label]', None, None, vis(cond))
 		                                         for h, cond in ((48, '!String.IsEmpty(ListItem.Label2)'), (88, 'String.IsEmpty(ListItem.Label2)'))],
 		        label(136, 56, ROWS_W - 172, 36, 'L_Meta', dim, '$INFO[ListItem.Label2]', None, None, STILL)]
 	row, n = 112, 6
@@ -420,7 +420,7 @@ def variables():
 	                  ('L_IconNoWide', '!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | '
 	                                   '[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))]')):
 		v.append(variable(name, (POV_PICTURE, '![%s] + %s' % (art, is_pov('ListItem'))), ('$INFO[ListItem.Icon]', '![%s]' % art)))
-	v.append(variable('L_MediaIcon', (POV_PICTURE, is_pov('ListItem')), ('$INFO[ListItem.Icon]', None)))  # a row's
+	v.append(variable('L_MediaIcon', (POV_PICTURE, is_pov('ListItem')), ('$VAR[L_RowPicture]', None)))  # a row's
 	# the details line under the focused item: 2021  •  1 h 40 min  •  PG-13  •  7.4
 	v.append(E('variable', E('value', '$INFO[%s.Year]$VAR[L_RunTimeFocused,  •  , min]'
 	                                  '$INFO[%s.Mpaa,  •  ]$INFO[%s.Rating,  •  ★ ]' % ((li,) * 3),

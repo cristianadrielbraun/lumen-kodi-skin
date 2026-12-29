@@ -1498,7 +1498,7 @@ def walls(wall):
 			busy = '$INFO[%s]' % (library.PROP % 'lumen.dl.active_percent') if key == 'downloading' else None
 			live = library.HAS % 'lumen.dl.active_percent'
 			out.append(control('group', E('width', library.SIDE_W), E('height', high), vis(needs), image(0, 0, library.SIDE_W, library.SIDE_H, 'lumen/list_pill.png', 'FF4A4A52', '32', 'String.IsEqual(%s,%s)' % (kept('section'), key)),
-				image(28, 24, 32, 32, 'lumen/lib_%s.png' % icon, 'E6FFFFFF'), label(78, 0, 210, library.SIDE_H, 'L_Menu', 'E6FFFFFF', name),
+				image(16, 16, 48, 48, 'lumen/circle/%s.png' % icon), label(78, 0, 210, library.SIDE_H, 'L_Menu', 'E6FFFFFF', name),
 				label(224, 0, 120, library.SIDE_H, 'L_Meta', library.DIM, '$INFO[%s]' % (library.PROP % count), None, 'right', *([vis('!' + live)] if busy else [])),
 				label(224, 0, 120, library.SIDE_H, 'L_Meta', 'FF93C5FD', busy, None, 'right') if busy else None))
 		return control('grouplist', *box(40, 236, library.SIDE_W, high * len(out)), E('orientation', 'vertical'), E('itemgap', 0), *out)

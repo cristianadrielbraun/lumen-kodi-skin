@@ -667,17 +667,17 @@
 				<viewtype label="535">list</viewtype>
 				<itemlayout height="80" width="1240">
 					<control type="image">
-						<left>28</left>
+						<left>12</left>
 						<top>12</top>
 						<width>52</width>
 						<height>52</height>
-						<texture>$INFO[ListItem.Icon]</texture>
+						<texture>$VAR[L_RowPicture]</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<left>104</left>
+						<left>88</left>
 						<top>0</top>
-						<width>560</width>
+						<width>576</width>
 						<height>76</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text</textcolor>
@@ -717,22 +717,22 @@
 						<texture border="32" colordiffuse="lumen_soft">lumen/list_pill.png</texture>
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRTimers.50))]]</visible>
 					</control>
+					<control type="image">
+						<left>12</left>
+						<top>12</top>
+						<width>52</width>
+						<height>52</height>
+						<texture>$VAR[L_RowPicture]</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="group">
 						<include content="L_InkUnder">
 							<param name="of" value="50" />
 						</include>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>52</width>
-							<height>52</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>104</left>
+							<left>88</left>
 							<top>0</top>
-							<width>560</width>
+							<width>576</width>
 							<height>76</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -755,18 +755,10 @@
 					</control>
 					<control type="group">
 						<visible>![Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRTimers.50))]]</visible>
-						<control type="image">
-							<left>28</left>
-							<top>12</top>
-							<width>52</width>
-							<height>52</height>
-							<texture>$INFO[ListItem.Icon]</texture>
-							<aspectratio>keep</aspectratio>
-						</control>
 						<control type="label">
-							<left>104</left>
+							<left>88</left>
 							<top>0</top>
-							<width>560</width>
+							<width>576</width>
 							<height>76</height>
 							<font>L_Menu</font>
 							<textcolor>lumen_text</textcolor>
@@ -793,18 +785,10 @@
 						</include>
 						<control type="group">
 							<visible>[Control.HasFocus(50) | [!Control.IsVisible(50) + !String.IsEmpty(Window(Home).Property(lumen.on.MyPVRTimers.50))]]</visible>
-							<control type="image">
-								<left>28</left>
-								<top>12</top>
-								<width>52</width>
-								<height>52</height>
-								<texture colordiffuse="$VAR[L_RowIcon]">$INFO[ListItem.Icon]</texture>
-								<aspectratio>keep</aspectratio>
-							</control>
 							<control type="label">
-								<left>104</left>
+								<left>88</left>
 								<top>0</top>
-								<width>560</width>
+								<width>576</width>
 								<height>76</height>
 								<font>L_MenuFocus</font>
 								<textcolor>lumen_focus_text</textcolor>
@@ -815,9 +799,9 @@
 								<scroll>true</scroll>
 							</control>
 							<control type="label">
-								<left>104</left>
+								<left>88</left>
 								<top>0</top>
-								<width>560</width>
+								<width>576</width>
 								<height>76</height>
 								<font>L_MenuFocus</font>
 								<textcolor>lumen_focus_text</textcolor>

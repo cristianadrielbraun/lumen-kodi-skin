@@ -394,14 +394,14 @@ def _episodes(tmdb, gap):
 	for season in seasons:
 		numbers = [number for of, number in gap.missing if of == season]
 		if len(numbers) > 1 and downloads.enabled():
-			rows.append(_row(t('Download season %d') % season, t('%d episodes missing') % len(numbers), 'DefaultHardDisk.png'))
+			rows.append(_row(t('Download season %d') % season, t('%d episodes missing') % len(numbers), 'lumen/tile/download.png'))
 			does.append(('get', season, 0))
 		for number in numbers:
 			e = names[season].get(number) or {}
 			rows.append(_row(t('S%d E%d') % (season, number) + ('  ·  ' + e['name'] if e.get('name') else ''), lang.date(e.get('air_date') or '')))
 			does.append(('open', season, number))
 	for season, many in gap.whole.items():
-		rows.append(_row(t('Season %d') % season, t('1 episode') if many == 1 else t('All %d episodes') % many, 'DefaultFolder.png'))
+		rows.append(_row(t('Season %d') % season, t('1 episode') if many == 1 else t('All %d episodes') % many, 'lumen/tile/season.png'))
 		does.append(('open', season, 0))
 	at = dialog.select(identify._short(name, 30), rows, useDetails=True)
 	if at < 0:
@@ -618,17 +618,17 @@ def filter_(params):
 	media = params_now.get('media') if wall == 'list' else wall
 	while True:
 		by, every = _chosen(wall), _every(wall)
-		kinds = [] if wall == 'both' else [('only', t('Watched'), 'DefaultVideo.png')]
-		kinds += [('genre', t('Genre'), 'DefaultGenre.png'), ('years', t('Years'), 'DefaultYear.png'), ('rating', t('Rating on TMDb'), 'DefaultFavourites.png')]
+		kinds = [] if wall == 'both' else [('only', t('Watched'), 'lumen/tile/watched.png')]
+		kinds += [('genre', t('Genre'), 'DefaultGenre.png'), ('years', t('Years'), 'DefaultYear.png'), ('rating', t('Rating on TMDb'), 'lumen/tile/star.png')]
 		if media == 'movie':
-			kinds.append(('length', t('Length'), 'DefaultPVRTimers.png'))
+			kinds.append(('length', t('Length'), 'lumen/tile/length.png'))
 		if media == 'tv' and (by.get('gaps') or any(one.gap for one in every)):
-			kinds.append(('gaps', t('Episodes'), 'DefaultTVShows.png'))
+			kinds.append(('gaps', t('Episodes'), 'lumen/tile/episodes.png'))
 		rows = [_row(name, _named(what, by[what]) if what in by else t('Everything' if what in ('only', 'gaps') else 'Any'), icon) for what, name, icon in kinds]
 		if by:
-			rows.append(_row(t('Clear the filter'), '', 'DefaultAddonsUpdates.png'))
+			rows.append(_row(t('Clear the filter'), '', 'lumen/tile/filter_off.png'))
 			if media in config.PAGES:
-				rows.append(_row(t(ON_HOME[media]), t('It follows what you have'), 'DefaultPlaylist.png'))
+				rows.append(_row(t(ON_HOME[media]), t('It follows what you have'), 'lumen/tile/rows.png'))
 		many = sum(fits(one, by) for one in every)
 		head = t('Filter') if not by else _count(many, media)
 		at = dialog.select(head, rows, useDetails=True, preselect=min(at, len(rows) - 1))
