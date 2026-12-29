@@ -25,7 +25,16 @@
 				<width>64</width>
 				<height>64</height>
 				<texture></texture>
+				<visible>!String.EndsWith(Control.GetLabel(400),plugin.video.pov/pov.png)</visible>
 				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="image">
+				<left>24</left>
+				<top>24</top>
+				<width>64</width>
+				<height>64</height>
+				<texture diffuse="lumen/mask_square.png">lumen/pov.png</texture>
+				<visible>String.EndsWith(Control.GetLabel(400),plugin.video.pov/pov.png)</visible>
 			</control>
 			<control type="label" id="401">
 				<left>108</left>

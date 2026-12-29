@@ -1158,13 +1158,16 @@ def slide_in():
 
 def dialog_notification():
 	"""DialogNotification.xml (WINDOW_DIALOG_KAI_TOAST). Kodi's ids (xbmc/dialogs/GUIDialogKaiToast.cpp): 400 the icon,
-	401 the caption, 402 the text, a fade label: Kodi keeps the notice up until it has scrolled through."""
+	401 the caption, 402 the text, a fade label: Kodi keeps the notice up until it has scrolled through. Kodi sets 400's picture; when it is
+	POV's own icon, POV's icon in Lumen's look is there in its place."""
 	W, H = 640, 112
+	pov = 'String.EndsWith(Control.GetLabel(400),plugin.video.pov/pov.png)'  # an image's label is its file, also while it is hidden
 	card = control('group', *box(SCREEN_W - 40 - W, 130, W, H),
 	               *corner_card([E('animation', 'Conditional', effect='slide', end='0,136', time='1',
 	                                condition='Window.IsVisible(extendedprogressdialog)')]),
 	               image(0, 0, W, H, 'lumen/card22.png', 'lumen_panel', '22'),
-	               image(24, 24, 64, 64, '', None, None, None, E('aspectratio', 'keep'), id='400'),
+	               image(24, 24, 64, 64, '', None, None, '!' + pov, E('aspectratio', 'keep'), id='400'),
+	               control('image', *box(24, 24, 64, 64), E('texture', POV_PICTURE, diffuse='lumen/mask_square.png'), vis(pov)),
 	               label(108, 18, W - 132, 38, 'L_MenuFocus', 'lumen_text', None, '401'),
 	               control('fadelabel', *box(108, 58, W - 132, 36), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'),
 	                       E('scroll', 'true'), E('scrollout', 'false'), E('pauseatend', 1500), E('resetonlabelchange', 'true'),
