@@ -6,7 +6,7 @@ as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), and as NA
 (SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
 subtitles on.
 
-Those here are Round's; Soft and Square have their own (setting_shapes.py), and Home and Add-ons are drawn there for all three.
+Those here are Round's; Soft and Square have their own (setting_shapes.py), and Home, Add-ons and Appearance are drawn there for all three.
 
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
@@ -79,7 +79,6 @@ ART = {
  'eventlog': ''.join(r(64, y - 5.5, w, 11, 5.5, col) + c(42, y, 6, col) for y, w, col in ((46, 90, G3), (79, 108, G2), (145, 78, G2), (178, 100, G3)))
           + r(64, 105.5, 97, 13, 6.5, G1) + c(42, 112, 14, L),
  'general': fit(23.5, 35.5, 153, 153, c(100, 112, 38, L) + rays(100, 112, 57, 72, 12, 9, G1)),
- 'appearance': p('M100 40a72 72 0 0 0 0 144z', L) + r(108, 40, 64, 144, 0, G3),
  'playback': fit(34.5, 46.5, 131, 131, c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
           + p('M90 90l24 22-24 22', 'none', 'stroke="%s" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"' % G1)),
  'subtitles': p('M39.200 124A64 64 0 1 1 160.800 124z', L) + r(28, 132, 144, 20, 10, G1) + r(54, 164, 92, 20, 10, G2),
@@ -107,7 +106,7 @@ PAGES = {
 # The middle of each section's lit part, in its drawing at 640 x 640 (NAME_art.png): where the page's light goes (build_pages.py
 # light()). pictures() checks them
 LIT_AT = {
- 'general': (320, 275), 'home': (320, 327), 'appearance': (222, 275), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
+ 'general': (320, 275), 'home': (320, 327), 'appearance': (186, 141), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
  'player': (319, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
  'addons': (416, 371), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
 # What NAME_off.png and NAME_lit.png are of that drawing: left, top, width, height. Cut to what is in them, as each move in the settings loads two
@@ -115,7 +114,7 @@ OFF_BOX = 88, 44, 464, 368
 LIT_BOX = {
  'player': (88, 44, 464, 366), 'media': (248, 44, 304, 285), 'interface': (326, 188, 176, 174), 'system': (227, 183, 192, 185), 'services': (89, 44, 144, 130), 'tv': (141, 224, 368, 186),
  'games': (392, 196, 160, 158), 'addons': (280, 236, 272, 174), 'files': (264, 44, 288, 225), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
- 'general': (205, 160, 240, 230), 'appearance': (89, 44, 240, 366), 'home': (227, 235, 192, 175), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
+ 'general': (205, 160, 240, 230), 'appearance': (120, 76, 144, 130), 'home': (227, 235, 192, 175), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
 OUT = '#35322D'  # the lit part with its light off
 SECTIONS = tuple(LIT_AT)
 

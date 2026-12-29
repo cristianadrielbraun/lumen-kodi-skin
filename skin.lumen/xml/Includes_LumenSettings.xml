@@ -2651,7 +2651,7 @@
 				<effect type="slide" start="0,0" end="0,52" time="420" tween="sine" easing="inout" />
 			</animation>
 			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.settings),appearance)]">
-				<effect type="slide" start="0,0" end="-98,0" time="420" tween="sine" easing="inout" />
+				<effect type="slide" start="0,0" end="-134,-134" time="420" tween="sine" easing="inout" />
 			</animation>
 			<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.settings),playback)]">
 				<effect type="slide" start="0,0" end="54,39" time="420" tween="sine" easing="inout" />

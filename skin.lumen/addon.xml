@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.64.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.64.3" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.48.1"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.64.2: With Soft and Square corners, the icons on buttons have no circles any more either: in the player, the volume, the top bar, the gear menu and others. Arrows have clean tips. In the music controls, the repeat icon stays on its button when what plays can't be paused.</news>
+		<news>0.64.3: Appearance has a new drawing in the settings: a fan of colour samples with one of them lit, in place of the one that was half light and half dark and looked much like System information.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

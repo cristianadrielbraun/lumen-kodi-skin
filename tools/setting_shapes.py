@@ -1,4 +1,4 @@
-"""The settings' drawings (setting_art.py ART, PAGES) for Soft and Square: no circle anywhere in them, and Home and Add-ons for Round too (approved by the
+"""The settings' drawings (setting_art.py ART, PAGES) for Soft and Square: no circle anywhere in them, and Home, Add-ons and Appearance for Round too (approved by the
 user on 2026-12-29). Square: right angles only. Soft: every outward corner is the theme's own, a squircle (make_textures.py rrect) of 12 screen pixels,
 10.9 here (a poster's 200 units are 220 px), or half of the side where that is shorter. Each fills 28..172 x 40..184 of its poster, 200 x 300."""
 import math
@@ -40,8 +40,6 @@ def general(d):
 		else: d.add(box(100 + s*61 - (11 if s else 6), 112 + c*61 - (11 if c else 6), 22 if s else 12, 22 if c else 12), G1)
 	d.add(sq(100, 112, 34), L)
 @art
-def appearance(d): d.add(box(28, 40, 68, 144), L).add(box(104, 40, 68, 144), G3)
-@art
 def playback(d):
 	a, w = 72, 16; h = a - w/2; X, Y = 100, 112
 	d.add(C(_box(X-a, Y-a, X+a, Y+a)).difference(_box(X-a+w, Y-a+w, X+a-w, Y+a-w)), G3)
@@ -80,7 +78,7 @@ def games(d):
 	for x, y, c in ((100, 65, G2), (53, 112, G2), (100, 159, G2), (147, 112, L)): d.add(sq(x, y, 23), c)
 # Home and Add-ons were both walls of tiles. The user chose these (2026-12-29): a house with a lit window, and tiles of several sizes with a large lit one.
 # They are drawn for Round too, where the lit part is a circle; it is a square in the other two
-ROUND = {'home', 'addons'}
+ROUND = {'home', 'addons', 'appearance'}
 def piece(g, t_, most): return draw.fil(g, t_, most) if draw.K == 'round' else C(g)
 def dot(x, y, a):
 	"""a circle in Round; the others' square is a little smaller, to look as large."""
@@ -94,6 +92,16 @@ def addons(d):
 @art
 def home(d):
 	d.add(piece(Polygon([(100, {'round': 34, 'soft': 38}.get(draw.K, 40)), (172, 100), (172, 184), (28, 184), (28, 100)]), 100, 14), G2).cut(hole(100, 128, 36)).add(dot(100, 128, 29), L)
+@art
+def appearance(d):
+	# a fan of colour samples, a lit spot on the front one (chosen by the user on 2026-12-29; it was half light, half dark, much like System information)
+	w = 60; at = (28 + w/2, 184 - w/2)
+	for a, y, c in ((90, 40, G3), (45, 26, G2)):
+		g = affinity.rotate(piece(_box(28, y, 28 + w, 184), w, 16), a, origin=at)
+		d.cut(g.buffer(7, join_style='round' if draw.K == 'round' else 'mitre')).add(g, c)
+	d.cut(_box(0, 0, 28 + w + 7, 300)).add(piece(_box(28, 40, 28 + w, 184), w, 16), G1)
+	at = at[0], 40 + w/2  # the pin would be at the bottom, where the drawing fades out on its page
+	d.cut(hole(*at, 27)).add(dot(*at, 20), L)
 FILES = 160, 112  # the folder's right side, and how far down the sheet behind it goes: it shows past the folder, as Round's sun does
 @art
 def files(d):
