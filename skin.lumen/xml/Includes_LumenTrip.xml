@@ -4727,7 +4727,7 @@
 		<param name="centre" default="0,0" />
 		<definition>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -4773,7 +4773,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -4819,7 +4819,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -4865,7 +4865,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -4911,7 +4911,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -4957,7 +4957,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -5003,7 +5003,7 @@
 				<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="112" end="94" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="112" end="96.4" time="300" center="$PARAM[centre]" tween="cubic" easing="in" />
 				<effect type="fade" start="0" end="100" time="180" delay="120" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripOpened] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
@@ -11977,7 +11977,7 @@
 			<effect type="zoom" start="100" end="56.79" time="360" center="0,0" tween="sine" easing="inout" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripPerson] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-			<effect type="zoom" start="100" end="94" time="240" center="140,210" tween="cubic" easing="in" />
+			<effect type="zoom" start="100" end="96.4" time="240" center="140,210" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_PnRing">
@@ -16169,7 +16169,7 @@
 				<effect type="fade" start="0" end="100" time="160" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),0) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16185,7 +16185,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),1) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16201,7 +16201,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),2) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16217,7 +16217,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),3) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16233,7 +16233,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),4) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16249,7 +16249,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),5) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16261,7 +16261,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),6) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -16273,7 +16273,7 @@
 				<effect type="fade" start="0" end="100" time="200" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),7) + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-				<effect type="zoom" start="100" end="94" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
+				<effect type="zoom" start="100" end="96.4" time="240" center="$PARAM[centre]" tween="cubic" easing="in" />
 			</animation>
 		</definition>
 	</include>
@@ -18179,9 +18179,6 @@
 					<width>150</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-					<animation type="Conditional" condition="$EXP[L_TripOut] + String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)">
-						<effect type="zoom" start="100" end="93" time="200" center="75,32" tween="cubic" easing="in" />
-					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
 						<effect type="slide" start="0,0" end="0,44" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />
@@ -18572,9 +18569,6 @@
 					<width>150</width>
 					<height>64</height>
 					<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
-					<animation type="Conditional" condition="$EXP[L_TripOut] + String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)">
-						<effect type="zoom" start="100" end="93" time="200" center="75,32" tween="cubic" easing="in" />
-					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripOut]">
 						<effect type="slide" start="0,0" end="0,122" time="300" tween="sine" easing="inout" delay="80" />
 						<effect type="fade" start="0" end="100" time="80" />

@@ -4658,7 +4658,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),general)">
-					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)">
@@ -4762,7 +4762,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),home)">
-					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)">
@@ -4866,7 +4866,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),appearance)">
-					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)">
@@ -4970,7 +4970,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),playback)">
-					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">
@@ -5074,7 +5074,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),subtitles)">
-					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)">
@@ -5179,7 +5179,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(skinsettings) + String.IsEqual(Window(Home).Property(lumen.settings),downloads)">
-					<effect type="zoom" start="112" end="94" time="300" center="1390,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1390,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">
@@ -5361,7 +5361,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(playersettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(mediasettings)">
@@ -5470,7 +5470,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(mediasettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(interfacesettings)">
@@ -5579,7 +5579,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(interfacesettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systemsettings)">
@@ -5688,7 +5688,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systemsettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(servicesettings)">
@@ -5797,7 +5797,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(servicesettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(pvrsettings)">
@@ -5906,7 +5906,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(pvrsettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="1390,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1390,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(gamesettings)">
@@ -6015,7 +6015,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(gamesettings)">
-					<effect type="zoom" start="112" end="94" time="300" center="1638,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1638,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">
@@ -6142,7 +6142,7 @@
 				<width>248</width>
 				<height>370</height>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(addonbrowser)">
-					<effect type="zoom" start="112" end="94" time="300" center="150,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="150,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(filemanager)">
@@ -6241,7 +6241,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(filemanager)">
-					<effect type="zoom" start="112" end="94" time="300" center="398,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="398,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(profiles)">
@@ -6340,7 +6340,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(profiles)">
-					<effect type="zoom" start="112" end="94" time="300" center="646,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="646,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systeminfo)">
@@ -6439,7 +6439,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(systeminfo)">
-					<effect type="zoom" start="112" end="94" time="300" center="894,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="894,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(eventlog)">
@@ -6539,7 +6539,7 @@
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + Window.IsActive(eventlog)">
-					<effect type="zoom" start="112" end="94" time="300" center="1142,745" tween="cubic" easing="in" />
+					<effect type="zoom" start="112" end="96.4" time="300" center="1142,745" tween="cubic" easing="in" />
 					<effect type="fade" start="0" end="100" time="180" delay="120" />
 				</animation>
 				<control type="group">

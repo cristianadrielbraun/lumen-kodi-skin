@@ -131,7 +131,7 @@
 	<expression name="L_DoInfo">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_click)) | String.IsEqual(Skin.String(lumen_click),info)]] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),info)] | String.IsEqual(Window(Home).Property(lumen.longpress),info)</expression>
 	<expression name="L_DoPlay">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),play)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),play)]</expression>
 	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEqual(Skin.String(lumen_longpress),off)]]</expression>
-	<!-- OK on a card: it dips, with its ring, then the ring goes dim and a light lies on it until the page is there (L_RingLook). Kodi loads a page in a single
+	<!-- OK on a card: it dips and comes halfway up again, with its ring, then the ring goes dim and a light lies on it until the page is there (L_RingLook). Kodi loads a page in a single
 	     frame, a second long or more on a busy box, and before that does all the click says, so nothing of this would be seen, or only its end. So the
 	     click waits: Custom_1173 to 1175 are empty dialogs that close by themselves (tools/build_pages.py holds()), and what comes after ActivateWindow of one is only done once it has
 	     closed, while Kodi goes on drawing and leaves out what is pressed. First 1173, for a moment, so that what it takes to get to the click doesn't
@@ -150,10 +150,16 @@
 			<onclick condition="[$PARAM[when]] + $PARAM[wait]">ActivateWindow(1174)</onclick>
 		</definition>
 	</include>
+	<!-- Down to 94 % in 90 ms, and in 160 ms up again to 96.4 %, where it waits, as on the page the click was chosen on. The first one is for where it waits
+	     and goes back when the card comes up; the other is what it goes further down, and is over by then -->
 	<include name="L_Pressed">
 		<param name="when">$EXP[L_IsPressed]</param>
 		<definition>
-			<animation effect="zoom" start="100" end="94" center="$PARAM[mid]" time="140" tween="sine" easing="out" condition="$PARAM[when]">Conditional</animation>
+			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when]">Conditional</animation>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when]">
+				<effect type="zoom" start="100" end="97.51" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="102.554" center="$PARAM[mid]" time="160" delay="90" tween="cubic" easing="out" />
+			</animation>
 		</definition>
 	</include>
 	<include name="L_CardPressed">  <!-- by its row's number, not Control.HasFocus: with the card's menu open over it a card asks that window -->
@@ -169,7 +175,7 @@
 		<onclick condition="!String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].a,home)</onclick>
 		<onclick condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].b,home)</onclick>
 	</include>
-	<include name="L_TapHolds">  <!-- in place of L_Tap, where what follows opens a page or starts a script: once it is down (L_Press) -->
+	<include name="L_TapHolds">  <!-- in place of L_Tap, where what follows opens a page or starts a script: once it is up again (L_Press) -->
 		<onclick>ActivateWindow(1173)</onclick>
 		<include content="L_Tap"><param name="id" value="$PARAM[id]" /></include>
 		<onclick>ActivateWindow(1175)</onclick>
@@ -182,8 +188,8 @@
 	</include>
 	<include name="L_TapDips">
 		<animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id])">
-			<effect type="zoom" start="100" end="93" center="auto" time="110" tween="sine" easing="out" />
-			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="110" tween="sine" easing="inout" />
+			<effect type="zoom" start="100" end="93" center="auto" time="90" tween="cubic" easing="out" />
+			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="90" tween="cubic" easing="out" />
 		</animation>
 	</include>
 	<!-- a button that has a script do something: until that is done (plugin.video.lumen lumen/actions.py; Timers.xml lumen_works at the latest) a light runs
@@ -819,7 +825,8 @@
 				<texture border="$PARAM[border]">lumen/$PARAM[texture]</texture>
 				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
 				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="100" end="28" time="70" delay="110" condition="$EXP[L_IsPressed]">Conditional</animation>
+				<animation effect="fade" start="100" end="28" time="70" delay="180" condition="!Skin.HasSetting(lumen_lite) + $EXP[L_IsPressed]">Conditional</animation>
+				<animation effect="fade" start="100" end="28" time="80" condition="Skin.HasSetting(lumen_lite) + $EXP[L_IsPressed]">Conditional</animation>
 			</control>
 			<control type="image">
 				<left>10</left>
@@ -830,7 +837,8 @@
 				<visible>$EXP[L_IsPressed]</visible>
 				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
 				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="0" end="100" time="70" delay="110">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="70" delay="180" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="80" condition="Skin.HasSetting(lumen_lite)">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
 			</control>
 		</definition>

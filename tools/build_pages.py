@@ -378,7 +378,7 @@ def parting(n, window_is, where, lit, back=False):
 			if not far:
 				big = dict(center='%d,%d' % (20 + 248 * c + 130, HUB_TOP + 40 + 185), **how)
 				moves_.append(from_there(when, effect('zoom', '112', '100', '300', **big), effect('fade', '0', '100', '140')) if back else
-				              from_there(when, effect('zoom', '94', '112', '300', **big), effect('fade', '100', '0', '180')))  # it was pressed (Includes_Lumen.xml L_Pressed)
+				              from_there(when, effect('zoom', '96.4', '112', '300', **big), effect('fade', '100', '0', '180')))  # it was pressed (Includes_Lumen.xml L_Pressed)
 			elif back:
 				moves_.append(from_there(when, effect('fade', '0', '100', '160', delay=late), effect('slide', by, '0,0', '270', delay=late, **how)))
 			else:
@@ -2524,7 +2524,7 @@ if __name__ == '__main__':
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
 			*(('Custom_%d_LumenHold%s.xml' % (id, name), lambda id=id, ms=ms, lite=lite: holds(id, ms, lite), '%s: a click waits for it to close (Includes_Lumen.xml L_Press)' % what) for id, name, ms, lite, what in (
-				(1173, 'Click', 0, 0, 'a moment'), (1174, 'Card', 190, 90, 'while a card dips and the light comes'), (1175, 'Button', 120, 40, 'while a button dips'))),
+				(1173, 'Click', 0, 0, 'a moment'), (1174, 'Card', 255, 90, 'while a card dips, comes up and the light comes'), (1175, 'Button', 255, 160, 'while a button dips and comes up'))),
 			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
 			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'ActivateWindow(1164)', condition='![%s]' % held_before('lumen_to_video'))),
 			 'a long Back press on the video'),

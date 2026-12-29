@@ -333,7 +333,7 @@ def is_a(look):
 
 
 PRESSED = '[!String.IsEmpty({0}) + !String.StartsWith({0},button)]'.format(kept('pressed'))  # OK had just been pressed on that card, and it was still down (Includes_Lumen.xml L_Press), when the page began to open
-DOWN_TO, DIMMED = '94', '28'  # as large as the card is then, and as bright as its ring, in % (L_Pressed, L_RingLook)
+DOWN_TO, DIMMED = '96.4', '28'  # as large as the card is then, and as bright as its ring, in % (L_Pressed, L_RingLook)
 
 
 def chosen_leaves(where, big):
@@ -578,7 +578,6 @@ def light_goes(look, x, y):
 def light_from_open(x, y):
 	"""From the Surprise page's button Open, a pill as Play is."""
 	return control('group', *box(x, y), vis('%s + String.IsEmpty(%s)' % (stage(SURPRISE), kept('at'))), image(0, 0, PLAY, 64, 'lumen/pill.png', 'lumen_focus', '32', None,
-		from_there('%s + String.StartsWith(%s,button)' % (FROM_HOME, kept('pressed')), effect('zoom', '93', '100', '200', center='%d,%d' % (PLAY / 2, 32), tween='cubic', easing='out')),  # it had just dipped (L_Tapped)
 		from_there(FROM_HOME, effect('slide', '0,%d' % (OPEN_TOP - y), '0,0', '300', **LIFTS), effect('fade', '100', '0', '80', delay='300'))))
 
 
