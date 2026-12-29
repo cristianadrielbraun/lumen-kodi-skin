@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_home as home  # noqa: E402
 import build_row_styles as styles  # noqa: E402
+from build_dialogs import had_focus  # noqa: E402
 from build_row_styles import ID, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, settle, shadow, there_and_back, turn, use, vis, words  # noqa: E402
 
 OUT = os.path.join(home.ROOT, 'skin.lumen', 'xml', 'Includes_LumenMusic.xml')
@@ -157,9 +158,16 @@ LONG = '!String.IsEmpty(Window(Home).Property(lumen.longpress))'
 
 def click():
 	"""L_MusicClick: OK opens an album, an artist, a list, and plays a song or a station; a long press opens a menu (lumen/music.py press())."""
-	does = '$VAR[L_Run]action=music&amp;row=$INFO[%s]&amp;n=$INFO[%s]%%s)' % (CARD % 'row', CARD % 'n')
+	does = '$VAR[L_Run]action=music&amp;row=$INFO[%s]&amp;n=$INFO[%s]%%s&amp;at=$INFO[Container(%s).Position]&amp;column=$INFO[Container(%s).Column]&amp;line=$INFO[Container(%s).Row])' % (CARD % 'row', CARD % 'n', ID, ID, ID)
 	return ('<include name="L_MusicClick"><definition>' + use('L_Press', what=ID, when='!' + LONG) + '<onclick condition="!%s">%s</onclick><onclick condition="%s">%s</onclick>' % (LONG, does % '', LONG, does % '&amp;do=menu') +
 		'<onclick>ClearProperty(lumen.longpress,home)</onclick></definition></include>')
+
+
+def remembers(*layouts):
+	"""(the layouts, what their list needs for it): they still know that the list has the focus with a menu open over it (build_dialogs.py had_focus())."""
+	key = 'lumen.on.music.' + ID
+	told = [text.replace(ON, had_focus(ID, key)) for text in layouts]
+	return told, '' if told == list(layouts) else ''.join(anim(kind, 'fade', 100, 100, 0, None) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(%s,1,home)</onfocus><onunfocus>ClearProperty(%s,home)</onunfocus>' % (key, key)
 
 
 def cards_of(style):
@@ -167,11 +175,12 @@ def cards_of(style):
 	one, selected, pitch, wide = CARDS[style]()
 	if 'L_CardGlide' not in selected and style != 'songs':  # it doesn't grow, but dips as the others do
 		selected = group(use('L_CardPressed', '!' + LITE, mid=MIDDLE[style], id=ID), selected)
+	(one, selected), keeps = remembers(one, selected)
 	height = STYLES[style][1]
 	each = PANELS.get(style, height)
 	return ('<include name="L_Music_%s"><definition>%s<control type="%s" id="%s">' % (style, light() if style == 'songs' else '', 'panel' if style in PANELS else 'list', ID) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
-		'<onback>$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><include content="L_MusicClick">%s</include>' % param('id', ID) + use('L_Scroll', time=300) +
+		keeps + '<onback>$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><include content="L_MusicClick">%s</include>' % param('id', ID) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style == 'stage' else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +
 		'<content target="music" sortby="playlist">$PARAM[path]</content></control></definition></include>')

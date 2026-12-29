@@ -476,6 +476,7 @@ def build():
 	w('\t<onload condition="%s">ClearProperty(lumen.nav,home)</onload>' % has('lumen.nav'))
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
 	w('\t<onload condition="%s + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>' % has('lumen.nav.focus'))
+	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	w('\t<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>')

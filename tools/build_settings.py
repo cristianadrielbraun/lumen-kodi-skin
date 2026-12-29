@@ -111,6 +111,7 @@ STRINGS = {
     'Lumen start picture': 31248, "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.": 31249,
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
+    'Album page': 31319, 'What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums.': 31320, 'Artist page': 31321, 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.': 31322, 'Songs beside the cover': 31323, 'Songs below': 31324, 'Portrait': 31325, 'Large picture': 31326,
     'Music': 31311, 'Show the Music tab': 31312, "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.": 31313,
     'Show the Surprise tab': 31920,
     'The dice tab in the top bar, which picks a movie or show for you.': 31921,
@@ -312,6 +313,9 @@ def label2(name, values, default, fmt):
 # Library view: {value of lumen_library_view: (name, what it is: a string's id)}; the first is the default. Its row opens a window with a picture of each
 VIEWS = {'wall': ('Tabs', 31269), 'columns': ('Side menu', 31271), 'details': ('Details', 31270), 'details_side': ('Details, side menu', 31272)}
 VIEWS_WINDOW = 1170
+# The same for the pages of an album and of an artist (build_records.py), which Kodi reads as they open: the skin isn't loaded again
+ALBUMS, ALBUMS_WINDOW = {'side': ('Songs beside the cover', 31327), 'below': ('Songs below', 31328)}, 1181
+ARTISTS, ARTISTS_WINDOW = {'portrait': ('Portrait', 31329), 'wide': ('Large picture', 31330)}, 1182
 
 # Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
 # (reload_sign) and only then goes on: the focus goes through buttons nobody sees, from one to the next by an alarm of no seconds. Kodi's alarm clock has a
@@ -390,6 +394,10 @@ TABS = [
   # plugin.video.lumen lumen/music.py
   (893, 'action_toggle', 'Show the Music tab', "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.",
      dict(onclick=PLUGIN % 'music&amp;do=tab', selected='Skin.HasSetting(lumen_music)')),
+  (894, 'action', 'Album page', 'What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums.',
+     dict(onclick='ActivateWindow(%d)' % ALBUMS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_album_page', list(ALBUMS), 'side', lambda v: loc(ALBUMS[v][0])))),  # chooser()
+  (895, 'action', 'Artist page', 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.',
+     dict(onclick='ActivateWindow(%d)' % ARTISTS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_artist_page', list(ARTISTS), 'portrait', lambda v: loc(ARTISTS[v][0])))),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
           also=PLUGIN % 'publish', lite=('20', 'Limited to 20 in Lite mode'))),
@@ -412,7 +420,7 @@ TABS = [
      dict(name='lumen_library_scan', values=['never', 'start', '24', '6'], default='24',
           fmt=lambda v: loc({'never': 'Never', 'start': 'When Kodi starts', '24': 'Every day', '6': 'Every 6 hours'}[v]))),
   (829, 'action', 'Library view', "How the Library tab in the top bar shows your titles, from Kodi's library and your downloads: the sections as tabs or in a menu at the side, and the titles as posters or as a list with details. OK shows a picture of each to choose from. Kodi reloads the skin to change it.",
-     dict(onclick='ActivateWindow(%d)' % VIEWS_WINDOW, label2=label2('lumen_library_view', list(VIEWS), 'wall', lambda v: loc(VIEWS[v][0])))),  # library_views()
+     dict(onclick='ActivateWindow(%d)' % VIEWS_WINDOW, label2=label2('lumen_library_view', list(VIEWS), 'wall', lambda v: loc(VIEWS[v][0])))),  # chooser()
   (887, 'toggle', 'Show overview', "The Library tab opens with an overview: what you were watching, what came last, and a tile for each section. OK on a tile opens its titles in the view you chose. Off: the tab opens with the titles.", dict(name='lumen_no_overview', invert=True)),
  ]),
  ('appearance', 'Screen', 'The picture behind each page, the clock, and what the cards do when you reach them.', [
@@ -823,22 +831,21 @@ L.append('</window>')
 xml = '\n'.join(L)
 
 
-def library_views():
-    """Custom_1170_LumenLibraryView.xml: the views of the Library tab side by side, each drawn small (setting_art.py looks), with its name and what it is. It
-    opens on the one in use; OK on another changes to it. Home reads which one when it loads (tools/build_library_tab.py), so Kodi loads the skin again,
-    and the settings come back to the row this was opened from."""
-    w_, h, gap, pad, now = 412, 232, 28, 48, 'Skin.String(lumen_library_view)'
+def chooser(title, name, views, number, art, row=None):
+    """A window with the looks of something side by side, each drawn small (setting_art.py), with its name and what it is: {value of the skin string: (name, about)}. It opens
+    on the one in use; OK on another changes to it. row: Kodi has to load the skin again for it, and the settings come back to that row, which this was opened from."""
+    w_, h, gap, pad, now = 412, 232, 28, 48, 'Skin.String(%s)' % name
     step, panel_h = w_ + gap, 640
-    panel_w = len(VIEWS) * step - gap + 2 * pad
-    pos = next(n for n, tab_ in enumerate(TABS) if any(row[0] == 829 for row in tab_[3]))
-    chosen = lambda key: '[String.IsEqual(%s,%s)%s]' % (now, key, ' | String.IsEmpty(%s)' % now if key == next(iter(VIEWS)) else '')
-    items = [E('item', E('label', loc(name)), E('label2', '$LOCALIZE[%d]' % about), E('icon', 'lumen/settings/view_%s.png' % key), E('property', key, name='key'),
+    panel_w = len(views) * step - gap + 2 * pad
+    pos = row and next(n for n, tab_ in enumerate(TABS) if any(r_[0] == row for r_ in tab_[3]))
+    chosen = lambda key: '[String.IsEqual(%s,%s)%s]' % (now, key, ' | String.IsEmpty(%s)' % now if key == next(iter(views)) else '')
+    items = [E('item', E('label', loc(shown)), E('label2', '$LOCALIZE[%d]' % about), E('icon', 'lumen/settings/view_%s%s.png' % (art, key)), E('property', key, name='key'),
                # closed at once: the loading sign is there with the next picture (reload_sign), and nothing of this when the skin goes
-               E('onclick', 'Dialog.Close(%d)' % VIEWS_WINDOW, condition=chosen(key)),
-               *[E('onclick', what, condition='!' + chosen(key)) for what in (
-                   RELOAD[0], 'Dialog.Close(%d,true)' % VIEWS_WINDOW, 'Skin.SetString(lumen_return_cat,%d)' % (LUMEN_PILLS % 100 + pos), 'Skin.SetString(lumen_return_row,829)',
-                   'Skin.SetString(lumen_library_view,%s)' % key, RELOAD[1])], id=n) for n, key in enumerate(VIEWS, 1) for name, about in (VIEWS[key],)]
-    used = 'String.IsEqual(ListItem.Property(key),%s) | String.IsEmpty(%s) + String.IsEqual(ListItem.Property(key),%s)' % (now, now, next(iter(VIEWS)))
+               E('onclick', 'Dialog.Close(%d)' % number, condition=chosen(key)),
+               *[E('onclick', what, condition='!' + chosen(key)) for what in ((
+                   RELOAD[0], 'Dialog.Close(%d,true)' % number, 'Skin.SetString(lumen_return_cat,%d)' % (LUMEN_PILLS % 100 + pos), 'Skin.SetString(lumen_return_row,%d)' % row,
+                   'Skin.SetString(%s,%s)' % (name, key), RELOAD[1]) if row else ('Skin.SetString(%s,%s)' % (name, key), 'Dialog.Close(%d)' % number))], id=n) for n, key in enumerate(views, 1) for shown, about in (views[key],)]
+    used = 'String.IsEqual(ListItem.Property(key),%s) | String.IsEmpty(%s) + String.IsEqual(ListItem.Property(key),%s)' % (now, now, next(iter(views)))
 
     def card(on):
         words = 'lumen_text' if on else 'lumen_text_dim'
@@ -846,16 +853,17 @@ def library_views():
                 _label(12, h + 30, w_ - 4, 40, 'L_Header', words, '$INFO[ListItem.Label]'),
                 control('group', *box(w_ - 162, h - 42, 160, 40), vis(used), image(0, 0, 160, 40, 'lumen/chip9.png', 'E60B0B0F', '9'), _label(0, 0, 160, 40, 'L_SrcL2', 'FFFFFFFF', '$LOCALIZE[31120]', None, 'center')),
                 control('textbox', *box(12, h + 79, w_ - 4, 210), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$INFO[ListItem.Label2]'))]
-    glide = [use_if(lite, 'L_GlideStep', at=' | '.join('Container(3).Position(%d)' % k for k in range(n, len(VIEWS))), by='%d,0' % step, time=time)
-             for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(VIEWS))]
-    lst = control('list', *box(pad - 10, 106, len(VIEWS) * step, 530), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
+    glide = [use_if(lite, 'L_GlideStep', at=' | '.join('Container(3).Position(%d)' % k for k in range(n, len(views))), by='%d,0' % step, time=time)
+             for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(views))]
+    lst = control('list', *box(pad - 10, 106, len(views) * step, 530), E('orientation', 'horizontal'), E('onup', 'noop'), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
                   E('itemlayout', *card(False), width=step, height=530), E('focusedlayout', *card(True), width=step, height=530), E('content', *items), id=3)
     ring = image(pad - 10, 106, w_ + 20, h + 20, 'lumen/ring_landscape.png', None, '30', None, *glide)
-    window = E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(VIEWS)],
+    window = E('window', E('defaultcontrol', 3, always='true'), E('include', 'L_DialogOpen'), *[E('onload', 'SetFocus(3,%d,absolute)' % n, condition=chosen(key)) for n, key in enumerate(views)],
              E('controls', E('include', 'L_Dim'), control('group', *box((1920 - panel_w) // 2, (1080 - panel_h) // 2, panel_w, panel_h), E('include', 'L_PanelIn'),
-               use('L_Panel', width=str(panel_w), height=str(panel_h)), control('group', E('include', 'L_PanelIn1'), heading(pad, 36, panel_w - 2 * pad, None, loc('Library view')), lst, ring))),
-             type='dialog', id=str(VIEWS_WINDOW))
-    window.leaves_when = 'String.IsEmpty(Window(Home).Property(%s))' % RELOADS  # its dark isn't left behind then: the sign has its own
+               use('L_Panel', width=str(panel_w), height=str(panel_h)), control('group', E('include', 'L_PanelIn1'), heading(pad, 36, panel_w - 2 * pad, None, loc(title)), lst, ring))),
+             type='dialog', id=str(number))
+    if row:
+        window.leaves_when = 'String.IsEmpty(Window(Home).Property(%s))' % RELOADS  # its dark isn't left behind then: the sign has its own
     return window
 
 
@@ -901,5 +909,9 @@ for one in LIGHTS.values():
 var.append('</includes>')
 open(os.path.join(OUT, 'SkinSettings.xml'), 'w').write(xml + '\n')
 open(os.path.join(OUT, 'Includes_LumenSettings.xml'), 'w').write('\n'.join(var) + '\n')
-write('Custom_%d_LumenLibraryView.xml' % VIEWS_WINDOW, library_views(), 'the looks of the Library tab, to choose one')
+for args, file, about in (
+        (('Library view', 'lumen_library_view', VIEWS, VIEWS_WINDOW, '', 829), 'LibraryView', 'the looks of the Library tab, to choose one'),
+        (('Album page', 'lumen_album_page', ALBUMS, ALBUMS_WINDOW, 'album_'), 'AlbumLook', "the looks of an album's page, to choose one"),
+        (('Artist page', 'lumen_artist_page', ARTISTS, ARTISTS_WINDOW, 'artist_'), 'ArtistLook', "the looks of an artist's page, to choose one")):
+    write('Custom_%d_Lumen%s.xml' % (args[3], file), chooser(*args), about)
 print('ok')

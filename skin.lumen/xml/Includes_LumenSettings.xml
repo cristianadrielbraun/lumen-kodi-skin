@@ -1228,6 +1228,20 @@
 					<selected>Skin.HasSetting(lumen_music)</selected>
 					<onclick>$VAR[L_Run]action=music&amp;do=tab)</onclick>
 				</control>
+				<control type="button" id="894">
+					<label>$LOCALIZE[31319]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>ActivateWindow(1181)</onclick>
+					<label2>$VAR[LumenSetting894]</label2>
+					<visible>Skin.HasSetting(lumen_music)</visible>
+				</control>
+				<control type="button" id="895">
+					<label>$LOCALIZE[31321]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>ActivateWindow(1182)</onclick>
+					<label2>$VAR[LumenSetting895]</label2>
+					<visible>Skin.HasSetting(lumen_music)</visible>
+				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -2216,6 +2230,14 @@
 		<value condition="Skin.HasSetting(lumen_local)">$LOCALIZE[31291]</value>
 		<value condition="!Skin.HasSetting(lumen_local)">$LOCALIZE[31292]</value>
 	</variable>
+	<variable name="LumenSetting894">
+		<value condition="[String.IsEqual(Skin.String(lumen_album_page),side) | String.IsEmpty(Skin.String(lumen_album_page))]">$LOCALIZE[31323]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_album_page),below)">$LOCALIZE[31324]</value>
+	</variable>
+	<variable name="LumenSetting895">
+		<value condition="[String.IsEqual(Skin.String(lumen_artist_page),portrait) | String.IsEmpty(Skin.String(lumen_artist_page))]">$LOCALIZE[31325]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">$LOCALIZE[31326]</value>
+	</variable>
 	<variable name="LumenSetting815">
 		<value condition="Skin.HasSetting(lumen_lite)">20</value>
 		<value condition="[String.IsEqual(Skin.String(lumen_row_size),0) | String.IsEmpty(Skin.String(lumen_row_size))]">$LOCALIZE[31934]</value>
@@ -2549,6 +2571,8 @@
 		<value condition="Control.HasFocus(886)">$LOCALIZE[31293]</value>
 		<value condition="Control.HasFocus(811)">$LOCALIZE[31929]</value>
 		<value condition="Control.HasFocus(893)">$LOCALIZE[31313]</value>
+		<value condition="Control.HasFocus(894)">$LOCALIZE[31320]</value>
+		<value condition="Control.HasFocus(895)">$LOCALIZE[31322]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>
 		<value condition="Control.HasFocus(812)">$LOCALIZE[31931]</value>

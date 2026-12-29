@@ -434,7 +434,7 @@ def copies(grouplist, *templates, first='false', comes=None):
 
 
 # --- Components --------------------------------------------------------------------------------------------------
-DIALOG_PAGES = ('1155', 'addoninformation', 'addonsettings', 'movieinformation', 'musicinformation', 'managevideoversions', 'managevideoextras', 'gamecontrollers', 'smartplaylisteditor', 'pvrchannelmanager', 'pvrgroupmanager')  # 1155: an episode's page
+DIALOG_PAGES = ('1155', '1180', 'addoninformation', 'addonsettings', 'movieinformation', 'musicinformation', 'managevideoversions', 'managevideoextras', 'gamecontrollers', 'smartplaylisteditor', 'pvrchannelmanager', 'pvrgroupmanager')  # 1155: an episode's page, 1180: an album's or artist's
 
 
 

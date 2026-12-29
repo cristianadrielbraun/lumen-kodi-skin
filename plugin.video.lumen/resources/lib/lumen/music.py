@@ -34,8 +34,9 @@ SINCE = 0, 65  # the skin's version that has the tab
 STYLES_SETTING = 'lumen_music_styles'
 FIRST = 2601  # the first row's list (tools/build_music.py)
 PROPERTY = 'lumen.rows.music'  # Home property: its index
+PLAYING = 'lumen.mus.song'  # Home property: the path of the song that plays, as a card has it. In a card Kodi takes Player.FilenameAndPath for the card's own
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows_music/'
-VERSION = 2  # bump when what a card holds changes
+VERSION = 4  # bump when what a card holds changes
 MOST = 40  # cards in a row
 LINES = 8  # songs on a track card
 PLAYED = 60  # kept of what was played
@@ -261,7 +262,9 @@ def clock(seconds):
 
 def _pictures(it, own='thumb'):
 	"""(cover, wide picture): of an album, song or artist. The wide one is its artist's."""
-	art = it.get('art') or {}
+	real = lambda url: '' if (url or '').startswith('image://Default') else url  # Kodi's own drawing for what has none
+	art = {k: real(url) for k, url in (it.get('art') or {}).items()}
+	it = dict(it, thumbnail=real(it.get('thumbnail')), fanart=real(it.get('fanart')))
 	return art.get(own) or it.get('thumbnail') or art.get('icon') or '', next((art[k] for k in ('fanart', 'albumartist.fanart', 'artist.fanart') if art.get(k)), '') or it.get('fanart') or ''
 
 
@@ -282,11 +285,17 @@ def album(it):
 		'facts': _dots(artist, year, _said((it.get('genre') or [])[:2]), many(len(songs), '1 song', '%d songs') if songs else '', long(sum(s for _, s in songs))), 'songs': songs[:LINES], 'count': len(songs)}
 
 
+def albums_of(id, properties):
+	"""An artist's albums, the newest first. Kodi also has those of others where they are on a song: only when there is nothing else."""
+	got = rpc('AudioLibrary.GetAlbums', filter={'artistid': id}, properties=properties + ['artistid'], sort={'method': 'year', 'order': 'descending'}).get('albums') or []
+	return [a for a in got if id in (a.get('artistid') or [])] or got
+
+
 def artist(it):
 	"""One without a picture has the cover of its newest album."""
 	key = 'albums', it['artistid']
 	if key not in _known:
-		got = rpc('AudioLibrary.GetAlbums', filter={'artistid': it['artistid']}, properties=['thumbnail', 'genre'], sort={'method': 'year', 'order': 'descending'}).get('albums') or []
+		got = albums_of(it['artistid'], ['thumbnail', 'genre'])
 		_known[key] = len(got), next((one['thumbnail'] for one in got if one.get('thumbnail')), ''), list(dict.fromkeys(g for one in got for g in one.get('genre') or []))[:2]
 	(many_, newest, genres), (cover, wide) = _known[key], _pictures(it)
 	cover, count = cover or newest, many(many_, '1 album', '%d albums') if many_ else ''
@@ -678,7 +687,7 @@ class Keeper:
 		while on():
 			now, every = time.time(), config.lists_every()
 			with self.lock:
-				ready = {w for w, at in self.todo.items() if at <= now and not (w == 'recent' and config.in_front(10000) and not xbmc.getCondVisibility('System.IdleTime(20)'))}
+				ready = {w for w, at in self.todo.items() if at <= now and not (w == 'recent' and (config.in_front(10000) or xbmc.getCondVisibility('Window.IsActive(1180)')) and not xbmc.getCondVisibility('System.IdleTime(20)'))}
 				for w in ready:
 					del self.todo[w]
 			some = [row for row in rows() if ready & {'all', row['key'], row['kind']} or ('library' in ready and row['kind'] not in PLAIN) or now - self.at.get(row['key'], 0) > every]
@@ -748,11 +757,12 @@ def started(player):
 	if not player.isPlayingAudio():
 		return
 	path = xbmc.getInfoLabel('Player.FilenameAndPath')
+	known = _queued.get(path) or _queued.get(xbmc.getInfoLabel('MusicPlayer.Title'))
+	xbmcgui.Window(10000).setProperty(PLAYING, known['path'] if known else path)
 	it = rpc('Player.GetItem', playerid=0, properties=['title', 'artist', 'album', 'albumid', 'duration', 'thumbnail', 'fanart', 'art']).get('item') or {}
 	if (it.get('albumid') or 0) > 0:
 		note({'what': 'album', 'id': it['albumid']})
 	else:
-		known = _queued.get(path) or _queued.get(it.get('title'))
 		if known or path.startswith('plugin://'):
 			note(known or dict(entry(dict(it, file=path, label=it.get('label') or it.get('title') or path)), by=_addon_name(path)))
 
@@ -777,6 +787,9 @@ def press(params):
 	do = params.get('do')
 	if do == 'tab':
 		return switch() and None
+	if do and do.startswith('page_'):
+		from lumen import records
+		return records.press(do)
 	if do == 'add_folder':
 		return add_folder()
 	if do == 'add_addon':
@@ -790,14 +803,17 @@ def press(params):
 			if sync():
 				reload_skin()
 		return None
-	key = (params.get('row') or '').rpartition('.')[0]
-	row = next((r for r in rows() if r['key'] == key), None)
-	if not row or not (params.get('n') or '').isdigit():
+	from lumen import records
+	key, row = (params.get('row') or '').rpartition('.')[0], None
+	if key.startswith('page.'):  # of an album's or artist's page
+		items = records.cards(params['row'])
+	else:
+		row = next((r for r in rows() if r['key'] == key), None)
+		items = _read(_file(key), {}).get('items') or [] if row else []
+	if not (params.get('n') or '').isdigit() or int(params['n']) >= len(items):
 		return None
-	items = _read(_file(key), {}).get('items') or []
-	if int(params['n']) >= len(items):
-		return None
-	return menu(items, int(params['n'])) if do == 'menu' else act(items, int(params['n']))
+	n, spot = int(params['n']), records.spot_of(row, params)
+	return menu(items, n, spot) if do == 'menu' else act(items, n, spot)
 
 
 def _where(it):
@@ -809,12 +825,43 @@ def opens(path):
 	xbmc.executebuiltin('ActivateWindow(Music,"%s",return)' % path.replace('"', '%22'))
 
 
-def act(items, n):
+def _plays(it):
+	return bool(it.get('path')) and xbmc.getCondVisibility('Player.HasAudio') and xbmcgui.Window(10000).getProperty(PLAYING) == it['path']
+
+
+def act(items, n, spot=''):
+	from lumen import records
 	it = items[n]
 	if it['what'] in ('song', 'radio'):
-		queue(items, n)
+		if records.on() and _plays(it):
+			records.to_player()
+		else:
+			queue(items, n)
 	else:
-		opens(_where(it))
+		page(it, spot)
+
+
+def page(it, spot=''):
+	"""Open an album, an artist, a folder that is an album on Lumen's page; what has none in Kodi's list."""
+	from lumen import records
+	if records.on() and it['what'] in ('album', 'artist') and it.get('id'):
+		try:
+			if records.show('%s.%d' % (it['what'], it['id']), spot):
+				return
+		except (RuntimeError, KeyError) as e:  # no longer in the library
+			log('%s %s: %s' % (it['what'], it['id'], e), xbmc.LOGWARNING)
+	elif records.on() and it['what'] == 'folder':
+		found, key = None, records.folder_key(it)
+		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
+		try:
+			found = records.make(key)
+		except RuntimeError as e:
+			log('%s: %s' % (it['path'], e), xbmc.LOGWARNING)
+		finally:
+			xbmc.executebuiltin('Dialog.Close(busydialognocancel)', True)
+		if found and records.show(key, spot, found):
+			return
+	opens(_where(it))
 
 
 def _item(it):
@@ -846,7 +893,7 @@ def queue(items, n):
 	if all(i.get('id') for i in some):
 		rpc('Playlist.Clear', playlistid=0)
 		rpc('Playlist.Add', playlistid=0, item=[{'songid': i['id']} for i in some])
-		rpc('Player.Open', item={'playlistid': 0, 'position': first})
+		rpc('Player.Open', item={'playlistid': 0, 'position': first}, options={'shuffled': False})
 		return
 	_queued.clear()
 	_queued.update({i['path']: i for i in some if not i.get('id')})
@@ -856,6 +903,26 @@ def queue(items, n):
 	for i in some:
 		playlist.add(i['path'], _listitem(i))
 	xbmc.Player().play(playlist, startpos=first)
+
+
+def play_all(songs, mixed=False):
+	songs = list(songs)
+	if mixed:
+		random.shuffle(songs)
+	queue(songs, 0)
+
+
+def play_next(it):
+	"""Right after what plays now."""
+	at = xbmc.PlayList(xbmc.PLAYLIST_MUSIC).getposition()
+	if not xbmc.getCondVisibility('Player.HasAudio') or at < 0:
+		return play(it)
+	if it.get('id'):
+		rpc('Playlist.Insert', playlistid=0, position=at + 1, item=_item(it))
+	else:
+		_queued.update({it['path']: it, it['title']: it})
+		xbmc.PlayList(xbmc.PLAYLIST_MUSIC).add(it['path'], _listitem(it), at + 1)
+	xbmcgui.Dialog().notification('Lumen', t('It plays next'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 
 
 def play(it, shuffled=False):
@@ -876,23 +943,28 @@ def enqueue(it):
 	xbmcgui.Dialog().notification('Lumen', t('Added to the queue'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 
 
-def menu(items, n):
+def menu(items, n, spot=''):
+	from lumen import records
 	it, what = items[n], items[n]['what']
 	some = []
 	if what in ('song', 'radio'):
 		some.append((t('Play'), lambda: queue(items, n)))
 	else:
-		some += [(t('Open'), lambda: opens(_where(it))), (t('Play'), lambda: play(it)), (t('Shuffle'), lambda: play(it, True))]
+		some += [(t('Open'), lambda: page(it, spot)), (t('Play'), lambda: play(it)), (t('Shuffle'), lambda: play(it, True))]
 	if what == 'song' and len(items) > 1:
 		some.append((t('Play only this one'), lambda: play(it)))
+	if what == 'song' and xbmc.getCondVisibility('Player.HasAudio'):
+		some.append((t('Play next'), lambda: play_next(it)))
 	if what != 'radio':
 		some.append((t('Add to the queue'), lambda: enqueue(it)))
-	if what == 'song' and (it.get('album') or 0) > 0:
-		some.append((t('Open its album'), lambda: opens('musicdb://albums/%d/' % it['album'])))
-	if what == 'album':
-		who = (rpc('AudioLibrary.GetAlbumDetails', albumid=it['id'], properties=['artistid']).get('albumdetails') or {}).get('artistid') or []
-		if who:
-			some.append((t('Open its artist'), lambda: opens('musicdb://artists/%d/' % who[0])))
+	here = records.seen()  # the page that is there: it isn't offered
+	if what == 'song' and (it.get('album') or 0) > 0 and here != 'album.%d' % it['album']:
+		some.append((t('Open its album'), lambda: page({'what': 'album', 'id': it['album']})))
+	if what in ('album', 'song') and it.get('id'):
+		who = (rpc('AudioLibrary.GetAlbumDetails', albumid=it['id'], properties=['artistid']).get('albumdetails') if what == 'album' else
+			rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails')) or {}
+		if who.get('artistid') and here != 'artist.%d' % who['artistid'][0]:
+			some.append((t('Open its artist'), lambda: page({'what': 'artist', 'id': who['artistid'][0]})))
 	chosen = xbmcgui.Dialog().contextmenu([name for name, _ in some])
 	if chosen >= 0:
 		some[chosen][1]()

@@ -2467,3 +2467,88 @@ msgstr "Mostrar la pestaña Música"
 msgctxt "#31313"
 msgid "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it."
 msgstr "La página de la barra superior con tu música: la biblioteca de música de Kodi, y filas de complementos de música y de radio. Aparece sola cuando Kodi tiene música. Mientras suena algo, lo dice junto a las pestañas. Kodi recarga el skin para cambiarla."
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31314"
+msgid "Shuffle"
+msgstr "Aleatorio"
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31315"
+msgid "Go to artist"
+msgstr "Ir al artista"
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31316"
+msgid "About"
+msgstr "Acerca de"
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31317"
+msgid "Albums"
+msgstr "Álbumes"
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31318"
+msgid "More by"
+msgstr "Más de"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31319"
+msgid "Album page"
+msgstr "Página de álbum"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31320"
+msgid "What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums."
+msgstr "Cómo se ve la página de un álbum. OK muestra una imagen de cada opción para elegir. Vale para todos los álbumes."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31321"
+msgid "Artist page"
+msgstr "Página de artista"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31322"
+msgid "What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists."
+msgstr "Cómo se ve la página de un artista. OK muestra una imagen de cada opción para elegir. Vale para todos los artistas."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31323"
+msgid "Songs beside the cover"
+msgstr "Canciones al lado"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31324"
+msgid "Songs below"
+msgstr "Canciones debajo"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31325"
+msgid "Portrait"
+msgstr "Retrato"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31326"
+msgid "Large picture"
+msgstr "Imagen grande"
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31327"
+msgid "A large cover with the buttons under it, and the songs in one long list."
+msgstr "Una portada grande con los botones debajo, y las canciones en una lista larga."
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31328"
+msgid "The name and the text about the album first, the songs under them in three columns, then more albums by the artist."
+msgstr "Primero el nombre y el texto sobre el álbum, debajo las canciones en tres columnas, y luego más álbumes del artista."
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31329"
+msgid "A round picture beside the name and the biography, with the albums and songs below."
+msgstr "Una imagen redonda junto al nombre y la biografía, con los álbumes y las canciones debajo."
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31330"
+msgid "The picture of the artist across the page. An artist without a wide one has the other page."
+msgstr "La imagen del artista a lo ancho de la página. Un artista que no tiene una ancha usa la otra página."

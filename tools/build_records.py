@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Generates skin.lumen/xml/Custom_1180_LumenRecords.xml, the pages of an album and of an artist, and Includes_LumenRecords.xml, what they are made of.
+
+Run: python3 tools/build_records.py, after build_music.py, whose cards they use, and before build_all_lights.py (their buttons).
+
+Both pages are one window, a dialog over whatever is open: that stays as it is, so Back is there at once (Includes_Lumen.xml L_Covered). It has two sides, a and b.
+Each holds a page, of an album or an artist, and lumen.mus.at says which side is seen: from one page to the next the other side is filled and then seen
+(plugin.video.lumen lumen/records.py), and going out there is none. So all ways between pages are one movement: the texts fade over, and the cover goes from
+its card to its place on the page, or back. The card's place is lumen.mus.spot (spots()), lumen.mus.way which way it goes.
+
+As the window opens neither side is seen: button 2691 gets the focus then, and brings the first (lumen.mus.first). Kodi does what is true as a window loads without
+moving anything. Back is a button too, 2692: a row's onback can only move the focus.
+
+Each page has two looks, which are chosen in Lumen settings > Home (build_settings.py): lumen_album_page: below, songs under the title; else beside the cover.
+lumen_artist_page: wide, the artist's large picture; else a round one, as also for artists that have no large one.
+
+A side's controls, from 2700 and from 2800: 01, 02 the buttons beside a cover (11 Play, 12 Shuffle; 13 artist, 14 about), 03 the same in one line (15 to 18), 04 an artist's (21 Play, 22 Shuffle,
+23 biography), 30 an album's songs, 40 an artist's albums, 50 the songs played most, 60 more by an album's artist."""
+import os
+import sys
+import xml.dom.minidom
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import build_home as home  # noqa: E402
+import build_music as music  # noqa: E402
+import build_row_styles as styles  # noqa: E402
+from build_dialogs import pill_button  # noqa: E402
+from build_row_styles import KEEPS_ON, LITE, P, anim, box, group, image, use, vis, words  # noqa: E402
+
+XML = os.path.join(home.ROOT, 'skin.lumen', 'xml')
+WINDOW, GROUP, STARTS, BACK = 1180, 2690, 2691, 2692
+SIDES = {'a': 2700, 'b': 2800}
+BELOW, WIDE = 'String.IsEqual(Skin.String(lumen_album_page),below)', 'String.IsEqual(Skin.String(lumen_artist_page),wide)'
+TIME, FADE, LEAVES = 320, 260, 200  # the cover's way, a page coming, a page going
+SMOOTH = ' tween="cubic" easing="out"'
+prop = lambda name: 'Window(Home).Property(lumen.mus.%s)' % name
+is_ = lambda name, value: 'String.IsEqual(%s,%s)' % (prop(name), value)
+some = lambda name: '!String.IsEmpty(%s)' % prop(name)
+SOFT, DIM = 'CCFFFFFF', 'B3FFFFFF'
+
+# where a page has its cover: x, y, how large, its mask. The songs beside it: x, y, w, a row's height, how many
+PLACES = {'side': (40, 90, 480, 'mask_record.png'), 'below': (40, 86, 320, 'mask_sleeve.png'), 'round': (40, 86, 320, 'mask_round.png')}
+SONGS = 700, 78, 1180, 82, 11
+LINE = 84, 5  # below: a line's height, how many in a column
+TEXT = 400  # beside the smaller cover
+ALBUMS_TOP, WIDE_BY = 596, 54  # the first row's covers on an artist's page, and how much lower with the large picture
+MORE_TOP, MORE_UP = 1080, 560  # the last row of the album page with songs below, and how far the page goes up for it
+SONGS_UP = 446  # and an artist's for the songs
+
+
+def not_lite(*parts):
+	return '<include content="L_NotLite" condition="!%s">%s</include>' % (LITE, ''.join(parts))
+
+
+def only(condition, *parts):
+	"""Read by Kodi only with that setting: it reads the window again as it opens after a change."""
+	return '<include content="L_NotLite" condition="%s">%s</include>' % (condition, ''.join(parts))
+
+
+# in what can have the focus, which has to know by itself that its page went (Kodi would give it the focus inside a hidden group): it stays to be seen as the page fades
+STAYS = not_lite(anim('Hidden', 'fade', 100, 100, LEAVES))
+
+
+# --- the cover's way ------------------------------------------------------------------------------------------------------
+
+
+def spots():
+	"""{style of a row of Home, or 'page': {spot: (x, y, how large the cover is there)}}."""
+	top = music.TOP + 20
+	row = lambda style, x, pitch, side, count, y=top: {'%s%d' % (style, n): (x + pitch * n, y, side) for n in range(count)}
+	zoomed = lambda some, by, up: {k: (x - s * (by - 1) / 2, y - (up - 20) * (by - 1), s * by) for k, (x, y, s) in some.items()}  # up: the zoom's centre in its card
+	return {
+		'cover': zoomed(row('cover', 40, 298, 270, 6), 1.05, 90), 'round': zoomed(row('round', 40, 296, 260, 6), 1.05, 90), 'vinyl': row('vinyl', 40, 358, 330, 5), 'shelf': row('shelf', 40, 70, 330, 23),
+		'stage': row('stage', 96, 1588, 300, 1, music.TOP - music.LIFT + 304), 'tracks': row('tracks', 40, 768, 330, 2, top - music.LIFT), 'rank': zoomed(row('rank', 210, 460, 270, 4), 1.05, 90),
+		'twin': {'twin%d_%d' % (c, r): (40 + 195 * c, top + music.PANELS['twin'] * r, 175) for c in range(9) for r in range(2)},
+		'page': {**zoomed(row('albums', 40, 298, 270, 6, ALBUMS_TOP), 1.05, 90), **zoomed(row('lower', 40, 298, 270, 6, ALBUMS_TOP + WIDE_BY), 1.05, 90), **zoomed(row('more', 40, 298, 270, 6, MORE_TOP - MORE_UP), 1.05, 90)}}
+
+
+def flights():
+	"""L_RecSlides_<place>_<from> and L_RecSizes_...: of a cover in its place, which comes from a card's, and goes back to it."""
+	out = []
+	for place, (x, y, side, _) in PLACES.items():
+		for style, there in spots().items():
+			slides, sizes = [], []
+			for spot, (sx, sy, small) in there.items():
+				at = is_('spot', spot)
+				for when, there_first in (('$EXP[L_RecIn_$PARAM[side]]', True), ('$EXP[L_RecOut_$PARAM[side]]', False)):
+					ends = lambda a, b: (a, b) if there_first else (b, a)
+					when = '%s + %s' % (when, at)
+					slides.append(anim('Conditional', 'slide', *ends('%d,%d' % (round(sx - x), round(sy - y)), '0,0'), TIME, when, SMOOTH))
+					sizes.append(anim('Conditional', 'zoom', *ends('%.2f' % (100 * small / side), '100'), TIME, when, SMOOTH + ' center="%d,%d"' % (x, y)))
+			for name, moves in (('Slides', slides), ('Sizes', sizes)):
+				out.append('<include name="L_Rec%s_%s_%s"><definition>%s</definition></include>' % (name, place, style, ''.join(moves)))
+		for name in ('Slides', 'Sizes'):
+			out.append('<include name="L_Rec%s_%s"><definition>%s</definition></include>' % (name, place, ''.join(use('L_Rec%s_%s_%s' % (name, place, style), None if style == 'page' else music.used(style), side='$PARAM[side]') for style in spots())))
+	return ''.join(out)
+
+
+def expressions(side):
+	at = is_('at', side)
+	return ('<expression name="L_RecIn_%s">%s + %s</expression>' % (side, at, is_('way', 'in')) + '<expression name="L_RecOut_%s">!%s + %s</expression>' % (side, at, is_('way', 'back')))
+
+
+def cover_at(side, place, when):
+	"""A side's cover, over both pages. The way of one that comes begins at its card, so it is there at once; one that has no way fades with its page."""
+	x, y, w, mask = PLACES[place]
+	at, own = is_('at', side), lambda name: prop('%s.%s' % (side, name))
+	icon = w * 5 // 9
+	art = (image(x, y, w, w, 'lumen/white.png', 'FF26262B', mask=mask) + image(x + (w - icon) // 2, y + (w - icon) // 2, icon, icon, '$INFO[%s]' % own('icon')) +
+		'<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(x, y, w, w), mask, own('cover')))
+	flies = '[%s + %s]' % (some('spot'), '[%s]' % ' | '.join('$EXP[L_Rec%s_%s]' % (way, side) for way in ('In', 'Out')))
+	fades = (anim('Conditional', 'fade', 0, 100, FADE, '%s + !%s' % (at, flies)) + anim('Conditional', 'fade', 100, 0, LEAVES, '!%s + !%s' % (at, flies)))
+	return group(vis(at), not_lite(anim('Hidden', 'fade', 100, 100, TIME)), group(vis(when), not_lite(roll(side)), rolls_at_once(side), group(not_lite(fades), group(not_lite(use('L_RecSlides_' + place, side=side)), group(not_lite(use('L_RecSizes_' + place, side=side)), art)))))
+
+
+# --- the songs ------------------------------------------------------------------------------------------------------------
+
+PLAYS = 'Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))'  # lumen/music.py started()
+WARM = 'FFF0B9A0'
+
+
+def bars(x, y, colour):
+	"""In place of the number of the song that plays: three bars, which move while it does."""
+	bar = lambda k, tall, time: group('<animation effect="zoom" start="100,35" end="100,100" center="%d,%d" time="%d" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !%s">Conditional</animation>' % (x, y + 24, time, LITE),
+		image(x + 10 * k, y + 24 - tall, 6, tall, 'lumen/white.png', colour))
+	return ''.join(bar(k, tall, time) for k, (tall, time) in enumerate(((18, 420), (24, 560), (14, 350))))
+
+
+def song(w, h, ink, soft, playing, more=''):
+	"""A song's line: its number, its name (over whose it is, when that isn't the album's artist), how long it takes."""
+	name = lambda y, tall, of, font, colour: words(108, y, w - 230, tall, font, '$INFO[%s]' % (P % of), colour)
+	mid = 8 + h // 2
+	return group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(bars(46, mid - 13, playing), when=PLAYS),
+		name(mid - 20, 40, 'one', 'L_SrcL1', ink), name(mid - 32, 36, 'two', 'L_SrcL1', ink), name(mid + 1, 30, 'under', 'L_Small', soft), words(w - 110, mid - 20, 104, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'))
+
+
+def songs_row(w, h):
+	shown = lambda fade: use(fade, '!' + LITE, id='$PARAM[id]')
+	on = 'Control.HasFocus($PARAM[id])'
+	line = lambda more='': song(w, h, 'E6FFFFFF', '80FFFFFF', WARM, more)
+	return line(), group(use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id='$PARAM[id]'), group(line(), when='!' + on), group(line(shown('L_MusicGoes')), song(w, h, music.DARK, 'B3141418', music.DARK, shown('L_MusicLights')), when=on))
+
+
+def light(w, h, steps, id='$PARAM[id]'):
+	return group('<visible>Control.HasFocus(%s) + $PARAM[cards]</visible>' % id, '<animation effect="fade" start="0" end="100" time="120" reversible="false" condition="!%s">Visible</animation>' % LITE,
+		group(*steps, '<control type="image">%s<texture border="14" colordiffuse="FFFFFFFF">lumen/card14.png</texture>%s</control>' % (box(20, 8, w, h), use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id=id))))
+
+
+def lists():
+	"""L_RecSongs: beside the cover, L_RecLines: below it, in columns. L_RecAlbums, L_RecPlayed: build_music.py's rows of covers and of songs."""
+	x, y, w, pitch, count = SONGS
+	keys = '<onback>%d</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><onleft>$PARAM[left]</onleft><onfocus>$PARAM[focus]</onfocus><include content="L_MusicClick">%s</include>' % (BACK, home.param('id', '$PARAM[id]'))
+	shown = '<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>' + STAYS
+	content = '<content target="music" sortby="playlist">$PARAM[path]</content>'
+	down = lambda time: ''.join(styles.there_and_back(' | '.join('Container($PARAM[id]).Position(%d)' % n for n in range(k, count)), '0,%d' % pitch, time) for k in range(1, count))
+	(one, selected), keeps = music.remembers(*songs_row(w, pitch - 6))  # both lists' rows ask the same
+	keys += keeps
+	steps = [use('L_RecSteps', cond, id='$PARAM[id]') for cond in ('!' + LITE,)] + [use('L_RecStepsLite', LITE, id='$PARAM[id]')]
+	out = ['<include name="L_RecSteps"><definition>%s</definition></include>' % down(180), '<include name="L_RecStepsLite"><definition>%s</definition></include>' % down(1),
+		'<include name="L_RecSongs"><definition><control type="group">%s%s<control type="list" id="$PARAM[id]">%s%s<orientation>vertical</orientation>%s%s<preloaditems>2</preloaditems><itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>%s</control></control></definition></include>' % (
+			'<left>%d</left><top>%d</top>' % (x - 20, y), light(w, pitch - 6, steps), shown, box(0, 0, w + 40, pitch * count), keys, use('L_Scroll', time=180), w + 40, pitch, one, w + 40, pitch, selected, content)]
+	tall, many = LINE
+	across = lambda time: music.places('($PARAM[id])', 3, many, 614, tall, time)
+	(one, selected), _ = music.remembers(*songs_row(590, tall - 8))
+	out += ['<include name="L_RecAcross"><definition>%s</definition></include>' % across(180), '<include name="L_RecAcrossLite"><definition>%s</definition></include>' % across(1),
+		'<include name="L_RecLines"><definition><control type="group"><left>20</left><top>$PARAM[top]</top>%s<control type="panel" id="$PARAM[id]">%s%s<orientation>horizontal</orientation>%s%s<preloaditems>1</preloaditems><itemlayout width="614" height="%d">%s</itemlayout><focusedlayout width="614" height="%d">%s</focusedlayout>%s</control></control></definition></include>' % (
+			light(590, tall - 8, [use('L_RecAcross', '!' + LITE, id='$PARAM[id]'), use('L_RecAcrossLite', LITE, id='$PARAM[id]')]), shown, box(0, 0, 1900, tall * many), keys, use('L_Scroll', time=300), tall, one, tall, selected, content)]
+	for name, style in (('L_RecAlbums', 'cover'), ('L_RecPlayed', 'songs')):
+		text = music.cards_of(style).replace('L_Music_' + style, name, 1).replace('![$PARAM[far]] + $PARAM[cards]', '$PARAM[cards]')
+		assert '<ondown>' in text and '$PARAM[far]' not in text
+		out.append(text.replace('<ondown>', STAYS + '<onfocus>$PARAM[focus]</onfocus><ondown>'))
+	return ''.join(out)
+
+
+# --- a page ---------------------------------------------------------------------------------------------------------------
+
+
+def roll(side):
+	"""The page goes up for its last row."""
+	step = lambda when, by: styles.there_and_back(when, '0,-%d' % by, 260)
+	return step('%s + %s' % (some(side + '.low'), is_(side + '.kind', 'album')), MORE_UP) + step('%s + %s' % (some(side + '.low'), is_(side + '.kind', 'artist')), SONGS_UP)
+
+
+def rolls_at_once(side):
+	return '<include content="L_NotLite" condition="%s">%s</include>' % (LITE, roll(side).replace('time="260"', 'time="1"'))
+
+
+def button(id, text, does, when, *more):
+	"""does: what the add-on is asked for, or other actions."""
+	from xml.sax.saxutils import escape
+	do = lambda d: '<onclick>%s</onclick>' % (d if isinstance(d, str) and '(' in d else '$VAR[L_Run]action=music&amp;do=%s)' % d)
+	made = '\n'.join(pill_button(id, text, when).lines())
+	return made.replace('</control>', ''.join(map(do, does)) + ''.join(more) + STAYS + '</control>')
+
+
+def line(id, x, y, w, up, down, right, focus, *buttons):
+	return ('<control type="grouplist" id="%d">%s<orientation>horizontal</orientation><itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords><onup>%s</onup><ondown>%s</ondown><onright>%s</onright><onback>%d</onback>%s</control>' % (
+		id, box(x, y, w, 64), up, down, right, BACK, ''.join(b.replace('</control>', '<onfocus>%s</onfocus></control>' % focus) for b in buttons)))
+
+
+def page(side):
+	n, own = SIDES[side], lambda name: prop('%s.%s' % (side, name))
+	at = is_('at', side)
+	has = lambda name: '!String.IsEmpty(%s)' % own(name)
+	album, artist = ('%s + %s' % (at, is_(side + '.kind', kind)) for kind in ('album', 'artist'))
+	wide = '[%s]' % has('wide')
+	low = 'SetProperty(lumen.mus.%s.low,1,home)' % side
+	high = 'ClearProperty(lumen.mus.%s.low,home)' % side
+	reads = lambda title, text: ('SetProperty(lumen.text.title,$ESCINFO[%s],home)' % own(title), 'SetProperty(lumen.text,$ESCINFO[%s],home)' % own(text), 'ActivateWindow(1102)')
+	mine = lambda id: 'String.IsEqual(Container(%d).ListItemAbsolute(0).Property(owner),%s)' % (id, own('key'))  # its cards are this page's, no longer those of the page before
+	# a list that is hidden isn't filled: until its cards are this page's it is there, and nothing of it is seen
+	filled = lambda id, *parts, y=None: group('<animation effect="fade" start="100" end="0" time="0" condition="!%s">Conditional</animation>' % mine(id), *parts, y=y)
+	shows = lambda kind, name: '%s + %s' % (kind, has(name))
+	buttons = lambda first, when: [button(first, '$LOCALIZE[208]', ('page_play',), when), button(first + 1, '$LOCALIZE[31314]', ('page_shuffle',), when),
+		button(first + 2, '$LOCALIZE[31315]', ('page_artist',), when + ' + ' + has('artist')), button(first + 3, '$LOCALIZE[31316]', reads('title', 'about'), when + ' + ' + has('about'))]
+	text = lambda *a, when=None: words(*a, when=when)
+	title = lambda x, y, w: text(x, y, w, 100, 'L_Title', '$INFO[%s]' % own('head')) + words(x, y, 1100, 108, 'L_PageTitle', '$INFO[%s]' % own('heads'), lines=True)
+	plot = lambda x, y, w, h, of: words(x, y, w, h, 'L_Plot', '$INFO[%s]' % own(of), DIM, aligny='top')
+	common = dict(down='noop', left='noop', up='noop')
+
+	songs = n + 30
+	beside = group(
+		words(40, 590, 620, 56, 'L_PageTitle', '$INFO[%s]' % own('short')), words(40, 584, 620, 76, 'L_Header', '$INFO[%s]' % own('long'), lines=True),
+		words(40, 658, 620, 40, 'L_Menu', '$INFO[%s]' % own('who'), 'E6FFFFFF'), words(40, 704, 640, 40, 'L_Meta', '$INFO[%s]' % own('facts'), DIM),
+		line(n + 1, 40, 776, 640, 'noop', n + 2, songs, high, *buttons(n + 11, album)[:2]), line(n + 2, 40, 858, 640, n + 1, 'noop', songs, high, *buttons(n + 11, album)[2:]),
+		filled(songs, use('L_RecSongs', id=songs, cards=shows(album, 'songs'), path='$INFO[%s]' % own('songs'), focus=high, **dict(common, left=n + 1))))
+	more = n + 60
+	below = group(
+		title(TEXT, 78, 1480), words(TEXT, 192, 1480, 36, 'L_Meta', '$INFO[%s,,  •  ]$INFO[%s]' % (own('who'), own('facts')), SOFT), plot(TEXT, 246, 1100, 146, 'plot'),
+		line(n + 3, TEXT, 414, 1480, 'noop', songs, 'noop', high, *buttons(n + 15, album)),
+		filled(songs, use('L_RecLines', id=songs, top=532, cards=shows(album, 'songs'), path='$INFO[%s]' % own('songs'), focus=high, **dict(common, up=n + 3, down=more))),
+		group(words(40, MORE_TOP - 60, 1200, 40, 'L_Header', '$LOCALIZE[31318] $INFO[%s]' % own('who'), 'E6FFFFFF', when=mine(more)),
+			filled(more, use('L_RecAlbums', id=more, cards=shows(album, 'more'), path='$INFO[%s]' % own('more'), focus=low, up=songs, down='noop', back=BACK), y=MORE_TOP - 60),
+			ring(more, MORE_TOP - 20)))
+	albums, played = n + 40, n + 50
+	lower = '<animation effect="slide" start="0,0" end="0,%d" time="1" condition="%s">Conditional</animation>'
+	both = '%s + %s' % (WIDE, some(side + '.wide'))
+	rows = group(
+		lower % (WIDE_BY, both),
+		words(40, ALBUMS_TOP - 56, 1200, 40, 'L_Header', '$LOCALIZE[31317]', 'E6FFFFFF', when=mine(albums)),
+		filled(albums, use('L_RecAlbums', id=albums, cards=shows(artist, 'albums'), path='$INFO[%s]' % own('albums'), focus=high, up=n + 4, down=played, back=BACK), y=ALBUMS_TOP - 60),
+		ring(albums, ALBUMS_TOP - 20),
+		words(40, ALBUMS_TOP + 384, 1200, 40, 'L_Header', '$INFO[%s]' % own('played_title'), 'E6FFFFFF', when=mine(played)),
+		filled(played, use('L_RecPlayed', id=played, cards=shows(artist, 'played'), path='$INFO[%s]' % own('played'), focus=low, up=albums, down='noop', back=BACK), y=ALBUMS_TOP + 384))
+	theirs = [button(n + 21, '$LOCALIZE[208]', ('page_play',), artist), button(n + 22, '$LOCALIZE[31314]', ('page_shuffle',), artist), button(n + 23, '$LOCALIZE[31889]', reads('title', 'about'), artist + ' + ' + has('about'))]
+	person = group(
+		group(title(TEXT, 78, 1480), words(TEXT, 192, 1480, 36, 'L_Meta', '$INFO[%s]' % own('facts'), SOFT), plot(TEXT, 246, 1100, 146, 'plot'), when='![%s]' % both),
+		only(WIDE, group(title(40, 206, 1100), words(40, 318, 1100, 36, 'L_Meta', '$INFO[%s]' % own('facts'), SOFT), plot(40, 364, 900, 112, 'plot3'), when=wide)),
+		group('<animation effect="slide" start="0,0" end="%d,%d" time="1" condition="%s">Conditional</animation>' % (40 - TEXT, 86, both), line(n + 4, TEXT, 414, 1480, 'noop', albums, 'noop', high, *theirs)),
+		rows)
+	body = group(vis(is_(side + '.kind', 'album')), only('![%s]' % BELOW, beside), only(BELOW, below)) + group(vis(is_(side + '.kind', 'artist')), person)
+	return group(vis(at), not_lite(anim('Hidden', 'fade', 100, 0, LEAVES), anim('Visible', 'fade', 0, 100, FADE)), group(not_lite(roll(side)), rolls_at_once(side), body))
+
+
+def ring(id, top):
+	"""Over a row of covers."""
+	return use('L_GlideRing', set=id, next='Container(%d).OnNext' % id, prev='Container(%d).OnPrevious' % id, left=20, top=top, shown='Control.HasFocus(%d)' % id, pitch=298, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90', mid=music.MIDDLE['cover'])
+
+
+def behind(side):
+	"""The cover, softened; the artist's large picture, when that is the look of their page."""
+	own = lambda name: prop('%s.%s' % (side, name))
+	large = '%s + %s + %s' % (WIDE, is_(side + '.kind', 'artist'), some(side + '.wide'))
+	return group(vis(is_('at', side)), not_lite(anim('Hidden', 'fade', 100, 0, 300), anim('Visible', 'fade', 0, 100, 300)),
+		group(not_lite('<control type="image">%s<aspectratio>scale</aspectratio><fadetime>300</fadetime><texture background="true" colordiffuse="6EFFFFFF">$INFO[%s]</texture></control>' % (box(0, 0, 1920, 1080), own('back'))), when='![%s]' % large),
+		only(WIDE, group(use('L_InfoBackdrop', art='$INFO[%s]' % own('wide')), when=large)))
+
+
+def window():
+	invisible = lambda id, *does, when=None: '<control type="button" id="%d">%s<label /><texturefocus /><texturenofocus />%s%s</control>' % (id, box(0, 0, 1, 1), vis(when), ''.join(does))
+	none = 'String.IsEmpty(%s)' % prop('at')
+	starts = invisible(STARTS, '<onfocus condition="%s">SetProperty(lumen.mus.at,$INFO[%s],home)</onfocus>' % (none, prop('first')), when=none)
+	deep = some('deep')
+	back = invisible(BACK, *('<onfocus condition="%s">%s</onfocus>' % ('!' + deep, do) for do in (
+		'SetProperty(lumen.mus.way,back,home)', 'SetProperty(lumen.mus.spot,$INFO[%s],home)' % prop('home'), 'ClearProperty(lumen.mus.at,home)', 'Dialog.Close(%d)' % WINDOW)),
+		'<onfocus condition="%s">$VAR[L_Run]action=music&amp;do=page_back)</onfocus>' % deep)
+	covers = lambda side: ''.join((
+		only('![%s]' % BELOW, cover_at(side, 'side', is_(side + '.kind', 'album'))), only(BELOW, cover_at(side, 'below', is_(side + '.kind', 'album'))),
+		cover_at(side, 'round', '%s + ![%s + %s]' % (is_(side + '.kind', 'artist'), WIDE, some(side + '.wide')))))
+	base = group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, 240), anim('Visible', 'fade', 0, 100, 240)), '<include>L_ShadedPage</include>', *map(behind, SIDES))
+	return ('<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol><onload>ClearProperty(lumen.press,home)</onload><onunload>ClearProperty(lumen.mus.at,home)</onunload>' % (WINDOW, GROUP) +
+		'<animation effect="fade" start="100" end="100" time="%d" condition="!%s">WindowClose</animation><controls>' % (TIME, LITE) + base +
+		'<control type="group" id="%d">%s%s</control>' % (GROUP, starts, ''.join(map(page, SIDES))) + ''.join(map(covers, SIDES)) + back + '</controls></window>')
+
+
+def pretty(text):
+	"""Lines of their own, as build_all_lights.py reads them."""
+	lines = xml.dom.minidom.parseString(text.encode('utf-8')).toprettyxml(indent='\t').split('\n')[1:]
+	return '\n'.join(line for line in lines if line.strip())
+
+
+def write(name, about, text):
+	with open(os.path.join(XML, name), 'w', encoding='utf-8') as f:
+		f.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generated by tools/build_records.py: %s -->\n%s\n' % (about, pretty(text)))
+
+
+if __name__ == '__main__':
+	write('Includes_LumenRecords.xml', 'what the pages of an album and an artist are made of', '<includes>%s%s%s</includes>' % (''.join(map(expressions, SIDES)), lists(), flights()))
+	write('Custom_%d_LumenRecords.xml' % WINDOW, 'the pages of an album and of an artist', window())
+	print('ok')

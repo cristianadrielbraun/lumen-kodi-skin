@@ -2494,3 +2494,88 @@ msgstr ""
 msgctxt "#31313"
 msgid "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it."
 msgstr ""
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31314"
+msgid "Shuffle"
+msgstr ""
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31315"
+msgid "Go to artist"
+msgstr ""
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31316"
+msgid "About"
+msgstr ""
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31317"
+msgid "Albums"
+msgstr ""
+
+#: /xml/Custom_1180_LumenRecords.xml
+msgctxt "#31318"
+msgid "More by"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31319"
+msgid "Album page"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31320"
+msgid "What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31321"
+msgid "Artist page"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31322"
+msgid "What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31323"
+msgid "Songs beside the cover"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31324"
+msgid "Songs below"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31325"
+msgid "Portrait"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31326"
+msgid "Large picture"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31327"
+msgid "A large cover with the buttons under it, and the songs in one long list."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31328"
+msgid "The name and the text about the album first, the songs under them in three columns, then more albums by the artist."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31329"
+msgid "A round picture beside the name and the biography, with the albums and songs below."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31330"
+msgid "The picture of the artist across the page. An artist without a wide one has the other page."
+msgstr ""

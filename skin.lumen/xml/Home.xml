@@ -17,6 +17,7 @@
 	<onload condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),0)">SetProperty(lumen.lite,0,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">ClearProperty(lumen.nav,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>

@@ -254,7 +254,7 @@ PAINTS = (('#33475C', '#C98F6B', '#1D2A38'), ('#5B3A44', '#D9B38C', '#2E1D25'), 
 
 
 def looks(corner, w, h):
-	"""{name: picture}: the four views of Home's Library tab, for the page that chooses one (build_settings.py library_views), drawn over the real ones
+	"""{name: picture}: the four views of Home's Library tab, for the page that chooses one (build_settings.py chooser), drawn over the real ones
 	(1920 x 1080, build_library_tab.py). Words are bars, as they would be too small to read, in any language. corner: a radius as the user's Corners have it."""
 	def poster(n, x, y, light=False):
 		sky, thing, ground = PAINTS[n % len(PAINTS)]
@@ -292,6 +292,41 @@ def looks(corner, w, h):
 	fades_ = ('<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#26384C"/><stop offset="1" stop-color="#6E5A5C"/></linearGradient></defs>')
 	return {k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (
 		w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), (d + top).replace(BG, '#141418'))) for k, d in drawn.items()}
+
+
+def record_looks(corner, w, h):
+	"""{name: picture}: the looks of an album's and an artist's page (build_records.py), for the windows that choose one, over the real ones."""
+	drawn = []
+
+	def cut(x, y, w_, h_, rad, inside):
+		drawn.append(0)
+		return '<clipPath id="m%d">%s</clipPath><g clip-path="url(#m%d)">%s</g>' % (len(drawn), r(x, y, w_, h_, rad, '#fff'), len(drawn), inside)
+	bar = lambda x, y, w_, h_=20, f='#8A8A92': r(x, y, w_, h_, h_ / 2, f)
+
+	def cover(n, x, y, side, rad=14):
+		sky, thing, ground = PAINTS[n % len(PAINTS)]
+		return cut(x, y, side, side, corner(rad), r(x, y, side, side, 0, sky) + c(x + side * .62, y + side * .36, side * .2, thing) + p('M%d %dl%d-%d %d %dv%dh-%dz' % (x, y + side * .72, side * .4, side * .24, side * .6, side * .3, side, side), ground))
+	def person(x, y, side, rad):
+		sky, thing, ground = PAINTS[2]
+		return cut(x, y, side, side, rad, r(x, y, side, side, 0, sky) + c(x + side * .5, y + side * .4, side * .17, L) + p('M%d %da%d %d 0 0 1 %d 0v%dh-%dz' % (x + side * .16, y + side * .96, side * .34, side * .34, side * .68, side, side * .68), ground))
+	pill = lambda x, y, w_, f, ink: r(x, y, w_, 72, corner(36), f) + bar(x + 44, y + 27, w_ - 88, f=ink)
+	buttons = lambda x, y, *more: pill(x, y, 210, L, BG) + ''.join(pill(x + 230 + k * 250, y, 230, G2, '#8A8A92') for k in range(len(more)))
+
+	def line(x, y, w_, k, lit=False):
+		ink, soft = (BG, BG) if lit else ('#D0D0D4', '#8A8A92')
+		return (r(x, y, w_, 74, corner(16), L) if lit else '') + bar(x + 30, y + 27, 26, f=soft) + bar(x + 90, y + 27, (.28 + k * 37 % 30 / 100) * w_, f=ink) + bar(x + w_ - 90, y + 27, 60, f=soft)
+	words = lambda x, y, w_: bar(x, y, w_, 56, '#E8E8EA') + bar(x, y + 106, w_ * .8, 22) + ''.join(bar(x, y + 160 + k * 38, w_ * part * 1.6, 16, '#5E5E66') for k, part in enumerate((.98, .92, .6)))
+	covers = lambda y, first=3: ''.join(cover(first + k * 5, 40 + k * 298, y, 270) for k in range(7))
+	columns = lambda y, many: ''.join(line(40 + k * 614, y + n * 84, 590, k * many + n) for k in range(3) for n in range(many))
+	looks_ = {
+		'album_side': cover(4, 40, 90, 480) + bar(40, 612, 420, 48, '#E8E8EA') + bar(40, 690, 260, 24) + bar(40, 734, 380) + buttons(40, 800, 1) + ''.join(line(700, 80 + k * 84, 1180, k, k == 2) for k in range(12)),
+		'album_below': cover(4, 40, 86, 320) + words(400, 96, 640) + buttons(400, 400, 1, 1) + columns(540, 5) + bar(40, 1000, 300, 26, '#D0D0D4'),
+		'artist_portrait': person(40, 86, 320, 160) + words(400, 96, 640) + buttons(400, 400, 1, 1) + bar(40, 546, 200, 28, '#D0D0D4') + covers(600) + bar(40, 990, 300, 28, '#D0D0D4'),
+		'artist_wide': '<g>%s</g>' % r(700, 0, 1220, 700, 0, 'url(#wide)') + c(1360, 300, 120, L) + p('M1100 700a260 260 0 0 1 520 0z', PAINTS[2][2]) + r(700, 0, 1220, 700, 0, 'url(#side)') + r(700, 400, 1220, 302, 0, 'url(#low)')
+			+ words(40, 150, 600) + buttons(40, 460, 1, 1) + covers(650)}
+	fades_ = ('<defs><linearGradient id="wide" x2="0" y2="1"><stop offset="0" stop-color="#5A4A62"/><stop offset="1" stop-color="#33405A"/></linearGradient><linearGradient id="side"><stop offset="0" stop-color="#0D0D10"/><stop offset=".45" stop-color="#0D0D10" stop-opacity="0"/></linearGradient>'
+		'<linearGradient id="low" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10" stop-opacity="0"/><stop offset="1" stop-color="#0D0D10"/></linearGradient></defs>')
+	return {k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), d.replace(BG, '#141418'))) for k, d in looks_.items()}
 
 
 # The rows of Home as Manage rows draws them (build_manage_rows.py), over the real ones (build_row_styles.py): {style: how tall its cards are}

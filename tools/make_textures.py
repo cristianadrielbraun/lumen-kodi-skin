@@ -922,6 +922,7 @@ def music_styles():
 	save(rounded(260, 260, face_r(260), exact=True), 'mask_round.png')
 	save(ring(280, 280, face_r(260) + 10 if face_r(260) else 0, 4, exact=True), 'ring_face_big.png')
 	save(rounded(330, 330, 10), 'mask_sleeve.png')
+	save(rounded(480, 480, 14), 'mask_record.png')  # an album's page (build_records.py)
 	card_ring('ring_square_sleeve.png', 350, 350, around(10, 10), 4)
 	save(shadow(330, 330, 10, 40, 18, 170), 'shadow_sleeve.png')
 	save(rounded(62, 330, 6), 'mask_cd.png')
@@ -1142,8 +1143,8 @@ def generate(shape):
 	scene = setting_art.scene(540, 248)
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
-	# the looks of the Library tab, for the page that chooses one (SkinSettings.xml's Library view), at a third of their size on screen
-	for name, look in setting_art.looks(corner, 412, 232).items():
+	# the looks of the Library tab and of the pages of albums and artists, for the windows that choose one (build_settings.py choosers()), at a third of their size on screen
+	for name, look in {**setting_art.looks(corner, 412, 232), **setting_art.record_looks(corner, 412, 232)}.items():
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
 	lumen_icons()

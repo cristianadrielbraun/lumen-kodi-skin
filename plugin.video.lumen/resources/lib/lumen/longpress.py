@@ -43,7 +43,7 @@ from lumen import config, paths
 
 FILE = 'special://profile/keymaps/lumen_longpress.xml'
 CARD_MENU, INFO, LONG_OK, BACK_ONCE, OK_ONCE, LONG_STOP = ('ActivateWindow(%d)' % window for window in range(1158, 1164))
-CARDS = ('home', 'window1153')
+CARDS = ('home', 'window1153', 'window1180')
 VIDEOS = 'videos'
 WAITS = ('window1174', 'window1175', 'window1177')
 MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156', 'window1171')

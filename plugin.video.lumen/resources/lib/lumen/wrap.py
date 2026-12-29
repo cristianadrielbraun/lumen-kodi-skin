@@ -16,7 +16,9 @@ from itertools import accumulate
 from lumen import config
 
 PLOT, BIO = 900, 1100  # how wide the skin's plots are, and a person's biography (Custom_1157_LumenPerson.xml)
-FONTS = {'L_Plot': ('Inter-Regular.ttf', 27), 'L_Small': ('Inter-Medium.ttf', 21)}  # skin.lumen/xml/Font.xml; the set Arial has it for all
+FONTS = {'L_Plot': ('Inter-Regular.ttf', 27), 'L_Small': ('Inter-Medium.ttf', 21),
+         'L_Title': ('Inter-Medium.ttf', 75), 'L_PageTitle': ('Inter-Medium.ttf', 46), 'L_Header': ('Inter-Medium.ttf', 31)}  # these three are bolder, which is about that much wider
+  # skin.lumen/xml/Font.xml; the set Arial has it for all
 ROOM = 4  # pixels left free at the end of a line: its last character can be drawn a little wider than it counts
 _tables = {}
 
