@@ -5,5 +5,6 @@ page, Custom_1154, and Kodi doesn't open a window that is open. So the page give
 and it opens and closes as from anywhere else: the movement between the two, tools/build_info_moves.py. Back: Timers.xml lumen_turn.
 -->
 <window type="window" id="1149">
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<controls />
 </window>

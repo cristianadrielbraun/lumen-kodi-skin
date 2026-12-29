@@ -13,6 +13,10 @@ import re
 import sys
 from xml.sax.saxutils import escape, quoteattr
 
+import fit_screens
+
+fit_screens.plain_pages()  # they are read, or written, with the plain numbers of 1920x1080
+
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 LITE = 'Skin.HasSetting(lumen_lite)'
 SLIDE = 'Skin.HasSetting(slide_animations)'  # Lumen settings > Appearance > Slide animations

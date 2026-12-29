@@ -2,6 +2,9 @@
 from Home to that list and back, each as one movement. And Includes_LumenTripTabs.xml and Includes_LumenTripColumns.xml, the same from the posters of
 Home's Library tab in those two views (walls()). From its views with lines, and from the Overview, a page opens without a card (STYLED).
 
+On a screen wider than 16:9 the rows hold more cards (fit_screens.py): the same three files once more, Includes_LumenTrip*Wide.xml, for as many as the
+widest one shows. This script runs itself again with --wide for them.
+
 Run: python3 tools/build_info_moves.py (after a change to Home's rows, its top bar, the Library tab or a card's look)
 
 As in the settings (build_pages.py): the card comes closer while the others part to both sides, its light flies up and becomes the Play button, the
@@ -20,6 +23,8 @@ there its button Go to show passes on to the show's page (to_show()): Home, betw
 import copy
 import os
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 import build_home as home
@@ -183,8 +188,9 @@ class Look:
 		self.lit = grown(20, centre[0]), grown(20, centre[1]), w * zoom / 100, h * zoom / 100  # the picture of the one with the focus
 
 
-POSTERS = Look('poster', 248, 370, 8, 7, (220, 330), 105, (130, 100), ('ring_poster.png', 240, 350), ('shadow_poster.png', 300, 410), 'mask_poster.png')
-WIDE = Look('wide', 428, 310, 5, 4, (400, 225), 104, (220, 132), ('ring_landscape.png', 420, 245), ('shadow_landscape.png', 480, 305), 'mask_landscape.png')
+WIDER = '--wide' in sys.argv  # the files for screens wider than 16:9, up to 32:9: 960 more to the right of the 1920
+POSTERS = Look('poster', 248, 370, *((12, 11) if WIDER else (8, 7)), (220, 330), 105, (130, 100), ('ring_poster.png', 240, 350), ('shadow_poster.png', 300, 410), 'mask_poster.png')
+WIDE = Look('wide', 428, 310, *((7, 6) if WIDER else (5, 4)), (400, 225), 104, (220, 132), ('ring_landscape.png', 420, 245), ('shadow_landscape.png', 480, 305), 'mask_landscape.png')
 LOOKS = POSTERS, WIDE
 
 
@@ -515,7 +521,7 @@ def sinking(where):
 	"""And down: the next row."""
 	below = home.ROWS_TOP + home.ROW_HEIGHT
 	return control('group', vis(stage(ROWS)), goes(where, 140, slides('0,0', '0,60', 300)), heading(below - 10, '$INFO[%s]' % kept('next')),
-		control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), POSTERS_BELOW)), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below + 40), use('L_CardBelow', c=c)) for c in range(8)]),
+		control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), POSTERS_BELOW)), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below + 40), use('L_CardBelow', c=c)) for c in range(POSTERS.places)]),
 		E('include', 'L_WideSinks'))
 
 
@@ -746,7 +752,7 @@ def lower_there(where, *controls):
 CLOSES = '[%s]' % ' | '.join('Window.Next(%s)' % w for w in ('home', LIST, PERSON, TURN))
 FILM = Page('Mv', MOVIE, 'movie', FROM_MOVIE, 40, 290, 378, 124, 588)
 SERIES = Page('Sh', SHOW, 'show', FROM_SHOW, 0, 332, 380, 93, 510)
-PEOPLE = 11
+PEOPLE = 17 if WIDER else 11
 
 
 def person_card(name, told, here=None):
@@ -800,9 +806,9 @@ def more_goes(where, *first):
 	"""What was around that row: first, the end of the row above, and the next row."""
 	below = MORE_TOP + MORE_PITCH
 	return [*first, control('group', vis('!String.IsEmpty(%s)' % kept('above')), goes(where, 140, slides('0,0', '0,-60', 300)),
-		*[control('group', vis('!String.IsEmpty(%s)' % kept('u%d' % c)), *box(20 + 248 * c, MORE_TOP - MORE_PITCH), use('L_CardBelow', c=c, of='u')) for c in range(8)]),
+		*[control('group', vis('!String.IsEmpty(%s)' % kept('u%d' % c)), *box(20 + 248 * c, MORE_TOP - MORE_PITCH), use('L_CardBelow', c=c, of='u')) for c in range(POSTERS.places)]),
 		 control('group', vis('!String.IsEmpty(%s)' % kept('next')), goes(where, 140, slides('0,0', '0,60', 300)), heading(below - 40, '$INFO[%s]' % kept('next')),
-		*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below), use('L_CardBelow', c=c)) for c in range(8)])]
+		*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + 248 * c, below), use('L_CardBelow', c=c)) for c in range(POSTERS.places)])]
 
 
 def more_left(starts):
@@ -874,9 +880,9 @@ def more_leaves(rows):
 	        *[put(name, value, '%s + Container.Position(%d)' % (rows, p)) for p in range(POSTERS.stops) for name, value in (('at', p), ('from', 'm%d' % p))],
 	        put('kind', '$INFO[Container.ListItem.Property(dbtype)]', rows), put('title', '$ESCINFO[Container.ListItemAbsolute(0).Property(row_title)]', rows), put('said', '$ESCINFO[Container.ListItem.Label]', rows), put('saidyear', '$INFO[Container.ListItem.Property(year)]', rows),
 	        E('onunload', 'ClearProperty(%snext,home)' % KEPT, condition=rows), *[p for id, cond in nexts for p in (put('next', '$ESCINFO[Container(%d).ListItemAbsolute(0).Property(row_title)]' % id, cond), put('nat', '$INFO[Container(%d).Position]' % id, cond),
-	                                                                                                 *[put('n%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(8)])],
+	                                                                                                 *[put('n%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(POSTERS.places)])],
 	        E('onunload', 'ClearProperty(%sabove,home)' % KEPT, condition=rows), *[p for id, cond in aboves for p in (put('above', '1', cond), put('uat', '$INFO[Container(%d).Position]' % id, cond),
-	                                                                                                  *[put('u%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(8)])],
+	                                                                                                  *[put('u%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(POSTERS.places)])],
 	        *keeps('p', POSTERS.places, 'Container', rows)]
 
 
@@ -1565,7 +1571,7 @@ def walls(wall):
 	if writes(leave) & writes(home_leaves()):  # Home's list comes first and was spared without knowing of these (sparing.py)
 		raise SystemExit("the walls write what Home's own list writes: %s" % sorted(writes(leave) & writes(home_leaves())))
 	leave = spare(leave)
-	write('Includes_LumenTrip%s.xml' % wall.name, E('includes', *places_vars(len(wall.places)), *body, include('L_WallLeaves', *leave), include('L_WallLeavesAhead', *ahead(leave))), "from Home's Library tab to a title's page or a collection, and back")
+	write('Includes_LumenTrip%s%s.xml' % (wall.name, 'Wide' if WIDER else ''), E('includes', *places_vars(len(wall.places)), *body, include('L_WallLeaves', *leave), include('L_WallLeavesAhead', *ahead(leave))), "from Home's Library tab to a title's page or a collection, and back")
 
 
 def wall_leaves(wall):
@@ -1592,7 +1598,7 @@ def home_leaves():
 	# on a wall: its lists by their numbers, those of both looks, as Kodi gives a position as text without one only in its own windows of files (GUIControlsGUIInfo.cpp)
 	out += [put('at', '$INFO[Container(%d).Position]' % id, '%s + Control.HasFocus(%d)' % (WALL_LEAVES, id)) for wall in WALLS for id in wall.ids]
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
-	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(8)), ('nis', 'L_TripNextIs'))]
+	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(POSTERS.places)), ('nis', 'L_TripNextIs'))]
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
 	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + [k for media, of in PICKS.items() for k in keeps('w', WIDE.places, of, '%s + %s' % (picks, home.ON_PICKS[media]))] + [E('include', 'L_WallLeaves', condition=A_WALL)]
 
@@ -1647,7 +1653,7 @@ def row_vars():
 	picture = lambda r: 'fanart' if r['include'] == 'L_LandscapeRow' else 'poster'
 	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], nexts)),
 	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), ('$EXP[L_NextStyled]', STYLED), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
-	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), nexts)) for c in range(8)]]
+	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), nexts)) for c in range(POSTERS.places)]]
 
 
 def twice():
@@ -1655,7 +1661,7 @@ def twice():
 	the Music tab and without."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
+		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)
@@ -1675,11 +1681,13 @@ if __name__ == '__main__':
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
 	        include('L_ListLeaves', *spare(list_leaves())),
 	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]
-	write('Includes_LumenTrip.xml', E('includes', *row_vars(), *places_vars(), *body), 'from a card on Home to its page, and back')
+	write('Includes_LumenTrip%s.xml' % ('Wide' if WIDER else ''), E('includes', *row_vars(), *places_vars(), *body), 'from a card on Home to its page, and back')
 	for wall in WALLS:
 		walls(wall)
 	if twice():
 		raise SystemExit('names that are there twice: %s' % twice())
 	if twice_over():
 		raise SystemExit('quadratic inout, which moves twice, in: %s' % twice_over())
+	if not WIDER:
+		subprocess.run([sys.executable, os.path.abspath(__file__), '--wide'], check=True)
 	print('ok')

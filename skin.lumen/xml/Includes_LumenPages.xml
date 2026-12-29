@@ -1328,10 +1328,10 @@
 	</variable>
 	<include name="L_PageGlow">
 		<control type="image">
-			<left>0</left>
-			<top>0</top>
-			<width>1920</width>
-			<height>1080</height>
+			<left>S_left0</left>
+			<top>S_top0</top>
+			<width>S_wide1920</width>
+			<height>S_high1080</height>
 			<texture>lumen/glow_page.png</texture>
 		</control>
 	</include>
@@ -10288,10 +10288,10 @@
 					<effect type="fade" start="0" end="100" time="280" />
 				</animation>
 				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1920</width>
-					<height>1080</height>
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_tall1080</height>
 					<texture colordiffuse="FF000000">lumen/white.png</texture>
 				</control>
 			</control>
@@ -10308,16 +10308,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),general)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>939</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10332,16 +10332,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),home)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>910</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>170</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10356,16 +10356,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),appearance)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>656</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right656</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>656</left>
 						<top>805</top>
-						<width>1264</width>
+						<width>S_right1264</width>
 						<height>275</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10380,16 +10380,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),playback)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>844</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right844</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>844</left>
 						<top>978</top>
-						<width>1076</width>
+						<width>S_right1076</width>
 						<height>102</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10404,16 +10404,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),subtitles)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>859</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>221</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10428,16 +10428,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),downloads)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>939</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10452,16 +10452,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),player)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>789</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right789</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>789</left>
 						<top>939</top>
-						<width>1131</width>
+						<width>S_right1131</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10476,16 +10476,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),media)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>891</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right891</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>891</left>
 						<top>821</top>
-						<width>1029</width>
+						<width>S_right1029</width>
 						<height>259</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10500,16 +10500,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),interface)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>882</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right882</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>882</left>
 						<top>939</top>
-						<width>1038</width>
+						<width>S_right1038</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10524,16 +10524,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),system)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>939</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10548,16 +10548,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),services)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>623</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right623</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>623</left>
 						<top>773</top>
-						<width>1297</width>
+						<width>S_right1297</width>
 						<height>307</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10572,16 +10572,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),tv)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>790</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right790</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
 						<top>1001</top>
-						<width>1130</width>
+						<width>S_right1130</width>
 						<height>79</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10596,16 +10596,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),games)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>941</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right941</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>941</left>
 						<top>939</top>
-						<width>979</width>
+						<width>S_right979</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10620,16 +10620,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),addons)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>886</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right886</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>886</left>
 						<top>1035</top>
-						<width>1034</width>
+						<width>S_right1034</width>
 						<height>45</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10644,16 +10644,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),files)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>882</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right882</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>882</left>
 						<top>801</top>
-						<width>1038</width>
+						<width>S_right1038</width>
 						<height>279</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10668,16 +10668,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),profiles)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>729</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right729</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>729</left>
 						<top>837</top>
-						<width>1191</width>
+						<width>S_right1191</width>
 						<height>243</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10692,16 +10692,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),sysinfo)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>915</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right915</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>915</left>
 						<top>939</top>
-						<width>1005</width>
+						<width>S_right1005</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10716,16 +10716,16 @@
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),eventlog)</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>604</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_right604</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>604</left>
 						<top>939</top>
-						<width>1316</width>
+						<width>S_right1316</width>
 						<height>141</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
@@ -10740,10 +10740,10 @@
 				<control type="group">
 					<visible>String.IsEmpty(Window(Home).Property(lumen.settings.light))</visible>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 				</control>
@@ -13739,7 +13739,7 @@
 			0
 		</animation>
 		<animation type="Conditional" condition="[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-			<effect type="zoom" start="100" end="106" time="460" center="1920,0" tween="cubic" easing="in" />
+			<effect type="zoom" start="100" end="106" time="460" center="S_right1920,0" tween="cubic" easing="in" />
 		</animation>
 	</include>
 	<include name="L_HomeBar">
@@ -13906,10 +13906,10 @@
 						<effect type="fade" start="100" end="0" time="300" />
 					</animation>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_high1080</height>
 						<texture>lumen/glow_page.png</texture>
 					</control>
 				</control>
@@ -15650,10 +15650,10 @@
 				<effect type="fade" start="100" end="0" time="360" tween="sine" easing="inout" />
 			</animation>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>1920</width>
-				<height>1080</height>
+				<left>S_left0</left>
+				<top>S_top0</top>
+				<width>S_wide1920</width>
+				<height>S_tall1080</height>
 				<texture colordiffuse="FF000000">lumen/white.png</texture>
 			</control>
 			<control type="image">

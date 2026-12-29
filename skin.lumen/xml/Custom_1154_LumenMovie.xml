@@ -10,6 +10,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 1199 the group around them (L_NavBack: Back through Lumen's page history, plugin.video.lumen lumen/nav.py).
 -->
 <window type="window" id="1154">
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1180</defaultcontrol>
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
@@ -38,9 +39,9 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 		<!-- in the rows under the cast: the backdrop dimmed, so the rows read over it -->
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
+		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said -->
+			<width>S_wide1920</width>
+			<height>S_tall1080</height>
 			<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 			<animation effect="fade" start="0" end="100" time="300" condition="$EXP[L_MvInRows]">Conditional</animation>
 			<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_MvInRows]">Conditional</animation>
@@ -473,7 +474,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_MovieLoaded]" /></include>
 				<left>20</left>
 				<top>716</top>
-				<width>1900</width>
+				<width>S_right1900</width>
 				<height>344</height>
 				<orientation>horizontal</orientation>
 				<include content="L_Scroll"><param name="time" value="250" /></include>

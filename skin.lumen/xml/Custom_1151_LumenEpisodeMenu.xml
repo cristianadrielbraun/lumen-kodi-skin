@@ -5,12 +5,13 @@ The card's onclick fills Window(Home).Property(lumen.show.*) (for the show page)
 Ids: 1161 play, 1162 go to show.
 -->
 <window type="dialog" id="1151">
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1161</defaultcontrol>
 	<include content="L_WinFade"><param name="open" value="200" /><param name="close" value="100" /></include>  <!-- Lite: none -->
 	<controls>
-		<control type="image">
-			<width>1920</width>
-			<height>1080</height>
+		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said -->
+			<width>S_wide1920</width>
+			<height>S_tall1080</height>
 			<texture colordiffuse="F00B0B0F">lumen/white.png</texture>
 		</control>
 		<control type="group">

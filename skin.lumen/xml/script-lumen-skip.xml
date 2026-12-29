@@ -4,6 +4,7 @@ Lumen's Skip Intro pill (plugin.video.lumen lumen/upnext.py), shown while an epi
 Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK skips; left and right still seek).
 -->
 <window>
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">3401</defaultcontrol>
 	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>
@@ -11,7 +12,7 @@ Window property: skip.label ("Skip intro" / "Skip recap"). Id 3401: the pill (OK
 		     (the label), the right end with the icon. Corners as Up Next's card (card22: Corners > Posters, cards and
 		     panels) -->
 		<control type="grouplist">
-			<right>40</right>
+			<left>1080</left><!-- right 40 -->
 			<top>40</top>
 			<width>800</width>
 			<height>84</height>

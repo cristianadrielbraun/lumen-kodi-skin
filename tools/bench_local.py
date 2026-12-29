@@ -230,7 +230,8 @@ class GpuKodi(ws.Kodi):
 		env = {k: v for k, v in os.environ.items() if k not in ('WAYLAND_DISPLAY', 'DISPLAY', 'DBUS_SESSION_BUS_ADDRESS')}
 		env.update(XDG_RUNTIME_DIR=self.run_dir, HOME=self.work)
 		told = os.path.join(self.run_dir, 'display')
-		cmd = ['gamescope', '--backend', 'headless', '-W', '1920', '-H', '1080', '-r', '60']
+		wide, high = os.environ.get('LUMEN_SCREEN', '1920x1080').split('x')  # another shape of screen (tools/fit_screens.py)
+		cmd = ['gamescope', '--backend', 'headless', '-W', wide, '-H', high, '-w', wide, '-h', high, '-r', '60']
 		gpu = small_gpu()
 		if gpu:
 			cmd += ['--prefer-vk-device', gpu[1]]

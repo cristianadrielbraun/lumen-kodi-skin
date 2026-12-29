@@ -4033,31 +4033,31 @@
 					<effect type="fade" start="0" end="100" time="240" />
 				</animation>
 				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>480</width>
-					<height>1080</height>
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_right480</width>
+					<height>S_high1080</height>
 					<texture>lumen/grad_left.png</texture>
 				</control>
 				<control type="image">
 					<left>1440</left>
-					<top>0</top>
-					<width>480</width>
-					<height>1080</height>
+					<top>S_top0</top>
+					<width>S_right480</width>
+					<height>S_high1080</height>
 					<texture flipx="true">lumen/grad_left.png</texture>
 				</control>
 				<control type="image">
-					<left>0</left>
+					<left>S_left0</left>
 					<top>720</top>
-					<width>1920</width>
+					<width>S_wide1920</width>
 					<height>360</height>
 					<texture>lumen/grad_bottom.png</texture>
 				</control>
 				<control type="image">
-					<left>0</left>
-					<top>0</top>
-					<width>1920</width>
-					<height>360</height>
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_high360</height>
 					<texture flipy="true">lumen/grad_bottom.png</texture>
 				</control>
 			</control>
@@ -4106,18 +4106,18 @@
 						<effect type="fade" start="0" end="100" time="200" />
 					</animation>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_high1080</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
 					</control>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
 					</control>
@@ -4132,31 +4132,31 @@
 							<effect type="fade" start="100" end="0" time="70" />
 						</animation>
 						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>480</width>
-							<height>1080</height>
+							<left>S_left0</left>
+							<top>S_top0</top>
+							<width>S_right480</width>
+							<height>S_high1080</height>
 							<texture>lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>1440</left>
-							<top>0</top>
-							<width>480</width>
-							<height>1080</height>
+							<top>S_top0</top>
+							<width>S_right480</width>
+							<height>S_high1080</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
-							<left>0</left>
+							<left>S_left0</left>
 							<top>720</top>
-							<width>1920</width>
+							<width>S_wide1920</width>
 							<height>360</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>1920</width>
-							<height>360</height>
+							<left>S_left0</left>
+							<top>S_top0</top>
+							<width>S_wide1920</width>
+							<height>S_high360</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
 					</control>
@@ -4205,10 +4205,10 @@
 						<effect type="fade" start="0" end="100" time="200" />
 					</animation>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_high1080</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
 					</control>
@@ -4223,31 +4223,31 @@
 							<effect type="fade" start="100" end="0" time="70" />
 						</animation>
 						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>480</width>
-							<height>1080</height>
+							<left>S_left0</left>
+							<top>S_top0</top>
+							<width>S_right480</width>
+							<height>S_high1080</height>
 							<texture>lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>1440</left>
-							<top>0</top>
-							<width>480</width>
-							<height>1080</height>
+							<top>S_top0</top>
+							<width>S_right480</width>
+							<height>S_high1080</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
-							<left>0</left>
+							<left>S_left0</left>
 							<top>720</top>
-							<width>1920</width>
+							<width>S_wide1920</width>
 							<height>360</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>1920</width>
-							<height>360</height>
+							<left>S_left0</left>
+							<top>S_top0</top>
+							<width>S_wide1920</width>
+							<height>S_high360</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
 					</control>
@@ -4303,30 +4303,30 @@
 				</animation>
 				<control type="image">
 					<left>480</left>
-					<top>0</top>
+					<top>S_top0</top>
 					<width>360</width>
-					<height>810</height>
+					<height>S_high810</height>
 					<texture>lumen/grad_left.png</texture>
 				</control>
 				<control type="image">
 					<left>1560</left>
-					<top>0</top>
-					<width>360</width>
-					<height>810</height>
+					<top>S_top0</top>
+					<width>S_right360</width>
+					<height>S_high810</height>
 					<texture flipx="true">lumen/grad_left.png</texture>
 				</control>
 				<control type="image">
 					<left>480</left>
 					<top>540</top>
-					<width>1440</width>
+					<width>S_right1440</width>
 					<height>270</height>
 					<texture>lumen/grad_bottom.png</texture>
 				</control>
 				<control type="image">
 					<left>480</left>
-					<top>0</top>
-					<width>1440</width>
-					<height>270</height>
+					<top>S_top0</top>
+					<width>S_right1440</width>
+					<height>S_high270</height>
 					<texture flipy="true">lumen/grad_bottom.png</texture>
 				</control>
 			</control>
@@ -4376,17 +4376,17 @@
 					</animation>
 					<control type="image">
 						<left>480</left>
-						<top>0</top>
-						<width>1440</width>
-						<height>810</height>
+						<top>S_top0</top>
+						<width>S_right1440</width>
+						<height>S_high810</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
 					</control>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
 					</control>
@@ -4402,30 +4402,30 @@
 						</animation>
 						<control type="image">
 							<left>480</left>
-							<top>0</top>
+							<top>S_top0</top>
 							<width>360</width>
-							<height>810</height>
+							<height>S_high810</height>
 							<texture>lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>1560</left>
-							<top>0</top>
-							<width>360</width>
-							<height>810</height>
+							<top>S_top0</top>
+							<width>S_right360</width>
+							<height>S_high810</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>480</left>
 							<top>540</top>
-							<width>1440</width>
+							<width>S_right1440</width>
 							<height>270</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
 							<left>480</left>
-							<top>0</top>
-							<width>1440</width>
-							<height>270</height>
+							<top>S_top0</top>
+							<width>S_right1440</width>
+							<height>S_high270</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
 					</control>
@@ -4475,9 +4475,9 @@
 					</animation>
 					<control type="image">
 						<left>480</left>
-						<top>0</top>
-						<width>1440</width>
-						<height>810</height>
+						<top>S_top0</top>
+						<width>S_right1440</width>
+						<height>S_high810</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
 					</control>
@@ -4493,30 +4493,30 @@
 						</animation>
 						<control type="image">
 							<left>480</left>
-							<top>0</top>
+							<top>S_top0</top>
 							<width>360</width>
-							<height>810</height>
+							<height>S_high810</height>
 							<texture>lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>1560</left>
-							<top>0</top>
-							<width>360</width>
-							<height>810</height>
+							<top>S_top0</top>
+							<width>S_right360</width>
+							<height>S_high810</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>480</left>
 							<top>540</top>
-							<width>1440</width>
+							<width>S_right1440</width>
 							<height>270</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
 							<left>480</left>
-							<top>0</top>
-							<width>1440</width>
-							<height>270</height>
+							<top>S_top0</top>
+							<width>S_right1440</width>
+							<height>S_high270</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
 					</control>
@@ -4580,21 +4580,21 @@
 				<control type="image">
 					<left>1670</left>
 					<top>130</top>
-					<width>250</width>
+					<width>S_right250</width>
 					<height>563</height>
 					<texture flipx="true">lumen/grad_left.png</texture>
 				</control>
 				<control type="image">
 					<left>920</left>
 					<top>506</top>
-					<width>1000</width>
+					<width>S_right1000</width>
 					<height>187</height>
 					<texture>lumen/grad_bottom.png</texture>
 				</control>
 				<control type="image">
 					<left>920</left>
 					<top>130</top>
-					<width>1000</width>
+					<width>S_right1000</width>
 					<height>187</height>
 					<texture flipy="true">lumen/grad_bottom.png</texture>
 				</control>
@@ -4646,7 +4646,7 @@
 					<control type="image">
 						<left>920</left>
 						<top>130</top>
-						<width>1000</width>
+						<width>S_right1000</width>
 						<height>563</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
@@ -4654,16 +4654,16 @@
 					<control type="image">
 						<left>920</left>
 						<top>-433</top>
-						<width>1000</width>
+						<width>S_right1000</width>
 						<height>563</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
 					</control>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
 					</control>
@@ -4687,21 +4687,21 @@
 						<control type="image">
 							<left>1670</left>
 							<top>130</top>
-							<width>250</width>
+							<width>S_right250</width>
 							<height>563</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>920</left>
 							<top>506</top>
-							<width>1000</width>
+							<width>S_right1000</width>
 							<height>187</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
 							<left>920</left>
 							<top>130</top>
-							<width>1000</width>
+							<width>S_right1000</width>
 							<height>187</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
@@ -4753,7 +4753,7 @@
 					<control type="image">
 						<left>920</left>
 						<top>130</top>
-						<width>1000</width>
+						<width>S_right1000</width>
 						<height>563</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
@@ -4761,7 +4761,7 @@
 					<control type="image">
 						<left>920</left>
 						<top>-433</top>
-						<width>1000</width>
+						<width>S_right1000</width>
 						<height>563</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
@@ -4786,21 +4786,21 @@
 						<control type="image">
 							<left>1670</left>
 							<top>130</top>
-							<width>250</width>
+							<width>S_right250</width>
 							<height>563</height>
 							<texture flipx="true">lumen/grad_left.png</texture>
 						</control>
 						<control type="image">
 							<left>920</left>
 							<top>506</top>
-							<width>1000</width>
+							<width>S_right1000</width>
 							<height>187</height>
 							<texture>lumen/grad_bottom.png</texture>
 						</control>
 						<control type="image">
 							<left>920</left>
 							<top>130</top>
-							<width>1000</width>
+							<width>S_right1000</width>
 							<height>187</height>
 							<texture flipy="true">lumen/grad_bottom.png</texture>
 						</control>
@@ -4937,10 +4937,10 @@
 						<texture background="true" diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
 					</control>
 					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>1920</width>
-						<height>1080</height>
+						<left>S_left0</left>
+						<top>S_top0</top>
+						<width>S_wide1920</width>
+						<height>S_tall1080</height>
 						<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
 					</control>

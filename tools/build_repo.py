@@ -25,6 +25,8 @@ import re
 import shutil
 import sys
 import zipfile
+
+import fit_screens
 from xml.sax.saxutils import escape, unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,6 +119,8 @@ def main():
 	if not re.match(r'https?://', url):
 		sys.exit(__doc__)
 	url = url.rstrip('/') + '/'
+	if not fit_screens.is_fitted():
+		sys.exit('the pages are for 16:9 only: run tools/fit_screens.py first')
 	if os.path.isdir(OUT):
 		shutil.rmtree(OUT)
 	os.makedirs(OUT)

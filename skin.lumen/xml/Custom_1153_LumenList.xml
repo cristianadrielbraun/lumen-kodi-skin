@@ -6,6 +6,7 @@ Same layout as the home rows: hero text and backdrop on top, one row of posters 
 its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the filter.
 -->
 <window type="window" id="1153">
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1170</defaultcontrol>
 	<!-- a title's page opens: this list is one of Lumen's page history too, as the rows of a film's page lead to lists as well (plugin.video.lumen lumen/nav.py) -->
 	<onunload condition="[Window.Next(1154) | Window.Next(1150)] + !String.StartsWith(Window(Home).Property(lumen.nav.focus),119)">$VAR[L_Run]action=nav_push&amp;page=1153&amp;focus=1170&amp;pos=$INFO[Container(1170).CurrentItem])</onunload>

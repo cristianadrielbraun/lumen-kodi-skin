@@ -5,6 +5,7 @@ This opens by itself, unseen, once that one is there. When it is the show's page
 episode's page closes into its card. A focus's actions run outside of the frame that opened this, a load's within it: that page stays open in them.
 -->
 <window type="dialog" id="1166">
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<!-- over Home, from a card's menu, no episode waits for the cursor: what is kept for it is for the page's Go to show -->
 	<visible>$EXP[L_ComesBack] + [String.IsEmpty(Window(Home).Property(lumen.show.focus_index)) | Window.IsActive(home)]</visible>
 	<defaultcontrol always="true">1660</defaultcontrol>

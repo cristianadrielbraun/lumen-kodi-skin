@@ -115,7 +115,7 @@ Window(Home).Property(lumen.osd.scrub) is set while the hidden seek button (Vide
 	<!-- A channel number being typed on Live TV: a card at the top right -->
 	<include name="L_ChannelNumber">
 		<control type="group">
-			<right>80</right>
+			<left>1580</left><!-- right 80 -->
 			<top>48</top>
 			<width>260</width>
 			<height>132</height>

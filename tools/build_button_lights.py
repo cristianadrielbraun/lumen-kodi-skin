@@ -21,6 +21,10 @@ from xml.sax.saxutils import escape
 
 from button_widths import Widths
 
+import fit_screens
+
+fit_screens.plain_pages()  # they are read, or written, with the plain numbers of 1920x1080
+
 XML = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'skin.lumen', 'xml')
 LITE = 'Skin.HasSetting(lumen_lite)'
 FILLS = (16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 192, 224, 256, 320)  # the ways a light can grow: each has its pictures

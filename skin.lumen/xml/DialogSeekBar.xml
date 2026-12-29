@@ -8,6 +8,7 @@ Kodi drives control 401 (the dot follows the seek position) and 403 (Live TV tim
 Layout and shared variables: Includes_LumenPlayer.xml.
 -->
 <window>
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<depth>L_Depth</depth>
 	<zorder>0</zorder>
 	<visible>$EXP[L_SeekBarShown]</visible>
@@ -21,17 +22,17 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 			<visible>!Player.HasGame</visible>
 			<include content="L_OSDFades" />
 			<!-- shade: deeper with the title and plot, lighter for a plain seek -->
-			<control type="image">
+			<control type="image"><left>S_left0</left><!-- not said -->
 				<top>420</top>
-				<width>1920</width>
+				<width>S_wide1920</width>
 				<height>660</height>
 				<texture>lumen/grad_bottom.png</texture>
 				<visible>$EXP[L_OSDShowTitle]</visible>
 				<animation effect="fade" time="250" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
 			</control>
-			<control type="image">
+			<control type="image"><left>S_left0</left><!-- not said -->
 				<top>780</top>
-				<width>1920</width>
+				<width>S_wide1920</width>
 				<height>300</height>
 				<texture>lumen/grad_bottom.png</texture>
 				<visible>!$EXP[L_OSDShowTitle]</visible>
@@ -119,7 +120,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 				</control>
 				<!-- picture and sound, right of the details line -->
 				<control type="label">
-					<right>80</right>
+					<left>1200</left><!-- right 80 -->
 					<top>812</top>
 					<width>640</width>
 					<height>36</height>
@@ -228,7 +229,7 @@ Layout and shared variables: Includes_LumenPlayer.xml.
 					<label>$VAR[L_OSDCenter]</label>
 				</control>
 				<control type="label">
-					<right>80</right>
+					<left>1440</left><!-- right 80 -->
 					<top>892</top>
 					<width>400</width>
 					<height>36</height>

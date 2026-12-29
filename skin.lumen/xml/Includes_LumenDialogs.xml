@@ -5,10 +5,10 @@
 	<include name="L_SelectPlain">
 		<control type="group">
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>1920</width>
-				<height>1080</height>
+				<left>S_left0</left>
+				<top>S_top0</top>
+				<width>S_wide1920</width>
+				<height>S_high1080</height>
 				<texture>lumen/veil.png</texture>
 				<include>L_DarkFades</include>
 			</control>
@@ -1310,9 +1310,9 @@
 		<control type="group">
 			<include>L_SheetIn</include>
 			<control type="image">
-				<left>0</left>
+				<left>S_left0</left>
 				<top>440</top>
-				<width>1920</width>
+				<width>S_wide1920</width>
 				<height>640</height>
 				<texture>lumen/grad_bottom.png</texture>
 			</control>
@@ -1417,9 +1417,9 @@
 		<control type="group">
 			<include>L_SheetIn</include>
 			<control type="image">
-				<left>0</left>
+				<left>S_left0</left>
 				<top>440</top>
-				<width>1920</width>
+				<width>S_wide1920</width>
 				<height>640</height>
 				<texture>lumen/grad_bottom.png</texture>
 			</control>
@@ -1583,10 +1583,10 @@
 	<include name="L_SelectGameSaves">
 		<control type="group">
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>1920</width>
-				<height>1080</height>
+				<left>S_left0</left>
+				<top>S_top0</top>
+				<width>S_wide1920</width>
+				<height>S_high1080</height>
 				<texture>lumen/veil.png</texture>
 				<include>L_DarkFades</include>
 			</control>

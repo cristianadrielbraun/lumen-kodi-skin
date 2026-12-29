@@ -573,7 +573,7 @@
 					</include>
 					<left>0</left>
 					<top>0</top>
-					<width>1900</width>
+					<width>S_right1900</width>
 					<height>420</height>
 					<orientation>horizontal</orientation>
 					<onback>2692</onback>
@@ -997,7 +997,7 @@
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<left>20</left>
 				<top>40</top>
-				<width>1900</width>
+				<width>S_right1900</width>
 				<height>370</height>
 				<orientation>horizontal</orientation>
 				<onback>$PARAM[back]</onback>
@@ -1178,7 +1178,7 @@
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<left>20</left>
 				<top>40</top>
-				<width>1900</width>
+				<width>S_right1900</width>
 				<height>352</height>
 				<orientation>horizontal</orientation>
 				<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>

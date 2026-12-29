@@ -9,11 +9,12 @@ place of l2 then: "Downloading…").
 Ids: 3500 list (the online results), 3602 Sync and style (Kodi's subtitle settings; streamsubs.py sets its label).
 -->
 <window>
+	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">3500</defaultcontrol>
 	<include>L_WinSlideRight</include>  <!-- fade and slide in from the right; Lite: none -->
 	<controls>
 		<control type="group">
-			<right>40</right>
+			<left>1100</left><!-- right 40 -->
 			<top>40</top>
 			<width>780</width>
 			<height>920</height>

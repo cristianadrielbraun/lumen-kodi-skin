@@ -20,6 +20,10 @@ both are zoomed to end at it. Their other edges, and all the other cards, stand 
 import os
 from xml.sax.saxutils import escape, quoteattr
 
+import fit_screens
+
+fit_screens.plain_pages()  # they are read, or written, with the plain numbers of 1920x1080
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenRowStyles.xml')
 SETTING = 'Skin.String(lumen_styles)'

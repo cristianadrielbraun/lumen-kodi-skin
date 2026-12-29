@@ -15,6 +15,10 @@ show.py points lumen.show.season_btn at 1400 + 3i, or 1402 + 3i for a fully watc
 import os
 import re
 
+import fit_screens
+
+fit_screens.plain_pages()  # they are read, or written, with the plain numbers of 1920x1080
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
 WINDOW = os.path.join(ROOT, 'Custom_1150_LumenShow.xml')
 INCLUDES = os.path.join(ROOT, 'Includes_LumenSeasons.xml')

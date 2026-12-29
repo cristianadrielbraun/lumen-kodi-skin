@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.67.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.68.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.51.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
+		<res width="1920" height="1440" aspect="1920:1440" folder="xml" />
+		<res width="1920" height="1350" aspect="1920:1350" folder="xml" />
+		<res width="1920" height="1280" aspect="1920:1280" folder="xml" />
+		<res width="1920" height="1200" aspect="1920:1200" folder="xml" />
+		<res width="1920" height="1152" aspect="1920:1152" folder="xml" />
 		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+		<res width="2048" height="1080" aspect="2048:1080" folder="xml" />
+		<res width="2160" height="1080" aspect="2160:1080" folder="xml" />
+		<res width="2280" height="1080" aspect="2280:1080" folder="xml" />
+		<res width="2340" height="1080" aspect="2340:1080" folder="xml" />
+		<res width="2400" height="1080" aspect="2400:1080" folder="xml" />
+		<res width="2560" height="1080" aspect="2560:1080" folder="xml" />
+		<res width="2592" height="1080" aspect="2592:1080" folder="xml" />
+		<res width="2880" height="1080" aspect="2880:1080" folder="xml" />
+		<res width="3440" height="1080" aspect="3440:1080" folder="xml" />
+		<res width="3840" height="1080" aspect="3840:1080" folder="xml" />
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">A calm, poster-first skin for films and series</summary>
@@ -16,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.67.0: Now Playing, the screen of the music that plays, is new. OK on the pill beside the tabs opens it, and the cover grows out of the pill. It has four layouts: the cover with the queue beside it, a large cover, a record that turns, and the artist's picture across the screen. The last button changes the layout while you look at it, and so does Settings > Lumen > Home. In the queue, OK plays a song, and holding OK moves it, plays it next, removes it, or opens its album or artist. Lyrics come from the song's file, or from an .lrc file beside it, and follow the music when they are timed. A switch in the settings, off at first, looks up the missing ones on lrclib.net.</news>
+		<news>0.68.0: Screens that aren't 16:9 are no longer stretched: posters, circles and text keep their shape on ultrawide monitors, projectors, tablets and 16:10 or 4:3 screens. Backdrops fill the whole screen, and on wide ones the rows show more cards.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
