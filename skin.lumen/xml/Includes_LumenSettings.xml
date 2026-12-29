@@ -997,7 +997,7 @@
 			</include>
 			<control type="grouplist" id="600">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>609</pagecontrol>
-				<onup>9000</onup><ondown>600</ondown>
+				<onup>9000</onup><ondown>600</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9020)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1081,7 +1081,7 @@
 			</include>
 			<control type="grouplist" id="610">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>619</pagecontrol>
-				<onup>9000</onup><ondown>610</ondown>
+				<onup>9000</onup><ondown>610</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9021)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1141,7 +1141,7 @@
 			</include>
 			<control type="grouplist" id="620">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>629</pagecontrol>
-				<onup>9000</onup><ondown>620</ondown>
+				<onup>9000</onup><ondown>620</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9022)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1184,7 +1184,7 @@
 			</include>
 			<control type="grouplist" id="630">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>639</pagecontrol>
-				<onup>9000</onup><ondown>630</ondown>
+				<onup>9000</onup><ondown>630</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9023)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1266,7 +1266,7 @@
 			</include>
 			<control type="grouplist" id="640">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>649</pagecontrol>
-				<onup>9000</onup><ondown>640</ondown>
+				<onup>9000</onup><ondown>640</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9024)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1319,7 +1319,7 @@
 			</include>
 			<control type="grouplist" id="650">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>659</pagecontrol>
-				<onup>9000</onup><ondown>650</ondown>
+				<onup>9000</onup><ondown>650</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9025)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1385,7 +1385,7 @@
 			</include>
 			<control type="grouplist" id="660">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>669</pagecontrol>
-				<onup>9000</onup><ondown>660</ondown>
+				<onup>9000</onup><ondown>660</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9026)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1472,7 +1472,7 @@
 			</include>
 			<control type="grouplist" id="670">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>679</pagecontrol>
-				<onup>9000</onup><ondown>670</ondown>
+				<onup>9000</onup><ondown>670</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9027)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1548,7 +1548,7 @@
 			</include>
 			<control type="grouplist" id="680">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>689</pagecontrol>
-				<onup>9000</onup><ondown>680</ondown>
+				<onup>9000</onup><ondown>680</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9028)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1646,7 +1646,7 @@
 			</include>
 			<control type="grouplist" id="690">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>699</pagecontrol>
-				<onup>9000</onup><ondown>690</ondown>
+				<onup>9000</onup><ondown>690</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9029)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1720,7 +1720,7 @@
 			</include>
 			<control type="grouplist" id="700">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
-				<onup>9000</onup><ondown>700</ondown>
+				<onup>9000</onup><ondown>700</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9030)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1783,7 +1783,7 @@
 			</include>
 			<control type="grouplist" id="710">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
-				<onup>9000</onup><ondown>710</ondown>
+				<onup>9000</onup><ondown>710</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9031)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1841,7 +1841,7 @@
 			</include>
 			<control type="grouplist" id="720">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>729</pagecontrol>
-				<onup>9000</onup><ondown>720</ondown>
+				<onup>9000</onup><ondown>720</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9032)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1926,7 +1926,7 @@
 			</include>
 			<control type="grouplist" id="730">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
-				<onup>9000</onup><ondown>730</ondown>
+				<onup>9000</onup><ondown>730</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9033)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -1994,7 +1994,7 @@
 			</include>
 			<control type="grouplist" id="740">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
-				<onup>9000</onup><ondown>740</ondown>
+				<onup>9000</onup><ondown>740</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9034)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -2049,7 +2049,7 @@
 			</include>
 			<control type="grouplist" id="750">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
-				<onup>9000</onup><ondown>750</ondown>
+				<onup>9000</onup><ondown>750</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9035)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
@@ -2104,7 +2104,7 @@
 			</include>
 			<control type="grouplist" id="760">
 				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
-				<onup>9000</onup><ondown>760</ondown>
+				<onup>9000</onup><ondown>760</ondown><onback>9000</onback>
 				<visible>ControlGroup(9000).HasFocus(9036)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />

@@ -1058,6 +1058,12 @@ def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, ro
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
 
 
+def to_tabs(id):
+	"""Back in what is under a page's tabs (or beside it) goes up to them, and only from there does it leave. Said on a grouplist it is for all in it: Kodi
+	gives it to each control, those it makes itself too (CGUIControlGroupList::AddControl)."""
+	return E('onback', id)
+
+
 def pill_line(id, down, *pills):
 	"""A page's options in a line, over the rows; it scrolls when they don't all fit."""
 	return control('grouplist', *box(40, PILLS_Y, SCREEN_W - 80, PILL_H), E('orientation', 'horizontal'), E('itemgap', 8),
@@ -1109,7 +1115,7 @@ def settings_category():
 	button (Kodi sets its label). Lumen: a title page, as a show's: the name, the categories in a line as its
 	seasons, and the settings under them; beside those, the section's drawing and the focused setting's help."""
 	bar, names = over_rows(tab_line(3, 5, IN_TABS, rows=KODI_ROWS, row=1))
-	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5), E('onright', 9001), id=5)
+	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 5), E('onright', 9001), to_tabs(3), id=5)
 	help_ = help_beside(id=6, lines=13)
 	way, was = category_turns(rows, help_)
 	return E('window', *light_left(3, IN_TABS, rows=KODI_ROWS), *builds_home(*SECTIONS), page_opens(FROM_HUB),
@@ -1118,7 +1124,7 @@ def settings_category():
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]'), CLOCK, page_title(id=2), *arrives(FROM_HUB,
 	           help_, *bar), way, *arrives(FROM_HUB, copies(rows, *SETTING_ROWS, first=UNDER_TITLE, comes=IN_ROWS), spread=True), was, use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *names,
 	           use('L_ScrollBar', of='5', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8)),
-	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3))), leaves(1),
+	           buttons_row(9001, 1340, 976, 540, [pill_button(20, None, None, E('onclick', 'SettingsLevelChange'))], E('onleft', 5), E('onup', 3), to_tabs(3))), leaves(1),
 	           # Kodi copies button 10 for each category. While the focus is in the rows it would draw the current one's copy of a plain
 	           # button at half alpha, but selects a toggle button's (CGUIDialogSettingsBase::DoProcess)
 	           tab(10, focused='$VAR[L_CategoryNow]'), *setting_templates(ROWS_W, title_h=44)))
@@ -1470,7 +1476,7 @@ def settings_system_info():
 	          control('group', vis('Control.IsVisible(30)'), control('scrollbar', *box(1300, ROWS_Y + 4, 8, ROWS_H - 8),
 	                  *[E(name, 'lumen/scrollbar.png', border='0,4,0,4', colordiffuse=colour) for name, colour in (
 	                    ('texturesliderbackground', 'lumen_soft'), ('texturesliderbar', 'lumen_disabled'), ('texturesliderbarfocus', 'lumen_focus'))],
-	                  E('orientation', 'vertical'), E('showonepage', 'false'), E('onup', 9000), E('onleft', 9000), id=60))]
+	                  E('orientation', 'vertical'), E('showonepage', 'false'), E('onup', 9000), E('onleft', 9000), to_tabs(9000), id=60))]
 	thanks = control('group', *box(40, ROWS_Y + 16, ROWS_W, 400), label(0, 0, ROWS_W, 64, 'L_PageTitle', 'lumen_text', '$LOCALIZE[12398]'),
 	                 control('textbox', *box(0, 84, 1000, plot(5)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'), E('label', '$LOCALIZE[12397]')), id=102)
 	at = lambda some: ' | '.join(on % id for id in some)
@@ -1911,7 +1917,7 @@ def addon_browser():
 	installed = control('panel', *box(20, ROWS_Y - 8, 5 * wide, 2 * high), E('orientation', 'vertical'), E('onup', ADDON_TABS), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'),
 	                    E('pagecontrol', 61), use('L_Scroll', time='240'), E('onclick', 'Action(Info)'),
 	                    E('itemlayout', *card_(False), width=wide, height=high), E('focusedlayout', *card_(True), width=wide, height=high),
-	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), *leaves_page(9500), id=9501)
+	                    E('content', 'addons://user/all/', sortby='label', sortorder='ascending'), *handed_over(), to_tabs(ADDON_TABS), id=9501)
 	ring = use('L_GlideRing', wall='true', of='9501', left='20', top=str(ROWS_Y - 8), pitch=str(wide), drop=str(high), w=str(size + 20), h=str(size + 20), texture='ring_square.png',
 	           zoom='105', center='128,128', mid='128,128', shown=on % 9501 + ' + Integer.IsGreater(Container(9501).NumItems,0)')
 
@@ -2055,8 +2061,8 @@ def dialog_addon_settings():
 	known = 'String.IsEqual(%s,Window(addonsettings).Property(Addon.ID))' % (of % 'id')
 	small = lambda id: round_pill(id, pad=26, min_=110)
 	row = lambda id, y, ids, *more: control('grouplist', *box(BESIDE_X, y, BESIDE_W, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 12), E('usecontrolcoords', 'true'),
-	                                        E('onleft', 5), *more, *[small(i) if i != 20 else round_pill(20, None, E('onclick', 'SettingsLevelChange'), pad=26, min_=110) for i in ids], id=id)
-	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), id=5)
+	                                        E('onleft', 5), to_tabs(3), *more, *[small(i) if i != 20 else round_pill(20, None, E('onclick', 'SettingsLevelChange'), pad=26, min_=110) for i in ids], id=id)
+	rows = control('grouplist', *box(40, ROWS_Y, ROWS_W, ROWS_H), E('itemgap', 4), E('pagecontrol', 60), E('onup', 3), E('ondown', 9001), E('onright', 9001), to_tabs(3), id=5)
 	help_ = control('textbox', *box(BESIDE_X, ROWS_Y + 252, BESIDE_W, plot(8)), E('font', 'L_Plot'), E('textcolor', 'lumen_text_dim'),
 	                E('autoscroll', '!System.IdleTime(60)', delay='4000', time='1500', repeat='6000'), id=6)
 	way, was = category_turns(rows, help_)

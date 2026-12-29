@@ -1,3 +1,4 @@
+0.61.1: In the settings Back goes from the rows to the tabs first, and only from the tabs back to the sections: in Kodi's settings, Lumen's, those of add-ons, System information and the Add-ons page.
 0.61.0: Manage in the Library tab is a list, the same one that opens from the overview, with everything that was only there until now: rows for the home page, what you identified or left out, titles without their file and Free up space. Its icons are drawn in Lumen's own style.
 0.60.9: One Back leaves the Add-ons page also right after the skin has updated; the first one only showed the loading sign.
 0.60.8: Mark as watched and My List wait for MDBList, 5 seconds at most: meanwhile the button says what it is doing, with a light running round it, and only then does the page change. Posters no longer show a light on their edge while a page opens: it couldn't move, so it looked stuck.

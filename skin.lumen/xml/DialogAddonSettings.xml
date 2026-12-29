@@ -220,6 +220,7 @@
 				<onup>3</onup>
 				<ondown>9001</ondown>
 				<onright>9001</onright>
+				<onback>3</onback>
 				<include content="L_TabRows" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="of" value="3" />
 					<param name="set" value="3" />
@@ -245,6 +246,7 @@
 				<itemgap>12</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<onleft>5</onleft>
+				<onback>3</onback>
 				<onup>3</onup>
 				<ondown>9001</ondown>
 				<control type="button" id="20">
@@ -515,6 +517,7 @@
 				<itemgap>12</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<onleft>5</onleft>
+				<onback>3</onback>
 				<onup>9002</onup>
 				<ondown>3</ondown>
 				<control type="button" id="28">

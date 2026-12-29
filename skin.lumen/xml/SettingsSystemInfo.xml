@@ -2296,6 +2296,7 @@
 				<showonepage>false</showonepage>
 				<onup>9000</onup>
 				<onleft>9000</onleft>
+				<onback>9000</onback>
 			</control>
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />

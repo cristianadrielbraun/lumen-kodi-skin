@@ -718,7 +718,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
         L.extend(switch_moves(gid, 0, 0, ROWS['width'], 76, 80, ' + '.join(['ControlGroup(%d).HasFocus()' % gid, *['!Control.HasFocus(%d)' % n for n in greyed]])).lines(3))
     w('\t\t\t<control type="grouplist" id="%d">' % gid)
     w('\t\t\t\t<top>0</top><left>0</left><width>%(width)d</width><height>%(height)d</height><itemgap>4</itemgap><pagecontrol>%(bar)d</pagecontrol>' % dict(ROWS, height=ROWS_H, bar=gid + 9))
-    w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown>' % gid)
+    w('\t\t\t\t<onup>9000</onup><ondown>%d</ondown><onback>9000</onback>' % gid)  # Back: build_pages.py to_tabs()
     w('\t\t\t\t<visible>%s</visible>' % here(pos))
     # from one tab to the next (build_pages.py turn_includes); only among its own poster's
     L.extend(turns(control('group'), *[' | '.join(here(n) for n, tab_ in enumerate(TABS) if tab_[0] == key and side(n, pos)) for side in (int.__lt__, int.__gt__)]).children[-1].lines(4))

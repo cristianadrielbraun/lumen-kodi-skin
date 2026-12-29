@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.61.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.61.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.46.0"/>
@@ -16,7 +16,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.61.0: Manage in the Library tab is a list, the same one that opens from the overview, with everything that was only there until now: rows for the home page, what you identified or left out, titles without their file and Free up space. Its icons are drawn in Lumen's own style.</news>
+		<news>0.61.1: In the settings Back goes from the rows to the tabs first, and only from the tabs back to the sections: in Kodi's settings, Lumen's, those of add-ons, System information and the Add-ons page.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
